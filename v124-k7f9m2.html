@@ -8385,7 +8385,7 @@ function strategyBriefText(c, withTitle) {
         L.push("티샷: " + ypnFill(h.aim, a) + " 스윙: " + h.power + " " + ypnPowerNote());
         L.push("세컨드: " + ypnFill(h.second, a) + " 위험: " + h.risk);
         L.push("공격: " + h.attack + " | 안전: " + h.safe);
-        L.push("퍼트: " + h.putt + " " + ypnPuttNote());
+        L.push("퍼트: " + h.putt + (ypnPuttNote(c) ? " " + ypnPuttNote(c) : ""));
       } else {
         L.push(h.h + "번 파" + h.par + " " + h.m + "m | 티샷: " + (h.aim || "") + " | 스윙: " + (h.power || "") +
           " | 세컨드: " + (h.second || "") + " | 위험: " + (h.risk || "") + " | 공격: " + (h.attack || "") +
@@ -8582,7 +8582,7 @@ function ypnSyncBodyHtml(row) {
       '<div class="ypn-sync-tx">' +
       '<p class="ypn-sync-adv">🎯 ' + factEsc(ypnFill(h.aim, a)) + "</p>" +
       '<p class="ypn-sync-sub">' + factEsc(h.title || "") + (pw ? " · " + factEsc(pw) : "") + "</p>" +
-      '<p class="ypn-sync-plan">' + factEsc(ypnPlanLine(h)) + " · 퍼트 " + factEsc(ypnPuttNote()) + "</p></div>";
+      '<p class="ypn-sync-plan">' + factEsc(ypnPlanLine(h)) + (ypnPuttNote(c) ? " · 퍼트 " + factEsc(ypnPuttNote(c)) : "") + "</p></div>";
   }
   if (row && row[0] === "intro") {
     return '<div class="ypn-sync-card"><b>🧭 코스 총평</b><p>' + factEsc(c.verdict || c.overview || "") + "</p></div>" +
@@ -8936,7 +8936,7 @@ const YPN_HALLS = {
     mapNote: "실측 도면이 아닌 사실 기반 도식입니다. 확인되지 않은 벙커·경사는 그리지 않았습니다."
   },
   "pocheon": {
-    river: "한탄강", side: "left", holes: "CD",
+    river: "한탄강", side: "left", holes: "CD", ownPutt: true,
     mapNote: "실측 도면이 아닌 사실 기반 도식입니다. 한탄강은 구라이골(C·D) 코스에만 붙어 있어 C·D에만 표시했고, 확인되지 않은 벙커·경사는 그리지 않았습니다."
   }
 };
@@ -8969,14 +8969,16 @@ function ypnPowerNote() {
   if (!s.length) s.push("무풍·마른 잔디 기준, 이보다 힘을 더 쓰지 않습니다");
   return "지금 조건: " + s.join(" · ") + ".";
 }
-function ypnPuttNote() {
+function ypnPuttNote(c) {
   if (YPN.grass === "wet") return "젖은 그린은 20~30퍼센트 더 세게, 마지막에 꺾입니다.";
   if (YPN.wind === "head") return "마른 그린에 맞바람까지, 퍼트는 짧게 남기 쉽습니다. 조금 세게.";
+  const hall = ypnHall(c);
+  if (hall && hall.ownPutt) return "";   /* 홀 대본이 이미 '홀컵 30센티미터'까지 적은 구장 */
   return "마른 그린은 빠릅니다. 홀컵 30센티미터 지나치게.";
 }
 function ypnPlanLine(h) {
   const a = ypnAdj(h);
-  if (h.par === 3) return "추천: 티샷 " + a.d1 + "미터로 그린" + (h.m - a.d1 > 4 ? " 앞" + (h.m - a.d1) + "미터" : "") + " · 남은 퍼트";
+  if (h.par === 3) return "추천: 티샷 " + a.d1 + "미터로 그린" + (h.m - a.d1 > 4 ? " 앞 " + (h.m - a.d1) + "미터" : "") + " · 남은 퍼트";
   if (h.par === 4) return "추천: 1타 " + a.d1 + "미터 → 2타 " + a.rest + "미터";
   return "추천: 1타 " + a.d1 + "미터 → 2타 " + a.d2 + "미터 → 마지막 " + Math.max(3, h.m - a.d1 - a.d2) + "미터";
 }
@@ -9215,7 +9217,7 @@ function stgHoleDetailHtml(c, h) {
   const aimTxt = ypn ? ypnFill(h.aim, a) : h.aim;
   const secondTxt = ypn ? ypnFill(h.second, a) : h.second;
   const powerTxt = ypn ? (h.power + " " + ypnPowerNote()) : h.power;
-  const puttTxt = ypn ? (h.putt + " " + ypnPuttNote()) : h.putt;
+  const puttTxt = ypn ? (h.putt + (ypnPuttNote(c) ? " " + ypnPuttNote(c) : "")) : h.putt;
   let s = '<div class="stg-hd-box">' +
     '<div class="stg-hd-head"><span class="stg-hd-name">' + factEsc(h.cl) + " " + h.h + "번 홀 · 실전 공략</span>" +
       "<span " + pill + ">파" + h.par + "</span><span " + pill + ">" + h.m + "m</span>" +
@@ -9264,7 +9266,7 @@ function stgHoleText(c, h) {
   L.push("⚠️ 위험: " + (h.risk || ""));
   L.push("⚔️ 공격 루트: " + (h.attack || ""));
   L.push("🛡️ 안전 루트: " + (h.safe || ""));
-  L.push("⛳ 그린·퍼트: " + (h.putt || "") + (ypn ? " " + ypnPuttNote() : ""));
+  L.push("⛳ 그린·퍼트: " + (h.putt || "") + (ypn && ypnPuttNote(c) ? " " + ypnPuttNote(c) : ""));
   if (ypn && h.par > 3) L.push("", "지금 조건 기준 " + ypnPlanLine(h));
   L.push("", h.t || "");
   if (c.verified) L.push("", "[확인 범위] " + c.verified);
@@ -9295,7 +9297,7 @@ function stgHoleSpeak() {
       " 지금 조건에서 티샷은 " + ypnFill(h.aim, a) + " 스윙은 " + (h.power || "") + " " + ypnPowerNote() +
       " 세컨드는 " + ypnFill(h.second, a) + " 위험한 곳은 " + (h.risk || "") +
       ". 공격적으로 갈 때는 " + (h.attack || "") + ", 안전하게 갈 때는 " + (h.safe || "") +
-      ". 그린에서는 " + (h.putt || "") + " " + ypnPuttNote();
+      ". 그린에서는 " + (h.putt || "") + (ypnPuttNote(c) ? " " + ypnPuttNote(c) : "");
   } else {
     t = h.cl + " " + h.h + "번 홀, 파" + h.par + ", " + h.m + "미터입니다. " +
       "티샷은 " + (h.aim || "") + " 스윙 강도는 " + (h.power || "") + ". " +
@@ -9325,7 +9327,7 @@ function strategyWalkText(c) {
         const a = ypnAdj(h);
         parts.push(h.h + "번, 파" + h.par + ", " + h.m + "미터. " + aiCleanSpeech(h.title || "") + ". " +
           aiCleanSpeech(ypnFill(h.aim, a)) + " " + aiCleanSpeech(h.power) + " " + aiCleanSpeech(ypnPowerNote()) +
-          " 세컨드는 " + aiCleanSpeech(ypnFill(h.second, a)) + ". 퍼트는 " + aiCleanSpeech(h.putt) + " " + aiCleanSpeech(ypnPuttNote()));
+          " 세컨드는 " + aiCleanSpeech(ypnFill(h.second, a)) + ". 퍼트는 " + aiCleanSpeech(h.putt) + (ypnPuttNote(c) ? " " + aiCleanSpeech(ypnPuttNote(c)) : ""));
       } else {
         parts.push(h.h + "번, 파" + h.par + ", " + h.m + "미터. " + aiCleanSpeech(h.k || h.aim || ""));
       }
@@ -10543,7 +10545,7 @@ function aiHoleSpecLines(c, h) {
   if (h.risk) L.push("⚠️ 위험: " + h.risk);
   if (h.attack) L.push("⚔️ 공격 루트: " + h.attack);
   if (h.safe) L.push("🛡️ 안전 루트: " + h.safe);
-  if (h.putt) L.push("⛳ 그린·퍼트: " + h.putt + (ypn ? " " + ypnPuttNote() : ""));
+  if (h.putt) L.push("⛳ 그린·퍼트: " + h.putt + (ypn && ypnPuttNote(c) ? " " + ypnPuttNote(c) : ""));
   if (h.t) L.push("💡 한 줄: " + h.t);
   if (ypn && h.fact) L.push("📌 근거: " + h.fact);
   if (c.top3 && c.top3.length) {
