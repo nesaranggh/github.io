@@ -2724,6 +2724,7 @@ function switchTab(name) {
   if (name === "notices") renderNoticePreview();
   if (name === "facts") renderFacts();
   if (name === "strategy") renderStrategies();
+  if (name !== "strategy" && typeof ypnSyncFoldAway === "function") ypnSyncFoldAway();
   if (name === "school") schRender();
   else { try { if (STG_PLAYER.i >= 0) stgPlayerStop(false); } catch (e) {} }
   if (name !== "notices") stopNoticeAnimation();
@@ -8657,6 +8658,7 @@ function ypnSyncClose(byUser) {
   const fab = document.getElementById("ypnSyncFab");
   if (fab) fab.style.display = (byUser && STG_HOLE.audio && !STG_HOLE.audio.paused) ? "block" : "none";
 }
+function ypnSyncFoldAway() { if (YPN_SYNC.open) ypnSyncClose(true); }
 function ypnSyncCollapse() {
   const d = document.getElementById("ypnSyncLayer"); if (!d) return;
   const col = d.getAttribute("data-collapsed") === "1";
