@@ -8569,7 +8569,7 @@ function ypnAdj(h) {
   const b = h.plan || {};
   const d1 = Math.max(8, Math.round((b.d1 || h.m) * f));
   const rest = Math.max(3, h.m - d1);
-  const d2 = b.d2 ? Math.max(3, Math.round(b.d2 * f)) : 0;
+  const d2 = h.par === 4 ? rest : (b.d2 ? Math.max(3, Math.round(b.d2 * f)) : 0);
   const d3 = b.d3 ? Math.max(3, Math.round(b.d3 * f)) : 0;
   return { f: f, d1: d1, rest: rest, d2: d2, d3: d3 };
 }
@@ -8715,10 +8715,10 @@ function ypnSvg(h) {
   if (h.par > 3) {
     s += '<rect x="' + (tgt1[0] - 19) + '" y="' + (tgt1[1] - 22) + '" width="38" height="15" rx="7" fill="#fff7ed" stroke="#fdba74" stroke-width="1"/>';
     s += '<text x="' + tgt1[0] + '" y="' + (tgt1[1] - 11) + '" font-size="9.5" fill="#c2410c" font-weight="900" text-anchor="middle">' + a.d1 + 'm</text>';
-    if (h.par === 5) {
-      const t2p = ypnPt(pts, d2f);
+    {
+      const t2p = (h.par === 5) ? ypnPt(pts, d2f) : ypnPt(pts, 0.93);
       s += '<rect x="' + (t2p[0] - 17) + '" y="' + (t2p[1] + 6) + '" width="34" height="14" rx="6" fill="#ecfeff" stroke="#67e8f9" stroke-width="1"/>';
-      s += '<text x="' + t2p[0] + '" y="' + (t2p[1] + 16) + '" font-size="9" fill="#0e7490" font-weight="900" text-anchor="middle">' + a.d2 + 'm</text>';
+      s += '<text x="' + t2p[0] + '" y="' + (t2p[1] + 16) + '" font-size="9" fill="#0e7490" font-weight="900" text-anchor="middle">' + (h.par === 5 ? a.d2 : a.rest) + 'm</text>';
     }
   } else {
     s += '<rect x="' + (gp[0] + 12) + '" y="' + (gp[1] - 30) + '" width="38" height="15" rx="7" fill="#fff7ed" stroke="#fdba74" stroke-width="1"/>';
@@ -8738,7 +8738,7 @@ function ypnMapPanel(h) {
       : "실측 도면이 아닌 사실 기반 도식입니다. 확인되지 않은 벙커·경사는 그리지 않았습니다.") + '</p></div>';
 }
 /* ---- 컨디션 스위치 ---- */
-function ypnCondBar() {
+function ypnCondBar(sfx) {
   const w = YPN_WIND, g = YPN_GRASS;
   const row = function (kind, obj, cur) {
     return Object.keys(obj).map(function (k) {
@@ -8750,7 +8750,7 @@ function ypnCondBar() {
     '<div class="ypn-cond-t">🎛️ 실전 컨디션 보정 — 누르면 36홀 거리·힘 조언이 바로 바뀝니다</div>' +
     '<div class="ypn-cond-row"><span class="ypn-cond-k">🌬️ 바람</span>' + row("wind", w, YPN.wind) + "</div>" +
     '<div class="ypn-cond-row"><span class="ypn-cond-k">💧 잔디</span>' + row("grass", g, YPN.grass) + "</div>" +
-    '<p class="ypn-cond-note" id="ypnCondNote">지금 조건: <b>' + w[YPN.wind].emo + " " + w[YPN.wind].n + " · " + g[YPN.grass].emo + " " + g[YPN.grass].n + '</b> → 목표 거리 ' + a + '% 적용. ' + YPN_WIND[YPN.wind].note + " / " + YPN_GRASS[YPN.grass].note + "</p></div>";
+    '<p class="ypn-cond-note" id="ypnCondNote' + (sfx || "") + '">지금 조건: <b>' + w[YPN.wind].emo + " " + w[YPN.wind].n + " · " + g[YPN.grass].emo + " " + g[YPN.grass].n + '</b> → 목표 거리 ' + a + '% 적용. ' + YPN_WIND[YPN.wind].note + " / " + YPN_GRASS[YPN.grass].note + "</p></div>";
 }
 function ypnSetCond(kind, val) {
   if (kind === "wind" && !YPN_WIND[val]) return;
@@ -8770,11 +8770,13 @@ function ypnPaintCond() {
   const w = YPN_WIND, g = YPN_GRASS;
   document.querySelectorAll("[data-ypn-wind]").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-ypn-wind") === YPN.wind); });
   document.querySelectorAll("[data-ypn-grass]").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-ypn-grass") === YPN.grass); });
-  const note = document.getElementById("ypnCondNote");
+  const notes = [document.getElementById("ypnCondNote"), document.getElementById("ypnCondNoteHole")];
+  notes.forEach(function (note) {
   if (note) {
     const a = Math.round(w[YPN.wind].f * g[YPN.grass].f * 100);
     note.innerHTML = "지금 조건: <b>" + w[YPN.wind].emo + " " + w[YPN.wind].n + " · " + g[YPN.grass].emo + " " + g[YPN.grass].n + "</b> → 목표 거리 " + a + "% 적용. " + w[YPN.wind].note + " / " + g[YPN.grass].note;
   }
+  });
 }
 /* ---- 유튜브 ---- */
 function ypnVideoSection(c) {
@@ -8829,7 +8831,7 @@ function stgHoleDetailHtml(c, h) {
     s += ypnMapPanel(h);
     if (h.par > 3) s += '<p class="ypn-live">🎯 ' + ypnPlanLine(h) + "</p>";
     else s += '<p class="ypn-live">🎯 ' + ypnPlanLine(h) + " · 힘 " + (h.m <= 45 ? "35" : (h.m <= 55 ? "40~45" : "45~50")) + "퍼센트</p>";
-    s += ypnCondBar();
+    s += ypnCondBar("Hole");
   }
   s += '<div class="stg-hd-grid">' +
       stgHoleCell("🎯 티샷 조준", aimTxt) +
