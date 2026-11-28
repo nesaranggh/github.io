@@ -9324,12 +9324,13 @@ function playStrategyHoles(slug, restart) {
   if (!url) { stgWalkTts(c, gen); showToast(c.name + " — 이 구장은 " + strategyVoiceName() + " MP3가 없어 폰 음성으로 읽습니다. (성우별 높낮이·속도로 구분)"); return; }
   a.src = url;
   STG_HOLE.onlyEnd = 0;
+  try { a.currentTime = 0; } catch (e) {}
   a.ontimeupdate = function () {
     if (gen !== STG_HOLE.gen) return;
     if (STG_HOLE.onlyEnd && a.currentTime >= STG_HOLE.onlyEnd - 0.08) {
       STG_HOLE.onlyEnd = 0;
       stopStrategyHoles(false);
-      showToast("이 홀 낭독을 마쳤습니다. [▶ 이어 듣기]로 다음 홀부터 들을 수 있습니다.");
+      showToast("이 홀 낭독을 마쳤습니다. 다음 홀은 [🔊 전체 듣기]나 [다음 홀]로 이어 들을 수 있습니다.");
       return;
     }
     stgPlayBtn(slug, true, "⏹ 듣는 중 " + stgFormatSec(a.currentTime));
