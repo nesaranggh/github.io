@@ -9141,7 +9141,7 @@ function ypnCondBar(sfx, c) {
   const label = function (kind, k) { return kind === "wind" ? ypnWindName(k, c) : g[k].n; };
   const row = function (kind, obj, cur) {
     return Object.keys(obj).map(function (k) {
-      return '<button class="ypn-cbtn' + (cur === k ? " on" : "") + '" data-ypn-' + kind + '="' + k + '" onclick="ypnSetCond(\'' + kind + '\',\'' + k + '\')">' + obj[k].emo + " " + label(kind, k) + "</button>";
+      return '<button class="ypn-cbtn' + (cur === k ? " on" : "") + '" data-ypn-' + kind + '="' + k + '" onclick="ypnSetCond(\'' + kind + '\',\'' + k + '\',\'' + slug + '\')">' + obj[k].emo + " " + label(kind, k) + "</button>";
     }).join("");
   };
   const a = Math.round(YPN_WIND[YPN.wind].f * YPN_GRASS[YPN.grass].f * 100);
@@ -9151,13 +9151,13 @@ function ypnCondBar(sfx, c) {
     '<div class="ypn-cond-row"><span class="ypn-cond-k">💧 잔디</span>' + row("grass", g, YPN.grass) + "</div>" +
     '<p class="ypn-cond-note" data-cond-slug="' + slug + '">지금 조건: <b>' + w[YPN.wind].emo + " " + ypnWindName(YPN.wind, c) + " · " + g[YPN.grass].emo + " " + g[YPN.grass].n + '</b> → 목표 거리 ' + a + '% 적용. ' + YPN_WIND[YPN.wind].note + " / " + YPN_GRASS[YPN.grass].note + "</p></div>";
 }
-function ypnSetCond(kind, val) {
+function ypnSetCond(kind, val, slug) {
   if (kind === "wind" && !YPN_WIND[val]) return;
   if (kind === "grass" && !YPN_GRASS[val]) return;
   YPN[kind] = val;
   ypnSave();
   ypnPaintCond();
-  const cur = strategyBySlug(STG_CUR.slug);
+  const cur = strategyBySlug(slug) || strategyBySlug(STG_CUR.slug);
   if (ypnIs(cur)) {
     const c = cur;
     const h = (c.holes || []).filter(function (x) { return x.c === STG_CUR.ckey && x.h === STG_CUR.h; })[0];
