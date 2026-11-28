@@ -1687,8 +1687,11 @@
     background: linear-gradient(180deg,#0b1220,#0f172a); color: #e2e8f0;
     border: 1.5px solid #0f766e; border-radius: 17px;
     box-shadow: 0 -10px 34px rgba(2,6,23,.62); padding: 9px 10px 8px;
-    max-height: 82vh; overflow-y: auto; -webkit-overflow-scrolling: touch;
+    max-height: 76vh; overflow-y: auto; -webkit-overflow-scrolling: touch;
   }
+  .ypn-sync-body { display: flex; flex-wrap: wrap; gap: 9px; align-items: flex-start; }
+  .ypn-sync-pic { flex: 0 0 auto; width: 186px; max-width: 45%; margin: 0 auto; }
+  .ypn-sync-tx { flex: 1 1 190px; min-width: 170px; }
   .ypn-sync-head { display: flex; align-items: center; gap: 6px; position: sticky; top: -9px; z-index: 2;
     background: linear-gradient(180deg,#0b1220,#0b1220); padding: 3px 0 6px; }
   .ypn-sync-t { flex: 1; font-size: 13px; font-weight: 900; color: #fef3c7; line-height: 1.35; letter-spacing: -.4px; }
@@ -8566,10 +8569,11 @@ function ypnSyncBodyHtml(row) {
   if (h) {
     const a = ypnAdj(h);
     const pw = String(h.power || "").replace(/지금 조건:[\s\S]*$/, "").trim();
-    return ypnSvg(h) +
+    return '<div class="ypn-sync-pic">' + ypnSvg(h) + "</div>" +
+      '<div class="ypn-sync-tx">' +
       '<p class="ypn-sync-adv">🎯 ' + factEsc(ypnFill(h.aim, a)) + "</p>" +
       '<p class="ypn-sync-sub">' + factEsc(h.title || "") + (pw ? " · " + factEsc(pw) : "") + "</p>" +
-      '<p class="ypn-sync-plan">' + factEsc(ypnPlanLine(h)) + " · 퍼트 " + factEsc(ypnPuttNote()) + "</p>";
+      '<p class="ypn-sync-plan">' + factEsc(ypnPlanLine(h)) + " · 퍼트 " + factEsc(ypnPuttNote()) + "</p></div>";
   }
   if (row && row[0] === "intro") {
     return '<div class="ypn-sync-card"><b>🧭 코스 총평</b><p>' + factEsc(c.verdict || c.overview || "") + "</p></div>" +
