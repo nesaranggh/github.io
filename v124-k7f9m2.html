@@ -8706,10 +8706,11 @@ function ypnSvg(h) {
   /* 바람 화살표 — 맞바람은 티 쪽으로, 뒷바람은 그린 쪽으로 */
   if (YPN.wind !== "calm") {
     const head = YPN.wind === "head";
-    const y1 = head ? 58 : 42, y2 = head ? 42 : 58;
-    s += '<g opacity=".95"><path d="M262 ' + y1 + ' L262 ' + y2 + '" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>' +
-      '<path d="M' + (head ? "256 48 262 40 268 48" : "256 52 262 60 268 52") + '" fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>' +
-      '<text x="262" y="' + (head ? 76 : 34) + '" font-size="8.5" fill="#1d4ed8" font-weight="800" text-anchor="middle">' + (head ? "맞바람" : "뒷바람") + '</text></g>';
+    const y1 = head ? 40 : 20, y2 = head ? 20 : 40;
+    s += '<rect x="12" y="12" width="52" height="44" rx="9" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1"/>';
+    s += '<g opacity=".95"><path d="M38 ' + y1 + ' L38 ' + y2 + '" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>' +
+      '<path d="M' + (head ? "32 26 38 18 44 26" : "32 34 38 42 44 34") + '" fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>' +
+      '<text x="38" y="52" font-size="8" fill="#1d4ed8" font-weight="800" text-anchor="middle">' + (head ? "맞바람" : "뒷바람") + '</text></g>';
   }
   /* 목표 거리 라벨 */
   if (h.par > 3) {
