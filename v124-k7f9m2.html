@@ -9214,118 +9214,126 @@ function ypnViewSet(m) {
   }
   showToast(m === "scene" ? "현장감 일러스트로 바꿨습니다. 낭독과 함께 보세요." : "야디지 도식으로 바꿨습니다.");
 }
-/* 300 x 380 — 티에 서서 홀을 내려다보는 구도 */
+/* 300 x 380 — 티에 서서 홀을 내려다보는 구도
+   그리는 순서: 하늘 → 산세 → 잔디 → 강 → 구장 시설 → 페어웨이·그린 → 벙커/OB → 앞쪽 소품 → 캡션
+   (강과 둑길을 잔디 뒤에 그려, 페어웨이가 그 위를 지나가게 한다) */
 function ypnScene(h, c) {
   const sc = ypnSceneDef(c), g = h.geo || {}, geo = ypnGeo(h);
+  const hall = ypnHall(c) || {};
   const key = "sc" + sc.key + h.c + h.h;
   const n = (h.h * 37 + (h.c.charCodeAt(0) || 65) * 13) % 100;
-  const sunX = 38 + (n % 84), sunY = 44 + (n % 9);
-  const dx = g.shape === "left" ? -58 : (g.shape === "right" ? 58 : (g.shape === "bend" ? 40 : 0));
-  const x0 = 150, y0 = 372, x1 = 150 + dx, y1 = 200, w0 = 44, w1 = 12;
-  const fair = "M" + (x0 - w0) + " " + y0 + " Q" + ((x0 + x1) / 2 - 5) + " 286 " + (x1 - w1) + " " + y1 +
-    " L" + (x1 + w1) + " " + y1 + " Q" + ((x0 + x1) / 2 + 5) + " 286 " + (x0 + w0) + " " + y0 + " Z";
+  const sunX = 38 + (n % 84), sunY = 42 + (n % 9);
+  const dx = g.shape === "left" ? -56 : (g.shape === "right" ? 56 : (g.shape === "bend" ? 38 : 0));
+  const x0 = 150, y0 = 374, x1 = 150 + dx, y1 = 202, w0 = 46, w1 = 13;
+  const fair = "M" + (x0 - w0) + " " + y0 + " Q" + ((x0 + x1) / 2 - 4) + " 288 " + (x1 - w1) + " " + y1 +
+    " L" + (x1 + w1) + " " + y1 + " Q" + ((x0 + x1) / 2 + 4) + " 288 " + (x0 + w0) + " " + y0 + " Z";
   const birds = (n % 3 === 0)
-    ? '<g stroke="#5b6b7c" stroke-width="1.3" fill="none" opacity=".7"><path d="M196 ' + (58 + n % 12) + ' q5 -4 10 0 q5 -4 10 0"/><path d="M226 ' + (74 + n % 8) + ' q4 -3 8 0 q4 -3 8 0"/></g>' : "";
+    ? '<g stroke="#5b6b7c" stroke-width="1.3" fill="none" opacity=".7"><path d="M196 ' + (56 + n % 12) + ' q5 -4 10 0 q5 -4 10 0"/><path d="M226 ' + (72 + n % 8) + ' q4 -3 8 0 q4 -3 8 0"/></g>' : "";
   const trees = function (list) {
     return list.map(function (t) {
       return '<circle cx="' + t[0] + '" cy="' + t[1] + '" r="' + t[2] + '" fill="' + t[3] + '"/>' +
-        '<rect x="' + (t[0] - 1) + '" y="' + t[1] + '" width="2" height="' + (t[2] + 3) + '" fill="#6b5a44"/>';
+        '<rect x="' + (t[0] - 1) + '" y="' + (t[1] + t[2] - 1) + '" width="2" height="' + (t[2] + 4) + '" fill="#6b5a44"/>';
     }).join("");
   };
+  const water = (function () {
+    if (!hall.side) return "";
+    if (hall.holes && hall.holes.indexOf(h.c) < 0) return "";
+    if (hall.side === "left") {
+      return '<path d="M0 200 Q40 214 30 254 Q20 306 46 380 L0 380 Z" fill="url(#' + key + 'wt)"/>' +
+        '<path d="M0 200 Q40 214 30 254 Q20 306 46 380" fill="none" stroke="#e8f4fa" stroke-width="2" opacity=".8"/>' +
+        '<g stroke="#ffffff" stroke-width="1.4" opacity=".5" fill="none"><animate attributeName="opacity" values=".2;.55;.2" dur="7s" repeatCount="indefinite"/>' +
+        '<path d="M8 232 q10 4 20 0"/><path d="M6 272 q12 5 24 0"/><path d="M14 330 q12 5 24 0"/></g>' +
+        '<text x="9" y="218" font-size="8.5" fill="#2b6f8f" font-weight="800">' + factEsc(sc.river) + '</text>';
+    }
+    return '<path d="M300 200 Q260 214 270 254 Q280 306 254 380 L300 380 Z" fill="url(#' + key + 'wt)"/>' +
+      '<path d="M300 200 Q260 214 270 254 Q280 306 254 380" fill="none" stroke="#e8f4fa" stroke-width="2" opacity=".8"/>' +
+      '<g stroke="#ffffff" stroke-width="1.4" opacity=".5" fill="none"><animate attributeName="opacity" values=".2;.55;.2" dur="7s" repeatCount="indefinite"/>' +
+      '<path d="M272 232 q10 4 20 0"/><path d="M270 272 q12 5 24 0"/><path d="M262 330 q12 5 24 0"/></g>' +
+      '<text x="291" y="218" font-size="8.5" fill="#2b6f8f" font-weight="800" text-anchor="end">' + factEsc(sc.river) + '</text>';
+  })();
+  const L = sc.landmark;
+  let mark = "";
+  if (L === "levee") {
+    /* 위천 둔치 — 코스를 가로지르는 둑길(비안교로 이어짐)과 너머 논둑 */
+    mark += '<g stroke="#c9d8a6" stroke-width="1" opacity=".85">';
+    for (let k = 0; k < 5; k++) mark += '<path d="M0 ' + (306 + k * 10) + ' Q150 ' + (300 + k * 10) + ' 300 ' + (308 + k * 10) + '" fill="none"/>';
+    mark += '</g>';
+    mark += '<path d="M0 300 Q80 290 150 297 Q220 304 300 294" stroke="#efe8d2" stroke-width="10" fill="none"/>';
+    mark += '<path d="M0 300 Q80 290 150 297 Q220 304 300 294" stroke="#cfc5a6" stroke-width="1.1" fill="none"/>';
+    mark += '<g><rect x="196" y="268" width="22" height="12" fill="#dccaa8"/><path d="M192 268 L207 259 L222 268 Z" fill="#a9624a"/></g>';
+    mark += '<g><rect x="226" y="272" width="16" height="9" fill="#d9c7a6"/><path d="M223 272 L234 265 L245 272 Z" fill="#8f7f6a"/></g>';
+    mark += '<text x="10" y="290" font-size="8" fill="#6b5a3a" font-weight="800">비안교 둑길</text>';
+  } else if (L === "bridge") {
+    mark += '<path d="M2 216 L60 216" stroke="#8a7458" stroke-width="3"/>';
+    mark += '<g stroke="#6b5a44" stroke-width="2.2" fill="none"><path d="M20 214 L20 180 M46 214 L46 180"/>' +
+      '<path d="M8 196 Q33 170 58 196" stroke-width="1.5"/><path d="M12 208 Q33 184 54 208" stroke-width="1.1"/></g>';
+    mark += '<text x="10" y="230" font-size="8" fill="#4f4030" font-weight="800">출렁다리</text>';
+  } else if (L === "trail") {
+    mark += '<path d="M262 380 Q276 300 268 214" stroke="#e8e2c8" stroke-width="9" fill="none" opacity=".95"/>';
+    mark += trees([[278, 296, 6, "#4f9a58"], [288, 252, 5, "#63ae66"], [258, 344, 7, "#468a4f"]]);
+    mark += '<text x="290" y="208" font-size="8" fill="#2f5d3a" font-weight="800" text-anchor="end">산책로</text>';
+  } else if (L === "net") {
+    mark += '<g stroke="#7f8ea3" stroke-width="1.1" opacity=".8">' +
+      '<path d="M240 380 L240 212"/><path d="M268 380 L268 212"/><path d="M296 380 L296 212"/>' +
+      '<path d="M240 248 L296 248"/><path d="M240 288 L296 288"/><path d="M240 328 L296 328"/></g>';
+    mark += '<text x="292" y="205" font-size="8" fill="#4a5b70" font-weight="800" text-anchor="end">그물망</text>';
+  }
   let s = '<svg class="ypn-scene" viewBox="0 0 300 380" role="img" aria-label="' + factEsc(sc.river + " 현장감 일러스트 · " + h.cl + " " + h.h + "번 홀") + '">';
   s += '<title>' + factEsc(sc.title + " · " + h.cl + " " + h.h + "번") + '</title>';
   s += '<defs>' +
     '<linearGradient id="' + key + 'sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + sc.sky[0] + '"/><stop offset="1" stop-color="' + sc.sky[1] + '"/></linearGradient>' +
-    '<linearGradient id="' + key + 'gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe3a0"/><stop offset="1" stop-color="#8dc477"/></linearGradient>' +
-    '<linearGradient id="' + key + 'fw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d5efb9"/><stop offset="1" stop-color="#a9d98c"/></linearGradient>' +
-    '<linearGradient id="' + key + 'wt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cbe6f3"/><stop offset="1" stop-color="' + sc.water + '"/></linearGradient>' +
+    '<linearGradient id="' + key + 'gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c4e7a6"/><stop offset="1" stop-color="#8dc477"/></linearGradient>' +
+    '<linearGradient id="' + key + 'fw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcf3c4"/><stop offset="1" stop-color="#a9d98c"/></linearGradient>' +
+    '<linearGradient id="' + key + 'wt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d3ebf7"/><stop offset="1" stop-color="' + sc.water + '"/></linearGradient>' +
     '</defs>';
   s += '<rect width="300" height="380" rx="14" fill="#f7f4e6"/>';
-  s += '<rect x="0" y="0" width="300" height="212" fill="url(#' + key + 'sky)"/>';
-  /* 해와 후광 */
+  s += '<rect x="0" y="0" width="300" height="206" fill="url(#' + key + 'sky)"/>';
   s += '<circle cx="' + sunX + '" cy="' + sunY + '" r="30" fill="#fff2c0" opacity=".35"/>';
-  s += '<circle cx="' + sunX + '" cy="' + sunY + '" r="16" fill="#ffe89a"/>';
-  /* 구름 — 아주 느리게 흐른다 */
-  s += '<g fill="#ffffff" opacity=".85"><ellipse cx="' + (70 + n % 30) + '" cy="52" rx="26" ry="9"/>' +
-    '<ellipse cx="' + (86 + n % 30) + '" cy="46" rx="16" ry="8"/><ellipse cx="' + (206 - n % 40) + '" cy="82" rx="22" ry="7"/>' +
+  s += '<circle cx="' + sunX + '" cy="' + sunY + '" r="15" fill="#ffe89a"/>';
+  s += '<g fill="#ffffff" opacity=".85"><ellipse cx="' + (68 + n % 28) + '" cy="50" rx="25" ry="9"/>' +
+    '<ellipse cx="' + (84 + n % 28) + '" cy="44" rx="15" ry="8"/><ellipse cx="' + (208 - n % 40) + '" cy="80" rx="21" ry="7"/>' +
     '<animateTransform attributeName="transform" type="translate" values="0 0; 9 0; 0 0" dur="26s" repeatCount="indefinite"/></g>';
   s += birds;
-  /* 먼 산세 — 구장마다 능선 높이가 다르다 */
-  s += '<path d="M0 176 L34 ' + (150 + n % 8) + ' L70 164 L104 ' + (142 - n % 7) + ' L138 170 L172 ' + (148 + n % 6) + ' L206 162 L244 ' + (144 + n % 8) + ' L276 168 L300 158 L300 212 L0 212 Z" fill="' + sc.ridge[1] + '" opacity=".9"/>';
-  s += '<path d="M0 188 L40 ' + (170 + n % 6) + ' L82 182 L126 172 L168 184 L210 ' + (174 - n % 5) + ' L252 182 L292 172 L300 180 L300 212 L0 212 Z" fill="' + sc.ridge[0] + '"/>';
-  /* 강 — 구장 방향 */
-  if (h.c === "A" || h.c === "B" || h.c === "C" || h.c === "D") {
-    if (YPN_HALLS[c.slug] && (YPN_HALLS[c.slug].holes || "").indexOf(h.c) >= 0) {
-      if (YPN_HALLS[c.slug].side === "left") {
-        s += '<path d="M0 206 Q42 232 30 268 Q20 312 44 380 L0 380 Z" fill="url(#' + key + 'wt)"/>';
-        s += '<g stroke="#ffffff" stroke-width="1.4" opacity=".55" fill="none"><animate attributeName="opacity" values=".25;.6;.25" dur="7s" repeatCount="indefinite"/>' +
-          '<path d="M8 236 q10 4 20 0"/><path d="M6 276 q12 5 24 0"/><path d="M12 330 q12 5 24 0"/></g>';
-        s += '<text x="10" y="222" font-size="8.5" fill="#2b6f8f" font-weight="800">' + factEsc(sc.river) + '</text>';
-      } else {
-        s += '<path d="M300 206 Q258 232 270 268 Q280 312 256 380 L300 380 Z" fill="url(#' + key + 'wt)"/>';
-        s += '<g stroke="#ffffff" stroke-width="1.4" opacity=".55" fill="none"><animate attributeName="opacity" values=".25;.6;.25" dur="7s" repeatCount="indefinite"/>' +
-          '<path d="M272 236 q10 4 20 0"/><path d="M270 276 q12 5 24 0"/><path d="M264 330 q12 5 24 0"/></g>';
-        s += '<text x="292" y="222" font-size="8.5" fill="#2b6f8f" font-weight="800" text-anchor="end">' + factEsc(sc.river) + '</text>';
-      }
-    }
-  }
-  /* 잔디와 페어웨이 */
-  s += '<rect x="0" y="196" width="300" height="184" fill="url(#' + key + 'gr)"/>';
-  s += '<path d="' + fair + '" fill="' + "url(#" + key + 'fw)" opacity=".95"/>';
-  s += '<path d="' + fair + '" fill="none" stroke="#79b866" stroke-width="1.2" opacity=".8"/>';
+  /* 먼 산세 */
+  s += '<path d="M0 172 L34 ' + (148 + n % 8) + ' L70 160 L104 ' + (140 - n % 7) + ' L138 166 L172 ' + (146 + n % 6) + ' L206 158 L244 ' + (142 + n % 8) + ' L276 164 L300 154 L300 206 L0 206 Z" fill="' + sc.ridge[1] + '" opacity=".9"/>';
+  s += '<path d="M0 184 L40 ' + (168 + n % 6) + ' L82 178 L126 168 L168 180 L210 ' + (172 - n % 5) + ' L252 178 L292 168 L300 176 L300 206 L0 206 Z" fill="' + sc.ridge[0] + '"/>';
+  /* 잔디 → 강 → 시설 → 페어웨이 */
+  s += '<rect x="0" y="190" width="300" height="190" fill="url(#' + key + 'gr)"/>';
+  s += water;
+  s += mark;
+  s += '<path d="' + fair + '" fill="none" stroke="#7fbd6a" stroke-width="' + (w0 * 2 + 8) + '" stroke-linejoin="round" opacity=".35"/>';
+  s += '<path d="' + fair + '" fill="url(#' + key + 'fw)"/>';
+  s += '<path d="' + fair + '" fill="none" stroke="#86c373" stroke-width="1.1" opacity=".85"/>';
   /* 그린 */
-  s += '<ellipse cx="' + x1 + '" cy="' + (y1 - 4) + '" rx="23" ry="10" fill="#8ed88f" stroke="#3f9e4a" stroke-width="1.4"/>';
-  s += '<ellipse cx="' + x1 + '" cy="' + (y1 - 4) + '" rx="13" ry="5.5" fill="#7ccd7f" opacity=".8"/>';
-  s += '<path d="M' + x1 + ' ' + (y1 - 6) + ' v-16" stroke="#374151" stroke-width="1.6"/>';
-  s += '<path d="M' + x1 + ' ' + (y1 - 22) + ' l9 3.4 -9 3.4 z" fill="#ef4444"/>';
-  /* 벙커·주의·OB — 확인된 것만 */
+  s += '<ellipse cx="' + x1 + '" cy="' + (y1 - 5) + '" rx="25" ry="11" fill="#8ed88f" stroke="#3f9e4a" stroke-width="1.4"/>';
+  s += '<ellipse cx="' + x1 + '" cy="' + (y1 - 5) + '" rx="14" ry="6" fill="#7ccd7f" opacity=".85"/>';
+  s += '<path d="M' + x1 + ' ' + (y1 - 7) + ' v-17" stroke="#374151" stroke-width="1.6"/>';
+  s += '<path d="M' + x1 + ' ' + (y1 - 24) + ' l10 3.6 -10 3.6 z" fill="#ef4444"/>';
+  /* 벙커·OB·주의 — 확인된 것만 */
   (g.bunkers || []).forEach(function (b) {
     const p = ypnPt(geo.pts, b[0]), o = 18 * (b[1] || 1);
     s += '<ellipse cx="' + (p[0] + o) + '" cy="' + (p[1] + 6) + '" rx="12" ry="5.5" fill="#f2e3b6" stroke="#d8c48c"/>';
   });
   if ((g.ob || []).length) {
     const side = g.ob[0] === "left" ? -1 : 1;
-    s += '<path d="M' + (x0 + side * 62) + ' 372 L' + (x1 + side * 30) + ' 210" stroke="#ef4444" stroke-width="2" stroke-dasharray="6 5" opacity=".8"/>';
+    s += '<path d="M' + (x0 + side * 62) + ' 372 L' + (x1 + side * 30) + ' 214" stroke="#ef4444" stroke-width="2" stroke-dasharray="6 5" opacity=".8"/>';
     s += '<text x="' + (x0 + side * 62) + '" y="366" font-size="8" fill="#dc2626" font-weight="800" text-anchor="' + (side < 0 ? "start" : "end") + '">OB</text>';
   }
   (g.caution || []).forEach(function (cc) {
     const p = ypnPt(geo.pts, cc[0]);
     s += '<text x="' + p[0] + '" y="' + (p[1] - 4) + '" font-size="11" text-anchor="middle">⚠️</text>';
   });
-  /* 구장 시설 랜드마크 */
-  const L = sc.landmark;
-  if (L === "bridge") {
-    s += '<g stroke="#6b5a44" stroke-width="2.4" fill="none"><path d="M18 182 L46 182 L46 214 M22 214 L46 214"/>' +
-      '<path d="M8 186 Q30 168 52 186" stroke-width="1.6"/><path d="M18 214 L46 214" stroke-width="3"/></g>';
-    s += '<path d="M4 214 L58 214" stroke="#8a7458" stroke-width="3"/>';
-    s += '<text x="10" y="230" font-size="8" fill="#5b4a37" font-weight="800">출렁다리</text>';
-  } else if (L === "trail") {
-    s += '<path d="M262 380 Q276 300 268 220" stroke="#e8e2c8" stroke-width="9" fill="none" opacity=".9"/>';
-    s += trees([[276, 300, 6, "#4f9a58"], [286, 256, 5, "#63ae66"], [258, 340, 7, "#468a4f"]]);
-    s += '<text x="284" y="214" font-size="8" fill="#2f5d3a" font-weight="800" text-anchor="end">산책로</text>';
-  } else if (L === "levee") {
-    s += '<path d="M0 300 Q80 288 150 296 Q220 304 300 292" stroke="#e6dfc6" stroke-width="11" fill="none" opacity=".95"/>';
-    s += '<path d="M0 300 Q80 288 150 296 Q220 304 300 292" stroke="#c9bfa0" stroke-width="1.2" fill="none"/>';
-    s += '<g fill="#d9c7a6"><rect x="196" y="270" width="22" height="12"/><path d="M192 270 L207 262 L222 270 Z" fill="#a9624a"/></g>';
-    s += '<g fill="#d9c7a6"><rect x="226" y="274" width="16" height="9"/><path d="M223 274 L234 268 L245 274 Z" fill="#8f7f6a"/></g>';
-    s += '<text x="10" y="316" font-size="8" fill="#6b5a3a" font-weight="800">비안교 둑길</text>';
-  } else if (L === "net") {
-    s += '<g stroke="#7f8ea3" stroke-width="1.2" opacity=".85">' +
-      '<path d="M236 380 L236 214"/><path d="M266 380 L266 214"/><path d="M296 380 L296 214"/>' +
-      '<path d="M236 250 L296 250"/><path d="M236 290 L296 290"/><path d="M236 330 L296 330"/></g>';
-    s += '<text x="292" y="208" font-size="8" fill="#4a5b70" font-weight="800" text-anchor="end">그물망</text>';
-  }
-  /* 앞쪽 갈대·티마커 */
+  /* 앞쪽 갈대·티마커·공 */
   s += '<g stroke="#5f9d54" stroke-width="1.5" opacity=".9">' +
-    '<path d="M14 380 q2 -18 -4 -26"/><path d="M22 380 q-1 -22 6 -30"/><path d="M30 380 q3 -16 -2 -24"/></g>';
+    '<path d="M12 380 q3 -20 -4 -28"/><path d="M20 380 q-1 -24 6 -32"/><path d="M28 380 q4 -18 -2 -26"/></g>';
   s += '<g stroke="#7cb96a" stroke-width="1.4" opacity=".85">' +
-    '<path d="M276 380 q2 -16 -3 -24"/><path d="M284 380 q-2 -20 4 -28"/></g>';
-  s += '<rect x="140" y="364" width="20" height="7" rx="3" fill="#0f766e"/>';
-  s += '<circle cx="176" cy="366" r="3.4" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>';
-  /* 하단 캡션 */
-  s += '<rect x="10" y="340" width="176" height="20" rx="8" fill="#0b1220" opacity=".62"/>';
-  s += '<text x="18" y="354" font-size="9.5" fill="#fef3c7" font-weight="800">' + factEsc(sc.river + " · " + h.cl + " " + h.h + "번 · 파" + h.par + " " + h.m + "m") + '</text>';
-  s += '<text x="290" y="354" font-size="8" fill="#1f2937" font-weight="700" text-anchor="end">자체 제작 일러스트</text>';
+    '<path d="M274 380 q3 -18 -3 -26"/><path d="M282 380 q-2 -22 4 -30"/></g>';
+  s += '<rect x="139" y="366" width="22" height="7" rx="3" fill="#0f766e"/>';
+  s += '<circle cx="176" cy="368" r="3.4" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>';
+  /* 캡션 */
+  s += '<rect x="10" y="342" width="180" height="20" rx="8" fill="#0b1220" opacity=".62"/>';
+  s += '<text x="18" y="356" font-size="9.5" fill="#fef3c7" font-weight="800">' + factEsc(sc.river + " · " + h.cl + " " + h.h + "번 · 파" + h.par + " " + h.m + "m") + '</text>';
+  s += '<text x="290" y="356" font-size="8" fill="#1f2937" font-weight="700" text-anchor="end">자체 제작 일러스트</text>';
   s += '</svg>';
   return s;
 }
