@@ -1834,7 +1834,7 @@
   .qr-rev { position: fixed; inset: 0; z-index: 9000; background: #eef6ef; overflow-y: auto; -webkit-overflow-scrolling: touch; display: none; }
   .qr-rev.open { display: block; }
   .qr-rev-inner { max-width: 680px; margin: 0 auto; padding: 0 12px 34px; }
-  .qr-rev-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 2px 8px; position: sticky; top: 0; background: linear-gradient(#eef6ef 72%, rgba(238,246,239,0)); z-index: 2; }
+  .qr-rev-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 2px 8px; position: sticky; top: 0; background: #eef6ef; box-shadow: 0 6px 10px -8px rgba(15,71,37,0.35); z-index: 3; }
   .qr-rev-badge { font-size: 11.5px; font-weight: 900; color: #166534; background: #dcfce7; border: 1px solid #bbf7d0; padding: 6px 11px; border-radius: 999px; }
   .qr-rev-top button { border: 1.5px solid var(--line); background: #fff; color: #166534; font-size: 12.5px; font-weight: 900; padding: 9px 12px; border-radius: 999px; white-space: nowrap; }
   .qr-rev-hero { background: linear-gradient(140deg, #0f4725, #1e824c); color: #fff; border-radius: 22px; padding: 20px 18px 18px; box-shadow: 0 10px 24px rgba(15,71,37,0.18); }
@@ -12539,21 +12539,43 @@ function qrxWrapLines(g, text, maxW) {
   return lines;
 }
 function qrxPosterCanvas(p, qr) {
-  var W = 1080, H = 1440;
+  var W = 1080, F = "sans-serif";
+  var t = QRX_TRACKS[p.lv] || QRX_TRACKS.basic;
+  var co = strategyBySlug(p.course);
+  var chips = [co ? qrxCourseName(co) : String(p.course), t.n];
+
+  /* 1차 : 글자 폭을 재서 판 크기를 먼저 정한다 */
+  var m = document.createElement("canvas").getContext("2d");
+  m.font = "900 54px " + F;
+  var orgLines = qrxWrapLines(m, p.org, W - 132).slice(0, 2);
+  var bandH = 148 + orgLines.length * 62;
+
+  m.font = "800 31px " + F;
+  var chipRows = [], cur = [], cw = 0, i;
+  for (i = 0; i < chips.length; i++) {
+    var label = (i === 0 ? "🏞️ " : "🎓 ") + chips[i];
+    var tw = m.measureText(label).width + 46;
+    if (cur.length && cw + tw > W - 128) { chipRows.push(cur); cur = []; cw = 0; }
+    cur.push({ label: label, w: tw });
+    cw += tw + 16;
+  }
+  if (cur.length) chipRows.push(cur);
+
+  var headingY = bandH + 80;
+  var chipsTop = headingY + 36;
+  var chipsH = chipRows.length * 58;
+  var cardS = 780;
+  var cardY = chipsTop + chipsH + 44;
+  var textTop = cardY + cardS + 84;
+  var H = textTop + 3 * 58 + 104;
+
   var c = document.createElement("canvas");
   c.width = W; c.height = H;
   var g = c.getContext("2d");
-  var t = QRX_TRACKS[p.lv] || QRX_TRACKS.basic;
-  var co = strategyBySlug(p.course);
-  var F = "sans-serif";
 
   g.fillStyle = "#ffffff"; g.fillRect(0, 0, W, H);
 
-  /* 상단 띠 */
-  g.font = "700 34px " + F;
-  var orgLines = qrxWrapLines(g, p.org, W - 130).slice(0, 2);
-  var bandH = 132 + orgLines.length * 62;
-
+  /* 상단 초록 띠 */
   var grad = g.createLinearGradient(0, 0, W, bandH);
   grad.addColorStop(0, "#0f4725");
   grad.addColorStop(1, "#1e824c");
@@ -12562,72 +12584,68 @@ function qrxPosterCanvas(p, qr) {
 
   g.fillStyle = "#bbf7d0";
   g.font = "800 30px " + F;
-  g.fillText("🎓 디지털 복습 교재", 64, 78);
+  g.fillText("🎓 디지털 복습 교재", 64, 76);
 
   g.fillStyle = "#ffffff";
-  g.font = "900 52px " + F;
-  for (var i = 0; i < orgLines.length; i++) g.fillText(orgLines[i], 64, 158 + i * 62);
+  g.font = "900 54px " + F;
+  for (i = 0; i < orgLines.length; i++) g.fillText(orgLines[i], 64, bandH - 34 - (orgLines.length - 1 - i) * 62);
 
-  var y = bandH + 74;
+  /* 제목 */
   g.fillStyle = "#166534";
   g.font = "900 40px " + F;
-  g.fillText("오늘의 복습 교재", 64, y);
+  g.fillText("오늘의 복습 교재", 64, headingY);
 
-  /* chips */
-  g.font = "800 30px " + F;
-  var chips = [qrxCourseName(co) || p.course, t.n];
-  var cx = 64;
-  y += 26;
-  for (var k = 0; k < chips.length; k++) {
-    var label = (k === 0 ? "🏞️ " : "🎓 ") + chips[k];
-    var tw = g.measureText(label).width + 44;
-    if (cx + tw > W - 64) { cx = 64; y += 56; }
-    g.fillStyle = "#e6f6eb";
-    drawRoundRect(g, cx, y - 32, tw, 48, 24);
-    g.fill();
-    g.fillStyle = "#166534";
-    g.fillText(label, cx + 22, y);
-    cx += tw + 16;
+  /* 구장·레슨 칩 */
+  g.font = "800 31px " + F;
+  for (var r = 0; r < chipRows.length; r++) {
+    var cx = 64, rowY = chipsTop + r * 58;
+    for (var k = 0; k < chipRows[r].length; k++) {
+      var ch = chipRows[r][k];
+      g.fillStyle = "#e6f6eb";
+      drawRoundRect(g, cx, rowY, ch.w, 48, 24);
+      g.fill();
+      g.fillStyle = "#166534";
+      g.fillText(ch.label, cx + 23, rowY + 33);
+      cx += ch.w + 16;
+    }
   }
-  y += 96;
 
   /* QR 카드 */
-  var cardS = 760, cardX = (W - cardS) / 2, cardY = y;
+  var cardX = (W - cardS) / 2;
   g.fillStyle = "#ffffff";
-  g.strokeStyle = "#d6e2d6";
+  g.strokeStyle = "#cfe3d2";
   g.lineWidth = 4;
-  drawRoundRect(g, cardX, cardY, cardS, cardS, 28);
+  drawRoundRect(g, cardX, cardY, cardS, cardS, 30);
   g.fill(); g.stroke();
 
   if (qr) {
     var quiet = 4;
     var total = qr.size + quiet * 2;
-    var px = Math.floor((cardS - 48) / total);
+    var px = Math.floor((cardS - 56) / total);
     var qrPx = px * total;
     var ox = cardX + Math.floor((cardS - qrPx) / 2);
     var oy = cardY + Math.floor((cardS - qrPx) / 2);
     g.fillStyle = "#ffffff";
     g.fillRect(ox, oy, qrPx, qrPx);
     g.fillStyle = "#000000";
-    for (var r = 0; r < qr.size; r++) {
-      for (var cc = 0; cc < qr.size; cc++) {
-        if (qr.modules[r][cc]) g.fillRect(ox + (cc + quiet) * px, oy + (r + quiet) * px, px, px);
+    for (var yy = 0; yy < qr.size; yy++) {
+      for (var xx = 0; xx < qr.size; xx++) {
+        if (qr.modules[yy][xx]) g.fillRect(ox + (xx + quiet) * px, oy + (yy + quiet) * px, px, px);
       }
     }
   }
-  y = cardY + cardS + 74;
 
   /* 안내 문구 */
-  g.fillStyle = "#17251b";
   g.textAlign = "center";
-  g.font = "900 38px " + F;
-  g.fillText("휴대폰 카메라로 QR을 비추면", W / 2, y);
-  g.fillText("오늘 배운 레슨과 성우 낭독 코스 공략이", W / 2, y + 52);
-  g.fillText("바로 열립니다", W / 2, y + 104);
+  g.fillStyle = "#17251b";
+  g.font = "900 39px " + F;
+  g.fillText("휴대폰 카메라로 QR을 비추면", W / 2, textTop);
+  g.fillText("오늘 배운 레슨과 성우 낭독 코스 공략이", W / 2, textTop + 58);
+  g.fillText("바로 열립니다", W / 2, textTop + 116);
 
   g.fillStyle = "#586c5c";
-  g.font = "700 26px " + F;
-  g.fillText("⛳ 파크골프 AI 프로 · 복습은 3분이면 충분합니다", W / 2, H - 56);
+  g.font = "700 27px " + F;
+  g.fillText("⛳ 파크골프 AI 프로 · 복습은 3분이면 충분합니다", W / 2, H - 52);
   g.textAlign = "left";
   return c;
 }
