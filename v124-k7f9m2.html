@@ -15390,6 +15390,8 @@ function scanApplyQrText() {
 function scanApplyResultString(text) {
   var raw = String(text || "").trim();
   var rows = [];
+  /* 다른 앱의 QR(주소·쿠폰 등)을 잘못 읽어 표를 망치지 않게 막는다 */
+  if (/^https?:\/\//i.test(raw)) return false;
   var payload = null;
   if (raw.charAt(0) === "{") {
     try { payload = JSON.parse(raw); } catch (e) { payload = null; }
