@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>파크골프 경기위원장 · 조편성·공지·코스공략·AI학교·QR복습교재 v1.33</title>
+<title>파크골프 경기위원장 · 조편성·공지·코스공략·AI학교·기록원스코어카드 v1.34</title>
 <link rel="icon" type="image/png" sizes="512x512" href="icon-v124.png">
 <link rel="apple-touch-icon" sizes="512x512" href="icon-v124.png">
 <link rel="manifest" href="manifest-v124.json">
@@ -1878,6 +1878,301 @@
     .qr-lv b { font-size: 11px; }
   }
 </style>
+<style>
+  /* ===== v1.34 : 📝 현장 기록원·심판 스코어카드 ===== */
+  .score-pane-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin: 0 0 12px;
+  }
+  .score-pane-btn {
+    position: relative;
+    border: 1.8px solid var(--line);
+    background: #fff;
+    border-radius: 14px;
+    padding: 13px 8px;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 900;
+    letter-spacing: -0.6px;
+    color: #334155;
+    line-height: 1.3;
+    min-height: 58px;
+    cursor: pointer;
+    word-break: keep-all;
+  }
+  .score-pane-btn.active {
+    background: linear-gradient(135deg, #0f4725, #1e824c);
+    color: #fff;
+    border-color: #0f4725;
+    box-shadow: 0 6px 16px rgba(15, 71, 37, 0.22);
+  }
+  .spb-new {
+    display: inline-block;
+    margin-left: 2px;
+    font-size: 10px;
+    font-weight: 900;
+    background: #facc15;
+    color: #713f12;
+    border-radius: 999px;
+    padding: 1px 6px;
+    vertical-align: 2px;
+  }
+  .score-pane-btn.active .spb-new { background: #fde68a; color: #713f12; }
+
+  .rec-ver {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #14532d;
+    background: #dcfce7;
+    padding: 3px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .rec-inline { display: flex; gap: 8px; align-items: center; }
+  .rec-inline select { flex: 1; min-width: 0; }
+  .rec-inline .btn { white-space: nowrap; flex: 0 0 auto; }
+  .rec-mini-label { font-size: 12px; font-weight: 800; color: var(--muted); }
+
+  .rec-setholes { display: flex; gap: 6px; align-items: center; margin-top: 8px; flex-wrap: wrap; }
+  .rec-hbtn {
+    border: 1.6px solid var(--line);
+    background: #fff;
+    border-radius: 10px;
+    padding: 9px 13px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 900;
+    color: var(--ink);
+  }
+  .rec-hbtn.active { border-color: var(--green); background: var(--green-soft); color: var(--green-dark); }
+
+  .rec-wake-row { display: flex; gap: 8px; align-items: center; margin-top: 12px; flex-wrap: wrap; }
+  .rec-wake-row.on #recWakeBtn { background: #065f46; color: #fff; border-color: #065f46; }
+  .rec-wake-row .hint { margin: 0; font-size: 12px; flex: 1; min-width: 130px; }
+
+  .rec-course-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+  .rec-course-tabs::-webkit-scrollbar { display: none; }
+  .rec-ctab {
+    flex: 1 0 auto;
+    min-width: 68px;
+    border: 1.6px solid var(--line);
+    background: #f9fbf9;
+    border-radius: 12px;
+    padding: 10px 8px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 900;
+    color: #334155;
+  }
+  .rec-ctab.active { background: linear-gradient(135deg, #0f4725, #1e824c); color: #fff; border-color: #0f4725; }
+
+  .rec-holebar { display: flex; align-items: center; gap: 6px; margin: 10px 0 8px; }
+  .rec-nav {
+    flex: 0 0 auto;
+    border: 1.6px solid var(--line);
+    background: #fff;
+    border-radius: 10px;
+    padding: 10px 8px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 900;
+    color: var(--ink);
+    letter-spacing: -0.5px;
+  }
+  .rec-holechips { display: flex; gap: 4px; overflow-x: auto; flex: 1; padding: 2px; scrollbar-width: none; }
+  .rec-holechips::-webkit-scrollbar { display: none; }
+  .rec-hchip {
+    flex: 0 0 auto;
+    width: 36px;
+    height: 38px;
+    border-radius: 10px;
+    border: 1.6px solid var(--line);
+    background: #fff;
+    font-family: inherit;
+    font-weight: 900;
+    font-size: 14px;
+    color: #334155;
+  }
+  .rec-hchip.done { background: #dcfce7; border-color: #86efac; color: #14532d; }
+  .rec-hchip.active { background: #0f4725; color: #fff; border-color: #0f4725; }
+
+  .rec-banner {
+    background: linear-gradient(135deg, #0f4725, #1e824c);
+    color: #fff;
+    border-radius: 14px;
+    padding: 12px 14px;
+    font-size: 16.5px;
+    font-weight: 900;
+    text-align: center;
+    letter-spacing: -0.4px;
+    box-shadow: 0 6px 16px rgba(15, 71, 37, 0.18);
+  }
+  .rec-banner small { display: block; margin-top: 3px; font-size: 11.5px; font-weight: 800; color: #bbf7d0; letter-spacing: 0; }
+
+  .rec-player { border: 1.6px solid var(--line); border-radius: 16px; padding: 11px; margin-top: 10px; background: #fbfdfb; }
+  .rec-player.active { border-color: #86efac; background: #f3fbf5; }
+  .rec-p-head { display: flex; align-items: center; gap: 8px; }
+  .rec-p-no {
+    flex: 0 0 auto;
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: #0f4725; color: #fff;
+    font-size: 12px; font-weight: 900;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .rec-p-name {
+    flex: 1;
+    min-width: 0;
+    font-size: 15px !important;
+    font-weight: 900 !important;
+    padding: 7px 9px !important;
+    border-radius: 9px !important;
+  }
+  .rec-p-total { flex: 0 0 auto; font-size: 12.5px; font-weight: 900; color: var(--green-dark); white-space: nowrap; }
+
+  .rec-p-main { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 9px 0 7px; }
+  .rec-step {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    border: 2.2px solid var(--green);
+    background: #fff;
+    color: var(--green-dark);
+    font-family: inherit;
+    font-size: 28px;
+    font-weight: 900;
+    line-height: 1;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .rec-step:active { background: var(--green-soft); }
+  .rec-step.plus { border-color: #0f4725; background: #0f4725; color: #fff; }
+  .rec-stroke { min-width: 78px; text-align: center; font-size: 44px; font-weight: 900; color: #0f172a; line-height: 1; }
+  .rec-stroke.blank { color: #cbd5e1; }
+
+  .rec-p-badgewrap { text-align: center; min-height: 26px; }
+  .rec-badge {
+    display: inline-block;
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 900;
+    letter-spacing: -0.3px;
+  }
+  .rec-badge.none { background: #f1f5f9; color: #64748b; font-weight: 800; }
+  .rec-badge.hio { background: #facc15; color: #713f12; box-shadow: 0 0 0 2px #fde68a inset; }
+  .rec-badge.eagle { background: #fb923c; color: #7c2d12; }
+  .rec-badge.birdie { background: #2563eb; color: #fff; }
+  .rec-badge.par { background: #16a34a; color: #fff; }
+  .rec-badge.bogey { background: #6b7280; color: #fff; border-radius: 7px; }
+  .rec-badge.double { background: #dc2626; color: #fff; border-radius: 7px; }
+
+  .rec-quick { display: grid; grid-template-columns: repeat(8, 1fr); gap: 5px; margin-top: 8px; }
+  .rec-qbtn {
+    border: 1.6px solid var(--line);
+    background: #fff;
+    border-radius: 10px;
+    min-height: 44px;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 900;
+    color: var(--ink);
+  }
+  .rec-qbtn:active { background: var(--green-soft); border-color: var(--green); }
+
+  .rec-flags { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; align-items: center; }
+  .rec-flag {
+    border: 1.6px solid var(--line);
+    background: #fff;
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 900;
+    color: #334155;
+  }
+  .rec-flag.pen.on { background: var(--rose-soft); border-color: var(--rose); color: var(--rose); }
+  .rec-flag.ob.on { background: var(--amber-soft); border-color: var(--amber); color: var(--amber); }
+  .rec-flag-note { font-size: 11.5px; font-weight: 900; color: var(--rose); }
+  .rec-memo { margin-top: 8px; font-size: 14px !important; padding: 8px 10px !important; border-radius: 9px !important; }
+
+  table.rec-tbl { border-collapse: collapse; width: 100%; font-size: 13px; }
+  table.rec-tbl th, table.rec-tbl td {
+    border: 1px solid #e2eee4;
+    text-align: center;
+    padding: 5px 2px;
+    white-space: nowrap;
+  }
+  table.rec-tbl th { background: #f0f7f1; color: #14532d; font-weight: 900; font-size: 12.5px; }
+  table.rec-tbl th.cur { background: #0f4725; color: #fff; }
+  table.rec-tbl td.rh, table.rec-tbl th.rh {
+    text-align: left;
+    padding-left: 7px;
+    position: sticky;
+    left: 0;
+    background: #fbfdfb;
+    z-index: 2;
+    min-width: 78px;
+  }
+  table.rec-tbl th.rh { background: #f0f7f1; }
+  table.rec-tbl td.pname { font-weight: 900; font-size: 12.5px; color: #17251b; max-width: 96px; overflow: hidden; text-overflow: ellipsis; }
+  table.rec-tbl tr.parrow td { background: #f7faf7; color: #475569; font-weight: 800; font-size: 12px; }
+  table.rec-tbl td.sum, table.rec-tbl th.sum { background: #f7faf7; font-weight: 900; }
+  table.rec-tbl td.sum.strong { color: #0f4725; font-size: 14px; }
+  table.rec-tbl td.cell { cursor: pointer; }
+  table.rec-tbl td.empty { color: var(--muted); font-size: 12px; padding: 14px 8px; }
+  .rec-diff.up { color: #be123c; }
+  .rec-diff.dn { color: #1d4ed8; }
+  .rec-diff.even { color: #15803d; }
+
+  .rnum {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 27px; height: 27px;
+    font-weight: 900;
+    font-size: 13px;
+    border: 2px solid transparent;
+    color: #17251b;
+  }
+  .rnum.blank { color: #cbd5e1; border-color: transparent; }
+  .rnum.hio { background: #facc15; color: #713f12; border-radius: 50%; }
+  .rnum.eagle { border-color: #ea580c; color: #7c2d12; border-radius: 50%; box-shadow: 0 0 0 2px #fed7aa inset; }
+  .rnum.birdie { border-color: #2563eb; color: #1e40af; border-radius: 50%; }
+  .rnum.par { color: #15803d; }
+  .rnum.bogey { border-color: #6b7280; color: #374151; border-radius: 4px; }
+  .rnum.double { border-color: #dc2626; color: #b91c1c; border-radius: 4px; }
+
+  .rec-legend { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 9px; font-size: 11px; font-weight: 800; color: #475569; align-items: center; }
+
+  .rec-sign {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1.8px dashed #94a3b8;
+    border-radius: 12px;
+    background: #fff;
+    touch-action: none;
+    cursor: crosshair;
+  }
+  .rec-siglabel { font-size: 12px; font-weight: 800; color: var(--muted); margin: 8px 0 0; }
+  .rec-status {
+    margin-top: 10px;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #14532d;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 10px;
+    padding: 8px 10px;
+    line-height: 1.5;
+  }
+
+  /* v1.34 : 기록원 카드 안 버튼 글자가 단어 중간에서 끊기지 않게 */
+  #scorePaneRec .btn-grid-2 .btn { word-break: keep-all; font-size: 13.5px; line-height: 1.32; padding: 12px 8px; }
+  #scorePaneRec .rec-spacer { height: 98px; }
+  .rec-scrollhint { font-size: 11px; font-weight: 800; color: #64748b; margin: 8px 0 0; }
+</style>
 </head>
 <body>
 <!-- ===== v1.33 : 🎓 수강생 전용 디지털 복습 교재 (?qr=1 로 진입) ===== -->
@@ -1907,7 +2202,7 @@
   </svg>
   <div class="header-top">
     <div class="title" id="headerTitle">⛳ 파크골프 경기위원장 조편성</div>
-    <span class="badge-ver">v1.33</span>
+    <span class="badge-ver">v1.34</span>
   </div>
   <div class="sub-status" id="headerStatus">참석 0명 · 선택 홀 0개 · 직전 이력 없음</div>
 </div>
@@ -2157,6 +2452,12 @@
 
   <!-- TAB 4: 성적 집계 & 순위 -->
   <div id="tab-score" class="panel">
+    <!-- v1.34 : 성적 탭 안에서 수기 입력과 현장 기록원 카드를 깔끔하게 나눈다 -->
+    <div class="score-pane-bar">
+      <button class="score-pane-btn active" id="scorePaneBtnManual" onclick="switchScorePane('manual')">🏆 수기 성적 집계<br><span style="font-weight:800;font-size:11.5px;">(기존 그대로)</span></button>
+      <button class="score-pane-btn" id="scorePaneBtnRec" onclick="switchScorePane('rec')">📝 현장 기록원 스코어카드 <span class="spb-new">NEW</span><br><span style="font-weight:800;font-size:11.5px;">(대회·심판용)</span></button>
+    </div>
+    <div id="scorePaneManual">
     <div class="card">
       <div class="card-title">
         <span>🏆 스코어카드 입력 · 자동 순위</span>
@@ -2196,6 +2497,95 @@
       <p class="hint">집계가 끝나면 참가자마다 <b>어디서 타수를 잃었는지</b> 진단하고, 🎓 AI 학교에서 <b>오늘의 원포인트 레슨 1개</b>를 처방합니다. 진단서는 카톡으로 바로 보낼 수 있습니다.</p>
       <div id="aiRxList"></div>
     </div>
+    </div><!-- /scorePaneManual -->
+
+    <!-- ===== v1.34 : 📝 현장 기록원·심판 스코어카드 (신규 · 기존 수기 입력은 위 패널 그대로) ===== -->
+    <div id="scorePaneRec" style="display:none;">
+
+      <!-- ① 초기 설정 -->
+      <div class="card">
+        <div class="card-title">
+          <span>📝 현장 기록원·심판 스코어카드</span>
+          <span class="rec-ver">v1.34 신규</span>
+        </div>
+        <p class="hint">대회 현장에서 기록원·심판이 <b>한 손가락으로 홀 타수를 바로 찍는</b> 전용 카드입니다. 입력은 이 폰에 자동 저장되고, 마지막에 <b>[📥 수기 성적 집계표로 바로 반영]</b> 한 번이면 기존 성적표·순위·AI 진단까지 그대로 이어집니다.</p>
+
+        <label class="field-label" style="margin-top:2px;">① 대회 정보 — 대회명 (비우면 3.조편성 제목 그대로)</label>
+        <input type="text" id="recEventTitle" placeholder="예: 2026 영등포구 파크골프 회장배" oninput="recOnEventTitle(this.value)">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:8px;">
+          <div><label class="field-label">📅 대회 날짜</label><input type="date" id="recEventDate" oninput="recOnEventDate(this.value)"></div>
+          <div><label class="field-label">🏷️ 조 이름</label><input type="text" id="recGroupLabel" placeholder="예: 3조(A1홀)" oninput="recOnGroupLabel(this.value)"></div>
+        </div>
+
+        <label class="field-label" style="margin-top:14px;">② 조 불러오기</label>
+        <div class="rec-inline">
+          <select id="recGroupSelect" onchange="recOnGroupPick()"></select>
+          <button class="btn btn-soft btn-sm" onclick="recLoadGroup()">불러오기</button>
+        </div>
+
+        <label class="field-label" style="margin-top:14px;">③ 구장 · 코스 연동</label>
+        <select id="recCourseSelect" onchange="recOnCourseChange()"></select>
+        <div class="rec-setholes">
+          <span class="rec-mini-label">홀 수</span>
+          <button class="rec-hbtn active" data-hc="18" onclick="recSetHoleCount(18)">18홀</button>
+          <button class="rec-hbtn" data-hc="27" onclick="recSetHoleCount(27)">27홀</button>
+          <button class="rec-hbtn" data-hc="36" onclick="recSetHoleCount(36)">36홀</button>
+        </div>
+        <p class="hint" id="recCourseHint" style="margin-top:9px;"></p>
+
+        <label class="field-label" style="margin-top:14px;">④ 기록원·심판 성명</label>
+        <input type="text" id="recOfficialName" placeholder="예: 홍길동 (기록원)" oninput="recOnOfficialInput(this.value)">
+
+        <div class="rec-wake-row" id="recWakeRow">
+          <button class="btn btn-outline btn-sm" id="recWakeBtn" onclick="recToggleWake()">🔆 화면 꺼짐 방지 켜기</button>
+          <span class="hint" id="recWakeHint">야외에서 카드를 보는 동안 화면이 꺼지지 않게 합니다.</span>
+        </div>
+      </div>
+
+      <!-- ② 홀별 원터치 입력 -->
+      <div class="card">
+        <div class="rec-course-tabs" id="recCourseTabs"></div>
+        <div class="rec-holebar">
+          <button class="rec-nav" onclick="recMoveHole(-1)">◀ 이전 홀</button>
+          <div class="rec-holechips" id="recHoleChips"></div>
+          <button class="rec-nav" onclick="recMoveHole(1)">다음 홀 ▶</button>
+        </div>
+        <div class="rec-banner" id="recHoleBanner">A코스 1번 홀 · Par 3<small>구장을 고르면 실제 파·거리가 들어갑니다</small></div>
+        <div id="recPlayerCards"></div>
+        <div class="rec-legend">
+          <span>🟡 홀인원</span><span>🟠 이글</span><span>🔵 버디(원)</span><span>🟢 파</span><span>⬜ 보기(사각)</span><span>🟥 더블+(사각)</span>
+        </div>
+      </div>
+
+      <!-- ③ 전체 스코어카드 한눈에 보기 -->
+      <div class="card">
+        <div class="card-title">
+          <span id="recTableTitle">📋 스코어카드 (A코스)</span>
+          <span class="rec-mini-label">칸을 누르면 그 홀로 이동</span>
+        </div>
+        <div id="recScoreTable" style="overflow-x:auto; -webkit-overflow-scrolling:touch;"></div>
+        <p class="rec-scrollhint">← 옆으로 밀면 합계 · Par대비까지 보입니다. 칸을 누르면 그 홀로 바로 이동합니다.</p>
+      </div>
+
+      <!-- ④ 마무리 · 공식 저장 -->
+      <div class="card">
+        <div class="card-title"><span>✍️ 마무리 · 동반자/기록원 확인 서명</span></div>
+        <p class="hint">손가락(또는 마우스)으로 서명하면 공식 카드에 그대로 들어갑니다.</p>
+        <canvas id="recSignCanvas" class="rec-sign" width="760" height="220"></canvas>
+        <p class="rec-siglabel" id="recSigLabel">서명란 — 위 칸에 손가락으로 서명해 주세요.</p>
+        <div class="btn-row">
+          <button class="btn btn-outline btn-sm" style="flex:1" onclick="recClearSign()">🧽 서명 지우기</button>
+        </div>
+        <div class="rec-status" id="recStatus">아직 저장 전입니다. 서명 뒤 아래 버튼으로 공식 카드로 마무리하세요.</div>
+        <div class="btn-grid-2" style="margin-top:10px;">
+          <button class="btn btn-primary" id="recApplyBtn" onclick="recApplyToManual()">📥 수기 성적 집계표로<br>바로 반영</button>
+          <button class="btn btn-amber" id="recSavePngBtn" onclick="recSavePng()">🖼️ 공식 스코어카드<br>이미지(PNG) 저장</button>
+          <button class="btn btn-soft" id="recCopyBtn" onclick="recCopyKakao()">💬 카톡 결과 복사</button>
+          <button class="btn btn-rose" id="recResetBtn" onclick="recResetCard()">🗑️ 새 카드 초기화</button>
+        </div>
+      </div>
+      <div class="rec-spacer"></div>
+    </div><!-- /scorePaneRec -->
   </div>
 
   <!-- TAB 5: 공지 카드 -->
@@ -12701,6 +13091,1314 @@ qrxBoot();
     }
   } catch (e) {}
 })();
+
+/* ================= v1.34 : 📝 현장 기록원·심판 스코어카드 시작 ================= */
+/* 대회 현장 기록원·심판이 한 손가락으로 홀 타수를 찍는 전용 카드.
+   기존 4.성적 탭의 수기 입력(코스별 A·B·C·D · 백카운트 순위 · 📊 AI 진단 · 카톡 복사)은
+   손대지 않고, 별도 패널로만 얹었다. 기록 데이터는 기존 저장 키(state)와 분리해
+   parkgolf_recorder_v1_34 에 따로 저장하므로 기존 앱 저장소를 건드리지 않는다. */
+
+var REC_KEY = "parkgolf_recorder_v1_34";
+var REC_STD_PAR = [4, 3, 4, 3, 4, 4, 3, 4, 4];        /* 9홀 합 33 */
+var REC_STD_M = [58, 42, 64, 46, 68, 60, 44, 66, 72];
+var REC_FONT = '"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif';
+
+var REC = null;
+var recPaneMode = "manual";
+var recSignReady = false;
+var recSignPainting = false;
+var recSignPrev = null;
+var recSigImg = null;
+var recSigFailed = false;
+var recWantWake = false;
+var recWakeLock = null;
+var recResetArmed = false;
+var recResetTimer = null;
+var recLastSaved = "";
+
+/* ---------- 작은 도구 ---------- */
+function recEsc(s) {
+  return String(s === null || s === undefined ? "" : s).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+  });
+}
+function recRoundRect(g, x, y, w, h, r) {
+  var rr = Math.min(r, w / 2, h / 2);
+  g.beginPath();
+  g.moveTo(x + rr, y);
+  g.lineTo(x + w - rr, y);
+  g.arcTo(x + w, y, x + w, y + rr, rr);
+  g.lineTo(x + w, y + h - rr);
+  g.arcTo(x + w, y + h, x + w - rr, y + h, rr);
+  g.lineTo(x + rr, y + h);
+  g.arcTo(x, y + h, x, y + h - rr, rr);
+  g.lineTo(x, y + rr);
+  g.arcTo(x, y, x + rr, y, rr);
+  g.closePath();
+}
+
+/* ---------- 자료 구조 ---------- */
+function recDefaultData() {
+  return {
+    courseSlug: "",
+    courseName: "기본 파크골프 표준",
+    holeCount: 36,
+    eventTitle: "",
+    date: getTodayIso(),
+    groupIdx: null,
+    groupLabel: "",
+    official: "",
+    curCourse: "A",
+    curHole: 1,
+    players: [
+      { name: "", s: {} }, { name: "", s: {} }, { name: "", s: {} }, { name: "", s: {} }
+    ],
+    sig: ""
+  };
+}
+
+/* 구장 자료에 있는 코스만 골라 낸다. (여의도처럼 A·B 18홀 구장은 18홀만) */
+function recCourseCodes(courseSlug) {
+  var c = courseSlug ? strategyBySlug(courseSlug) : null;
+  var codes = ["A", "B", "C", "D"];
+  if (c && Array.isArray(c.holes) && c.holes.length) {
+    var set = {};
+    c.holes.forEach(function (x) { if (x && x.c) set[x.c] = true; });
+    var found = ["A", "B", "C", "D"].filter(function (k) { return set[k]; });
+    if (found.length) codes = found;
+  }
+  return codes;
+}
+
+/* 홀 목록 만들기 — 구장 자료(파·거리)가 있으면 그대로, 없으면 표준 파33 */
+function recBuildHoles(courseSlug, holeCount) {
+  var c = courseSlug ? strategyBySlug(courseSlug) : null;
+  var codes = recCourseCodes(courseSlug);
+  var limit = Number(holeCount) || 36;
+  var want = Math.max(1, Math.round(limit / 9));
+  var use = codes.slice(0, Math.min(want, codes.length));
+  var holes = [];
+  use.forEach(function (code) {
+    var nine = [];
+    if (c && Array.isArray(c.holes)) {
+      c.holes.forEach(function (x) {
+        if (x && x.c === code) nine.push({ h: Number(x.h) || (nine.length + 1), par: Number(x.par) || 3, m: Number(x.m) || 0 });
+      });
+    }
+    if (!nine.length) {
+      for (var i = 1; i <= 9; i++) nine.push({ h: i, par: REC_STD_PAR[i - 1], m: REC_STD_M[i - 1] });
+    }
+    nine.sort(function (a, b) { return a.h - b.h; });
+    nine.forEach(function (x) { holes.push({ c: code, h: x.h, par: x.par, m: x.m }); });
+  });
+  return holes;
+}
+
+function recNormalize() {
+  if (!REC || typeof REC !== "object") REC = recDefaultData();
+  if (!Array.isArray(REC.players) || !REC.players.length) REC.players = recDefaultData().players;
+  while (REC.players.length < 4) REC.players.push({ name: "", s: {} });
+  REC.players = REC.players.slice(0, 4);
+  REC.players.forEach(function (p) { if (!p || typeof p !== "object") p = { name: "", s: {} }; if (!p.s || typeof p.s !== "object") p.s = {}; if (typeof p.name !== "string") p.name = ""; });
+  if (typeof REC.holeCount !== "number") REC.holeCount = 36;
+  if (!Array.isArray(REC.holes) || !REC.holes.length) REC.holes = recBuildHoles(REC.courseSlug, REC.holeCount);
+  if (typeof REC.courseSlug !== "string") REC.courseSlug = "";
+  if (typeof REC.courseName !== "string") REC.courseName = "기본 파크골프 표준";
+  if (typeof REC.eventTitle !== "string") REC.eventTitle = "";
+  if (typeof REC.groupLabel !== "string") REC.groupLabel = "";
+  if (typeof REC.official !== "string") REC.official = "";
+  if (typeof REC.sig !== "string") REC.sig = "";
+  if (typeof REC.date !== "string" || !REC.date) REC.date = getTodayIso();
+  if (!recFindHole(REC.curCourse, REC.curHole)) {
+    var f = REC.holes[0] || { c: "A", h: 1 };
+    REC.curCourse = f.c; REC.curHole = f.h;
+  }
+}
+
+/* ---------- 저장 / 불러오기 ---------- */
+function recSave() {
+  try {
+    var raw = JSON.stringify(REC);
+    if (raw !== recLastSaved) { localStorage.setItem(REC_KEY, raw); recLastSaved = raw; }
+  } catch (e) {}
+}
+function recLoad() {
+  try {
+    var raw = localStorage.getItem(REC_KEY);
+    if (raw) REC = JSON.parse(raw);
+  } catch (e) { REC = null; }
+  recNormalize();
+  recLastSaved = "";
+}
+
+/* ---------- 홀 / 코스 찾기 ---------- */
+function recFindHole(code, num) {
+  for (var i = 0; i < REC.holes.length; i++) {
+    var h = REC.holes[i];
+    if (h.c === code && String(h.h) === String(num)) return h;
+  }
+  return null;
+}
+function recCurHoleObj() {
+  return recFindHole(REC.curCourse, REC.curHole) || REC.holes[0] || { c: "A", h: 1, par: 4, m: 0 };
+}
+function recCurKey() {
+  var h = recCurHoleObj();
+  return h ? (h.c + h.h) : "";
+}
+function recHolePar(key) {
+  for (var i = 0; i < REC.holes.length; i++) {
+    if ((REC.holes[i].c + REC.holes[i].h) === key) return REC.holes[i].par;
+  }
+  return 3;
+}
+function recCourseOrder() {
+  var out = [];
+  REC.holes.forEach(function (h) { if (out.indexOf(h.c) < 0) out.push(h.c); });
+  return out;
+}
+
+/* ---------- 타수 읽기 ---------- */
+function recEntry(pi, key) {
+  var p = REC.players[pi];
+  if (!p) return null;
+  return p.s[key] || null;
+}
+function recEnsure(pi, key) {
+  var p = REC.players[pi];
+  if (!p) return null;
+  if (!p.s[key]) p.s[key] = { v: "", pen: false, ob: false, memo: "" };
+  return p.s[key];
+}
+function recStrokes(p, key) {
+  if (!p || !p.s) return null;
+  var e = p.s[key];
+  if (!e) return null;
+  if (e.v === "" || e.v === null || e.v === undefined) return null;
+  var n = Number(e.v);
+  return isNaN(n) ? null : n;
+}
+function recPlayerUsed(pi) {
+  var p = REC.players[pi];
+  if (!p) return false;
+  if (String(p.name || "").trim()) return true;
+  for (var k in p.s) {
+    if (Object.prototype.hasOwnProperty.call(p.s, k)) {
+      var e = p.s[k];
+      if (e && e.v !== "" && e.v !== null && e.v !== undefined) return true;
+    }
+  }
+  return false;
+}
+
+/* ---------- 배지(홀인원·이글·버디·파·보기·더블+) ---------- */
+function recBadgeInfo(v, par) {
+  if (v === null || v === undefined || v === "") return null;
+  var d = Number(v) - Number(par || 3);
+  if (Number(v) === 1) return { k: "hio", t: "홀인원", shape: "circle" };
+  if (d <= -2) return { k: "eagle", t: "이글", shape: "circle" };
+  if (d === -1) return { k: "birdie", t: "버디", shape: "circle" };
+  if (d === 0) return { k: "par", t: "파", shape: "circle" };
+  if (d === 1) return { k: "bogey", t: "보기", shape: "square" };
+  return { k: "double", t: "더블+", shape: "square" };
+}
+
+/* ---------- 코스 합계 ---------- */
+function recCourseTotals(pi, code) {
+  var p = REC.players[pi];
+  var tot = 0, par = 0, played = 0, total = 0;
+  REC.holes.forEach(function (h) {
+    if (h.c !== code) return;
+    total++;
+    var v = recStrokes(p, h.c + h.h);
+    if (v !== null) { tot += v; par += h.par; played++; }
+  });
+  return { tot: tot, par: par, played: played, holes: total };
+}
+function recGrandTotals(pi) {
+  var tot = 0, par = 0, played = 0;
+  REC.holes.forEach(function (h) {
+    var v = recStrokes(REC.players[pi], h.c + h.h);
+    if (v !== null) { tot += v; par += h.par; played++; }
+  });
+  return { tot: tot, par: par, played: played };
+}
+function recDiffText(d) {
+  if (d === null || d === undefined) return "—";
+  if (d === 0) return "E";
+  return d > 0 ? ("+" + d) : String(d);
+}
+function recDiffCls(d) {
+  if (d === null || d === undefined) return "";
+  if (d === 0) return "even";
+  return d > 0 ? "up" : "dn";
+}
+function recUsedPlayers() {
+  var out = [];
+  for (var i = 0; i < REC.players.length; i++) { if (recPlayerUsed(i)) out.push(i); }
+  return out;
+}
+
+/* ---------- 패널 전환 ---------- */
+function switchScorePane(mode) {
+  var man = document.getElementById("scorePaneManual");
+  var rec = document.getElementById("scorePaneRec");
+  if (!man || !rec) return;
+  var isRec = (mode === "rec");
+  recPaneMode = isRec ? "rec" : "manual";
+  man.style.display = isRec ? "none" : "block";
+  rec.style.display = isRec ? "block" : "none";
+  var bm = document.getElementById("scorePaneBtnManual");
+  var br = document.getElementById("scorePaneBtnRec");
+  if (bm) bm.classList.toggle("active", !isRec);
+  if (br) br.classList.toggle("active", isRec);
+  if (isRec) {
+    recRenderAll();
+    recInitSignOnce();
+  }
+}
+
+/* ---------- 초기 설정 화면 ---------- */
+function recRenderSetup() {
+  var sel = document.getElementById("recGroupSelect");
+  if (sel) {
+    var groups = (state.currentDraw && state.currentDraw.groups) ? state.currentDraw.groups : [];
+    var html = "";
+    if (!groups.length) {
+      html += '<option value="-1">3.조편성에 아직 조가 없습니다</option>';
+    } else {
+      groups.forEach(function (g, i) {
+        var t = formatHoleLabel(g.hole, g.wave);
+        html += '<option value="' + i + '">' + (i + 1) + '조 (' + recEsc(t) + '홀) · ' + (g.members || []).length + '명</option>';
+      });
+    }
+    html += '<option value="custom">직접 입력 (조 없이 4명)</option>';
+    sel.innerHTML = html;
+    if (REC.groupIdx !== null && REC.groupIdx !== undefined && groups[REC.groupIdx]) sel.value = String(REC.groupIdx);
+    else sel.value = groups.length ? "0" : "custom";
+  }
+
+  var cs = document.getElementById("recCourseSelect");
+  if (cs) {
+    var opts = ['<option value="">기본 · 표준 파크골프 (A·B·C·D 각 9홀 파33)</option>'];
+    (typeof STRATEGY_DB !== "undefined" && STRATEGY_DB.courses ? STRATEGY_DB.courses : []).forEach(function (c) {
+      opts.push('<option value="' + c.slug + '">' + recEsc(c.name) + '</option>');
+    });
+    cs.innerHTML = opts.join("");
+    cs.value = REC.courseSlug || "";
+  }
+
+  var tEl = document.getElementById("recEventTitle");
+  if (tEl) tEl.value = REC.eventTitle || "";
+  var dEl = document.getElementById("recEventDate");
+  if (dEl) dEl.value = REC.date || getTodayIso();
+  var gEl = document.getElementById("recGroupLabel");
+  if (gEl) gEl.value = REC.groupLabel || "";
+  var oEl = document.getElementById("recOfficialName");
+  if (oEl) oEl.value = REC.official || "";
+
+  var maxCodes = recCourseCodes(REC.courseSlug).length;
+  var btns = document.querySelectorAll(".rec-hbtn");
+  for (var i = 0; i < btns.length; i++) {
+    var n = Number(btns[i].getAttribute("data-hc"));
+    var possible = n <= maxCodes * 9;
+    btns[i].style.display = possible ? "" : "none";
+    btns[i].classList.toggle("active", Number(REC.holeCount) === n);
+  }
+
+  var hint = document.getElementById("recCourseHint");
+  if (hint) {
+    var codes = recCourseOrder();
+    var per = codes.map(function (code) {
+      var hh = REC.holes.filter(function (h) { return h.c === code; });
+      var par = 0, m = 0;
+      hh.forEach(function (h) { par += h.par; m += h.m; });
+      return code + "코스 파" + par + (m ? (" " + m + "m") : "");
+    });
+    var courseObj = REC.courseSlug ? strategyBySlug(REC.courseSlug) : null;
+    hint.innerHTML = "<b>" + recEsc(courseObj ? courseObj.name : "기본 표준 세팅") + "</b> · " +
+      per.join(" · ") + " — 홀마다 파·거리가 자동으로 들어갑니다.";
+  }
+}
+
+function recOnEventTitle(v) { REC.eventTitle = v; recSave(); recUpdateStatus(); }
+function recOnEventDate(v) { REC.date = v || getTodayIso(); recSave(); }
+function recOnGroupLabel(v) { REC.groupLabel = v; recSave(); }
+function recOnOfficialInput(v) { REC.official = v; recSave(); recUpdateStatus(); }
+function recOnGroupPick() {
+  var sel = document.getElementById("recGroupSelect");
+  if (!sel) return;
+  var v = sel.value;
+  if (v === "custom" || v === "-1") return;
+  var idx = Number(v);
+  if (!isNaN(idx)) REC.groupIdx = idx;
+  recSave();
+}
+
+function recLoadGroup() {
+  var sel = document.getElementById("recGroupSelect");
+  if (!sel) return;
+  var v = sel.value;
+  if (v === "custom" || v === "-1") {
+    REC.groupIdx = null;
+    recSave(); recRenderSetup(); recRenderCards(); recRenderTable(); recUpdateStatus();
+    showToast("조 없이 직접 입력합니다. 아래 카드에 이름을 적어 주세요.");
+    return;
+  }
+  var idx = Number(v);
+  var g = (state.currentDraw && state.currentDraw.groups) ? state.currentDraw.groups[idx] : null;
+  if (!g) { showToast("조 정보를 찾지 못했습니다. 3.조편성에서 조를 다시 확인해 주세요."); return; }
+  var t = formatHoleLabel(g.hole, g.wave);
+  REC.groupIdx = idx;
+  REC.groupLabel = (idx + 1) + "조(" + t + "홀)";
+  var names = (g.members || []).slice(0, 4);
+  var hadStrokes = false;
+  for (var i = 0; i < 4; i++) {
+    var p = REC.players[i];
+    for (var k in p.s) { if (Object.prototype.hasOwnProperty.call(p.s, k) && p.s[k] && p.s[k].v !== "" && p.s[k].v !== null) { hadStrokes = true; break; } }
+    p.name = names[i] || "";
+  }
+  recSave(); recRenderSetup(); recRenderCards(); recRenderTable(); recUpdateStatus();
+  if (hadStrokes) showToast((idx + 1) + "조 이름을 불러왔습니다. 이미 찍은 타수는 그대로 남아 있습니다.");
+  else showToast((idx + 1) + "조 " + names.length + "명을 불러왔습니다.");
+}
+
+function recOnCourseChange() {
+  var cs = document.getElementById("recCourseSelect");
+  if (!cs) return;
+  REC.courseSlug = cs.value || "";
+  var c = REC.courseSlug ? strategyBySlug(REC.courseSlug) : null;
+  REC.courseName = c ? c.name : "기본 파크골프 표준";
+  var maxCodes = recCourseCodes(REC.courseSlug).length;
+  if (Number(REC.holeCount) > maxCodes * 9) REC.holeCount = maxCodes * 9;
+  if (Number(REC.holeCount) < 18) REC.holeCount = Math.min(18, maxCodes * 9);
+  REC.holes = recBuildHoles(REC.courseSlug, REC.holeCount);
+  if (!recFindHole(REC.curCourse, REC.curHole)) {
+    var f = REC.holes[0];
+    REC.curCourse = f.c; REC.curHole = f.h;
+  }
+  recSave(); recRenderAll();
+  showToast(c ? (c.name + " 파·거리를 불러왔습니다.") : "기본 표준 36홀(파33) 세팅으로 바꿨습니다.");
+}
+
+function recSetHoleCount(n) {
+  var maxCodes = recCourseCodes(REC.courseSlug).length;
+  var limit = Math.min(Number(n) || 18, maxCodes * 9);
+  REC.holeCount = limit;
+  REC.holes = recBuildHoles(REC.courseSlug, limit);
+  if (!recFindHole(REC.curCourse, REC.curHole)) {
+    var f = REC.holes[0];
+    REC.curCourse = f.c; REC.curHole = f.h;
+  }
+  recSave(); recRenderAll();
+  showToast(limit + "홀로 맞췄습니다.");
+}
+
+/* ---------- 화면 꺼짐 방지 ---------- */
+function recSetWakeUi(on) {
+  var row = document.getElementById("recWakeRow");
+  var btn = document.getElementById("recWakeBtn");
+  var hint = document.getElementById("recWakeHint");
+  if (row) row.classList.toggle("on", !!on);
+  if (btn) btn.textContent = on ? "🔆 화면 꺼짐 방지 켜짐 (끄기)" : "🔆 화면 꺼짐 방지 켜기";
+  if (hint) hint.textContent = on
+    ? "켜져 있습니다. 카드를 보는 동안 화면이 꺼지지 않습니다."
+    : "야외에서 카드를 보는 동안 화면이 꺼지지 않게 합니다.";
+}
+function recToggleWake() {
+  var hint = document.getElementById("recWakeHint");
+  if (!("wakeLock" in navigator)) {
+    recWantWake = false;
+    if (hint) hint.textContent = "이 브라우저는 화면 꺼짐 방지를 지원하지 않습니다. 폰 설정 › 화면 자동 꺼짐을 10분으로 늘려 주세요.";
+    showToast("이 브라우저는 화면 꺼짐 방지를 지원하지 않습니다. 폰 설정에서 화면 자동 꺼짐을 늘려 주세요.");
+    return;
+  }
+  if (recWakeLock) {
+    try { recWakeLock.release(); } catch (e) {}
+    recWakeLock = null; recWantWake = false; recSetWakeUi(false);
+    showToast("화면 꺼짐 방지를 껐습니다.");
+    return;
+  }
+  recWantWake = true;
+  navigator.wakeLock.request("screen").then(function (lock) {
+    recWakeLock = lock;
+    recSetWakeUi(true);
+    showToast("🔆 화면 꺼짐 방지를 켰습니다.");
+    lock.addEventListener("release", function () {
+      recWakeLock = null;
+      if (!recWantWake) recSetWakeUi(false);
+    });
+  }).catch(function () {
+    recWakeLock = null; recWantWake = false; recSetWakeUi(false);
+    if (hint) hint.textContent = "켜지 못했습니다(배터리 절약 모드 등). 폰 설정에서 화면 자동 꺼짐을 늘려 주세요.";
+    showToast("화면 꺼짐 방지를 켜지 못했습니다. 폰 설정에서 화면 자동 꺼짐을 늘려 주세요.");
+  });
+}
+document.addEventListener("visibilitychange", function () {
+  if (document.visibilityState === "visible" && recWantWake && !recWakeLock && ("wakeLock" in navigator)) {
+    navigator.wakeLock.request("screen").then(function (lock) {
+      recWakeLock = lock;
+      recSetWakeUi(true);
+      lock.addEventListener("release", function () { recWakeLock = null; });
+    }).catch(function () {});
+  }
+});
+
+/* ---------- 홀 이동 ---------- */
+function recMoveHole(delta) {
+  var idx = -1;
+  for (var i = 0; i < REC.holes.length; i++) {
+    if (REC.holes[i].c === REC.curCourse && String(REC.holes[i].h) === String(REC.curHole)) { idx = i; break; }
+  }
+  if (idx < 0) idx = 0;
+  var next = idx + delta;
+  if (next < 0 || next >= REC.holes.length) {
+    showToast(delta > 0 ? "마지막 홀입니다." : "첫 홀입니다.");
+    return;
+  }
+  var h = REC.holes[next];
+  REC.curCourse = h.c; REC.curHole = h.h;
+  recSave(); recRenderHoleArea();
+}
+function recJumpHole(code, num) {
+  if (!recFindHole(code, num)) return;
+  REC.curCourse = code; REC.curHole = Number(num);
+  recSave(); recRenderHoleArea();
+}
+function recGoCourse(code) {
+  var first = null;
+  for (var i = 0; i < REC.holes.length; i++) { if (REC.holes[i].c === code) { first = REC.holes[i]; break; } }
+  if (!first) return;
+  REC.curCourse = code;
+  if (!recFindHole(code, REC.curHole)) REC.curHole = first.h;
+  recSave(); recRenderHoleArea();
+}
+
+/* ---------- 입력 ---------- */
+function recTapStroke(pi, delta) {
+  var key = recCurKey();
+  if (!key) return;
+  var e = recEnsure(pi, key);
+  if (!e) return;
+  var cur = (e.v === "" || e.v === null) ? 0 : Number(e.v);
+  var nv = cur + delta;
+  if (nv < 1) nv = 1;
+  if (nv > 20) nv = 20;
+  e.v = nv;
+  recAfterInput();
+}
+function recSetStroke(pi, n) {
+  var key = recCurKey();
+  if (!key) return;
+  var e = recEnsure(pi, key);
+  if (!e) return;
+  e.v = Number(n);
+  e.pen = false; e.ob = false;
+  recAfterInput();
+}
+function recTogglePen(pi) {
+  var key = recCurKey();
+  if (!key) return;
+  var e = recEnsure(pi, key);
+  if (!e) return;
+  var par = recHolePar(key);
+  if (e.pen) {
+    e.pen = false;
+    e.v = Math.max(1, Number(e.v || par + 2) - 2);
+  } else {
+    if (e.v === "" || e.v === null) e.v = par;
+    e.v = Number(e.v) + 2;
+    e.pen = true;
+  }
+  recAfterInput();
+}
+function recToggleOb(pi) {
+  var key = recCurKey();
+  if (!key) return;
+  var e = recEnsure(pi, key);
+  if (!e) return;
+  var par = recHolePar(key);
+  if (e.ob) {
+    e.ob = false;
+    e.v = Math.max(1, Number(e.v || par + 2) - 2);
+  } else {
+    if (e.v === "" || e.v === null) e.v = par;
+    e.v = Number(e.v) + 2;
+    e.ob = true;
+  }
+  recAfterInput();
+}
+function recOnMemo(pi, v) {
+  var key = recCurKey();
+  if (!key) return;
+  var e = recEnsure(pi, key);
+  if (!e) return;
+  e.memo = v;
+  recSave();
+}
+function recOnNameInput(pi, v) {
+  if (!REC.players[pi]) return;
+  REC.players[pi].name = v;
+  recSave();
+  recUpdatePlayerCards();
+  recRenderTable();
+  recUpdateStatus();
+}
+
+function recAfterInput() {
+  recSave();
+  recUpdatePlayerCards();
+  recRenderTable();
+  recRenderHoleChips();
+  recUpdateStatus();
+}
+
+/* ---------- 렌더 ---------- */
+function recRenderAll() {
+  recRenderSetup();
+  recRenderHoleArea();
+  recUpdateStatus();
+}
+function recRenderHoleArea() {
+  recRenderCourseTabs();
+  recRenderHoleChips();
+  recRenderBanner();
+  recRenderCards();
+  recRenderTable();
+}
+function recRenderCourseTabs() {
+  var box = document.getElementById("recCourseTabs");
+  if (!box) return;
+  var codes = recCourseOrder();
+  box.innerHTML = codes.map(function (code) {
+    return '<button class="rec-ctab ' + (code === REC.curCourse ? "active" : "") + '" onclick="recGoCourse(\'' + code + '\')">' + code + '코스</button>';
+  }).join("");
+}
+function recRenderHoleChips() {
+  var box = document.getElementById("recHoleChips");
+  if (!box) return;
+  var code = REC.curCourse;
+  var holes = REC.holes.filter(function (h) { return h.c === code; });
+  var used = recUsedPlayers();
+  box.innerHTML = holes.map(function (h) {
+    var key = h.c + h.h;
+    var done = used.some(function (pi) { return recStrokes(REC.players[pi], key) !== null; });
+    var cls = "rec-hchip" + (done ? " done" : "") + (String(h.h) === String(REC.curHole) ? " active" : "");
+    return '<button class="' + cls + '" onclick="recJumpHole(\'' + h.c + '\',' + h.h + ')">' + h.h + '</button>';
+  }).join("");
+}
+function recRenderBanner() {
+  var el = document.getElementById("recHoleBanner");
+  if (!el) return;
+  var h = recCurHoleObj();
+  var parSum = 0;
+  REC.holes.forEach(function (x) { if (x.c === h.c) parSum += x.par; });
+  el.innerHTML = h.c + "코스 " + h.h + "번 홀 · Par " + h.par + (h.m ? (" · " + h.m + "m") : "") +
+    '<small>' + recEsc(REC.courseName) + ' · ' + h.c + '코스 파' + parSum + '</small>';
+}
+function recPlayerCardHtml(pi) {
+  var key = recCurKey();
+  var h = recCurHoleObj();
+  var e = recEntry(pi, key);
+  var v = recStrokes(REC.players[pi], key);
+  var b = v === null ? null : recBadgeInfo(v, h.par);
+  var t = recCourseTotals(pi, REC.curCourse);
+  var p = REC.players[pi];
+  var active = recPlayerUsed(pi);
+  return '' +
+    '<div class="rec-player' + (active ? ' active' : '') + '">' +
+      '<div class="rec-p-head">' +
+        '<span class="rec-p-no">' + (pi + 1) + '</span>' +
+        '<input type="text" class="rec-p-name" value="' + recEsc(p.name) + '" placeholder="선수' + (pi + 1) + ' 이름" oninput="recOnNameInput(' + pi + ', this.value)">' +
+        '<span class="rec-p-total" id="recTotal-' + pi + '">' + (t.played ? (REC.curCourse + " " + t.tot + "타") : "기록 전") + '</span>' +
+      '</div>' +
+      '<div class="rec-p-main">' +
+        '<button class="rec-step" onclick="recTapStroke(' + pi + ', -1)" aria-label="한 타 줄이기">−</button>' +
+        '<div class="rec-stroke' + (v === null ? ' blank' : '') + '" id="recStroke-' + pi + '">' + (v === null ? '–' : v) + '</div>' +
+        '<button class="rec-step plus" onclick="recTapStroke(' + pi + ', 1)" aria-label="한 타 늘리기">+</button>' +
+      '</div>' +
+      '<div class="rec-p-badgewrap"><span id="recBadge-' + pi + '">' +
+        (b ? ('<span class="rec-badge ' + b.k + '">' + b.t + '</span>') : '<span class="rec-badge none">타수를 찍어 주세요</span>') +
+      '</span></div>' +
+      '<div class="rec-quick">' + [1, 2, 3, 4, 5, 6, 7, 8].map(function (n) {
+        return '<button class="rec-qbtn" onclick="recSetStroke(' + pi + ', ' + n + ')">' + n + '</button>';
+      }).join("") + '</div>' +
+      '<div class="rec-flags">' +
+        '<button class="rec-flag pen' + (e && e.pen ? ' on' : '') + '" id="recFlagPen-' + pi + '" onclick="recTogglePen(' + pi + ')">+2 벌타</button>' +
+        '<button class="rec-flag ob' + (e && e.ob ? ' on' : '') + '" id="recFlagOb-' + pi + '" onclick="recToggleOb(' + pi + ')">OB</button>' +
+        '<span class="rec-flag-note" id="recFlagNote-' + pi + '">' + (e && e.pen ? '(벌)' : '') + (e && e.ob ? ' (OB)' : '') + '</span>' +
+      '</div>' +
+      '<input type="text" class="rec-memo" id="recMemo-' + pi + '" value="' + recEsc(e ? e.memo : '') + '" placeholder="홀 메모 (예: 잠정구, 로컬룰)" oninput="recOnMemo(' + pi + ', this.value)">' +
+    '</div>';
+}
+function recRenderCards() {
+  var box = document.getElementById("recPlayerCards");
+  if (!box) return;
+  var html = "";
+  for (var i = 0; i < 4; i++) html += recPlayerCardHtml(i);
+  box.innerHTML = html;
+}
+function recUpdatePlayerCards() {
+  var key = recCurKey();
+  var h = recCurHoleObj();
+  for (var pi = 0; pi < 4; pi++) {
+    var v = recStrokes(REC.players[pi], key);
+    var b = v === null ? null : recBadgeInfo(v, h.par);
+    var el = document.getElementById("recStroke-" + pi);
+    if (el) { el.textContent = v === null ? "–" : v; el.className = "rec-stroke" + (v === null ? " blank" : ""); }
+    var bd = document.getElementById("recBadge-" + pi);
+    if (bd) bd.innerHTML = b ? ('<span class="rec-badge ' + b.k + '">' + b.t + '</span>') : '<span class="rec-badge none">타수를 찍어 주세요</span>';
+    var t = recCourseTotals(pi, REC.curCourse);
+    var tl = document.getElementById("recTotal-" + pi);
+    if (tl) tl.textContent = t.played ? (REC.curCourse + " " + t.tot + "타") : "기록 전";
+    var e = recEntry(pi, key);
+    var fp = document.getElementById("recFlagPen-" + pi);
+    if (fp) fp.classList.toggle("on", !!(e && e.pen));
+    var fo = document.getElementById("recFlagOb-" + pi);
+    if (fo) fo.classList.toggle("on", !!(e && e.ob));
+    var fn = document.getElementById("recFlagNote-" + pi);
+    if (fn) fn.textContent = (e && e.pen ? "(벌)" : "") + (e && e.ob ? " (OB)" : "");
+    var card = document.getElementById("recStroke-" + pi);
+    if (card && card.closest) {
+      var wrap = card.closest(".rec-player");
+      if (wrap) wrap.classList.toggle("active", recPlayerUsed(pi));
+    }
+  }
+}
+function recCellMark(v, par) {
+  if (v === null) return '<span class="rnum blank">·</span>';
+  var b = recBadgeInfo(v, par);
+  return '<span class="rnum ' + (b ? b.k : "") + '">' + v + '</span>';
+}
+function recRenderTable() {
+  var box = document.getElementById("recScoreTable");
+  if (!box) return;
+  var code = REC.curCourse;
+  var holes = REC.holes.filter(function (h) { return h.c === code; });
+  var used = recUsedPlayers();
+  var title = document.getElementById("recTableTitle");
+  if (title) title.textContent = "📋 스코어카드 (" + code + "코스)";
+
+  var html = '<table class="rec-tbl"><thead><tr><th class="rh">홀</th>';
+  holes.forEach(function (h) {
+    var cur = String(h.h) === String(REC.curHole);
+    html += '<th class="' + (cur ? "cur" : "") + '" style="cursor:pointer" onclick="recJumpHole(\'' + h.c + '\',' + h.h + ')">' + h.h + '</th>';
+  });
+  html += '<th class="sum">합계</th><th class="sum">Par대비</th></tr></thead><tbody>';
+
+  var parSum = 0;
+  html += '<tr class="parrow"><td class="rh">Par</td>';
+  holes.forEach(function (h) { parSum += h.par; html += '<td>' + h.par + '</td>'; });
+  html += '<td class="sum">' + parSum + '</td><td class="sum">—</td></tr>';
+
+  if (!used.length) {
+    html += '<tr><td colspan="' + (holes.length + 3) + '" class="empty">선수 이름을 적고 타수를 찍으면 종이 스코어카드처럼 여기에 쌓입니다.</td></tr>';
+  }
+  used.forEach(function (pi) {
+    var p = REC.players[pi];
+    html += '<tr><td class="rh pname">' + recEsc(String(p.name || "").trim() || ("선수" + (pi + 1))) + '</td>';
+    holes.forEach(function (h) {
+      var v = recStrokes(p, h.c + h.h);
+      html += '<td class="cell" style="cursor:pointer" onclick="recJumpHole(\'' + h.c + '\',' + h.h + ')">' + recCellMark(v, h.par) + '</td>';
+    });
+    var t = recCourseTotals(pi, code);
+    var diff = t.played ? (t.tot - t.par) : null;
+    html += '<td class="sum strong">' + (t.played ? t.tot : "—") + '</td>' +
+      '<td class="sum rec-diff ' + recDiffCls(diff) + '">' + recDiffText(diff) + '</td></tr>';
+  });
+
+  /* 총합 줄 */
+  if (used.length > 1) {
+    html += '<tr class="parrow"><td class="rh">전체 합계</td><td colspan="' + holes.length + '" style="text-align:right; padding-right:8px;">' +
+      used.map(function (pi) {
+        var g = recGrandTotals(pi);
+        return recEsc(String(REC.players[pi].name || "").trim() || ("선수" + (pi + 1))) + " " + (g.played ? g.tot + "타" : "—");
+      }).join(" · ") + '</td><td class="sum">—</td><td class="sum">—</td></tr>';
+  }
+
+  html += '</tbody></table>';
+  box.innerHTML = html;
+}
+
+function recUpdateStatus() {
+  var el = document.getElementById("recStatus");
+  if (!el) return;
+  var used = recUsedPlayers();
+  var holesDone = 0;
+  REC.holes.forEach(function (h) {
+    if (used.some(function (pi) { return recStrokes(REC.players[pi], h.c + h.h) !== null; })) holesDone++;
+  });
+  var parts = [];
+  parts.push("기록 " + holesDone + "/" + REC.holes.length + "홀");
+  parts.push("선수 " + used.length + "명");
+  if (REC.official) parts.push("기록원 " + REC.official);
+  if (REC.sig) parts.push("서명 완료");
+  var line1 = parts.join(" · ");
+  el.textContent = line1 + " — 서명 뒤 [📥 수기 성적 집계표로 바로 반영]이나 [🖼️ 공식 스코어카드 이미지]로 마무리하세요.";
+}
+
+/* ---------- 서명 ---------- */
+function recInitSignOnce() {
+  if (recSignReady) return;
+  var cv = document.getElementById("recSignCanvas");
+  if (!cv) return;
+  recSignReady = true;
+  var g = cv.getContext("2d");
+  g.fillStyle = "#ffffff";
+  g.fillRect(0, 0, cv.width, cv.height);
+  if (REC.sig) {
+    var im = new Image();
+    im.onload = function () {
+      g.fillStyle = "#ffffff";
+      g.fillRect(0, 0, cv.width, cv.height);
+      g.drawImage(im, 0, 0, cv.width, cv.height);
+    };
+    im.src = REC.sig;
+  }
+  g.lineWidth = 4.2;
+  g.lineCap = "round";
+  g.lineJoin = "round";
+  g.strokeStyle = "#0f172a";
+
+  cv.addEventListener("pointerdown", function (ev) {
+    ev.preventDefault();
+    recSignPainting = true;
+    recSignPrev = recSignPoint(cv, ev);
+    try { cv.setPointerCapture(ev.pointerId); } catch (e) {}
+  });
+  cv.addEventListener("pointermove", function (ev) {
+    if (!recSignPainting) return;
+    ev.preventDefault();
+    var pt = recSignPoint(cv, ev);
+    var gg = cv.getContext("2d");
+    gg.beginPath();
+    gg.moveTo(recSignPrev.x, recSignPrev.y);
+    gg.lineTo(pt.x, pt.y);
+    gg.stroke();
+    recSignPrev = pt;
+  });
+  function endSign(ev) {
+    if (!recSignPainting) return;
+    recSignPainting = false;
+    try {
+      REC.sig = cv.toDataURL("image/png");
+      recSigImg = null;
+      recSigFailed = false;
+      recSave();
+      recUpdateStatus();
+      var lbl = document.getElementById("recSigLabel");
+      if (lbl) lbl.textContent = "서명이 저장되었습니다. [🧽 서명 지우기]로 다시 그릴 수 있습니다.";
+    } catch (e) {}
+  }
+  cv.addEventListener("pointerup", endSign);
+  cv.addEventListener("pointercancel", endSign);
+  cv.addEventListener("pointerleave", endSign);
+}
+function recSignPoint(cv, ev) {
+  var r = cv.getBoundingClientRect();
+  var sx = cv.width / (r.width || 1);
+  var sy = cv.height / (r.height || 1);
+  return { x: (ev.clientX - r.left) * sx, y: (ev.clientY - r.top) * sy };
+}
+function recClearSign() {
+  var cv = document.getElementById("recSignCanvas");
+  if (!cv) return;
+  var g = cv.getContext("2d");
+  g.fillStyle = "#ffffff";
+  g.fillRect(0, 0, cv.width, cv.height);
+  g.lineWidth = 4.2;
+  g.lineCap = "round";
+  g.lineJoin = "round";
+  g.strokeStyle = "#0f172a";
+  REC.sig = "";
+  recSigImg = null;
+  recSigFailed = false;
+  recSave();
+  recUpdateStatus();
+  var lbl = document.getElementById("recSigLabel");
+  if (lbl) lbl.textContent = "서명란 — 위 칸에 손가락으로 서명해 주세요.";
+  showToast("서명을 지웠습니다.");
+}
+
+/* ---------- ④ 기존 수기 성적표로 반영 ---------- */
+function recApplyToManual() {
+  var used = recUsedPlayers();
+  if (!used.length) { showToast("먼저 선수 이름과 타수를 입력해 주세요."); return; }
+  var codes = recCourseOrder();
+  var rows = [];
+  used.forEach(function (pi) {
+    var name = String(REC.players[pi].name || "").trim() || ("선수" + (pi + 1));
+    var vals = { a: "", b: "", c: "", d: "" };
+    var any = false;
+    codes.forEach(function (code) {
+      var t = recCourseTotals(pi, code);
+      var k = code.toLowerCase();
+      if (t.played) { vals[k] = t.tot; any = true; }
+    });
+    if (any) rows.push({ name: name, vals: vals });
+  });
+  if (!rows.length) { showToast("홀 타수가 하나도 없습니다. 타수를 먼저 찍어 주세요."); return; }
+
+  if (!Array.isArray(state.scores)) state.scores = [];
+  var added = 0, updated = 0;
+  rows.forEach(function (r) {
+    var hit = null;
+    for (var i = 0; i < state.scores.length; i++) {
+      if (String(state.scores[i].name || "").trim() === r.name) { hit = state.scores[i]; break; }
+    }
+    if (hit) {
+      hit.a = r.vals.a; hit.b = r.vals.b; hit.c = r.vals.c; hit.d = r.vals.d;
+      updated++;
+    } else {
+      state.scores.push({
+        name: r.name,
+        groupLabel: REC.groupLabel || "-",
+        a: r.vals.a, b: r.vals.b, c: r.vals.c, d: r.vals.d,
+        totalDirect: ""
+      });
+      added++;
+    }
+  });
+  state.scoreMode = "course";
+  saveState();
+  switchScorePane("manual");
+  renderScoreInputs();
+  var msg = "📥 " + rows.length + "명을 수기 성적 집계표에 넣었습니다";
+  if (updated && added) msg += " (기존 " + updated + "명 갱신 · 새로 " + added + "명 추가)";
+  else if (updated) msg += " (기존 " + updated + "명 타수를 새로 고쳤습니다)";
+  else msg += " (새로 " + added + "명 추가)";
+  showToast(msg + ". [🏆 성적 순위 자동 집계]를 눌러 순위를 보세요.");
+}
+
+/* ---------- ⑤ 공식 스코어카드 PNG ---------- */
+function recSafeName(s) {
+  return String(s || "").replace(/[\\/:*?"<>|]/g, "").replace(/\s+/g, "_").slice(0, 40) || "스코어카드";
+}
+function recTitleText() {
+  return (REC.eventTitle || "").trim() || (state.eventTitle || "").trim() || "파크골프 대회 스코어카드";
+}
+function recCodesWithData() {
+  return recCourseOrder().filter(function (code) {
+    return recUsedPlayers().some(function (pi) { return recStrokes(REC.players[pi], code + 1) !== null || recCourseTotals(pi, code).played > 0; });
+  });
+}
+function recBuildPng() {
+  var used = recUsedPlayers();
+  if (!used.length) used = [0, 1, 2, 3];
+  var codes = recCodesWithData();
+  if (!codes.length) codes = recCourseOrder().slice(0, 1);
+  var tables = codes.map(function (code) {
+    return { code: code, holes: REC.holes.filter(function (h) { return h.c === code; }) };
+  });
+
+  var W = 1080, pad = 40, contentW = W - pad * 2;
+  var titleH = 236, ctitleH = 64, headH = 56, rowH = 64, gap = 26;
+  var footH = 78 + used.length * 40 + 168;
+  var H = pad + titleH + gap;
+  tables.forEach(function (t) { H += ctitleH + headH + rowH * (1 + used.length) + gap; });
+  H += footH + pad;
+
+  var canvas = document.createElement("canvas");
+  canvas.width = W;
+  canvas.height = Math.ceil(H);
+  var g = canvas.getContext("2d");
+
+  g.fillStyle = "#f4faf5";
+  g.fillRect(0, 0, canvas.width, canvas.height);
+
+  /* ── 상단 배너 */
+  var hg = g.createLinearGradient(pad, pad, W - pad, pad + titleH);
+  hg.addColorStop(0, "#0f4725");
+  hg.addColorStop(1, "#1e824c");
+  recRoundRect(g, pad, pad, contentW, titleH, 28);
+  g.fillStyle = hg;
+  g.fill();
+
+  g.textAlign = "left";
+  g.fillStyle = "#facc15";
+  g.font = "900 26px " + REC_FONT;
+  g.fillText("⛳ 공식 스코어카드", pad + 40, pad + 58);
+
+  g.fillStyle = "#ffffff";
+  g.font = "900 44px " + REC_FONT;
+  var title = recTitleText();
+  g.fillText(recFitText(g, title, contentW - 80, 44), pad + 40, pad + 118);
+
+  g.fillStyle = "#dcfce7";
+  g.font = "800 27px " + REC_FONT;
+  var line2 = [];
+  if (REC.courseName) line2.push("🏞️ " + REC.courseName);
+  if (REC.groupLabel) line2.push("🏷️ " + REC.groupLabel);
+  g.fillText(recFitText(g, line2.join("   "), contentW - 80, 27), pad + 40, pad + 168);
+
+  g.fillStyle = "#bbf7d0";
+  g.font = "800 25px " + REC_FONT;
+  var line3 = "📅 " + (formatKoreanDate(REC.date) || REC.date);
+  if (REC.official) line3 += "   ✍️ 기록원 " + REC.official;
+  g.fillText(recFitText(g, line3, contentW - 80, 25), pad + 40, pad + 208);
+
+  /* ── 코스별 표 */
+  var y = pad + titleH + gap;
+  var nameW = 158, sumW = 100, diffW = 112;
+
+  tables.forEach(function (t) {
+    var n = t.holes.length;
+    var holeW = (contentW - nameW - sumW - diffW) / n;
+
+    g.fillStyle = "#0f4725";
+    g.fillRect(pad, y + 14, 8, 34);
+    g.fillStyle = "#14532d";
+    g.font = "900 32px " + REC_FONT;
+    g.textAlign = "left";
+    var parSum = 0, mSum = 0;
+    t.holes.forEach(function (h) { parSum += h.par; mSum += h.m; });
+    g.fillText(t.code + "코스  ·  Par " + parSum + (mSum ? ("  ·  " + mSum + "m") : ""), pad + 22, y + 42);
+    var yy = y + ctitleH;
+
+    /* 머리글 */
+    g.fillStyle = "#eef6ef";
+    g.fillRect(pad, yy, contentW, headH);
+    g.strokeStyle = "#d6e2d6";
+    g.lineWidth = 1;
+    g.strokeRect(pad, yy, contentW, headH);
+
+    g.textAlign = "left";
+    g.fillStyle = "#14532d";
+    g.font = "900 24px " + REC_FONT;
+    g.fillText("홀", pad + 16, yy + 36);
+
+    g.textAlign = "center";
+    t.holes.forEach(function (h, i) {
+      var cx = pad + nameW + holeW * i + holeW / 2;
+      g.fillStyle = String(h.h) === String(REC.curHole) && t.code === REC.curCourse ? "#0f4725" : "#14532d";
+      g.font = "900 27px " + REC_FONT;
+      g.fillText(String(h.h), cx, yy + 37);
+    });
+    g.fillStyle = "#14532d";
+    g.font = "900 22px " + REC_FONT;
+    g.fillText("합계", pad + nameW + holeW * n + sumW / 2, yy + 36);
+    g.fillText("Par대비", pad + nameW + holeW * n + sumW + diffW / 2, yy + 37);
+
+    /* Par 줄 */
+    yy += headH;
+    g.fillStyle = "#f7faf7";
+    g.fillRect(pad, yy, contentW, rowH);
+    g.strokeStyle = "#e2eee4";
+    g.strokeRect(pad, yy, contentW, rowH);
+    g.textAlign = "left";
+    g.fillStyle = "#475569";
+    g.font = "800 24px " + REC_FONT;
+    g.fillText("Par", pad + 16, yy + 40);
+    g.textAlign = "center";
+    t.holes.forEach(function (h, i) {
+      g.fillText(String(h.par), pad + nameW + holeW * i + holeW / 2, yy + 41);
+    });
+    g.font = "900 24px " + REC_FONT;
+    g.fillText(String(parSum), pad + nameW + holeW * n + sumW / 2, yy + 41);
+    g.fillStyle = "#94a3b8";
+    g.fillText("—", pad + nameW + holeW * n + sumW + diffW / 2, yy + 41);
+
+    /* 선수 줄 */
+    used.forEach(function (pi) {
+      yy += rowH;
+      var p = REC.players[pi] || { name: "", s: {} };
+      var shade = (used.indexOf(pi) % 2 === 0) ? "#ffffff" : "#fbfdfb";
+      g.fillStyle = shade;
+      g.fillRect(pad, yy, contentW, rowH);
+      g.strokeStyle = "#e2eee4";
+      g.strokeRect(pad, yy, contentW, rowH);
+
+      g.textAlign = "left";
+      g.fillStyle = "#17251b";
+      g.font = "900 26px " + REC_FONT;
+      g.fillText(recFitText(g, String(p.name || "").trim() || ("선수" + (pi + 1)), nameW - 26, 26), pad + 14, yy + 41);
+
+      t.holes.forEach(function (h, i) {
+        var cx = pad + nameW + holeW * i + holeW / 2;
+        var cy = yy + rowH / 2;
+        var v = recStrokes(p, h.c + h.h);
+        recPngMark(g, cx, cy, v, h.par);
+      });
+
+      var tt = recCourseTotals(pi, t.code);
+      g.textAlign = "center";
+      g.fillStyle = "#0f4725";
+      g.font = "900 28px " + REC_FONT;
+      g.fillText(tt.played ? String(tt.tot) : "—", pad + nameW + holeW * n + sumW / 2, yy + 42);
+      var diff = tt.played ? (tt.tot - tt.par) : null;
+      g.fillStyle = diff === null ? "#94a3b8" : (diff > 0 ? "#be123c" : (diff < 0 ? "#1d4ed8" : "#15803d"));
+      g.font = "900 26px " + REC_FONT;
+      g.fillText(recDiffText(diff), pad + nameW + holeW * n + sumW + diffW / 2, yy + 41);
+    });
+
+    y = yy + rowH + gap;
+  });
+
+  /* ── 하단: 총타수 요약 · 기록원 · 서명 */
+  var fy = y;
+  g.fillStyle = "#ffffff";
+  g.strokeStyle = "#bfe0c6";
+  g.lineWidth = 2;
+  recRoundRect(g, pad, fy, contentW, footH, 22);
+  g.fill();
+  g.stroke();
+
+  g.textAlign = "left";
+  g.fillStyle = "#14532d";
+  g.font = "900 28px " + REC_FONT;
+  g.fillText("📋 총타수 요약", pad + 30, fy + 48);
+
+  var ty = fy + 92;
+  used.forEach(function (pi) {
+    var p = REC.players[pi] || { name: "", s: {} };
+    var nm = String(p.name || "").trim() || ("선수" + (pi + 1));
+    var gtot = recGrandTotals(pi);
+    var segs = [];
+    recCourseOrder().forEach(function (code) {
+      var t = recCourseTotals(pi, code);
+      if (t.played) segs.push(code + " " + t.tot);
+    });
+    var line = nm + "   " + segs.join(" · ") + "   →   합계 " + (gtot.played ? gtot.tot + "타" : "—");
+    if (gtot.played) line += "  (Par " + gtot.par + " · " + recDiffText(gtot.tot - gtot.par) + ")";
+    g.fillStyle = "#17251b";
+    g.font = "800 25px " + REC_FONT;
+    g.fillText(recFitText(g, line, contentW - 60, 25), pad + 30, ty);
+    ty += 40;
+  });
+
+  var sy = fy + footH - 132;
+  g.strokeStyle = "#e2eee4";
+  g.lineWidth = 1.5;
+  g.beginPath();
+  g.moveTo(pad + 30, sy - 18);
+  g.lineTo(pad + contentW - 30, sy - 18);
+  g.stroke();
+
+  g.textAlign = "left";
+  g.fillStyle = "#334155";
+  g.font = "800 24px " + REC_FONT;
+  g.fillText("기록원·심판: " + (REC.official || "____________"), pad + 30, sy + 26);
+  g.font = "700 22px " + REC_FONT;
+  g.fillStyle = "#64748b";
+  g.fillText("확인일: " + (formatKoreanDate(REC.date) || REC.date), pad + 30, sy + 62);
+
+  var sigBoxW = 330, sigBoxH = 96;
+  var sx = pad + contentW - 30 - sigBoxW;
+  var syTop = sy - 6;
+  g.strokeStyle = "#94a3b8";
+  g.setLineDash([7, 6]);
+  g.lineWidth = 1.6;
+  g.strokeRect(sx, syTop, sigBoxW, sigBoxH);
+  g.setLineDash([]);
+  if (REC.sig && recSigImg && recSigImg !== "fail" && recSigImg.complete) {
+    try { g.drawImage(recSigImg, sx + 4, syTop + 4, sigBoxW - 8, sigBoxH - 8); } catch (e) {}
+  } else if (!REC.sig) {
+    g.fillStyle = "#cbd5e1";
+    g.textAlign = "center";
+    g.font = "800 22px " + REC_FONT;
+    g.fillText("(서명 없음)", sx + sigBoxW / 2, syTop + sigBoxH / 2 + 8);
+  }
+  g.textAlign = "center";
+  g.fillStyle = "#64748b";
+  g.font = "700 20px " + REC_FONT;
+  g.fillText("동반자·기록원 확인 서명", sx + sigBoxW / 2, syTop + sigBoxH + 26);
+
+  g.textAlign = "center";
+  g.fillStyle = "#94a3b8";
+  g.font = "700 19px " + REC_FONT;
+  g.fillText("비밀병기 v1.34 · 현장 기록원 스코어카드 · " + (formatKoreanDate(REC.date) || REC.date), W / 2, canvas.height - 13);
+
+  return canvas;
+}
+
+function recFitText(g, text, maxW, size) {
+  var t = String(text || "");
+  if (g.measureText(t).width <= maxW) return t;
+  var lo = 0, hi = t.length;
+  while (lo < hi) {
+    var mid = Math.ceil((lo + hi) / 2);
+    if (g.measureText(t.slice(0, mid) + "…").width <= maxW) lo = mid; else hi = mid - 1;
+  }
+  return t.slice(0, lo) + "…";
+}
+
+function recPngMark(g, cx, cy, v, par) {
+  if (v === null || v === undefined) {
+    g.fillStyle = "#cbd5e1";
+    g.textAlign = "center";
+    g.font = "800 26px " + REC_FONT;
+    g.fillText("·", cx, cy + 10);
+    return;
+  }
+  var b = recBadgeInfo(v, par);
+  var r = 23;
+  g.lineWidth = 3;
+  if (b && b.k === "hio") {
+    g.beginPath();
+    g.arc(cx, cy, r + 2, 0, Math.PI * 2);
+    g.fillStyle = "#facc15";
+    g.fill();
+    g.fillStyle = "#713f12";
+  } else {
+    g.textAlign = "center";
+    g.fillStyle = "#17251b";
+    g.font = "900 29px " + REC_FONT;
+    if (b && b.k === "eagle") {
+      g.strokeStyle = "#ea580c";
+      g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.stroke();
+      g.beginPath(); g.arc(cx, cy, r - 6, 0, Math.PI * 2); g.stroke();
+      g.fillStyle = "#7c2d12";
+    } else if (b && b.k === "birdie") {
+      g.strokeStyle = "#2563eb";
+      g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.stroke();
+      g.fillStyle = "#1e40af";
+    } else if (b && b.k === "bogey") {
+      g.strokeStyle = "#6b7280";
+      g.strokeRect(cx - r + 2, cy - r + 2, (r - 2) * 2, (r - 2) * 2);
+      g.fillStyle = "#374151";
+    } else if (b && b.k === "double") {
+      g.strokeStyle = "#dc2626";
+      g.strokeRect(cx - r + 2, cy - r + 2, (r - 2) * 2, (r - 2) * 2);
+      g.fillStyle = "#b91c1c";
+    }
+  }
+  g.textAlign = "center";
+  g.font = "900 29px " + REC_FONT;
+  g.fillText(String(v), cx, cy + 10);
+}
+
+function recSavePng() {
+  if (REC.sig && !recSigImg && !recSigFailed) {
+    var im = new Image();
+    im.onload = function () { recSigImg = im; recSavePng(); };
+    im.onerror = function () { recSigFailed = true; recSigImg = null; recSavePng(); };
+    im.src = REC.sig;
+    return;
+  }
+  try {
+    var canvas = recBuildPng();
+    var url = canvas.toDataURL("image/png");
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "공식스코어카드_" + recSafeName(REC.groupLabel || REC.courseName) + "_" + (REC.date || getTodayIso()) + ".png";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    showToast("🖼️ 공식 스코어카드 PNG를 저장했습니다. 카톡 단톡방에 그대로 올리세요.");
+  } catch (e) {
+    showToast("이미지 저장에 실패했습니다. 다시 한 번 눌러 주세요.");
+  }
+}
+
+/* ---------- ⑥ 카톡 결과 복사 ---------- */
+function recBuildKakaoText() {
+  var used = recUsedPlayers();
+  var codes = recCourseOrder();
+  var L = [];
+  L.push("📝 [공식 스코어카드] " + recTitleText());
+  L.push("📅 " + (formatKoreanDate(REC.date) || REC.date) + (REC.groupLabel ? (" · " + REC.groupLabel) : ""));
+  if (REC.courseName) L.push("🏞️ " + REC.courseName);
+  L.push("━━━━━━━━━━━━━━");
+  codes.forEach(function (code) {
+    var holes = REC.holes.filter(function (h) { return h.c === code; });
+    var parSum = 0;
+    holes.forEach(function (h) { parSum += h.par; });
+    var lines = [];
+    used.forEach(function (pi) {
+      var t = recCourseTotals(pi, code);
+      if (!t.played) return;
+      var nm = String(REC.players[pi].name || "").trim() || ("선수" + (pi + 1));
+      lines.push("· " + nm + " " + t.tot + "타 (Par " + t.par + " · " + recDiffText(t.tot - t.par) + ")");
+    });
+    if (lines.length) {
+      L.push("[" + code + "코스  Par " + parSum + "]");
+      lines.forEach(function (x) { L.push(x); });
+    }
+  });
+  L.push("━━━━━━━━━━━━━━");
+  L.push("[총타수]");
+  used.forEach(function (pi) {
+    var g = recGrandTotals(pi);
+    var nm = String(REC.players[pi].name || "").trim() || ("선수" + (pi + 1));
+    L.push("· " + nm + " " + (g.played ? (g.tot + "타 (Par " + g.par + " · " + recDiffText(g.tot - g.par) + ")") : "—"));
+  });
+  if (REC.official) { L.push("━━━━━━━━━━━━━━"); L.push("✍️ 기록원·심판: " + REC.official); }
+  return L.join("\n");
+}
+function recCopyKakao() {
+  var used = recUsedPlayers();
+  if (!used.length) { showToast("먼저 선수 이름과 타수를 입력해 주세요."); return; }
+  var text = recBuildKakaoText();
+  var okShown = function (ok) {
+    if (ok) showToast("💬 카톡에 붙여넣을 결과를 복사했습니다.");
+    else showToast("복사가 막혔습니다. 잠시 뒤 다시 눌러 주세요.");
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function () { okShown(true); }).catch(function () { okShown(fallbackCopyText(text)); });
+  } else {
+    okShown(fallbackCopyText(text));
+  }
+  /* 복사가 막히는 브라우저(file://)를 위해 화면에도 보여 준다 */
+  var modal = document.getElementById("kakaoModal");
+  var ta = document.getElementById("kakaoPreviewText");
+  var st = document.getElementById("kakaoCopyStatus");
+  if (modal && ta) {
+    ta.value = text;
+    var mt = document.getElementById("kakaoModalTitle");
+    if (mt) mt.textContent = "💬 현장 스코어카드 결과";
+    if (st) st.textContent = "✅ 아래 내용을 길게 눌러 복사해도 됩니다.";
+    modal.classList.add("open");
+  }
+}
+
+/* ---------- ⑦ 새 카드 초기화 (두 번 눌러 확인) ---------- */
+function recResetCard() {
+  var btn = document.getElementById("recResetBtn");
+  if (!recResetArmed) {
+    recResetArmed = true;
+    if (btn) btn.textContent = "⚠️ 한 번 더 누르면 지웁니다";
+    showToast("정말 지우려면 같은 버튼을 한 번 더 눌러 주세요. (5초 안에)");
+    recResetTimer = setTimeout(function () {
+      recResetArmed = false;
+      if (btn) btn.textContent = "🗑️ 새 카드 초기화";
+    }, 5000);
+    return;
+  }
+  if (recResetTimer) clearTimeout(recResetTimer);
+  recResetArmed = false;
+  if (btn) btn.textContent = "🗑️ 새 카드 초기화";
+  var keepCourse = REC.courseSlug, keepCount = REC.holeCount, keepOfficial = REC.official;
+  REC = recDefaultData();
+  REC.courseSlug = keepCourse;
+  REC.courseName = keepCourse ? (strategyBySlug(keepCourse) || {}).name || "기본 파크골프 표준" : "기본 파크골프 표준";
+  REC.holeCount = keepCount;
+  REC.official = keepOfficial;
+  REC.holes = recBuildHoles(keepCourse, keepCount);
+  recNormalize();
+  recSave();
+  recRenderAll();
+  var cv = document.getElementById("recSignCanvas");
+  if (cv) {
+    var g = cv.getContext("2d");
+    g.fillStyle = "#ffffff";
+    g.fillRect(0, 0, cv.width, cv.height);
+  }
+  var lbl = document.getElementById("recSigLabel");
+  if (lbl) lbl.textContent = "서명란 — 위 칸에 손가락으로 서명해 주세요.";
+  showToast("새 카드로 초기화했습니다. 구장·기록원 이름은 그대로 두었습니다.");
+}
+
+/* ---------- 시작 ---------- */
+function recBoot() {
+  recLoad();
+  recRenderSetup();
+  recRenderHoleArea();
+  recUpdateStatus();
+  recSetWakeUi(false);
+}
+recBoot();
+/* ================= v1.34 : 📝 현장 기록원·심판 스코어카드 끝 ================= */
+
 </script>
 </body>
 </html>
