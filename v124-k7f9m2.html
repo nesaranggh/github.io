@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>파크골프 경기위원장 · 조편성·공지·코스공략·AI학교 v1.32</title>
+<title>파크골프 경기위원장 · 조편성·공지·코스공략·AI학교·QR복습교재 v1.33</title>
 <link rel="icon" type="image/png" sizes="512x512" href="icon-v124.png">
 <link rel="apple-touch-icon" sizes="512x512" href="icon-v124.png">
 <link rel="manifest" href="manifest-v124.json">
@@ -1809,8 +1809,92 @@
   .ypn-dot.ob { background: #ef4444; } .ypn-dot.sand { background: #e7d3a0; }
   .stg-hd-cell span { display: block; font-size: 12px; font-weight: 650; color: #1f2937; line-height: 1.55; margin-top: 2px; }
 </style>
+<style>
+  /* ===== v1.33 : 🏫 QR 디지털 복습 교재 (B2B2C) ===== */
+  .qrk-badge { font-size: 11px; font-weight: 900; background: #0f4725; color: #bbf7d0; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+  .qr-lvrow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 6px; }
+  .qr-lv { border: 1.6px solid var(--line); background: #fff; border-radius: 13px; padding: 9px 3px 10px; text-align: center; cursor: pointer; line-height: 1.2; }
+  .qr-lv .qr-lv-em { display: block; font-size: 19px; margin-bottom: 3px; }
+  .qr-lv b { display: block; font-size: 11.5px; font-weight: 900; color: #334155; letter-spacing: -0.5px; word-break: keep-all; }
+  .qr-lv.on { background: var(--green-soft); border-color: var(--green); box-shadow: inset 0 0 0 1px var(--green); }
+  .qr-lv.on b { color: var(--green-dark); }
+  .qr-prev { margin-top: 12px; border: 1.5px dashed #86efac; background: #f7fdf9; border-radius: 16px; padding: 12px; }
+  .qr-prev-t { font-size: 12.5px; font-weight: 900; color: #166534; margin-bottom: 8px; }
+  .qr-qrbox { background: #fff; border: 2px solid #d1fae5; border-radius: 14px; padding: 10px; display: flex; justify-content: center; }
+  .qr-qrbox svg { width: 100%; max-width: 268px; height: auto; display: block; }
+  .qr-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .qr-chip { font-size: 11.5px; font-weight: 800; background: #fff; border: 1px solid #d6e2d6; color: #166534; padding: 4px 9px; border-radius: 999px; }
+  .qr-chip.note { color: #7c2d12; background: #fef3c7; border-color: #fde68a; }
+  .qr-note { font-size: 13px; font-weight: 800; color: #17251b; line-height: 1.55; margin: 10px 0 8px; word-break: keep-all; }
+  .qr-linkbox { font-size: 10.5px; line-height: 1.45; word-break: break-all; background: #fff; border: 1px dashed #cbd5e1; border-radius: 10px; padding: 8px; color: #475569; max-height: 64px; overflow: auto; }
+  .qr-btns { display: grid; gap: 7px; margin-top: 10px; }
+  .qr-btns .btn { width: 100%; }
+
+  /* --- 수강생 전용 복습 교재 화면 --- */
+  .qr-rev { position: fixed; inset: 0; z-index: 9000; background: #eef6ef; overflow-y: auto; -webkit-overflow-scrolling: touch; display: none; }
+  .qr-rev.open { display: block; }
+  .qr-rev-inner { max-width: 680px; margin: 0 auto; padding: 0 12px 34px; }
+  .qr-rev-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 2px 8px; position: sticky; top: 0; background: #eef6ef; box-shadow: 0 6px 10px -8px rgba(15,71,37,0.35); z-index: 3; }
+  .qr-rev-badge { font-size: 11.5px; font-weight: 900; color: #166534; background: #dcfce7; border: 1px solid #bbf7d0; padding: 6px 11px; border-radius: 999px; }
+  .qr-rev-top button { border: 1.5px solid var(--line); background: #fff; color: #166534; font-size: 12.5px; font-weight: 900; padding: 9px 12px; border-radius: 999px; white-space: nowrap; }
+  .qr-rev-hero { background: linear-gradient(140deg, #0f4725, #1e824c); color: #fff; border-radius: 22px; padding: 20px 18px 18px; box-shadow: 0 10px 24px rgba(15,71,37,0.18); }
+  .qr-hero-badge { display: inline-block; font-size: 12px; font-weight: 900; background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.32); padding: 5px 11px; border-radius: 999px; }
+  .qr-hero-org { font-size: 23px; font-weight: 900; line-height: 1.3; margin-top: 10px; letter-spacing: -0.6px; word-break: keep-all; }
+  .qr-hero-note { margin-top: 10px; font-size: 14px; line-height: 1.6; background: rgba(255,255,255,0.14); border-radius: 12px; padding: 10px 12px; color: #f0fdf4; word-break: keep-all; }
+  .qr-hero-note b { color: #fde68a; }
+  .qr-hero-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .qr-hero-chips span { font-size: 12px; font-weight: 800; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28); padding: 5px 10px; border-radius: 999px; }
+  .qr-hero-sub { font-size: 13px; color: #dcfce7; margin-top: 11px; font-weight: 700; }
+  .qr-step { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 16px 15px 15px; margin-top: 12px; box-shadow: 0 6px 16px rgba(18,48,25,0.06); }
+  .qr-step-no { display: inline-block; font-size: 11px; font-weight: 900; color: #fff; background: #166534; padding: 3px 9px; border-radius: 6px; letter-spacing: 0.6px; }
+  .qr-step-t { font-size: 13px; font-weight: 900; color: #166534; margin-top: 9px; }
+  .qr-step-h { font-size: 21px; font-weight: 900; color: #17251b; line-height: 1.3; margin: 6px 0 4px; letter-spacing: -0.6px; word-break: keep-all; }
+  .qr-step-sub { font-size: 13.5px; color: #586c5c; font-weight: 800; margin: 0 0 8px; word-break: keep-all; }
+  .qr-step-line { font-size: 14.5px; line-height: 1.65; color: #243a29; margin: 0 0 4px; word-break: keep-all; }
+  .qr-li { border-top: 1px dashed #dbe6db; padding: 11px 0 2px; }
+  .qr-li-t { font-size: 16.5px; font-weight: 900; color: #0f4725; line-height: 1.38; letter-spacing: -0.4px; word-break: keep-all; }
+  .qr-li p { font-size: 15.5px; line-height: 1.72; color: #243a29; margin: 5px 0 6px; word-break: keep-all; }
+  .qr-drill { margin-top: 12px; background: #fef3c7; border: 1px solid #fde68a; border-radius: 14px; padding: 12px; font-size: 14.5px; line-height: 1.65; color: #7c2d12; word-break: keep-all; }
+  .qr-ol { margin: 6px 0 0; padding-left: 20px; }
+  .qr-ol li { font-size: 15px; line-height: 1.7; color: #243a29; margin-bottom: 9px; word-break: keep-all; }
+  .qr-ol b { color: #0f4725; }
+  .qr-qnum { font-size: 12px; font-weight: 900; color: #166534; }
+  .qr-qt { font-size: 18px; font-weight: 900; line-height: 1.45; margin: 8px 0 12px; color: #17251b; word-break: keep-all; }
+  .qr-ox { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .qr-ox button { min-height: 62px; font-size: 19px; font-weight: 900; border-radius: 16px; border: 2px solid #cbd5e1; background: #fff; color: #334155; }
+  .qr-ox button.o { border-color: #16a34a; color: #15803d; background: #f0fdf4; }
+  .qr-ox button.x { border-color: #e11d48; color: #be123c; background: #fff1f2; }
+  .qr-ox button[disabled] { opacity: 0.45; }
+  .qr-why { margin-top: 12px; padding: 13px; border-radius: 14px; font-size: 15px; line-height: 1.7; word-break: keep-all; }
+  .qr-why.ok { background: #e6f6eb; border: 1px solid #86efac; color: #14532d; }
+  .qr-why.no { background: #ffe4e6; border: 1px solid #fda4af; color: #881337; }
+  .qr-qdone { font-size: 19px; font-weight: 900; color: #166534; }
+  .qr-rev-appbtn { width: 100%; min-height: 58px; margin-top: 16px; border: none; border-radius: 18px; background: linear-gradient(135deg, #166534, #0f4725); color: #fff; font-size: 16.5px; font-weight: 900; box-shadow: 0 8px 20px rgba(15,71,37,0.22); }
+  .qr-rev-share { width: 100%; min-height: 46px; margin-top: 8px; border: 1.5px solid var(--line); border-radius: 14px; background: #fff; color: #166534; font-size: 14px; font-weight: 900; }
+  .qr-rev-foot { text-align: center; font-size: 12px; color: #586c5c; font-weight: 800; margin: 16px 0 0; }
+  @media (max-width: 380px) {
+    .qr-step-h { font-size: 19px; }
+    .qr-li p { font-size: 15px; }
+    .qr-lv b { font-size: 11px; }
+  }
+</style>
 </head>
 <body>
+<!-- ===== v1.33 : 🎓 수강생 전용 디지털 복습 교재 (?qr=1 로 진입) ===== -->
+<div id="qrReview" class="qr-rev" role="dialog" aria-label="디지털 복습 교재">
+  <div class="qr-rev-inner">
+    <div class="qr-rev-top">
+      <span class="qr-rev-badge">⛳ 파크골프 AI 프로 · 복습 교재</span>
+      <button id="qrRevTopBtn" onclick="qrxExitToApp()">전체 앱 보기 ›</button>
+    </div>
+    <div class="qr-rev-hero" id="qrRevHero"></div>
+    <div id="qrRevBody"></div>
+    <button class="qr-rev-appbtn" id="qrRevAppBtn" onclick="qrxExitToApp()">📱 전체 비밀병기 앱(조편성·공략·성적)으로 이동</button>
+    <button class="qr-rev-share" id="qrRevShareBtn" onclick="qrxShareLink()">🔗 이 복습 교재 링크를 단톡방에 공유</button>
+    <p class="qr-rev-foot">⛳ 파크골프 AI 프로 · 오늘 배운 것은 집에서 3분이면 충분합니다.</p>
+  </div>
+</div>
+
 
 <div class="header">
   <!-- Decorative Park Golf Club, Ball & Flag SVG -->
@@ -1823,7 +1907,7 @@
   </svg>
   <div class="header-top">
     <div class="title" id="headerTitle">⛳ 파크골프 경기위원장 조편성</div>
-    <span class="badge-ver">v1.32</span>
+    <span class="badge-ver">v1.33</span>
   </div>
   <div class="sub-status" id="headerStatus">참석 0명 · 선택 홀 0개 · 직전 이력 없음</div>
 </div>
@@ -2107,7 +2191,7 @@
     <div class="card" id="aiRxCard" style="display:none;">
       <div class="card-title">
         <span>📊 AI 라운드 진단 · 1분 처방</span>
-        <span class="sch-ver">v1.32</span>
+        <span class="sch-ver">v1.33</span>
       </div>
       <p class="hint">집계가 끝나면 참가자마다 <b>어디서 타수를 잃었는지</b> 진단하고, 🎓 AI 학교에서 <b>오늘의 원포인트 레슨 1개</b>를 처방합니다. 진단서는 카톡으로 바로 보낼 수 있습니다.</p>
       <div id="aiRxList"></div>
@@ -2268,7 +2352,7 @@
     <div class="card sch-head">
       <div class="card-title">
         <span>🎓 파크골프 AI 학교</span>
-        <span class="sch-ver">v1.32</span>
+        <span class="sch-ver">v1.33</span>
       </div>
       <p class="sch-lead">예습 → 실전 → 성적표 처방까지 한 줄로 이어집니다. 라운드 전 3분만 투자하세요.</p>
       <div class="sch-flow">
@@ -2276,6 +2360,23 @@
         <div>② 실전 공략</div>
         <div>③ 성적표 처방</div>
       </div>
+    </div>
+    <!-- v1.33 : 🏫 QR 디지털 복습 교재 (강사·아카데미 운영자용) -->
+    <div class="card" id="qrKitCard" style="border:2px solid #bbf7d0; background:linear-gradient(180deg,#f7fdf9,#ffffff);">
+      <div class="card-title">
+        <span>🏫 QR 디지털 복습 교재 만들기</span>
+        <span class="qrk-badge">v1.33 · 강사용</span>
+      </div>
+      <p class="hint" style="margin:0 0 9px;">수업 끝에 <b>QR 한 장</b>만 나눠 주세요. 수강생이 폰 카메라로 비추면 <b>오늘 배운 레슨 · 구장 예습 · 성우 낭독 · OX 퀴즈</b>가 바로 열립니다. 앱 설치도, 회원가입도 필요 없습니다.</p>
+      <label class="field-label" for="qrOrg">① 강좌·기관명</label>
+      <input type="text" id="qrOrg" maxlength="60" placeholder="예: 영등포 시니어 파크골프 아카데미 1기" oninput="qrKitBuildSoon()">
+      <label class="field-label" for="qrCourse" style="margin-top:9px;">② 오늘의 복습 구장</label>
+      <select id="qrCourse" onchange="qrKitBuildSoon()"></select>
+      <label class="field-label" style="margin-top:9px;">③ 오늘의 핵심 레슨</label>
+      <div class="qr-lvrow" id="qrLvRow"></div>
+      <label class="field-label" for="qrNote" style="margin-top:9px;">④ 강사 한마디 (선택)</label>
+      <input type="text" id="qrNote" maxlength="90" placeholder="예: 오늘은 홀컵 앞에서 멈추는 것만 기억하세요." oninput="qrKitBuildSoon()">
+      <div id="qrKitOut"></div>
     </div>
 
     <div class="card">
@@ -11622,6 +11723,983 @@ function confirmAppExit() {
       e.returnValue = "";
     }
   });
+})();
+
+/* ============================================================
+   순수 내장 QR 코드 생성기 (외부 CDN·API 없음, ES5)
+   바이트 모드 전용. 레벨 L/M/Q/H, 버전 1~40 자동 선택.
+   반환: { size, modules[y][x] (true=검정), version, ecl, mask }
+   ============================================================ */
+var QRCodeGen = (function () {
+  "use strict";
+
+  /* 레벨별 형식 정보 값 : L=1, M=0, Q=3, H=2 */
+  var ECL_FMT = { L: 1, M: 0, Q: 3, H: 2 };
+  var ECL_ORDER = ["L", "M", "Q", "H"];
+
+  /* (ISO/IEC 18004 표 9) 블록당 오류정정 코드워드 수 — [레벨][버전 1~40] */
+  var ECC_PER_BLOCK = {
+    L: [7, 10, 15, 20, 26, 18, 20, 24, 30, 18, 20, 24, 26, 30, 22, 24, 28, 30, 28, 28, 28, 28, 30, 30, 26, 28, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30],
+    M: [10, 16, 26, 18, 24, 16, 18, 22, 22, 26, 30, 22, 22, 24, 24, 28, 28, 26, 26, 26, 26, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28],
+    Q: [13, 22, 18, 26, 18, 24, 18, 22, 20, 24, 28, 26, 24, 20, 30, 24, 28, 28, 26, 30, 28, 30, 30, 30, 30, 28, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30],
+    H: [17, 28, 22, 16, 22, 28, 26, 26, 24, 28, 24, 28, 22, 24, 24, 30, 28, 28, 26, 28, 30, 24, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30]
+  };
+  /* 블록 수 — [레벨][버전 1~40] */
+  var NUM_BLOCKS = {
+    L: [1, 1, 1, 1, 1, 2, 2, 2, 2, 4, 4, 4, 4, 4, 6, 6, 6, 6, 7, 8, 8, 9, 9, 10, 12, 12, 12, 13, 14, 15, 16, 17, 18, 19, 19, 20, 21, 22, 24, 25],
+    M: [1, 1, 1, 2, 2, 4, 4, 4, 5, 5, 5, 8, 9, 9, 10, 10, 11, 13, 14, 16, 17, 17, 18, 20, 21, 23, 25, 26, 28, 29, 31, 33, 35, 37, 38, 40, 43, 45, 47, 49],
+    Q: [1, 1, 2, 2, 4, 4, 6, 6, 8, 8, 8, 10, 12, 16, 12, 17, 16, 18, 21, 20, 23, 23, 25, 27, 29, 34, 34, 35, 38, 40, 43, 45, 48, 51, 53, 56, 59, 62, 65, 68],
+    H: [1, 1, 2, 4, 4, 4, 5, 6, 8, 8, 11, 11, 16, 16, 18, 16, 19, 21, 25, 25, 25, 34, 30, 32, 35, 37, 40, 42, 45, 48, 51, 54, 57, 60, 63, 66, 70, 74, 77, 81]
+  };
+
+  /* ---------- GF(256) ---------- */
+  function gfMul(x, y) {
+    var z = 0;
+    for (var i = 7; i >= 0; i--) {
+      z = (z << 1) ^ ((z >>> 7) * 0x11D);
+      z ^= ((y >>> i) & 1) * x;
+    }
+    return z & 0xFF;
+  }
+  function rsDivisor(degree) {
+    var result = [];
+    for (var i = 0; i < degree - 1; i++) result.push(0);
+    result.push(1);
+    var root = 1;
+    for (var k = 0; k < degree; k++) {
+      for (var j = 0; j < result.length; j++) {
+        result[j] = gfMul(result[j], root);
+        if (j + 1 < result.length) result[j] ^= result[j + 1];
+      }
+      root = gfMul(root, 0x02);
+    }
+    return result;
+  }
+  function rsRemainder(data, divisor) {
+    var result = [];
+    var i;
+    for (i = 0; i < divisor.length; i++) result.push(0);
+    for (i = 0; i < data.length; i++) {
+      var factor = data[i] ^ result.shift();
+      result.push(0);
+      for (var j = 0; j < divisor.length; j++) result[j] ^= gfMul(divisor[j], factor);
+    }
+    return result;
+  }
+
+  /* ---------- 규격 계산 ---------- */
+  function rawDataModules(ver) {
+    if (ver < 1 || ver > 40) return 0;
+    var result = (16 * ver + 128) * ver + 64;
+    if (ver >= 2) {
+      var numAlign = Math.floor(ver / 7) + 2;
+      result -= (25 * numAlign - 10) * numAlign - 55;
+      if (ver >= 7) result -= 36;
+    }
+    return result;
+  }
+  function rawCodewords(ver) { return Math.floor(rawDataModules(ver) / 8); }
+  function dataCodewords(ver, ecl) {
+    return rawCodewords(ver) - ECC_PER_BLOCK[ecl][ver - 1] * NUM_BLOCKS[ecl][ver - 1];
+  }
+  function charCountBits(ver) { return ver <= 9 ? 8 : 16; }
+
+  function alignPositions(ver) {
+    if (ver === 1) return [];
+    var numAlign = Math.floor(ver / 7) + 2;
+    var step = (ver === 32) ? 26 : Math.floor((ver * 4 + numAlign * 2 + 1) / (numAlign * 2 - 2)) * 2;
+    var size = ver * 4 + 17;
+    var result = [];
+    for (var i = 0; i < numAlign; i++) result.push(0);
+    result[0] = 6;
+    for (var j = numAlign - 1, pos = size - 7; j >= 1; j--, pos -= step) result[j] = pos;
+    return result;
+  }
+
+  /* ---------- UTF-8 바이트화 ---------- */
+  function utf8Bytes(str) {
+    var out = [];
+    for (var i = 0; i < str.length; i++) {
+      var c = str.charCodeAt(i);
+      if (c < 0x80) out.push(c);
+      else if (c < 0x800) {
+        out.push(0xC0 | (c >>> 6), 0x80 | (c & 0x3F));
+      } else if (c >= 0xD800 && c <= 0xDBFF && i + 1 < str.length) {
+        var c2 = str.charCodeAt(i + 1);
+        if (c2 >= 0xDC00 && c2 <= 0xDFFF) {
+          var cp = 0x10000 + ((c - 0xD800) << 10) + (c2 - 0xDC00);
+          out.push(0xF0 | (cp >>> 18), 0x80 | ((cp >>> 12) & 0x3F), 0x80 | ((cp >>> 6) & 0x3F), 0x80 | (cp & 0x3F));
+          i++;
+        } else out.push(0xEF, 0xBF, 0xBD);
+      } else if (c >= 0xD800 && c <= 0xDFFF) out.push(0xEF, 0xBF, 0xBD);
+      else out.push(0xE0 | (c >>> 12), 0x80 | ((c >>> 6) & 0x3F), 0x80 | (c & 0x3F));
+    }
+    return out;
+  }
+
+  /* ---------- 버전 선택 ---------- */
+  function pickVersion(byteLen, ecl) {
+    for (var v = 1; v <= 40; v++) {
+      var need = 4 + charCountBits(v) + byteLen * 8;
+      if (need <= dataCodewords(v, ecl) * 8) return v;
+    }
+    return -1;
+  }
+
+  /* ---------- 데이터 코드워드 ---------- */
+  function buildDataCodewords(bytes, ver, ecl) {
+    var bits = [];
+    function push(val, len) {
+      for (var i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1);
+    }
+    push(0x4, 4);                       /* 바이트 모드 */
+    push(bytes.length, charCountBits(ver));
+    for (var i = 0; i < bytes.length; i++) push(bytes[i], 8);
+    var cap = dataCodewords(ver, ecl) * 8;
+    push(0, Math.min(4, cap - bits.length));
+    while (bits.length % 8 !== 0) bits.push(0);
+    var codewords = [];
+    for (var b = 0; b < bits.length; b += 8) {
+      var v = 0;
+      for (var k = 0; k < 8; k++) v = (v << 1) | bits[b + k];
+      codewords.push(v);
+    }
+    var pad = [0xEC, 0x11];
+    for (var p = 0; codewords.length < cap / 8; p++) codewords.push(pad[p % 2]);
+    return codewords;
+  }
+
+  /* ---------- 오류정정 + 인터리브 ---------- */
+  function addEcc(data, ver, ecl) {
+    var numBlocks = NUM_BLOCKS[ecl][ver - 1];
+    var eccLen = ECC_PER_BLOCK[ecl][ver - 1];
+    var rawCw = rawCodewords(ver);
+    var numShort = numBlocks - rawCw % numBlocks;
+    var shortBlockLen = Math.floor(rawCw / numBlocks);
+    var shortDataLen = shortBlockLen - eccLen;
+    var divisor = rsDivisor(eccLen);
+    var blocks = [];
+    var k = 0, i, j;
+    for (i = 0; i < numBlocks; i++) {
+      var datLen = shortDataLen + (i < numShort ? 0 : 1);
+      var dat = data.slice(k, k + datLen);
+      k += datLen;
+      var ecc = rsRemainder(dat, divisor);
+      blocks.push({ data: dat, ecc: ecc });
+    }
+    var out = [];
+    for (i = 0; i <= shortDataLen; i++) {
+      for (j = 0; j < blocks.length; j++) {
+        if (i < blocks[j].data.length) out.push(blocks[j].data[i]);
+      }
+    }
+    for (i = 0; i < eccLen; i++) {
+      for (j = 0; j < blocks.length; j++) out.push(blocks[j].ecc[i]);
+    }
+    return out;
+  }
+
+  /* ---------- 모듈 배치 ---------- */
+  function getBit(x, i) { return ((x >>> i) & 1) !== 0; }
+
+  function Matrix(ver, ecl) {
+    this.ver = ver;
+    this.ecl = ecl;
+    this.size = ver * 4 + 17;
+    this.modules = [];
+    this.fn = [];
+    for (var y = 0; y < this.size; y++) {
+      var row = [], frow = [];
+      for (var x = 0; x < this.size; x++) { row.push(false); frow.push(false); }
+      this.modules.push(row);
+      this.fn.push(frow);
+    }
+  }
+  Matrix.prototype.setFn = function (x, y, dark) {
+    if (x < 0 || y < 0 || x >= this.size || y >= this.size) return;
+    this.modules[y][x] = !!dark;
+    this.fn[y][x] = true;
+  };
+  Matrix.prototype.finder = function (x, y) {
+    for (var dy = -4; dy <= 4; dy++) {
+      for (var dx = -4; dx <= 4; dx++) {
+        var dist = Math.max(Math.abs(dx), Math.abs(dy));
+        this.setFn(x + dx, y + dy, dist !== 2 && dist !== 4);
+      }
+    }
+  };
+  Matrix.prototype.alignPat = function (x, y) {
+    for (var dy = -2; dy <= 2; dy++) {
+      for (var dx = -2; dx <= 2; dx++) {
+        this.setFn(x + dx, y + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1);
+      }
+    }
+  };
+  Matrix.prototype.formatBits = function (mask) {
+    var data = (ECL_FMT[this.ecl] << 3) | mask;
+    var rem = data;
+    for (var i = 0; i < 10; i++) rem = (rem << 1) ^ ((rem >>> 9) * 0x537);
+    var bits = ((data << 10) | rem) ^ 0x5412;
+    var s = this.size, k;
+    for (k = 0; k <= 5; k++) this.setFn(8, k, getBit(bits, k));
+    this.setFn(8, 7, getBit(bits, 6));
+    this.setFn(8, 8, getBit(bits, 7));
+    this.setFn(7, 8, getBit(bits, 8));
+    for (k = 9; k < 15; k++) this.setFn(14 - k, 8, getBit(bits, k));
+    for (k = 0; k < 8; k++) this.setFn(s - 1 - k, 8, getBit(bits, k));
+    for (k = 8; k < 15; k++) this.setFn(8, s - 15 + k, getBit(bits, k));
+    this.setFn(8, s - 8, true);
+  };
+  Matrix.prototype.versionBits = function () {
+    var ver = this.ver;
+    if (ver < 7) return;
+    var rem = ver;
+    for (var i = 0; i < 12; i++) rem = (rem << 1) ^ ((rem >>> 11) * 0x1F25);
+    var bits = (ver << 12) | rem;
+    for (var b = 0; b < 18; b++) {
+      var bit = getBit(bits, b);
+      var a = this.size - 11 + b % 3;
+      var c = Math.floor(b / 3);
+      this.setFn(a, c, bit);
+      this.setFn(c, a, bit);
+    }
+  };
+  Matrix.prototype.drawFunctions = function () {
+    var i, j, s = this.size;
+    for (i = 0; i < s; i++) {
+      this.setFn(6, i, i % 2 === 0);
+      this.setFn(i, 6, i % 2 === 0);
+    }
+    this.finder(3, 3);
+    this.finder(s - 4, 3);
+    this.finder(3, s - 4);
+    var pos = alignPositions(this.ver);
+    var n = pos.length;
+    for (i = 0; i < n; i++) {
+      for (j = 0; j < n; j++) {
+        if ((i === 0 && j === 0) || (i === 0 && j === n - 1) || (i === n - 1 && j === 0)) continue;
+        this.alignPat(pos[i], pos[j]);
+      }
+    }
+    this.formatBits(0);
+    this.versionBits();
+  };
+  Matrix.prototype.drawCodewords = function (data) {
+    var i = 0, s = this.size;
+    for (var right = s - 1; right >= 1; right -= 2) {
+      if (right === 6) right = 5;
+      for (var vert = 0; vert < s; vert++) {
+        for (var j = 0; j < 2; j++) {
+          var x = right - j;
+          var upward = ((right + 1) & 2) === 0;
+          var y = upward ? s - 1 - vert : vert;
+          if (!this.fn[y][x] && i < data.length * 8) {
+            this.modules[y][x] = getBit(data[i >>> 3], 7 - (i & 7));
+            i++;
+          }
+        }
+      }
+    }
+  };
+  Matrix.prototype.applyMask = function (mask) {
+    for (var y = 0; y < this.size; y++) {
+      for (var x = 0; x < this.size; x++) {
+        var inv = false;
+        switch (mask) {
+          case 0: inv = (x + y) % 2 === 0; break;
+          case 1: inv = y % 2 === 0; break;
+          case 2: inv = x % 3 === 0; break;
+          case 3: inv = (x + y) % 3 === 0; break;
+          case 4: inv = (Math.floor(y / 2) + Math.floor(x / 3)) % 2 === 0; break;
+          case 5: inv = (x * y) % 2 + (x * y) % 3 === 0; break;
+          case 6: inv = ((x * y) % 2 + (x * y) % 3) % 2 === 0; break;
+          case 7: inv = (((x + y) % 2) + ((x * y) % 3)) % 2 === 0; break;
+        }
+        if (inv && !this.fn[y][x]) this.modules[y][x] = !this.modules[y][x];
+      }
+    }
+  };
+  /* 마스크 점수(페널티) — 낮을수록 좋음 */
+  Matrix.prototype.penalty = function () {
+    var s = this.size, score = 0, x, y, i;
+    var mods = this.modules;
+    function runs(get) {
+      var total = 0;
+      for (var a = 0; a < s; a++) {
+        var runColor = false, runLen = 0;
+        for (var b = 0; b < s; b++) {
+          var c = get(a, b);
+          if (b > 0 && c === runColor) {
+            runLen++;
+            if (runLen === 5) total += 3;
+            else if (runLen > 5) total++;
+          } else { runColor = c; runLen = 1; }
+        }
+      }
+      return total;
+    }
+    score += runs(function (a, b) { return mods[a][b]; });
+    score += runs(function (a, b) { return mods[b][a]; });
+    for (y = 0; y < s - 1; y++) {
+      for (x = 0; x < s - 1; x++) {
+        var c0 = mods[y][x];
+        if (c0 === mods[y][x + 1] && c0 === mods[y + 1][x] && c0 === mods[y + 1][x + 1]) score += 3;
+      }
+    }
+    var pat1 = [true, false, true, true, true, false, true, false, false, false, false];
+    var pat2 = [false, false, false, false, true, false, true, true, true, false, true];
+    function finderLike(get) {
+      var total = 0;
+      for (var a = 0; a < s; a++) {
+        for (var b = 0; b <= s - 11; b++) {
+          var ok1 = true, ok2 = true;
+          for (i = 0; i < 11; i++) {
+            var v = get(a, b + i);
+            if (v !== pat1[i]) ok1 = false;
+            if (v !== pat2[i]) ok2 = false;
+            if (!ok1 && !ok2) break;
+          }
+          if (ok1) total += 40;
+          if (ok2) total += 40;
+        }
+      }
+      return total;
+    }
+    score += finderLike(function (a, b) { return mods[a][b]; });
+    score += finderLike(function (a, b) { return mods[b][a]; });
+    var dark = 0;
+    for (y = 0; y < s; y++) for (x = 0; x < s; x++) if (mods[y][x]) dark++;
+    var total2 = s * s;
+    var k = Math.ceil(Math.abs(dark * 20 - total2 * 10) / total2) - 1;
+    score += Math.max(0, k) * 10;
+    return score;
+  };
+
+  /* ---------- 공개 API ---------- */
+  function encode(text, eclName, forceVer, forceMask) {
+    var ecl = ECL_FMT[eclName] == null ? "M" : eclName;
+    var bytes = utf8Bytes(String(text));
+    var ver = forceVer || pickVersion(bytes.length, ecl);
+    if (ver < 0) return null;                    /* 너무 김 */
+    var dataCw = buildDataCodewords(bytes, ver, ecl);
+    var allCw = addEcc(dataCw, ver, ecl);
+    var best = null, bestScore = Infinity;
+    for (var mask = 0; mask < 8; mask++) {
+      if (forceMask != null && mask !== forceMask) continue;
+      var m = new Matrix(ver, ecl);
+      m.drawFunctions();
+      m.drawCodewords(allCw);
+      m.applyMask(mask);
+      m.formatBits(mask);
+      var sc = m.penalty();
+      if (sc < bestScore) { bestScore = sc; best = m; best.mask = mask; }
+    }
+    return { size: best.size, modules: best.modules, version: ver, ecl: ecl, mask: best.mask, bytes: bytes.length };
+  }
+
+  /* 이미 만든 행렬을 SVG 문자열로 (고대비, 여백 4모듈) */
+  function toSvg(text, eclName) {
+    var qr = encode(text, eclName || "M");
+    return svgFrom(qr);
+  }
+  function svgFrom(qr) {
+    if (!qr) return "";
+    var quiet = 4, dim = qr.size + quiet * 2, d = [];
+    for (var y = 0; y < qr.size; y++) {
+      for (var x = 0; x < qr.size; x++) {
+        if (qr.modules[y][x]) d.push("M" + (x + quiet) + " " + (y + quiet) + "h1v1h-1z");
+      }
+    }
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + dim + " " + dim + '" shape-rendering="crispEdges" role="img" aria-label="복습 교재 QR 코드">' +
+      '<rect width="' + dim + '" height="' + dim + '" fill="#ffffff"/>' +
+      '<path d="' + d.join("") + '" fill="#000000"/></svg>';
+  }
+
+  return { encode: encode, toSvg: toSvg, svgFrom: svgFrom, utf8Bytes: utf8Bytes, pickVersion: pickVersion };
+})();
+if (typeof module !== "undefined" && module.exports) { module.exports = QRCodeGen; }
+
+/* ================= v1.33 : QR 디지털 복습 교재 시작 ================= */
+
+/* ============================================================
+   v1.33 : 🏫 QR 디지털 복습 교재 (B2B2C)
+   - 강사·아카데미 운영자용 QR 생성기 (AI 학교 탭)
+   - 수강생용 ?qr=1 복습 교재 전용 화면
+   ============================================================ */
+var QRX_BASE = "https://nesaranggh.github.io/github.io/v124-k7f9m2.html";
+var QRX_LS_ORG = "parkgolf_qr_org_v133";
+var QRX_LS_LV = "parkgolf_qr_lv_v133";
+
+var QRX_TRACKS = {
+  basic: {
+    k: "basic", n: "기초 5요소", em: "🌱", short: "기초",
+    sub: "그립 → 정렬 → 자세 → 시선 → 리듬",
+    line: "다섯 가지만 순서대로. 오늘은 이 다섯이 전부입니다.",
+    items: [
+      { ic: "✊", t: "1. 그립 — 왼손이 위, 오른손이 아래", b: "왼손 손바닥으로 그립 위쪽을 감싸고 오른손은 아래에서 덮습니다. 힘은 3할만. 손가락이 하얗게 되면 공은 오른쪽으로 갑니다." },
+      { ic: "📐", t: "2. 정렬 — 어깨선을 목표와 나란히", b: "발끝보다 어깨선이 먼저입니다. 티에 서서 목표를 한 번 보고, 발은 그 선에 맞춰 나중에 붙입니다." },
+      { ic: "🧍", t: "3. 자세 — 무릎은 살짝, 체중은 발 가운데", b: "허리를 숙여 엉덩이를 뒤로 뺍니다. 무릎을 많이 굽히면 공과 멀어져 토핑이 나고, 허리를 펴면 뒤땅이 납니다." },
+      { ic: "👀", t: "4. 시선 — 공의 뒤쪽 한 점만", b: "공 전체를 보지 말고 공 뒤쪽 3센티미터 한 점을 봅니다. 눈이 먼저 움직이면 클럽페이스가 같이 돌아갑니다." },
+      { ic: "🥁", t: "5. 리듬 — 하나, 둘, 셋에 보냅니다", b: "백스윙 2초, 잠깐 멈춤, 팔로스루 1초. 급하게 서두른 샷은 같은 힘으로도 10미터가 짧습니다." }
+    ],
+    drill: "3미터 앞에 티를 꽂고 그 위에 공을 얹어 정타만 10번. 공이 티 위에 그대로 있으면 오늘은 성공입니다.",
+    quiz: [
+      { q: "그립은 손에 힘을 꽉 주고 쥘수록 공이 똑바로 간다.", a: false, w: "손에 힘이 들어가면 손목이 돌아가 공이 오른쪽으로 휩니다. 힘은 3할, 손가락은 가볍게." },
+      { q: "티샷 전에는 발보다 어깨선을 목표에 맞추는 것이 먼저다.", a: true, w: "어깨가 틀어지면 발을 아무리 맞춰도 공은 목표로 가지 않습니다. 어깨선 먼저, 발은 나중입니다." },
+      { q: "퍼트할 때 공 전체를 보며 머리를 같이 움직여도 방향은 그대로다.", a: false, w: "머리가 움직이면 스윙 궤도가 흔들려 방향이 틀어집니다. 공 뒤쪽 한 점을 끝까지 봅니다." }
+    ]
+  },
+  power: {
+    k: "power", n: "정타·비거리 4단계", em: "🏌️", short: "정타",
+    sub: "① 어깨 회전 ② 백스윙 3단 ③ 머리·하체 고정 ④ 팔로스루",
+    line: "힘을 더 쓰는 4단계가 아니라, 잃어버린 비거리를 되찾는 4단계입니다.",
+    items: [
+      { ic: "🔄", t: "1단계 — 손이 아니라 어깨로 시작", b: "백스윙은 왼쪽 어깨가 턱 아래로 들어가는 것으로 시작합니다. 손으로 클럽을 들어 올리면 정타가 깨집니다." },
+      { ic: "3️⃣", t: "2단계 — 백스윙 크기 세 가지만", b: "10미터·20미터·30미터, 세 크기만 몸에 익힙니다. 파크골프 거리는 클럽이 아니라 백스윙 크기로 조절합니다." },
+      { ic: "🗿", t: "3단계 — 머리와 하체는 벽처럼", b: "머리가 움직이면 공은 3~4미터 짧아지고 옆으로 갑니다. 오른발 안쪽에 체중을 남기고 견디는 느낌으로 칩니다." },
+      { ic: "➡️", t: "4단계 — 팔로스루로 방향을 보낸다", b: "공을 친 뒤에도 손은 목표 쪽으로 20센티미터 더 갑니다. 치고 바로 멈추면 공이 오른쪽으로 밀립니다." }
+    ],
+    drill: "같은 홀에서 백스윙 10·20·30미터를 각 3번씩. 공이 떨어진 자리를 발로 표시해 두면 내 거리가 눈에 보입니다.",
+    quiz: [
+      { q: "비거리를 늘리려면 손목 힘을 써서 세게 치는 것이 좋다.", a: false, w: "손목을 쓰면 방향이 흔들리고 정타율이 떨어집니다. 비거리는 어깨 회전과 팔로스루에서 나옵니다." },
+      { q: "파크골프에서 거리 조절은 클럽을 바꾸는 대신 백스윙 크기로 한다.", a: true, w: "10·20·30미터 세 가지 백스윙 크기만 익히면 어떤 홀도 두세 번에 나눠 칠 수 있습니다." },
+      { q: "공을 친 뒤 팔을 바로 멈추면 방향이 더 정확해진다.", a: false, w: "치고 멈추면 클럽페이스가 돌아 공이 오른쪽으로 밀립니다. 목표 쪽으로 20센티미터 더 보내야 합니다." }
+    ]
+  },
+  putt: {
+    k: "putt", n: "퍼팅·경사 3원칙", em: "⛳", short: "퍼팅",
+    sub: "① 홀컵 아래에서 올려 치기 ② 오르막 20% 세게 · 내리막 20% 약하게 ③ 넘기지 말고 30센티미터 앞에서 멈추기",
+    line: "3퍼트 하나를 줄이면 27홀에서 다섯 타가 줄어듭니다. 오늘은 퍼트만 봅니다.",
+    items: [
+      { ic: "⬆️", t: "원칙 1 — 홀컵 아래에서 올려 친다", b: "핀을 넘겨 내리막 퍼트로 남기면 그 순간 3퍼트가 시작됩니다. 그린에 오르면 먼저 걸어 올라가 경사를 눈으로 확인하세요." },
+      { ic: "2️⃣", t: "원칙 2 — 오르막 20% 더, 내리막 20% 덜", b: "오르막은 홀컵 50센티미터 위를 겨냥해 조금 세게, 내리막은 홀컵 30센티미터 뒤를 목표로 약하게. 같은 거리도 세기가 다릅니다." },
+      { ic: "🛑", t: "원칙 3 — 넘기지 말고 30센티미터 앞에서 멈춘다", b: "시니어 라운딩의 3퍼트 절반은 넘겨서 나옵니다. '넣는다'보다 '앞에서 멈춘다'를 목표로 칩니다." }
+    ],
+    drill: "같은 10미터에서 오르막 3번, 내리막 3번을 번갈아 칩니다. 홀컵을 넘긴 공은 세지 않고 다시 칩니다.",
+    quiz: [
+      { q: "퍼트는 홀컵을 조금 지나치게 치는 것이 언제나 좋다.", a: false, w: "포대형 그린에서는 넘긴 공이 뒤로 1.5미터 흘러내려 3퍼트가 됩니다. 홀컵 30센티미터 앞에서 멈추는 것이 목표입니다." },
+      { q: "같은 10미터라도 오르막과 내리막은 치는 세기가 달라야 한다.", a: true, w: "오르막은 20% 더 세게, 내리막은 20% 약하게. 경사를 읽는 것만큼 세기 조절이 중요합니다." },
+      { q: "내리막 퍼트는 홀컵 뒤쪽을 목표로 살짝 치는 것이 안전하다.", a: true, w: "내리막은 홀컵 30센티미터 뒤를 겨냥해 약하게. 세게 치면 공이 그린 밖으로 흘러갑니다." }
+    ]
+  }
+};
+var QRX_ORDER = ["basic", "power", "putt"];
+
+var qrxLv = "basic";
+var qrxCurP = null;
+var qrxPreviewOn = false;
+var qrxKitTimer = null;
+var qrxQuiz = { i: 0, score: 0, picked: null };
+var qrxSpeakOn = false;
+
+function qrxEl(id) { return document.getElementById(id); }
+function qrxVal(id) { var el = qrxEl(id); return el ? String(el.value == null ? "" : el.value) : ""; }
+
+/* ---------- 구장 목록 (명품 4곳 먼저) ---------- */
+function qrxCourseList() {
+  var list = (STRATEGY_DB.courses || []).slice();
+  list.sort(function (a, b) {
+    var pa = a.pick ? 0 : 1, pb = b.pick ? 0 : 1;
+    if (pa !== pb) return pa - pb;
+    var ha = (a.holes || []).length, hb = (b.holes || []).length;
+    if (ha !== hb) return hb - ha;
+    return String(a.name).length - String(b.name).length;
+  });
+  return list;
+}
+function qrxCourseName(c) {
+  if (!c) return "";
+  return String(c.name).replace(/ 파크골프장| 파크골프/g, "");
+}
+
+/* ---------- 링크 만들기 / 읽기 ---------- */
+function qrxParams() {
+  var org = qrxVal("qrOrg").replace(/\s+/g, " ").trim() || "파크골프 아카데미";
+  var slug = qrxVal("qrCourse") || "yangpyeongnuri";
+  var lv = QRX_TRACKS[qrxLv] ? qrxLv : "basic";
+  var note = qrxVal("qrNote").replace(/\s+/g, " ").trim();
+  if (note.length > 90) note = note.slice(0, 90);
+  return { org: org, course: slug, lv: lv, note: note };
+}
+function qrxLink(p) {
+  return QRX_BASE + "?qr=1&org=" + encodeURIComponent(p.org) + "&course=" + encodeURIComponent(p.course) + "&lv=" + encodeURIComponent(p.lv) + (p.note ? "&note=" + encodeURIComponent(p.note) : "");
+}
+function qrxUrlParams() {
+  var q = String(location.search || "").replace(/^\?/, "");
+  var out = {};
+  if (!q) return out;
+  q.split("&").forEach(function (kv) {
+    if (!kv) return;
+    var i = kv.indexOf("=");
+    var k = i < 0 ? kv : kv.slice(0, i);
+    var v = i < 0 ? "" : kv.slice(i + 1);
+    try { v = decodeURIComponent(v.replace(/\+/g, " ")); } catch (e) { v = v; }
+    out[k] = v;
+  });
+  return out;
+}
+
+/* ---------- 강사용 화면 ---------- */
+function qrKitFillCourses() {
+  var el = qrxEl("qrCourse");
+  if (!el || el.dataset.built === "1") return;
+  var html = qrxCourseList().map(function (c) {
+    return '<option value="' + factEsc(c.slug) + '">' + factEsc(qrxCourseName(c)) + (c.pick ? " ★" : "") + "</option>";
+  }).join("");
+  el.innerHTML = html;
+  el.dataset.built = "1";
+  var saved = "";
+  try { saved = localStorage.getItem("parkgolf_qr_course_v133") || ""; } catch (e) {}
+  var want = saved && strategyBySlug(saved) ? saved : "hayang-mulbit";
+  if (strategyBySlug(want)) el.value = want;
+}
+function qrKitPaintsLv() {
+  var box = qrxEl("qrLvRow");
+  if (!box) return;
+  box.innerHTML = QRX_ORDER.map(function (k) {
+    var t = QRX_TRACKS[k];
+    return '<button type="button" class="qr-lv' + (k === qrxLv ? " on" : "") + '" data-lv="' + k + '" onclick="qrKitSetLv(this.dataset.lv)">' +
+      '<span class="qr-lv-em">' + t.em + "</span><b>" + factEsc(t.n) + "</b></button>";
+  }).join("");
+}
+function qrKitSetLv(k) {
+  if (!QRX_TRACKS[k]) return;
+  qrxLv = k;
+  try { localStorage.setItem(QRX_LS_LV, k); } catch (e) {}
+  qrKitPaintsLv();
+  qrKitBuild();
+}
+function qrKitRender(p, qr, url) {
+  var out = qrxEl("qrKitOut");
+  if (!out) return;
+  var t = QRX_TRACKS[p.lv];
+  var c = strategyBySlug(p.course);
+  var svg = qr ? QRCodeGen.svgFrom(qr) : "";
+  out.innerHTML =
+    '<div class="qr-prev">' +
+      '<div class="qr-prev-t">📱 수강생이 보게 될 복습 교재</div>' +
+      '<div class="qr-qrbox">' + (svg || '<p class="hint" style="margin:0;">QR을 만들 수 없습니다. 강사 한마디를 조금 줄여 주세요.</p>') + "</div>" +
+      '<div class="qr-chips">' +
+        '<span class="qr-chip">🏞️ ' + factEsc(c ? qrxCourseName(c) : p.course) + "</span>" +
+        '<span class="qr-chip">🎓 ' + factEsc(t.n) + "</span>" +
+        (p.note ? '<span class="qr-chip note">💬 ' + factEsc(p.note) + "</span>" : "") +
+      "</div>" +
+      '<p class="qr-note">휴대폰 카메라로 QR을 비추면 오늘 배운 레슨과 성우 낭독 코스 공략이 바로 열립니다.</p>' +
+      '<div class="qr-linkbox" id="qrLinkBox">' + factEsc(url) + "</div>" +
+      '<div class="qr-btns">' +
+        '<button class="btn btn-primary" style="min-height:46px;" onclick="qrxPreviewStudent()">👀 수강생 화면 미리보기</button>' +
+        '<button class="btn btn-soft" style="min-height:46px;" onclick="qrxSavePoster()">🖼️ 인쇄·공유용 QR 포스터 저장</button>' +
+        '<button class="btn btn-outline" style="min-height:46px;" onclick="qrxCopyLink()">🔗 복습 링크 복사</button>' +
+      "</div>" +
+      '<p class="hint" style="margin:8px 0 0;">링크 길이 ' + (qr ? qr.bytes + "바이트 · QR 버전 " + qr.version : "-") + " · 인터넷이 끊겨도 앱 안에서 그대로 열리는 내장 QR입니다.</p>" +
+    "</div>";
+}
+function qrKitBuild() {
+  var out = qrxEl("qrKitOut");
+  if (!out) return;
+  var p = qrxParams();
+  var url = qrxLink(p);
+  var qr = QRCodeGen.encode(url, "M");
+  if (!qr && p.note) {
+    /* 너무 길면 메모를 줄여 다시 */
+    p.note = p.note.slice(0, 40);
+    url = qrxLink(p);
+    qr = QRCodeGen.encode(url, "M");
+  }
+  try { localStorage.setItem(QRX_LS_ORG, p.org); } catch (e) {}
+  try { localStorage.setItem("parkgolf_qr_course_v133", p.course); } catch (e) {}
+  qrKitRender(p, qr, url);
+}
+function qrKitBuildSoon() {
+  if (qrxKitTimer) clearTimeout(qrxKitTimer);
+  qrxKitTimer = setTimeout(function () { qrxKitTimer = null; qrKitBuild(); }, 280);
+}
+function qrKitInit() {
+  var org = qrxEl("qrOrg");
+  if (org && !org.value) {
+    var saved = "";
+    try { saved = localStorage.getItem(QRX_LS_ORG) || ""; } catch (e) {}
+    org.value = saved || "영등포 시니어 파크골프 아카데미 1기";
+  }
+  try {
+    var lv = localStorage.getItem(QRX_LS_LV);
+    if (lv && QRX_TRACKS[lv]) qrxLv = lv;
+  } catch (e) {}
+  qrKitFillCourses();
+  qrKitPaintsLv();
+  if (qrxEl("qrKitOut")) qrKitBuild();
+}
+function qrxCopyLink() {
+  var p = qrxParams();
+  copyPlainText(qrxLink(p));
+}
+
+/* ---------- 수강생 복습 교재 화면 ---------- */
+function qrxPrep3(c) {
+  var out = [];
+  var hs = c.holes || [];
+  if (hs.length) {
+    var sorted = hs.slice().sort(function (a, b) { return b.m - a.m; });
+    var long = sorted[0];
+    var p3 = hs.filter(function (h) { return h.par === 3; }).sort(function (a, b) { return a.m - b.m; })[0];
+    out.push("<b>홀 배분</b> — 가장 긴 " + factEsc(long.cl) + " " + long.h + "번(" + long.m + "미터·파" + long.par + ")은 " +
+      (long.par === 5 ? "50미터씩 세 번" : "두 번에 나눠") + ", 가장 짧은 " +
+      (p3 ? factEsc(p3.cl) + " " + p3.h + "번(" + p3.m + "미터·파3)" : "파3") + "은 백스윙 3분의 1. 이 두 홀만 감을 잡으면 나머지는 같은 리듬입니다.");
+    var dogs = hs.filter(function (h) { return /도그레그/.test(String(h.t || "")); });
+    if (dogs.length) {
+      out.push("<b>꺾이는 홀</b> — " + dogs.slice(0, 3).map(function (h) { return factEsc(h.cl) + " " + h.h + "번"; }).join(" · ") +
+        ". 코너 안쪽을 넘기면 두 번째 샷이 사라집니다. 코너 앞에서 한 번 끊으세요.");
+    } else {
+      out.push("<b>첫 홀</b> — " + factEsc(hs[0].cl) + " " + hs[0].h + "번. " + factEsc(hs[0].t || hs[0].aim || ""));
+    }
+  } else {
+    (c.grades || []).slice(0, 2).forEach(function (g) {
+      out.push("<b>" + factEsc(g.n) + "</b> — " + (g.m ? g.m + "미터 · " : "") + (g.p ? "파" + g.p + " · " : "") + factEsc(g.note || "") + " (홀별 제원 미확인)");
+    });
+  }
+  if (c.cautions && c.cautions.length) out.push("<b>오늘의 주의</b> — " + factEsc(c.cautions[0]));
+  return out.slice(0, 3);
+}
+
+function qrxOpen(p, isPreview) {
+  qrxCurP = { org: p.org, course: p.course, lv: p.lv, note: p.note || "" };
+  qrxPreviewOn = !!isPreview;
+  var t = QRX_TRACKS[p.lv] || QRX_TRACKS.basic;
+  var c = strategyBySlug(p.course) || (STRATEGY_DB.courses || [])[0];
+  var hero = qrxEl("qrRevHero");
+  var body = qrxEl("qrRevBody");
+  if (!hero || !body) return;
+
+  qrxQuiz = { i: 0, score: 0, picked: null };
+  stopStrategyHoles(false);
+  qrxSpeakOn = false;
+
+  hero.innerHTML =
+    '<div class="qr-hero-badge">🎓 디지털 복습 교재</div>' +
+    '<div class="qr-hero-org">' + factEsc(p.org || "파크골프 아카데미") + "</div>" +
+    (p.note ? '<div class="qr-hero-note">💬 강사 한마디 · <b>' + factEsc(p.note) + "</b></div>" : "") +
+    '<div class="qr-hero-chips">' +
+      '<span>🏞️ ' + factEsc(c ? qrxCourseName(c) : p.course) + "</span>" +
+      "<span>" + t.em + " " + factEsc(t.n) + "</span>" +
+    "</div>" +
+    '<div class="qr-hero-sub">오늘 배운 것만 3분이면 복습됩니다. 순서대로 눌러 보세요.</div>';
+
+  var prep = qrxPrep3(c || { holes: [] });
+  var firstHole = (c && (c.holes || []).length) ? c.holes[0] : null;
+
+  body.innerHTML =
+    /* STEP 1 */
+    '<div class="qr-step">' +
+      '<div class="qr-step-no">STEP 1</div>' +
+      '<div class="qr-step-t">오늘 배운 핵심 레슨</div>' +
+      '<div class="qr-step-h">' + t.em + " " + factEsc(t.n) + "</div>" +
+      '<p class="qr-step-sub">' + factEsc(t.sub) + "</p>" +
+      '<p class="qr-step-line">' + factEsc(t.line) + "</p>" +
+      t.items.map(function (it) {
+        return '<div class="qr-li"><div class="qr-li-t">' + it.ic + " " + factEsc(it.t) + "</div><p>" + factEsc(it.b) + "</p></div>";
+      }).join("") +
+      '<div class="qr-drill"><b>오늘의 연습 3분</b><br>' + factEsc(t.drill) + "</div>" +
+    "</div>" +
+    /* STEP 2 */
+    '<div class="qr-step">' +
+      '<div class="qr-step-no">STEP 2</div>' +
+      '<div class="qr-step-t">오늘의 구장 3분 예습 &amp; 성우 낭독 듣기</div>' +
+      '<div class="qr-step-h">🏞️ ' + factEsc(c ? qrxCourseName(c) : "") + "</div>" +
+      '<p class="qr-step-sub">' + factEsc((c && (c.city || "")) || "") + ((c && c.holeCount) ? " · " + c.holeCount + "홀" : "") + ((c && c.parTotal) ? " · 파" + c.parTotal : "") + "</p>" +
+      "<ol class=\"qr-ol\">" + prep.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ol>" +
+      '<div class="qr-btns">' +
+        '<button class="btn btn-primary" id="qrSpeakBtn" style="min-height:50px;font-size:15px;" data-slug="' + factEsc(c ? c.slug : "") + '" onclick="qrxSpeak(this.dataset.slug)">🔊 성우가 읽는 코스 공략 듣기</button>' +
+        '<button class="btn btn-soft" style="min-height:48px;" ' + (firstHole ? 'data-slug="' + factEsc(c.slug) + '" data-ck="' + firstHole.c + '" data-h="' + firstHole.h + '" onclick="qrxGoHole(this.dataset.slug,this.dataset.ck,this.dataset.h)"' : 'onclick="qrxGoStrategy()"') + '>🏞️ 야디지·현장감 보기</button>' +
+        '<button class="btn btn-outline" style="min-height:46px;" data-slug="' + factEsc(c ? c.slug : "") + '" onclick="qrxGoStrategy(this.dataset.slug)">📖 전체 공략 보기</button>' +
+      "</div>" +
+      '<p class="hint" style="margin:8px 0 0;">성우 낭독은 1번 홀부터 마지막 홀까지 이어집니다. 이동 중에 들으셔도 됩니다.</p>' +
+    "</div>" +
+    /* STEP 3 */
+    '<div class="qr-step">' +
+      '<div class="qr-step-no">STEP 3</div>' +
+      '<div class="qr-step-t">오늘의 복습 OX 퀴즈 3문제</div>' +
+      '<div id="qrQuizBox"></div>' +
+    "</div>";
+
+  qrxQuizRender();
+  var rv = qrxEl("qrReview");
+  if (rv) rv.classList.add("open");
+  var top = qrxEl("qrRevTopBtn");
+  if (top) {
+    top.textContent = isPreview ? "✕ 미리보기 닫기" : "전체 앱 보기 ›";
+    top.setAttribute("onclick", isPreview ? "qrxClose()" : "qrxExitToApp()");
+  }
+  var appBtn = qrxEl("qrRevAppBtn");
+  if (appBtn) appBtn.style.display = isPreview ? "none" : "block";
+  var shareBtn = qrxEl("qrRevShareBtn");
+  if (shareBtn) shareBtn.style.display = isPreview ? "none" : "block";
+  if (rv) { try { rv.scrollTop = 0; } catch (e) {} }
+}
+
+function qrxQuizRender() {
+  var box = qrxEl("qrQuizBox");
+  if (!box) return;
+  var list = (QRX_TRACKS[qrxCurP ? qrxCurP.lv : "basic"] || QRX_TRACKS.basic).quiz;
+  if (qrxQuiz.i >= list.length) {
+    var perfect = qrxQuiz.score === list.length;
+    box.innerHTML = '<div class="qr-qdone">' + (perfect ? "🎉 3문제 만점입니다!" : "3문제 중 " + qrxQuiz.score + "문제를 맞히셨습니다.") + "</div>" +
+      '<p class="qr-step-line">틀린 문제의 해설을 한 번 더 읽으면 그 자리에서 벌타를 아낍니다.</p>' +
+      '<div class="qr-btns"><button class="btn btn-primary" onclick="qrxQuizReset()">🔁 다시 풀기</button>' +
+      '<button class="btn btn-soft" onclick="qrxGoStrategy()">📖 오늘 구장 공략 보기</button></div>';
+    return;
+  }
+  var q = list[qrxQuiz.i];
+  var html = '<div class="qr-qnum">문제 ' + (qrxQuiz.i + 1) + " / " + list.length + "</div>" +
+    '<div class="qr-qt">' + factEsc(q.q) + "</div>" +
+    '<div class="qr-ox">' +
+      '<button class="o" ' + (qrxQuiz.picked !== null ? "disabled" : "") + ' onclick="qrxQuizAnswer(true)">⭕ 맞다</button>' +
+      '<button class="x" ' + (qrxQuiz.picked !== null ? "disabled" : "") + ' onclick="qrxQuizAnswer(false)">❌ 아니다</button>' +
+    "</div>";
+  if (qrxQuiz.picked !== null) {
+    var ok = qrxQuiz.picked === q.a;
+    html += '<div class="qr-why ' + (ok ? "ok" : "no") + '">' + (ok ? "✅ 정답입니다. " : "❌ 아쉽습니다. 정답은 " + (q.a ? "⭕ 맞다" : "❌ 아니다") + ". ") + factEsc(q.w) + "</div>" +
+      '<div class="qr-btns"><button class="btn btn-primary" onclick="qrxQuizNext()">' + (qrxQuiz.i + 1 === list.length ? "결과 보기" : "다음 문제 →") + "</button></div>";
+  }
+  box.innerHTML = html;
+}
+function qrxQuizAnswer(v) {
+  if (qrxQuiz.picked !== null) return;
+  var list = (QRX_TRACKS[qrxCurP ? qrxCurP.lv : "basic"] || QRX_TRACKS.basic).quiz;
+  var q = list[qrxQuiz.i];
+  qrxQuiz.picked = v;
+  if (v === q.a) qrxQuiz.score++;
+  qrxQuizRender();
+}
+function qrxQuizNext() {
+  qrxQuiz.i++;
+  qrxQuiz.picked = null;
+  qrxQuizRender();
+}
+function qrxQuizReset() {
+  qrxQuiz = { i: 0, score: 0, picked: null };
+  qrxQuizRender();
+}
+
+/* ---------- 성우 낭독 / 앱 이동 ---------- */
+function qrxSpeak(slug) {
+  var btn = qrxEl("qrSpeakBtn");
+  if (STG_HOLE.slug && STG_HOLE.slug === slug) {
+    stopStrategyHoles(true);
+    qrxSpeakOn = false;
+    if (btn) btn.textContent = "🔊 성우가 읽는 코스 공략 듣기";
+    return;
+  }
+  playStrategyHoles(slug, true);
+  qrxSpeakOn = true;
+  if (btn) btn.textContent = "⏹ 낭독 멈추기";
+}
+function qrxClose() {
+  var rv = qrxEl("qrReview");
+  if (rv) rv.classList.remove("open");
+  qrxPreviewOn = false;
+  if (qrxSpeakOn) { try { stopStrategyHoles(false); } catch (e) {} }
+  qrxSpeakOn = false;
+}
+function qrxExitToApp() {
+  qrxClose();
+  allowAppExit = false;
+  try { pushBackGuardState(); } catch (e) {}
+  showToast("전체 앱으로 이동했습니다. 위 메뉴에서 조편성·공략·성적을 눌러 보세요.", 3200);
+  try { window.scrollTo(0, 0); } catch (e) {}
+}
+function qrxGoStrategy(slug) {
+  var p = qrxCurP || {};
+  var sl = slug || p.course;
+  qrxExitToApp();
+  setTimeout(function () { if (sl) openStrategy(sl); else switchTab("strategy"); }, 200);
+}
+function qrxGoHole(slug, ck, h) {
+  qrxExitToApp();
+  setTimeout(function () { openStrategyHole(slug, ck, parseInt(h, 10) || 1); }, 220);
+}
+function qrxPreviewStudent() {
+  var p = qrxParams();
+  qrxOpen(p, true);
+}
+function qrxShareLink() {
+  var p = qrxCurP || {};
+  copyPlainText(qrxLink({ org: p.org || "", course: p.course || "", lv: p.lv || "basic", note: p.note || "" }));
+}
+
+/* ---------- 인쇄·공유용 QR 포스터 (PNG) ---------- */
+function qrxWrapLines(g, text, maxW) {
+  var words = String(text || "").split(/\s+/);
+  var lines = [], cur = "";
+  for (var i = 0; i < words.length; i++) {
+    var test = cur ? cur + " " + words[i] : words[i];
+    if (g.measureText(test).width > maxW && cur) { lines.push(cur); cur = words[i]; }
+    else cur = test;
+  }
+  if (cur) lines.push(cur);
+  return lines;
+}
+function qrxPosterCanvas(p, qr) {
+  var W = 1080, F = "sans-serif";
+  var t = QRX_TRACKS[p.lv] || QRX_TRACKS.basic;
+  var co = strategyBySlug(p.course);
+  var chips = [co ? qrxCourseName(co) : String(p.course), t.n];
+
+  /* 1차 : 글자 폭을 재서 판 크기를 먼저 정한다 */
+  var m = document.createElement("canvas").getContext("2d");
+  m.font = "900 54px " + F;
+  var orgLines = qrxWrapLines(m, p.org, W - 132).slice(0, 2);
+  var bandH = 148 + orgLines.length * 62;
+
+  m.font = "800 31px " + F;
+  var chipRows = [], cur = [], cw = 0, i;
+  for (i = 0; i < chips.length; i++) {
+    var label = (i === 0 ? "🏞️ " : "🎓 ") + chips[i];
+    var tw = m.measureText(label).width + 46;
+    if (cur.length && cw + tw > W - 128) { chipRows.push(cur); cur = []; cw = 0; }
+    cur.push({ label: label, w: tw });
+    cw += tw + 16;
+  }
+  if (cur.length) chipRows.push(cur);
+
+  var headingY = bandH + 80;
+  var chipsTop = headingY + 36;
+  var chipsH = chipRows.length * 58;
+  var cardS = 780;
+  var cardY = chipsTop + chipsH + 44;
+  var textTop = cardY + cardS + 84;
+  var H = textTop + 3 * 58 + 104;
+
+  var c = document.createElement("canvas");
+  c.width = W; c.height = H;
+  var g = c.getContext("2d");
+
+  g.fillStyle = "#ffffff"; g.fillRect(0, 0, W, H);
+
+  /* 상단 초록 띠 */
+  var grad = g.createLinearGradient(0, 0, W, bandH);
+  grad.addColorStop(0, "#0f4725");
+  grad.addColorStop(1, "#1e824c");
+  g.fillStyle = grad;
+  g.fillRect(0, 0, W, bandH);
+
+  g.fillStyle = "#bbf7d0";
+  g.font = "800 30px " + F;
+  g.fillText("🎓 디지털 복습 교재", 64, 76);
+
+  g.fillStyle = "#ffffff";
+  g.font = "900 54px " + F;
+  for (i = 0; i < orgLines.length; i++) g.fillText(orgLines[i], 64, bandH - 34 - (orgLines.length - 1 - i) * 62);
+
+  /* 제목 */
+  g.fillStyle = "#166534";
+  g.font = "900 40px " + F;
+  g.fillText("오늘의 복습 교재", 64, headingY);
+
+  /* 구장·레슨 칩 */
+  g.font = "800 31px " + F;
+  for (var r = 0; r < chipRows.length; r++) {
+    var cx = 64, rowY = chipsTop + r * 58;
+    for (var k = 0; k < chipRows[r].length; k++) {
+      var ch = chipRows[r][k];
+      g.fillStyle = "#e6f6eb";
+      drawRoundRect(g, cx, rowY, ch.w, 48, 24);
+      g.fill();
+      g.fillStyle = "#166534";
+      g.fillText(ch.label, cx + 23, rowY + 33);
+      cx += ch.w + 16;
+    }
+  }
+
+  /* QR 카드 */
+  var cardX = (W - cardS) / 2;
+  g.fillStyle = "#ffffff";
+  g.strokeStyle = "#cfe3d2";
+  g.lineWidth = 4;
+  drawRoundRect(g, cardX, cardY, cardS, cardS, 30);
+  g.fill(); g.stroke();
+
+  if (qr) {
+    var quiet = 4;
+    var total = qr.size + quiet * 2;
+    var px = Math.floor((cardS - 56) / total);
+    var qrPx = px * total;
+    var ox = cardX + Math.floor((cardS - qrPx) / 2);
+    var oy = cardY + Math.floor((cardS - qrPx) / 2);
+    g.fillStyle = "#ffffff";
+    g.fillRect(ox, oy, qrPx, qrPx);
+    g.fillStyle = "#000000";
+    for (var yy = 0; yy < qr.size; yy++) {
+      for (var xx = 0; xx < qr.size; xx++) {
+        if (qr.modules[yy][xx]) g.fillRect(ox + (xx + quiet) * px, oy + (yy + quiet) * px, px, px);
+      }
+    }
+  }
+
+  /* 안내 문구 */
+  g.textAlign = "center";
+  g.fillStyle = "#17251b";
+  g.font = "900 39px " + F;
+  g.fillText("휴대폰 카메라로 QR을 비추면", W / 2, textTop);
+  g.fillText("오늘 배운 레슨과 성우 낭독 코스 공략이", W / 2, textTop + 58);
+  g.fillText("바로 열립니다", W / 2, textTop + 116);
+
+  g.fillStyle = "#586c5c";
+  g.font = "700 27px " + F;
+  g.fillText("⛳ 파크골프 AI 프로 · 복습은 3분이면 충분합니다", W / 2, H - 52);
+  g.textAlign = "left";
+  return c;
+}
+function qrxSavePoster() {
+  try {
+    var p = qrxParams();
+    var url = qrxLink(p);
+    var qr = QRCodeGen.encode(url, "M");
+    if (!qr) { showToast("QR을 만들 수 없습니다. 강사 한마디를 줄여 주세요."); return; }
+    var canvas = qrxPosterCanvas(p, qr);
+    var a = document.createElement("a");
+    a.href = canvas.toDataURL("image/png");
+    a.download = "복습교재_QR_" + safeFileName(p.org) + "_" + getTodayIso() + ".png";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    showToast("🖼️ QR 포스터가 저장되었습니다. 인쇄해서 칠판이나 출석부에 붙여 주세요.", 3400);
+  } catch (e) {
+    showToast("포스터 저장에 실패했습니다. 다시 시도해 주세요.");
+  }
+}
+
+/* ---------- 시작 ---------- */
+function qrxBoot() {
+  qrKitInit();
+  var q = qrxUrlParams();
+  if (!q || String(q.qr || "") !== "1") return;
+  var lv = QRX_TRACKS[q.lv] ? q.lv : "basic";
+  var course = strategyBySlug(q.course) ? q.course : "yangpyeongnuri";
+  allowAppExit = true;                     /* QR로 들어온 수강생은 뒤로가기로 바로 나갈 수 있게 */
+  qrxOpen({ org: q.org || "파크골프 아카데미", course: course, lv: lv, note: q.note || "" }, false);
+}
+
+/* 미리보기 중에는 뒤로가기로 미리보기만 닫기 */
+if (typeof handleBackPressed === "function") {
+  var qrxBackOrig = handleBackPressed;
+  handleBackPressed = function () {
+    if (qrxPreviewOn) { qrxClose(); return; }
+    qrxBackOrig();
+  };
+}
+
+/* QR 엔진은 DOM 준비 뒤 한 번만 초기화 */
+qrxBoot();
+
+/* v1.33 : 홈 화면 아이콘을 정식 앱(WebAPK)으로 — Service Worker 등록 */
+(function qrxRegisterSw() {
+  try {
+    if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("sw.js").catch(function () {});
+      });
+    }
+  } catch (e) {}
 })();
 </script>
 </body>
