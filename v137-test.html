@@ -13905,7 +13905,7 @@ function ypnScene(h, c) {
       '<text x="291" y="218" font-size="8.5" fill="#2b6f8f" font-weight="800" text-anchor="end">' + factEsc(sc.river) + '</text>';
   })();
   const L = sc.landmark;
-  let mark = "";
+  let mark = "", mark2 = "";   /* mark2 : 페어웨이 위에 얹는 이름표 — 페어웨이를 다 그린 뒤 찍는다 */
   if (L === "levee") {
     /* 위천 둔치 — 코스를 가로지르는 둑길(비안교로 이어짐)과 너머 논둑 */
     mark += '<g stroke="#c9d8a6" stroke-width="1" opacity=".85">';
@@ -13936,8 +13936,8 @@ function ypnScene(h, c) {
       '<path d="M226 250 q10 -10 20 0"/><path d="M246 240 q10 -11 20 0"/><path d="M266 256 q10 -10 20 0"/></g>';
     mark += '<g fill="#2f6b45" opacity=".95">' +
       '<ellipse cx="236" cy="240" rx="16" ry="9"/><ellipse cx="256" cy="230" rx="18" ry="10"/><ellipse cx="276" cy="246" rx="15" ry="9"/></g>';
-    mark += '<rect x="230" y="212" width="62" height="13" rx="5" fill="#f0fdf4" opacity=".92"/>';
-    mark += '<text x="288" y="222" font-size="8" fill="#2f5d3a" font-weight="800" text-anchor="end">소나무 숲</text>';
+    mark2 += '<rect x="230" y="212" width="62" height="13" rx="5" fill="#f0fdf4" opacity=".92"/>';
+    mark2 += '<text x="288" y="222" font-size="8" fill="#2f5d3a" font-weight="800" text-anchor="end">소나무 숲</text>';
   } else if (L === "lovetree") {
     /* 화천 산천어 — 메타세콰이어 가로수 길과 거례리 사랑나무(A5 티에서 보임) */
     mark += '<g opacity=".95">';
@@ -13956,8 +13956,8 @@ function ypnScene(h, c) {
       '<circle cx="-6" cy="-52" r="16" fill="#3f8a4f"/><circle cx="8" cy="-58" r="18" fill="#4a9a58"/>' +
       '<circle cx="0" cy="-70" r="15" fill="#57a862"/><circle cx="-16" cy="-64" r="12" fill="#4a9257"/></g>';
     const lw = loveBig ? 76 : 50, lh = 15;
-    mark += '<rect x="' + (lx - 24 - lw) + '" y="' + (ly + 4) + '" width="' + lw + '" height="' + lh + '" rx="5" fill="#fff7ed" opacity=".94"/>';
-    mark += '<text x="' + (lx - 28) + '" y="' + (ly + 15) + '" font-size="' + (loveBig ? "9" : "8") + '" fill="#7a3b22" font-weight="900" text-anchor="end">' + (loveBig ? "400년 사랑나무" : "사랑나무") + '</text>';
+    mark2 += '<rect x="' + (lx - 24 - lw) + '" y="' + (ly + 4) + '" width="' + lw + '" height="' + lh + '" rx="5" fill="#fff7ed" opacity=".94"/>';
+    mark2 += '<text x="' + (lx - 28) + '" y="' + (ly + 15) + '" font-size="' + (loveBig ? "9" : "8") + '" fill="#7a3b22" font-weight="900" text-anchor="end">' + (loveBig ? "400년 사랑나무" : "사랑나무") + '</text>';
   } else if (L === "net") {
     mark += '<g stroke="#7f8ea3" stroke-width="1.1" opacity=".8">' +
       '<path d="M240 380 L240 212"/><path d="M268 380 L268 212"/><path d="M296 380 L296 212"/>' +
@@ -14016,6 +14016,7 @@ function ypnScene(h, c) {
     const p = ypnPt(geo.pts, cc[0]);
     s += '<text x="' + p[0] + '" y="' + (p[1] - 4) + '" font-size="11" text-anchor="middle">⚠️</text>';
   });
+  s += mark2;
   /* 앞쪽 갈대·티마커·공 */
   s += '<g stroke="#5f9d54" stroke-width="1.5" opacity=".9">' +
     '<path d="M12 380 q3 -20 -4 -28"/><path d="M20 380 q-1 -24 6 -32"/><path d="M28 380 q4 -18 -2 -26"/></g>';
