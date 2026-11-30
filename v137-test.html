@@ -2435,6 +2435,11 @@
   .ypn-illus-b:active { background: #bbf7d0; }
   .ypn-illus-frame { width: 100%; background: #000; border-radius: 10px; overflow: hidden; }
   .ypn-illus-frame img { display: block; width: 100%; height: auto; }
+  /* v1.37 : 좁은 폰(412px)에서 구장 카드의 확인 범위 배지가 가로 스크롤을 만들지 않게 */
+  @media (max-width: 560px) {
+    .stg-top { flex-wrap: wrap; }
+    .stg-check { white-space: normal; max-width: 100%; line-height: 1.35; }
+  }
 </style>
 <style>
 /* =====================================================================
