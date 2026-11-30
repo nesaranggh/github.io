@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>파크골프 경기위원장 · 조편성·공지·코스공략·AI학교·기록원스코어카드·사진스캔 v1.35</title>
+<title>파크골프 경기위원장 · 조편성·공지·코스공략·AI학교·안전체크·수료증·기록원스코어카드 v1.36</title>
 <link rel="icon" type="image/png" sizes="512x512" href="icon-v124.png">
 <link rel="apple-touch-icon" sizes="512x512" href="icon-v124.png">
 <link rel="manifest" href="manifest-v124.json">
@@ -2425,6 +2425,313 @@
   body.marker-mode #scorePaneRec .rec-ver { background: #fef3c7; color: #78350f; }
   body.marker-mode #recApplyBtn { display: none !important; }
 </style>
+<style>
+/* =====================================================================
+   v1.36 : 🛡️ 구장별 3분 안전·스트레칭 체크 + 4주 안전·룰 수료 인증서
+   - 시니어 기준 : 큰 글씨 · 고대비 · 한 손가락 버튼(최소 46px)
+   ===================================================================== */
+
+.sft-card {
+  border: 2px solid #f5c542;
+  background: linear-gradient(180deg, #fffbeb 0%, #ffffff 46%);
+}
+.sft-badge {
+  font-size: 11px;
+  font-weight: 900;
+  color: #7c2d12;
+  background: #fde68a;
+  border: 1px solid #f5c542;
+  padding: 4px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.sft-lead {
+  font-size: 13px;
+  line-height: 1.55;
+  color: #475569;
+  font-weight: 700;
+  margin: 0 0 10px;
+  word-break: keep-all;
+}
+.sft-step-no { display: none; }
+.sft-card.in-qr { border: 0; padding: 0; background: none; box-shadow: none; }
+.sft-card.in-qr .card-title { display: none; }
+.sft-card.in-qr .sft-step-no { display: none; }
+.sft-card.in-qr .sft-lead { display: none; }
+
+/* 지형 진단 */
+.sft-profile {
+  margin-top: 10px;
+  border: 1.5px solid #bbf7d0;
+  background: #f0fdf4;
+  border-radius: 14px;
+  padding: 11px 12px;
+}
+.sft-pf-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.sft-pf-name { font-size: 15.5px; font-weight: 900; color: #14532d; letter-spacing: -0.4px; }
+.sft-pf-focus {
+  font-size: 11px;
+  font-weight: 900;
+  color: #7c2d12;
+  background: #fde68a;
+  border-radius: 999px;
+  padding: 4px 9px;
+  white-space: nowrap;
+}
+.sft-pf-why {
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #3f5245;
+  font-weight: 700;
+  margin: 7px 0 0;
+  word-break: keep-all;
+}
+.sft-steps { display: grid; gap: 8px; margin-top: 10px; }
+.sft-step {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 9px;
+  border: 1.5px solid #d6e2d6;
+  border-radius: 12px;
+  background: #fff;
+  padding: 10px 11px;
+}
+.sft-step.on {
+  border-color: #16a34a;
+  box-shadow: 0 0 0 3px #dcfce7;
+  background: #fafffb;
+}
+.sft-step-em { font-size: 20px; line-height: 1.15; }
+.sft-step-t { font-size: 14px; font-weight: 900; color: #17251b; letter-spacing: -0.3px; }
+.sft-step-d { font-size: 12.5px; line-height: 1.55; color: #334155; margin: 3px 0 0; word-break: keep-all; }
+.sft-step-w { font-size: 11.5px; line-height: 1.5; color: #92400e; margin: 5px 0 0; font-weight: 800; word-break: keep-all; }
+
+/* 타이머 */
+.sft-timer {
+  margin-top: 12px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #0f4725, #1e6b3d);
+  color: #fff;
+  padding: 13px 14px 14px;
+  box-shadow: 0 6px 16px rgba(15, 71, 37, 0.18);
+}
+.sft-timer-top { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.sft-clock {
+  font-size: 42px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -1.5px;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+}
+.sft-clock.warn { color: #fde68a; }
+.sft-tmode { font-size: 11.5px; font-weight: 900; color: #bbf7d0; text-align: left; line-height: 1.35; }
+.sft-tnow {
+  margin-top: 7px;
+  font-size: 13px;
+  font-weight: 900;
+  color: #fef08a;
+  line-height: 1.4;
+  word-break: keep-all;
+}
+.sft-tbtns { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 10px; }
+.sft-tbtns button {
+  min-height: 48px;
+  border-radius: 12px;
+  border: 0;
+  font-size: 14px;
+  font-weight: 900;
+  font-family: inherit;
+}
+.sft-tbtns .dur { background: #14532d; color: #dcfce7; border: 1.5px solid #4ade80; }
+.sft-tbtns .dur.on { background: #4ade80; color: #052e16; }
+.sft-tbtns .go { background: #facc15; color: #422006; }
+.sft-tbtns .pause { background: #e2e8f0; color: #0f172a; }
+.sft-tbtns .done { grid-column: 1 / -1; background: #16a34a; color: #fff; }
+
+/* 안전 체크 3항목 */
+.sft-checkh {
+  margin: 14px 0 0;
+  font-size: 13.5px;
+  font-weight: 900;
+  color: #14532d;
+}
+.sft-checks { display: grid; gap: 7px; margin-top: 7px; }
+.sft-check {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+  align-items: center;
+  border: 1.5px solid #d6e2d6;
+  border-radius: 12px;
+  background: #fff;
+  padding: 9px 11px;
+}
+.sft-check.on { border-color: #16a34a; background: #f0fdf4; }
+.sft-check.need { border-color: #fca5a5; background: #fff1f2; }
+.sft-check input { width: 26px; height: 26px; margin: 0; accent-color: #16a34a; }
+.sft-check b { display: block; font-size: 14px; font-weight: 900; color: #17251b; letter-spacing: -0.3px; word-break: keep-all; }
+.sft-check span { display: block; font-size: 11.5px; font-weight: 700; color: #586c5c; line-height: 1.45; margin-top: 2px; word-break: keep-all; }
+
+.sft-done {
+  width: 100%;
+  margin-top: 10px;
+  min-height: 58px;
+  border: 0;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #15803d, #166534);
+  color: #fff;
+  font-size: 17px;
+  font-weight: 900;
+  font-family: inherit;
+  letter-spacing: -0.4px;
+  box-shadow: 0 6px 16px rgba(22, 101, 52, 0.25);
+}
+.sft-done:active { transform: translateY(1px); }
+.sft-done.today { background: linear-gradient(135deg, #0ea5e9, #0369a1); }
+.sft-today {
+  margin-top: 8px;
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1.55;
+  word-break: keep-all;
+  background: #e0f2fe;
+  color: #075985;
+  border: 1px solid #bae6fd;
+}
+.sft-today b { color: #0c4a6e; }
+
+/* 4주 스탬프 보드 */
+.sft-board { margin-top: 16px; border-top: 2px dashed #cbd5c9; padding-top: 13px; }
+.sft-board-t { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.sft-board-t > span:first-child { font-size: 14.5px; font-weight: 900; color: #14532d; letter-spacing: -0.4px; }
+.sft-board-sub { font-size: 11.5px; font-weight: 900; color: #b45309; background: #fef3c7; border-radius: 999px; padding: 4px 9px; white-space: nowrap; }
+.sft-stamps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 9px; }
+.sft-lstamps { grid-template-columns: repeat(3, 1fr); }
+.sft-stamp {
+  border: 1.5px dashed #cbd5c9;
+  border-radius: 12px;
+  background: #f8fafc;
+  padding: 8px 2px 7px;
+  text-align: center;
+  min-height: 74px;
+}
+.sft-stamp.on { border: 1.5px solid #16a34a; background: #f0fdf4; }
+.sft-stamp.demo { border-style: solid; border-color: #f5c542; background: #fffbeb; }
+.sft-stamp .n { display: block; font-size: 10.5px; font-weight: 900; color: #64748b; letter-spacing: -0.2px; }
+.sft-stamp.on .n { color: #15803d; }
+.sft-stamp .em { display: block; font-size: 22px; line-height: 1.15; margin: 2px 0 1px; }
+.sft-stamp .d { display: block; font-size: 9.5px; font-weight: 800; color: #64748b; }
+.sft-stamp.on .d { color: #15803d; }
+.sft-stamp button {
+  width: 100%;
+  border: 0;
+  background: none;
+  padding: 0;
+  font-family: inherit;
+  color: inherit;
+}
+.sft-quizrow {
+  margin-top: 9px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.sft-quizbox {
+  border: 1.5px solid #d6e2d6;
+  border-radius: 12px;
+  background: #fff;
+  padding: 8px 9px;
+}
+.sft-quizbox b { display: block; font-size: 10.5px; font-weight: 900; color: #64748b; letter-spacing: -0.2px; }
+.sft-quizbox span { display: block; font-size: 16px; font-weight: 900; color: #166534; margin-top: 2px; }
+.sft-quizbox i { display: block; font-size: 9.5px; font-style: normal; font-weight: 800; color: #94a3b8; }
+.sft-certbtn {
+  width: 100%;
+  margin-top: 11px;
+  min-height: 56px;
+  border: 0;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #b45309, #92400e);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 900;
+  font-family: inherit;
+  letter-spacing: -0.3px;
+  box-shadow: 0 6px 16px rgba(146, 64, 14, 0.25);
+}
+.sft-certbtn.locked {
+  background: #e2e8f0;
+  color: #64748b;
+  box-shadow: none;
+  font-size: 14px;
+}
+.sft-demo {
+  margin-top: 9px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  border: 1px dashed #cbd5c9;
+  border-radius: 10px;
+  padding: 8px 9px;
+  background: #fcfcfd;
+}
+.sft-demo span { font-size: 11px; font-weight: 800; color: #64748b; line-height: 1.45; word-break: keep-all; }
+.sft-demo button {
+  align-self: flex-end;
+  flex: 0 0 auto;
+  min-height: 34px;
+  border: 1.5px solid #cbd5c9;
+  border-radius: 999px;
+  background: #fff;
+  color: #475569;
+  font-size: 11px;
+  font-weight: 900;
+  font-family: inherit;
+  padding: 0 10px;
+  white-space: nowrap;
+}
+.sft-demo button.on { border-color: #f5c542; background: #fef3c7; color: #7c2d12; }
+
+/* 수료증 모달 (?qr=1 복습 화면(z-index 9000) 위로 올라오게) */
+#sftCertModal { z-index: 9500; }
+#sftCertModal .modal-box { max-width: 640px; }
+.sft-cf-field { display: grid; grid-template-columns: 88px 1fr; gap: 8px; align-items: center; margin-top: 9px; }
+.sft-cf-field label { font-size: 12px; font-weight: 900; color: #14532d; }
+.sft-cf-field input { min-height: 44px; }
+.sft-prevwrap {
+  margin-top: 12px;
+  border: 1px solid #d6e2d6;
+  border-radius: 12px;
+  background: #f8fafc;
+  padding: 7px;
+  max-height: 46vh;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.sft-prevwrap img, .sft-prevwrap canvas { display: block; width: 100%; height: auto; border-radius: 6px; }
+.sft-cf-btns { display: grid; gap: 7px; margin-top: 11px; }
+.sft-cf-btns button { min-height: 52px; border-radius: 14px; border: 0; font-size: 15px; font-weight: 900; font-family: inherit; }
+.sft-cf-btns .save { background: linear-gradient(135deg, #15803d, #166534); color: #fff; }
+.sft-cf-btns .share { background: #dbeafe; color: #1d4ed8; }
+.sft-cf-btns .close { background: #f1f5f9; color: #475569; }
+.sft-cf-hint { font-size: 11.5px; font-weight: 700; color: #64748b; line-height: 1.5; margin: 9px 0 0; word-break: keep-all; }
+
+/* 좁은 화면(360~412) */
+@media (max-width: 380px) {
+  .sft-clock { font-size: 36px; }
+  .sft-tbtns button { font-size: 13px; }
+  .sft-done { font-size: 15.5px; }
+  .sft-stamps { gap: 5px; }
+  .sft-stamp { min-height: 70px; }
+  .sft-stamp .em { font-size: 19px; }
+  .sft-pf-top { flex-wrap: wrap; row-gap: 5px; }
+  .sft-cf-field { grid-template-columns: 74px 1fr; }
+}
+</style>
 </head>
 <body>
 <!-- ===== v1.33 : 🎓 수강생 전용 디지털 복습 교재 (?qr=1 로 진입) ===== -->
@@ -2454,7 +2761,7 @@
   </svg>
   <div class="header-top">
     <div class="title" id="headerTitle">⛳ 파크골프 경기위원장 조편성</div>
-    <span class="badge-ver">v1.35</span>
+    <span class="badge-ver">v1.36</span>
   </div>
   <div class="sub-status" id="headerStatus">참석 0명 · 선택 홀 0개 · 직전 이력 없음</div>
 </div>
@@ -3039,7 +3346,7 @@
     <div class="card sch-head">
       <div class="card-title">
         <span>🎓 파크골프 AI 학교</span>
-        <span class="sch-ver">v1.33</span>
+        <span class="sch-ver">v1.36</span>
       </div>
       <p class="sch-lead">예습 → 실전 → 성적표 처방까지 한 줄로 이어집니다. 라운드 전 3분만 투자하세요.</p>
       <div class="sch-flow">
@@ -3048,20 +3355,43 @@
         <div>③ 성적표 처방</div>
       </div>
     </div>
+<!-- v1.36 : 🛡️ 구장별 3분 안전·스트레칭 체크 (AI 학교 탭 상단 · ?qr=1 이면 복습 화면 STEP 1 로 이동) -->
+<div id="sftSlot">
+  <div class="card sft-card" id="sftCard">
+    <div class="card-title">
+      <span>🛡️ 구장별 3분 안전·스트레칭 체크</span>
+      <span class="sft-badge">v1.36 신규</span>
+    </div>
+    <div class="sft-step-no">STEP 1</div>
+    <p class="sft-lead">라운딩·수업 전 3분. 고른 구장의 지형에 맞춰 <b>발목 → 허리 → 균형</b> 순서로 몸을 깨우고, 안전 체크 3가지를 확인합니다.</p>
+    <label class="field-label" for="sftCourse">오늘의 구장</label>
+    <select id="sftCourse" onchange="sftCourseChange()"></select>
+    <div id="sftProfile"></div>
+    <div id="sftTimerBox"></div>
+    <p class="sft-checkh">라운딩 전 안전 체크 3</p>
+    <div class="sft-checks" id="sftChecks"></div>
+    <button class="sft-done" id="sftDoneBtn" onclick="sftFinish()">✅ 오늘 3분 안전 체크 완료</button>
+    <div id="sftTodayBox"></div>
+    <div id="sftBoard"></div>
+  </div>
+</div>
+
     <!-- v1.33 : 🏫 QR 디지털 복습 교재 (강사·아카데미 운영자용) -->
     <div class="card" id="qrKitCard" style="border:2px solid #bbf7d0; background:linear-gradient(180deg,#f7fdf9,#ffffff);">
       <div class="card-title">
         <span>🏫 QR 디지털 복습 교재 만들기</span>
-        <span class="qrk-badge">v1.33 · 강사용</span>
+        <span class="qrk-badge">v1.36 · 강사용</span>
       </div>
       <p class="hint" style="margin:0 0 9px;">수업 끝에 <b>QR 한 장</b>만 나눠 주세요. 수강생이 폰 카메라로 비추면 <b>오늘 배운 레슨 · 구장 예습 · 성우 낭독 · OX 퀴즈</b>가 바로 열립니다. 앱 설치도, 회원가입도 필요 없습니다.</p>
-      <label class="field-label" for="qrOrg">① 강좌·기관명</label>
-      <input type="text" id="qrOrg" maxlength="60" placeholder="예: 영등포 시니어 파크골프 아카데미 1기" oninput="qrKitBuildSoon()">
-      <label class="field-label" for="qrCourse" style="margin-top:9px;">② 오늘의 복습 구장</label>
+      <label class="field-label" for="qrOrg">① 기관명 (센터·동호회)</label>
+      <input type="text" id="qrOrg" maxlength="60" placeholder="예: 서초스마트시니어교육센터 · 우리 동호회" oninput="qrKitBuildSoon()">
+      <label class="field-label" for="qrCur" style="margin-top:9px;">② 과정명 (수료증에 그대로 인쇄됩니다)</label>
+      <input type="text" id="qrCur" maxlength="40" placeholder="예: 파크골프 안전·룰 4주 과정" oninput="qrKitBuildSoon()">
+      <label class="field-label" for="qrCourse" style="margin-top:9px;">③ 오늘의 복습 구장</label>
       <select id="qrCourse" onchange="qrKitBuildSoon()"></select>
-      <label class="field-label" style="margin-top:9px;">③ 오늘의 핵심 레슨</label>
+      <label class="field-label" style="margin-top:9px;">④ 오늘의 핵심 레슨</label>
       <div class="qr-lvrow" id="qrLvRow"></div>
-      <label class="field-label" for="qrNote" style="margin-top:9px;">④ 강사 한마디 (선택)</label>
+      <label class="field-label" for="qrNote" style="margin-top:9px;">⑤ 강사 한마디 (선택)</label>
       <input type="text" id="qrNote" maxlength="90" placeholder="예: 오늘은 홀컵 앞에서 멈추는 것만 기억하세요." oninput="qrKitBuildSoon()">
       <div id="qrKitOut"></div>
     </div>
@@ -3352,6 +3682,27 @@
       <button class="btn btn-outline btn-sm" onclick="recCloseResultQr()">닫기</button>
     </div>
     <div id="recQrOut"></div>
+  </div>
+</div>
+
+<!-- v1.36 : 🏅 4주 안전·룰 수료 인증서 (디지털 수료증 · PNG 저장 · 공유) -->
+<div class="modal-backdrop" id="sftCertModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <span class="modal-title">🏅 파크골프 안전·룰 교육 수료증</span>
+      <button class="btn btn-outline btn-sm" onclick="closeModal('sftCertModal')">닫기</button>
+    </div>
+    <p class="hint" style="margin:0 0 4px;">이름을 넣으면 증서가 바로 바뀝니다. 기관명·과정명도 고칠 수 있습니다.</p>
+    <div class="sft-cf-field"><label for="sftStuName">수강생 이름</label><input type="text" id="sftStuName" maxlength="16" placeholder="예: 홍길동" oninput="sftPaintCertSoon()"></div>
+    <div class="sft-cf-field"><label for="sftOrg">기관명</label><input type="text" id="sftOrg" maxlength="40" placeholder="예: 서초스마트시니어교육센터 · 우리 동호회" oninput="sftPaintCertSoon()"></div>
+    <div class="sft-cf-field"><label for="sftCourseName">과정명</label><input type="text" id="sftCourseName" maxlength="40" oninput="sftPaintCertSoon()"></div>
+    <div class="sft-prevwrap"><canvas id="sftCertCanvas" width="1600" height="1130" aria-label="수료증 미리보기"></canvas></div>
+    <p class="sft-cf-hint">저장한 그림은 카톡·문자로 보내거나 그대로 인쇄할 수 있습니다. 4주 스탬프 기록은 이 폰에만 저장됩니다.</p>
+    <div class="sft-cf-btns">
+      <button class="save" onclick="sftSaveCertPng()">🖼️ 수료증 PNG 저장</button>
+      <button class="share" onclick="sftShareCert()">📤 카톡·SNS로 공유</button>
+      <button class="close" onclick="closeModal('sftCertModal')">닫기</button>
+    </div>
   </div>
 </div>
 
@@ -12974,10 +13325,12 @@ function qrxParams() {
   var lv = QRX_TRACKS[qrxLv] ? qrxLv : "basic";
   var note = qrxVal("qrNote").replace(/\s+/g, " ").trim();
   if (note.length > 90) note = note.slice(0, 90);
-  return { org: org, course: slug, lv: lv, note: note };
+  var cur = qrxVal("qrCur").replace(/\s+/g, " ").trim();
+  if (cur.length > 40) cur = cur.slice(0, 40);
+  return { org: org, course: slug, lv: lv, note: note, cur: cur };
 }
 function qrxLink(p) {
-  return QRX_BASE + "?qr=1&org=" + encodeURIComponent(p.org) + "&course=" + encodeURIComponent(p.course) + "&lv=" + encodeURIComponent(p.lv) + (p.note ? "&note=" + encodeURIComponent(p.note) : "");
+  return QRX_BASE + "?qr=1&org=" + encodeURIComponent(p.org) + "&course=" + encodeURIComponent(p.course) + "&lv=" + encodeURIComponent(p.lv) + (p.note ? "&note=" + encodeURIComponent(p.note) : "") + ((p.cur && p.cur !== "파크골프 안전·룰 4주 과정") ? "&cur=" + encodeURIComponent(p.cur) : "");
 }
 function qrxUrlParams() {
   var q = String(location.search || "").replace(/^\?/, "");
@@ -13037,6 +13390,7 @@ function qrKitRender(p, qr, url) {
       '<div class="qr-chips">' +
         '<span class="qr-chip">🏞️ ' + factEsc(c ? qrxCourseName(c) : p.course) + "</span>" +
         '<span class="qr-chip">🎓 ' + factEsc(t.n) + "</span>" +
+        (p.cur ? '<span class="qr-chip">🎖️ ' + factEsc(p.cur) + "</span>" : "") +
         (p.note ? '<span class="qr-chip note">💬 ' + factEsc(p.note) + "</span>" : "") +
       "</div>" +
       '<p class="qr-note">휴대폰 카메라로 QR을 비추면 오늘 배운 레슨과 성우 낭독 코스 공략이 바로 열립니다.</p>' +
@@ -13061,7 +13415,14 @@ function qrKitBuild() {
     url = qrxLink(p);
     qr = QRCodeGen.encode(url, "M");
   }
+  if (!qr && p.cur) {
+    /* 그래도 길면 과정명을 기본값으로 되돌려 다시 (수료증은 기본 과정명으로) */
+    p.cur = "";
+    url = qrxLink(p);
+    qr = QRCodeGen.encode(url, "M");
+  }
   try { localStorage.setItem(QRX_LS_ORG, p.org); } catch (e) {}
+  try { localStorage.setItem("parkgolf_qr_cur_v136", p.cur || "파크골프 안전·룰 4주 과정"); } catch (e) {}
   try { localStorage.setItem("parkgolf_qr_course_v133", p.course); } catch (e) {}
   qrKitRender(p, qr, url);
 }
@@ -13075,6 +13436,12 @@ function qrKitInit() {
     var saved = "";
     try { saved = localStorage.getItem(QRX_LS_ORG) || ""; } catch (e) {}
     org.value = saved || "영등포 시니어 파크골프 아카데미 1기";
+  }
+  var cur = qrxEl("qrCur");
+  if (cur && !cur.value) {
+    var sc = "";
+    try { sc = localStorage.getItem("parkgolf_qr_cur_v136") || ""; } catch (e) {}
+    cur.value = sc || "파크골프 안전·룰 4주 과정";
   }
   try {
     var lv = localStorage.getItem(QRX_LS_LV);
@@ -13117,7 +13484,7 @@ function qrxPrep3(c) {
 }
 
 function qrxOpen(p, isPreview) {
-  qrxCurP = { org: p.org, course: p.course, lv: p.lv, note: p.note || "" };
+  qrxCurP = { org: p.org, course: p.course, lv: p.lv, note: p.note || "", cur: p.cur || "" };
   qrxPreviewOn = !!isPreview;
   var t = QRX_TRACKS[p.lv] || QRX_TRACKS.basic;
   var c = strategyBySlug(p.course) || (STRATEGY_DB.courses || [])[0];
@@ -13278,7 +13645,7 @@ function qrxPreviewStudent() {
 }
 function qrxShareLink() {
   var p = qrxCurP || {};
-  copyPlainText(qrxLink({ org: p.org || "", course: p.course || "", lv: p.lv || "basic", note: p.note || "" }));
+  copyPlainText(qrxLink({ org: p.org || "", course: p.course || "", lv: p.lv || "basic", note: p.note || "", cur: p.cur || "" }));
 }
 
 /* ---------- 인쇄·공유용 QR 포스터 (PNG) ---------- */
@@ -14571,7 +14938,7 @@ function recBuildPng() {
   g.textAlign = "center";
   g.fillStyle = "#94a3b8";
   g.font = "700 19px " + REC_FONT;
-  g.fillText("비밀병기 v1.35 · 현장 기록원 스코어카드 · " + (formatKoreanDate(REC.date) || REC.date), W / 2, canvas.height - 13);
+  g.fillText("비밀병기 v1.36 · 현장 기록원 스코어카드 · " + (formatKoreanDate(REC.date) || REC.date), W / 2, canvas.height - 13);
 
   return canvas;
 }
@@ -15668,6 +16035,955 @@ function pmBootMarkerMode() {
 }
 pmBootMarkerMode();
 /* ================= v1.35 : 사진 스캔·기록원 단독 모드 끝 ================= */
+
+/* ================= v1.36 : 🛡️ 구장별 3분 안전·스트레칭 체크 + 4주 안전·룰 수료 인증 =================
+   - 🎓 AI 학교 탭 상단 · ?qr=1 수강생 복습 화면 STEP 1 에 같은 카드를 하나만 두고 옮겨 다닌다.
+   - 안전 체크 3항목 · 60초/3분 타이머 · 4주 스탬프 · OX 퀴즈 · 디지털 수료증(PNG/공유)
+   - 저장 키 : parkgolf_safety_v136 (기존 state·성적·기록원 저장소는 건드리지 않는다)
+   ======================================================================================= */
+
+var SFT_KEY = "parkgolf_safety_v136";
+var SFT_ORG_KEY = "parkgolf_qr_org_v133";
+var SFT_CUR_KEY = "parkgolf_qr_cur_v136";
+var SFT_CUR_DEFAULT = "파크골프 안전·룰 4주 과정";
+var SFT_FONT = '"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif';
+
+var sftState = {
+  course: "hayang-mulbit",
+  org: "",
+  mode: 180,
+  left: 180,
+  running: false,
+  endAt: 0,
+  tid: null,
+  stepIdx: 0,
+  stepsDone: [false, false, false],
+  checks: [false, false, false],
+  need: false,
+  inQr: false,
+  certTid: null
+};
+
+var sftRec = null;
+
+/* ---------- 지형별 3단계 프로그램 ---------- */
+var SFT_PROFILES = {
+  slope: {
+    k: "slope", n: "제방·경사 구장", em: "⛰️", focus: "발목·무릎 안정화",
+    lead: "제방을 오르내리고 경사 페어웨이가 있는 구장입니다. 발목과 무릎을 먼저 깨우고, 내려올 때 보폭을 줄이는 요령까지 3분에 담았습니다.",
+    steps: [
+      { t: "① 발목·종아리 60초", em: "🦶", d: "발끝을 바닥에 두고 발목으로 원을 좌우 10번씩 그립니다. 이어서 뒤꿈치 들기 10번, 발끝 들기 10번.", w: "제방에 오르기 전 발목이 굳어 있으면 오르막에서 발이 걸립니다. 양발 모두 하세요." },
+      { t: "② 허리·고관절 60초", em: "🧍", d: "두 손을 허리에 대고 좌우로 천천히 10번. 한 발을 반 걸음 앞으로 내딛고 골반을 앞뒤로 5번씩.", w: "내리막에서 허리를 굽히면 무릎에 힘이 몰립니다. 허리를 세우는 감각을 먼저 만드세요." },
+      { t: "③ 어깨·손목·균형 60초", em: "🤸", d: "어깨를 앞뒤로 10번씩 크게 돌리고 손목을 좌우로 10번. 마지막에 난간이나 옆 사람을 잡고 한 발로 10초 서기.", w: "경사 진 잔디에서는 발목보다 균형이 먼저입니다. 한 발 서기가 흔들리면 옆 사람 팔을 잡으세요." }
+    ]
+  },
+  long: {
+    k: "long", n: "평지 장거리 구장", em: "🚶", focus: "허리·고관절·보행",
+    lead: "평지로 길게 이어지는 27~36홀 구장입니다. 걷는 시간이 길어 허리와 고관절이 먼저 굳습니다. 걸음 리듬까지 3분에 담았습니다.",
+    steps: [
+      { t: "① 발목·종아리 60초", em: "🦶", d: "발목으로 원을 좌우 10번씩 그린 뒤, 뒤꿈치 들기 10번. 발바닥이 바닥에서 떨어졌다 붙는 느낌으로.", w: "둔치 흙길은 평평해도 자갈이 있어 발목을 접질리기 쉽습니다. 발목부터 깨우세요." },
+      { t: "② 허리·고관절 60초", em: "🧍", d: "두 손을 허리에 대고 좌우 10번, 골반을 앞뒤로 5번씩. 마지막에 허리를 천천히 숙여 10초.", w: "긴 코스는 허리로 버팁니다. 시작 전에 허리를 풀지 않으면 8홀부터 굳습니다." },
+      { t: "③ 어깨·손목·보행 리듬 60초", em: "🤸", d: "어깨 돌리기 10번, 손목 돌리기 10번. 제자리에서 팔을 흔들며 30초 걷기. 보폭은 평소의 80퍼센트.", w: "첫 홀부터 큰 보폭으로 걸으면 종아리가 먼저 지칩니다. 작은 보폭으로 리듬을 만드세요." }
+    ]
+  },
+  water: {
+    k: "water", n: "강변·바람 구장", em: "🌬️", focus: "어깨·허리·체온",
+    lead: "강바람이 부는 둔치 구장입니다. 바람을 등지고 서는 자세와 굳은 어깨를 풀어 주는 순서로 짰습니다.",
+    steps: [
+      { t: "① 발목·종아리 60초", em: "🦶", d: "발목 원 그리기 좌우 10번, 뒤꿈치 들기 10번. 발가락을 한 번씩 쥐었다 펴기 10번.", w: "바람이 찬 날은 발끝부터 시립니다. 발가락을 움직여 피를 돌리세요." },
+      { t: "② 허리·어깨 회전 60초", em: "🧍", d: "두 손을 허리에 대고 좌우 10번. 이어서 어깨를 앞뒤로 10번씩 크게 돌립니다.", w: "바람을 맞으면 어깨가 올라가 스윙이 작아집니다. 어깨를 내려 두는 감각을 만드세요." },
+      { t: "③ 손목·목·균형 60초", em: "🤸", d: "손목을 좌우 10번, 목을 좌우로 천천히 5번씩. 마지막에 한 발로 10초 서기 양쪽.", w: "바람에 밀릴 때 중심을 잡는 것은 발목과 목입니다. 목은 천천히, 크게 돌리지 마세요." }
+    ]
+  },
+  basic: {
+    k: "basic", n: "일반 구장", em: "⛳", focus: "전신 준비",
+    lead: "지형 기록이 따로 없는 구장입니다. 어떤 잔디에서도 통하는 기본 3단계로 준비합니다.",
+    steps: [
+      { t: "① 발목·종아리 60초", em: "🦶", d: "발목으로 원을 좌우 10번씩 그린 뒤, 뒤꿈치 들기 10번, 발끝 들기 10번.", w: "발목이 굳은 채로 걷기 시작하면 3홀쯤에서 종아리가 당깁니다." },
+      { t: "② 허리·고관절 부드러운 회전 60초", em: "🧍", d: "두 손을 허리에 대고 좌우로 천천히 10번. 한 발 앞으로 내딛고 골반을 앞뒤로 5번씩.", w: "허리를 굽히고 치면 뒤땅이 납니다. 허리를 세우는 감각을 먼저 만드세요." },
+      { t: "③ 어깨·손목·낙상 예방 균형 60초", em: "🤸", d: "어깨 앞뒤 돌리기 10번, 손목 돌리기 10번. 난간이나 옆 사람을 잡고 한 발로 10초 서기 양쪽.", w: "넘어지는 사고는 대부분 첫 홀과 마지막 홀에서 납니다. 균형을 꼭 확인하세요." }
+    ]
+  }
+};
+
+var SFT_CHECKS = [
+  { t: "미끄럼 방지 운동화를 신었습니다", d: "바닥 무늬를 손으로 만져 보고, 구두·등산화는 아닌지 확인" },
+  { t: "어지럼·가슴 답답함·관절 통증이 없습니다", d: "아침 약을 먹었는지, 어지럽지 않은지 한 번 더 확인" },
+  { t: "앞 조와의 거리·안전 수칙을 확인했습니다", d: "앞 조가 홀을 벗어난 뒤 치기, 옆 홀 공이 오면 멈추기" }
+];
+
+/* ---------- 저장 ---------- */
+function sftBlank() {
+  return { days: {}, quiz: { qr: 0, qrT: 3, sch: 0, schT: 10 }, lessons: {}, demo: false, name: "", org: "", courseName: "" };
+}
+function sftLoad() {
+  sftRec = sftBlank();
+  try {
+    var raw = localStorage.getItem(SFT_KEY);
+    if (raw) {
+      var o = JSON.parse(raw);
+      if (o && typeof o === "object") {
+        if (o.days && typeof o.days === "object") sftRec.days = o.days;
+        if (o.quiz) { sftRec.quiz.qr = o.quiz.qr || 0; sftRec.quiz.qrT = o.quiz.qrT || 3; sftRec.quiz.sch = o.quiz.sch || 0; sftRec.quiz.schT = o.quiz.schT || 10; }
+        if (o.lessons && typeof o.lessons === "object") sftRec.lessons = o.lessons;
+        sftRec.demo = !!o.demo;
+        sftRec.name = o.name || "";
+        sftRec.org = o.org || "";
+        sftRec.courseName = o.courseName || "";
+      }
+    }
+  } catch (e) {}
+  try {
+    if (!sftRec.org) sftRec.org = localStorage.getItem(SFT_ORG_KEY) || "";
+    if (!sftRec.courseName) sftRec.courseName = localStorage.getItem(SFT_CUR_KEY) || SFT_CUR_DEFAULT;
+  } catch (e) {}
+}
+function sftSave() {
+  try { localStorage.setItem(SFT_KEY, JSON.stringify(sftRec)); } catch (e) {}
+}
+
+/* ---------- 날짜·주차 ---------- */
+function sftToday() {
+  try { return getTodayIso(); } catch (e) {}
+  var d = new Date();
+  return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+}
+function sftDayKey(slug) { return sftToday() + "|" + (slug || sftState.course); }
+function sftDaysSorted() {
+  var seen = {}, out = [];
+  for (var k in sftRec.days) {
+    if (!sftRec.days.hasOwnProperty(k)) continue;
+    var d = String(k).split("|")[0];
+    if (!seen[d]) { seen[d] = 1; out.push(d); }
+  }
+  out.sort();
+  return out;
+}
+function sftWeeks() {
+  var out = [{ done: false, date: "" }, { done: false, date: "" }, { done: false, date: "" }, { done: false, date: "" }];
+  var days = sftDaysSorted();
+  if (sftRec.demo) {
+    for (var q = 0; q < 4; q++) { out[q].done = true; out[q].date = "시연"; }
+    return out;
+  }
+  if (!days.length) return out;
+  var st = new Date(days[0] + "T00:00:00").getTime();
+  for (var i = 0; i < days.length; i++) {
+    var diff = Math.floor((new Date(days[i] + "T00:00:00").getTime() - st) / 86400000);
+    var w = Math.floor(diff / 7);
+    if (w >= 0 && w < 4) { out[w].done = true; out[w].date = days[i].slice(5).replace("-", "/"); }
+  }
+  return out;
+}
+function sftWeeksDone() {
+  return sftWeeks().filter(function (w) { return w.done; }).length;
+}
+function sftCheckCount() {
+  var n = 0;
+  for (var k in sftRec.days) if (sftRec.days.hasOwnProperty(k)) n++;
+  return sftRec.demo ? Math.max(n, 12) : n;
+}
+function sftStepCount() {
+  var n = 0;
+  for (var k in sftRec.days) {
+    if (!sftRec.days.hasOwnProperty(k)) continue;
+    var d = sftRec.days[k];
+    n += (d && d.steps) ? d.steps : 0;
+  }
+  return n;
+}
+function sftDoneToday() { return !!sftRec.days[sftDayKey()]; }
+
+/* ---------- 구장·지형 진단 ---------- */
+function sftCourseList() {
+  try { return qrxCourseList(); } catch (e) { return (STRATEGY_DB.courses || []).slice(); }
+}
+function sftCourse() {
+  try { return strategyBySlug(sftState.course); } catch (e) { return null; }
+}
+function sftCourseName(c) {
+  if (!c) return "";
+  return String(c.name).replace(/ 파크골프장| 파크골프/g, "");
+}
+function sftFillCourses() {
+  var el = document.getElementById("sftCourse");
+  if (!el) return;
+  if (el.dataset.built !== "1") {
+    el.innerHTML = sftCourseList().map(function (c) {
+      return '<option value="' + factEsc(c.slug) + '">' + factEsc(sftCourseName(c)) + (c.pick ? " ★" : "") + "</option>";
+    }).join("");
+    el.dataset.built = "1";
+  }
+  if (strategyBySlug(sftState.course)) el.value = sftState.course;
+  else {
+    var hay = strategyBySlug("hayang-mulbit");
+    sftState.course = hay ? "hayang-mulbit" : (sftCourseList()[0] || {}).slug || "";
+    el.value = sftState.course;
+  }
+}
+function sftCount(txt, re) {
+  var m = String(txt || "").match(re);
+  return m ? m.length : 0;
+}
+function sftDetectProfile(c) {
+  if (!c) return SFT_PROFILES.basic;
+  var t = [c.overview || "", c.verdict || "", (c.terrain || []).join(" "), (c.cautions || []).join(" "), c.length || "",
+    (c.holes || []).map(function (h) { return h.t || ""; }).join(" ")].join(" ");
+  var holes = Math.max((c.holes || []).length, c.holeCount || 0);
+  var sc = {
+    slope: sftCount(t, /경사|제방|둑길|언덕|비탈|계단|오르막|내리막|흙길/g),
+    long: sftCount(t, /평지|장거리|넓은 페어웨이|둔치|긴 홀/g) + (holes >= 27 ? 8 : 0),
+    water: sftCount(t, /바람|강변|하천|수변|강 쪽|금호강|안양천|위천|한탄강|강바람/g)
+  };
+  var best = "basic", bv = 0, order = ["long", "slope", "water"];
+  for (var i = 0; i < order.length; i++) {
+    var k = order[i];
+    if (sc[k] > bv) { bv = sc[k]; best = k; }
+  }
+  if (bv < 2) return SFT_PROFILES.basic;
+  return SFT_PROFILES[best] || SFT_PROFILES.basic;
+}
+function sftWhyText(c, prof) {
+  if (!c) return "이 구장의 지형 기록을 기준으로 진단했습니다.";
+  var arr = (c.terrain || []).slice();
+  if (c.overview) arr.push(c.overview);
+  var re = { slope: /경사|제방|둑|언덕|비탈|오르막|내리막|흙길/, long: /평지|장거리|둔치|넓|걷|산책/, water: /바람|강변|하천|수변|강물/ }[prof.k];
+  var pick = "";
+  for (var i = 0; i < arr.length; i++) {
+    if (re && re.test(String(arr[i]))) { pick = String(arr[i]); break; }
+  }
+  if (!pick) pick = String(arr[0] || "");
+  pick = pick.replace(/\s+/g, " ").trim();
+  var cut = pick.indexOf(". ");
+  if (cut > 12) pick = pick.slice(0, cut);
+  if (pick.length > 64) pick = pick.slice(0, 64) + "…";
+  return pick || "이 구장의 지형 기록을 기준으로 진단했습니다.";
+}
+
+/* ---------- 화면 그리기 ---------- */
+function sftPaintProfile() {
+  var box = document.getElementById("sftProfile");
+  if (!box) return;
+  var c = sftCourse();
+  var prof = sftDetectProfile(c);
+  var stepsHtml = prof.steps.map(function (st, i) {
+    var on = sftState.stepsDone[i];
+    var focus = i === sftState.stepIdx;
+    return '<div class="sft-step' + (focus ? " on" : "") + '" data-i="' + i + '" onclick="sftFocusStep(' + i + ')">' +
+      '<div class="sft-step-em">' + st.em + "</div>" +
+      "<div>" +
+        '<div class="sft-step-t">' + factEsc(st.t) + (on ? ' <span style="color:#16a34a;font-size:11.5px;">✓ 완료</span>' : "") + "</div>" +
+        '<p class="sft-step-d">' + factEsc(st.d) + "</p>" +
+        '<p class="sft-step-w">' + factEsc(st.w) + "</p>" +
+      "</div></div>";
+  }).join("");
+  box.innerHTML =
+    '<div class="sft-profile">' +
+      '<div class="sft-pf-top"><span class="sft-pf-name">' + prof.em + " " + factEsc(prof.n) + "</span>" +
+      '<span class="sft-pf-focus">' + factEsc(prof.focus) + "</span></div>" +
+      '<p class="sft-pf-why">' + (c ? "<b>" + factEsc(sftCourseName(c)) + "</b> · " : "") + factEsc(sftWhyText(c, prof)) + "</p>" +
+      '<p class="sft-pf-why" style="color:#166534;font-weight:800;">' + factEsc(prof.lead) + "</p>" +
+    "</div>" +
+    '<div class="sft-steps">' + stepsHtml + "</div>";
+}
+
+function sftMMSS(sec) {
+  var s = Math.max(0, sec | 0);
+  return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2);
+}
+function sftPaintTimer() {
+  var box = document.getElementById("sftTimerBox");
+  if (!box) return;
+  var c = sftCourse();
+  var prof = sftDetectProfile(c);
+  var st = prof.steps[sftState.stepIdx] || prof.steps[0];
+  var nowTxt;
+  if (sftState.mode === 180) {
+    nowTxt = sftState.running || sftState.left < 180
+      ? "지금은 " + st.t.replace(/ 60초$/, "") + " 차례입니다"
+      : "3분 동안 ①②③을 차례로 안내합니다";
+  } else {
+    nowTxt = "지금은 " + st.t.replace(/ 60초$/, "") + " 차례입니다";
+  }
+  var stateTxt = sftState.running ? "진행 중" : (sftState.left === sftState.mode ? "시작 전" : (sftState.left === 0 ? "완료" : "일시정지"));
+  box.innerHTML =
+    '<div class="sft-timer">' +
+      '<div class="sft-timer-top">' +
+        '<div class="sft-clock' + (sftState.left <= 10 && sftState.left > 0 ? " warn" : "") + '">' + sftMMSS(sftState.left) + "</div>" +
+        '<div class="sft-tmode">' + (sftState.mode === 60 ? "60초 한 단계" : "3분 전체") + "<br>" + stateTxt + "</div>" +
+      "</div>" +
+      '<div class="sft-tnow">' + factEsc(nowTxt) + "</div>" +
+      '<div class="sft-tbtns">' +
+        '<button class="dur' + (sftState.mode === 60 ? " on" : "") + '" onclick="sftSetDur(60)">⏱ 60초</button>' +
+        '<button class="dur' + (sftState.mode === 180 ? " on" : "") + '" onclick="sftSetDur(180)">⏱ 3분</button>' +
+        '<button class="go" onclick="sftTimerToggle()">' + (sftState.running ? "⏸ 일시정지" : "▶ 시작") + "</button>" +
+        '<button class="pause" onclick="sftTimerReset()">↺ 처음으로</button>' +
+        '<button class="done" onclick="sftTimerFinish()">✅ 스트레칭 완료</button>' +
+      "</div>" +
+    "</div>";
+}
+
+function sftPaintChecks() {
+  var box = document.getElementById("sftChecks");
+  if (!box) return;
+  box.innerHTML = SFT_CHECKS.map(function (ck, i) {
+    var on = !!sftState.checks[i];
+    return '<label class="sft-check' + (on ? " on" : (sftState.need ? " need" : "")) + '" data-i="' + i + '">' +
+      '<input type="checkbox" data-i="' + i + '"' + (on ? " checked" : "") + ' onchange="sftOnCheck(this.dataset.i,this.checked)">' +
+      "<span style=\"display:block;\"><b>" + factEsc(ck.t) + "</b><span>" + factEsc(ck.d) + "</span></span>" +
+    "</label>";
+  }).join("");
+}
+
+function sftPaintToday() {
+  var box = document.getElementById("sftTodayBox");
+  var btn = document.getElementById("sftDoneBtn");
+  if (!box) return;
+  var key = sftDayKey();
+  var rec = sftRec.days[key];
+  if (btn) {
+    btn.className = "sft-done" + (rec ? " today" : "");
+    btn.textContent = rec ? "✅ 오늘 안전 체크 완료됨" : "✅ 오늘 3분 안전 체크 완료";
+  }
+  if (rec) {
+    var w = sftWeeks();
+    var wi = 0;
+    for (var i = 0; i < 4; i++) if (w[i].done && w[i].date === sftToday().slice(5).replace("-", "/")) { wi = i + 1; break; }
+    box.innerHTML = '<div class="sft-today">오늘 <b>' + factEsc(sftToday()) + "</b> · " + factEsc(sftCourseName(sftCourse())) +
+      " · 스트레칭 " + (rec.steps || 0) + "/3단계 · <b>" + (wi ? wi + "주차 스탬프 적립" : "이번 주 스탬프 적립") + "</b>" +
+      (sftState.checks.filter(function (v) { return v; }).length < 3 ? "" : "") +
+      (rec.steps < 3 ? "<br>타이머 스트레칭은 아직 " + (rec.steps || 0) + "/3단계입니다. [▶ 시작]으로 3분을 채워 보세요." : "") +
+      "</div>";
+  } else {
+    box.innerHTML = "";
+  }
+}
+
+function sftPaintBoard() {
+  var box = document.getElementById("sftBoard");
+  if (!box) return;
+  var w = sftWeeks();
+  var doneW = sftWeeksDone();
+  var lessons = ["basic", "power", "putt"];
+  var weeksHtml = w.map(function (x, i) {
+    return '<div class="sft-stamp' + (x.done ? (sftRec.demo ? " on demo" : " on") : "") + '">' +
+      '<span class="n">' + (i + 1) + "주차</span>" +
+      '<span class="em">' + (x.done ? "🏅" : "•") + "</span>" +
+      '<span class="d">' + (x.done ? factEsc(x.date) : "안전 체크") + "</span>" +
+    "</div>";
+  }).join("");
+  var lessonsHtml = lessons.map(function (k) {
+    var t = (typeof QRX_TRACKS !== "undefined" && QRX_TRACKS[k]) ? QRX_TRACKS[k] : { em: "🎓", short: k, n: k };
+    var on = !!sftRec.lessons[k];
+    return '<div class="sft-stamp' + (on ? " on" : "") + '">' +
+      '<button data-lv="' + k + '" onclick="sftOpenTrack(this.dataset.lv)">' +
+        '<span class="n">' + factEsc(t.short) + "</span>" +
+        '<span class="em">' + (on ? "✅" : t.em) + "</span>" +
+        '<span class="d">' + (on ? "복습 완료" : "눌러서 복습") + "</span>" +
+      "</button></div>";
+  }).join("");
+  var qrBest = sftRec.quiz.qr || 0, qrT = sftRec.quiz.qrT || 3;
+  var schBest = sftRec.quiz.sch || 0, schT = sftRec.quiz.schT || 10;
+  var canCert = doneW >= 4 || sftRec.demo;
+  box.innerHTML =
+    '<div class="sft-board">' +
+      '<div class="sft-board-t"><span>🏅 4주 안전·룰 수료 인증</span>' +
+        '<span class="sft-board-sub">' + (sftRec.demo ? "시연 " : "") + doneW + "/4주</span></div>" +
+      '<p class="sft-lead" style="margin:7px 0 0;">1주에 한 번 안전 체크를 하면 그 주 스탬프가 채워집니다. 4주가 모이면 수료증이 열립니다.</p>' +
+      '<div class="sft-stamps">' + weeksHtml + "</div>" +
+      '<div class="sft-stamps sft-lstamps" style="margin-top:6px;">' + lessonsHtml + "</div>" +
+      '<div class="sft-quizrow">' +
+        '<div class="sft-quizbox"><b>복습 OX 퀴즈</b><span>' + qrBest + " / " + qrT + '</span><i>' + (qrBest ? "최고 점수" : "복습 STEP에서 풀기") + "</i></div>" +
+        '<div class="sft-quizbox"><b>AI 학교 룰 퀴즈</b><span>' + schBest + " / " + schT + '</span><i>' + (schBest ? "최고 점수" : "10문항 풀기") + "</i></div>" +
+      "</div>" +
+      '<button class="sft-certbtn' + (canCert ? "" : " locked") + '" onclick="sftOpenCert()">' +
+        (canCert ? "🏅 " + (sftRec.demo ? "[시연] " : "") + "안전·룰 교육 수료증 보기" : "🔒 4주를 채우면 수료증이 열립니다 (" + doneW + "/4주)") +
+      "</button>" +
+      '<div class="sft-demo"><span>강사·시연용. 4주 스탬프를 채워 수료증을 미리 확인합니다. 증서에는 ‘시연용 견본’ 표시가 붙습니다.</span>' +
+        '<button class="' + (sftRec.demo ? "on" : "") + '" onclick="sftToggleDemo()">' + (sftRec.demo ? "시연 끄기" : "시연용: 4주 완료 체험") + "</button></div>" +
+    "</div>";
+}
+
+function sftPaintAll() {
+  sftFillCourses();
+  sftPaintProfile();
+  sftPaintTimer();
+  sftPaintChecks();
+  sftPaintToday();
+  sftPaintBoard();
+}
+
+/* ---------- 조작 ---------- */
+function sftCourseChange() {
+  var el = document.getElementById("sftCourse");
+  sftState.course = el ? el.value : sftState.course;
+  sftState.stepsDone = [false, false, false];
+  sftState.stepIdx = 0;
+  sftTimerReset();
+  sftPaintAll();
+  var c = sftCourse();
+  if (c) showToast(sftDetectProfile(c).n + " · " + sftDetectProfile(c).focus + " 3단계로 준비했습니다.");
+}
+function sftFocusStep(i) {
+  i = parseInt(i, 10) || 0;
+  sftState.stepIdx = Math.max(0, Math.min(2, i));
+  if (sftState.mode === 60) sftTimerReset();
+  sftPaintProfile();
+  sftPaintTimer();
+}
+function sftSetDur(sec) {
+  sftState.mode = sec === 60 ? 60 : 180;
+  sftState.running = false;
+  if (sftState.tid) { clearInterval(sftState.tid); sftState.tid = null; }
+  sftState.left = sftState.mode;
+  sftState.stepIdx = 0;
+  sftPaintTimer();
+  sftPaintProfile();
+}
+function sftTimerToggle() {
+  if (sftState.running) { sftTimerPause(); return; }
+  if (sftState.left <= 0) sftState.left = sftState.mode;
+  sftState.running = true;
+  sftState.endAt = Date.now() + sftState.left * 1000;
+  if (sftState.tid) clearInterval(sftState.tid);
+  sftState.tid = setInterval(sftTimerTick, 250);
+  sftPaintTimer();
+}
+function sftTimerPause() {
+  if (!sftState.running) return;
+  sftState.left = Math.max(0, Math.round((sftState.endAt - Date.now()) / 1000));
+  sftState.running = false;
+  if (sftState.tid) { clearInterval(sftState.tid); sftState.tid = null; }
+  sftPaintTimer();
+}
+function sftTimerReset() {
+  sftState.running = false;
+  if (sftState.tid) { clearInterval(sftState.tid); sftState.tid = null; }
+  sftState.left = sftState.mode;
+  sftState.stepIdx = 0;
+  sftPaintTimer();
+  sftPaintProfile();
+}
+function sftTimerTick() {
+  if (!sftState.running) return;
+  var left = Math.max(0, Math.round((sftState.endAt - Date.now()) / 1000));
+  var changed = false;
+  if (sftState.mode === 180) {
+    var elapsed = 180 - left;
+    var doneN = Math.min(3, Math.floor(elapsed / 60));
+    for (var i = 0; i < doneN; i++) if (!sftState.stepsDone[i]) { sftState.stepsDone[i] = true; changed = true; }
+    var idx = Math.min(2, Math.floor(elapsed / 60));
+    if (idx !== sftState.stepIdx) { sftState.stepIdx = idx; changed = true; }
+  }
+  sftState.left = left;
+  sftPaintTimer();
+  if (changed) sftPaintProfile();
+  if (left <= 0) {
+    sftState.running = false;
+    if (sftState.tid) { clearInterval(sftState.tid); sftState.tid = null; }
+    if (sftState.mode === 60) sftState.stepsDone[sftState.stepIdx] = true;
+    else sftState.stepsDone = [true, true, true];
+    sftPaintProfile();
+    sftPaintTimer();
+    try { if (navigator.vibrate) navigator.vibrate([120, 60, 120]); } catch (e) {}
+    showToast("⏱ 스트레칭 시간이 끝났습니다. 이제 안전 체크 3가지를 확인하세요.", 3400);
+  }
+}
+function sftTimerFinish() {
+  var manual = sftState.running || sftState.left > 0;
+  sftState.running = false;
+  if (sftState.tid) { clearInterval(sftState.tid); sftState.tid = null; }
+  sftState.left = 0;
+  if (sftState.mode === 60) sftState.stepsDone[sftState.stepIdx] = true;
+  else if (manual) sftState.stepsDone = [true, true, true];
+  sftPaintProfile();
+  sftPaintTimer();
+  showToast("스트레칭 " + sftState.stepsDone.filter(function (v) { return v; }).length + "/3단계 완료. 마지막으로 안전 체크 3가지를 확인하세요.", 3200);
+}
+function sftOnCheck(i, on) {
+  i = parseInt(i, 10) || 0;
+  sftState.checks[i] = !!on;
+  sftState.need = false;
+  sftPaintChecks();
+}
+function sftFinish() {
+  var missing = [];
+  for (var i = 0; i < 3; i++) if (!sftState.checks[i]) missing.push(i + 1);
+  if (missing.length) {
+    sftState.need = true;
+    sftPaintChecks();
+    showToast("안전 체크 " + missing.join("·") + "번을 확인하고 네모를 눌러 주세요.", 3200);
+    return;
+  }
+  var steps = sftState.stepsDone.filter(function (v) { return v; }).length;
+  var key = sftDayKey();
+  var prev = sftRec.days[key] || {};
+  sftRec.days[key] = {
+    d: sftToday(), slug: sftState.course, org: sftState.org || sftRec.org || "",
+    steps: Math.max(steps, prev.steps || 0), ts: Date.now(), checks: 3
+  };
+  sftRec.org = sftState.org || sftRec.org || "";
+  sftSave();
+  sftPaintAll();
+  var w = sftWeeksDone();
+  showToast("✅ 오늘 3분 안전 체크를 기록했습니다. 4주 스탬프 " + w + "/4주" + (w >= 4 ? " · 수료증이 열렸습니다!" : ""), 3600);
+}
+function sftToggleDemo() {
+  sftRec.demo = !sftRec.demo;
+  sftSave();
+  sftPaintAll();
+  showToast(sftRec.demo ? "시연 모드입니다. 4주 스탬프가 채워진 상태로 수료증을 확인할 수 있습니다. (견본 표시)" : "시연 모드를 껐습니다. 실제 기록만 남습니다.", 3400);
+}
+
+/* ---------- 4주 완료 → 수료증 ---------- */
+function sftOpenTrack(lv) {
+  var t = (typeof QRX_TRACKS !== "undefined" && QRX_TRACKS[lv]) ? QRX_TRACKS[lv] : null;
+  if (!t) return;
+  if (sftState.inQr) {
+    var cur = (typeof qrxCurP !== "undefined" && qrxCurP) ? qrxCurP.lv : "";
+    if (cur && cur !== lv) {
+      showToast("오늘 수업은 " + ((QRX_TRACKS[cur] || {}).n || "다른 레슨") + "입니다. 이 레슨은 전체 앱의 🎓 AI 학교에서 볼 수 있습니다.", 3400);
+      return;
+    }
+    var body = document.getElementById("qrRevBody");
+    if (body) {
+      var els = body.querySelectorAll(".qr-step");
+      for (var i = 0; i < els.length; i++) {
+        if (els[i].querySelector(".qr-step-h") && /핵심 레슨/.test(els[i].textContent || "")) {
+          try { els[i].scrollIntoView({ block: "start", behavior: "smooth" }); } catch (e) {}
+          break;
+        }
+      }
+    }
+    sftMarkLesson(lv);
+    return;
+  }
+  var p = { org: sftRec.org || "", course: sftState.course, lv: lv, note: "", cur: sftRec.courseName || SFT_CUR_DEFAULT };
+  try { qrxOpen(p, true); } catch (e) { showToast("복습 화면을 열지 못했습니다."); }
+}
+function sftMarkLesson(lv) {
+  if (!lv) return;
+  if (!sftRec.lessons[lv]) {
+    sftRec.lessons[lv] = sftToday();
+    sftSave();
+    sftPaintBoard();
+  }
+}
+function sftNoteQrQuiz(score, total) {
+  score = score | 0; total = total || 3;
+  if (score > (sftRec.quiz.qr || 0)) { sftRec.quiz.qr = score; sftRec.quiz.qrT = total; sftSave(); sftPaintBoard(); }
+}
+function sftNoteSchoolQuiz(score, total) {
+  score = score | 0; total = total || 10;
+  if (score > (sftRec.quiz.sch || 0)) { sftRec.quiz.sch = score; sftRec.quiz.schT = total; sftSave(); sftPaintBoard(); }
+}
+
+/* ---------- 수료증 데이터 ---------- */
+function sftCertDefaults() {
+  var org = sftState.org || sftRec.org || "";
+  if (!org) { try { org = localStorage.getItem(SFT_ORG_KEY) || ""; } catch (e) {} }
+  if (!org) org = "우리 동호회";
+  return {
+    name: sftRec.name || "",
+    org: org,
+    courseName: sftRec.courseName || SFT_CUR_DEFAULT
+  };
+}
+function sftCertBodyLines() {
+  var org = (document.getElementById("sftOrg").value || "").trim() || "위 기관";
+  var cur = (document.getElementById("sftCourseName").value || "").trim() || SFT_CUR_DEFAULT;
+  var checks = sftCheckCount();
+  var weeks = sftWeeksDone();
+  var lessons = 0;
+  for (var k in sftRec.lessons) if (sftRec.lessons.hasOwnProperty(k)) lessons++;
+  var q = [];
+  if (sftRec.quiz.qr) q.push("복습 " + sftRec.quiz.qr + "/" + (sftRec.quiz.qrT || 3));
+  if (sftRec.quiz.sch) q.push("AI 학교 " + sftRec.quiz.sch + "/" + (sftRec.quiz.schT || 10));
+  var quizTxt = q.length ? "안전·룰 OX 퀴즈(" + q.join(" · ") + ")를 풀고," : "안전·룰 OX 퀴즈를 풀고,";
+  return [
+    "위 사람은 " + org + "의 「" + cur + "」을",
+    weeks + "주간 이수하고, 구장별 3분 안전·스트레칭 체크 " + checks + "회와",
+    "핵심 레슨 " + Math.max(lessons, sftRec.demo ? 3 : lessons) + "종 복습, " + quizTxt,
+    "교육 과정을 모두 마쳤으므로 이 증서를 수여합니다."
+  ];
+}
+function sftCertNumber(d) {
+  var t = d.replace(/-/g, "");
+  return "제 SFT-" + t + "-01 호";
+}
+function sftKoreanDate(iso) {
+  var p = String(iso || sftToday()).split("-");
+  return p[0] + "년 " + parseInt(p[1], 10) + "월 " + parseInt(p[2], 10) + "일";
+}
+function sftWrap(g, text, maxW) {
+  var words = String(text || "").split(/\s+/), lines = [], cur = "";
+  for (var i = 0; i < words.length; i++) {
+    var test = cur ? cur + " " + words[i] : words[i];
+    if (g.measureText(test).width > maxW && cur) { lines.push(cur); cur = words[i]; }
+    else cur = test;
+  }
+  if (cur) lines.push(cur);
+  return lines;
+}
+function sftSeal(g, cx, cy, s) {
+  g.save();
+  g.translate(cx, cy);
+  g.rotate(-0.06);
+  g.fillStyle = "#f0d38a";
+  drawRoundRect(g, -s / 2 - 7, -s / 2 - 7, s + 14, s + 14, 14);
+  g.fill();
+  g.fillStyle = "#b91c1c";
+  drawRoundRect(g, -s / 2, -s / 2, s, s, 10);
+  g.fill();
+  g.strokeStyle = "#fbe7b4";
+  g.lineWidth = 3;
+  drawRoundRect(g, -s / 2 + 9, -s / 2 + 9, s - 18, s - 18, 6);
+  g.stroke();
+  g.fillStyle = "#fff8e6";
+  g.textAlign = "center";
+  g.textBaseline = "middle";
+  g.font = "900 " + Math.round(s * 0.215) + "px " + SFT_FONT;
+  g.fillText("파크골프", 0, -s * 0.245);
+  g.fillText("안전·룰", 0, 0);
+  g.font = "900 " + Math.round(s * 0.175) + "px " + SFT_FONT;
+  g.fillText("수료인증", 0, s * 0.245);
+  g.restore();
+  g.textAlign = "left";
+  g.textBaseline = "alphabetic";
+}
+
+function sftDrawCert(canvas) {
+  var W = 1600, H = 1130;
+  canvas.width = W; canvas.height = H;
+  var g = canvas.getContext("2d");
+  var name = (document.getElementById("sftStuName").value || "").trim() || "성명을 입력하세요";
+  var org = (document.getElementById("sftOrg").value || "").trim() || "우리 동호회";
+  var cur = (document.getElementById("sftCourseName").value || "").trim() || SFT_CUR_DEFAULT;
+  var today = sftToday();
+
+  /* 배경 */
+  g.fillStyle = "#fffdf6";
+  g.fillRect(0, 0, W, H);
+  var grad = g.createLinearGradient(0, 0, W, H);
+  grad.addColorStop(0, "rgba(255,244,214,0.55)");
+  grad.addColorStop(0.5, "rgba(255,255,255,0)");
+  grad.addColorStop(1, "rgba(230,246,235,0.55)");
+  g.fillStyle = grad;
+  g.fillRect(0, 0, W, H);
+
+  /* 테두리 */
+  g.strokeStyle = "#c9a44c"; g.lineWidth = 9; g.strokeRect(40, 40, W - 80, H - 80);
+  g.strokeStyle = "#e6d3a0"; g.lineWidth = 2.5; g.strokeRect(62, 62, W - 124, H - 124);
+  g.strokeStyle = "#f0e3c2"; g.lineWidth = 1.5; g.strokeRect(74, 74, W - 148, H - 148);
+
+  /* 모서리 장식 */
+  g.fillStyle = "#c9a44c";
+  [[40, 40], [W - 40, 40], [40, H - 40], [W - 40, H - 40]].forEach(function (p) {
+    g.save(); g.translate(p[0], p[1]); g.rotate(Math.PI / 4); g.fillRect(-11, -11, 22, 22); g.restore();
+  });
+
+  g.textAlign = "center";
+
+  /* 상단 표제 */
+  g.fillStyle = "#a1802e";
+  g.font = "800 27px " + SFT_FONT;
+  g.fillText("파크골프 안전·룰 4주 과정 인증", W / 2, 148);
+
+  g.fillStyle = "#14532d";
+  g.font = "900 92px " + SFT_FONT;
+  g.fillText("수  료  증", W / 2, 268);
+
+  g.strokeStyle = "#d8c07a"; g.lineWidth = 3;
+  g.beginPath(); g.moveTo(W / 2 - 230, 300); g.lineTo(W / 2 + 230, 300); g.stroke();
+
+  /* 발급번호 */
+  g.textAlign = "right";
+  g.fillStyle = "#a1802e";
+  g.font = "700 21px " + SFT_FONT;
+  g.fillText(sftCertNumber(today), W - 118, 120);
+  g.textAlign = "center";
+
+  /* 기관 · 과정 */
+  g.fillStyle = "#334155";
+  g.font = "800 34px " + SFT_FONT;
+  var orgLines = sftWrap(g, org, W - 480).slice(0, 2);
+  orgLines.forEach(function (ln, i) { g.fillText(ln, W / 2, 366 + i * 44); });
+  var y0 = 366 + orgLines.length * 44;
+
+  g.fillStyle = "#7c6f4a";
+  g.font = "700 24px " + SFT_FONT;
+  g.fillText(cur, W / 2, y0 + 8);
+
+  /* 성명 */
+  var nameY = y0 + 132;
+  g.fillStyle = "#a1802e";
+  g.font = "800 22px " + SFT_FONT;
+  g.fillText("성    명", W / 2, nameY - 76);
+  g.fillStyle = "#17251b";
+  g.font = "900 62px " + SFT_FONT;
+  g.fillText(name, W / 2, nameY);
+  var nw = Math.min(520, Math.max(300, g.measureText(name).width + 120));
+  g.strokeStyle = "#c9a44c"; g.lineWidth = 2.5;
+  g.beginPath(); g.moveTo(W / 2 - nw / 2, nameY + 22); g.lineTo(W / 2 + nw / 2, nameY + 22); g.stroke();
+
+  /* 본문 */
+  var lines = sftCertBodyLines();
+  var by = nameY + 108;
+  g.fillStyle = "#334155";
+  g.font = "700 31px " + SFT_FONT;
+  var all = [];
+  lines.forEach(function (ln) {
+    sftWrap(g, ln, W - 300).forEach(function (x) { all.push(x); });
+  });
+  /* 줄이 많으면 본문 글씨를 한 단계 줄여 날짜·직인 자리를 지킨다 */
+  if (all.length > 4) {
+    g.font = "700 27px " + SFT_FONT;
+    all = [];
+    lines.forEach(function (ln) {
+      sftWrap(g, ln, W - 300).forEach(function (x) { all.push(x); });
+    });
+  }
+  if (all.length > 6) all = all.slice(0, 6);
+  var lh = all.length > 4 ? 43 : 50;
+  all.forEach(function (ln, i) { g.fillText(ln, W / 2, by + i * lh); });
+
+  /* 수료일 */
+  var dateY = Math.min(Math.max(by + all.length * lh + 56, 800), 904);
+  g.fillStyle = "#17251b";
+  g.font = "800 34px " + SFT_FONT;
+  g.fillText(sftKoreanDate(today), W / 2, dateY);
+
+  /* 발급 기관 · 직인 */
+  var issueY = dateY + 74;
+  g.fillStyle = "#14532d";
+  g.font = "800 30px " + SFT_FONT;
+  g.fillText("파크골프 AI 학교 · " + (org.length > 22 ? org.slice(0, 22) + "…" : org), W / 2, issueY);
+  sftSeal(g, W - 232, issueY - 58, 150);
+
+  /* 시연 견본 표시 (좌측 상단 모서리 라벨) */
+  if (sftRec.demo) {
+    g.save();
+    g.fillStyle = "rgba(148,163,184,0.14)";
+    drawRoundRect(g, 96, 150, 208, 52, 26);
+    g.fill();
+    g.fillStyle = "#8b9bb0";
+    g.font = "900 26px " + SFT_FONT;
+    g.textAlign = "center";
+    g.fillText("시연용 견본", 200, 185);
+    g.restore();
+    g.textAlign = "center";
+  }
+
+  /* 하단 */
+  g.textAlign = "left";
+  g.fillStyle = "#a1802e";
+  g.font = "700 21px " + SFT_FONT;
+  g.fillText("⛳ 파크골프 AI 프로 · 안전·룰 수료 인증 (v1.36)", 118, H - 92);
+  g.textAlign = "left";
+}
+
+function sftPaintCertSoon() {
+  if (sftState.certTid) clearTimeout(sftState.certTid);
+  sftState.certTid = setTimeout(function () {
+    sftState.certTid = null;
+    var c = document.getElementById("sftCertCanvas");
+    if (c) { try { sftDrawCert(c); } catch (e) {} }
+  }, 130);
+}
+function sftOpenCert() {
+  var w = sftWeeksDone();
+  if (w < 4 && !sftRec.demo) {
+    showToast("4주 안전 체크가 " + w + "/4주입니다. 4주를 채우면 수료증이 열립니다. 시연은 [시연용: 4주 완료 체험]을 눌러 주세요.", 4000);
+    return;
+  }
+  var d = sftCertDefaults();
+  document.getElementById("sftStuName").value = d.name || "";
+  document.getElementById("sftOrg").value = d.org;
+  document.getElementById("sftCourseName").value = d.courseName;
+  var c = document.getElementById("sftCertCanvas");
+  if (c) sftDrawCert(c);
+  document.getElementById("sftCertModal").classList.add("open");
+  setTimeout(function () { var el = document.getElementById("sftStuName"); if (el) { try { el.focus(); el.select(); } catch (e) {} } }, 220);
+}
+function sftCertFileName() {
+  var name = (document.getElementById("sftStuName").value || "").trim() || "수강생";
+  return "수료증_" + safeFileName(name) + "_" + sftToday().replace(/-/g, "") + ".png";
+}
+function sftSaveCertPng() {
+  try {
+    var c = document.getElementById("sftCertCanvas");
+    sftDrawCert(c);
+    /* 입력값도 함께 저장 */
+    sftRec.name = (document.getElementById("sftStuName").value || "").trim();
+    sftRec.org = (document.getElementById("sftOrg").value || "").trim();
+    sftRec.courseName = (document.getElementById("sftCourseName").value || "").trim() || SFT_CUR_DEFAULT;
+    sftSave();
+    try { localStorage.setItem(SFT_CUR_KEY, sftRec.courseName); } catch (e) {}
+    var a = document.createElement("a");
+    a.href = c.toDataURL("image/png");
+    a.download = sftCertFileName();
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    sftPaintAll();
+    showToast("🖼️ 수료증 PNG를 저장했습니다. 카톡·문자로 보내거나 인쇄할 수 있습니다.", 3600);
+  } catch (e) {
+    showToast("수료증 저장에 실패했습니다. 다시 시도해 주세요.");
+  }
+}
+function sftShareCert() {
+  try {
+    var c = document.getElementById("sftCertCanvas");
+    sftDrawCert(c);
+    sftRec.name = (document.getElementById("sftStuName").value || "").trim();
+    sftRec.org = (document.getElementById("sftOrg").value || "").trim();
+    sftSave();
+    if (!c.toBlob) { sftSaveCertPng(); return; }
+    c.toBlob(function (blob) {
+      if (!blob) { sftSaveCertPng(); return; }
+      var file = null;
+      try { file = new File([blob], sftCertFileName(), { type: "image/png" }); } catch (e) {}
+      if (file && navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
+        navigator.share({ files: [file], title: "파크골프 안전·룰 교육 수료증", text: "파크골프 안전·룰 4주 과정 수료증입니다." }).catch(function () {});
+      } else {
+        sftSaveCertPng();
+        showToast("이 브라우저는 바로 공유가 안 되어 PNG로 저장했습니다. 사진첩에서 카톡으로 보내 주세요.", 4000);
+      }
+    }, "image/png");
+  } catch (e) {
+    sftSaveCertPng();
+  }
+}
+
+/* ---------- ?qr=1 복습 화면 STEP 1 로 옮겨 붙이기 ---------- */
+function sftUnmountQr() {
+  var slot = document.getElementById("sftSlot");
+  var card = document.getElementById("sftCard");
+  if (slot && card && card.parentNode !== slot) {
+    card.classList.remove("in-qr");
+    slot.appendChild(card);
+  }
+  var wrap = document.getElementById("sftQrStep");
+  if (wrap && wrap.parentNode) wrap.parentNode.removeChild(wrap);
+  sftState.inQr = false;
+}
+function sftMountQr(course, org) {
+  var body = document.getElementById("qrRevBody");
+  var card = document.getElementById("sftCard");
+  if (!body || !card) return;
+  var wrap = document.getElementById("sftQrStep");
+  if (!wrap) {
+    wrap = document.createElement("div");
+    wrap.className = "qr-step";
+    wrap.id = "sftQrStep";
+    wrap.innerHTML = '<div class="qr-step-no">STEP 1</div>' +
+      '<div class="qr-step-h">🛡️ 라운딩 전 3분 안전·스트레칭 체크</div>' +
+      '<p class="qr-step-sub">오늘 구장 지형에 맞춰 발목 → 허리 → 균형 순서로 준비하고, 라운딩 전 안전 체크 3가지를 확인합니다.</p>';
+    body.insertBefore(wrap, body.firstChild);
+  }
+  card.classList.add("in-qr");
+  wrap.appendChild(card);
+  sftState.inQr = true;
+  if (course && strategyBySlug(course)) sftState.course = course;
+  if (org) sftState.org = org;
+  /* 오늘의 과정명 칩 · 화면에 보인 레슨은 복습한 것으로 기록 */
+  var chips = document.querySelector("#qrRevHero .qr-hero-chips");
+  if (chips && !chips.querySelector(".sft-cur-chip")) {
+    var curName = (typeof qrxCurP !== "undefined" && qrxCurP && qrxCurP.cur) ? qrxCurP.cur : (sftRec.courseName || "");
+    if (curName) {
+      var sp = document.createElement("span");
+      sp.className = "sft-cur-chip";
+      sp.textContent = "🎖️ " + curName;
+      chips.appendChild(sp);
+    }
+  }
+  if (typeof qrxCurP !== "undefined" && qrxCurP && qrxCurP.lv) sftMarkLesson(qrxCurP.lv);
+  sftRenumberQrSteps();
+  sftPaintAll();
+}
+function sftRenumberQrSteps() {
+  var body = document.getElementById("qrRevBody");
+  if (!body) return;
+  var steps = body.querySelectorAll(".qr-step");
+  var n = 0;
+  for (var i = 0; i < steps.length; i++) {
+    if (steps[i].id === "sftQrStep") continue;
+    n++;
+    var no = steps[i].querySelector(".qr-step-no");
+    if (no) no.textContent = "STEP " + (n + 1);
+  }
+}
+
+/* ---------- 기존 함수 연결 ---------- */
+function sftHook() {
+  if (typeof qrxOpen === "function" && !qrxOpen.__sft) {
+    var _open = qrxOpen;
+    qrxOpen = function (p, isPreview) {
+      try { sftUnmountQr(); } catch (e) {}
+      _open(p, isPreview);
+      try {
+        sftMountQr(p && p.course, p && p.org);
+        if (p && p.cur) { sftRec.courseName = p.cur; sftSave(); }
+        if (p && p.lv) sftMarkLesson(p.lv);
+      } catch (e) {}
+    };
+    qrxOpen.__sft = 1;
+  }
+  if (typeof qrxClose === "function" && !qrxClose.__sft) {
+    var _close = qrxClose;
+    qrxClose = function () {
+      _close.apply(null, arguments);
+      try { sftUnmountQr(); } catch (e) {}
+    };
+    qrxClose.__sft = 1;
+  }
+  if (typeof schRender === "function" && !schRender.__sft) {
+    var _sch = schRender;
+    schRender = function () {
+      _sch.apply(null, arguments);
+      try { sftFillCourses(); sftPaintBoard(); sftPaintToday(); } catch (e) {}
+    };
+    schRender.__sft = 1;
+  }
+  if (typeof schRenderQuiz === "function" && !schRenderQuiz.__sft) {
+    var _sq = schRenderQuiz;
+    schRenderQuiz = function () {
+      _sq.apply(null, arguments);
+      try {
+        if (typeof SCH_QUIZ !== "undefined" && schQuiz && schQuiz.i >= SCH_QUIZ.length) sftNoteSchoolQuiz(schQuiz.score, SCH_QUIZ.length);
+      } catch (e) {}
+    };
+    schRenderQuiz.__sft = 1;
+  }
+  if (typeof qrxQuizRender === "function" && !qrxQuizRender.__sft) {
+    var _qq = qrxQuizRender;
+    qrxQuizRender = function () {
+      _qq.apply(null, arguments);
+      try {
+        var t = (QRX_TRACKS[(qrxCurP && qrxCurP.lv) || "basic"] || QRX_TRACKS.basic);
+        if (qrxQuiz && t && qrxQuiz.i >= t.quiz.length) sftNoteQrQuiz(qrxQuiz.score, t.quiz.length);
+      } catch (e) {}
+    };
+    qrxQuizRender.__sft = 1;
+  }
+}
+
+/* ---------- 시작 ---------- */
+function sftInit() {
+  sftLoad();
+  sftHook();
+  var c = sftCourse();
+  if (c) sftState.course = c.slug;
+  sftFillCourses();
+  sftPaintAll();
+  var q = {};
+  try { q = qrxUrlParams(); } catch (e) {}
+  if (String(q.qr || "") === "1") {
+    sftMountQr(q.course, q.org);
+    if (q.cur) { sftRec.courseName = q.cur; sftSave(); sftPaintBoard(); }
+  }
+}
+sftInit();
 </script>
 </body>
 </html>
