@@ -13936,7 +13936,8 @@ function ypnScene(h, c) {
       '<path d="M226 250 q10 -10 20 0"/><path d="M246 240 q10 -11 20 0"/><path d="M266 256 q10 -10 20 0"/></g>';
     mark += '<g fill="#2f6b45" opacity=".95">' +
       '<ellipse cx="236" cy="240" rx="16" ry="9"/><ellipse cx="256" cy="230" rx="18" ry="10"/><ellipse cx="276" cy="246" rx="15" ry="9"/></g>';
-    mark += '<text x="292" y="226" font-size="8" fill="#2f5d3a" font-weight="800" text-anchor="end">소나무 숲</text>';
+    mark += '<rect x="230" y="212" width="62" height="13" rx="5" fill="#f0fdf4" opacity=".92"/>';
+    mark += '<text x="288" y="222" font-size="8" fill="#2f5d3a" font-weight="800" text-anchor="end">소나무 숲</text>';
   } else if (L === "lovetree") {
     /* 화천 산천어 — 메타세콰이어 가로수 길과 거례리 사랑나무(A5 티에서 보임) */
     mark += '<g opacity=".95">';
@@ -13954,7 +13955,9 @@ function ypnScene(h, c) {
       '<path d="M-2 0 C-10 -26 -22 -30 -14 -44" stroke="#4d3d29" stroke-width="1.2" fill="none"/>' +
       '<circle cx="-6" cy="-52" r="16" fill="#3f8a4f"/><circle cx="8" cy="-58" r="18" fill="#4a9a58"/>' +
       '<circle cx="0" cy="-70" r="15" fill="#57a862"/><circle cx="-16" cy="-64" r="12" fill="#4a9257"/></g>';
-    mark += '<text x="' + (lx - 16) + '" y="' + (ly - (loveBig ? 58 : 40)) + '" font-size="' + (loveBig ? "9.5" : "8") + '" fill="#7a3b22" font-weight="900" text-anchor="end">' + (loveBig ? "400년 사랑나무" : "사랑나무") + '</text>';
+    const lw = loveBig ? 76 : 50, lh = 15;
+    mark += '<rect x="' + (lx - 24 - lw) + '" y="' + (ly + 4) + '" width="' + lw + '" height="' + lh + '" rx="5" fill="#fff7ed" opacity=".94"/>';
+    mark += '<text x="' + (lx - 28) + '" y="' + (ly + 15) + '" font-size="' + (loveBig ? "9" : "8") + '" fill="#7a3b22" font-weight="900" text-anchor="end">' + (loveBig ? "400년 사랑나무" : "사랑나무") + '</text>';
   } else if (L === "net") {
     mark += '<g stroke="#7f8ea3" stroke-width="1.1" opacity=".8">' +
       '<path d="M240 380 L240 212"/><path d="M268 380 L268 212"/><path d="M296 380 L296 212"/>' +
