@@ -10990,11 +10990,11 @@ const GUMI_COURSE = {
     "caution": [
      [
       0.34,
-      "왼쪽 연못"
+      "연못"
      ],
      [
       0.62,
-      "오른쪽 해저드"
+      "해저드"
      ]
     ]
    }
@@ -11368,7 +11368,7 @@ const GUMI_COURSE = {
     "caution": [
      [
       0.72,
-      "도그레그(방향 미확인)"
+      "도그레그"
      ]
     ]
    }
@@ -11574,7 +11574,7 @@ const GUMI_COURSE = {
     "caution": [
      [
       0.66,
-      "도그레그(방향 미확인)"
+      "도그레그"
      ]
     ]
    }
@@ -11752,7 +11752,7 @@ const GUMI_COURSE = {
     "caution": [
      [
       0.58,
-      "도그레그(방향 미확인)"
+      "도그레그"
      ]
     ]
    }
@@ -11822,7 +11822,7 @@ const GUMI_COURSE = {
     "caution": [
      [
       0.62,
-      "도그레그(방향 미확인)"
+      "도그레그"
      ]
     ]
    }
@@ -12370,7 +12370,7 @@ const YANGSAN_COURSE = {
     "caution": [
      [
       0.45,
-      "초반 OB 잦은 구간"
+      "OB 주의"
      ]
     ]
    }
@@ -12635,7 +12635,7 @@ const YANGSAN_COURSE = {
     "caution": [
      [
       0.55,
-      "벙커(위치 미확인)"
+      "벙커"
      ]
     ]
    }
@@ -12770,7 +12770,7 @@ const YANGSAN_COURSE = {
     "caution": [
      [
       0.6,
-      "벙커(위치 미확인)"
+      "벙커"
      ]
     ]
    }
@@ -12972,7 +12972,7 @@ const YANGSAN_COURSE = {
     "caution": [
      [
       0.56,
-      "도그레그(방향 미확인)"
+      "도그레그"
      ]
     ]
    }
@@ -13042,7 +13042,7 @@ const YANGSAN_COURSE = {
     "caution": [
      [
       0.6,
-      "도그레그(방향 미확인)"
+      "도그레그"
      ]
     ]
    }
@@ -13080,7 +13080,7 @@ const YANGSAN_COURSE = {
     "caution": [
      [
       0.62,
-      "도그레그(방향 미확인)"
+      "도그레그"
      ]
     ]
    }
@@ -13119,7 +13119,7 @@ const YANGSAN_COURSE = {
     "caution": [
      [
       0.5,
-      "ㄱ자 도그레그"
+      "ㄱ자"
      ]
     ]
    }
@@ -13157,7 +13157,7 @@ const YANGSAN_COURSE = {
     "caution": [
      [
       0.64,
-      "도그레그(방향 미확인)"
+      "도그레그"
      ]
     ]
    }
@@ -17164,11 +17164,7 @@ function ypnSvg(h, c) {
     s += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="7" fill="#5fae59" stroke="#3f7d3a" stroke-width="1.2"/>';
   });
   /* 주의 표시 */
-  (g.caution || []).forEach(function (c) {
-    const p = ypnPt(pts, c[0]);
-    s += '<text x="' + p[0] + '" y="' + (p[1] - 26) + '" font-size="13" text-anchor="middle">⚠️</text>';
-    s += '<text x="' + p[0] + '" y="' + (p[1] - 14) + '" font-size="8" fill="#b45309" font-weight="800" text-anchor="middle">' + factEsc(c[1]) + '</text>';
-  });
+  /* v1.38 : 주의 표시는 아래(거리 칩을 다 그린 뒤)에서 한 번에 얹는다 */
   /* 그린 */
   const gp = geo.green;
   const pot = (g.green || "pot") === "pot";
@@ -17221,6 +17217,18 @@ function ypnSvg(h, c) {
     s += '<rect x="' + (gp[0] + 12) + '" y="' + (gp[1] - 30) + '" width="38" height="15" rx="7" fill="#fff7ed" stroke="#fdba74" stroke-width="1"/>';
     s += '<text x="' + (gp[0] + 31) + '" y="' + (gp[1] - 19) + '" font-size="9.5" fill="#c2410c" font-weight="900" text-anchor="middle">' + a.d1 + 'm</text>';
   }
+  /* v1.38 : 주의 표시는 거리 칩을 다 그린 뒤 맨 위에 얹고, 칩과 겹치면 16퍼센트 뒤로 민다
+     ('도그레그(방향 미확인)' 같은 긴 이름이 55m 칩에 가리지 않게) */
+  (g.caution || []).forEach(function (c) {
+    let ca = c[0];
+    if (Math.abs(ca - d1) < 0.10 || Math.abs(ca - d2f) < 0.10) ca = Math.min(0.95, ca + 0.16);
+    const p = ypnPt(pts, ca);
+    const lbl = String(c[1] || "");
+    const lw = Math.max(18, lbl.length * 7.2 + 8);
+    s += '<rect x="' + (p[0] - lw / 2) + '" y="' + (p[1] - 24) + '" width="' + lw + '" height="11.5" rx="3.5" fill="#fffbeb" opacity=".95"/>';
+    s += '<text x="' + p[0] + '" y="' + (p[1] - 26) + '" font-size="13" text-anchor="middle">⚠️</text>';
+    s += '<text x="' + p[0] + '" y="' + (p[1] - 14) + '" font-size="8" fill="#b45309" font-weight="800" text-anchor="middle">' + factEsc(lbl) + '</text>';
+  });
   s += '<text x="150" y="374" font-size="8.5" fill="#78716c" text-anchor="middle">' + factEsc(h.cl + " " + h.h + "번 · 파" + h.par + " · " + h.m + "m") + '</text>';
   s += '</svg>';
   return s;
