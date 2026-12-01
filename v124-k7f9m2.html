@@ -17883,8 +17883,8 @@ function ypnPicHtml(c, h) {
     note = '<p class="ypn3d-note"><b>🏌️ 티박스 3D 원근뷰</b> — 티박스에 선 눈높이에서 그린·깃발을 바라본 구도입니다. 잔디 결·좌우 나무·벙커·OB, 고저 경사와 추천 탄도(점선)를 홀 데이터로 그렸습니다. 사진이 아닌 자체 제작 도식입니다.</p>';
   }
   s += '<div class="ypn-view-pic">' + pic + '</div>';
-  if (scene) return s + note;
-  return s + ypnLegendHtml() + note;
+  if (scene) return s + note + '</div>';
+  return s + ypnLegendHtml() + note + '</div>';
 }function ypnMapPanel(c, h) {
   return '<div class="ypn-map">' + ypnSvg(h, c) + ypnLegendHtml() +
     '<p class="ypn-mapnote">' + factEsc(ypnMapNote(c, h)) + '</p></div>';
