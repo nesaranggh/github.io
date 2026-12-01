@@ -2927,7 +2927,8 @@
 
 /* --- 인쇄 : 보고서 모달만 A4 한 장으로 --- */
 @media print {
-  @page { size: A4 portrait; margin: 8mm; }
+  body.rep-print { margin: 0 !important; padding: 0 !important; }
+  @page { size: A4 portrait; margin: 0; }
   body.rep-print > *:not(#repModal) { display: none !important; }
   body.rep-print { background: #fff !important; }
   body.rep-print #repModal {
