@@ -1,0 +1,861 @@
+{
+ "slug": "yeongcheon-westwood",
+ "name": "영천 웨스트우드 파크골프장",
+ "tag": "WC",
+ "holes": [
+  {
+   "c": "A",
+   "h": 1,
+   "par": 3,
+   "m": 51,
+   "status": "verified",
+   "shape": "straight",
+   "green": "normal",
+   "ob": [],
+   "caution": 0,
+   "path": [
+    [
+     50.0,
+     92.6
+    ],
+    [
+     50.0,
+     24.2
+    ]
+   ],
+   "hole": [
+    50.0,
+    17.4
+   ],
+   "plan": [
+    49,
+    0,
+    0
+   ]
+  },
+  {
+   "c": "A",
+   "h": 2,
+   "par": null,
+   "m": null,
+   "status": "unverified",
+   "shape": "straight",
+   "green": "normal",
+   "ob": [],
+   "caution": 0,
+   "path": [
+    [
+     50.0,
+     92.6
+    ],
+    [
+     50.0,
+     24.2
+    ]
+   ],
+   "hole": [
+    50.0,
+    17.4
+   ],
+   "plan": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "c": "A",
+   "h": 3,
+   "par": null,
+   "m": null,
+   "status": "unverified",
+   "shape": "straight",
+   "green": "normal",
+   "ob": [],
+   "caution": 0,
+   "path": [
+    [
+     50.0,
+     92.6
+    ],
+    [
+     50.0,
+     24.2
+    ]
+   ],
+   "hole": [
+    50.0,
+    17.4
+   ],
+   "plan": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "c": "A",
+   "h": 4,
+   "par": null,
+   "m": null,
+   "status": "unverified",
+   "shape": "straight",
+   "green": "normal",
+   "ob": [],
+   "caution": 0,
+   "path": [
+    [
+     50.0,
+     92.6
+    ],
+    [
+     50.0,
+     24.2
+    ]
+   ],
+   "hole": [
+    50.0,
+    17.4
+   ],
+   "plan": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "c": "A",
+   "h": 5,
+   "par": null,
+   "m": null,
+   "status": "unverified",
+   "shape": "straight",
+   "green": "normal",
+   "ob": [],
+   "caution": 0,
+   "path": [
+    [
+     50.0,
+     92.6
+    ],
+    [
+     50.0,
+     24.2
+    ]
+   ],
+   "hole": [
+    50.0,
+    17.4
+   ],
+   "plan": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "c": "A",
+   "h": 6,
+   "par": null,
+   "m": null,
+   "status": "unverified",
+   "shape": "straight",
+   "green": "normal",
+   "ob": [],
+   "caution": 0,
+   "path": [
+    [
+     50.0,
+     92.6
+    ],
+    [
+     50.0,
+     24.2
+    ]
+   ],
+   "hole": [
+    50.0,
+    17.4
+   ],
+   "plan": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "c": "A",
+   "h": 7,
+   "par": null,
+   "m": null,
+   "status": "unverified",
+   "shape": "bend",
+   "green": "normal",
+   "ob": [],
+   "caution": 0,
+   "path": [
+    [
+     50.0,
+     92.6
+    ],
+    [
+     50.0,
+     62.6
+    ],
+    [
+     68.7,
+     40.0
+    ]
+   ],
+   "hole": [
+    73.3,
+    32.6
+   ],
+   "plan": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "c": "A",
+   "h": 8,
+   "par": null,
+   "m": null,
+   "status": "unverified",
+   "shape": "straight",
+   "green": "normal",
+   "ob": [],
+   "caution": 0,
+   "path": [
+    [
+     50.0,
+     92.6
+    ],
+    [
+     50.0,
+     24.2
+    ]
+   ],
+   "hole": [
+    50.0,
+    17.4
+   ],
+   "plan": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "c": "A",
+   "h": 9,
+   "par": null,
+   "m": null,
+   "status": "unverified",
+   "shape": "straight",
+   "green": "normal",
+   "ob": [],
+   "caution": 0,
+   "path": [
+    [
+     50.0,
+     92.6
+    ],
+    [
+     50.0,
+     24.2
+    ]
+   ],
+   "hole": [
+    50.0,
+    17.4
+   ],
+   "plan": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "c": "B",
+   "h": 1,
+   "par": 5,
+   "m": 145,
+   "status": "verified",
+   "shape": "straight",
+   "green": "normal",
+   "ob": [],
+   "caution": 0,
+   "path": [
+    [
+     50.0,
+     92.6
+    ],
+    [
+     50.0,
+     24.2
+    ]
+   ],
+   "hole": [
+    50.0,
+    17.4
+   ],
+   "plan": [
+    50,
+    50,
+    45
+   ]
+  },
+  {
+   "c": "B",
+   "h": 2,
+   "par": null,
+   "m": null,
+   "status": "unverified",
+   "shape": "bend",
+   "green": "normal",
+   "ob": [],
+   "caution": 0,
+   "path": [
+    [
+     50.0,
+     92.6
+    ],
+    [
+     50.0,
+     62.6
+    ],
+    [
+     68.7,
+     40.0
+    ]
+   ],
+   "hole": [
+    73.3,
+    32.6
+   ],
+   "plan": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "c": "B",
+   "h": 3,
+   "par": null,
+   "m": null,
+   "status": "unverified",
+   "shape": "bend",
+   "green": "normal",
+   "ob": [],
+   "caution": 0,
+   "path": [
+    [
+     50.0,
+     92.6
+    ],
+    [
+     50.0,
+     62.6
+    ],
+    [
+     68.7,
+     40.0
+    ]
+   ],
+   "hole": [
+    73.3,
+    32.6
+   ],
+   "plan": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "c": "B",
+   "h": 4,
+   "par": null,
+   "m": null,
+   "status": "unverified",
+   "shape": "bend",
+   "green": "normal",
+   "ob": [],
+   "caution": 0,
+   "path": [
+    [
+     50.0,
+     92.6
+    ],
+    [
+     50.0,
+     62.6
+    ],
+    [
+     68.7,
+     40.0
+    ]
+   ],
+   "hole": [
+    73.3,
+    32.6
+   ],
+   "plan": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "c": "B",
+   "h": 5,
+   "par": null,
+   "m": null,
+   "status": "unverified",
+   "shape": "bend",
+   "green": "normal",
+   "ob": [],
+   "caution": 1,
+   "path": [
+    [
+     50.0,
+     92.6
+    ],
+    [
+     50.0,
+     62.6
+    ],
+    [
+     68.7,
+     40.0
+    ]
+   ],
+   "hole": [
+    73.3,
+    32.6
+   ],
+   "plan": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "c": "B",
+   "h": 6,
+   "par": null,
+   "m": null,
+   "status": "unverified",
+   "shape": "straight",
+   "green": "normal",
+   "ob": [],
+   "caution": 0,
+   "path": [
+    [
+     50.0,
+     92.6
+    ],
+    [
+     50.0,
+     24.2
+    ]
+   ],
+   "hole": [
+    50.0,
+    17.4
+   ],
+   "plan": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "c": "B",
+   "h": 7,
+   "par": null,
+   "m": null,
+   "status": "unverified",
+   "shape": "straight",
+   "green": "normal",
+   "ob": [],
+   "caution": 0,
+   "path": [
+    [
+     50.0,
+     92.6
+    ],
+    [
+     50.0,
+     24.2
+    ]
+   ],
+   "hole": [
+    50.0,
+    17.4
+   ],
+   "plan": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "c": "B",
+   "h": 8,
+   "par": null,
+   "m": null,
+   "status": "unverified",
+   "shape": "bend",
+   "green": "normal",
+   "ob": [],
+   "caution": 0,
+   "path": [
+    [
+     50.0,
+     92.6
+    ],
+    [
+     50.0,
+     62.6
+    ],
+    [
+     68.7,
+     40.0
+    ]
+   ],
+   "hole": [
+    73.3,
+    32.6
+   ],
+   "plan": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "c": "B",
+   "h": 9,
+   "par": null,
+   "m": null,
+   "status": "unverified",
+   "shape": "straight",
+   "green": "normal",
+   "ob": [],
+   "caution": 0,
+   "path": [
+    [
+     50.0,
+     92.6
+    ],
+    [
+     50.0,
+     24.2
+    ]
+   ],
+   "hole": [
+    50.0,
+    17.4
+   ],
+   "plan": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "c": "C",
+   "h": 1,
+   "par": null,
+   "m": null,
+   "status": "unverified",
+   "shape": "left",
+   "green": "normal",
+   "ob": [],
+   "caution": 0,
+   "path": [
+    [
+     69.3,
+     92.6
+    ],
+    [
+     69.3,
+     54.7
+    ],
+    [
+     21.3,
+     31.6
+    ]
+   ],
+   "hole": [
+    16.0,
+    26.8
+   ],
+   "plan": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "c": "C",
+   "h": 2,
+   "par": null,
+   "m": null,
+   "status": "unverified",
+   "shape": "right",
+   "green": "normal",
+   "ob": [],
+   "caution": 0,
+   "path": [
+    [
+     30.7,
+     92.6
+    ],
+    [
+     30.7,
+     54.7
+    ],
+    [
+     78.7,
+     31.6
+    ]
+   ],
+   "hole": [
+    84.0,
+    26.8
+   ],
+   "plan": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "c": "C",
+   "h": 3,
+   "par": null,
+   "m": null,
+   "status": "unverified",
+   "shape": "straight",
+   "green": "normal",
+   "ob": [],
+   "caution": 0,
+   "path": [
+    [
+     50.0,
+     92.6
+    ],
+    [
+     50.0,
+     24.2
+    ]
+   ],
+   "hole": [
+    50.0,
+    17.4
+   ],
+   "plan": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "c": "C",
+   "h": 4,
+   "par": null,
+   "m": null,
+   "status": "unverified",
+   "shape": "bend",
+   "green": "normal",
+   "ob": [],
+   "caution": 1,
+   "path": [
+    [
+     50.0,
+     92.6
+    ],
+    [
+     50.0,
+     62.6
+    ],
+    [
+     68.7,
+     40.0
+    ]
+   ],
+   "hole": [
+    73.3,
+    32.6
+   ],
+   "plan": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "c": "C",
+   "h": 5,
+   "par": null,
+   "m": null,
+   "status": "unverified",
+   "shape": "straight",
+   "green": "normal",
+   "ob": [],
+   "caution": 0,
+   "path": [
+    [
+     50.0,
+     92.6
+    ],
+    [
+     50.0,
+     24.2
+    ]
+   ],
+   "hole": [
+    50.0,
+    17.4
+   ],
+   "plan": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "c": "C",
+   "h": 6,
+   "par": null,
+   "m": null,
+   "status": "unverified",
+   "shape": "right",
+   "green": "normal",
+   "ob": [],
+   "caution": 0,
+   "path": [
+    [
+     30.7,
+     92.6
+    ],
+    [
+     30.7,
+     54.7
+    ],
+    [
+     78.7,
+     31.6
+    ]
+   ],
+   "hole": [
+    84.0,
+    26.8
+   ],
+   "plan": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "c": "C",
+   "h": 7,
+   "par": 5,
+   "m": 127,
+   "status": "verified",
+   "shape": "bend",
+   "green": "normal",
+   "ob": [],
+   "caution": 0,
+   "path": [
+    [
+     50.0,
+     92.6
+    ],
+    [
+     50.0,
+     62.6
+    ],
+    [
+     68.7,
+     40.0
+    ]
+   ],
+   "hole": [
+    73.3,
+    32.6
+   ],
+   "plan": [
+    45,
+    45,
+    37
+   ]
+  },
+  {
+   "c": "C",
+   "h": 8,
+   "par": null,
+   "m": null,
+   "status": "unverified",
+   "shape": "straight",
+   "green": "normal",
+   "ob": [],
+   "caution": 0,
+   "path": [
+    [
+     50.0,
+     92.6
+    ],
+    [
+     50.0,
+     24.2
+    ]
+   ],
+   "hole": [
+    50.0,
+    17.4
+   ],
+   "plan": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "c": "C",
+   "h": 9,
+   "par": null,
+   "m": null,
+   "status": "unverified",
+   "shape": "straight",
+   "green": "normal",
+   "ob": [],
+   "caution": 0,
+   "path": [
+    [
+     50.0,
+     92.6
+    ],
+    [
+     50.0,
+     24.2
+    ]
+   ],
+   "hole": [
+    50.0,
+    17.4
+   ],
+   "plan": [
+    0,
+    0,
+    0
+   ]
+  }
+ ]
+}
