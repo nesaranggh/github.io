@@ -296,6 +296,31 @@
   details.sources li{font-size:12.5px;color:#556664;margin:0 0 5px}
   details.sources a{color:#0f766e;word-break:break-all}
   footer{font-size:12px;color:#6b7d7a;text-align:center;margin:18px 0 0;line-height:1.6}
+
+  /* ── v1.41 : 앱 10번 탭(📅 예약) 안에 들어갈 때 ── */
+  .btn-strategy{
+    width:100%;margin:0 0 8px;border:1.5px solid #166534;background:#f0fdf4;color:#14532d;
+    font-size:16px;font-weight:900;padding:12px;border-radius:12px;min-height:50px
+  }
+  .btn-strategy:active{background:#dcfce7}
+  header.top{background:linear-gradient(160deg,#0b3b39 0%,#0f766e 55%,#0e7490 100%)}
+  header.top{padding:9px 14px 0}
+  .brand .mark{width:30px;height:30px;flex:0 0 30px;border-radius:9px;font-size:16px}
+  .brand h1{font-size:16.5px}
+  .brand p{font-size:12px;margin-top:1px}
+  .tabs{margin-top:8px}
+  .tab{padding:10px 2px;min-height:42px;font-size:13px;border-radius:10px 10px 0 0}
+  main{padding:12px 12px 24px}
+  details.hero-d summary{
+    font-size:14.5px;font-weight:800;color:#0b4f47;cursor:pointer;list-style:none;
+    padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:16px;
+    box-shadow:0 2px 8px rgba(15,23,42,.04)
+  }
+  details.hero-d summary::-webkit-details-marker{display:none}
+  details.hero-d summary::after{content:' ▾';font-size:13px;color:#556664}
+  details.hero-d[open] summary{border-radius:16px 16px 0 0;border-bottom:0}
+  details.hero-d[open] .hero-in{border-radius:0 0 16px 16px}
+  .hero-in{background:#fff;border:1px solid var(--line);border-top:0;padding:0 16px 2px}
 </style>
 </head>
 <body>
@@ -315,20 +340,8 @@
 </header>
 
 <main class="wrap">
-  <!-- ① 목록 -->
+  
   <section id="view-list">
-    <div class="hero">
-      <h2>왜 이 허브가 필요한가</h2>
-      <p>구장마다 예약 창구가 제각각입니다. 어떤 곳은 지자체 홈페이지, 어떤 곳은 카카오 예약, 어떤 곳은 전화·현장 접수입니다. 그래서 원하는 날짜를 놓치고, 헛걸음합니다.</p>
-      <p>이 허브는 <b>예약 방식·오픈 시각·요금·휴장일·필수 조건</b>을 한 화면에 모으고, <b>오픈 D-Day와 준비 체크리스트</b>까지 챙깁니다.</p>
-      <ul class="road">
-        <li><span class="st">1단계</span><span><b>전국 통합 예약 허브</b> — 12개 구장 정보·알림·공식 예약 연결 (지금 이 화면)</span></li>
-        <li><span class="st">2단계</span><span><b>민간·제휴 구장 직접 예약</b> — 허브 안에서 예약 완결 (현재 시제품으로 동작)</span></li>
-        <li><span class="st">3단계</span><span><b>지자체 API 연계</b> — 공공구장도 허브 안에서 실예약·결제</span></li>
-      </ul>
-      <p class="tiny" style="margin-top:10px">※ 공공구장은 아직 지자체 API가 열려 있지 않아, 실제 확정은 각 구장 공식 사이트·전화로 해야 합니다. 이 화면의 ‘바로 예약’은 제휴 모델을 보여 주는 시제품입니다.</p>
-    </div>
-
     <div class="filters">
       <div class="search">
         <span aria-hidden="true">🔍</span>
@@ -348,6 +361,22 @@
     <p id="countLine">불러오는 중…</p>
     <div id="cards"></div>
 
+    <details class="hero hero-d">
+      <summary>📖 왜 이 허브가 필요한가 · 3단계 계획</summary>
+      <div class="hero-in">
+
+      <h2>왜 이 허브가 필요한가</h2>
+      <p>구장마다 예약 창구가 제각각입니다. 어떤 곳은 지자체 홈페이지, 어떤 곳은 카카오 예약, 어떤 곳은 전화·현장 접수입니다. 그래서 원하는 날짜를 놓치고, 헛걸음합니다.</p>
+      <p>이 허브는 <b>예약 방식·오픈 시각·요금·휴장일·필수 조건</b>을 한 화면에 모으고, <b>오픈 D-Day와 준비 체크리스트</b>까지 챙깁니다.</p>
+      <ul class="road">
+        <li><span class="st">1단계</span><span><b>전국 통합 예약 허브</b> — 12개 구장 정보·알림·공식 예약 연결 (지금 이 화면)</span></li>
+        <li><span class="st">2단계</span><span><b>민간·제휴 구장 직접 예약</b> — 허브 안에서 예약 완결 (현재 시제품으로 동작)</span></li>
+        <li><span class="st">3단계</span><span><b>지자체 API 연계</b> — 공공구장도 허브 안에서 실예약·결제</span></li>
+      </ul>
+      <p class="tiny" style="margin-top:10px">※ 공공구장은 아직 지자체 API가 열려 있지 않아, 실제 확정은 각 구장 공식 사이트·전화로 해야 합니다. 이 화면의 ‘바로 예약’은 제휴 모델을 보여 주는 시제품입니다.</p>
+      </div>
+    </details>
+
     <details class="sources">
       <summary>📚 정보 출처와 확인 기준 (2026.12.02 확인)</summary>
       <ul id="sourceList"></ul>
@@ -356,14 +385,14 @@
     <footer>전국 파크골프 예약 허브 v1 · 시제품<br>확인 기준일 2026.12.02 · 공공구장 실제 예약은 공식 사이트에서</footer>
   </section>
 
-  <!-- ② 관심 구장 -->
+  
   <section id="view-fav" hidden>
     <h2 class="sec-title">⭐ 내 관심 구장 <span class="n2" id="favCount">0</span></h2>
     <p class="sec-sub">다음 예약 오픈일과 준비 체크리스트를 모아 봅니다. 체크 상태는 이 폰에 저장됩니다.</p>
     <div id="favList"></div>
   </section>
 
-  <!-- ③ 내 예약 -->
+  
   <section id="view-res" hidden>
     <h2 class="sec-title">📅 내 예약 내역 <span class="n2" id="resCount">0</span></h2>
     <p class="sec-sub" id="resSub">이 브라우저에 저장된 시연 예약입니다. 실제 구장 예약이 아닙니다.</p>
@@ -371,7 +400,7 @@
   </section>
 </main>
 
-<!-- 예약 시트 -->
+
 <div id="bkOverlay" class="overlay" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="bkTitle">
     <div class="sheet-head">
@@ -393,7 +422,7 @@
    ========================================================= */
 const COURSES = [
   {
-    id:'ydp', region:'서울', name:'영등포 양평누리 파크골프장', sub:'제1·2구장 36홀',
+    id:'ydp', bookingType:'online', region:'서울', name:'영등포 양평누리 파크골프장', sub:'제1·2구장 36홀',
     kind:'공공', addr:'서울 영등포구 양평동 25-1 일원',
     badge:'월 20·25일 09:00',
     openText:'매월 20일 09:00 영등포구민팀 / 25일 09:00 타구민팀 (다음 달분)',
@@ -416,7 +445,7 @@ const COURSES = [
     source:'영등포구시설관리공단 파크골프장 통합 홈페이지'
   },
   {
-    id:'pocheon', region:'경기', name:'포천 한여울 파크골프장', sub:'A~D 36홀',
+    id:'pocheon', bookingType:'online', region:'경기', name:'포천 한여울 파크골프장', sub:'A~D 36홀',
     kind:'공공', addr:'경기 포천시 창수면 운산리 140',
     badge:'매주 금 10:00',
     openText:'매주 금요일 10:00 — 1주일 단위 선착순(포천시청 카카오 예약)',
@@ -439,7 +468,7 @@ const COURSES = [
     source:'포천시청 카카오 예약상품·시설 안내'
   },
   {
-    id:'uiseong', region:'경북', name:'의성 비안 파크골프장', sub:'36홀',
+    id:'uiseong', bookingType:'phone', region:'경북', name:'의성 비안 파크골프장', sub:'36홀',
     kind:'공공', addr:'경북 의성군 비안면 동부리 159-2 일원',
     badge:'전화 10일 전',
     openText:'이용일 10일 전부터 전화 예약 (054-861-1110)',
@@ -462,7 +491,7 @@ const COURSES = [
     source:'의성군 시설 안내·지역 보도'
   },
   {
-    id:'gyeongsan', region:'경북', name:'경산 하양 물빛 파크골프장', sub:'27홀',
+    id:'gyeongsan', bookingType:'online', region:'경북', name:'경산 하양 물빛 파크골프장', sub:'27홀',
     kind:'공공', addr:'경북 경산시 하양읍 대조리 921-51 일원',
     badge:'상시 · 2주 전',
     openText:'상시 접수 — 오늘부터 2주간 날짜가 열립니다 (관외는 인터넷 예약 필수)',
@@ -485,7 +514,7 @@ const COURSES = [
     source:'경산시 체육문화시설 예약 안내'
   },
   {
-    id:'yecheon', region:'경북', name:'예천 한천 파크골프장', sub:'1·2구장 36홀',
+    id:'yecheon', bookingType:'online', region:'경북', name:'예천 한천 파크골프장', sub:'1·2구장 36홀',
     kind:'공공', addr:'경북 예천군 예천읍 왕신길 84-9 일원',
     badge:'한 달 전 00:00',
     openText:'이용일 한 달 전 00:00부터 (통합예약 화면 기준, 예: 1월 16일 → 12월 17일 00:00)',
@@ -508,7 +537,7 @@ const COURSES = [
     source:'예천군 체육사업소·통합예약시스템'
   },
   {
-    id:'hwacheon', region:'강원', name:'화천 산천어 파크골프장', sub:'1·2구장 36홀',
+    id:'hwacheon', bookingType:'online', region:'강원', name:'화천 산천어 파크골프장', sub:'1·2구장 36홀',
     kind:'공공', addr:'강원 화천군 하남면 춘화로 3061-17',
     badge:'전날까지',
     openText:'온라인 예약은 이용일 하루 전까지 (구장별 1일 200명)',
@@ -531,7 +560,7 @@ const COURSES = [
     source:'화천군 파크골프장 예약·관광 안내'
   },
   {
-    id:'gumi', region:'경북', name:'구미 동락 파크골프장', sub:'36홀',
+    id:'gumi', bookingType:'online', region:'경북', name:'구미 동락 파크골프장', sub:'36홀',
     kind:'공공', addr:'경북 구미시 진평동 947-31 일원',
     badge:'매주 월 09:00',
     openText:'매주 월요일 09:00 — 다음 주(월~일)분 오픈, 이용 전날까지 신청',
@@ -554,7 +583,7 @@ const COURSES = [
     source:'구미시청 체육시설·통합예약'
   },
   {
-    id:'yangsan', region:'경남', name:'양산 황산 파크골프장', sub:'1·2구장 90홀',
+    id:'yangsan', bookingType:'online', region:'경남', name:'양산 황산 파크골프장', sub:'1·2구장 90홀',
     kind:'공공', addr:'경남 양산시 물금읍 증산리 999 일원',
     badge:'매월 25일 10:00',
     openText:'매월 25일 10:00 — 다음 달분(관외), 신청 후 24시간 안에 결제',
@@ -577,7 +606,7 @@ const COURSES = [
     source:'양산시시설관리공단 파크골프 예약'
   },
   {
-    id:'westwood', region:'경북', name:'영천 웨스트우드 파크골프장', sub:'27홀 · 민간',
+    id:'westwood', bookingType:'online', region:'경북', name:'영천 웨스트우드 파크골프장', sub:'27홀 · 민간',
     kind:'민간', addr:'경북 영천시 천문로 774-21',
     badge:'상시 온라인',
     openText:'상시 온라인 예약 (3·4·7·8·12명 단위)',
@@ -600,7 +629,7 @@ const COURSES = [
     source:'웨스트우드 파크골프장 공식 예약 화면'
   },
   {
-    id:'phoenix', region:'경북', name:'성주 피닉스 파크골프장', sub:'54홀 · 민간',
+    id:'phoenix', bookingType:'phone', region:'경북', name:'성주 피닉스 파크골프장', sub:'54홀 · 민간',
     kind:'민간', addr:'경북 성주군 성주읍 주천로 248-34',
     badge:'전화·문자·네이버',
     openText:'전화 1899-8930 / 문자 010-5074-1199 / 네이버 예약(사전 결제 10% 할인 안내)',
@@ -623,7 +652,7 @@ const COURSES = [
     source:'피닉스 파크골프장 안내·지역 보도'
   },
   {
-    id:'worldcup', region:'서울', name:'서울 월드컵공원 파크골프장', sub:'제1·2구장 36홀',
+    id:'worldcup', bookingType:'online', region:'서울', name:'서울 월드컵공원 파크골프장', sub:'제1·2구장 36홀',
     kind:'공공', addr:'서울 마포구 하늘공원로 100 (노을공원)',
     badge:'회차별 공지',
     openText:'회차별 공지 — 예: 12월 1~13일분은 11월 26일 17:00 오픈',
@@ -646,7 +675,7 @@ const COURSES = [
     source:'서울시 공공서비스예약·서부공원여가센터'
   },
   {
-    id:'goyang', region:'경기', name:'고양 성저 파크골프장', sub:'18홀',
+    id:'goyang', bookingType:'online', region:'경기', name:'고양 성저 파크골프장', sub:'18홀',
     kind:'공공', addr:'경기 고양시 일산서구 대화동 2325',
     badge:'월 15·20일 14:00',
     openText:'매월 15일 14:00 고양시민 / 20일 14:00 관외 (다음 달분)',
@@ -669,6 +698,9 @@ const COURSES = [
     source:'고양도시관리공사 통합예약·성저 안내'
   }
 ];
+
+/* v1.41 : 이 구장은 앱 8.공략 탭에 명품 모범 구장 코스 공략이 있습니다 */
+const PG_HUB_LINKS = {ydp:'yangpyeongnuri', pocheon:'pocheon', uiseong:'uiseong', gyeongsan:'hayang-mulbit', yecheon:'yecheon-hancheon', hwacheon:'hwacheon-sancheoneo', gumi:'gumi-dongrak', yangsan:'yangsan-hwangsan', westwood:'yeongcheon-westwood', phoenix:'seongju-phoenix', worldcup:'noeul'};
 
 /* =========================================================
    저장소
@@ -796,6 +828,9 @@ function filtered(){
 }
 function cardHTML(c){
   const d=ddayChip(c), isFav=favs.indexOf(c.id)>=0;
+  const stg = PG_HUB_LINKS[c.id]
+    ? '<button class="btn-strategy" data-action="strategy" data-id="'+c.id+'">⛳ 이 구장 코스 공략 보기</button>'
+    : '';
   const isPublic=c.kind==='공공';
   const cap = isPublic
     ? '<p class="cap">공공구장 · ‘바로 예약’은 제휴 모델 시제품입니다. 실제 확정은 아래 <b>공식 사이트</b>에서 하세요.</p>'
@@ -826,6 +861,7 @@ function cardHTML(c){
   +'  <ul class="cautions">'+c.cautions.slice(0,3).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'
   +  cap
   +'  <button class="btn-primary" data-action="book" data-id="'+c.id+'">📅 웹에서 바로 예약</button>'
+  +  stg
   +'  <div class="sub-actions">'+official
   +'    <a class="'+phoneCls+'" href="tel:'+esc(c.phone.replace(/[^0-9+]/g,''))+'">📞 전화 문의(차선)</a>'
   +'  </div>'
@@ -869,6 +905,7 @@ function favCardHTML(c){
   +'  <ul class="checklist">'+checks+'</ul>'
   +'  <div class="sub-actions" style="margin-top:10px">'
   +'    <button class="btn-primary" style="min-height:52px;font-size:17px" data-action="book" data-id="'+c.id+'">📅 웹에서 바로 예약</button>'
+  +  (PG_HUB_LINKS[c.id]?'<button class="btn-strategy" style="min-height:52px;font-size:17px" data-action="strategy" data-id="'+c.id+'">⛳ 이 구장 코스 공략 보기</button>':'')
   +'  </div>'
   +'  <div class="sub-actions">'
   +    (c.url?'<a class="btn-official" href="'+esc(c.url)+'" target="_blank" rel="noopener">🌐 공식 사이트</a>':'')
@@ -1147,6 +1184,15 @@ document.addEventListener('click', function(e){
   else if(a==='go-list'){ switchView('list'); }
   else if(a==='reset'){ state.region='전체'; state.type='전체'; state.out='전체'; state.q=''; document.getElementById('q').value=''; initFilters(); renderList(); }
   else if(a==='cancel'){ armCancel(act); }
+  else if(a==='strategy'){
+    const sl=PG_HUB_LINKS[act.dataset.id];
+    if(!sl) return;
+    if(window.parent&&window.parent!==window){
+      try{ window.parent.postMessage({pg:'pgHubStrategy', slug:sl}, '*'); return; }catch(e){}
+    }
+    /* v1.42 : 별도 주소(booking.html)로 열었을 때는 앱의 8.공략 탭으로 안내한다 */
+    toast('앱 [8.공략] 탭에서 이 구장의 명품 코스 공략을 볼 수 있습니다.');
+  }
 });
 
 let armed=null, armedTimer=null;
@@ -1193,6 +1239,74 @@ function init(){
   renderFav();
   renderRes();
 }
+/* ── v1.42 : about:srcdoc(iframe) 안에서는 target="_blank" 링크가 차단되어 아무 반응이 없다.
+   클릭을 가로채 앱(부모) 창에 열기를 넘기고, 그래도 막히면 실제 링크가 있는 안내 판을 띄운다. ── */
+function pgHubHost(url){
+  try { return String(new URL(url).hostname).replace(/^www\./,''); } catch(e){ return ''; }
+}
+function pgHubFallbackBar(url){
+  var old=document.getElementById('pgOpenBar');
+  if(old&&old.parentNode) old.parentNode.removeChild(old);
+  var bar=document.createElement('div');
+  bar.id='pgOpenBar';
+  bar.setAttribute('style','position:fixed;left:10px;right:10px;bottom:12px;z-index:99999;background:#0f172a;color:#fff;border-radius:16px;padding:13px 14px;box-shadow:0 12px 34px rgba(0,0,0,.38);font-size:14px;line-height:1.45;text-align:left');
+  var t=document.createElement('div');
+  t.setAttribute('style','font-weight:900;font-size:15px;margin-bottom:4px');
+  t.textContent='🌐 새 탭이 자동으로 열리지 않았습니다';
+  var s2=document.createElement('div');
+  s2.setAttribute('style','font-size:12.5px;opacity:.82;margin-bottom:10px');
+  s2.textContent='아래 버튼을 한 번 눌러 주세요 · '+(pgHubHost(url)||'공식 사이트');
+  var a=document.createElement('a');
+  a.href=url; a.target='_blank'; a.rel='noopener';
+  a.textContent='🌐 공식 사이트 새 탭에서 열기';
+  a.setAttribute('style','display:inline-block;background:#10b981;color:#062e26;font-weight:900;font-size:15px;padding:11px 14px;border-radius:12px;text-decoration:none;min-height:46px;line-height:24px');
+  var x=document.createElement('button');
+  x.type='button'; x.textContent='닫기';
+  x.setAttribute('style','margin-left:8px;background:transparent;color:#cbd5e1;border:1px solid #475569;border-radius:12px;padding:10px 14px;font-size:14px;font-weight:800;min-height:46px');
+  x.onclick=function(){ if(bar.parentNode) bar.parentNode.removeChild(bar); };
+  bar.appendChild(t); bar.appendChild(s2); bar.appendChild(a); bar.appendChild(x);
+  document.body.appendChild(bar);
+  setTimeout(function(){ if(bar.parentNode) bar.parentNode.removeChild(bar); },15000);
+  return false;
+}
+function pgHubOpenExternal(url){
+  /* 1) 사용자 제스처가 살아 있는 지금, 앱(부모) 창에서 동기적으로 열어 본다 */
+  var w=null;
+  try{
+    if(window.parent&&window.parent!==window) w=window.parent.open(url,'_blank');
+    else w=window.open(url,'_blank');
+    if(w){
+      try{ w.opener=null; }catch(e0){}
+      /* 브라우저가 창 개체는 주면서 실제로는 막는 경우까지 잡는다 */
+      setTimeout(function(){
+        var dead=false;
+        try{ dead=w.closed; }catch(e2){ dead=false; }
+        if(dead){
+          if(window.parent&&window.parent!==window){ try{ window.parent.postMessage({pg:'pgHubOpenUrl',url:url},'*'); return; }catch(e3){} }
+          pgHubFallbackBar(url);
+        }
+      },900);
+      return true;
+    }
+  }catch(err){ w=null; }
+  /* 2) 앱(부모)에 위임 — 부모가 직접 열거나 안내 판을 띄운다 */
+  if(window.parent&&window.parent!==window){
+    try{ window.parent.postMessage({pg:'pgHubOpenUrl',url:url},'*'); return true; }catch(e1){}
+  }
+  /* 3) 최후 폴백 — 이 화면 안에 실제 링크 안내 판 */
+  return pgHubFallbackBar(url);
+}
+document.addEventListener('click',function(e){
+  if(e.defaultPrevented) return;
+  if(e.button!==undefined&&e.button!==0) return;
+  if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;
+  var a=(e.target&&e.target.closest)?e.target.closest('a[href]'):null;
+  if(!a) return;
+  var href=a.getAttribute('href')||'';
+  if(!/^https?:\/\//i.test(href)) return; /* tel:·전화 링크는 그대로 둔다 */
+  e.preventDefault();
+  pgHubOpenExternal(href);
+},true);
 init();
 </script>
 </body>
