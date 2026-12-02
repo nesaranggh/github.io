@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f766e">
-<title>전국 파크골프 예약 허브 · 12개 구장 한곳에</title>
+<title>전국 파크골프 예약 허브 · 34개 구장 한곳에</title>
 <style>
   :root{
     --emerald:#0f766e; --emerald2:#059669; --emerald3:#047857;
@@ -329,7 +329,7 @@
     <div class="mark" aria-hidden="true">⛳</div>
     <div>
       <h1>전국 파크골프 예약 허브</h1>
-      <p>12개 구장의 예약 방식·오픈 시각·요금을 한곳에</p>
+      <p>전국 34개 구장 · 공식사이트 실예약 기준</p>
     </div>
   </div>
   <nav class="tabs" role="tablist" aria-label="화면 선택">
@@ -369,7 +369,7 @@
       <p>구장마다 예약 창구가 제각각입니다. 어떤 곳은 지자체 홈페이지, 어떤 곳은 카카오 예약, 어떤 곳은 전화·현장 접수입니다. 그래서 원하는 날짜를 놓치고, 헛걸음합니다.</p>
       <p>이 허브는 <b>예약 방식·오픈 시각·요금·휴장일·필수 조건</b>을 한 화면에 모으고, <b>오픈 D-Day와 준비 체크리스트</b>까지 챙깁니다.</p>
       <ul class="road">
-        <li><span class="st">1단계</span><span><b>전국 통합 예약 허브</b> — 12개 구장 정보·알림·공식 예약 연결 (지금 이 화면)</span></li>
+        <li><span class="st">1단계</span><span><b>전국 통합 예약 허브</b> — 전국 34개 구장 정보·알림·공식 예약 연결 (지금 이 화면)</span></li>
         <li><span class="st">2단계</span><span><b>민간·제휴 구장 직접 예약</b> — 허브 안에서 예약 완결 (현재 시제품으로 동작)</span></li>
         <li><span class="st">3단계</span><span><b>지자체 API 연계</b> — 공공구장도 허브 안에서 실예약·결제</span></li>
       </ul>
@@ -378,11 +378,11 @@
     </details>
 
     <details class="sources">
-      <summary>📚 정보 출처와 확인 기준 (2026.12.02 확인)</summary>
+      <summary>📚 정보 출처와 확인 기준 (2026.12.03 확인)</summary>
       <ul id="sourceList"></ul>
       <p class="tiny" style="margin-top:8px">요금·운영시간·휴장일은 운영기관 사정으로 바뀔 수 있습니다. 방문 전 공식 안내를 한 번 더 확인하세요.</p>
     </details>
-    <footer>전국 파크골프 예약 허브 v1 · 시제품<br>확인 기준일 2026.12.02 · 공공구장 실제 예약은 공식 사이트에서</footer>
+    <footer>전국 파크골프 예약 허브 v1 · 시제품<br>확인 기준일 2026.12.03 · 공공구장 실제 예약은 공식 사이트에서</footer>
   </section>
 
   
@@ -418,7 +418,7 @@
 
 <script>
 /* =========================================================
-   데이터 — 2026.12.02 확인. 확인되지 않은 값은 '전화 확인'으로 표기.
+   데이터 — 2026.12.03 확인(1차 23곳 신규 수집). 확인되지 않은 값은 '전화 확인'으로 표기.
    ========================================================= */
 const COURSES = [
   {
@@ -445,7 +445,7 @@ const COURSES = [
     source:'영등포구시설관리공단 파크골프장 통합 홈페이지'
   },
   {
-    id:'pocheon', bookingType:'online', region:'경기', name:'포천 한여울 파크골프장', sub:'A~D 36홀',
+    id:'pocheon', bookingType:'online', region:'경기·인천', name:'포천 한여울 파크골프장', sub:'A~D 36홀',
     kind:'공공', addr:'경기 포천시 창수면 운산리 140',
     badge:'매주 금 10:00',
     openText:'매주 금요일 10:00 — 1주일 단위 선착순(포천시청 카카오 예약)',
@@ -468,7 +468,7 @@ const COURSES = [
     source:'포천시청 카카오 예약상품·시설 안내'
   },
   {
-    id:'uiseong', bookingType:'phone', region:'경북', name:'의성 비안 파크골프장', sub:'36홀',
+    id:'uiseong', bookingType:'phone', region:'경상', name:'의성 비안 파크골프장', sub:'36홀',
     kind:'공공', addr:'경북 의성군 비안면 동부리 159-2 일원',
     badge:'전화 10일 전',
     openText:'이용일 10일 전부터 전화 예약 (054-861-1110)',
@@ -491,7 +491,7 @@ const COURSES = [
     source:'의성군 시설 안내·지역 보도'
   },
   {
-    id:'gyeongsan', bookingType:'online', region:'경북', name:'경산 하양 물빛 파크골프장', sub:'27홀',
+    id:'gyeongsan', bookingType:'online', region:'경상', name:'경산 하양 물빛 파크골프장', sub:'27홀',
     kind:'공공', addr:'경북 경산시 하양읍 대조리 921-51 일원',
     badge:'상시 · 2주 전',
     openText:'상시 접수 — 오늘부터 2주간 날짜가 열립니다 (관외는 인터넷 예약 필수)',
@@ -514,7 +514,7 @@ const COURSES = [
     source:'경산시 체육문화시설 예약 안내'
   },
   {
-    id:'yecheon', bookingType:'online', region:'경북', name:'예천 한천 파크골프장', sub:'1·2구장 36홀',
+    id:'yecheon', bookingType:'online', region:'경상', name:'예천 한천 파크골프장', sub:'1·2구장 36홀',
     kind:'공공', addr:'경북 예천군 예천읍 왕신길 84-9 일원',
     badge:'한 달 전 00:00',
     openText:'이용일 한 달 전 00:00부터 (통합예약 화면 기준, 예: 1월 16일 → 12월 17일 00:00)',
@@ -560,7 +560,7 @@ const COURSES = [
     source:'화천군 파크골프장 예약·관광 안내'
   },
   {
-    id:'gumi', bookingType:'online', region:'경북', name:'구미 동락 파크골프장', sub:'36홀',
+    id:'gumi', bookingType:'online', region:'경상', name:'구미 동락 파크골프장', sub:'36홀',
     kind:'공공', addr:'경북 구미시 진평동 947-31 일원',
     badge:'매주 월 09:00',
     openText:'매주 월요일 09:00 — 다음 주(월~일)분 오픈, 이용 전날까지 신청',
@@ -583,7 +583,7 @@ const COURSES = [
     source:'구미시청 체육시설·통합예약'
   },
   {
-    id:'yangsan', bookingType:'online', region:'경남', name:'양산 황산 파크골프장', sub:'1·2구장 90홀',
+    id:'yangsan', bookingType:'online', region:'경상', name:'양산 황산 파크골프장', sub:'1·2구장 90홀',
     kind:'공공', addr:'경남 양산시 물금읍 증산리 999 일원',
     badge:'매월 25일 10:00',
     openText:'매월 25일 10:00 — 다음 달분(관외), 신청 후 24시간 안에 결제',
@@ -606,7 +606,7 @@ const COURSES = [
     source:'양산시시설관리공단 파크골프 예약'
   },
   {
-    id:'westwood', bookingType:'online', region:'경북', name:'영천 웨스트우드 파크골프장', sub:'27홀 · 민간',
+    id:'westwood', bookingType:'online', region:'경상', name:'영천 웨스트우드 파크골프장', sub:'27홀 · 민간',
     kind:'민간', addr:'경북 영천시 천문로 774-21',
     badge:'상시 온라인',
     openText:'상시 온라인 예약 (3·4·7·8·12명 단위)',
@@ -629,7 +629,7 @@ const COURSES = [
     source:'웨스트우드 파크골프장 공식 예약 화면'
   },
   {
-    id:'phoenix', bookingType:'phone', region:'경북', name:'성주 피닉스 파크골프장', sub:'54홀 · 민간',
+    id:'phoenix', bookingType:'phone', region:'경상', name:'성주 피닉스 파크골프장', sub:'54홀 · 민간',
     kind:'민간', addr:'경북 성주군 성주읍 주천로 248-34',
     badge:'전화·문자·네이버',
     openText:'전화 1899-8930 / 문자 010-5074-1199 / 네이버 예약(사전 결제 10% 할인 안내)',
@@ -675,7 +675,7 @@ const COURSES = [
     source:'서울시 공공서비스예약·서부공원여가센터'
   },
   {
-    id:'goyang', bookingType:'online', region:'경기', name:'고양 성저 파크골프장', sub:'18홀',
+    id:'goyang', bookingType:'online', region:'경기·인천', name:'고양 성저 파크골프장', sub:'18홀',
     kind:'공공', addr:'경기 고양시 일산서구 대화동 2325',
     badge:'월 15·20일 14:00',
     openText:'매월 15일 14:00 고양시민 / 20일 14:00 관외 (다음 달분)',
@@ -696,7 +696,29 @@ const COURSES = [
     ],
     checklist:['통합예약 회원가입·거주지 인증','3~4인 팀 구성','결제 전 감면 선택','신분증'],
     source:'고양도시관리공사 통합예약·성저 안내'
-  }
+  },
+  {"id":"gangnam-cheon","bookingType":"online","region":"서울","name":"서울 강남 탄천 파크골프장","sub":"A·B·C 27홀","kind":"공공","addr":"서울 강남구 삼성동·대치동 일원 탄천변","badge":"18·22·24일 09:00","openText":"매월 18일 09:00 강남구민·성남시민 / 22일 09:00 강남 직장인·학생 / 24일 09:00 전체","openRule":{"kind":"monthly","days":[{"day":18,"time":"09:00","label":"강남구민·성남시민"},{"day":22,"time":"09:00","label":"강남 직장인·학생"},{"day":24,"time":"09:00","label":"전체 이용자"}]},"fee":"1인 4,000원 (1타임 4명 기준, 인원이 모자라도 4명분 부과)","closed":"운영기간·휴장일은 예약 화면 공지 확인 (동절기 운영 변동)","closedRule":{},"window":{"kind":"nextMonth"},"team":{"min":3,"max":4},"slots":[{"label":"오전 회차 (A·B·C 9홀)","cap":48},{"label":"오후 회차 (A·B·C 9홀)","cap":48}],"phone":"1544-3113","phoneNote":"강남구도시관리공단 대표","url":"https://life.gangnam.go.kr/fmcs/601","urlLabel":"강남구 통합예약 탄천파크골프장","out":"사전예약","cautions":["접수 차수가 3단계 — 구민·성남시민(18일) → 직장인·학생(22일) → 전체(24일) 09:00에 열립니다.","예약 화면의 인원 선택은 실제 입장 인원이 아니라 할인 적용 인원입니다. 1~2명만 골라 입장할 수 없습니다.","1타임 4명 기준 요금이라 3명이 쳐도 4명분(16,000원)이 부과됩니다."],"checklist":["강남구 통합예약 회원가입·본인인증","내 차수(구민/직장인/전체) 확인","시설·장소 둘 다 선택","4명분 요금 준비"],"source":"강남구 통합예약 사이트 탄천파크골프장 예약 화면"},
+  {"id":"gwangjin-jungnang","bookingType":"online","region":"서울","name":"서울 광진 중랑천 파크골프장","sub":"4부제 · 부당 12팀","kind":"공공","addr":"서울 광진구 자양동 중랑천 둔치","badge":"전월 15일 온라인","openText":"사용일 전월 15일 온라인 신청 (1일 1타임, 팀 3~4명, 부당 12팀)","openRule":{"kind":"monthly","days":[{"day":15,"time":"09:00","label":"전월 15일 온라인 접수"}]},"fee":"1팀 1부 8,000원 (3~4명 기준)","closed":"매주 월요일 / 추석 연휴 / 동절기 휴장 (시즌 3.17~11.30)","closedRule":{"weekdays":[1]},"window":{"kind":"nextMonth"},"team":{"min":3,"max":4},"slots":[{"label":"1부 07:30~09:50","cap":12},{"label":"2부 10:00~12:20","cap":12},{"label":"3부 12:30~14:50","cap":12},{"label":"4부 15:00~17:20","cap":12}],"phone":"02-458-9062","phoneNote":"광진구 중랑천파크골프장 담당","url":"https://booking.gwangjin.or.kr/fmcs/47","urlLabel":"광진구 통합예약 중랑천파크골프장","out":"사전예약","cautions":["2026년 운영 시즌은 3월 17일~11월 30일 — 동절기에는 예약 자체가 열리지 않습니다.","10~11월 시간표는 4부제(07:30/10:00/12:30/15:00)입니다. 예전 3부제 안내와 다릅니다.","월요일은 정기 휴관이라 예약 대상이 아닙니다."],"checklist":["광진구통합예약 회원가입","시설안내(fmcs/47)에서 중랑천 선택","4부 중 1타임 선택","3~4명 팀 구성"],"source":"광진구통합예약시스템 시설안내·운영내규"},
+  {"id":"seonam","bookingType":"online","region":"서울","name":"서울 서남센터 파크골프장","sub":"9홀 (예약은 18홀 기준)","kind":"공공","addr":"서울 강서구 양천로 201 (서남물재생센터공원)","badge":"이용일 10일 전 06:00","openText":"이용일 10일 전 06:00 ~ 전날 24:00 (당일 예약·당일 취소 불가)","openRule":{"kind":"rolling","text":"이용일 10일 전 06:00"},"fee":"3,000원 (18홀 기준) · 지역주민 60% · 65세↑·국가유공자·장애인·다둥이 50%","closed":"매주 월요일 / 동절기(1~3월) / 개장 4.1~12.31","closedRule":{"weekdays":[1],"range":{"from":"01-01","to":"03-31"}},"window":{"kind":"days","n":10},"team":{"min":3,"max":4},"slots":[{"label":"09:00~11:00 (40명)","cap":40},{"label":"11:00~13:00 (40명)","cap":40},{"label":"13:00~15:00 장애인 전용 (30명)","cap":30},{"label":"15:00~17:00 (40명)","cap":40}],"phone":"02-3660-2257","phoneNote":"서울물재생시설공단 (현장 02-3660-2254)","url":"https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S230131090246367142","urlLabel":"서울시 공공서비스예약(서남센터)","out":"사전예약","cautions":["실제 조성은 9홀이지만 예약 상품명은 「서남센터 파크골프장(18홀)」입니다.","13:00~15:00 회차는 장애인 전용 — 일반 예약이 열리지 않습니다.","34도 이상 폭염특보에는 이용이 제한됩니다."],"checklist":["서울시 통합회원 가입·휴대폰 인증","4개 회차 중 선택","감면 증빙 지참","운동화·모자"],"source":"서울시 공공서비스예약 서남센터 파크골프장"},
+  {"id":"yeoju-ohak","bookingType":"online","region":"경기·인천","name":"여주 오학 파크골프장","sub":"공공구장","kind":"공공","addr":"경기 여주시 오학동 일원","badge":"관외 이용일 7일 전","openText":"관내는 현장 선착순 / 관외는 이용 7일 전부터 홈페이지 예약 (단체 예약 불가)","openRule":{"kind":"rolling","text":"관외 이용일 7일 전부터"},"fee":"관내 2,000원 / 관외 10,000원 (65세↑ 관내 1,000·관외 8,000)","closed":"휴장일은 예약 화면·공지 확인","closedRule":{},"window":{"kind":"days","n":7},"team":{"min":1,"max":4},"slots":[{"label":"예약 시간 선택","cap":40}],"phone":"031-880-4027","phoneNote":"여주도시공사 파크골프 담당","url":"https://yeojuuc.or.kr/reservation/yjpg","urlLabel":"여주도시공사 파크골프 예약","out":"사전예약","cautions":["여주시민은 예약 없이 현장 접수·결제, 다른 지역은 홈페이지 예약이 필수입니다.","관외 요금이 관내의 5배(10,000원)입니다. 65세 이상은 관외 8,000원입니다.","단체 예약은 받지 않습니다."],"checklist":["여주도시공사 회원가입","관외 여부 확인","방문 구장·잔여 시간 선택","신분증(감면)"],"source":"여주도시공사 파크골프장 예약·요금 안내"},
+  {"id":"incheon-songdo","bookingType":"online","region":"경기·인천","name":"인천 송도 파크골프장","sub":"A·B 2코스 · 1부만 온라인","kind":"공공","addr":"인천 연수구 송도동 1 (달빛공원 내)","badge":"매주 월 14:00","openText":"매주 월요일 14:00 ~ 이용 전날 — 1부만 인터넷 예약(인천시민), 2~5부는 당일 현장접수","openRule":{"kind":"weekly","dow":1,"time":"14:00","label":"다음 주 1부 온라인 예약"},"fee":"2,200원 (2시간) · 감면 1,100원 · 채 대여 1,100원","closed":"매주 월요일 / 동절기(1월초~3월말) / 설·추석","closedRule":{"weekdays":[1]},"window":{"kind":"days","n":7},"team":{"min":1,"max":4},"slots":[{"label":"1부 (온라인 예약)","cap":40},{"label":"2~5부 (현장 접수)","cap":60}],"phone":"032-456-2867","phoneNote":"송도공원사업단","url":"https://reserve.insiseol.or.kr/","urlLabel":"인천시설공단 통합예약(파크골프)","out":"사전예약","cautions":["온라인 예약은 인천시민만 됩니다. 다른 지역은 현장 접수(2~5부)로만 가능합니다.","온라인 예약분도 결제는 현장 카드로 하고, 동반자는 신분증으로 시민 확인을 받습니다.","예약은 매주 월요일 14시에 다음 주(화~일)분이 열립니다."],"checklist":["인천시설공단 회원가입·시민 인증","대관신청 → 파크골프장 → 송도","1부 시간 선택","신분증·카드"],"source":"인천시설공단 통합예약·송도 파크골프장 안내"},
+  {"id":"incheon-cheongna","bookingType":"online","region":"경기·인천","name":"인천 청라 파크골프장","sub":"공촌유수지 체육시설 · 5부제","kind":"공공","addr":"인천 서구 공촌동 공촌유수지체육시설","badge":"매주 월 14:00","openText":"매주 월요일 14:00 — 이번 주(화~일)분 온라인 50% (인천시민), 1차는 온라인 100%","openRule":{"kind":"weekly","dow":1,"time":"14:00","label":"이번 주분 온라인 예약"},"fee":"2,200원 (2시간) · 감면 1,100원 · 채 대여 1,100원","closed":"매주 월요일 / 4.1~5.12 잔디 식재 휴장 / 신정·설·추석","closedRule":{"weekdays":[1]},"window":{"kind":"days","n":7},"team":{"min":1,"max":4},"slots":[{"label":"1차 08:00~10:00","cap":50},{"label":"2차 10:20~12:20","cap":50},{"label":"3차 12:40~14:40","cap":50},{"label":"4차 15:00~17:00","cap":50},{"label":"5차 17:00~19:00 (하절기)","cap":50}],"phone":"032-473-8307","phoneNote":"공촌유수지체육시설 (02-456-2717)","url":"https://reserve.insiseol.or.kr/","urlLabel":"인천시설공단 통합예약(파크골프)","out":"사전예약","cautions":["온라인은 정원의 50%만 열고 나머지는 현장 선착순(이용 1시간 전 발권)입니다.","1인당 주 2회까지, 온라인 접수 후 10시간 안에 결제하지 않으면 자동 취소됩니다.","4월 1일~5월 12일은 잔디 식재로 휴장합니다."],"checklist":["인천시설공단 회원가입·시민 인증","대관신청 → 공촌유수지","회차 선택","10시간 내 결제"],"source":"인천시설공단 공촌유수지 체육시설 이용안내"},
+  {"id":"incheon-asiad","bookingType":"online","region":"경기·인천","name":"인천 아시아드 파크골프장","sub":"아시아드주경기장 부지","kind":"공공","addr":"인천 서구 봉수대로 806 (아시아드주경기장)","badge":"매주 월 14:00","openText":"매주 월요일 14:00 — 다음 주분 오픈 (인천시민, 주 2회·일 1회·동반 1인)","openRule":{"kind":"weekly","dow":1,"time":"14:00","label":"다음 주분 온라인 오픈"},"fee":"요금은 예약 화면·현장에서 확인 (전화 확인)","closed":"매주 월요일 / 동절기 운영 변동은 공지 확인","closedRule":{"weekdays":[1]},"window":{"kind":"days","n":7},"team":{"min":1,"max":2},"slots":[{"label":"오전·오후 회차 (예약 화면 기준)","cap":40}],"phone":"032-456-2132","phoneNote":"아시아드파크골프장 (08:00~17:00, 2133)","url":"https://reserve.insiseol.or.kr/","urlLabel":"인천시설공단 통합예약(파크골프)","out":"사전예약","cautions":["온라인 예약은 인천시민만, 주 2회·하루 1회·동반 1인까지 가능합니다.","예약 취소는 이용 전날까지 — 당일 취소는 안 됩니다.","매크로·부정 예약이 적발되면 최대 1년 예약이 제한됩니다."],"checklist":["인천시설공단 회원가입·시민 인증","파크골프 → 아시아드 선택","날짜 선택","동반자 1인까지 등록"],"source":"인천시설공단 FAQ·아시아드 파크골프장 안내"},
+  {"id":"chuncheon","bookingType":"online","region":"강원","name":"춘천 서면·소양강 파크골프장","sub":"서면 18홀 / 소양강 36홀","kind":"공공","addr":"춘천시 서면 박사로 800 (서면) · 동면 장학리 459-11 (소양강)","badge":"상시 09:00~23:59","openText":"통합예약 「일일예약」에서 상시 접수 (09:00~23:59) — 1일 1회 4시간","openRule":{"kind":"always","text":"상시 일일예약(09:00~23:59)"},"fee":"시민 4,000원 / 타지역 8,000원 (1일 1회 4시간, 65세↑ 50%) · 채 대여 시민 1,000·타지역 2,000","closed":"매주 월요일 / 동절기 휴장","closedRule":{"weekdays":[1]},"window":{"kind":"days","n":30},"team":{"min":1,"max":4},"slots":[{"label":"1일 1회 4시간 (08:00~17:00 운영)","cap":60}],"phone":"033-240-1760","phoneNote":"서면 (소양강 033-240-7150)","url":"https://rev.cuc.or.kr/www/1","urlLabel":"춘천도시공사 통합예약","out":"사전예약","cautions":["온라인 예약 → 일일예약에서 「파크골프장(소양강/서면)」 센터를 고르고 업장을 선택합니다.","취소는 마이페이지 → 일일예약 → 환불신청, 이용일 당일에는 환불되지 않습니다.","2026년 10월 27일부터 시민 우선예약이 시행돼 관외 접수 기간이 짧아질 수 있습니다."],"checklist":["춘천도시공사 회원가입·거주지 인증","센터·업장(서면/소양강) 선택","날짜 선택","신분증(감면)"],"source":"춘천도시공사 통합예약·시설안내"},
+  {"id":"cheonan-yugwansun","bookingType":"online","region":"충청","name":"천안 유관순 파크골프장","sub":"A~D 36홀","kind":"공공","addr":"충남 천안시 서북구 백석동 574 (백석동 매립장 일원)","badge":"이용일 7일 전","openText":"관내·관외 모두 이용일 7일 전부터 온라인 예약 (관내는 현장결제 후 입장)","openRule":{"kind":"rolling","text":"이용일 7일 전부터"},"fee":"관내 4,000원 / 관외 8,000원 (청소년·어린이·65세↑ 관내 2,000·관외 4,000)","closed":"매주 화요일 / 신정·설·추석 당일 / 4월 잔디 생육 휴장","closedRule":{"weekdays":[2]},"window":{"kind":"days","n":7},"team":{"min":3,"max":4},"slots":[{"label":"오전 (관내 180·관외 20명)","cap":200},{"label":"오후 (관내 180·관외 20명)","cap":200}],"phone":"041-559-3645","phoneNote":"천안도시공사 파크골프 (풍서천 041-559-3652)","url":"https://parkgolf.cauc.or.kr/reservation/capg/parkGolf","urlLabel":"천안 유관순파크골프장 예약","out":"사전예약","cautions":["관외는 온라인 예약이 필수 — 오전·오후 각 20명뿐이라 빨리 마감됩니다.","오전/오후 중 하루 한 타임만 예약할 수 있습니다.","노쇼 3회면 경고 후 30일 이용이 제한됩니다."],"checklist":["천안도시공사 회원가입(관내) 또는 비회원 예약(관외)","오전/오후 택1","키오스크 결제(카드만)","휴대폰 지참"],"source":"천안도시공사 유관순파크골프장 예약·이용안내"},
+  {"id":"chungju-ho","bookingType":"online","region":"충청","name":"충주호 파크골프장","kind":"공공","sub":"54홀 (남한강변)","addr":"충북 충주시 목행동 749-3 일원","badge":"관외 7~1일 전 09:00","openText":"관외는 이용일 7일 전 09:00 ~ 전날 23:50 온라인 예약 → 관리자 승인 (시민은 현장 선착순)","openRule":{"kind":"rolling","text":"관외 이용일 7~1일 전 09:00~23:50"},"fee":"무료 (시민·관외)","closed":"매주 월요일 / 3~4월 잔디 휴장","closedRule":{"weekdays":[1],"range":{"from":"03-01","to":"04-30"}},"window":{"kind":"days","n":7},"team":{"min":3,"max":4},"slots":[{"label":"오전 (관외 2팀 8명)","cap":8},{"label":"오후 (관외 3팀 12명)","cap":12}],"phone":"043-853-6733","phoneNote":"충주호파크골프장 관리소 (시 체육진흥과 043-850-6631)","url":"https://www.chungju.go.kr/rev/reserve/321?action=search&category_3=%EC%B2%B4%EC%9C%A1%EC%8B%9C%EC%84%A4&category_4=%ED%8C%8C%ED%81%AC%EA%B3%A8%ED%94%84","urlLabel":"충주시 통합예약 파크골프","out":"사전예약","cautions":["관외 정원은 하루 5팀 20명(오전 2팀·오후 3팀)뿐 — 3~4명 한 팀으로만 신청됩니다.","접수만으로 확정되지 않고 관리자 승인까지 확인해야 합니다.","전화 예약·단체 예약은 받지 않습니다. 같은 사람은 주 1회만 가능합니다."],"checklist":["충주시 통합예약 회원가입","체육시설 → 파크골프 → 충주호","3~4명 팀·날짜 신청","승인 여부 확인"],"source":"충주시 통합예약 체육시설(파크골프)"},
+  {"id":"sejong-geumgang","bookingType":"online","region":"충청","name":"세종 금강 파크골프장","sub":"36홀","kind":"공공","addr":"세종특별자치시 세종동 747-212","badge":"관외 7일 전","openText":"관외는 세종 통합예약에서 사전 예약(7일 뒤까지) / 시민은 신분증 확인 후 현장 이용","openRule":{"kind":"rolling","text":"관외 예약은 7일 전까지"},"fee":"월 이용권 50,000원·연 350,000원 (1회 입장료는 공식 안내 미표기 — 현장 확인)","closed":"매주 월요일 / 잔디 생육·시설 정비 기간 / 행사일","closedRule":{"weekdays":[1]},"window":{"kind":"days","n":7},"team":{"min":1,"max":4},"slots":[{"label":"오전 (시민 300·관외 30명)","cap":330},{"label":"오후 (시민 300·관외 30명)","cap":330}],"phone":"044-850-4277","phoneNote":"세종시설관리공단 공공체육시설 예약문의","url":"https://onestop.sejong.go.kr/","urlLabel":"세종시 통합예약시스템","out":"사전예약","cautions":["관외 정원은 회차당 30명 — 시민 300명과 따로 관리됩니다.","1회 입장료가 공식 안내에 없어 요금은 예약 화면·현장에서 확인해야 합니다.","중앙공원 파크골프장은 별개 시설로 예약 없이 자유 이용입니다."],"checklist":["세종 통합예약 회원가입","체육시설 → 금강파크골프장","오전/오후 회차 선택","신분증(시민 확인)"],"source":"세종시 통합예약·세종시설관리공단 금강파크골프장 안내"},
+  {"id":"cheongju-osong","bookingType":"online","region":"충청","name":"청주 오송 파크골프장","sub":"36홀 · 오전/오후 분리","kind":"공공","addr":"충북 청주시 흥덕구 오송읍 오송리 303-105","badge":"이용일 19일 전","openText":"청주시파크골프협회 예약 달력에서 이용일 19일 전부터 (개시 시각 미공지)","openRule":{"kind":"rolling","text":"이용일 19일 전부터"},"fee":"청주시민 3,000원 / 타지역 5,000원 / 65세↑·국가유공자 2,000원 (회차별, 현장 카드결제)","closed":"토·일·법정공휴일 예약 불가 / 우천 등 협회 공지 휴장","closedRule":{"weekends":true},"window":{"kind":"days","n":19},"team":{"min":1,"max":4},"slots":[{"label":"오전 08:00~12:00 (60명)","cap":60},{"label":"오후 13:00~17:00 (60명)","cap":60}],"phone":"043-268-9988","phoneNote":"청주시파크골프협회 (평일 09:00~18:00)","url":"https://www.cjparkgolf.co.kr/theme/home/page_html/sub5_1.html","urlLabel":"청주시파크골프협회 파크골프장예약","out":"사전예약","cautions":["같은 달력에 미호강구장이 함께 뜹니다 — 반드시 「오송구장」을 고르세요.","오전·오후가 별도 예약·별도 요금입니다. 오전 예약으로 오후까지 칠 수 없습니다.","토·일·법정공휴일은 예약이 열리지 않습니다."],"checklist":["협회 예약 달력 접속","오송구장 확인(미호강 아님)","오전/오후 회차 선택","현장 카드결제·주민등록증"],"source":"청주시파크골프협회 파크골프장예약 달력(실시간 확인)"},
+  {"id":"jeonju-innovation","bookingType":"online","region":"전라","name":"전주 혁신도시 파크골프장","sub":"9홀 · 만성수변공원","kind":"공공","addr":"전북 전주시 덕진구 만성동 1267-2 (만성수변공원 내)","badge":"상시 · 공유누리","openText":"공유누리에서 상시 예약 — 1인 1일 1회, 선착순 신청 후 관리자 승인","openRule":{"kind":"always","text":"상시(공유누리) 1인 1일 1회"},"fee":"무료","closed":"매주 월요일","closedRule":{"weekdays":[1]},"window":{"kind":"days","n":30},"team":{"min":3,"max":4},"slots":[{"label":"오전 09:00~12:00 (60명)","cap":60},{"label":"오후 13:00~17:00 (80명)","cap":80}],"phone":"063-281-2923","phoneNote":"전주시 체육산업과 체육시설조성팀","url":"https://www.eshare.go.kr/UserPortal/Upv/UprResrcGym/index.do?rsrc_no=HC26M3635475","urlLabel":"공유누리 혁신도시 파크골프장","out":"사전예약","cautions":["2명 이상 신청하면 기본정보의 예약신청서를 내려받아 작성해 올려야 합니다.","1번홀에서 3~4인 조를 만들어 출발해야 하며 1~2인·5인 이상 조는 금지됩니다.","전주시민 우선 이용이 적용될 수 있습니다."],"checklist":["공유누리 회원가입(네이버·카카오 간편로그인)","오전/오후 택1","2인 이상이면 예약신청서 작성","3~4인 조 편성"],"source":"공유누리 전주 혁신도시 파크골프장 예약정보"},
+  {"id":"gwangju-seungchon","bookingType":"online","region":"전라","name":"광주 승촌 파크골프장","sub":"A~D 36홀","kind":"공공","addr":"광주 남구 승촌동 588-47 (승촌공원 내)","badge":"온라인 상시 접수","openText":"남구 체육시설예약시스템 온라인 신청 → 1시간 안에 이용료 입금해야 확정 (당일 예약 불가)","openRule":{"kind":"always","text":"상시 온라인(당일 예약 불가)"},"fee":"2,000원 / 남구 주민 1,000원 · 채 대여 3,000원(남구 1,000원)","closed":"매주 월요일","closedRule":{"weekdays":[1]},"window":{"kind":"days","n":30},"team":{"min":1,"max":4},"slots":[{"label":"오전 06:00~11:30 (하계) / 07:00~11:30 (동계)","cap":80},{"label":"오후 13:00~19:00 (하계) / 13:00~18:00 (동계)","cap":80}],"phone":"062-655-0283","phoneNote":"승촌파크골프장 (예약 070-4454-2352)","url":"https://www.namgu.gwangju.kr/sports/reserveView.es?eap_code=C02&eap_seq=11&eas_code=EACD005&mid=a10202000000&search_yn=Y","urlLabel":"광주 남구 체육시설예약(승촌)","out":"사전예약","cautions":["예약만 하고 1시간 안에 입금하지 않으면 자동 취소됩니다.","당일 예약은 불가능합니다.","오전권으로 오후에 다시 들어갈 수 없습니다."],"checklist":["남구 체육시설예약 회원가입·로그인","승촌파크골프장 선택","오전/오후 선택","1시간 내 지정계좌 입금"],"source":"광주 남구 체육시설예약시스템·승촌파크골프장 시설안내"},
+  {"id":"daegu-bullo","bookingType":"online","region":"경상","name":"대구 불로 파크골프장","sub":"4부제 · 온라인 예약제","kind":"공공","addr":"대구 동구 불로동 939","badge":"매주 화 08:00","openText":"매주 화요일 08:00 오픈 — 온라인 예약(당일 예약 불가)","openRule":{"kind":"weekly","dow":2,"time":"08:00","label":"주간 예약 오픈"},"fee":"무료 (개인 장비 지참)","closed":"매주 월요일 / 우천·폭염 등 임시휴장","closedRule":{"weekdays":[1]},"window":{"kind":"days","n":14},"team":{"min":1,"max":4},"slots":[{"label":"1부 07:00~09:30","cap":40},{"label":"2부 09:30~12:00","cap":40},{"label":"3부 13:00~16:00","cap":40},{"label":"4부 16:00~19:00","cap":40}],"phone":"053-982-8322","phoneNote":"불로파크골프장 예약문의","url":"https://dgpg.daegu.go.kr/parkgolf/main","urlLabel":"대구 파크골프 예약시스템","out":"사전예약","cautions":["대구 26개 구장 중 온라인 예약이 열린 곳은 불로(A)·불로(B,C)뿐입니다.","예약 취소는 이용 1시간 전까지만 — 지나면 노쇼로 처리됩니다.","한 달 3회 노쇼하면 2주간 예약이 금지됩니다."],"checklist":["대구 파크골프 예약시스템 회원가입(휴대폰 인증)","불로 A 또는 B,C 선택","부(회차) 선택","현장 입장 확인"],"source":"대구 파크골프 예약시스템·공공체육시설 안내"},
+  {"id":"busan-haeundae","bookingType":"online","region":"경상","name":"부산 해운대수목원 파크골프장","sub":"18홀 (9홀×2코스)","kind":"공공","addr":"부산 해운대구 석대동 214 일원 (해운대수목원 내)","badge":"이용일 7일 전 09:00 추첨","openText":"이용일 7일 전 09:00~24:00 온라인 추첨 신청 → 다음날 10:00 결과 확인","openRule":{"kind":"rolling","text":"이용일 7일 전 09:00 추첨"},"fee":"무료 (시범운영 기간)","closed":"매주 월요일 / 1.1·설·추석 당일 / 2~4월 잔디 보호 휴장","closedRule":{"weekdays":[1]},"window":{"kind":"days","n":7},"team":{"min":3,"max":4},"slots":[{"label":"오전 08:00~12:00 (32팀)","cap":128},{"label":"오후 13:00~17:00 (32팀)","cap":128}],"phone":"051-888-7148","phoneNote":"해운대수목원 파크골프 관리사무소","url":"https://reserve.busan.go.kr/rent/view?progrmSn=588","urlLabel":"부산시 통합예약(해운대수목원)","out":"사전예약","cautions":["선착순이 아니라 추첨입니다 — 신청했다고 확정이 아니고 다음날 결과를 봐야 합니다.","3~4인 팀, 현장 팀 매칭 없음. 예약자 본인이 신분증을 들고 와야 합니다(대리 입장 불가).","2026년 운영기간(4.20~12.31)이 끝나면 예약이 닫힙니다. 2027년 일정은 새 공고 확인."],"checklist":["부산시 통합예약 회원가입","해운대수목원 파크골프장 신청","3~4인 팀 구성","다음날 10시 결과 확인"],"source":"부산광역시 통합예약 해운대수목원 파크골프장"},
+  {"id":"ulsan-taehwagang","bookingType":"online","region":"경상","name":"울산 태화강 파크골프장","sub":"A~D 36홀 · 3부제","kind":"공공","addr":"울산 남구 신정동 391 (태화강 둔치)","badge":"매일 09:00~17:00","openText":"매일 09:00~17:00에 다음 날부터 3일 안의 날짜를 온라인 예약 (부별 1인 1회)","openRule":{"kind":"always","text":"매일 09:00~17:00 (내일~3일)"},"fee":"남구민·관외 요금 구분 (예약 화면·현장 확인) · 카드·계좌이체","closed":"매주 월요일 / 기상·행사로 예약불가 표시","closedRule":{"weekdays":[1]},"window":{"kind":"days","n":3},"team":{"min":1,"max":4},"slots":[{"label":"1부 07:00~10:00","cap":150},{"label":"2부 10:30~13:30","cap":150},{"label":"3부 14:00~17:00","cap":150}],"phone":"052-226-0084","phoneNote":"울산남구도시관리공단 (~0086)","url":"https://crs.uncmc.or.kr/parkgolf/usr/rsv/parkgolf_rsv_info.jsp","urlLabel":"울산남구 체육시설예약(태화강)","out":"사전예약","cautions":["2026년 11~12월은 인터넷 예약과 현장 발권을 병행하는 시범운영 — 2027년 1월부터 인터넷 전면 전환입니다.","예약은 내일부터 3일 안의 날짜만 열립니다. 오늘·먼 날짜는 잡을 수 없습니다.","AB출발·CD출발(코스)까지 골라야 하며, 부마다 1인 1회만 예약됩니다."],"checklist":["울산남구 체육시설예약 회원가입","연회원이면 연회원 인증","날짜·부·코스(AB/CD) 선택","카드·계좌이체 결제"],"source":"울산남구도시관리공단 파크골프 온라인 예약 화면(실시간 확인)"},
+  {"id":"changwon-daesan","bookingType":"online","region":"경상","name":"창원 대산 파크골프장","sub":"10코스 90홀","kind":"공공","addr":"경남 창원시 의창구 대산면 북부리 195-3","badge":"관외 전월 20일 09:00","openText":"관외는 이용 달 전월 20일 09:00 ~ 전날 17:00 온라인 예약 (관내는 현장 발매기)","openRule":{"kind":"monthly","days":[{"day":20,"time":"09:00","label":"관외 다음 달분"}]},"fee":"관내 2,000원 / 관외 5,000원 (1회) · 연회원 100,000원(관내만)","closed":"매주 수요일 (공휴일이면 다음 날) / 1.1·설·추석 연휴","closedRule":{"weekdays":[3]},"window":{"kind":"nextMonth"},"team":{"min":1,"max":4},"slots":[{"label":"오전 (하절기 06:00~12:00)","cap":200},{"label":"오후 (하절기 13:00~19:00)","cap":200}],"phone":"055-712-0231","phoneNote":"대산면파크골프장 (0233)","url":"https://reserve.cwsisul.or.kr/golf.html","urlLabel":"창원시설공단 온라인 예약(파크골프)","out":"사전예약","cautions":["창원시민은 예약 없이 현장 발매기, 다른 지역만 온라인 예약 대상입니다.","예약 취소는 사이트가 아니라 구장 사무실 전화(055-712-0231·0233)로 해야 합니다.","연회원은 창원시민만 가입할 수 있고, 관외는 일일 이용만 됩니다."],"checklist":["창원시설공단 회원가입","시설예약 → 대산면 파크골프장","관외 오전/오후권 선택","현장에서 5,000원 결제"],"source":"창원시설공단 통합예약·대산면 파크골프장 시설안내"},
+  {"id":"gimhae-sulmoe","bookingType":"online","region":"경상","name":"김해 한림 술뫼 파크골프장","sub":"1·2공구 + 3구장","kind":"공공","addr":"경남 김해시 한림면 한림로 738 (시산리 506 일원)","badge":"관외 매주 화 14:00 추첨","openText":"관외는 매주 화요일 14:00부터 온라인 추첨 신청 (화~일) — 시민은 예약 없이 이용","openRule":{"kind":"weekly","dow":2,"time":"14:00","label":"관외 추첨 접수"},"fee":"공식 이용안내는 무료 개방 (2,000·5,000원 안내도 있어 현장 확인)","closed":"매주 월요일 / 신정·설·추석 연휴 / 4월경 잔디 휴장","closedRule":{"weekdays":[1]},"window":{"kind":"days","n":14},"team":{"min":1,"max":4},"slots":[{"label":"하절기 06:00~18:00","cap":120},{"label":"동절기 08:00~17:00","cap":120}],"phone":"055-344-5689","phoneNote":"김해시도시개발공사 조경시설관리팀","url":"https://www.gimhae.go.kr/yes/05561/05804/05864.web","urlLabel":"김해시 공공예약포털 파크골프장","out":"사전예약","cautions":["관외는 선착순이 아니라 추첨 — 신청 후 선정 결과를 확인해야 합니다.","예약자 본인 포함 최대 4명, 등록 이름이 신분증과 같아야 합니다.","요금 안내가 자료마다 갈립니다(무료 / 2,000·5,000원). 방문 전 055-344-5689 확인."],"checklist":["김해시 공공예약포털 회원가입","한림술뫼 → 타지역주민 추첨","본인 포함 4명 실명 등록","신분증 준비"],"source":"김해시 공공예약포털 파크골프장·한림술뫼 이용안내"},
+  {"id":"jinju-songbaek","bookingType":"online","region":"경상","name":"진주 송백지구 파크골프장","sub":"관외 전용 예약","kind":"공공","addr":"경남 진주시 송백지구 일원","badge":"관외 전월 15일 12:00","openText":"관외는 매월 전월 15일 12:00부터 예약 (진주시민은 예약 없이 무료)","openRule":{"kind":"monthly","days":[{"day":15,"time":"12:00","label":"관외 다음 달분"}]},"fee":"관외 1인 5,000원 (현장결제) · 진주시민 무료·예약 없이","closed":"토·일·공휴일 / 구장별 휴장일 (예약은 평일만)","closedRule":{"weekends":true},"window":{"kind":"nextMonth"},"team":{"min":3,"max":4},"slots":[{"label":"오전 09:00~12:00","cap":20},{"label":"오후 13:00~16:00","cap":20}],"phone":"055-749-8612","phoneNote":"진주시 체육진흥과 (055-749-5913)","url":"https://www.jinju.go.kr/yeyak/08871/10294/10295.web","urlLabel":"진주시 통합예약(송백지구)","out":"사전예약","cautions":["예약은 관외 주민만 — 진주시민은 예약 없이 신분증만 들고 가면 됩니다.","3~4명 팀으로만 예약되고, 예약자 전원이 신분증을 지참해야 합니다.","와룡지구만 오전·오후 2회, 송백·정촌 등은 오전 1회만 운영합니다."],"checklist":["진주시 통합예약 본인인증","체육시설 → 파크골프 → 송백지구","3~4명 팀·오전 선택","신분증·현장결제"],"source":"진주시 통합예약시스템 송백지구 파크골프장(실시간 달력 확인)"},
+  {"id":"andong-gangnam","bookingType":"online","region":"경상","name":"안동 강남 파크골프장","sub":"A~D 36홀 · 안동시민 전용","kind":"공공","addr":"경북 안동시 강남로 417-4 (정상동 779)","badge":"상시 온라인 · QR 입장","openText":"온라인 예약 후 QR 인증으로 입장 (안동시민만, 기본교육 수료·안전보험 가입 필요)","openRule":{"kind":"always","text":"상시 온라인 예약"},"fee":"무료 (안동시민) · 장비는 개인 지참(현장 대여 불가)","closed":"매월 15일·말일 / 설·추석 당일 / 3~4월 일부 제한","closedRule":{"monthDays":[15],"lastDay":true},"window":{"kind":"days","n":30},"team":{"min":3,"max":4},"slots":[{"label":"하절기 07:00~19:00 (1조 4인)","cap":80},{"label":"동절기 07:00~18:00 (1조 4인)","cap":80}],"phone":"054-858-9005","phoneNote":"강남파크골프장 사무실 (시 체육진흥과 054-840-3870)","url":"https://www.andong.go.kr/adsports/reservation/main.do","urlLabel":"안동강남파크골프장 예약","out":"전화 확인","cautions":["관외 주민은 이용할 수 없습니다 — 안동시 기본교육 수료와 안전보험 가입이 필요합니다.","QR 인증은 본인만 사용할 수 있고 타인 대여·양도가 금지됩니다.","3명 이상 4명 플레이가 원칙이고, 매월 15일·말일은 휴장입니다."],"checklist":["안동시 기본교육 수료","안전보험 가입","온라인 예약·QR 발급","개인 채·공 지참"],"source":"안동시 강남파크골프장 예약·이용기준"},
+  {"id":"jeju-hoechon","bookingType":"phone","region":"제주","name":"제주 회천(생활체육공원) 파크골프장","sub":"36홀","kind":"공공","addr":"제주 제주시 와흘전1길 32 (회천동)","badge":"사전예약 없음","openText":"제주 공공 파크골프장은 온라인 사전예약을 받지 않습니다 — 현장 이용, 전화로 운영 확인","openRule":{"kind":"always","text":"현장 이용 (사전예약 미운영)"},"fee":"요금은 구장 안내데스크 확인 (공식 안내에 금액 미표기)","closed":"매주 목요일 / 1.1·설·추석 연휴","closedRule":{"weekdays":[4]},"window":{"kind":"days","n":1},"team":{"min":1,"max":4},"slots":[{"label":"3~6월·10월 07:00~18:00","cap":80},{"label":"7~9월 06:00~19:00","cap":80},{"label":"11~2월 08:00~17:00","cap":80}],"phone":"064-759-8375","phoneNote":"제주시 체육진흥과 (구장 안내)","url":"https://www.psf.kr/sports/all?type=S010","urlLabel":"제주 공공체육시설 예약시스템(시설현황)","urlCta":"공식 시설 안내 열기","out":"전화 확인","cautions":["제주 공공체육시설 FAQ가 「파크골프장은 사전예약을 받지 않는다」고 안내합니다 — 가서 줄을 서는 방식입니다.","12:00~14:00은 휴게 시간이고, 매주 목요일은 휴관입니다.","관광지·민간 구장은 운영 방식이 다르니 따로 확인하세요."],"checklist":["방문 전 064-759-8375 운영 확인","목요일 휴관 피하기","개인 채·공 준비","신분증"],"source":"제주특별자치도 공공체육시설 예약시스템·제주시 파크골프장 운영표"}
 ];
 
 /* v1.41 : 이 구장은 앱 8.공략 탭에 명품 모범 구장 코스 공략이 있습니다 */
@@ -798,7 +820,7 @@ function won(n){ return Number(n).toLocaleString('ko-KR'); }
 /* =========================================================
    렌더 — 목록
    ========================================================= */
-const REGIONS=['전체','서울','경기','강원','경북','경남'];
+const REGIONS=['전체','서울','경기·인천','강원','충청','전라','경상','제주'];
 const TYPES=[{v:'전체',t:'전체'},{v:'online',t:'온라인'},{v:'phone',t:'전화·문자'}];
 const OUTS=[{v:'전체',t:'전체'},{v:'사전예약',t:'사전예약'},{v:'자유',t:'제한 없음'},{v:'전화 확인',t:'전화 확인'}];
 
@@ -836,7 +858,7 @@ function cardHTML(c){
     ? '<p class="cap">공공구장 · ‘바로 예약’은 제휴 모델 시제품입니다. 실제 확정은 아래 <b>공식 사이트</b>에서 하세요.</p>'
     : '';
   const official = c.url
-    ? '<a class="btn-official" href="'+esc(c.url)+'" target="_blank" rel="noopener">🌐 '+(isPublic?'공식 사이트에서 실예약':'공식 예약 열기')+'</a>'
+    ? '<a class="btn-official" href="'+esc(c.url)+'" target="_blank" rel="noopener">🌐 '+(c.urlCta||(isPublic?'공식 사이트에서 실예약':'공식 예약 열기'))+'</a>'
     : '';
   const phoneCls = c.bookingType==='phone' ? 'btn-phone strong' : 'btn-phone';
   return ''
@@ -872,7 +894,7 @@ function cardHTML(c){
 }
 function renderList(){
   const list=filtered();
-  document.getElementById('countLine').textContent='12곳 중 '+list.length+'곳 표시 · 확인 기준 2026.12.02';
+  document.getElementById('countLine').textContent='전국 34곳 중 '+list.length+'곳 표시 · 공식사이트 실예약 기준 · 확인 2026.12.03';
   document.getElementById('cards').innerHTML = list.length
     ? list.map(cardHTML).join('')
     : '<div class="empty"><div class="big">🔍</div><h3>조건에 맞는 구장이 없습니다</h3><p>지역·예약 방식을 바꾸거나 검색어를 짧게 입력해 보세요.</p><button data-action="reset">필터 초기화</button></div>';
@@ -908,7 +930,7 @@ function favCardHTML(c){
   +  (PG_HUB_LINKS[c.id]?'<button class="btn-strategy" style="min-height:52px;font-size:17px" data-action="strategy" data-id="'+c.id+'">⛳ 이 구장 코스 공략 보기</button>':'')
   +'  </div>'
   +'  <div class="sub-actions">'
-  +    (c.url?'<a class="btn-official" href="'+esc(c.url)+'" target="_blank" rel="noopener">🌐 공식 사이트</a>':'')
+  +    (c.url?'<a class="btn-official" href="'+esc(c.url)+'" target="_blank" rel="noopener">🌐 '+(c.urlCta||'공식 사이트')+'</a>':'')
   +'    <a class="btn-phone" href="tel:'+esc(c.phone.replace(/[^0-9+]/g,''))+'">📞 전화(차선)</a>'
   +'  </div>'
   +'</article>';
