@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>파크골프 경기위원장 · 조편성·공지·코스공략·3D드론뷰·AI학교·4주전후기록·기관보고서·기록원스코어카드 v1.40</title>
+<title>파크골프 경기위원장 · 조편성·공지·코스공략·3D드론뷰·AI학교·4주전후기록·기관보고서·기록원스코어카드·전국예약허브 v1.41</title>
 <link rel="icon" type="image/png" sizes="512x512" href="icon-v124.png">
 <link rel="apple-touch-icon" sizes="512x512" href="icon-v124.png">
 <link rel="manifest" href="manifest-v124.json">
@@ -2976,6 +2976,21 @@
     box-shadow: none !important; border-radius: 0 !important;
   }
 }
+
+  /* ================= v1.41 : 📅 전국 예약 허브 (10번 탭) ================= */
+  .tabs { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+  .tab-btn { font-size: 10.6px; padding: 5px 0 6px; letter-spacing: -0.9px; line-height: 1.15; }
+  .tab-btn i { font-size: 8.6px; margin-bottom: 1px; }
+
+  /* 허브는 iframe으로 격리 — 앱 탭 줄 바로 아래부터 화면 끝까지 */
+  #tab-hub { padding: 0; margin: 0; }
+  .pg-hub-frame {
+    position: fixed; left: 0; right: 0; top: 136px; width: 100%;
+    height: calc(100vh - 136px); height: calc(100dvh - 136px);
+    display: block; border: 0; background: #f2f7f5; z-index: 20;
+  }
+  body.pg-hub-on { padding-bottom: 0 !important; }
+  body.pg-hub-on .ai-fab { display: none; }
 </style>
 </head>
 <body>
@@ -3006,7 +3021,7 @@
   </svg>
   <div class="header-top">
     <div class="title" id="headerTitle">⛳ 파크골프 경기위원장 조편성</div>
-    <span class="badge-ver">v1.40</span>
+    <span class="badge-ver">v1.41</span>
   </div>
   <div class="sub-status" id="headerStatus">참석 0명 · 선택 홀 0개 · 직전 이력 없음</div>
 </div>
@@ -3024,6 +3039,7 @@
   <button class="tab-btn" data-tab="facts" onclick="switchTab('facts')"><i>7</i>잡학</button>
   <button class="tab-btn" data-tab="strategy" onclick="switchTab('strategy')"><i>8</i>공략</button>
   <button class="tab-btn" data-tab="school" onclick="switchTab('school')"><i>9</i>학교</button>
+  <button class="tab-btn" data-tab="hub" onclick="switchTab('hub')"><i>10</i>예약</button>
 </div>
 
 <div class="container">
@@ -3591,7 +3607,7 @@
     <div class="card sch-head">
       <div class="card-title">
         <span>🎓 파크골프 AI 학교</span>
-        <span class="sch-ver">v1.40</span>
+        <span class="sch-ver">v1.41</span>
       </div>
       <p class="sch-lead">예습 → 실전 → 성적표 처방까지 한 줄로 이어집니다. 라운드 전 3분만 투자하세요.</p>
       <div class="sch-flow">
@@ -3782,6 +3798,11 @@
       <p class="hint">협회 경기규칙 10문항입니다. 틀려도 벌타 없으니 편하게 눌러 보세요.</p>
       <div id="schQuizBox"></div>
     </div>
+  </div>
+
+  <!-- TAB 10: 📅 전국 파크골프 예약 허브 (v1.41) -->
+  <div id="tab-hub" class="panel">
+    <iframe id="pgHubFrame" class="pg-hub-frame" title="전국 파크골프 예약 허브 — 12개 구장 예약 방식·오픈 시각·요금"></iframe>
   </div>
 </div>
 
@@ -4324,6 +4345,9 @@ function switchTab(name) {
   document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
   const panel = document.getElementById("tab-" + name);
   if (panel) panel.classList.add("active");
+  /* v1.41 : 📅 예약 허브 — 탭을 열 때 처음 한 번 허브를 심고, 화면 높이에 맞춘다 */
+  document.body.classList.toggle("pg-hub-on", name === "hub");
+  if (name === "hub") { try { pgHubOpen(); } catch (e) {} }
   if (name === "draw") renderDraw();
   if (name === "notices") renderNoticePreview();
   if (name === "facts") renderFacts();
@@ -28845,6 +28869,1289 @@ function v139Init() {
 }
 if (document.readyState === "complete") v139Init();
 else window.addEventListener("load", v139Init);
+</script>
+
+<!-- ================= v1.41 : 전국 파크골프 예약 허브 (격리 소스 + 연결) ================= -->
+<script type="text/plain" id="pgHubSrc">
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<title>전국 파크골프 예약 허브 · 12개 구장 한곳에</title>
+<style>
+  :root{
+    --emerald:#0f766e; --emerald2:#059669; --emerald3:#047857;
+    --navy:#0f172a; --navy2:#1e293b; --mint:#ecfdf5; --mint2:#d1fae5;
+    --line:#d5e3df; --muted:#556664; --bg:#f2f7f5; --warn:#fff7ed; --warnline:#fdba74;
+    --gold:#b45309; --sky:#e0f2fe;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--navy);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    font-size:17px; line-height:1.55; word-break:keep-all;
+  }
+  button, input, select, a { font-family:inherit }
+  button{cursor:pointer}
+  a{color:inherit}
+  .wrap{max-width:560px;margin:0 auto}
+
+  /* ── 상단 고정 헤더 ── */
+  header.top{
+    position:sticky; top:0; z-index:40;
+    background:linear-gradient(160deg,#0b3b39 0%,#0f766ede 55%,#0e7490 100%);
+    color:#fff; padding:14px 16px 0; box-shadow:0 4px 18px rgba(15,23,42,.18);
+  }
+  .brand{display:flex;align-items:center;gap:10px}
+  .brand .mark{
+    width:42px;height:42px;flex:0 0 42px;border-radius:13px;background:#ffffff1c;
+    display:grid;place-items:center;font-size:22px;border:1px solid #ffffff33
+  }
+  .brand h1{font-size:20px;margin:0;letter-spacing:-.3px;line-height:1.25}
+  .brand p{margin:2px 0 0;font-size:13px;color:#d9f3ee;font-weight:500}
+  .tabs{display:flex;gap:5px;margin-top:12px}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{
+    flex:1 1 0;min-width:0; border:0; background:#ffffff1a; color:#e6f6f2; font-size:13.5px; font-weight:700;
+    padding:12px 2px; border-radius:12px 12px 0 0; white-space:nowrap; min-height:46px; letter-spacing:-.5px; overflow:hidden
+  }
+  .tab[aria-selected="true"]{background:var(--bg);color:var(--emerald3)}
+  .n2{
+    display:inline-block;min-width:24px;padding:2px 8px;border-radius:99px;vertical-align:3px;
+    background:#0f766e;color:#fff;font-size:13px;font-weight:800
+  }
+
+  /* ── 본문 ── */
+  main{padding:14px 14px 90px}
+  .hero{
+    background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;
+    box-shadow:0 2px 10px rgba(15,23,42,.04)
+  }
+  .hero h2{margin:0 0 6px;font-size:18px;color:var(--emerald3);letter-spacing:-.3px}
+  .hero p{margin:0 0 10px;font-size:15px;color:#334846}
+  .road{display:flex;flex-direction:column;gap:6px;margin:10px 0 2px;padding:0;list-style:none}
+  .road li{
+    display:flex;gap:8px;align-items:flex-start;font-size:14px;background:var(--mint);
+    border:1px dashed #a7d9cd;border-radius:11px;padding:8px 10px;color:#14524b
+  }
+  .road b{color:#0b4f47}
+  .road .st{flex:0 0 auto;font-weight:800}
+  .tiny{font-size:13px;color:var(--muted)}
+
+  /* ── 필터 ── */
+  .filters{margin:14px 0 6px}
+  .search{
+    display:flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--line);
+    border-radius:14px;padding:0 12px;min-height:52px
+  }
+  .search input{flex:1;border:0;outline:0;font-size:17px;background:transparent;min-height:48px}
+  .search span{font-size:19px;color:var(--muted)}
+  .chips{display:flex;gap:7px;overflow-x:auto;padding:10px 2px 4px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{
+    flex:0 0 auto;border:1.5px solid var(--line);background:#fff;color:#334846;
+    font-size:15px;font-weight:700;padding:9px 14px;border-radius:99px;min-height:42px
+  }
+  .chip[aria-pressed="true"]{background:var(--emerald);border-color:var(--emerald);color:#fff}
+  .filterrow{display:flex;gap:6px;align-items:center;margin-top:4px}
+  .filterrow .lab{flex:0 0 52px;font-size:12px;font-weight:800;color:var(--muted)}
+  #countLine{font-size:14px;color:var(--muted);margin:6px 2px 8px;font-weight:600}
+
+  /* ── 구장 카드 ── */
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:18px;padding:15px 15px 14px;
+    margin-bottom:12px;box-shadow:0 3px 12px rgba(15,23,42,.05);position:relative
+  }
+  .card.faved{border:2px solid #f2c14e;box-shadow:0 4px 16px rgba(180,83,9,.13)}
+  .card-head{display:flex;gap:8px;align-items:flex-start}
+  .card-head h3{margin:0;font-size:19px;line-height:1.32;letter-spacing:-.4px;flex:1}
+  .fav{
+    flex:0 0 44px;width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);
+    background:#fff;font-size:20px;line-height:1;display:grid;place-items:center;margin:-4px -2px 0 0
+  }
+  .fav[aria-pressed="true"]{background:#fffbeb;border-color:#f2c14e}
+  .meta{display:flex;flex-wrap:wrap;gap:5px;margin:7px 0 9px}
+  .pill{
+    font-size:12.5px;font-weight:800;padding:4px 9px;border-radius:99px;background:#eef4f2;color:#2f4a47;
+    border:1px solid #dbe7e4
+  }
+  .pill.pub{background:#e8f1ff;color:#1e40af;border-color:#c7dcff}
+  .pill.priv{background:#fff1e6;color:#9a3412;border-color:#fed7aa}
+  .pill.reg{background:var(--mint);color:#0b5f56;border-color:#b7e2d8}
+  .openline{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:2px 0 10px}
+  .badge-open{
+    display:inline-flex;align-items:center;gap:5px;background:#0f172a;color:#fff;font-weight:800;
+    font-size:14px;padding:6px 11px;border-radius:10px;letter-spacing:-.2px
+  }
+  .dday{font-weight:900;font-size:14px;padding:6px 10px;border-radius:10px;background:#fff7ed;color:#c2410c;border:1.5px solid #fdba74}
+  .dday.now{background:#fee2e2;color:#b91c1c;border-color:#fca5a5}
+  .dday.any{background:#eef4f2;color:#475a58;border-color:#d5e3df}
+  .facts{display:grid;grid-template-columns:1fr;gap:5px;margin:0 0 10px;font-size:14.5px}
+  .fact{display:flex;gap:7px;align-items:flex-start;color:#2c3f3d}
+  .fact b{flex:0 0 52px;font-size:12.5px;color:var(--muted);padding-top:2px;font-weight:800}
+  .fact span{flex:1}
+  .cautions{margin:0 0 12px;padding:9px 11px;background:#f8fbfa;border-left:4px solid #99c9bf;border-radius:8px}
+  .cautions li{font-size:13.5px;color:#334846;margin:0 0 3px 14px;padding:0}
+  .cautions li:last-child{margin-bottom:0}
+  .cap{font-size:13px;color:#7c4a03;background:#fff8e6;border:1px solid #fde3a7;border-radius:9px;padding:6px 9px;margin:0 0 10px}
+  .btn-primary{
+    display:flex;align-items:center;justify-content:center;gap:7px;width:100%;
+    background:linear-gradient(135deg,#0f766e,#059669 60%,#0d9488);color:#fff;border:0;
+    font-size:19px;font-weight:900;letter-spacing:-.3px;padding:16px 12px;border-radius:14px;
+    box-shadow:0 7px 18px rgba(5,150,105,.28);min-height:58px
+  }
+  .btn-primary:active{transform:translateY(1px)}
+  .sub-actions{display:flex;gap:7px;margin-top:8px}
+  .btn-official{
+    flex:2 1 0;display:flex;align-items:center;justify-content:center;gap:5px;text-decoration:none;
+    border:2px solid var(--emerald);background:#fff;color:var(--emerald3);font-weight:800;
+    font-size:15.5px;padding:12px 8px;border-radius:12px;min-height:50px;text-align:center
+  }
+  .btn-phone{
+    flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:4px;text-decoration:none;
+    border:1.5px solid #dbe5e2;background:transparent;color:#6b7d7a;font-weight:700;
+    font-size:13.5px;padding:10px 5px;border-radius:12px;min-height:46px;text-align:center
+  }
+  .btn-phone.strong{border-color:#b9c8c5;color:#445754;background:#fff;font-size:15px}
+  .micro{font-size:12.5px;color:var(--muted);margin:8px 1px 0;line-height:1.45}
+
+  /* ── 관심/예약 탭 ── */
+  .sec-title{font-size:20px;margin:0 0 4px;letter-spacing:-.4px}
+  .sec-sub{margin:0 0 14px;font-size:14.5px;color:var(--muted)}
+  .empty{
+    background:#fff;border:1.5px dashed #bcd4ce;border-radius:18px;padding:28px 18px;text-align:center
+  }
+  .empty .big{font-size:40px;margin-bottom:8px}
+  .empty h3{margin:0 0 6px;font-size:18px}
+  .empty p{margin:0 0 14px;font-size:15px;color:var(--muted)}
+  .empty button{
+    background:var(--emerald);color:#fff;border:0;border-radius:12px;padding:13px 20px;
+    font-size:16px;font-weight:800
+  }
+  .favcard{
+    background:#fff;border:1px solid var(--line);border-radius:18px;padding:15px;margin-bottom:12px;
+    box-shadow:0 3px 12px rgba(15,23,42,.05)
+  }
+  .favcard .fh{display:flex;gap:8px;align-items:flex-start}
+  .favcard h3{margin:0;font-size:18px;flex:1;line-height:1.3}
+  .openbox{background:var(--mint);border:1px solid #b7e2d8;border-radius:12px;padding:10px 12px;margin:9px 0}
+  .openbox .t{font-size:12.5px;font-weight:800;color:#0b5f56;margin:0 0 3px}
+  .openbox .v{font-size:16px;font-weight:900;color:#0b3f3a;margin:0}
+  .openbox .s{font-size:12.5px;color:#3d615c;margin:3px 0 0}
+  .checklist{list-style:none;margin:8px 0 0;padding:0}
+  .checklist li{margin:0 0 2px}
+  .checklist label{display:flex;gap:9px;align-items:flex-start;font-size:14.5px;padding:7px 4px;border-radius:8px}
+  .checklist input{width:22px;height:22px;flex:0 0 22px;accent-color:#0f766e;margin-top:1px}
+  .checklist input:checked + span{color:#8aa09c;text-decoration:line-through}
+
+  .rescard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:15px;margin-bottom:12px}
+  .rescard.done{border-color:#a7d9cd}
+  .rescard.canceled{opacity:.62}
+  .res-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+  .resno{font-size:13px;font-weight:900;letter-spacing:.4px;color:#0f766e;background:#ecfdf5;border:1px solid #b7e2d8;padding:3px 8px;border-radius:7px}
+  .rescard h3{margin:0 0 4px;font-size:18px;line-height:1.3}
+  .rescard p{margin:0 0 4px;font-size:14.5px;color:#334846}
+  .rescard .who{font-size:13.5px;color:var(--muted)}
+  .res-actions{display:flex;gap:7px;margin-top:10px}
+  .res-actions button, .res-actions a{
+    flex:1;display:flex;align-items:center;justify-content:center;text-decoration:none;
+    border:1.5px solid #d3dedb;background:#fff;color:#455a57;font-size:14.5px;font-weight:700;
+    border-radius:11px;padding:11px 6px;min-height:46px
+  }
+  .res-actions .danger{color:#b91c1c;border-color:#fca5a5;background:#fff7f7}
+
+  /* ── 예약 시트 ── */
+  .overlay{
+    position:fixed;inset:0;z-index:80;background:rgba(6,30,28,.55);
+    display:flex;align-items:flex-end;justify-content:center;backdrop-filter:blur(2px)
+  }
+  .sheet{
+    width:100%;max-width:560px;max-height:94vh;background:#fff;border-radius:22px 22px 0 0;
+    display:flex;flex-direction:column;overflow:hidden;animation:up .22s ease
+  }
+  @keyframes up{from{transform:translateY(28px);opacity:.6}to{transform:none;opacity:1}}
+  .sheet-head{
+    display:flex;gap:10px;align-items:flex-start;padding:14px 16px 12px;
+    background:linear-gradient(135deg,#0b3b39,#0f766e);color:#fff
+  }
+  .sheet-head .k{font-size:12px;font-weight:800;color:#bfeae1;margin:0 0 2px;letter-spacing:.3px}
+  .sheet-head h2{margin:0;font-size:19px;line-height:1.3;letter-spacing:-.3px}
+  .sheet-head button{
+    margin-left:auto;flex:0 0 44px;width:44px;height:44px;border-radius:12px;border:0;
+    background:#ffffff24;color:#fff;font-size:18px
+  }
+  .sheet-body{overflow-y:auto;padding:14px 16px 26px;-webkit-overflow-scrolling:touch}
+  .notice{
+    border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.5;margin:0 0 14px;
+    background:var(--warn);border:1px solid var(--warnline);color:#7c3d05
+  }
+  .notice b{color:#9a3412}
+  .sheet-body h3{font-size:16.5px;margin:18px 0 8px;letter-spacing:-.3px;display:flex;align-items:center;gap:6px}
+  .sheet-body h3:first-of-type{margin-top:4px}
+  .hint{font-size:13px;color:#4b615e;background:#f3f8f6;border:1px solid #dfeae7;border-radius:9px;padding:8px 10px;margin:0 0 9px}
+  .dates{display:flex;gap:7px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}
+  .dates::-webkit-scrollbar{display:none}
+  .dbtn{
+    flex:0 0 66px;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:8px 4px;
+    text-align:center;min-height:74px;color:var(--navy)
+  }
+  .dbtn .w{display:block;font-size:12px;font-weight:800;color:var(--muted)}
+  .dbtn .d{display:block;font-size:20px;font-weight:900;line-height:1.1;margin:2px 0}
+  .dbtn .m{display:block;font-size:11.5px;color:var(--muted)}
+  .dbtn[aria-pressed="true"]{background:var(--emerald);border-color:var(--emerald);color:#fff}
+  .dbtn[aria-pressed="true"] .w,.dbtn[aria-pressed="true"] .m{color:#d7f5ee}
+  .dbtn.closed{background:#f6f7f7;color:#9aa7a5;border-style:dashed;text-decoration:line-through}
+  .dbtn.closed .w,.dbtn.closed .m{color:#9aa7a5}
+  .slots{display:grid;gap:8px}
+  .sbtn{
+    display:flex;justify-content:space-between;align-items:center;gap:8px;
+    border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:12px;font-size:15px;
+    min-height:52px;text-align:left
+  }
+  .sbtn b{font-weight:800}
+  .sbtn .seat{font-size:13px;font-weight:800;color:#0b7a5e;background:#e9fbf4;border-radius:8px;padding:3px 8px;white-space:nowrap}
+  .sbtn .seat.low{color:#b45309;background:#fff4e5}
+  .sbtn .seat.full{color:#9f1239;background:#ffe4e6}
+  .sbtn[aria-pressed="true"]{border-color:var(--emerald);background:#ecfdf5;box-shadow:inset 0 0 0 1px var(--emerald)}
+  .sbtn:disabled{opacity:.55}
+  .field{margin:0 0 10px}
+  .field label{display:block;font-size:13.5px;font-weight:800;color:#3c524f;margin:0 0 4px}
+  .field input,.field select{
+    width:100%;border:1.5px solid var(--line);border-radius:11px;padding:12px;font-size:17px;
+    background:#fff;min-height:50px;color:var(--navy)
+  }
+  .field input:focus,.field select:focus{outline:2px solid #99d6c8;border-color:var(--emerald)}
+  .people{display:grid;gap:8px;margin:0 0 10px}
+  .summary{
+    background:#f5faf8;border:1px solid #d9e9e4;border-radius:12px;padding:11px 12px;margin:14px 0 12px;
+    font-size:14.5px;color:#273f3c
+  }
+  .summary .row{display:flex;justify-content:space-between;gap:10px;margin:0 0 3px}
+  .summary .row:last-child{margin:0}
+  .summary .row span:first-child{color:#5d7470;font-weight:700}
+  .summary .row span:last-child{font-weight:800;text-align:right}
+  .btn-confirm{
+    width:100%;border:0;border-radius:14px;padding:16px;font-size:18px;font-weight:900;color:#fff;
+    background:linear-gradient(135deg,#0f766e,#059669);min-height:58px;
+    box-shadow:0 7px 18px rgba(5,150,105,.28)
+  }
+  .btn-confirm:disabled{background:#c7d4d1;box-shadow:none;color:#7d8f8c}
+  .success{text-align:center;padding:6px 2px}
+  .success .tick{
+    width:64px;height:64px;border-radius:50%;background:#d1fae5;color:#047857;font-size:34px;
+    display:grid;place-items:center;margin:4px auto 10px
+  }
+  .success h3{justify-content:center;margin:0 0 4px;font-size:20px}
+  .success .big-no{font-size:22px;font-weight:900;letter-spacing:1px;color:#0f766e;margin:6px 0 12px}
+  .success dl{
+    text-align:left;background:#f5faf8;border:1px solid #d9e9e4;border-radius:12px;padding:11px 12px;margin:0 0 12px
+  }
+  .success dt{font-size:12.5px;color:#5d7470;font-weight:800;margin-top:6px}
+  .success dt:first-child{margin-top:0}
+  .success dd{margin:0;font-size:15px;font-weight:700}
+  .success .btns{display:grid;gap:8px;margin-top:10px}
+  .success .btns button,.success .btns a{
+    border-radius:12px;padding:13px;font-size:16px;font-weight:800;text-decoration:none;min-height:50px;
+    display:flex;align-items:center;justify-content:center;border:0;background:var(--emerald);color:#fff
+  }
+  .success .btns .ghost{background:#fff;border:1.5px solid var(--line);color:#405552}
+  #toast{
+    position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);z-index:120;
+    background:#0f172a;color:#fff;font-size:14.5px;font-weight:700;padding:12px 18px;border-radius:12px;
+    opacity:0;pointer-events:none;transition:.22s;max-width:86vw;text-align:center
+  }
+  #toast.on{opacity:1;transform:translate(-50%,0)}
+  details.sources{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:16px}
+  details.sources summary{font-size:14.5px;font-weight:800;color:#334846;cursor:pointer}
+  details.sources ul{margin:8px 0 0;padding-left:18px}
+  details.sources li{font-size:12.5px;color:#556664;margin:0 0 5px}
+  details.sources a{color:#0f766e;word-break:break-all}
+  footer{font-size:12px;color:#6b7d7a;text-align:center;margin:18px 0 0;line-height:1.6}
+
+  /* ── v1.41 : 앱 10번 탭(📅 예약) 안에 들어갈 때 ── */
+  .btn-strategy{
+    width:100%;margin:0 0 8px;border:1.5px solid #166534;background:#f0fdf4;color:#14532d;
+    font-size:16px;font-weight:900;padding:12px;border-radius:12px;min-height:50px
+  }
+  .btn-strategy:active{background:#dcfce7}
+  header.top{background:linear-gradient(160deg,#0b3b39 0%,#0f766e 55%,#0e7490 100%)}
+  header.top{padding:9px 14px 0}
+  .brand .mark{width:30px;height:30px;flex:0 0 30px;border-radius:9px;font-size:16px}
+  .brand h1{font-size:16.5px}
+  .brand p{font-size:12px;margin-top:1px}
+  .tabs{margin-top:8px}
+  .tab{padding:10px 2px;min-height:42px;font-size:13px;border-radius:10px 10px 0 0}
+  main{padding:12px 12px 24px}
+  details.hero-d summary{
+    font-size:14.5px;font-weight:800;color:#0b4f47;cursor:pointer;list-style:none;
+    padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:16px;
+    box-shadow:0 2px 8px rgba(15,23,42,.04)
+  }
+  details.hero-d summary::-webkit-details-marker{display:none}
+  details.hero-d summary::after{content:' ▾';font-size:13px;color:#556664}
+  details.hero-d[open] summary{border-radius:16px 16px 0 0;border-bottom:0}
+  details.hero-d[open] .hero-in{border-radius:0 0 16px 16px}
+  .hero-in{background:#fff;border:1px solid var(--line);border-top:0;padding:0 16px 2px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="mark" aria-hidden="true">⛳</div>
+    <div>
+      <h1>전국 파크골프 예약 허브</h1>
+      <p>12개 구장의 예약 방식·오픈 시각·요금을 한곳에</p>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="화면 선택">
+    <button class="tab" role="tab" aria-selected="true" data-view="list">🔎 구장 찾기</button>
+    <button class="tab" role="tab" aria-selected="false" data-view="fav">⭐ 관심 구장</button>
+    <button class="tab" role="tab" aria-selected="false" data-view="res">📅 예약 내역</button>
+  </nav>
+</header>
+
+<main class="wrap">
+  
+  <section id="view-list">
+    <div class="filters">
+      <div class="search">
+        <span aria-hidden="true">🔍</span>
+        <input id="q" type="search" placeholder="구장 이름·지역으로 찾기 (예: 양산, 한여울)" aria-label="구장 검색">
+      </div>
+      <div class="filterrow"><span class="lab">지역</span>
+        <div class="chips" id="chipsRegion" role="group" aria-label="지역 필터"></div>
+      </div>
+      <div class="filterrow"><span class="lab">예약</span>
+        <div class="chips" id="chipsType" role="group" aria-label="예약 방식 필터"></div>
+      </div>
+      <div class="filterrow"><span class="lab">타구민</span>
+        <div class="chips" id="chipsOut" role="group" aria-label="타구민 이용 필터"></div>
+      </div>
+    </div>
+
+    <p id="countLine">불러오는 중…</p>
+    <div id="cards"></div>
+
+    <details class="hero hero-d">
+      <summary>📖 왜 이 허브가 필요한가 · 3단계 계획</summary>
+      <div class="hero-in">
+
+      <h2>왜 이 허브가 필요한가</h2>
+      <p>구장마다 예약 창구가 제각각입니다. 어떤 곳은 지자체 홈페이지, 어떤 곳은 카카오 예약, 어떤 곳은 전화·현장 접수입니다. 그래서 원하는 날짜를 놓치고, 헛걸음합니다.</p>
+      <p>이 허브는 <b>예약 방식·오픈 시각·요금·휴장일·필수 조건</b>을 한 화면에 모으고, <b>오픈 D-Day와 준비 체크리스트</b>까지 챙깁니다.</p>
+      <ul class="road">
+        <li><span class="st">1단계</span><span><b>전국 통합 예약 허브</b> — 12개 구장 정보·알림·공식 예약 연결 (지금 이 화면)</span></li>
+        <li><span class="st">2단계</span><span><b>민간·제휴 구장 직접 예약</b> — 허브 안에서 예약 완결 (현재 시제품으로 동작)</span></li>
+        <li><span class="st">3단계</span><span><b>지자체 API 연계</b> — 공공구장도 허브 안에서 실예약·결제</span></li>
+      </ul>
+      <p class="tiny" style="margin-top:10px">※ 공공구장은 아직 지자체 API가 열려 있지 않아, 실제 확정은 각 구장 공식 사이트·전화로 해야 합니다. 이 화면의 ‘바로 예약’은 제휴 모델을 보여 주는 시제품입니다.</p>
+      </div>
+    </details>
+
+    <details class="sources">
+      <summary>📚 정보 출처와 확인 기준 (2026.12.02 확인)</summary>
+      <ul id="sourceList"></ul>
+      <p class="tiny" style="margin-top:8px">요금·운영시간·휴장일은 운영기관 사정으로 바뀔 수 있습니다. 방문 전 공식 안내를 한 번 더 확인하세요.</p>
+    </details>
+    <footer>전국 파크골프 예약 허브 v1 · 시제품<br>확인 기준일 2026.12.02 · 공공구장 실제 예약은 공식 사이트에서</footer>
+  </section>
+
+  
+  <section id="view-fav" hidden>
+    <h2 class="sec-title">⭐ 내 관심 구장 <span class="n2" id="favCount">0</span></h2>
+    <p class="sec-sub">다음 예약 오픈일과 준비 체크리스트를 모아 봅니다. 체크 상태는 이 폰에 저장됩니다.</p>
+    <div id="favList"></div>
+  </section>
+
+  
+  <section id="view-res" hidden>
+    <h2 class="sec-title">📅 내 예약 내역 <span class="n2" id="resCount">0</span></h2>
+    <p class="sec-sub" id="resSub">이 브라우저에 저장된 시연 예약입니다. 실제 구장 예약이 아닙니다.</p>
+    <div id="resList"></div>
+  </section>
+</main>
+
+
+<div id="bkOverlay" class="overlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="bkTitle">
+    <div class="sheet-head">
+      <div>
+        <p class="k" id="bkKind">구장</p>
+        <h2 id="bkTitle">예약</h2>
+      </div>
+      <button id="bkClose" aria-label="예약 화면 닫기">✕</button>
+    </div>
+    <div class="sheet-body" id="bkBody"></div>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =========================================================
+   데이터 — 2026.12.02 확인. 확인되지 않은 값은 '전화 확인'으로 표기.
+   ========================================================= */
+const COURSES = [
+  {
+    id:'ydp', bookingType:'online', region:'서울', name:'영등포 양평누리 파크골프장', sub:'제1·2구장 36홀',
+    kind:'공공', addr:'서울 영등포구 양평동 25-1 일원',
+    badge:'월 20·25일 09:00',
+    openText:'매월 20일 09:00 영등포구민팀 / 25일 09:00 타구민팀 (다음 달분)',
+    openRule:{kind:'monthly', days:[{day:20,time:'09:00',label:'영등포구민팀'},{day:25,time:'09:00',label:'타구민팀'}]},
+    fee:'무료 (구민·타구민 모두)',
+    closed:'매월 1·3주 월요일 / 3.1~4.15 잔디 생육 휴장',
+    closedRule:{weekdays:[1], weeks:[1,3], range:{from:'03-01', to:'04-15'}},
+    window:{kind:'nextMonth'},
+    team:{min:4,max:4},
+    slots:[{label:'1부 07:30~10:00',cap:16},{label:'2부 10:00~12:30',cap:16},{label:'3부 12:30~15:00',cap:16},{label:'4부 15:00~17:30',cap:16}],
+    phone:'010-7389-2988', phoneNote:'양평누리체육공원 관리사무소',
+    url:'https://parkgolf.y-sisul.or.kr/page/rent/s07.info.php', urlLabel:'영등포구 파크골프장 통합예약',
+    out:'사전예약',
+    cautions:[
+      '대표자 포함 4명 필수 — 동반자도 회원가입·거주지 확인을 마쳐야 합니다.',
+      '이용일 전날 개인별 QR코드가 카카오 알림톡으로 오고, 현장에서 제시합니다.',
+      '1인 주 최대 2회(동반 예약 포함), 당일 취소는 불가합니다.'
+    ],
+    checklist:['동반자 3명 회원가입·거주지 확인','대표자 포함 4명 팀 구성','이용일 전날 QR코드 확인','운동화 착용(구두·등산화 금지)'],
+    source:'영등포구시설관리공단 파크골프장 통합 홈페이지'
+  },
+  {
+    id:'pocheon', bookingType:'online', region:'경기', name:'포천 한여울 파크골프장', sub:'A~D 36홀',
+    kind:'공공', addr:'경기 포천시 창수면 운산리 140',
+    badge:'매주 금 10:00',
+    openText:'매주 금요일 10:00 — 1주일 단위 선착순(포천시청 카카오 예약)',
+    openRule:{kind:'weekly', dow:5, time:'10:00', label:'관외 주간 예약 오픈'},
+    fee:'포천시민 3,000원 / 관외 20,000원 (1만원 포천사랑상품권 환급)',
+    closed:'매주 월요일',
+    closedRule:{weekdays:[1]},
+    window:{kind:'days', n:12},
+    team:{min:3,max:4},
+    slots:[{label:'오전 08:00~12:00',cap:80},{label:'오후 13:00~17:00',cap:80}],
+    phone:'031-536-2727', phoneNote:'한여울파크골프장 (평일·주말 08:00~17:00)',
+    url:'https://booking.kakao.com/detail/ticketStore/287280', urlLabel:'포천시청 카카오 예약',
+    out:'사전예약',
+    cautions:[
+      '관외는 카카오 사전예약 필수 — 전화·현장 접수는 받지 않습니다.',
+      '현장 결제는 카드만 됩니다(현금 불가). 3~4인 팀으로 입장하세요.',
+      '2027년 요금 인상·통합예약 도입이 검토 중이라 바뀔 수 있습니다.'
+    ],
+    checklist:['카카오 계정·예약 내역 확인','3~4인 팀 구성','현장 카드 결제 수단','신분증(시민·감면 확인)'],
+    source:'포천시청 카카오 예약상품·시설 안내'
+  },
+  {
+    id:'uiseong', bookingType:'phone', region:'경북', name:'의성 비안 파크골프장', sub:'36홀',
+    kind:'공공', addr:'경북 의성군 비안면 동부리 159-2 일원',
+    badge:'전화 10일 전',
+    openText:'이용일 10일 전부터 전화 예약 (054-861-1110)',
+    openRule:{kind:'rolling', text:'이용일 10일 전부터'},
+    fee:'군민 4,000원 / 관외 8,000원 (65세 이상 50%)',
+    closed:'매주 월요일 / 3~4월 잔디 휴장',
+    closedRule:{weekdays:[1], range:{from:'03-01', to:'04-30'}},
+    window:{kind:'days', n:14},
+    team:{min:1,max:4},
+    slots:[{label:'1부 08:00~12:00',cap:16},{label:'2부 13:00~17:00',cap:12}],
+    phone:'054-861-1110', phoneNote:'비안파크골프장 매표·예약',
+    url:'', urlLabel:'',
+    out:'전화 확인',
+    cautions:[
+      '관외는 전화 예약 필수. 1부 16명·2부 12명으로 인원이 제한됩니다.',
+      '군민은 현장 선착순이며, 신분증으로 주소를 확인합니다.',
+      '결제는 카드 원칙(현금 불가)으로 안내됩니다.'
+    ],
+    checklist:['이용일 10일 전 전화 예약','신분증(65세 감면 확인)','카드 결제 수단'],
+    source:'의성군 시설 안내·지역 보도'
+  },
+  {
+    id:'gyeongsan', bookingType:'online', region:'경북', name:'경산 하양 물빛 파크골프장', sub:'27홀',
+    kind:'공공', addr:'경북 경산시 하양읍 대조리 921-51 일원',
+    badge:'상시 · 2주 전',
+    openText:'상시 접수 — 오늘부터 2주간 날짜가 열립니다 (관외는 인터넷 예약 필수)',
+    openRule:{kind:'always', text:'상시 접수(2주 전까지)'},
+    fee:'무료 (관내·관외)',
+    closed:'매주 월요일 / 3~4월 / 설·추석 연휴',
+    closedRule:{weekdays:[1], range:{from:'03-01', to:'04-30'}},
+    window:{kind:'days', n:14},
+    team:{min:1,max:4},
+    slots:[{label:'오전 07:00~12:00',cap:25},{label:'오후 13:00~18:00',cap:25}],
+    phone:'070-4137-5479', phoneNote:'하양물빛파크골프장 (이용 문의)',
+    url:'https://www.gbgs.go.kr/open_content/sportslife/index.do', urlLabel:'경산시 체육문화시설 예약',
+    out:'사전예약',
+    cautions:[
+      '관외는 인터넷 예약 필수 — 전화로는 예약을 받지 않습니다.',
+      '네 구장 공통 달력이므로 시설명이 ‘하양물빛’인지 확인하세요.',
+      '우천·강설이나 경산시 행사 때 예약이 취소될 수 있습니다.'
+    ],
+    checklist:['경산시 체육시설 회원가입','시설명 ‘하양물빛’ 확인','오전/오후 회차 선택','신분증(관내 현장 이용 시)'],
+    source:'경산시 체육문화시설 예약 안내'
+  },
+  {
+    id:'yecheon', bookingType:'online', region:'경북', name:'예천 한천 파크골프장', sub:'1·2구장 36홀',
+    kind:'공공', addr:'경북 예천군 예천읍 왕신길 84-9 일원',
+    badge:'한 달 전 00:00',
+    openText:'이용일 한 달 전 00:00부터 (통합예약 화면 기준, 예: 1월 16일 → 12월 17일 00:00)',
+    openRule:{kind:'rolling', text:'이용일 한 달 전 00:00'},
+    fee:'무료 (군민·관외)',
+    closed:'매월 15일·말일 / 3.1~4.30 잔디 휴장',
+    closedRule:{monthDays:[15], lastDay:true, range:{from:'03-01', to:'04-30'}},
+    window:{kind:'days', n:30},
+    team:{min:3,max:4},
+    slots:[{label:'11:00~13:00 (2팀)',cap:2},{label:'13:00~15:00 (2팀)',cap:2}],
+    phone:'054-650-6428', phoneNote:'예천군 체육사업소 (현장 010-3512-6210)',
+    url:'https://onestop.ycg.kr/main.do', urlLabel:'예천군 공공체육시설 통합예약',
+    out:'사전예약',
+    cautions:[
+      '관외는 통합예약시스템 사전 예약 — 3~4인 1팀만 가능합니다.',
+      '2명 이하·5명 이상은 이용 불가, 1일 1회만 예약됩니다.',
+      '예약하고 3번 나오지 않으면 1개월 예약이 제한됩니다.'
+    ],
+    checklist:['통합예약 회원가입','3~4인 팀·동반자 이름 입력','신분증(방문표찰 수령)','이용 시간 11:00~15:00 확인'],
+    source:'예천군 체육사업소·통합예약시스템'
+  },
+  {
+    id:'hwacheon', bookingType:'online', region:'강원', name:'화천 산천어 파크골프장', sub:'1·2구장 36홀',
+    kind:'공공', addr:'강원 화천군 하남면 춘화로 3061-17',
+    badge:'전날까지',
+    openText:'온라인 예약은 이용일 하루 전까지 (구장별 1일 200명)',
+    openRule:{kind:'rolling', text:'이용일 하루 전까지'},
+    fee:'일반 15,000원 (화천사랑상품권 10,000원 환급) / 65세↑ 14,000원',
+    closed:'정기 휴장 없음 (4월경 잔디 휴장 예정)',
+    closedRule:{},
+    window:{kind:'days', n:30},
+    team:{min:1,max:4},
+    slots:[{label:'오전 06:00~12:00',cap:66},{label:'오후 12:00~18:00',cap:66},{label:'야간 18:00~21:00 (1구장)',cap:30}],
+    phone:'033-441-0797', phoneNote:'산천어 1구장 (2구장 070-8672-0796)',
+    url:'https://hspg.ihc.go.kr', urlLabel:'화천군 파크골프장 예약',
+    out:'사전예약',
+    cautions:[
+      '관외는 사전예약 후 현장 매표소에서 발권·결제합니다.',
+      '화천 숙박 영수증을 내면 2명까지 무료, 3만원 초과 시 1명씩 추가됩니다.',
+      '우천 등으로 이용이 어려우면 예약이 자동 취소됩니다.'
+    ],
+    checklist:['예약현황에서 날짜·구장 선택','숙박 영수증(해당 시)','카드 결제 수단','신분증'],
+    source:'화천군 파크골프장 예약·관광 안내'
+  },
+  {
+    id:'gumi', bookingType:'online', region:'경북', name:'구미 동락 파크골프장', sub:'36홀',
+    kind:'공공', addr:'경북 구미시 진평동 947-31 일원',
+    badge:'매주 월 09:00',
+    openText:'매주 월요일 09:00 — 다음 주(월~일)분 오픈, 이용 전날까지 신청',
+    openRule:{kind:'weekly', dow:1, time:'09:00', label:'다음 주 예약 오픈'},
+    fee:'무료',
+    closed:'정기 휴관 없음 (공휴일은 예약시스템 미운영)',
+    closedRule:{},
+    window:{kind:'days', n:14},
+    team:{min:1,max:4},
+    slots:[{label:'오전 08:30~12:00',cap:40},{label:'오후 13:00~17:30',cap:40}],
+    phone:'054-480-4924', phoneNote:'구미시 체육진흥과 체육시설2팀(~5)',
+    url:'https://www.gumi.go.kr/reservation/www/viewTnAlsfcU.do?alsfcKey=2022&key=62&sc1=GOLF', urlLabel:'구미시 통합예약 파크골프장',
+    out:'사전예약',
+    cautions:[
+      '관외는 사전예약 필수 — 주 1회, 1일 1회로 제한됩니다.',
+      '구장 입구에서 예약자 본인 신분증을 확인합니다.',
+      '주말·공휴일은 예약시스템을 운영하지 않습니다(휴일 전 18:00 마감).'
+    ],
+    checklist:['구미시 통합예약 회원가입','동락파크골프장 선택·날짜/회차','신분증','구미 지역 소비 영수증(예약 없이 입장 시)'],
+    source:'구미시청 체육시설·통합예약'
+  },
+  {
+    id:'yangsan', bookingType:'online', region:'경남', name:'양산 황산 파크골프장', sub:'1·2구장 90홀',
+    kind:'공공', addr:'경남 양산시 물금읍 증산리 999 일원',
+    badge:'매월 25일 10:00',
+    openText:'매월 25일 10:00 — 다음 달분(관외), 신청 후 24시간 안에 결제',
+    openRule:{kind:'monthly', days:[{day:25,time:'10:00',label:'관외 다음 달분'}]},
+    fee:'시민 2,000원 / 관외 5,000원 (36홀·3시간, 65세↑ 50%)',
+    closed:'1구장 월요일·2구장 목요일 / 설·추석 연휴',
+    closedRule:{weekdays:[1]},
+    window:{kind:'nextMonth'},
+    team:{min:1,max:4},
+    slots:[{label:'오전 (36홀·3시간)',cap:60},{label:'오후 (36홀·3시간)',cap:60}],
+    phone:'055-379-8698', phoneNote:'황산 1구장 (2구장 055-379-8649)',
+    url:'https://www.yssisul.or.kr/parkgolf/html/sub0201.jsp', urlLabel:'양산시시설관리공단 파크골프 예약',
+    out:'사전예약',
+    cautions:[
+      '관외는 25일 10시 오픈, 신청 후 24시간 안에 결제해야 확정됩니다.',
+      '감면 대상은 결제 전에 감면 조회를 해야 하며, 나중에 차액 환불이 안 됩니다.',
+      '현장 입장은 QR을 발급한 뒤 1시간 안에 해야 합니다.'
+    ],
+    checklist:['시설관리공단 회원가입','오전/오후 중 하나 선택','24시간 안에 카드 결제','현장에서 QR 발급'],
+    source:'양산시시설관리공단 파크골프 예약'
+  },
+  {
+    id:'westwood', bookingType:'online', region:'경북', name:'영천 웨스트우드 파크골프장', sub:'27홀 · 민간',
+    kind:'민간', addr:'경북 영천시 천문로 774-21',
+    badge:'상시 온라인',
+    openText:'상시 온라인 예약 (3·4·7·8·12명 단위)',
+    openRule:{kind:'always', text:'상시 온라인 예약'},
+    fee:'주중 13,000원 / 주말·공휴일 15,000원 / 야간 12,000원(6~9월 토)',
+    closed:'연중무휴',
+    closedRule:{},
+    window:{kind:'days', n:30},
+    team:{min:3,max:4},
+    slots:[{label:'오전 08:00~13:00',cap:30},{label:'오후 13:00~18:00',cap:30},{label:'야간 17:30~22:00 (6~9월 토)',cap:12}],
+    phone:'054-332-8277', phoneNote:'대표전화 (~8278)',
+    url:'https://www.westwood-parkgolf.co.kr', urlLabel:'웨스트우드 온라인 예약',
+    out:'자유',
+    cautions:[
+      '예약 취소는 이용일 3일 전까지, 노쇼 시 예약이 제한될 수 있습니다.',
+      '외부 음식물 반입 금지 — 구내식당 이용, 예약 시 식사 여부를 선택합니다.',
+      '주말·공휴일은 원하는 시간이 일찍 마감될 수 있습니다.'
+    ],
+    checklist:['예약 인원(3·4명) 선택','식사 여부 선택','카드 결제','3일 전 취소 규정 확인'],
+    source:'웨스트우드 파크골프장 공식 예약 화면'
+  },
+  {
+    id:'phoenix', bookingType:'phone', region:'경북', name:'성주 피닉스 파크골프장', sub:'54홀 · 민간',
+    kind:'민간', addr:'경북 성주군 성주읍 주천로 248-34',
+    badge:'전화·문자·네이버',
+    openText:'전화 1899-8930 / 문자 010-5074-1199 / 네이버 예약(사전 결제 10% 할인 안내)',
+    openRule:{kind:'always', text:'전화·문자·네이버 상시'},
+    fee:'일반 9,000원 안내 (자료별 8,000~10,000원 — 전화 확인)',
+    closed:'연중무휴 (07:30~18:30, 마지막 입장 16:00)',
+    closedRule:{},
+    window:{kind:'days', n:30},
+    team:{min:1,max:4},
+    slots:[{label:'오전 07:30~12:00',cap:40},{label:'오후 13:00~17:00',cap:40}],
+    phone:'1899-8930', phoneNote:'문자 예약 010-5074-1199',
+    url:'', urlLabel:'',
+    out:'자유',
+    cautions:[
+      '전화·문자 예약이 기본입니다. 네이버 예약 안내도 있으나 자료가 갈려 방문 전 확인이 필요합니다.',
+      '요금(9,000원 안내, 8,000~10,000원 자료 있음)·운영시간은 전화 확인이 필요합니다.',
+      '20인 이상 단체는 1인 7,000원으로 안내됩니다.'
+    ],
+    checklist:['전화·문자 또는 네이버 예약','요금·마지막 입장(16시) 재확인','구내식당 이용 여부'],
+    source:'피닉스 파크골프장 안내·지역 보도'
+  },
+  {
+    id:'worldcup', bookingType:'online', region:'서울', name:'서울 월드컵공원 파크골프장', sub:'제1·2구장 36홀',
+    kind:'공공', addr:'서울 마포구 하늘공원로 100 (노을공원)',
+    badge:'회차별 공지',
+    openText:'회차별 공지 — 예: 12월 1~13일분은 11월 26일 17:00 오픈',
+    openRule:{kind:'notice', text:'회차별 공지'},
+    fee:'성인 18홀 2회 8,000원(1회 4,000원) / 65세↑ 50% / 장비 2,000원',
+    closed:'매주 월요일 (공휴일이면 다음 날)',
+    closedRule:{weekdays:[1]},
+    window:{kind:'days', n:14},
+    team:{min:1,max:4},
+    slots:[{label:'1부 09:30~11:40',cap:80},{label:'2부 12:20~14:30',cap:80},{label:'3부 14:50~17:00',cap:80}],
+    phone:'02-300-5576', phoneNote:'서부공원여가센터 (제2구장 070-4418-3212)',
+    url:'https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261108164908152268', urlLabel:'서울시 공공서비스예약(월드컵)',
+    out:'사전예약',
+    cautions:[
+      '서울시 공공서비스예약에서만 접수합니다(인터넷 선착순).',
+      '1인 최대 4매, 결제창이 뜬 뒤 5시간 안에 결제해야 합니다.',
+      '예약자 본인 신분증을 확인하며, 가족 등 타인 명의는 입장 불가입니다.'
+    ],
+    checklist:['서울시 통합회원 가입·본인인증','구장(제1/제2) 선택','5시간 안에 카드·계좌이체 결제','신분증'],
+    source:'서울시 공공서비스예약·서부공원여가센터'
+  },
+  {
+    id:'goyang', bookingType:'online', region:'경기', name:'고양 성저 파크골프장', sub:'18홀',
+    kind:'공공', addr:'경기 고양시 일산서구 대화동 2325',
+    badge:'월 15·20일 14:00',
+    openText:'매월 15일 14:00 고양시민 / 20일 14:00 관외 (다음 달분)',
+    openRule:{kind:'monthly', days:[{day:15,time:'14:00',label:'고양시민'},{day:20,time:'14:00',label:'관외'}]},
+    fee:'시민 3,300원 / 관외 4,950원 (2시간, 65세↑ 50%)',
+    closed:'매주 화요일',
+    closedRule:{weekdays:[2]},
+    window:{kind:'nextMonth'},
+    team:{min:3,max:4},
+    slots:[{label:'10:00~12:00',cap:24},{label:'12:30~14:30',cap:24},{label:'15:00~17:00',cap:24}],
+    phone:'031-929-4800', phoneNote:'고양도시관리공사 (성저 031-919-8408)',
+    url:'https://yeyak.gys.or.kr/fmcs/102', urlLabel:'고양도시관리공사 통합예약',
+    out:'사전예약',
+    cautions:[
+      '시민과 관외의 접수 시작일이 다릅니다(15일·20일 14:00).',
+      '1팀 3~4명, 하루 1회만 이용할 수 있습니다.',
+      '현장 결제는 카드만 되고, 감면은 증빙을 지참해야 합니다.'
+    ],
+    checklist:['통합예약 회원가입·거주지 인증','3~4인 팀 구성','결제 전 감면 선택','신분증'],
+    source:'고양도시관리공사 통합예약·성저 안내'
+  }
+];
+
+/* v1.41 : 이 구장은 앱 8.공략 탭에 명품 모범 구장 코스 공략이 있습니다 */
+const PG_HUB_LINKS = {ydp:'yangpyeongnuri', pocheon:'pocheon', uiseong:'uiseong', gyeongsan:'hayang-mulbit', yecheon:'yecheon-hancheon', hwacheon:'hwacheon-sancheoneo', gumi:'gumi-dongrak', yangsan:'yangsan-hwangsan', westwood:'yeongcheon-westwood', phoenix:'seongju-phoenix', worldcup:'noeul'};
+
+/* =========================================================
+   저장소
+   ========================================================= */
+const K_FAV='pg_hub_fav_v1', K_RES='pg_hub_res_v1', K_CHK='pg_hub_chk_v1';
+let favs = read(K_FAV, []);
+let res  = read(K_RES, []);
+let chk  = read(K_CHK, {});
+let state = {view:'list', region:'전체', type:'전체', out:'전체', q:''};
+
+function read(k, d){ try{ const v=JSON.parse(localStorage.getItem(k)); return v==null?d:v; }catch(e){ return d; } }
+function write(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+function saveAll(){ write(K_FAV,favs); write(K_RES,res); write(K_CHK,chk); }
+function byId(id){ return COURSES.find(c=>c.id===id); }
+function esc(s){ return String(s).replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+
+/* =========================================================
+   날짜·오픈 계산
+   ========================================================= */
+const WD=['일','월','화','수','목','금','토'];
+function ymd(d){ return d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0'); }
+function ymdShort(d){ return (d.getMonth()+1)+'/'+d.getDate(); }
+function atTime(d, hhmm){ const x=new Date(d); x.setHours(+hhmm.slice(0,2), +hhmm.slice(3,5), 0, 0); return x; }
+function startOfToday(){ const t=new Date(); t.setHours(0,0,0,0); return t; }
+function addDays(d,n){ const x=new Date(d); x.setDate(x.getDate()+n); return x; }
+function diffDays(a,b){ return Math.round((b-a)/86400000); }
+
+function nextOpens(c){
+  const r=c.openRule||{}, now=new Date();
+  if(r.kind==='monthly'){
+    const out=[];
+    r.days.forEach(d=>{
+      let dt=atTime(new Date(now.getFullYear(), now.getMonth(), d.day), d.time);
+      if(dt<=now){ dt=atTime(new Date(now.getFullYear(), now.getMonth()+1, d.day), d.time); }
+      out.push({date:dt, label:d.label});
+    });
+    out.sort((a,b)=>a.date-b.date);
+    return out;
+  }
+  if(r.kind==='weekly'){
+    let dt=atTime(new Date(now), r.time);
+    let diff=(r.dow - dt.getDay() + 7) % 7;
+    if(diff===0 && dt<=now) diff=7;
+    dt=addDays(dt, diff);
+    return [{date:dt, label:r.label||'다음 오픈'}];
+  }
+  return null;
+}
+function ddayChip(c){
+  const o=nextOpens(c);
+  if(!o || !o.length) return {cls:'any', txt:'상시·공지 확인'};
+  const n=diffDays(startOfToday(), o[0].date);
+  if(n<=0) return {cls:'now', txt:'오늘 오픈'};
+  return {cls:n<=3?'now':'', txt:'D-'+n};
+}
+function closedReason(c, date){
+  const r=c.closedRule||{}, md=String(date.getMonth()+1).padStart(2,'0')+'-'+String(date.getDate()).padStart(2,'0');
+  if(r.range && md>=r.range.from && md<=r.range.to) return '잔디 생육 휴장';
+  if(r.monthDays && r.monthDays.indexOf(date.getDate())>=0) return '정기 휴장';
+  if(r.lastDay){
+    const last=new Date(date.getFullYear(), date.getMonth()+1, 0).getDate();
+    if(date.getDate()===last) return '정기 휴장(말일)';
+  }
+  if(r.weekdays && r.weekdays.indexOf(date.getDay())>=0){
+    if(r.weeks){
+      const w=Math.floor((date.getDate()-1)/7)+1;
+      if(r.weeks.indexOf(w)>=0) return '정기 휴장('+w+'주)';
+      return null;
+    }
+    return '정기 휴장';
+  }
+  return null;
+}
+function windowDates(c){
+  const t=startOfToday(), out=[];
+  if(c.window.kind==='nextMonth'){
+    const y=t.getFullYear(), m=t.getMonth()+1;
+    const first=new Date(y,m,1), last=new Date(y,m+1,0);
+    for(let d=new Date(first); d<=last; d=addDays(d,1)) out.push(new Date(d));
+  }else{
+    for(let i=0;i<c.window.n;i++) out.push(addDays(t,i));
+  }
+  return out;
+}
+function seatOf(c, dateStr, slotLabel){
+  let h=2166136261;
+  const s=c.id+'|'+dateStr+'|'+slotLabel;
+  for(let i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619); }
+  const hh=Math.abs(h);
+  const slot=c.slots.find(x=>x.label===slotLabel) || {cap:20};
+  return hh % (slot.cap+1);
+}
+function won(n){ return Number(n).toLocaleString('ko-KR'); }
+
+/* =========================================================
+   렌더 — 목록
+   ========================================================= */
+const REGIONS=['전체','서울','경기','강원','경북','경남'];
+const TYPES=[{v:'전체',t:'전체'},{v:'online',t:'온라인'},{v:'phone',t:'전화·문자'}];
+const OUTS=[{v:'전체',t:'전체'},{v:'사전예약',t:'사전예약'},{v:'자유',t:'제한 없음'},{v:'전화 확인',t:'전화 확인'}];
+
+function chips(el, items, cur, key){
+  el.innerHTML=items.map(it=>{
+    const v=(typeof it==='string')?it:it.v, t=(typeof it==='string')?it:it.t;
+    return '<button class="chip" aria-pressed="'+(v===cur)+'" data-key="'+key+'" data-val="'+esc(v)+'">'+esc(t)+'</button>';
+  }).join('');
+}
+function initFilters(){
+  chips(document.getElementById('chipsRegion'), REGIONS, state.region, 'region');
+  chips(document.getElementById('chipsType'), TYPES, state.type, 'type');
+  chips(document.getElementById('chipsOut'), OUTS, state.out, 'out');
+}
+function filtered(){
+  const q=state.q.trim().toLowerCase();
+  return COURSES.filter(c=>{
+    if(state.region!=='전체' && c.region!==state.region) return false;
+    if(state.type!=='전체' && c.bookingType!==state.type) return false;
+    if(state.out!=='전체' && c.out!==state.out) return false;
+    if(q){
+      const hay=(c.name+' '+c.region+' '+c.addr+' '+c.sub+' '+c.badge+' '+c.openText).toLowerCase();
+      if(hay.indexOf(q)<0) return false;
+    }
+    return true;
+  });
+}
+function cardHTML(c){
+  const d=ddayChip(c), isFav=favs.indexOf(c.id)>=0;
+  const stg = PG_HUB_LINKS[c.id]
+    ? '<button class="btn-strategy" data-action="strategy" data-id="'+c.id+'">⛳ 이 구장 코스 공략 보기</button>'
+    : '';
+  const isPublic=c.kind==='공공';
+  const cap = isPublic
+    ? '<p class="cap">공공구장 · ‘바로 예약’은 제휴 모델 시제품입니다. 실제 확정은 아래 <b>공식 사이트</b>에서 하세요.</p>'
+    : '';
+  const official = c.url
+    ? '<a class="btn-official" href="'+esc(c.url)+'" target="_blank" rel="noopener">🌐 '+(isPublic?'공식 사이트에서 실예약':'공식 예약 열기')+'</a>'
+    : '';
+  const phoneCls = c.bookingType==='phone' ? 'btn-phone strong' : 'btn-phone';
+  return ''
+  +'<article class="card'+(isFav?' faved':'')+'" data-card="'+c.id+'">'
+  +'  <div class="card-head">'
+  +'    <h3>'+esc(c.name)+'</h3>'
+  +'    <button class="fav" data-action="fav" data-id="'+c.id+'" aria-pressed="'+isFav+'" aria-label="관심 구장 '+(isFav?'해제':'추가')+'">'+(isFav?'⭐':'☆')+'</button>'
+  +'  </div>'
+  +'  <div class="meta">'
+  +'    <span class="pill reg">'+esc(c.region)+'</span>'
+  +'    <span class="pill '+(isPublic?'pub':'priv')+'">'+esc(c.kind)+'</span>'
+  +'    <span class="pill">'+esc(c.sub)+'</span>'
+  +'    <span class="pill">타구민 '+(c.out==='자유'?'제한 없음':esc(c.out))+'</span>'
+  +'  </div>'
+  +'  <div class="openline"><span class="badge-open">🗓 '+esc(c.badge)+'</span><span class="dday '+d.cls+'">'+d.txt+'</span></div>'
+  +'  <div class="facts">'
+  +'    <div class="fact"><b>예약 오픈</b><span>'+esc(c.openText)+'</span></div>'
+  +'    <div class="fact"><b>이용 요금</b><span>'+esc(c.fee)+'</span></div>'
+  +'    <div class="fact"><b>휴장일</b><span>'+esc(c.closed)+'</span></div>'
+  +'    <div class="fact"><b>문의</b><span>'+esc(c.phone)+' · '+esc(c.phoneNote)+'</span></div>'
+  +'  </div>'
+  +'  <ul class="cautions">'+c.cautions.slice(0,3).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'
+  +  cap
+  +'  <button class="btn-primary" data-action="book" data-id="'+c.id+'">📅 웹에서 바로 예약</button>'
+  +  stg
+  +'  <div class="sub-actions">'+official
+  +'    <a class="'+phoneCls+'" href="tel:'+esc(c.phone.replace(/[^0-9+]/g,''))+'">📞 전화 문의(차선)</a>'
+  +'  </div>'
+  +'  <p class="micro">'+(isPublic
+      ? '웹 예약은 제휴·민간 구장에 적용될 모습을 보여 주는 시연 화면입니다.'
+      : '민간구장 예약 화면도 시제품이며, 실제 확정 전 구장 전화 확인이 필요합니다.')+'</p>'
+  +'</article>';
+}
+function renderList(){
+  const list=filtered();
+  document.getElementById('countLine').textContent='12곳 중 '+list.length+'곳 표시 · 확인 기준 2026.12.02';
+  document.getElementById('cards').innerHTML = list.length
+    ? list.map(cardHTML).join('')
+    : '<div class="empty"><div class="big">🔍</div><h3>조건에 맞는 구장이 없습니다</h3><p>지역·예약 방식을 바꾸거나 검색어를 짧게 입력해 보세요.</p><button data-action="reset">필터 초기화</button></div>';
+}
+
+/* =========================================================
+   렌더 — 관심 구장
+   ========================================================= */
+function favCardHTML(c){
+  const o=nextOpens(c);
+  let openLine='';
+  if(o && o.length){
+    openLine='<p class="v">'+ymd(o[0].date)+' ('+WD[o[0].date.getDay()]+') '+String(o[0].date.getHours()).padStart(2,'0')+':'+String(o[0].date.getMinutes()).padStart(2,'0')+' · '+esc(o[0].label)+'</p>';
+    if(o.length>1){
+      openLine+='<p class="s">다음 차수: '+ymd(o[1].date)+' ('+WD[o[1].date.getDay()]+') '+String(o[1].date.getHours()).padStart(2,'0')+':'+String(o[1].date.getMinutes()).padStart(2,'0')+' · '+esc(o[1].label)+'</p>';
+    }
+  }else{
+    openLine='<p class="v">'+esc(c.openText)+'</p>';
+  }
+  const d=ddayChip(c);
+  const checks=c.checklist.map((t,i)=>{
+    const key=c.id+':'+i, on=!!chk[key];
+    return '<li><label><input type="checkbox" data-chk="'+key+'" '+(on?'checked':'')+'><span>'+esc(t)+'</span></label></li>';
+  }).join('');
+  return ''
+  +'<article class="favcard" data-card="'+c.id+'">'
+  +'  <div class="fh"><h3>'+esc(c.name)+'</h3><span class="dday '+d.cls+'">'+d.txt+'</span></div>'
+  +'  <div class="openbox"><p class="t">다음 예약 오픈</p>'+openLine+'</div>'
+  +'  <p class="tiny" style="margin:0">'+esc(c.badge)+' · '+esc(c.fee)+'</p>'
+  +'  <ul class="checklist">'+checks+'</ul>'
+  +'  <div class="sub-actions" style="margin-top:10px">'
+  +'    <button class="btn-primary" style="min-height:52px;font-size:17px" data-action="book" data-id="'+c.id+'">📅 웹에서 바로 예약</button>'
+  +  (PG_HUB_LINKS[c.id]?'<button class="btn-strategy" style="min-height:52px;font-size:17px" data-action="strategy" data-id="'+c.id+'">⛳ 이 구장 코스 공략 보기</button>':'')
+  +'  </div>'
+  +'  <div class="sub-actions">'
+  +    (c.url?'<a class="btn-official" href="'+esc(c.url)+'" target="_blank" rel="noopener">🌐 공식 사이트</a>':'')
+  +'    <a class="btn-phone" href="tel:'+esc(c.phone.replace(/[^0-9+]/g,''))+'">📞 전화(차선)</a>'
+  +'  </div>'
+  +'</article>';
+}
+function renderFav(){
+  const el=document.getElementById('favList');
+  const list=favs.map(byId).filter(Boolean);
+  if(!list.length){
+    el.innerHTML='<div class="empty"><div class="big">⭐</div><h3>관심 구장을 담아 보세요</h3><p>구장 카드의 별을 누르면 다음 예약 오픈일과 준비 체크리스트가 여기에 모입니다.</p><button data-action="go-list">구장 둘러보기</button></div>';
+    return;
+  }
+  list.sort((a,b)=>{
+    const oa=nextOpens(a), ob=nextOpens(b);
+    if(oa&&ob) return oa[0].date-ob[0].date;
+    return 0;
+  });
+  el.innerHTML=list.map(favCardHTML).join('');
+}
+
+/* =========================================================
+   렌더 — 내 예약
+   ========================================================= */
+function renderRes(){
+  const el=document.getElementById('resList');
+  const alive=res.filter(r=>r.status!=='취소');
+  document.getElementById('resCount').textContent=String(alive.length);
+  if(!res.length){
+    el.innerHTML='<div class="empty"><div class="big">📅</div><h3>아직 예약 내역이 없습니다</h3><p>구장 카드에서 <b>웹에서 바로 예약</b>을 눌러 시제품 예약을 만들어 보세요. 이 폰에만 저장됩니다.</p><button data-action="go-list">구장 둘러보기</button></div>';
+    return;
+  }
+  el.innerHTML=res.slice().sort((a,b)=>a.date<b.date?1:-1).map(r=>{
+    const c=byId(r.courseId);
+    const canceled=r.status==='취소';
+    return ''
+    +'<article class="rescard '+(canceled?'canceled':'done')+'">'
+    +'  <div class="res-top"><span class="pill '+(canceled?'':'reg')+'">'+(canceled?'취소됨':'시연 예약')+'</span><span class="resno">'+esc(r.no)+'</span></div>'
+    +'  <h3>'+esc(r.courseName)+'</h3>'
+    +'  <p><b>'+esc(r.dateLabel)+'</b> · '+esc(r.slot)+' · '+r.party+'명</p>'
+    +'  <p class="who">예약자 '+esc(r.name)+' · '+esc(r.phone)+(r.companions.length?' · 동반 '+r.companions.map(esc).join(', '):'')+'</p>'
+    +'  <div class="res-actions">'
+    +    (canceled?'':'<button class="danger" data-action="cancel" data-id="'+r.no+'">예약 취소</button>')
+    +    (c&&c.url?'<a href="'+esc(c.url)+'" target="_blank" rel="noopener">공식 사이트 확인</a>':'<a href="tel:'+esc((c?c.phone:'').replace(/[^0-9+]/g,''))+'">전화 확인</a>')
+    +'  </div>'
+    +'</article>';
+  }).join('');
+}
+
+/* =========================================================
+   탭 전환
+   ========================================================= */
+function switchView(v){
+  state.view=v;
+  document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected', String(b.dataset.view===v)));
+  document.getElementById('view-list').hidden = v!=='list';
+  document.getElementById('view-fav').hidden  = v!=='fav';
+  document.getElementById('view-res').hidden  = v!=='res';
+  if(v==='fav') renderFav();
+  if(v==='res') renderRes();
+  window.scrollTo({top:0,behavior:'instant'});
+}
+
+/* =========================================================
+   예약 시트
+   ========================================================= */
+let bk=null;
+function openBooking(id){
+  const c=byId(id); if(!c) return;
+  bk={course:c, date:null, slot:null, party:c.team.min, name:'', phone:'', companions:[]};
+  document.getElementById('bkKind').textContent = c.kind+' · '+c.region+' · '+c.sub.replace(' · 민간','').replace(' · 공공','');
+  document.getElementById('bkTitle').textContent = c.name;
+  const pub=c.kind==='공공';
+  const notice = pub
+    ? '※ 공공구장은 현재 지자체 API 미개방으로 아래 <b>[공식 사이트에서 실예약]</b>이 최종 확정 경로이며, 본 화면은 제휴·민간 구장에 적용되는 즉시 웹 예약 시제품입니다.'
+    : '※ 이 화면은 <b>시제품 데모</b>입니다. 실제 예약 확정 전에 구장 전화('+esc(c.phone)+')·공식 안내로 확인해야 합니다.';
+  const official = c.url
+    ? '<a class="btn-official" style="margin:0 0 12px" href="'+esc(c.url)+'" target="_blank" rel="noopener">🌐 '+(pub?'공식 사이트에서 실예약':'공식 예약 페이지 열기')+'</a>'
+    : '';
+  document.getElementById('bkBody').innerHTML = ''
+    +'<div class="notice">'+notice+'</div>'
+    +official
+    +'<h3>1. 날짜 선택</h3>'
+    +'<p class="hint">'+esc(c.openText)+'<br>휴장: '+esc(c.closed)+'<br><b>날짜 줄은 옆으로 넘겨 고를 수 있습니다.</b></p>'
+    +'<div class="dates" id="bkDates"></div>'
+    +'<p class="micro" id="bkDateMsg" style="margin-top:2px">날짜를 선택하면 시간대가 열립니다.</p>'
+    +'<h3>2. 시간대 선택</h3>'
+    +'<div class="slots" id="bkSlots"><p class="micro">먼저 날짜를 선택하세요.</p></div>'
+    +'<h3>3. 인원과 예약자 정보</h3>'
+    +'<div class="field"><label for="bkParty">인원 ('+c.team.min+'~'+c.team.max+'명'+(c.team.min===c.team.max?' · 이 구장은 4명 필수':'')+')</label>'
+    +'<select id="bkParty">'+partyOptions(c)+'</select></div>'
+    +'<div class="people" id="bkPeople"></div>'
+    +'<div class="field"><label for="bkName">예약자 이름</label><input id="bkName" type="text" autocomplete="name" placeholder="예: 홍길동"></div>'
+    +'<div class="field"><label for="bkPhone">연락처</label><input id="bkPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000"></div>'
+    +'<div class="summary" id="bkSummary"></div>'
+    +'<button class="btn-confirm" id="bkConfirm" disabled>예약 확정하기</button>'
+    +'<p class="micro">잔여석은 화면 시연용 가상 수치입니다. 실제 잔여 여부는 공식 예약 화면에서 확인하세요.</p>';
+
+  document.getElementById('bkOverlay').hidden=false;
+  document.body.style.overflow='hidden';
+
+  renderDates();
+  renderSlots();
+  renderPeople();
+  bindBookEvents();
+  updateSummary();
+  setTimeout(()=>{ const el=document.getElementById('bkDates'); if(el) el.scrollLeft=0; }, 30);
+}
+function partyOptions(c){
+  let s='';
+  for(let n=c.team.min;n<=c.team.max;n++) s+='<option value="'+n+'">'+n+'명</option>';
+  return s;
+}
+function renderDates(){
+  const c=bk.course, box=document.getElementById('bkDates');
+  const dates=windowDates(c);
+  box.innerHTML=dates.map(d=>{
+    const reason=closedReason(c,d);
+    const sel=bk.date && bk.date.getTime()===d.getTime();
+    return '<button class="dbtn'+(reason?' closed':'')+'" '+(reason?'disabled aria-disabled="true"':'')+' aria-pressed="'+!!sel+'" data-date="'+d.toISOString()+'">'
+      +'<span class="w">'+WD[d.getDay()]+'</span><span class="d">'+d.getDate()+'</span><span class="m">'+(reason?'휴장':(d.getMonth()+1)+'월')+'</span></button>';
+  }).join('');
+  box.querySelectorAll('[data-date]').forEach(b=>{
+    b.addEventListener('click',()=>{
+      if(b.disabled) return;
+      const d=new Date(b.dataset.date);
+      bk.date=d; bk.slot=null;
+      renderDates(); renderSlots(); updateSummary();
+    });
+  });
+}
+function renderSlots(){
+  const c=bk.course, box=document.getElementById('bkSlots');
+  if(!bk.date){ box.innerHTML='<p class="micro">먼저 날짜를 선택하세요.</p>'; return; }
+  box.innerHTML=c.slots.map(s=>{
+    const seats=seatOf(c, ymdShort(bk.date), s.label);
+    const cls=seats===0?'full':(seats<=5?'low':'');
+    const txt=seats===0?'마감':'잔여 '+seats+'석';
+    return '<button class="sbtn" data-slot="'+esc(s.label)+'" '+(seats===0?'disabled':'')+' aria-pressed="'+(bk.slot===s.label)+'">'
+      +'<b>'+esc(s.label)+'</b><span class="seat '+cls+'">'+txt+'</span></button>';
+  }).join('');
+  box.querySelectorAll('[data-slot]').forEach(b=>{
+    b.addEventListener('click',()=>{
+      if(b.disabled) return;
+      bk.slot=b.dataset.slot;
+      renderSlots(); updateSummary();
+    });
+  });
+}
+function renderPeople(){
+  const c=bk.course, box=document.getElementById('bkPeople');
+  const n=Math.max(0, bk.party-1);
+  let html='';
+  for(let i=0;i<n;i++){
+    html+='<div class="field" style="margin:0"><label for="bkP'+i+'">동반자 '+(i+1)+' 이름</label>'
+      +'<input id="bkP'+i+'" data-comp="'+i+'" type="text" placeholder="동반자 이름"></div>';
+  }
+  box.innerHTML=html||'<p class="micro" style="margin:0">1명 예약입니다. 동반자 입력은 없습니다.</p>';
+  box.querySelectorAll('[data-comp]').forEach(inp=>{
+    inp.addEventListener('input',()=>{ bk.companions[+inp.dataset.comp]=inp.value; updateSummary(); });
+  });
+}
+function bindBookEvents(){
+  const party=document.getElementById('bkParty');
+  party.value=String(bk.party);
+  party.addEventListener('change',()=>{
+    bk.party=+party.value;
+    bk.companions=bk.companions.slice(0, bk.party-1);
+    renderPeople(); updateSummary();
+  });
+  const name=document.getElementById('bkName');
+  name.addEventListener('input',()=>{ bk.name=name.value; updateSummary(); });
+  const phone=document.getElementById('bkPhone');
+  phone.addEventListener('input',()=>{ bk.phone=phone.value; updateSummary(); });
+  const ok=document.getElementById('bkConfirm');
+  ok.addEventListener('click', confirmBooking);
+}
+function phoneOk(v){ return (v.replace(/[^0-9]/g,'').length>=9); }
+function updateSummary(){
+  const c=bk.course;
+  const s=document.getElementById('bkSummary');
+  if(!s) return;
+  const dateStr=bk.date? (ymd(bk.date)+' ('+WD[bk.date.getDay()]+')') : '날짜 미선택';
+  s.innerHTML=''
+    +'<div class="row"><span>구장</span><span>'+esc(c.name)+'</span></div>'
+    +'<div class="row"><span>날짜</span><span>'+dateStr+'</span></div>'
+    +'<div class="row"><span>시간</span><span>'+(bk.slot?esc(bk.slot):'시간 미선택')+'</span></div>'
+    +'<div class="row"><span>인원</span><span>'+bk.party+'명</span></div>'
+    +'<div class="row"><span>요금</span><span>'+esc(c.fee)+'</span></div>';
+  const btn=document.getElementById('bkConfirm');
+  if(btn){
+    const ok = bk.date && bk.slot && bk.name.trim().length>=2 && phoneOk(bk.phone);
+    btn.disabled=!ok;
+    btn.textContent = ok?'예약 확정하기':'날짜·시간·이름·연락처를 입력하세요';
+  }
+}
+function confirmBooking(){
+  const c=bk.course;
+  if(!(bk.date && bk.slot && bk.name.trim().length>=2 && phoneOk(bk.phone))) return;
+  const no='PG-'+String(bk.date.getFullYear()).slice(2)+String(bk.date.getMonth()+1).padStart(2,'0')+String(bk.date.getDate()).padStart(2,'0')+'-'+String(Math.floor(Math.random()*9000)+1000);
+  const rec={
+    no:no, courseId:c.id, courseName:c.name,
+    date:bk.date.toISOString().slice(0,10),
+    dateLabel:ymd(bk.date)+' ('+WD[bk.date.getDay()]+')',
+    slot:bk.slot, party:bk.party, name:bk.name.trim(), phone:bk.phone.trim(),
+    companions:bk.companions.filter(x=>x&&x.trim()).map(x=>x.trim()),
+    createdAt:new Date().toISOString(), status:'확정'
+  };
+  res.push(rec); saveAll(); renderRes();
+  showSuccess(rec, c);
+}
+function showSuccess(rec, c){
+  const pub=c.kind==='공공';
+  document.getElementById('bkBody').innerHTML=''
+    +'<div class="success">'
+    +'  <div class="tick">✓</div>'
+    +'  <h3>시연 예약이 저장되었습니다</h3>'
+    +'  <p class="big-no">'+esc(rec.no)+'</p>'
+    +'  <dl>'
+    +'    <dt>구장</dt><dd>'+esc(rec.courseName)+'</dd>'
+    +'    <dt>날짜·시간</dt><dd>'+esc(rec.dateLabel)+' · '+esc(rec.slot)+'</dd>'
+    +'    <dt>인원</dt><dd>'+rec.party+'명</dd>'
+    +'    <dt>예약자</dt><dd>'+esc(rec.name)+' · '+esc(rec.phone)+'</dd>'
+    +'  </dl>'
+    +'  <div class="notice" style="text-align:left">'+(pub
+        ? '이 번호는 이 브라우저에만 저장된 <b>시연 예약</b>입니다. 실제 구장 예약이 아닙니다. 아래 공식 사이트에서 실제 예약을 완료해 주세요.'
+        : '이 번호는 <b>시제품 예약</b>입니다. 실제 확정은 구장 전화('+esc(c.phone)+')로 확인해 주세요.')+'</div>'
+    +'  <div class="btns">'
+    +    (c.url?'<a href="'+esc(c.url)+'" target="_blank" rel="noopener">'+(pub?'🌐 공식 사이트에서 실예약':'🌐 공식 예약 페이지')+'</a>':'<a href="tel:'+esc(c.phone.replace(/[^0-9+]/g,''))+'">📞 구장에 전화하기</a>')
+    +'    <button class="ghost" data-action="go-res">📅 내 예약 내역 보기</button>'
+    +'    <button class="ghost" data-action="close">닫기</button>'
+    +'  </div>'
+    +'</div>';
+  document.querySelectorAll('#bkBody [data-action="go-res"]').forEach(b=>b.addEventListener('click',()=>{ closeBooking(); switchView('res'); }));
+  document.querySelectorAll('#bkBody [data-action="close"]').forEach(b=>b.addEventListener('click',closeBooking));
+}
+function closeBooking(){
+  document.getElementById('bkOverlay').hidden=true;
+  document.body.style.overflow='';
+  bk=null;
+  renderList(); if(state.view==='fav') renderFav(); if(state.view==='res') renderRes();
+}
+
+/* =========================================================
+   이벤트
+   ========================================================= */
+let toastTimer=null;
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('on'), 2200);
+}
+function toggleFav(id){
+  const i=favs.indexOf(id);
+  if(i>=0){ favs.splice(i,1); toast('관심 구장에서 뺐습니다.'); }
+  else { favs.push(id); toast('관심 구장에 담았습니다. ⭐ 탭에서 확인하세요.'); }
+  saveAll(); renderList(); renderFav();
+  document.getElementById('favCount').textContent=String(favs.length);
+}
+
+document.addEventListener('click', function(e){
+  const tab=e.target.closest('.tab');
+  if(tab){ switchView(tab.dataset.view); return; }
+  const chip=e.target.closest('.chip');
+  if(chip){
+    state[chip.dataset.key]=chip.dataset.val;
+    initFilters(); renderList(); return;
+  }
+  const act=e.target.closest('[data-action]');
+  if(!act) return;
+  const a=act.dataset.action;
+  if(a==='fav'){ toggleFav(act.dataset.id); }
+  else if(a==='book'){ openBooking(act.dataset.id); }
+  else if(a==='go-list'){ switchView('list'); }
+  else if(a==='reset'){ state.region='전체'; state.type='전체'; state.out='전체'; state.q=''; document.getElementById('q').value=''; initFilters(); renderList(); }
+  else if(a==='cancel'){ armCancel(act); }
+  else if(a==='strategy'){
+    const sl=PG_HUB_LINKS[act.dataset.id];
+    if(sl){ try{ parent.postMessage({pg:'pgHubStrategy', slug:sl}, '*'); }catch(e){} }
+  }
+});
+
+let armed=null, armedTimer=null;
+function armCancel(btn){
+  const no=btn.dataset.id;
+  if(armed===no){
+    const r=res.find(x=>x.no===no);
+    if(r){ r.status='취소'; saveAll(); renderRes(); toast('시연 예약을 취소했습니다.'); }
+    armed=null; return;
+  }
+  armed=no;
+  const old=btn.textContent;
+  btn.textContent='한 번 더 누르면 취소';
+  clearTimeout(armedTimer);
+  armedTimer=setTimeout(()=>{ armed=null; if(document.body.contains(btn)) btn.textContent=old; }, 3000);
+}
+
+document.getElementById('q').addEventListener('input', function(){
+  state.q=this.value; renderList();
+});
+document.addEventListener('change', function(e){
+  const cb=e.target.closest('[data-chk]');
+  if(cb){ chk[cb.dataset.chk]=cb.checked; saveAll(); }
+});
+document.getElementById('bkClose').addEventListener('click', closeBooking);
+document.getElementById('bkOverlay').addEventListener('click', function(e){ if(e.target===this) closeBooking(); });
+document.addEventListener('keydown', function(e){ if(e.key==='Escape' && !document.getElementById('bkOverlay').hidden) closeBooking(); });
+
+/* =========================================================
+   시작
+   ========================================================= */
+function init(){
+  document.getElementById('favCount').textContent=String(favs.length);
+  const src=document.getElementById('sourceList');
+  const seen={};
+  src.innerHTML=COURSES.map(c=>{
+    const key=c.source;
+    if(seen[key]) return '';
+    seen[key]=1;
+    return '<li><b>'+esc(c.name)+'</b> — '+esc(c.source)+(c.url?' · <a href="'+esc(c.url)+'" target="_blank" rel="noopener">바로가기</a>':' · 전화 문의')+'</li>';
+  }).join('');
+  initFilters();
+  renderList();
+  renderFav();
+  renderRes();
+}
+init();
+</script>
+<script>
+/* v1.41 : 예약 허브를 iframe(srcdoc)으로 격리해 앱의 CSS·JS·localStorage와 섞이지 않게 한다.
+   허브 저장 키는 pg_hub_fav_v1 / pg_hub_res_v1 / pg_hub_chk_v1 — 앱 키와 겹치지 않는다. */
+function pgHubSrcDoc() {
+  var el = document.getElementById("pgHubSrc");
+  if (!el) return "";
+  return el.textContent + "\n<\/script>\n</body>\n</html>";
+}
+function pgHubFit() {
+  var f = document.getElementById("pgHubFrame");
+  var tabs = document.querySelector(".tabs");
+  if (!f || !tabs) return;
+  var top = Math.max(0, Math.round(tabs.getBoundingClientRect().bottom));
+  var vh = window.innerHeight || document.documentElement.clientHeight;
+  f.style.top = top + "px";
+  f.style.height = Math.max(200, vh - top) + "px";
+}
+function pgHubOpen() {
+  var f = document.getElementById("pgHubFrame");
+  if (!f) return;
+  if (!f.getAttribute("data-loaded")) {
+    f.setAttribute("data-loaded", "1");
+    f.setAttribute("srcdoc", pgHubSrcDoc());
+  }
+  pgHubFit();
+  requestAnimationFrame(pgHubFit);
+  setTimeout(pgHubFit, 150);
+  setTimeout(pgHubFit, 500);
+}
+window.addEventListener("resize", function () { setTimeout(pgHubFit, 80); });
+window.addEventListener("orientationchange", function () { setTimeout(pgHubFit, 250); });
+if (window.visualViewport) { window.visualViewport.addEventListener("resize", function () { setTimeout(pgHubFit, 80); }); }
+/* 허브 카드의 [⛳ 이 구장 코스 공략 보기] → 앱 8.공략 탭의 그 구장 카드로 이동 */
+window.addEventListener("message", function (e) {
+  if (!e.data || e.data.pg !== "pgHubStrategy") return;
+  var f = document.getElementById("pgHubFrame");
+  if (!f || e.source !== f.contentWindow) return;
+  var slug = String(e.data.slug || "");
+  if (!slug) return;
+  try { openStrategy(slug); } catch (err) {}
+});
 </script>
 </body>
 </html>
