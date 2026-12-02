@@ -493,6 +493,105 @@ const COURSES = [
   {"id":"jeju-hoechon","bookingType":"phone","region":"제주","name":"제주 회천(생활체육공원) 파크골프장","sub":"36홀","kind":"공공","addr":"제주 제주시 와흘전1길 32 (회천동)","badge":"사전예약 없음","openText":"제주 공공 파크골프장은 온라인 사전예약을 받지 않습니다 — 현장 이용, 전화로 운영 확인","openRule":{"kind":"always","text":"현장 이용 (사전예약 미운영)"},"fee":"요금은 구장 안내데스크 확인 (공식 안내에 금액 미표기)","closed":"매주 목요일 / 1.1·설·추석 연휴","closedRule":{"weekdays":[4]},"window":{"kind":"days","n":1},"team":{"min":1,"max":4},"slots":[{"label":"3~6월·10월 07:00~18:00","cap":80},{"label":"7~9월 06:00~19:00","cap":80},{"label":"11~2월 08:00~17:00","cap":80}],"phone":"064-759-8375","phoneNote":"제주시 체육진흥과 (구장 안내)","url":"https://www.psf.kr/sports/all?type=S010","urlLabel":"제주 공공체육시설 예약시스템(시설현황)","urlCta":"공식 시설 안내 열기","out":"전화 확인","cautions":["제주 공공체육시설 FAQ가 「파크골프장은 사전예약을 받지 않는다」고 안내합니다 — 가서 줄을 서는 방식입니다.","12:00~14:00은 휴게 시간이고, 매주 목요일은 휴관입니다.","관광지·민간 구장은 운영 방식이 다르니 따로 확인하세요."],"checklist":["방문 전 064-759-8375 운영 확인","목요일 휴관 피하기","개인 채·공 준비","신분증"],"source":"제주특별자치도 공공체육시설 예약시스템·제주시 파크골프장 운영표"}
 ];
 
+/* v1.41 : 이 구장은 앱 8.공략 탭에 명품 모범 구장 코스 공략이 있습니다 */
+const PG_HUB_LINKS = {ydp:'yangpyeongnuri', pocheon:'pocheon', uiseong:'uiseong', gyeongsan:'hayang-mulbit', yecheon:'yecheon-hancheon', hwacheon:'hwacheon-sancheoneo', gumi:'gumi-dongrak', yangsan:'yangsan-hwangsan', westwood:'yeongcheon-westwood', phoenix:'seongju-phoenix', worldcup:'noeul'};
+
+/* =========================================================
+   저장소
+   ========================================================= */
+const K_FAV='pg_hub_fav_v1', K_RES='pg_hub_res_v1', K_CHK='pg_hub_chk_v1';
+let favs = read(K_FAV, []);
+let res  = read(K_RES, []);
+let chk  = read(K_CHK, {});
+let state = {view:'list', region:'전체', type:'전체', out:'전체', q:''};
+
+function read(k, d){ try{ const v=JSON.parse(localStorage.getItem(k)); return v==null?d:v; }catch(e){ return d; } }
+function write(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+function saveAll(){ write(K_FAV,favs); write(K_RES,res); write(K_CHK,chk); }
+function byId(id){ return COURSES.find(c=>c.id===id); }
+function esc(s){ return String(s).replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+
+/* =========================================================
+   날짜·오픈 계산
+   ========================================================= */
+const WD=['일','월','화','수','목','금','토'];
+function ymd(d){ return d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0'); }
+function ymdShort(d){ return (d.getMonth()+1)+'/'+d.getDate(); }
+function atTime(d, hhmm){ const x=new Date(d); x.setHours(+hhmm.slice(0,2), +hhmm.slice(3,5), 0, 0); return x; }
+function startOfToday(){ const t=new Date(); t.setHours(0,0,0,0); return t; }
+function addDays(d,n){ const x=new Date(d); x.setDate(x.getDate()+n); return x; }
+function diffDays(a,b){ return Math.round((b-a)/86400000); }
+
+function nextOpens(c){
+  const r=c.openRule||{}, now=new Date();
+  if(r.kind==='monthly'){
+    const out=[];
+    r.days.forEach(d=>{
+      let dt=atTime(new Date(now.getFullYear(), now.getMonth(), d.day), d.time);
+      if(dt<=now){ dt=atTime(new Date(now.getFullYear(), now.getMonth()+1, d.day), d.time); }
+      out.push({date:dt, label:d.label});
+    });
+    out.sort((a,b)=>a.date-b.date);
+    return out;
+  }
+  if(r.kind==='weekly'){
+    let dt=atTime(new Date(now), r.time);
+    let diff=(r.dow - dt.getDay() + 7) % 7;
+    if(diff===0 && dt<=now) diff=7;
+    dt=addDays(dt, diff);
+    return [{date:dt, label:r.label||'다음 오픈'}];
+  }
+  return null;
+}
+function ddayChip(c){
+  const o=nextOpens(c);
+  if(!o || !o.length) return {cls:'any', txt:'상시·공지 확인'};
+  const n=diffDays(startOfToday(), o[0].date);
+  if(n<=0) return {cls:'now', txt:'오늘 오픈'};
+  return {cls:n<=3?'now':'', txt:'D-'+n};
+}
+function closedReason(c, date){
+  const r=c.closedRule||{}, md=String(date.getMonth()+1).padStart(2,'0')+'-'+String(date.getDate()).padStart(2,'0');
+  if(r.range && md>=r.range.from && md<=r.range.to) return '잔디 생육 휴장';
+  if(r.monthDays && r.monthDays.indexOf(date.getDate())>=0) return '정기 휴장';
+  if(r.lastDay){
+    const last=new Date(date.getFullYear(), date.getMonth()+1, 0).getDate();
+    if(date.getDate()===last) return '정기 휴장(말일)';
+  }
+  if(r.weekdays && r.weekdays.indexOf(date.getDay())>=0){
+    if(r.weeks){
+      const w=Math.floor((date.getDate()-1)/7)+1;
+      if(r.weeks.indexOf(w)>=0) return '정기 휴장('+w+'주)';
+      return null;
+    }
+    return '정기 휴장';
+  }
+  return null;
+}
+function windowDates(c){
+  const t=startOfToday(), out=[];
+  if(c.window.kind==='nextMonth'){
+    const y=t.getFullYear(), m=t.getMonth()+1;
+    const first=new Date(y,m,1), last=new Date(y,m+1,0);
+    for(let d=new Date(first); d<=last; d=addDays(d,1)) out.push(new Date(d));
+  }else{
+    for(let i=0;i<c.window.n;i++) out.push(addDays(t,i));
+  }
+  return out;
+}
+function seatOf(c, dateStr, slotLabel){
+  let h=2166136261;
+  const s=c.id+'|'+dateStr+'|'+slotLabel;
+  for(let i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619); }
+  const hh=Math.abs(h);
+  const slot=c.slots.find(x=>x.label===slotLabel) || {cap:20};
+  return hh % (slot.cap+1);
+}
+function won(n){ return Number(n).toLocaleString('ko-KR'); }
+
+/* =========================================================
+   렌더 — 목록
+   ========================================================= */
 const REGIONS=['전체','서울','경기·인천','강원','충청','전라','경상','제주'];
 const TYPES=[{v:'전체',t:'전체'},{v:'online',t:'온라인'},{v:'phone',t:'전화·문자'}];
 const OUTS=[{v:'전체',t:'전체'},{v:'사전예약',t:'사전예약'},{v:'자유',t:'제한 없음'},{v:'전화 확인',t:'전화 확인'}];
