@@ -2771,6 +2771,10 @@
   background: linear-gradient(135deg, #f59e0b, #b45309); border-color: #fbbf24; color: #fff;
   box-shadow: 0 0 0 2px rgba(251, 191, 36, .28);
 }
+/* v1.40 : 성우 싱크 시트의 좁은 칸(186px)에서 3D 탭이 옆 글자를 덮지 않게 줄바꿈 */
+.ypn-sync-pic .ypn3d-tabs button {
+  font-size: 10px; letter-spacing: -.6px; white-space: normal; line-height: 1.15; padding: 6px 1px;
+}
 .ypn-scene3d {
   display: block; width: 100%; max-width: 300px; margin: 0 auto;
   border-radius: 12px; box-shadow: 0 6px 18px rgba(0, 0, 0, .45);
