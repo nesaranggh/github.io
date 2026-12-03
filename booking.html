@@ -358,7 +358,7 @@
   .card.cat-other .badge-open{background:#5b21b6}
   .card.cat-unavailable .badge-open{background:#475569}
   .card.cat-phone .badge-open{background:#1d4ed8}
-  .btn-call{text-decoration:none;background:linear-gradient(135deg,#1d4ed8,#2563eb 60%,#3b82f6);box-shadow:0 7px 18px rgba(37,99,235,.26)}
+  .btn-call{text-decoration:none;font-size:17.5px;background:linear-gradient(135deg,#1d4ed8,#2563eb 60%,#3b82f6);box-shadow:0 7px 18px rgba(37,99,235,.26)}
   @media (max-width:380px){ .catsum .k{font-size:10px} .catsum .v{font-size:15px} }
 </style>
 </head>
@@ -804,7 +804,7 @@ function cardHTML(c){
   +'    <span class="pill">'+esc(c.sub)+'</span>'
   +'    <span class="pill">타구민 '+(c.out==='자유'?'제한 없음':esc(c.out))+'</span>'
   +'  </div>'
-  +'  <div class="openline"><span class="badge-open">🗓 '+esc(c.badge)+'</span><span class="dday '+d.cls+'">'+d.txt+'</span></div>'
+  +'  <div class="openline"><span class="badge-open">🗓 '+esc(c.badge)+'</span>'+(cat==='online'?'<span class="dday '+d.cls+'">'+d.txt+'</span>':'')+'</div>'
   +'  <div class="facts">'
   +'    <div class="fact"><b>이용 방식</b><span>'+esc(CATD[cat])+'</span></div>'
   +'    <div class="fact"><b>'+(cat==='online'?'예약 오픈':'운영·접수')+'</b><span>'+esc(c.openText)+'</span></div>'
@@ -826,7 +826,7 @@ function renderList(){
   document.getElementById('countLine').textContent='전국 142곳 중 '+list.length+'곳 표시'+catTxt+' · 확인 2026.12.03';
   document.getElementById('cards').innerHTML = list.length
     ? list.map(cardHTML).join('')
-    : '<div class="empty"><div class="big">🔍</div><h3>조건에 맞는 구장이 없습니다</h3><p>지역·예약 방식을 바꾸거나 검색어를 짧게 입력해 보세요.</p><button data-action="reset">필터 초기화</button></div>';
+    : '<div class="empty"><div class="big">🔍</div><h3>조건에 맞는 구장이 없습니다</h3><p>지역·이용 방식을 바꾸거나 검색어를 짧게 입력해 보세요.</p><button data-action="reset">필터 초기화</button></div>';
 }
 
 /* =========================================================
