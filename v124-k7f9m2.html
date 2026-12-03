@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>파크골프 경기위원장 · 조편성·공지·코스공략·3D드론뷰·AI학교·4주전후기록·기관보고서·기록원스코어카드 v1.40</title>
+<title>파크골프 경기위원장 · 조편성·공지·코스공략·3D드론뷰·AI학교·교실TV수업모드·4주전후기록·기관보고서·기록원스코어카드·전국예약허브 v1.45</title>
 <link rel="icon" type="image/png" sizes="512x512" href="icon-v124.png">
 <link rel="apple-touch-icon" sizes="512x512" href="icon-v124.png">
 <link rel="manifest" href="manifest-v124.json">
@@ -2976,6 +2976,21 @@
     box-shadow: none !important; border-radius: 0 !important;
   }
 }
+
+  /* ================= v1.41 : 📅 전국 예약 허브 (10번 탭 · 전국 70곳) ================= */
+  .tabs { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+  .tab-btn { font-size: 10.6px; padding: 5px 0 6px; letter-spacing: -0.9px; line-height: 1.15; }
+  .tab-btn i { font-size: 8.6px; margin-bottom: 1px; }
+
+  /* 허브는 iframe으로 격리 — 앱 탭 줄 바로 아래부터 화면 끝까지 */
+  #tab-hub { padding: 0; margin: 0; }
+  .pg-hub-frame {
+    position: fixed; left: 0; right: 0; top: 136px; width: 100%;
+    height: calc(100vh - 136px); height: calc(100dvh - 136px);
+    display: block; border: 0; background: #f2f7f5; z-index: 20;
+  }
+  body.pg-hub-on { padding-bottom: 0 !important; }
+  body.pg-hub-on .ai-fab { display: none; }
 </style>
 </head>
 <body>
@@ -3006,7 +3021,7 @@
   </svg>
   <div class="header-top">
     <div class="title" id="headerTitle">⛳ 파크골프 경기위원장 조편성</div>
-    <span class="badge-ver">v1.40</span>
+    <span class="badge-ver">v1.45</span>
   </div>
   <div class="sub-status" id="headerStatus">참석 0명 · 선택 홀 0개 · 직전 이력 없음</div>
 </div>
@@ -3024,6 +3039,7 @@
   <button class="tab-btn" data-tab="facts" onclick="switchTab('facts')"><i>7</i>잡학</button>
   <button class="tab-btn" data-tab="strategy" onclick="switchTab('strategy')"><i>8</i>공략</button>
   <button class="tab-btn" data-tab="school" onclick="switchTab('school')"><i>9</i>학교</button>
+  <button class="tab-btn" data-tab="hub" onclick="switchTab('hub')"><i>10</i>예약</button>
 </div>
 
 <div class="container">
@@ -3591,7 +3607,7 @@
     <div class="card sch-head">
       <div class="card-title">
         <span>🎓 파크골프 AI 학교</span>
-        <span class="sch-ver">v1.40</span>
+        <span class="sch-ver">v1.45</span>
       </div>
       <p class="sch-lead">예습 → 실전 → 성적표 처방까지 한 줄로 이어집니다. 라운드 전 3분만 투자하세요.</p>
       <div class="sch-flow">
@@ -3599,6 +3615,14 @@
         <div>② 실전 공략</div>
         <div>③ 성적표 처방</div>
       </div>
+    </div>
+
+    <!-- v1.45 : 📺 교실 TV 수업 모드 시작 -->
+    <div class="cls-startcard" id="clsStartCard">
+      <div class="lg"><span class="t">📺 교실 TV 수업 모드</span><span class="n">v1.45 신규</span></div>
+      <p>태블릿을 복지관 TV·빔프로젝터에 연결하고 이 버튼 하나만 누르세요. <b>큰 글씨·고대비</b> 전체화면으로 5단계 수업이 이어집니다.</p>
+      <div class="flow"><i>① 안전 체크</i><i>② 핵심 레슨</i><i>③ 구장 예습</i><i>④ OX 퀴즈</i><i>⑤ 복습 QR</i></div>
+      <button onclick="clsOpen()">📺 교실 TV 수업 모드 시작</button>
     </div>
 <!-- v1.36 : 🛡️ 구장별 3분 안전·스트레칭 체크 (AI 학교 탭 상단 · ?qr=1 이면 복습 화면 STEP 1 로 이동) -->
 <div id="sftSlot">
@@ -3782,6 +3806,11 @@
       <p class="hint">협회 경기규칙 10문항입니다. 틀려도 벌타 없으니 편하게 눌러 보세요.</p>
       <div id="schQuizBox"></div>
     </div>
+  </div>
+
+  <!-- TAB 10: 📅 전국 파크골프 예약 허브 (v1.44 · 전국 70곳) -->
+  <div id="tab-hub" class="panel">
+    <iframe id="pgHubFrame" class="pg-hub-frame" title="전국 파크골프 예약 허브 — 전국 70개 구장 예약 방식·오픈 시각·요금"></iframe>
   </div>
 </div>
 
@@ -4324,6 +4353,9 @@ function switchTab(name) {
   document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
   const panel = document.getElementById("tab-" + name);
   if (panel) panel.classList.add("active");
+  /* v1.41 : 📅 예약 허브 — 탭을 열 때 처음 한 번 허브를 심고, 화면 높이에 맞춘다 */
+  document.body.classList.toggle("pg-hub-on", name === "hub");
+  if (name === "hub") { try { pgHubOpen(); } catch (e) {} }
   if (name === "draw") renderDraw();
   if (name === "notices") renderNoticePreview();
   if (name === "facts") renderFacts();
@@ -28845,6 +28877,2079 @@ function v139Init() {
 }
 if (document.readyState === "complete") v139Init();
 else window.addEventListener("load", v139Init);
+</script>
+
+<!-- ================= v1.41 : 전국 파크골프 예약 허브 (격리 소스 + 연결) ================= -->
+<script type="text/plain" id="pgHubSrc">
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<title>전국 파크골프 예약 허브 · 70개 구장 한곳에</title>
+<style>
+  :root{
+    --emerald:#0f766e; --emerald2:#059669; --emerald3:#047857;
+    --navy:#0f172a; --navy2:#1e293b; --mint:#ecfdf5; --mint2:#d1fae5;
+    --line:#d5e3df; --muted:#556664; --bg:#f2f7f5; --warn:#fff7ed; --warnline:#fdba74;
+    --gold:#b45309; --sky:#e0f2fe;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--navy);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    font-size:17px; line-height:1.55; word-break:keep-all;
+  }
+  button, input, select, a { font-family:inherit }
+  button{cursor:pointer}
+  a{color:inherit}
+  .wrap{max-width:560px;margin:0 auto}
+
+  /* ── 상단 고정 헤더 ── */
+  header.top{
+    position:sticky; top:0; z-index:40;
+    background:linear-gradient(160deg,#0b3b39 0%,#0f766ede 55%,#0e7490 100%);
+    color:#fff; padding:14px 16px 0; box-shadow:0 4px 18px rgba(15,23,42,.18);
+  }
+  .brand{display:flex;align-items:center;gap:10px}
+  .brand .mark{
+    width:42px;height:42px;flex:0 0 42px;border-radius:13px;background:#ffffff1c;
+    display:grid;place-items:center;font-size:22px;border:1px solid #ffffff33
+  }
+  .brand h1{font-size:20px;margin:0;letter-spacing:-.3px;line-height:1.25}
+  .brand p{margin:2px 0 0;font-size:13px;color:#d9f3ee;font-weight:500}
+  .tabs{display:flex;gap:5px;margin-top:12px}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{
+    flex:1 1 0;min-width:0; border:0; background:#ffffff1a; color:#e6f6f2; font-size:13.5px; font-weight:700;
+    padding:12px 2px; border-radius:12px 12px 0 0; white-space:nowrap; min-height:46px; letter-spacing:-.5px; overflow:hidden
+  }
+  .tab[aria-selected="true"]{background:var(--bg);color:var(--emerald3)}
+  .n2{
+    display:inline-block;min-width:24px;padding:2px 8px;border-radius:99px;vertical-align:3px;
+    background:#0f766e;color:#fff;font-size:13px;font-weight:800
+  }
+
+  /* ── 본문 ── */
+  main{padding:14px 14px 90px}
+  .hero{
+    background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;
+    box-shadow:0 2px 10px rgba(15,23,42,.04)
+  }
+  .hero h2{margin:0 0 6px;font-size:18px;color:var(--emerald3);letter-spacing:-.3px}
+  .hero p{margin:0 0 10px;font-size:15px;color:#334846}
+  .road{display:flex;flex-direction:column;gap:6px;margin:10px 0 2px;padding:0;list-style:none}
+  .road li{
+    display:flex;gap:8px;align-items:flex-start;font-size:14px;background:var(--mint);
+    border:1px dashed #a7d9cd;border-radius:11px;padding:8px 10px;color:#14524b
+  }
+  .road b{color:#0b4f47}
+  .road .st{flex:0 0 auto;font-weight:800}
+  .tiny{font-size:13px;color:var(--muted)}
+
+  /* ── 필터 ── */
+  .filters{margin:14px 0 6px}
+  .search{
+    display:flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--line);
+    border-radius:14px;padding:0 12px;min-height:52px
+  }
+  .search input{flex:1;border:0;outline:0;font-size:17px;background:transparent;min-height:48px}
+  .search span{font-size:19px;color:var(--muted)}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;padding:10px 2px 4px}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{
+    flex:0 0 auto;border:1.5px solid var(--line);background:#fff;color:#334846;
+    font-size:15px;font-weight:700;padding:9px 14px;border-radius:99px;min-height:42px
+  }
+  .chip[aria-pressed="true"]{background:var(--emerald);border-color:var(--emerald);color:#fff}
+  .filterrow{display:flex;gap:6px;align-items:center;margin-top:4px}
+  .filterrow .lab{flex:0 0 52px;font-size:12px;font-weight:800;color:var(--muted)}
+  #countLine{font-size:14px;color:var(--muted);margin:6px 2px 8px;font-weight:600}
+
+  /* ── 구장 카드 ── */
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:18px;padding:15px 15px 14px;
+    margin-bottom:12px;box-shadow:0 3px 12px rgba(15,23,42,.05);position:relative
+  }
+  .card.faved{border:2px solid #f2c14e;box-shadow:0 4px 16px rgba(180,83,9,.13)}
+  .card-head{display:flex;gap:8px;align-items:flex-start}
+  .card-head h3{margin:0;font-size:19px;line-height:1.32;letter-spacing:-.4px;flex:1}
+  .fav{
+    flex:0 0 44px;width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);
+    background:#fff;font-size:20px;line-height:1;display:grid;place-items:center;margin:-4px -2px 0 0
+  }
+  .fav[aria-pressed="true"]{background:#fffbeb;border-color:#f2c14e}
+  .meta{display:flex;flex-wrap:wrap;gap:5px;margin:7px 0 9px}
+  .pill{
+    font-size:12.5px;font-weight:800;padding:4px 9px;border-radius:99px;background:#eef4f2;color:#2f4a47;
+    border:1px solid #dbe7e4
+  }
+  .pill.pub{background:#e8f1ff;color:#1e40af;border-color:#c7dcff}
+  .pill.priv{background:#fff1e6;color:#9a3412;border-color:#fed7aa}
+  .pill.reg{background:var(--mint);color:#0b5f56;border-color:#b7e2d8}
+  .openline{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:2px 0 10px}
+  .badge-open{
+    display:inline-flex;align-items:center;gap:5px;background:#0f172a;color:#fff;font-weight:800;
+    font-size:14px;padding:6px 11px;border-radius:10px;letter-spacing:-.2px
+  }
+  .dday{font-weight:900;font-size:14px;padding:6px 10px;border-radius:10px;background:#fff7ed;color:#c2410c;border:1.5px solid #fdba74}
+  .dday.now{background:#fee2e2;color:#b91c1c;border-color:#fca5a5}
+  .dday.any{background:#eef4f2;color:#475a58;border-color:#d5e3df}
+  .facts{display:grid;grid-template-columns:1fr;gap:5px;margin:0 0 10px;font-size:14.5px}
+  .fact{display:flex;gap:7px;align-items:flex-start;color:#2c3f3d}
+  .fact b{flex:0 0 52px;font-size:12.5px;color:var(--muted);padding-top:2px;font-weight:800}
+  .fact span{flex:1}
+  .cautions{margin:0 0 12px;padding:9px 11px;background:#f8fbfa;border-left:4px solid #99c9bf;border-radius:8px}
+  .cautions li{font-size:13.5px;color:#334846;margin:0 0 3px 14px;padding:0}
+  .cautions li:last-child{margin-bottom:0}
+  .cap{font-size:13px;color:#7c4a03;background:#fff8e6;border:1px solid #fde3a7;border-radius:9px;padding:6px 9px;margin:0 0 10px}
+  .btn-primary{
+    display:flex;align-items:center;justify-content:center;gap:7px;width:100%;
+    background:linear-gradient(135deg,#0f766e,#059669 60%,#0d9488);color:#fff;border:0;
+    font-size:19px;font-weight:900;letter-spacing:-.3px;padding:16px 12px;border-radius:14px;
+    box-shadow:0 7px 18px rgba(5,150,105,.28);min-height:58px
+  }
+  .btn-primary:active{transform:translateY(1px)}
+  .sub-actions{display:flex;gap:7px;margin-top:8px}
+  .btn-official{
+    flex:2 1 0;display:flex;align-items:center;justify-content:center;gap:5px;text-decoration:none;
+    border:2px solid var(--emerald);background:#fff;color:var(--emerald3);font-weight:800;
+    font-size:15.5px;padding:12px 8px;border-radius:12px;min-height:50px;text-align:center
+  }
+  .btn-phone{
+    flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:4px;text-decoration:none;
+    border:1.5px solid #dbe5e2;background:transparent;color:#6b7d7a;font-weight:700;
+    font-size:13.5px;padding:10px 5px;border-radius:12px;min-height:46px;text-align:center
+  }
+  .btn-phone.strong{border-color:#b9c8c5;color:#445754;background:#fff;font-size:15px}
+  .micro{font-size:12.5px;color:var(--muted);margin:8px 1px 0;line-height:1.45}
+
+  /* ── 관심/예약 탭 ── */
+  .sec-title{font-size:20px;margin:0 0 4px;letter-spacing:-.4px}
+  .sec-sub{margin:0 0 14px;font-size:14.5px;color:var(--muted)}
+  .empty{
+    background:#fff;border:1.5px dashed #bcd4ce;border-radius:18px;padding:28px 18px;text-align:center
+  }
+  .empty .big{font-size:40px;margin-bottom:8px}
+  .empty h3{margin:0 0 6px;font-size:18px}
+  .empty p{margin:0 0 14px;font-size:15px;color:var(--muted)}
+  .empty button{
+    background:var(--emerald);color:#fff;border:0;border-radius:12px;padding:13px 20px;
+    font-size:16px;font-weight:800
+  }
+  .favcard{
+    background:#fff;border:1px solid var(--line);border-radius:18px;padding:15px;margin-bottom:12px;
+    box-shadow:0 3px 12px rgba(15,23,42,.05)
+  }
+  .favcard .fh{display:flex;gap:8px;align-items:flex-start}
+  .favcard h3{margin:0;font-size:18px;flex:1;line-height:1.3}
+  .openbox{background:var(--mint);border:1px solid #b7e2d8;border-radius:12px;padding:10px 12px;margin:9px 0}
+  .openbox .t{font-size:12.5px;font-weight:800;color:#0b5f56;margin:0 0 3px}
+  .openbox .v{font-size:16px;font-weight:900;color:#0b3f3a;margin:0}
+  .openbox .s{font-size:12.5px;color:#3d615c;margin:3px 0 0}
+  .checklist{list-style:none;margin:8px 0 0;padding:0}
+  .checklist li{margin:0 0 2px}
+  .checklist label{display:flex;gap:9px;align-items:flex-start;font-size:14.5px;padding:7px 4px;border-radius:8px}
+  .checklist input{width:22px;height:22px;flex:0 0 22px;accent-color:#0f766e;margin-top:1px}
+  .checklist input:checked + span{color:#8aa09c;text-decoration:line-through}
+
+  .rescard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:15px;margin-bottom:12px}
+  .rescard.done{border-color:#a7d9cd}
+  .rescard.canceled{opacity:.62}
+  .res-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+  .resno{font-size:13px;font-weight:900;letter-spacing:.4px;color:#0f766e;background:#ecfdf5;border:1px solid #b7e2d8;padding:3px 8px;border-radius:7px}
+  .rescard h3{margin:0 0 4px;font-size:18px;line-height:1.3}
+  .rescard p{margin:0 0 4px;font-size:14.5px;color:#334846}
+  .rescard .who{font-size:13.5px;color:var(--muted)}
+  .res-actions{display:flex;gap:7px;margin-top:10px}
+  .res-actions button, .res-actions a{
+    flex:1;display:flex;align-items:center;justify-content:center;text-decoration:none;
+    border:1.5px solid #d3dedb;background:#fff;color:#455a57;font-size:14.5px;font-weight:700;
+    border-radius:11px;padding:11px 6px;min-height:46px
+  }
+  .res-actions .danger{color:#b91c1c;border-color:#fca5a5;background:#fff7f7}
+
+  /* ── 예약 시트 ── */
+  .overlay{
+    position:fixed;inset:0;z-index:80;background:rgba(6,30,28,.55);
+    display:flex;align-items:flex-end;justify-content:center;backdrop-filter:blur(2px)
+  }
+  .sheet{
+    width:100%;max-width:560px;max-height:94vh;background:#fff;border-radius:22px 22px 0 0;
+    display:flex;flex-direction:column;overflow:hidden;animation:up .22s ease
+  }
+  @keyframes up{from{transform:translateY(28px);opacity:.6}to{transform:none;opacity:1}}
+  .sheet-head{
+    display:flex;gap:10px;align-items:flex-start;padding:14px 16px 12px;
+    background:linear-gradient(135deg,#0b3b39,#0f766e);color:#fff
+  }
+  .sheet-head .k{font-size:12px;font-weight:800;color:#bfeae1;margin:0 0 2px;letter-spacing:.3px}
+  .sheet-head h2{margin:0;font-size:19px;line-height:1.3;letter-spacing:-.3px}
+  .sheet-head button{
+    margin-left:auto;flex:0 0 44px;width:44px;height:44px;border-radius:12px;border:0;
+    background:#ffffff24;color:#fff;font-size:18px
+  }
+  .sheet-body{overflow-y:auto;padding:14px 16px 26px;-webkit-overflow-scrolling:touch}
+  .notice{
+    border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.5;margin:0 0 14px;
+    background:var(--warn);border:1px solid var(--warnline);color:#7c3d05
+  }
+  .notice b{color:#9a3412}
+  .sheet-body h3{font-size:16.5px;margin:18px 0 8px;letter-spacing:-.3px;display:flex;align-items:center;gap:6px}
+  .sheet-body h3:first-of-type{margin-top:4px}
+  .hint{font-size:13px;color:#4b615e;background:#f3f8f6;border:1px solid #dfeae7;border-radius:9px;padding:8px 10px;margin:0 0 9px}
+  .dates{display:flex;gap:7px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}
+  .dates::-webkit-scrollbar{display:none}
+  .dbtn{
+    flex:0 0 66px;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:8px 4px;
+    text-align:center;min-height:74px;color:var(--navy)
+  }
+  .dbtn .w{display:block;font-size:12px;font-weight:800;color:var(--muted)}
+  .dbtn .d{display:block;font-size:20px;font-weight:900;line-height:1.1;margin:2px 0}
+  .dbtn .m{display:block;font-size:11.5px;color:var(--muted)}
+  .dbtn[aria-pressed="true"]{background:var(--emerald);border-color:var(--emerald);color:#fff}
+  .dbtn[aria-pressed="true"] .w,.dbtn[aria-pressed="true"] .m{color:#d7f5ee}
+  .dbtn.closed{background:#f6f7f7;color:#9aa7a5;border-style:dashed;text-decoration:line-through}
+  .dbtn.closed .w,.dbtn.closed .m{color:#9aa7a5}
+  .slots{display:grid;gap:8px}
+  .sbtn{
+    display:flex;justify-content:space-between;align-items:center;gap:8px;
+    border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:12px;font-size:15px;
+    min-height:52px;text-align:left
+  }
+  .sbtn b{font-weight:800}
+  .sbtn .seat{font-size:13px;font-weight:800;color:#0b7a5e;background:#e9fbf4;border-radius:8px;padding:3px 8px;white-space:nowrap}
+  .sbtn .seat.low{color:#b45309;background:#fff4e5}
+  .sbtn .seat.full{color:#9f1239;background:#ffe4e6}
+  .sbtn[aria-pressed="true"]{border-color:var(--emerald);background:#ecfdf5;box-shadow:inset 0 0 0 1px var(--emerald)}
+  .sbtn:disabled{opacity:.55}
+  .field{margin:0 0 10px}
+  .field label{display:block;font-size:13.5px;font-weight:800;color:#3c524f;margin:0 0 4px}
+  .field input,.field select{
+    width:100%;border:1.5px solid var(--line);border-radius:11px;padding:12px;font-size:17px;
+    background:#fff;min-height:50px;color:var(--navy)
+  }
+  .field input:focus,.field select:focus{outline:2px solid #99d6c8;border-color:var(--emerald)}
+  .people{display:grid;gap:8px;margin:0 0 10px}
+  .summary{
+    background:#f5faf8;border:1px solid #d9e9e4;border-radius:12px;padding:11px 12px;margin:14px 0 12px;
+    font-size:14.5px;color:#273f3c
+  }
+  .summary .row{display:flex;justify-content:space-between;gap:10px;margin:0 0 3px}
+  .summary .row:last-child{margin:0}
+  .summary .row span:first-child{color:#5d7470;font-weight:700}
+  .summary .row span:last-child{font-weight:800;text-align:right}
+  .btn-confirm{
+    width:100%;border:0;border-radius:14px;padding:16px;font-size:18px;font-weight:900;color:#fff;
+    background:linear-gradient(135deg,#0f766e,#059669);min-height:58px;
+    box-shadow:0 7px 18px rgba(5,150,105,.28)
+  }
+  .btn-confirm:disabled{background:#c7d4d1;box-shadow:none;color:#7d8f8c}
+  .success{text-align:center;padding:6px 2px}
+  .success .tick{
+    width:64px;height:64px;border-radius:50%;background:#d1fae5;color:#047857;font-size:34px;
+    display:grid;place-items:center;margin:4px auto 10px
+  }
+  .success h3{justify-content:center;margin:0 0 4px;font-size:20px}
+  .success .big-no{font-size:22px;font-weight:900;letter-spacing:1px;color:#0f766e;margin:6px 0 12px}
+  .success dl{
+    text-align:left;background:#f5faf8;border:1px solid #d9e9e4;border-radius:12px;padding:11px 12px;margin:0 0 12px
+  }
+  .success dt{font-size:12.5px;color:#5d7470;font-weight:800;margin-top:6px}
+  .success dt:first-child{margin-top:0}
+  .success dd{margin:0;font-size:15px;font-weight:700}
+  .success .btns{display:grid;gap:8px;margin-top:10px}
+  .success .btns button,.success .btns a{
+    border-radius:12px;padding:13px;font-size:16px;font-weight:800;text-decoration:none;min-height:50px;
+    display:flex;align-items:center;justify-content:center;border:0;background:var(--emerald);color:#fff
+  }
+  .success .btns .ghost{background:#fff;border:1.5px solid var(--line);color:#405552}
+  #toast{
+    position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);z-index:120;
+    background:#0f172a;color:#fff;font-size:14.5px;font-weight:700;padding:12px 18px;border-radius:12px;
+    opacity:0;pointer-events:none;transition:.22s;max-width:86vw;text-align:center
+  }
+  #toast.on{opacity:1;transform:translate(-50%,0)}
+  details.sources{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:16px}
+  details.sources summary{font-size:14.5px;font-weight:800;color:#334846;cursor:pointer}
+  details.sources ul{margin:8px 0 0;padding-left:18px}
+  details.sources li{font-size:12.5px;color:#556664;margin:0 0 5px}
+  details.sources a{color:#0f766e;word-break:break-all}
+  footer{font-size:12px;color:#6b7d7a;text-align:center;margin:18px 0 0;line-height:1.6}
+
+  /* ── v1.41 : 앱 10번 탭(📅 예약) 안에 들어갈 때 ── */
+  .btn-strategy{
+    width:100%;margin:0 0 8px;border:1.5px solid #166534;background:#f0fdf4;color:#14532d;
+    font-size:16px;font-weight:900;padding:12px;border-radius:12px;min-height:50px
+  }
+  .btn-strategy:active{background:#dcfce7}
+  header.top{background:linear-gradient(160deg,#0b3b39 0%,#0f766e 55%,#0e7490 100%)}
+  header.top{padding:9px 14px 0}
+  .brand .mark{width:30px;height:30px;flex:0 0 30px;border-radius:9px;font-size:16px}
+  .brand h1{font-size:16.5px}
+  .brand p{font-size:12px;margin-top:1px}
+  .tabs{margin-top:8px}
+  .tab{padding:10px 2px;min-height:42px;font-size:13px;border-radius:10px 10px 0 0}
+  main{padding:12px 12px 24px}
+  details.hero-d summary{
+    font-size:14.5px;font-weight:800;color:#0b4f47;cursor:pointer;list-style:none;
+    padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:16px;
+    box-shadow:0 2px 8px rgba(15,23,42,.04)
+  }
+  details.hero-d summary::-webkit-details-marker{display:none}
+  details.hero-d summary::after{content:' ▾';font-size:13px;color:#556664}
+  details.hero-d[open] summary{border-radius:16px 16px 0 0;border-bottom:0}
+  details.hero-d[open] .hero-in{border-radius:0 0 16px 16px}
+  .hero-in{background:#fff;border:1px solid var(--line);border-top:0;padding:0 16px 2px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="mark" aria-hidden="true">⛳</div>
+    <div>
+      <h1>전국 파크골프 예약 허브</h1>
+      <p>전국 70개 구장 · 공식사이트 실예약 기준</p>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="화면 선택">
+    <button class="tab" role="tab" aria-selected="true" data-view="list">🔎 구장 찾기</button>
+    <button class="tab" role="tab" aria-selected="false" data-view="fav">⭐ 관심 구장</button>
+    <button class="tab" role="tab" aria-selected="false" data-view="res">📅 예약 내역</button>
+  </nav>
+</header>
+
+<main class="wrap">
+  
+  <section id="view-list">
+    <div class="filters">
+      <div class="search">
+        <span aria-hidden="true">🔍</span>
+        <input id="q" type="search" placeholder="구장 이름·지역으로 찾기 (예: 양산, 한여울)" aria-label="구장 검색">
+      </div>
+      <div class="filterrow"><span class="lab">지역</span>
+        <div class="chips" id="chipsRegion" role="group" aria-label="지역 필터"></div>
+      </div>
+      <div class="filterrow"><span class="lab">예약</span>
+        <div class="chips" id="chipsType" role="group" aria-label="예약 방식 필터"></div>
+      </div>
+      <div class="filterrow"><span class="lab">타구민</span>
+        <div class="chips" id="chipsOut" role="group" aria-label="타구민 이용 필터"></div>
+      </div>
+    </div>
+
+    <p id="countLine">불러오는 중…</p>
+    <div id="cards"></div>
+
+    <details class="hero hero-d">
+      <summary>📖 왜 이 허브가 필요한가 · 3단계 계획</summary>
+      <div class="hero-in">
+
+      <h2>왜 이 허브가 필요한가</h2>
+      <p>구장마다 예약 창구가 제각각입니다. 어떤 곳은 지자체 홈페이지, 어떤 곳은 카카오 예약, 어떤 곳은 전화·현장 접수입니다. 그래서 원하는 날짜를 놓치고, 헛걸음합니다.</p>
+      <p>이 허브는 <b>예약 방식·오픈 시각·요금·휴장일·필수 조건</b>을 한 화면에 모으고, <b>오픈 D-Day와 준비 체크리스트</b>까지 챙깁니다.</p>
+      <ul class="road">
+        <li><span class="st">1단계</span><span><b>전국 통합 예약 허브</b> — 전국 70개 구장 정보·알림·공식 예약 연결 (지금 이 화면)</span></li>
+        <li><span class="st">2단계</span><span><b>민간·제휴 구장 직접 예약</b> — 허브 안에서 예약 완결 (현재 시제품으로 동작)</span></li>
+        <li><span class="st">3단계</span><span><b>지자체 API 연계</b> — 공공구장도 허브 안에서 실예약·결제</span></li>
+      </ul>
+      <p class="tiny" style="margin-top:10px">※ 공공구장은 아직 지자체 API가 열려 있지 않아, 실제 확정은 각 구장 공식 사이트·전화로 해야 합니다. 이 화면의 ‘바로 예약’은 제휴 모델을 보여 주는 시제품입니다.</p>
+      </div>
+    </details>
+
+    <details class="sources">
+      <summary>📚 정보 출처와 확인 기준 (2026.12.03 확인)</summary>
+      <ul id="sourceList"></ul>
+      <p class="tiny" style="margin-top:8px">요금·운영시간·휴장일은 운영기관 사정으로 바뀔 수 있습니다. 방문 전 공식 안내를 한 번 더 확인하세요.</p>
+    </details>
+    <footer>전국 파크골프 예약 허브 v1 · 시제품<br>확인 기준일 2026.12.03 · 공공구장 실제 예약은 공식 사이트에서</footer>
+  </section>
+
+  
+  <section id="view-fav" hidden>
+    <h2 class="sec-title">⭐ 내 관심 구장 <span class="n2" id="favCount">0</span></h2>
+    <p class="sec-sub">다음 예약 오픈일과 준비 체크리스트를 모아 봅니다. 체크 상태는 이 폰에 저장됩니다.</p>
+    <div id="favList"></div>
+  </section>
+
+  
+  <section id="view-res" hidden>
+    <h2 class="sec-title">📅 내 예약 내역 <span class="n2" id="resCount">0</span></h2>
+    <p class="sec-sub" id="resSub">이 브라우저에 저장된 시연 예약입니다. 실제 구장 예약이 아닙니다.</p>
+    <div id="resList"></div>
+  </section>
+</main>
+
+
+<div id="bkOverlay" class="overlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="bkTitle">
+    <div class="sheet-head">
+      <div>
+        <p class="k" id="bkKind">구장</p>
+        <h2 id="bkTitle">예약</h2>
+      </div>
+      <button id="bkClose" aria-label="예약 화면 닫기">✕</button>
+    </div>
+    <div class="sheet-body" id="bkBody"></div>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =========================================================
+   데이터 — 2026.12.03 확인(1차 23곳 + 2차 36곳 신규 수집). 확인되지 않은 값은 '전화 확인'으로 표기.
+   ========================================================= */
+const COURSES = [
+  {"id":"ydp","bookingType":"online","region":"서울","name":"영등포 양평누리 파크골프장","sub":"제1·2구장 36홀","kind":"공공","addr":"서울 영등포구 양평동 25-1 일원","badge":"월 20·25일 09:00","openText":"매월 20일 09:00 영등포구민팀 / 25일 09:00 타구민팀 (다음 달분)","openRule":{"kind":"monthly","days":[{"day":20,"time":"09:00","label":"영등포구민팀"},{"day":25,"time":"09:00","label":"타구민팀"}]},"fee":"무료 (구민·타구민 모두)","closed":"매월 1·3주 월요일 / 3.1~4.15 잔디 생육 휴장","closedRule":{"weekdays":[1],"weeks":[1,3],"range":{"from":"03-01","to":"04-15"}},"window":{"kind":"nextMonth"},"team":{"min":4,"max":4},"slots":[{"label":"1부 07:30~10:00","cap":16},{"label":"2부 10:00~12:30","cap":16},{"label":"3부 12:30~15:00","cap":16},{"label":"4부 15:00~17:30","cap":16}],"phone":"010-7389-2988","phoneNote":"양평누리체육공원 관리사무소","url":"https://parkgolf.y-sisul.or.kr/page/rent/s07.info.php","urlLabel":"영등포구 파크골프장 통합예약","out":"사전예약","cautions":["대표자 포함 4명 필수 — 동반자도 회원가입·거주지 확인을 마쳐야 합니다.","이용일 전날 개인별 QR코드가 카카오 알림톡으로 오고, 현장에서 제시합니다.","1인 주 최대 2회(동반 예약 포함), 당일 취소는 불가합니다."],"checklist":["동반자 3명 회원가입·거주지 확인","대표자 포함 4명 팀 구성","이용일 전날 QR코드 확인","운동화 착용(구두·등산화 금지)"],"source":"영등포구시설관리공단 파크골프장 통합 홈페이지"},
+  {"id":"worldcup","bookingType":"online","region":"서울","name":"서울 월드컵공원 파크골프장","sub":"제1·2구장 36홀","kind":"공공","addr":"서울 마포구 하늘공원로 100 (노을공원)","badge":"회차별 공지","openText":"회차별 공지 — 예: 12월 1~13일분은 11월 26일 17:00 오픈","openRule":{"kind":"notice","text":"회차별 공지"},"fee":"성인 18홀 2회 8,000원(1회 4,000원) / 65세↑ 50% / 장비 2,000원","closed":"매주 월요일 (공휴일이면 다음 날)","closedRule":{"weekdays":[1]},"window":{"kind":"days","n":14},"team":{"min":1,"max":4},"slots":[{"label":"1부 09:30~11:40","cap":80},{"label":"2부 12:20~14:30","cap":80},{"label":"3부 14:50~17:00","cap":80}],"phone":"02-300-5576","phoneNote":"서부공원여가센터 (제2구장 070-4418-3212)","url":"https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261108164908152268","urlLabel":"서울시 공공서비스예약(월드컵)","out":"사전예약","cautions":["서울시 공공서비스예약에서만 접수합니다(인터넷 선착순).","1인 최대 4매, 결제창이 뜬 뒤 5시간 안에 결제해야 합니다.","예약자 본인 신분증을 확인하며, 가족 등 타인 명의는 입장 불가입니다."],"checklist":["서울시 통합회원 가입·본인인증","구장(제1/제2) 선택","5시간 안에 카드·계좌이체 결제","신분증"],"source":"서울시 공공서비스예약·서부공원여가센터"},
+  {"id":"gangnam-cheon","bookingType":"online","region":"서울","name":"서울 강남 탄천 파크골프장","sub":"A·B·C 27홀","kind":"공공","addr":"서울 강남구 삼성동·대치동 일원 탄천변","badge":"18·22·24일 09:00","openText":"매월 18일 09:00 강남구민·성남시민 / 22일 09:00 강남 직장인·학생 / 24일 09:00 전체","openRule":{"kind":"monthly","days":[{"day":18,"time":"09:00","label":"강남구민·성남시민"},{"day":22,"time":"09:00","label":"강남 직장인·학생"},{"day":24,"time":"09:00","label":"전체 이용자"}]},"fee":"1인 4,000원 (1타임 4명 기준, 인원이 모자라도 4명분 부과)","closed":"운영기간·휴장일은 예약 화면 공지 확인 (동절기 운영 변동)","closedRule":{},"window":{"kind":"nextMonth"},"team":{"min":3,"max":4},"slots":[{"label":"오전 회차 (A·B·C 9홀)","cap":48},{"label":"오후 회차 (A·B·C 9홀)","cap":48}],"phone":"1544-3113","phoneNote":"강남구도시관리공단 대표","url":"https://life.gangnam.go.kr/fmcs/601","urlLabel":"강남구 통합예약 탄천파크골프장","out":"사전예약","cautions":["접수 차수가 3단계 — 구민·성남시민(18일) → 직장인·학생(22일) → 전체(24일) 09:00에 열립니다.","예약 화면의 인원 선택은 실제 입장 인원이 아니라 할인 적용 인원입니다. 1~2명만 골라 입장할 수 없습니다.","1타임 4명 기준 요금이라 3명이 쳐도 4명분(16,000원)이 부과됩니다."],"checklist":["강남구 통합예약 회원가입·본인인증","내 차수(구민/직장인/전체) 확인","시설·장소 둘 다 선택","4명분 요금 준비"],"source":"강남구 통합예약 사이트 탄천파크골프장 예약 화면"},
+  {"id":"gwangjin-jungnang","bookingType":"online","region":"서울","name":"서울 광진 중랑천 파크골프장","sub":"4부제 · 부당 12팀","kind":"공공","addr":"서울 광진구 자양동 중랑천 둔치","badge":"전월 15일 온라인","openText":"사용일 전월 15일 온라인 신청 (1일 1타임, 팀 3~4명, 부당 12팀)","openRule":{"kind":"monthly","days":[{"day":15,"time":"09:00","label":"전월 15일 온라인 접수"}]},"fee":"1팀 1부 8,000원 (3~4명 기준)","closed":"매주 월요일 / 추석 연휴 / 동절기 휴장 (시즌 3.17~11.30)","closedRule":{"weekdays":[1]},"window":{"kind":"nextMonth"},"team":{"min":3,"max":4},"slots":[{"label":"1부 07:30~09:50","cap":12},{"label":"2부 10:00~12:20","cap":12},{"label":"3부 12:30~14:50","cap":12},{"label":"4부 15:00~17:20","cap":12}],"phone":"02-458-9062","phoneNote":"광진구 중랑천파크골프장 담당","url":"https://booking.gwangjin.or.kr/fmcs/47","urlLabel":"광진구 통합예약 중랑천파크골프장","out":"사전예약","cautions":["2026년 운영 시즌은 3월 17일~11월 30일 — 동절기에는 예약 자체가 열리지 않습니다.","10~11월 시간표는 4부제(07:30/10:00/12:30/15:00)입니다. 예전 3부제 안내와 다릅니다.","월요일은 정기 휴관이라 예약 대상이 아닙니다."],"checklist":["광진구통합예약 회원가입","시설안내(fmcs/47)에서 중랑천 선택","4부 중 1타임 선택","3~4명 팀 구성"],"source":"광진구통합예약시스템 시설안내·운영내규"},
+  {"id":"seonam","bookingType":"online","region":"서울","name":"서울 서남센터 파크골프장","sub":"9홀 (예약은 18홀 기준)","kind":"공공","addr":"서울 강서구 양천로 201 (서남물재생센터공원)","badge":"이용일 10일 전 06:00","openText":"이용일 10일 전 06:00 ~ 전날 24:00 (당일 예약·당일 취소 불가)","openRule":{"kind":"rolling","text":"이용일 10일 전 06:00"},"fee":"3,000원 (18홀 기준) · 지역주민 60% · 65세↑·국가유공자·장애인·다둥이 50%","closed":"매주 월요일 / 동절기(1~3월) / 개장 4.1~12.31","closedRule":{"weekdays":[1],"range":{"from":"01-01","to":"03-31"}},"window":{"kind":"days","n":10},"team":{"min":3,"max":4},"slots":[{"label":"09:00~11:00 (40명)","cap":40},{"label":"11:00~13:00 (40명)","cap":40},{"label":"13:00~15:00 장애인 전용 (30명)","cap":30},{"label":"15:00~17:00 (40명)","cap":40}],"phone":"02-3660-2257","phoneNote":"서울물재생시설공단 (현장 02-3660-2254)","url":"https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S230131090246367142","urlLabel":"서울시 공공서비스예약(서남센터)","out":"사전예약","cautions":["실제 조성은 9홀이지만 예약 상품명은 「서남센터 파크골프장(18홀)」입니다.","13:00~15:00 회차는 장애인 전용 — 일반 예약이 열리지 않습니다.","34도 이상 폭염특보에는 이용이 제한됩니다."],"checklist":["서울시 통합회원 가입·휴대폰 인증","4개 회차 중 선택","감면 증빙 지참","운동화·모자"],"source":"서울시 공공서비스예약 서남센터 파크골프장"},
+  {"id":"jungnang-water","bookingType":"online","region":"서울","name":"서울 중랑물재생센터 파크골프장","sub":"9홀 · 추첨제","kind":"공공","addr":"서울 성동구 자동차시장3길 64 (용답동)","badge":"매월 15일 09:00 추첨접수","openText":"매월 15일 09:00 ~ 21일 19:00 온라인 추첨 접수 → 추첨 후 당첨 안내 (다음 달 이용분)","openRule":{"kind":"monthly","days":[{"day":15,"time":"09:00","label":"다음 달분 추첨 접수"}]},"fee":"무료","closed":"매주 월요일 / 설·추석 연휴 / 동절기(1~3월)","closedRule":{"weekdays":[1],"range":{"from":"01-01","to":"03-31"}},"window":{"kind":"nextMonth"},"team":{"min":3,"max":4},"slots":[{"label":"1회차 09:00~10:50","cap":72},{"label":"2회차 11:00~12:50","cap":72},{"label":"3회차 13:00~14:50","cap":72},{"label":"4회차 15:00~16:50","cap":72}],"phone":"02-2211-4699","phoneNote":"중랑물재생센터 현장 운영 사무실","url":"https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S260409140803438659","urlLabel":"서울시 공공서비스예약(중랑물재생센터)","out":"사전예약","cautions":["선착순이 아니라 추첨입니다 — 접수만으로 확정되지 않고 추첨 결과를 봐야 합니다.","수·금요일은 인접동(성동 용답·송정, 동대문 장안1동) 주민만, 목요일 3~4회차는 장애인 전용입니다.","당일 예약·당일 취소는 불가합니다."],"checklist":["서울시 통합회원 가입·본인인증","추첨 접수 기간 확인","3~4명 팀 구성","추첨 결과 확인"],"source":"서울시 공공서비스예약 중랑물재생센터 파크골프장"},
+  {"id":"dongjak","bookingType":"online","region":"서울","name":"서울 동작 파크골프장","sub":"9홀 · 4부제(하절기 6부제)","kind":"공공","addr":"서울 동작구 현충로 257 (동작동, 동작역 인근)","badge":"1주 전 월·화 09:00 구민 / 수 09:00 누구나","openText":"이용 1주 전 월~화 09:00 동작구민 3명 이상 팀 우선 → 수요일 09:00부터 누구나 예약","openRule":{"kind":"weekly","dow":1,"time":"09:00","label":"구민 우선 예약(수요일 전체 개방)"},"fee":"1인 4,000원 / 동작구민 2,000원 (현장 카드결제만)","closed":"매주 월요일 / 설·추석 연휴","closedRule":{"weekdays":[1]},"window":{"kind":"days","n":7},"team":{"min":3,"max":4},"slots":[{"label":"1부 09:00~10:50","cap":36},{"label":"2부 11:00~12:50","cap":36},{"label":"3부 14:00~15:50","cap":36},{"label":"4부 16:00~17:50","cap":36},{"label":"하절기 연장 07:00·18:00 회차","cap":36}],"phone":"070-7204-3972","phoneNote":"동작구시설관리공단 (현장 070-7204-3975)","url":"https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S260703133606327793","urlLabel":"서울시 공공서비스예약(동작)","out":"사전예약","cautions":["2명 이하로는 입장할 수 없습니다 — 3명 이상 팀만 접수됩니다.","결제는 현장에서 신분증 확인 후 카드로만 됩니다.","1일 1회·1주 2회까지 예약되고, 취소는 이용일 2일 전까지입니다."],"checklist":["서울시 공공서비스예약 회원가입","1주 전 접수일에 예약","3~4명 팀 구성","신분증·카드"],"source":"동작구시설관리공단 시설현황·서울시 공공서비스예약"},
+  {"id":"yangcheon-anyangcheon","bookingType":"online","region":"서울","name":"서울 양천 안양천 파크골프장","sub":"18홀(A·B·C) · 5부제","kind":"공공","addr":"서울 양천구 목동 411 (안양천체육생태공원, 신목동역 3번출구 인근)","badge":"이용일 14일 전 10:00","openText":"이용일 14일 전 10:00 ~ 3일 전 17:00 온라인 선착순 접수 (구민은 월·수·목·토, 일요일은 누구나)","openRule":{"kind":"rolling","text":"이용일 14일 전 10:00"},"fee":"무료","closed":"화·금요일 일반예약 불가 / 법정공휴일 / 호우주의보 시 통제","closedRule":{"weekdays":[2,5]},"window":{"kind":"days","n":14},"team":{"min":3,"max":4},"slots":[{"label":"1부 08:00~10:30(동절기)","cap":36},{"label":"2부 10:30~13:00","cap":36},{"label":"3부 13:00~15:30","cap":36},{"label":"4부 15:30~18:00","cap":36},{"label":"5부 18:00~20:30","cap":36}],"phone":"02-2620-3419","phoneNote":"양천구청 체육과","url":"https://www.yangcheon.go.kr/reservation/reservation/ex/reservationCal/View.do?riIdx=RI001678","urlLabel":"양천구 통합예약(안양천 파크골프장)","out":"사전예약","cautions":["월·수·목·토는 양천구민 3명 이상만, 일요일만 타지역 주민도 예약할 수 있습니다.","입장 시 신분증과 주민등록초본(3개월 이내)을 꼭 지참해야 합니다.","인기 회차(1·2·5부)는 주 2회까지만, 1일 2회 이상 이용은 제한됩니다."],"checklist":["양천구 홈페이지 회원가입","이용일 14일 전 10시 접속","3~4명 팀·동반자 이름 정확히","신분증·주민등록초본"],"source":"양천구 통합예약 안양천 파크골프장 예약화면"},
+  {"id":"jungnang-gu","bookingType":"online","region":"서울","name":"서울 중랑구립 파크골프장","sub":"9홀 · 5부제","kind":"공공","addr":"서울 중랑구 묵동 361-5 (중랑천 월릉교~이화교 사이)","badge":"이용 2주 전 (월→일 순차)","openText":"이용 2주 전부터 온라인 예약 — 1순위 월(구민 3명↑)·2순위 화(구민 2명↑)·3순위 수~일 누구나","openRule":{"kind":"weekly","dow":1,"time":"09:00","label":"2주 후 주간 예약 오픈"},"fee":"팀당 20,000원 / 중랑구민 3명 이상 10,000원 (온라인 결제만)","closed":"매주 월요일 / 신정·설·추석 당일 / 공단 창립기념일(12월 1일)","closedRule":{"weekdays":[1]},"window":{"kind":"days","n":14},"team":{"min":3,"max":4},"slots":[{"label":"1부 06:00~08:50","cap":9},{"label":"2부 09:00~11:50","cap":9},{"label":"3부 12:00~14:50","cap":9},{"label":"4부 15:00~17:50","cap":9},{"label":"5부 18:00~20:50","cap":9}],"phone":"02-949-6464","phoneNote":"중랑구시설관리공단 파크골프장","url":"https://parkgolf.jungnangimc.or.kr/page/rent/s01.od.list.php","urlLabel":"중랑구립파크골프장 대관신청","out":"사전예약","cautions":["현장 결제가 안 됩니다 — 예약과 동시에 온라인 카드결제를 마쳐야 합니다.","1일 1회(3시간)·1주 2회(6시간)까지만 예약됩니다.","취소는 이용일 3일 전부터 수수료(5~10%)가 공제됩니다."],"checklist":["중랑구시설관리공단 회원가입","2주 전 접수일에 예약","3~4명 팀원 정보 입력","온라인 카드결제"],"source":"중랑구립파크골프장 이용안내·대관신청"},
+  {"id":"nowon-jungnang1","bookingType":"online","region":"서울","name":"서울 노원 중랑천 제1파크골프장","sub":"9홀 · 무료","kind":"공공","addr":"서울 노원구 월계동 230-10 (중랑천 한내교 아래)","badge":"이용월 2주 전 월~금","openText":"이용하려는 달의 2주 전 월~금 온라인접수 — 구민팀 먼저, 타지역 포함팀은 마지막 2일","openRule":{"kind":"monthly","days":[{"day":16,"time":"09:00","label":"다음 달분 접수(월별 공고)"}]},"fee":"무료","closed":"매주 월요일 / 강설·기상특보·하천통제 시","closedRule":{"weekdays":[1]},"window":{"kind":"nextMonth"},"team":{"min":3,"max":4},"slots":[{"label":"수·금 09:00~12:00 (일반)","cap":60},{"label":"화 14:00~17:00 (등록장애인)","cap":60}],"phone":"02-2116-0825","phoneNote":"노원구청 체육도시과","url":"https://www.nowon.kr/www/mlrd/onlineRcept/BD_selectOnlineRceptList.do?q_currPage=1&q_searchTy=1001&q_searchVal=%ED%8C%8C%ED%81%AC%EA%B3%A8%ED%94%84%EC%9E%A5","urlLabel":"노원구청 온라인접수(파크골프장)","out":"사전예약","cautions":["제1·2구장을 합쳐 한 팀당 주 1회만 이용할 수 있습니다.","예약자 본인이 참석해야 하며, 불참하면 팀 전체가 입장할 수 없습니다.","협회·장애인클럽 회원은 이 일반 예약 대상이 아닙니다."],"checklist":["노원구청 회원가입","해당 월 접수 공고 확인","3~4명 팀·동반자 4개 정보 입력","전원 신분증"],"source":"노원구청 온라인접수 중랑천 파크골프장 공고"},
+  {"id":"dongdaemun-jangan1","bookingType":"online","region":"서울","name":"서울 동대문 장안1수변공원 파크골프장","sub":"18홀 · 4부제","kind":"공공","addr":"서울 동대문구 장안동 204 (중랑천 군자교 상류)","badge":"전월 25일 구민 / 26일 일반","openText":"다음 달분을 전월 25일 구민 우선, 26일부터 관외 포함 일반 예약 (월별 공고로 시각 변동)","openRule":{"kind":"monthly","days":[{"day":25,"time":"09:00","label":"동대문구민 우선"},{"day":26,"time":"09:00","label":"일반·관외"}]},"fee":"팀당 8,000원 (4인 기준)","closed":"매주 월요일 / 12월~3월 휴장 / 신정·설·추석 연휴","closedRule":{"weekdays":[1],"range":{"from":"12-01","to":"03-31"}},"window":{"kind":"nextMonth"},"team":{"min":3,"max":4},"slots":[{"label":"1부","cap":18},{"label":"2부","cap":18},{"label":"3부","cap":18},{"label":"4부","cap":18}],"phone":"02-2247-9611","phoneNote":"동대문구시설관리공단 (~9614)","url":"https://www.dfmc.kr:8443/course/sports/fmcs/1","urlLabel":"동대문구시설관리공단 통합예약","out":"사전예약","cautions":["2026년 5월부터 18홀 예약제로 운영합니다(예전 9홀 무료 자율이용과 다름).","예약 후 1시간 안에 결제하지 않으면 자동 취소됩니다.","12월~3월은 동절기 휴장이라 예약 자체가 열리지 않습니다."],"checklist":["동대문구시설관리공단 회원가입","중랑천체육시설 대관예약 선택","전월 25·26일 접수","1시간 내 카드결제"],"source":"동대문구시설관리공단 중랑천체육시설 예약안내·서울시 생활체육포털"},
+  {"id":"gwanak","bookingType":"online","region":"서울","name":"서울 관악 파크골프장","sub":"9홀 · 산지형","kind":"공공","addr":"서울 관악구 신림동 산 108-10 (난곡지구)","badge":"상시 온라인·전화·현장","openText":"온라인 예약·전화·현장 선착순 병행 (2026년 4월 2일부터 전면 무료)","openRule":{"kind":"always","text":"상시(온라인·전화·현장)"},"fee":"무료 (2026년 4월부터)","closed":"매주 월요일 / 동절기 휴장(공지 확인)","closedRule":{"weekdays":[1]},"window":{"kind":"days","n":14},"team":{"min":1,"max":4},"slots":[{"label":"09:00~18:00 (2시간 단위)","cap":40}],"phone":"02-2015-2759","phoneNote":"관악구시설관리공단","url":"https://www.gwanak.go.kr/site/edu/09/10904000000002025070908.jsp","urlLabel":"관악구 통합예약 체육시설 안내","out":"사전예약","cautions":["예약은 관악구시설관리공단 온라인 예약시스템(booking.gwanakgongdan.or.kr)에서 합니다.","시범운영 때 받던 팀당 13,200원이 폐지되어 지금은 무료입니다.","산지형 코스라 동절기에는 휴장 여부를 먼저 확인하세요."],"checklist":["관악구시설관리공단 회원가입","온라인 예약 또는 전화","팀 인원 확인","운동화"],"source":"관악구 통합예약 체육시설 안내·관악구 보도자료"},
+  {"id":"pocheon","bookingType":"online","region":"경기·인천","name":"포천 한여울 파크골프장","sub":"A~D 36홀","kind":"공공","addr":"경기 포천시 창수면 운산리 140","badge":"매주 금 10:00","openText":"매주 금요일 10:00 — 1주일 단위 선착순(포천시청 카카오 예약)","openRule":{"kind":"weekly","dow":5,"time":"10:00","label":"관외 주간 예약 오픈"},"fee":"포천시민 3,000원 / 관외 20,000원 (1만원 포천사랑상품권 환급)","closed":"매주 월요일","closedRule":{"weekdays":[1]},"window":{"kind":"days","n":12},"team":{"min":3,"max":4},"slots":[{"label":"오전 08:00~12:00","cap":80},{"label":"오후 13:00~17:00","cap":80}],"phone":"031-536-2727","phoneNote":"한여울파크골프장 (평일·주말 08:00~17:00)","url":"https://booking.kakao.com/detail/ticketStore/287280","urlLabel":"포천시청 카카오 예약","out":"사전예약","cautions":["관외는 카카오 사전예약 필수 — 전화·현장 접수는 받지 않습니다.","현장 결제는 카드만 됩니다(현금 불가). 3~4인 팀으로 입장하세요.","2027년 요금 인상·통합예약 도입이 검토 중이라 바뀔 수 있습니다."],"checklist":["카카오 계정·예약 내역 확인","3~4인 팀 구성","현장 카드 결제 수단","신분증(시민·감면 확인)"],"source":"포천시청 카카오 예약상품·시설 안내"},
+  {"id":"goyang","bookingType":"online","region":"경기·인천","name":"고양 성저 파크골프장","sub":"18홀","kind":"공공","addr":"경기 고양시 일산서구 대화동 2325","badge":"월 15·20일 14:00","openText":"매월 15일 14:00 고양시민 / 20일 14:00 관외 (다음 달분)","openRule":{"kind":"monthly","days":[{"day":15,"time":"14:00","label":"고양시민"},{"day":20,"time":"14:00","label":"관외"}]},"fee":"시민 3,300원 / 관외 4,950원 (2시간, 65세↑ 50%)","closed":"매주 화요일","closedRule":{"weekdays":[2]},"window":{"kind":"nextMonth"},"team":{"min":3,"max":4},"slots":[{"label":"10:00~12:00","cap":24},{"label":"12:30~14:30","cap":24},{"label":"15:00~17:00","cap":24}],"phone":"031-929-4800","phoneNote":"고양도시관리공사 (성저 031-919-8408)","url":"https://yeyak.gys.or.kr/fmcs/102","urlLabel":"고양도시관리공사 통합예약","out":"사전예약","cautions":["시민과 관외의 접수 시작일이 다릅니다(15일·20일 14:00).","1팀 3~4명, 하루 1회만 이용할 수 있습니다.","현장 결제는 카드만 되고, 감면은 증빙을 지참해야 합니다."],"checklist":["통합예약 회원가입·거주지 인증","3~4인 팀 구성","결제 전 감면 선택","신분증"],"source":"고양도시관리공사 통합예약·성저 안내"},
+  {"id":"yeoju-ohak","bookingType":"online","region":"경기·인천","name":"여주 오학 파크골프장","sub":"공공구장","kind":"공공","addr":"경기 여주시 오학동 일원","badge":"관외 이용일 7일 전","openText":"관내는 현장 선착순 / 관외는 이용 7일 전부터 홈페이지 예약 (단체 예약 불가)","openRule":{"kind":"rolling","text":"관외 이용일 7일 전부터"},"fee":"관내 2,000원 / 관외 10,000원 (65세↑ 관내 1,000·관외 8,000)","closed":"휴장일은 예약 화면·공지 확인","closedRule":{},"window":{"kind":"days","n":7},"team":{"min":1,"max":4},"slots":[{"label":"예약 시간 선택","cap":40}],"phone":"031-880-4027","phoneNote":"여주도시공사 파크골프 담당","url":"https://yeojuuc.or.kr/reservation/yjpg","urlLabel":"여주도시공사 파크골프 예약","out":"사전예약","cautions":["여주시민은 예약 없이 현장 접수·결제, 다른 지역은 홈페이지 예약이 필수입니다.","관외 요금이 관내의 5배(10,000원)입니다. 65세 이상은 관외 8,000원입니다.","단체 예약은 받지 않습니다."],"checklist":["여주도시공사 회원가입","관외 여부 확인","방문 구장·잔여 시간 선택","신분증(감면)"],"source":"여주도시공사 파크골프장 예약·요금 안내"},
+  {"id":"incheon-songdo","bookingType":"online","region":"경기·인천","name":"인천 송도 파크골프장","sub":"A·B 2코스 · 1부만 온라인","kind":"공공","addr":"인천 연수구 송도동 1 (달빛공원 내)","badge":"매주 월 14:00","openText":"매주 월요일 14:00 ~ 이용 전날 — 1부만 인터넷 예약(인천시민), 2~5부는 당일 현장접수","openRule":{"kind":"weekly","dow":1,"time":"14:00","label":"다음 주 1부 온라인 예약"},"fee":"2,200원 (2시간) · 감면 1,100원 · 채 대여 1,100원","closed":"매주 월요일 / 동절기(1월초~3월말) / 설·추석","closedRule":{"weekdays":[1]},"window":{"kind":"days","n":7},"team":{"min":1,"max":4},"slots":[{"label":"1부 (온라인 예약)","cap":40},{"label":"2~5부 (현장 접수)","cap":60}],"phone":"032-456-2867","phoneNote":"송도공원사업단","url":"https://reserve.insiseol.or.kr/","urlLabel":"인천시설공단 통합예약(파크골프)","out":"사전예약","cautions":["온라인 예약은 인천시민만 됩니다. 다른 지역은 현장 접수(2~5부)로만 가능합니다.","온라인 예약분도 결제는 현장 카드로 하고, 동반자는 신분증으로 시민 확인을 받습니다.","예약은 매주 월요일 14시에 다음 주(화~일)분이 열립니다."],"checklist":["인천시설공단 회원가입·시민 인증","대관신청 → 파크골프장 → 송도","1부 시간 선택","신분증·카드"],"source":"인천시설공단 통합예약·송도 파크골프장 안내"},
+  {"id":"incheon-cheongna","bookingType":"online","region":"경기·인천","name":"인천 청라 파크골프장","sub":"공촌유수지 체육시설 · 5부제","kind":"공공","addr":"인천 서구 공촌동 공촌유수지체육시설","badge":"매주 월 14:00","openText":"매주 월요일 14:00 — 이번 주(화~일)분 온라인 50% (인천시민), 1차는 온라인 100%","openRule":{"kind":"weekly","dow":1,"time":"14:00","label":"이번 주분 온라인 예약"},"fee":"2,200원 (2시간) · 감면 1,100원 · 채 대여 1,100원","closed":"매주 월요일 / 4.1~5.12 잔디 식재 휴장 / 신정·설·추석","closedRule":{"weekdays":[1]},"window":{"kind":"days","n":7},"team":{"min":1,"max":4},"slots":[{"label":"1차 08:00~10:00","cap":50},{"label":"2차 10:20~12:20","cap":50},{"label":"3차 12:40~14:40","cap":50},{"label":"4차 15:00~17:00","cap":50},{"label":"5차 17:00~19:00 (하절기)","cap":50}],"phone":"032-473-8307","phoneNote":"공촌유수지체육시설 (02-456-2717)","url":"https://reserve.insiseol.or.kr/","urlLabel":"인천시설공단 통합예약(파크골프)","out":"사전예약","cautions":["온라인은 정원의 50%만 열고 나머지는 현장 선착순(이용 1시간 전 발권)입니다.","1인당 주 2회까지, 온라인 접수 후 10시간 안에 결제하지 않으면 자동 취소됩니다.","4월 1일~5월 12일은 잔디 식재로 휴장합니다."],"checklist":["인천시설공단 회원가입·시민 인증","대관신청 → 공촌유수지","회차 선택","10시간 내 결제"],"source":"인천시설공단 공촌유수지 체육시설 이용안내"},
+  {"id":"incheon-asiad","bookingType":"online","region":"경기·인천","name":"인천 아시아드 파크골프장","sub":"아시아드주경기장 부지","kind":"공공","addr":"인천 서구 봉수대로 806 (아시아드주경기장)","badge":"매주 월 14:00","openText":"매주 월요일 14:00 — 다음 주분 오픈 (인천시민, 주 2회·일 1회·동반 1인)","openRule":{"kind":"weekly","dow":1,"time":"14:00","label":"다음 주분 온라인 오픈"},"fee":"요금은 예약 화면·현장에서 확인 (전화 확인)","closed":"매주 월요일 / 동절기 운영 변동은 공지 확인","closedRule":{"weekdays":[1]},"window":{"kind":"days","n":7},"team":{"min":1,"max":2},"slots":[{"label":"오전·오후 회차 (예약 화면 기준)","cap":40}],"phone":"032-456-2132","phoneNote":"아시아드파크골프장 (08:00~17:00, 2133)","url":"https://reserve.insiseol.or.kr/","urlLabel":"인천시설공단 통합예약(파크골프)","out":"사전예약","cautions":["온라인 예약은 인천시민만, 주 2회·하루 1회·동반 1인까지 가능합니다.","예약 취소는 이용 전날까지 — 당일 취소는 안 됩니다.","매크로·부정 예약이 적발되면 최대 1년 예약이 제한됩니다."],"checklist":["인천시설공단 회원가입·시민 인증","파크골프 → 아시아드 선택","날짜 선택","동반자 1인까지 등록"],"source":"인천시설공단 FAQ·아시아드 파크골프장 안내"},
+  {"id":"yongin-giheung","bookingType":"online","region":"경기·인천","name":"용인 기흥호수공원 파크골프장","sub":"14홀 · 관외는 인터넷 예약","kind":"공공","addr":"경기 용인시 기흥구 하갈동 434-4 일원 (기흥호수공원)","badge":"매월 18일 09:00 (관외)","openText":"용인시민은 현장 선착순 / 다른 지역은 매월 18일 09:00부터 통합예약 인터넷 선착순","openRule":{"kind":"monthly","days":[{"day":18,"time":"09:00","label":"관외 다음 달분"}]},"fee":"무료","closed":"매주 화요일 / 3~4월 잔디 생육 / 설·추석 연휴","closedRule":{"weekdays":[2],"range":{"from":"03-01","to":"04-30"}},"window":{"kind":"nextMonth"},"team":{"min":1,"max":4},"slots":[{"label":"06:00~18:00 (1일 1회)","cap":60}],"phone":"031-6193-6047","phoneNote":"기흥호수공원 파크골프장 (용인시 콜센터 1577-1122)","url":"https://publicsports.yongin.go.kr/publicsports/sports/selectFcltyRceptResveListU.do?checkSearchMonthNow=false&key=4270&pageIndex=1&pageUnit=8&searchFcltyId=461","urlLabel":"용인특례시 공공체육시설 통합예약","out":"사전예약","cautions":["관외 예약은 시설당 월 3회까지만 됩니다.","입장 시 신분증과 주민등록등본(3개월 이내)을 확인합니다.","화요일 휴장, 3~4월은 잔디 생육으로 문을 닫습니다."],"checklist":["용인 통합예약 회원가입","매월 18일 09시 접속","신분증·주민등록등본","개인 채·공"],"source":"용인특례시 공공체육시설 통합예약·기흥호수공원 안내"},
+  {"id":"hwaseong-dongtan2","bookingType":"phone","region":"경기·인천","name":"화성 동탄2 수질복원센터 파크골프장","sub":"18홀 · 전화 예약","kind":"공공","addr":"경기 화성시 방교동 795 (동탄2 수질복원센터 상부공원)","badge":"전화 031-378-0194","openText":"화성도시공사 예약번호로 전화 예약 (인터넷 예약 창구 없음)","openRule":{"kind":"always","text":"전화 예약(031-378-0194)"},"fee":"평일 3,000원·공휴일 4,000원 안내 (요금표 원문 미확인 — 전화 확인)","closed":"매주 월요일 / 설·추석","closedRule":{"weekdays":[1]},"window":{"kind":"days","n":7},"team":{"min":1,"max":4},"slots":[{"label":"06:00~20:00 (11~2월 08:00~18:00)","cap":60}],"phone":"031-378-0194","phoneNote":"화성도시공사 예약 (사무실 031-378-1294)","url":"","urlLabel":"","out":"전화 확인","cautions":["화성시 통합예약에는 이 구장이 없습니다 — 전화로만 잡힙니다.","화성시민이 아니어도 이용 가능하다는 안내는 없어 예약 시 확인이 필요합니다.","요금·운영시간은 공사 요금표 원문이 확인되지 않아 전화 확인이 안전합니다."],"checklist":["031-378-0194 전화 예약","날짜·회차·인원 통보","감면 증빙(65세↑·장애인)","현장 카드결제"],"source":"화성도시공사 체육시설 안내(예약번호)·화성시 조례"},
+  {"id":"gimpo-solteo","bookingType":"online","region":"경기·인천","name":"김포 솔터 파크골프장","sub":"18홀(평지 9+산악 9) · 7부제","kind":"공공","addr":"경기 김포시 마산동 642-13·장기동 1888-12 일원","badge":"상시 온라인 70%","openText":"김포도시공사 통합예약에서 상시 접수 (온라인 70% + 현장 30%), 4인 1조","openRule":{"kind":"always","text":"상시 온라인(70%)·현장(30%)"},"fee":"관내 3,000원 / 관외 4,500원 (관내의 50% 가산) · 장비 대여 1,000원 · 월회원 45,000원","closed":"매월 셋째 월요일 / 우천·폭설 시","closedRule":{"monthDays":[],"lastDay":false,"weekdays":[1]},"window":{"kind":"days","n":14},"team":{"min":1,"max":4},"slots":[{"label":"1부 06:00~08:00","cap":72},{"label":"2부 08:00~10:00","cap":72},{"label":"3부 10:00~12:00","cap":72},{"label":"4부 12:00~14:00","cap":72},{"label":"5부 14:00~16:00","cap":72},{"label":"6부 16:00~18:00","cap":72},{"label":"7부 20:00~22:00","cap":72}],"phone":"031-989-7697","phoneNote":"솔터파크골프장 관리사무소","url":"https://yeyak.guc.or.kr/fmcs/11","urlLabel":"김포도시공사 통합예약(솔터)","out":"사전예약","cautions":["2026년 9월 14일 개장한 김포시 첫 18홀 정규 구장입니다(야간 조명 운영).","정원 72명에 대기 8명까지 받고, 4인 1조로 입장합니다.","공휴일은 09:00~18:00으로 운영시간이 짧아집니다."],"checklist":["김포도시공사 회원가입","4인 1조 구성","온라인 결제(현장 30%는 현장 접수)","야간 이용 시 조명 코스 확인"],"source":"김포시 카드뉴스·김포신문 개장 보도·김포도시공사 통합예약"},
+  {"id":"hanam-dangjeong","bookingType":"online","region":"경기·인천","name":"하남 당정근린공원 파크골프장","sub":"18홀 · 2026년 개장","kind":"공공","addr":"경기 하남시 미사동 39 일원 (당정근린공원)","badge":"매월 둘째 주 화 10:00","openText":"매월 둘째 주 화요일 10:00부터 다음 달 이용분 온라인 대관 (하남시민 우선예약)","openRule":{"kind":"monthly","days":[{"day":8,"time":"10:00","label":"다음 달분(둘째 주 화요일)"}]},"fee":"2026년 12월 31일까지 무료 시범운영 · 이후 팀당 13,200원(2시간) 예정","closed":"매주 월요일 / 국가·도·시 대회·행사일","closedRule":{"weekdays":[1]},"window":{"kind":"nextMonth"},"team":{"min":1,"max":4},"slots":[{"label":"2시간 단위 · 시작홀 A1·A3·A5·A7·A9","cap":36},{"label":"2시간 단위 · 시작홀 B2·B4·B6·B8","cap":32}],"phone":"031-730-4803","phoneNote":"하남도시공사 (~4804)","url":"https://www.huic.co.kr/www/selectBbsNttView.do?bbsNo=40&key=104&nttNo=11543&pageIndex=1","urlLabel":"하남도시공사 체육시설 공지(당정 예약안내)","out":"사전예약","cautions":["2026년 10월 개장한 하남시 첫 공공구장 — 12월 31일까지 무료 시범운영입니다.","무료여도 결제 단계까지 마쳐야 예약이 확정됩니다.","관외 법인·단체·개인은 사용료를 50% 이상 더 받습니다."],"checklist":["하남시 체육시설 통합회원 가입","비대면 자격확인(하남시민)","시작홀·시간 선택","결제 단계 완료"],"source":"하남시 민원 답변(2026-11-13)·하남도시공사 공지"},
+  {"id":"paju-simhaksan","bookingType":"phone","region":"경기·인천","name":"파주 심학산 파크골프장","sub":"18홀 · 관외 전화예약","kind":"공공","addr":"경기 파주시 양지안길 1 (동패동 2112)","badge":"관외 031-941-6010","openText":"파주시민은 현장 선착순(회차 120명) / 관외는 031-941-6010 전화예약(회차 24명)","openRule":{"kind":"always","text":"관외 전화예약(운영일 09:00 이후)"},"fee":"9홀 1회 평일 3,000원·토·공휴일 4,000원 (관외 4,500/6,000원) · 장비 1,000원","closed":"12~3월 동절기 휴관 원칙 / 정기휴관은 관리사무실 확인","closedRule":{"range":{"from":"12-01","to":"03-31"}},"window":{"kind":"days","n":7},"team":{"min":1,"max":4},"slots":[{"label":"회차별 운영 09:00~17:00","cap":144}],"phone":"031-941-6010","phoneNote":"관외 예약 (관리사무실 031-949-3215)","url":"https://www.paju.go.kr/user/facilityReserve/BD_selectSportsFacilityList.do?q_ctgCd=1007","urlLabel":"파주시 공공체육시설 현황","out":"전화 확인","cautions":["관외는 전화예약이 필수이고, 예약 없이 가면 입장이 거절될 수 있습니다.","12월~3월은 동절기 휴관이 원칙이라 겨울 방문 전 확인이 필요합니다.","온라인 예약 창구는 운영하지 않습니다."],"checklist":["031-941-6010 전화예약","방문 날짜·인원 통보","신분증(감면)","개인 장비"],"source":"파주시 공공체육시설 현황·2026년 파크골프장 운영안내"},
+  {"id":"paju-unjeong","bookingType":"phone","region":"경기·인천","name":"파주 운정 파크골프장","sub":"9홀 · 관외 전화예약","kind":"공공","addr":"경기 파주시 소리천로 91 (와동동, 운정호수공원)","badge":"관외 031-948-8388","openText":"파주시민 현장 선착순(회차 60명) / 관외는 031-948-8388 전화예약(회차 12명), 2026년 5월 1일부터 시행","openRule":{"kind":"always","text":"관외 전화예약"},"fee":"평일 관내 3,000원·관외 4,500원 / 토·공휴일 관내 4,000원·관외 6,000원 · 월회원 45,000원","closed":"매월 둘째 주 월요일 / 12~3월 동절기 휴장(변동 가능)","closedRule":{"weekdays":[1],"weeks":[2]},"window":{"kind":"days","n":7},"team":{"min":1,"max":4},"slots":[{"label":"회차별 09:00~17:00","cap":72}],"phone":"031-948-8388","phoneNote":"관외 예약 (관리사무실 031-949-3214)","url":"https://www.paju.go.kr/user/facilityReserve/BD_selectSportsFacilityList.do?q_ctgCd=1007","urlLabel":"파주시 공공체육시설 현황","out":"전화 확인","cautions":["관외 배정이 회차당 12명뿐이라 주말은 일찍 마감됩니다.","전화 연결만으로는 예약이 끝나지 않으니 접수·회차 확정을 확인하세요.","파주시민도 정원이 차면 입장이 제한될 수 있습니다."],"checklist":["031-948-8388 전화예약","희망 회차 확인","신분증","현장 결제"],"source":"파주시 공공체육시설 현황·운정 파크골프장 안내"},
+  {"id":"icheon-bukbu","bookingType":"online","region":"경기·인천","name":"이천 북부체육공원 파크골프장","sub":"9홀 · 온라인 50%","kind":"공공","addr":"경기 이천시 백사면 모전리 4-22 (북부체육공원)","badge":"매월 1~5일 시민 우선","openText":"매월 1~5일 이천시민 온라인 우선예약 → 6일 이후 관외 잔여분 온라인 예약 (현장 50% 병행)","openRule":{"kind":"monthly","days":[{"day":1,"time":"09:00","label":"시민 우선"},{"day":6,"time":"09:00","label":"관외 잔여분"}]},"fee":"무료 (시민·관외 모두)","closed":"매주 월요일 / 악천후·시설 사정","closedRule":{"weekdays":[1]},"window":{"kind":"nextMonth"},"team":{"min":1,"max":4},"slots":[{"label":"09:00~19:00 (회차 운영)","cap":40}],"phone":"031-631-2149","phoneNote":"이천시시설관리공단 체육시설","url":"https://www.2000fmc.or.kr/reservation3/sports/","urlLabel":"이천시시설관리공단 체육시설 예약","out":"사전예약","cautions":["2026년 6월 16일 개장한 9홀 신설 구장입니다.","온라인 50%·현장 50%로 나눠 받습니다.","관외는 시민 우선 접수(1~5일) 뒤 잔여분만 가능합니다."],"checklist":["이천시시설관리공단 회원가입","월초 접수일 확인","신분증(시민·감면)","개인 장비"],"source":"이천시시설관리공단 체육시설 예약·연합뉴스 개장 보도"},
+  {"id":"siheung-huimang","bookingType":"online","region":"경기·인천","name":"시흥 희망공원 파크골프장","sub":"18홀 · 4부제","kind":"공공","addr":"경기 시흥시 정왕동 1358 (희망공원)","badge":"통합예약 회원 접수","openText":"시흥도시공사 통합예약(sportsapp.shsi.or.kr) 회원만 접수 — 회차별 선착순 80명","openRule":{"kind":"always","text":"통합예약 회원 접수(회차별 선착순)"},"fee":"관내 성인 평일 3,000원·주말 4,000원 / 관외 평일 4,500원·주말 6,000원","closed":"매주 월요일","closedRule":{"weekdays":[1]},"window":{"kind":"days","n":7},"team":{"min":3,"max":4},"slots":[{"label":"1부 08:00~11:00","cap":80},{"label":"2부 11:30~14:30","cap":80},{"label":"3부 15:00~18:00","cap":80},{"label":"4부 18:30~21:30(평일)","cap":80}],"phone":"031-8084-0145","phoneNote":"희망공원파크골프장 (~0146)","url":"https://sportsapp.shsi.or.kr/","urlLabel":"시흥도시공사 통합예약","out":"사전예약","cautions":["시 공지(2026-08-26)는 사전예약 미진행, 공단 안내는 통합예약 회원 접수로 서로 다릅니다 — 방문 전 확인.","장비 대여·판매를 하지 않아 채·공을 개인 지참해야 합니다.","3~4명 한 조로 입장해야 합니다."],"checklist":["시흥도시공사 통합예약 회원가입","회차 선택","개인 채·공","신분증(감면)"],"source":"시흥도시공사 희망공원 파크골프장 안내·시흥시 통합예약 공지"},
+  {"id":"incheon-yeongjong","bookingType":"online","region":"경기·인천","name":"인천 영종 미단시티 파크골프장","sub":"18홀 · 1부 전면 온라인","kind":"공공","addr":"인천 중구 운북동 일원 미단시티체육공원 (영종국제도시)","badge":"매주 월 14:00","openText":"매주 월요일 14:00 — 해당 주(화~일) 이용분 예약 (1부 100% 온라인, 2~5부 온라인 50%+현장 50%)","openRule":{"kind":"weekly","dow":1,"time":"14:00","label":"해당 주 이용분"},"fee":"1회 2시간 2,000원 (65세↑·장애인·국가유공자 50%) · 현장 카드결제","closed":"매주 월요일·공휴일 / 3~4월 잔디 생육 / 강우·강설","closedRule":{"weekdays":[1],"range":{"from":"03-01","to":"04-30"}},"window":{"kind":"days","n":7},"team":{"min":1,"max":2},"slots":[{"label":"1부 08:00~10:00","cap":88},{"label":"2부 10:20~12:20","cap":88},{"label":"3부 12:40~14:40","cap":88},{"label":"4부 15:00~17:00","cap":88},{"label":"5부 17:00~19:00(하절기)","cap":88}],"phone":"032-850-1468","phoneNote":"영종국민체육센터 (~1469)","url":"https://www.yjsports.or.kr/www/144","urlLabel":"영종국민체육센터 파크골프장","out":"사전예약","cautions":["온라인 예약은 영종구민만, 동반 1인도 구민이어야 합니다.","1인 1일 1회만 예약됩니다.","회차 시작 30분이 지나면 신규 입장이 안 됩니다."],"checklist":["영종국민체육센터 회원가입","관내 거주자 인증","월요일 14시 예약","신분증·카드"],"source":"영종국민체육센터 파크골프장 이용안내·인천 중구 보도"},
+  {"id":"incheon-gyeyang","bookingType":"online","region":"경기·인천","name":"인천 계양경기장 파크골프장","sub":"시범운영 · 통합예약","kind":"공공","addr":"인천 계양구 계양경기장 일원","badge":"통합예약(시범운영)","openText":"인천시설공단 통합예약에서 온라인 접수 (2026년 7월 31일 시범운영 공지)","openRule":{"kind":"always","text":"통합예약 온라인 접수"},"fee":"요금은 예약 화면·현장 확인 (인천시설공단 고시 적용)","closed":"휴장일·회차는 통합예약 공지 확인","closedRule":{},"window":{"kind":"days","n":7},"team":{"min":1,"max":4},"slots":[{"label":"회차별 운영(예약 화면 기준)","cap":40}],"phone":"032-456-2260","phoneNote":"계양경기장 대관 (공단 1577-0220)","url":"https://reserve.insiseol.or.kr/","urlLabel":"인천시설공단 통합예약(계양)","out":"사전예약","cautions":["2026년 7월 말부터 시범운영 중이라 회차·요금이 수시로 바뀝니다.","예약은 통합예약 → 계양경기장 대관신청에서 합니다.","방문 전 공지에서 운영 여부를 확인하세요."],"checklist":["인천시설공단 회원가입","계양경기장 선택","회차·요금 확인","신분증"],"source":"인천시설공단 새소식(계양경기장 파크골프장 시범운영)"},
+  {"id":"hwacheon","bookingType":"online","region":"강원","name":"화천 산천어 파크골프장","sub":"1·2구장 36홀","kind":"공공","addr":"강원 화천군 하남면 춘화로 3061-17","badge":"전날까지","openText":"온라인 예약은 이용일 하루 전까지 (구장별 1일 200명)","openRule":{"kind":"rolling","text":"이용일 하루 전까지"},"fee":"일반 15,000원 (화천사랑상품권 10,000원 환급) / 65세↑ 14,000원","closed":"정기 휴장 없음 (4월경 잔디 휴장 예정)","closedRule":{},"window":{"kind":"days","n":30},"team":{"min":1,"max":4},"slots":[{"label":"오전 06:00~12:00","cap":66},{"label":"오후 12:00~18:00","cap":66},{"label":"야간 18:00~21:00 (1구장)","cap":30}],"phone":"033-441-0797","phoneNote":"산천어 1구장 (2구장 070-8672-0796)","url":"https://hspg.ihc.go.kr","urlLabel":"화천군 파크골프장 예약","out":"사전예약","cautions":["관외는 사전예약 후 현장 매표소에서 발권·결제합니다.","화천 숙박 영수증을 내면 2명까지 무료, 3만원 초과 시 1명씩 추가됩니다.","우천 등으로 이용이 어려우면 예약이 자동 취소됩니다."],"checklist":["예약현황에서 날짜·구장 선택","숙박 영수증(해당 시)","카드 결제 수단","신분증"],"source":"화천군 파크골프장 예약·관광 안내"},
+  {"id":"chuncheon","bookingType":"online","region":"강원","name":"춘천 서면·소양강 파크골프장","sub":"서면 18홀 / 소양강 36홀","kind":"공공","addr":"춘천시 서면 박사로 800 (서면) · 동면 장학리 459-11 (소양강)","badge":"상시 09:00~23:59","openText":"통합예약 「일일예약」에서 상시 접수 (09:00~23:59) — 1일 1회 4시간","openRule":{"kind":"always","text":"상시 일일예약(09:00~23:59)"},"fee":"시민 4,000원 / 타지역 8,000원 (1일 1회 4시간, 65세↑ 50%) · 채 대여 시민 1,000·타지역 2,000","closed":"매주 월요일 / 동절기 휴장","closedRule":{"weekdays":[1]},"window":{"kind":"days","n":30},"team":{"min":1,"max":4},"slots":[{"label":"1일 1회 4시간 (08:00~17:00 운영)","cap":60}],"phone":"033-240-1760","phoneNote":"서면 (소양강 033-240-7150)","url":"https://rev.cuc.or.kr/www/1","urlLabel":"춘천도시공사 통합예약","out":"사전예약","cautions":["온라인 예약 → 일일예약에서 「파크골프장(소양강/서면)」 센터를 고르고 업장을 선택합니다.","취소는 마이페이지 → 일일예약 → 환불신청, 이용일 당일에는 환불되지 않습니다.","2026년 10월 27일부터 시민 우선예약이 시행돼 관외 접수 기간이 짧아질 수 있습니다."],"checklist":["춘천도시공사 회원가입·거주지 인증","센터·업장(서면/소양강) 선택","날짜 선택","신분증(감면)"],"source":"춘천도시공사 통합예약·시설안내"},
+  {"id":"cheonan-yugwansun","bookingType":"online","region":"충청","name":"천안 유관순 파크골프장","sub":"A~D 36홀","kind":"공공","addr":"충남 천안시 서북구 백석동 574 (백석동 매립장 일원)","badge":"이용일 7일 전","openText":"관내·관외 모두 이용일 7일 전부터 온라인 예약 (관내는 현장결제 후 입장)","openRule":{"kind":"rolling","text":"이용일 7일 전부터"},"fee":"관내 4,000원 / 관외 8,000원 (청소년·어린이·65세↑ 관내 2,000·관외 4,000)","closed":"매주 화요일 / 신정·설·추석 당일 / 4월 잔디 생육 휴장","closedRule":{"weekdays":[2]},"window":{"kind":"days","n":7},"team":{"min":3,"max":4},"slots":[{"label":"오전 (관내 180·관외 20명)","cap":200},{"label":"오후 (관내 180·관외 20명)","cap":200}],"phone":"041-559-3645","phoneNote":"천안도시공사 파크골프 (풍서천 041-559-3652)","url":"https://parkgolf.cauc.or.kr/reservation/capg/parkGolf","urlLabel":"천안 유관순파크골프장 예약","out":"사전예약","cautions":["관외는 온라인 예약이 필수 — 오전·오후 각 20명뿐이라 빨리 마감됩니다.","오전/오후 중 하루 한 타임만 예약할 수 있습니다.","노쇼 3회면 경고 후 30일 이용이 제한됩니다."],"checklist":["천안도시공사 회원가입(관내) 또는 비회원 예약(관외)","오전/오후 택1","키오스크 결제(카드만)","휴대폰 지참"],"source":"천안도시공사 유관순파크골프장 예약·이용안내"},
+  {"id":"chungju-ho","bookingType":"online","region":"충청","name":"충주호 파크골프장","kind":"공공","sub":"54홀 (남한강변)","addr":"충북 충주시 목행동 749-3 일원","badge":"관외 7~1일 전 09:00","openText":"관외는 이용일 7일 전 09:00 ~ 전날 23:50 온라인 예약 → 관리자 승인 (시민은 현장 선착순)","openRule":{"kind":"rolling","text":"관외 이용일 7~1일 전 09:00~23:50"},"fee":"무료 (시민·관외)","closed":"매주 월요일 / 3~4월 잔디 휴장","closedRule":{"weekdays":[1],"range":{"from":"03-01","to":"04-30"}},"window":{"kind":"days","n":7},"team":{"min":3,"max":4},"slots":[{"label":"오전 (관외 2팀 8명)","cap":8},{"label":"오후 (관외 3팀 12명)","cap":12}],"phone":"043-853-6733","phoneNote":"충주호파크골프장 관리소 (시 체육진흥과 043-850-6631)","url":"https://www.chungju.go.kr/rev/reserve/321?action=search&category_3=%EC%B2%B4%EC%9C%A1%EC%8B%9C%EC%84%A4&category_4=%ED%8C%8C%ED%81%AC%EA%B3%A8%ED%94%84","urlLabel":"충주시 통합예약 파크골프","out":"사전예약","cautions":["관외 정원은 하루 5팀 20명(오전 2팀·오후 3팀)뿐 — 3~4명 한 팀으로만 신청됩니다.","접수만으로 확정되지 않고 관리자 승인까지 확인해야 합니다.","전화 예약·단체 예약은 받지 않습니다. 같은 사람은 주 1회만 가능합니다."],"checklist":["충주시 통합예약 회원가입","체육시설 → 파크골프 → 충주호","3~4명 팀·날짜 신청","승인 여부 확인"],"source":"충주시 통합예약 체육시설(파크골프)"},
+  {"id":"sejong-geumgang","bookingType":"online","region":"충청","name":"세종 금강 파크골프장","sub":"36홀","kind":"공공","addr":"세종특별자치시 세종동 747-212","badge":"관외 7일 전","openText":"관외는 세종 통합예약에서 사전 예약(7일 뒤까지) / 시민은 신분증 확인 후 현장 이용","openRule":{"kind":"rolling","text":"관외 예약은 7일 전까지"},"fee":"월 이용권 50,000원·연 350,000원 (1회 입장료는 공식 안내 미표기 — 현장 확인)","closed":"매주 월요일 / 잔디 생육·시설 정비 기간 / 행사일","closedRule":{"weekdays":[1]},"window":{"kind":"days","n":7},"team":{"min":1,"max":4},"slots":[{"label":"오전 (시민 300·관외 30명)","cap":330},{"label":"오후 (시민 300·관외 30명)","cap":330}],"phone":"044-850-4277","phoneNote":"세종시설관리공단 공공체육시설 예약문의","url":"https://onestop.sejong.go.kr/","urlLabel":"세종시 통합예약시스템","out":"사전예약","cautions":["관외 정원은 회차당 30명 — 시민 300명과 따로 관리됩니다.","1회 입장료가 공식 안내에 없어 요금은 예약 화면·현장에서 확인해야 합니다.","중앙공원 파크골프장은 별개 시설로 예약 없이 자유 이용입니다."],"checklist":["세종 통합예약 회원가입","체육시설 → 금강파크골프장","오전/오후 회차 선택","신분증(시민 확인)"],"source":"세종시 통합예약·세종시설관리공단 금강파크골프장 안내"},
+  {"id":"cheongju-osong","bookingType":"online","region":"충청","name":"청주 오송 파크골프장","sub":"36홀 · 오전/오후 분리","kind":"공공","addr":"충북 청주시 흥덕구 오송읍 오송리 303-105","badge":"이용일 19일 전","openText":"청주시파크골프협회 예약 달력에서 이용일 19일 전부터 (개시 시각 미공지)","openRule":{"kind":"rolling","text":"이용일 19일 전부터"},"fee":"청주시민 3,000원 / 타지역 5,000원 / 65세↑·국가유공자 2,000원 (회차별, 현장 카드결제)","closed":"토·일·법정공휴일 예약 불가 / 우천 등 협회 공지 휴장","closedRule":{"weekends":true},"window":{"kind":"days","n":19},"team":{"min":1,"max":4},"slots":[{"label":"오전 08:00~12:00 (60명)","cap":60},{"label":"오후 13:00~17:00 (60명)","cap":60}],"phone":"043-268-9988","phoneNote":"청주시파크골프협회 (평일 09:00~18:00)","url":"https://www.cjparkgolf.co.kr/theme/home/page_html/sub5_1.html","urlLabel":"청주시파크골프협회 파크골프장예약","out":"사전예약","cautions":["같은 달력에 미호강구장이 함께 뜹니다 — 반드시 「오송구장」을 고르세요.","오전·오후가 별도 예약·별도 요금입니다. 오전 예약으로 오후까지 칠 수 없습니다.","토·일·법정공휴일은 예약이 열리지 않습니다."],"checklist":["협회 예약 달력 접속","오송구장 확인(미호강 아님)","오전/오후 회차 선택","현장 카드결제·주민등록증"],"source":"청주시파크골프협회 파크골프장예약 달력(실시간 확인)"},
+  {"id":"daejeon-gapcheon1","bookingType":"online","region":"충청","name":"대전 갑천 제1파크골프장","sub":"18홀 · 관외 예약제","kind":"공공","addr":"대전 유성구 탑립동 184-4 일원 (갑천변)","badge":"관외 4주 전~2일 전","openText":"대전시민은 현장 선착순(채 스티커 확인) / 관외는 이용일 4주 전~2일 전 온라인 예약","openRule":{"kind":"rolling","text":"관외 이용일 4주 전 ~ 2일 전"},"fee":"무료 (시민·관외)","closed":"매주 월요일 / 3~4월 잔디 생육 / 우천·강설","closedRule":{"weekdays":[1],"range":{"from":"03-01","to":"04-30"}},"window":{"kind":"days","n":28},"team":{"min":1,"max":4},"slots":[{"label":"오전 09:00~13:00 (관외 20명)","cap":20},{"label":"오후 14:00~18:00 (관외 20명)","cap":20}],"phone":"042-724-3236","phoneNote":"갑천1구장 (공단 042-724-3232)","url":"https://www.djsiseol.or.kr/res","urlLabel":"대전시설관리공단 통합예약","out":"사전예약","cautions":["관외 정원은 하루 40명(오전·오후 각 20명)뿐입니다.","예약 후 현장 관리사무소에서 일일이용 스티커를 받아 모자에 붙여야 합니다.","1일 1회만 예약됩니다."],"checklist":["대전시설관리공단 회원가입","체육시설 → 파크골프장","오전/오후 선택","현장 스티커 수령"],"source":"대전시설관리공단 통합예약·대전시 파크골프장 안내"},
+  {"id":"daejeon-gapcheon2","bookingType":"online","region":"충청","name":"대전 갑천 제2파크골프장","sub":"18홀 · 관외 예약제","kind":"공공","addr":"대전 유성구 용산동 51-2 (용신교 상류)","badge":"관외 4주 전~2일 전","openText":"대전시민 현장 선착순 / 관외는 이용일 4주 전~2일 전 온라인 예약","openRule":{"kind":"rolling","text":"관외 이용일 4주 전 ~ 2일 전"},"fee":"무료","closed":"매주 월요일 / 3~4월 잔디 생육 / 우천·강설","closedRule":{"weekdays":[1],"range":{"from":"03-01","to":"04-30"}},"window":{"kind":"days","n":28},"team":{"min":1,"max":4},"slots":[{"label":"오전 09:00~13:00 (관외 20명)","cap":20},{"label":"오후 14:00~18:00 (관외 20명)","cap":20}],"phone":"070-8822-0129","phoneNote":"갑천2구장","url":"https://www.djsiseol.or.kr/res","urlLabel":"대전시설관리공단 통합예약","out":"사전예약","cautions":["갑천 1구장과 이름이 같지만 위치가 다른 별개 구장입니다.","관외는 예약 필수, 시민은 현장 입장입니다.","예약 달력에서 휴장일(월·3~4월)을 먼저 확인하세요."],"checklist":["대전시설관리공단 회원가입","갑천 2구장 확인","오전/오후 선택","현장 스티커"],"source":"대전시설관리공단 통합예약·대전시 파크골프장 안내"},
+  {"id":"daejeon-yudeungcheon","bookingType":"online","region":"충청","name":"대전 유등천 파크골프장","sub":"18홀 · 관외 예약제","kind":"공공","addr":"대전 서구 만년동 516 일원 (유등천변)","badge":"관외 4주 전~2일 전","openText":"대전시민 현장 선착순 / 관외는 이용일 4주 전~2일 전 온라인 예약","openRule":{"kind":"rolling","text":"관외 이용일 4주 전 ~ 2일 전"},"fee":"무료","closed":"매주 월요일 / 3~4월 잔디 생육 / 우천·강설","closedRule":{"weekdays":[1],"range":{"from":"03-01","to":"04-30"}},"window":{"kind":"days","n":28},"team":{"min":1,"max":4},"slots":[{"label":"오전 09:00~13:00 (관외 20名)","cap":20},{"label":"오후 14:00~18:00 (관외 20명)","cap":20}],"phone":"070-8822-0130","phoneNote":"유등천파크골프장","url":"https://www.djsiseol.or.kr/res","urlLabel":"대전시설관리공단 통합예약","out":"사전예약","cautions":["갑천이 마감되면 같은 날 유등천 잔여석을 확인할 수 있습니다.","관외 예약은 1일 1회, 오전·오후 중 하나만 됩니다.","현장에서 일일이용 스티커를 받아야 입장됩니다."],"checklist":["대전시설관리공단 회원가입","유등천 선택","오전/오후 선택","현장 스티커"],"source":"대전시설관리공단 통합예약·유등천 이용안내"},
+  {"id":"cheongju-mihogang","bookingType":"online","region":"충청","name":"청주 미호강 파크골프장","sub":"36홀 · 오전/오후 분리","kind":"공공","addr":"충북 청주시 흥덕구 미호로 99 (원평동)","badge":"이용일 19일 전","openText":"청주시파크골프협회 예약 달력에서 이용일 19일 전부터 (오전·오후 각 20명, 개인별 등록)","openRule":{"kind":"rolling","text":"이용일 19일 전부터"},"fee":"청주시민 3,000원(65세↑ 2,000원) / 타지역 5,000원 · 현장 카드결제","closed":"토·일·법정공휴일 예약 불가 / 우천 등 협회 공지 휴장","closedRule":{"weekends":true},"window":{"kind":"days","n":19},"team":{"min":1,"max":4},"slots":[{"label":"오전 08:00~12:00 (20명)","cap":20},{"label":"오후 13:00~17:00 (20명)","cap":20},{"label":"하절기 07:00~12:00·13:00~18:00","cap":20}],"phone":"043-268-9988","phoneNote":"청주시파크골프협회","url":"https://www.cjparkgolf.co.kr/theme/home/page_html/sub5_1.html","urlLabel":"청주시파크골프협회 파크골프장예약","out":"사전예약","cautions":["같은 달력에 오송구장이 함께 뜹니다 — 반드시 「미호강구장」을 고르세요.","오전·오후 요금이 각각 계산됩니다.","토·일·공휴일은 온라인 예약이 열리지 않습니다."],"checklist":["협회 예약 달력 접속","미호강구장 확인","오전/오후 선택","현장 카드결제·주민등록증"],"source":"청주시파크골프협회 이용안내·예약 달력"},
+  {"id":"jecheon-cheongpungho","bookingType":"online","region":"충청","name":"제천 청풍호 파크골프장","sub":"18홀 · 관외 예약제","kind":"공공","addr":"충북 제천시 금성면 중전리 359 일원","badge":"관외 온라인 예약","openText":"제천시민·연회원은 현장 자율입장 / 관외는 시설관리사업소 예약서비스에서 날짜·오전·오후 선택","openRule":{"kind":"always","text":"관외 온라인 예약(달력 기준)"},"fee":"제천시민 2,000원 / 관외 7,000원 (1인 1회 4시간) · 현장 카드결제만","closed":"매주 월요일 / 3~4월 잔디 보호 / 법정공휴일","closedRule":{"weekdays":[1],"range":{"from":"03-01","to":"04-30"}},"window":{"kind":"days","n":14},"team":{"min":3,"max":4},"slots":[{"label":"오전 07:00~12:00","cap":40},{"label":"오후 13:00~19:00","cap":40}],"phone":"043-641-5600","phoneNote":"제천시 시설관리사업소","url":"https://jcfmc.jecheon.go.kr/","urlLabel":"제천시공공체육시설예약서비스","out":"사전예약","cautions":["예약자 본인이 신분증을 들고 방문해야 합니다.","현금 결제는 안 되고 현장 카드결제만 됩니다.","12~13시는 휴식시간입니다."],"checklist":["제천시 예약서비스 회원가입","청풍호 선택","오전/오후 선택","신분증·카드"],"source":"제천시공공체육시설예약서비스·청풍호 안내"},
+  {"id":"eumseong-geumwang","bookingType":"phone","region":"충청","name":"음성 금왕 파크골프장","sub":"18홀 · 관외 전화예약","kind":"공공","addr":"충북 음성군 금왕읍 오산리 산 2-4","badge":"관외 평일 전화예약","openText":"음성군민은 현장 이용 / 관외는 평일 하루 20명 이내 사전 예약 (예약시스템 보수로 전화 접수)","openRule":{"kind":"always","text":"관외 전화예약(043-871-3114)"},"fee":"요금은 음성군 안내·현장 확인","closed":"매주 월요일 / 잔디 생육·시설 정비 기간","closedRule":{"weekdays":[1]},"window":{"kind":"days","n":7},"team":{"min":1,"max":4},"slots":[{"label":"평일 운영(목 15:00~17:00 B코스 장애인)","cap":40}],"phone":"043-871-3114","phoneNote":"음성군 체육시설 예약 담당","url":"https://www.eumseong.go.kr/sportsre","urlLabel":"음성군 공공체육시설예약시스템","out":"전화 확인","cautions":["2026년 11월 2일 공지로 예약시스템 보수 중 — 재개 전까지 전화 예약만 됩니다.","관외는 주말·공휴일 이용이 안 됩니다.","목요일 15~17시는 B코스가 장애인 전용입니다."],"checklist":["043-871-3114 전화예약","평일 날짜 확인","신분증","개인 장비"],"source":"음성군 2026-11-02 공지·공공체육시설예약시스템"},
+  {"id":"dangjin-haenaru2","bookingType":"online","region":"충청","name":"당진 해나루 파크골프장 2구장","sub":"36홀 · 오전/오후","kind":"공공","addr":"충남 당진시 석문면 통정리 1348","badge":"12월분 11월 24일 09:00","openText":"당진시 통합예약에서 회차별 접수 — 12월 1~18일분은 11월 24일 09:00, 19~31일분은 12월 14일 09:00","openRule":{"kind":"monthly","days":[{"day":24,"time":"09:00","label":"월 2회 분할 접수"}]},"fee":"요금은 예약 화면·현장 확인 (당진시 체육시설 조례)","closed":"매주 월요일 / 기상 상황","closedRule":{"weekdays":[1]},"window":{"kind":"days","n":30},"team":{"min":1,"max":4},"slots":[{"label":"오전 09:00~12:00","cap":150},{"label":"오후 14:00~18:00","cap":150}],"phone":"070-4403-3531","phoneNote":"당진시 체육회 파크골프팀","url":"https://www.dangjin.go.kr/fmres/rent/info/?centerId=DJ0226&facilityId=F0490","urlLabel":"당진시 통합예약(해나루 2구장)","out":"사전예약","cautions":["당진시민은 예약 없이 이용 가능, 관외만 예약 대상입니다.","예약 후 결제·담당자 승인까지 끝나야 확정됩니다(승인 하루 3회).","당일 예약·당일 취소는 불가하고, 취소 시 위약금 10%가 붙습니다."],"checklist":["당진시 통합예약 회원가입","오전/오후 회차 선택","결제 후 승인 확인","신분증"],"source":"당진시 통합예약 해나루 2구장 상세"},
+  {"id":"dangjin-sapgyo","bookingType":"online","region":"충청","name":"당진 삽교호 파크골프장","sub":"오전 회차 운영","kind":"공공","addr":"충남 당진시 신평면 삽교천길 84-91","badge":"당진 통합예약","openText":"당진시 통합예약에서 오전 회차(09:00~12:00) 온라인 접수 — 시민은 예약 없이 이용, 관외는 예약 필수","openRule":{"kind":"always","text":"통합예약 온라인(회차별)"},"fee":"요금은 예약 화면·현장 확인","closed":"매주 월요일 / 기상 상황","closedRule":{"weekdays":[1]},"window":{"kind":"days","n":30},"team":{"min":1,"max":4},"slots":[{"label":"오전 09:00~12:00","cap":100}],"phone":"070-4403-3531","phoneNote":"당진시 체육회 파크골프팀","url":"https://www.dangjin.go.kr/fmres/facility/categoryId?categoryId=C0046","urlLabel":"당진시 통합예약 파크골프장 목록","out":"사전예약","cautions":["예약은 이용일 하루 전까지만 가능합니다(당일 예약·환불 불가).","예약 완료 후 날짜 변경은 안 되고 취소 후 다시 잡아야 합니다.","같은 목록에 해나루·한진·상록수 구장이 함께 있어 이름을 확인하세요."],"checklist":["당진시 통합예약 회원가입","삽교호 선택","오전 회차 선택","결제·승인 확인"],"source":"당진시 통합예약 파크골프장 시설목록"},
+  {"id":"jeonju-innovation","bookingType":"online","region":"전라","name":"전주 혁신도시 파크골프장","sub":"9홀 · 만성수변공원","kind":"공공","addr":"전북 전주시 덕진구 만성동 1267-2 (만성수변공원 내)","badge":"상시 · 공유누리","openText":"공유누리에서 상시 예약 — 1인 1일 1회, 선착순 신청 후 관리자 승인","openRule":{"kind":"always","text":"상시(공유누리) 1인 1일 1회"},"fee":"무료","closed":"매주 월요일","closedRule":{"weekdays":[1]},"window":{"kind":"days","n":30},"team":{"min":3,"max":4},"slots":[{"label":"오전 09:00~12:00 (60명)","cap":60},{"label":"오후 13:00~17:00 (80명)","cap":80}],"phone":"063-281-2923","phoneNote":"전주시 체육산업과 체육시설조성팀","url":"https://www.eshare.go.kr/UserPortal/Upv/UprResrcGym/index.do?rsrc_no=HC26M3635475","urlLabel":"공유누리 혁신도시 파크골프장","out":"사전예약","cautions":["2명 이상 신청하면 기본정보의 예약신청서를 내려받아 작성해 올려야 합니다.","1번홀에서 3~4인 조를 만들어 출발해야 하며 1~2인·5인 이상 조는 금지됩니다.","전주시민 우선 이용이 적용될 수 있습니다."],"checklist":["공유누리 회원가입(네이버·카카오 간편로그인)","오전/오후 택1","2인 이상이면 예약신청서 작성","3~4인 조 편성"],"source":"공유누리 전주 혁신도시 파크골프장 예약정보"},
+  {"id":"gwangju-seungchon","bookingType":"online","region":"전라","name":"광주 승촌 파크골프장","sub":"A~D 36홀","kind":"공공","addr":"광주 남구 승촌동 588-47 (승촌공원 내)","badge":"온라인 상시 접수","openText":"남구 체육시설예약시스템 온라인 신청 → 1시간 안에 이용료 입금해야 확정 (당일 예약 불가)","openRule":{"kind":"always","text":"상시 온라인(당일 예약 불가)"},"fee":"2,000원 / 남구 주민 1,000원 · 채 대여 3,000원(남구 1,000원)","closed":"매주 월요일","closedRule":{"weekdays":[1]},"window":{"kind":"days","n":30},"team":{"min":1,"max":4},"slots":[{"label":"오전 06:00~11:30 (하계) / 07:00~11:30 (동계)","cap":80},{"label":"오후 13:00~19:00 (하계) / 13:00~18:00 (동계)","cap":80}],"phone":"062-655-0283","phoneNote":"승촌파크골프장 (예약 070-4454-2352)","url":"https://www.namgu.gwangju.kr/sports/reserveView.es?eap_code=C02&eap_seq=11&eas_code=EACD005&mid=a10202000000&search_yn=Y","urlLabel":"광주 남구 체육시설예약(승촌)","out":"사전예약","cautions":["예약만 하고 1시간 안에 입금하지 않으면 자동 취소됩니다.","당일 예약은 불가능합니다.","오전권으로 오후에 다시 들어갈 수 없습니다."],"checklist":["남구 체육시설예약 회원가입·로그인","승촌파크골프장 선택","오전/오후 선택","1시간 내 지정계좌 입금"],"source":"광주 남구 체육시설예약시스템·승촌파크골프장 시설안내"},
+  {"id":"iksan-mokcheon","bookingType":"online","region":"전라","name":"익산 만경강 목천지구 파크골프장","sub":"36홀(이리로) · 관외 예약제","kind":"공공","addr":"전북 익산시 오산면 목천리 655-13","badge":"이용일 7일 전","openText":"관외는 이용일 7일 전부터 익산시 통합예약에서 온라인 선착순 (오전 20명·오후 20명)","openRule":{"kind":"rolling","text":"이용일 7일 전부터"},"fee":"익산시민 3,000원 / 관외 6,000원 (1인 1회 4시간)","closed":"매주 월요일 / 잔디 보호 휴장(별도 공지)","closedRule":{"weekdays":[1]},"window":{"kind":"days","n":7},"team":{"min":1,"max":4},"slots":[{"label":"오전 (관외 20명)","cap":20},{"label":"오후 (관외 20명)","cap":20}],"phone":"063-859-4615","phoneNote":"익산시 체육진흥과","url":"https://www.iksan.go.kr/reserve/","urlLabel":"익산시청 통합예약","out":"사전예약","cautions":["통합예약 화면이 「익산시에 거주하지 않는 분」용으로 안내되어 있습니다.","예약 후 관리자 확인을 받아야 입장됩니다.","1인 1일 1회만 예약됩니다."],"checklist":["익산시 통합예약 본인인증","체육시설 → 파크골프","오전/오후 선택","현장 결제·신분증"],"source":"익산시 통합예약 파크골프장 안내·익산시 유료화 공지"},
+  {"id":"gwangju-cheomdandaesang","bookingType":"online","region":"전라","name":"광주 첨단대상 파크골프장","sub":"18홀 · 시설예약 병행","kind":"공공","addr":"광주 북구 추암로 190 (월출동, 광주시민의 숲 인근)","badge":"시설예약 09:00·14:00","openText":"광주광역시체육회 시설예약에서 09:00~13:00·14:00~18:00 구간 온라인 신청 (일반 라운딩은 현장 접수 병행)","openRule":{"kind":"always","text":"시설예약(구간별) · 현장 접수 병행"},"fee":"2,000원 (관외 4,000원 안내도 있음 — 현장 확인)","closed":"매주 화요일 / 잔디 관리·행사","closedRule":{"weekdays":[2]},"window":{"kind":"days","n":14},"team":{"min":1,"max":4},"slots":[{"label":"오전 09:00~13:00","cap":60},{"label":"오후 14:00~18:00","cap":60}],"phone":"062-954-7330","phoneNote":"첨단대상파크골프장 (체육회 대관 062-604-9920)","url":"https://www.gwangjusportsinfo.org/reservation/reservation_view/20/1","urlLabel":"광주광역시체육회 시설예약(첨단대상)","out":"전화 확인","cautions":["온라인 화면은 시설 사용허가(대관) 성격이라 일반 개인 라운딩은 현장 접수로 안내되기도 합니다.","요금이 자료마다 2,000원·4,000원으로 갈립니다 — 방문 전 확인.","화요일은 휴장입니다."],"checklist":["광주광역시체육회 시설예약 확인","날짜·구간 선택","요금 확인","신분증"],"source":"광주광역시체육회 시설예약·공유누리 첨단대상 정보"},
+  {"id":"mokpo-bujusan","bookingType":"phone","region":"전라","name":"목포 부주산 국제 파크골프장","sub":"27홀 · 관외 전화예약","kind":"공공","addr":"전남 목포시 부주로 159 (옥암동, 부주산근린공원)","badge":"관외 3일 전까지 전화","openText":"목포시민은 현장 접수 / 타지역은 이용 3일 전까지 전화 예약 (1일 5팀·최대 20명)","openRule":{"kind":"rolling","text":"관외 이용 3일 전까지"},"fee":"성인 2,000원 / 어린이·국가유공자·장애인 1,000원 / 80세 이상 무료","closed":"매주 월요일","closedRule":{"weekdays":[1]},"window":{"kind":"days","n":3},"team":{"min":1,"max":4},"slots":[{"label":"09:00~18:00 (1일 1회)","cap":20}],"phone":"061-284-2035","phoneNote":"목포국제파크골프장 (시 체육시설 061-270-4091)","url":"","urlLabel":"","out":"전화 확인","cautions":["관외 정원이 하루 5팀·20명뿐이라 미리 전화해야 합니다.","홀짝제 등 입장 제한이 적용될 수 있어 방문 전 확인이 필요합니다.","온라인 예약 창구는 확인되지 않았습니다."],"checklist":["061-284-2035 전화예약","3일 전까지 접수","신분증(감면)","개인 장비"],"source":"목포시 파크골프장 안내·부주산 국제구장 이용안내"},
+  {"id":"uiseong","bookingType":"phone","region":"경상","name":"의성 비안 파크골프장","sub":"36홀","kind":"공공","addr":"경북 의성군 비안면 동부리 159-2 일원","badge":"전화 10일 전","openText":"이용일 10일 전부터 전화 예약 (054-861-1110)","openRule":{"kind":"rolling","text":"이용일 10일 전부터"},"fee":"군민 4,000원 / 관외 8,000원 (65세 이상 50%)","closed":"매주 월요일 / 3~4월 잔디 휴장","closedRule":{"weekdays":[1],"range":{"from":"03-01","to":"04-30"}},"window":{"kind":"days","n":14},"team":{"min":1,"max":4},"slots":[{"label":"1부 08:00~12:00","cap":16},{"label":"2부 13:00~17:00","cap":12}],"phone":"054-861-1110","phoneNote":"비안파크골프장 매표·예약","url":"","urlLabel":"","out":"전화 확인","cautions":["관외는 전화 예약 필수. 1부 16명·2부 12명으로 인원이 제한됩니다.","군민은 현장 선착순이며, 신분증으로 주소를 확인합니다.","결제는 카드 원칙(현금 불가)으로 안내됩니다."],"checklist":["이용일 10일 전 전화 예약","신분증(65세 감면 확인)","카드 결제 수단"],"source":"의성군 시설 안내·지역 보도"},
+  {"id":"gyeongsan","bookingType":"online","region":"경상","name":"경산 하양 물빛 파크골프장","sub":"27홀","kind":"공공","addr":"경북 경산시 하양읍 대조리 921-51 일원","badge":"상시 · 2주 전","openText":"상시 접수 — 오늘부터 2주간 날짜가 열립니다 (관외는 인터넷 예약 필수)","openRule":{"kind":"always","text":"상시 접수(2주 전까지)"},"fee":"무료 (관내·관외)","closed":"매주 월요일 / 3~4월 / 설·추석 연휴","closedRule":{"weekdays":[1],"range":{"from":"03-01","to":"04-30"}},"window":{"kind":"days","n":14},"team":{"min":1,"max":4},"slots":[{"label":"오전 07:00~12:00","cap":25},{"label":"오후 13:00~18:00","cap":25}],"phone":"070-4137-5479","phoneNote":"하양물빛파크골프장 (이용 문의)","url":"https://www.gbgs.go.kr/open_content/sportslife/index.do","urlLabel":"경산시 체육문화시설 예약","out":"사전예약","cautions":["관외는 인터넷 예약 필수 — 전화로는 예약을 받지 않습니다.","네 구장 공통 달력이므로 시설명이 ‘하양물빛’인지 확인하세요.","우천·강설이나 경산시 행사 때 예약이 취소될 수 있습니다."],"checklist":["경산시 체육시설 회원가입","시설명 ‘하양물빛’ 확인","오전/오후 회차 선택","신분증(관내 현장 이용 시)"],"source":"경산시 체육문화시설 예약 안내"},
+  {"id":"yecheon","bookingType":"online","region":"경상","name":"예천 한천 파크골프장","sub":"1·2구장 36홀","kind":"공공","addr":"경북 예천군 예천읍 왕신길 84-9 일원","badge":"한 달 전 00:00","openText":"이용일 한 달 전 00:00부터 (통합예약 화면 기준, 예: 1월 16일 → 12월 17일 00:00)","openRule":{"kind":"rolling","text":"이용일 한 달 전 00:00"},"fee":"무료 (군민·관외)","closed":"매월 15일·말일 / 3.1~4.30 잔디 휴장","closedRule":{"monthDays":[15],"lastDay":true,"range":{"from":"03-01","to":"04-30"}},"window":{"kind":"days","n":30},"team":{"min":3,"max":4},"slots":[{"label":"11:00~13:00 (2팀)","cap":2},{"label":"13:00~15:00 (2팀)","cap":2}],"phone":"054-650-6428","phoneNote":"예천군 체육사업소 (현장 010-3512-6210)","url":"https://onestop.ycg.kr/main.do","urlLabel":"예천군 공공체육시설 통합예약","out":"사전예약","cautions":["관외는 통합예약시스템 사전 예약 — 3~4인 1팀만 가능합니다.","2명 이하·5명 이상은 이용 불가, 1일 1회만 예약됩니다.","예약하고 3번 나오지 않으면 1개월 예약이 제한됩니다."],"checklist":["통합예약 회원가입","3~4인 팀·동반자 이름 입력","신분증(방문표찰 수령)","이용 시간 11:00~15:00 확인"],"source":"예천군 체육사업소·통합예약시스템"},
+  {"id":"gumi","bookingType":"online","region":"경상","name":"구미 동락 파크골프장","sub":"36홀","kind":"공공","addr":"경북 구미시 진평동 947-31 일원","badge":"매주 월 09:00","openText":"매주 월요일 09:00 — 다음 주(월~일)분 오픈, 이용 전날까지 신청","openRule":{"kind":"weekly","dow":1,"time":"09:00","label":"다음 주 예약 오픈"},"fee":"무료","closed":"정기 휴관 없음 (공휴일은 예약시스템 미운영)","closedRule":{},"window":{"kind":"days","n":14},"team":{"min":1,"max":4},"slots":[{"label":"오전 08:30~12:00","cap":40},{"label":"오후 13:00~17:30","cap":40}],"phone":"054-480-4924","phoneNote":"구미시 체육진흥과 체육시설2팀(~5)","url":"https://www.gumi.go.kr/reservation/www/viewTnAlsfcU.do?alsfcKey=2022&key=62&sc1=GOLF","urlLabel":"구미시 통합예약 파크골프장","out":"사전예약","cautions":["관외는 사전예약 필수 — 주 1회, 1일 1회로 제한됩니다.","구장 입구에서 예약자 본인 신분증을 확인합니다.","주말·공휴일은 예약시스템을 운영하지 않습니다(휴일 전 18:00 마감)."],"checklist":["구미시 통합예약 회원가입","동락파크골프장 선택·날짜/회차","신분증","구미 지역 소비 영수증(예약 없이 입장 시)"],"source":"구미시청 체육시설·통합예약"},
+  {"id":"yangsan","bookingType":"online","region":"경상","name":"양산 황산 파크골프장","sub":"1·2구장 90홀","kind":"공공","addr":"경남 양산시 물금읍 증산리 999 일원","badge":"매월 25일 10:00","openText":"매월 25일 10:00 — 다음 달분(관외), 신청 후 24시간 안에 결제","openRule":{"kind":"monthly","days":[{"day":25,"time":"10:00","label":"관외 다음 달분"}]},"fee":"시민 2,000원 / 관외 5,000원 (36홀·3시간, 65세↑ 50%)","closed":"1구장 월요일·2구장 목요일 / 설·추석 연휴","closedRule":{"weekdays":[1]},"window":{"kind":"nextMonth"},"team":{"min":1,"max":4},"slots":[{"label":"오전 (36홀·3시간)","cap":60},{"label":"오후 (36홀·3시간)","cap":60}],"phone":"055-379-8698","phoneNote":"황산 1구장 (2구장 055-379-8649)","url":"https://www.yssisul.or.kr/parkgolf/html/sub0201.jsp","urlLabel":"양산시시설관리공단 파크골프 예약","out":"사전예약","cautions":["관외는 25일 10시 오픈, 신청 후 24시간 안에 결제해야 확정됩니다.","감면 대상은 결제 전에 감면 조회를 해야 하며, 나중에 차액 환불이 안 됩니다.","현장 입장은 QR을 발급한 뒤 1시간 안에 해야 합니다."],"checklist":["시설관리공단 회원가입","오전/오후 중 하나 선택","24시간 안에 카드 결제","현장에서 QR 발급"],"source":"양산시시설관리공단 파크골프 예약"},
+  {"id":"westwood","bookingType":"online","region":"경상","name":"영천 웨스트우드 파크골프장","sub":"27홀 · 민간","kind":"민간","addr":"경북 영천시 천문로 774-21","badge":"상시 온라인","openText":"상시 온라인 예약 (3·4·7·8·12명 단위)","openRule":{"kind":"always","text":"상시 온라인 예약"},"fee":"주중 13,000원 / 주말·공휴일 15,000원 / 야간 12,000원(6~9월 토)","closed":"연중무휴","closedRule":{},"window":{"kind":"days","n":30},"team":{"min":3,"max":4},"slots":[{"label":"오전 08:00~13:00","cap":30},{"label":"오후 13:00~18:00","cap":30},{"label":"야간 17:30~22:00 (6~9월 토)","cap":12}],"phone":"054-332-8277","phoneNote":"대표전화 (~8278)","url":"https://www.westwood-parkgolf.co.kr","urlLabel":"웨스트우드 온라인 예약","out":"자유","cautions":["예약 취소는 이용일 3일 전까지, 노쇼 시 예약이 제한될 수 있습니다.","외부 음식물 반입 금지 — 구내식당 이용, 예약 시 식사 여부를 선택합니다.","주말·공휴일은 원하는 시간이 일찍 마감될 수 있습니다."],"checklist":["예약 인원(3·4명) 선택","식사 여부 선택","카드 결제","3일 전 취소 규정 확인"],"source":"웨스트우드 파크골프장 공식 예약 화면"},
+  {"id":"phoenix","bookingType":"phone","region":"경상","name":"성주 피닉스 파크골프장","sub":"54홀 · 민간","kind":"민간","addr":"경북 성주군 성주읍 주천로 248-34","badge":"전화·문자·네이버","openText":"전화 1899-8930 / 문자 010-5074-1199 / 네이버 예약(사전 결제 10% 할인 안내)","openRule":{"kind":"always","text":"전화·문자·네이버 상시"},"fee":"일반 9,000원 안내 (자료별 8,000~10,000원 — 전화 확인)","closed":"연중무휴 (07:30~18:30, 마지막 입장 16:00)","closedRule":{},"window":{"kind":"days","n":30},"team":{"min":1,"max":4},"slots":[{"label":"오전 07:30~12:00","cap":40},{"label":"오후 13:00~17:00","cap":40}],"phone":"1899-8930","phoneNote":"문자 예약 010-5074-1199","url":"","urlLabel":"","out":"자유","cautions":["전화·문자 예약이 기본입니다. 네이버 예약 안내도 있으나 자료가 갈려 방문 전 확인이 필요합니다.","요금(9,000원 안내, 8,000~10,000원 자료 있음)·운영시간은 전화 확인이 필요합니다.","20인 이상 단체는 1인 7,000원으로 안내됩니다."],"checklist":["전화·문자 또는 네이버 예약","요금·마지막 입장(16시) 재확인","구내식당 이용 여부"],"source":"피닉스 파크골프장 안내·지역 보도"},
+  {"id":"daegu-bullo","bookingType":"online","region":"경상","name":"대구 불로 파크골프장","sub":"4부제 · 온라인 예약제","kind":"공공","addr":"대구 동구 불로동 939","badge":"매주 화 08:00","openText":"매주 화요일 08:00 오픈 — 온라인 예약(당일 예약 불가)","openRule":{"kind":"weekly","dow":2,"time":"08:00","label":"주간 예약 오픈"},"fee":"무료 (개인 장비 지참)","closed":"매주 월요일 / 우천·폭염 등 임시휴장","closedRule":{"weekdays":[1]},"window":{"kind":"days","n":14},"team":{"min":1,"max":4},"slots":[{"label":"1부 07:00~09:30","cap":40},{"label":"2부 09:30~12:00","cap":40},{"label":"3부 13:00~16:00","cap":40},{"label":"4부 16:00~19:00","cap":40}],"phone":"053-982-8322","phoneNote":"불로파크골프장 예약문의","url":"https://dgpg.daegu.go.kr/parkgolf/main","urlLabel":"대구 파크골프 예약시스템","out":"사전예약","cautions":["대구 26개 구장 중 온라인 예약이 열린 곳은 불로(A)·불로(B,C)뿐입니다.","예약 취소는 이용 1시간 전까지만 — 지나면 노쇼로 처리됩니다.","한 달 3회 노쇼하면 2주간 예약이 금지됩니다."],"checklist":["대구 파크골프 예약시스템 회원가입(휴대폰 인증)","불로 A 또는 B,C 선택","부(회차) 선택","현장 입장 확인"],"source":"대구 파크골프 예약시스템·공공체육시설 안내"},
+  {"id":"busan-haeundae","bookingType":"online","region":"경상","name":"부산 해운대수목원 파크골프장","sub":"18홀 (9홀×2코스)","kind":"공공","addr":"부산 해운대구 석대동 214 일원 (해운대수목원 내)","badge":"이용일 7일 전 09:00 추첨","openText":"이용일 7일 전 09:00~24:00 온라인 추첨 신청 → 다음날 10:00 결과 확인","openRule":{"kind":"rolling","text":"이용일 7일 전 09:00 추첨"},"fee":"무료 (시범운영 기간)","closed":"매주 월요일 / 1.1·설·추석 당일 / 2~4월 잔디 보호 휴장","closedRule":{"weekdays":[1]},"window":{"kind":"days","n":7},"team":{"min":3,"max":4},"slots":[{"label":"오전 08:00~12:00 (32팀)","cap":128},{"label":"오후 13:00~17:00 (32팀)","cap":128}],"phone":"051-888-7148","phoneNote":"해운대수목원 파크골프 관리사무소","url":"https://reserve.busan.go.kr/rent/view?progrmSn=588","urlLabel":"부산시 통합예약(해운대수목원)","out":"사전예약","cautions":["선착순이 아니라 추첨입니다 — 신청했다고 확정이 아니고 다음날 결과를 봐야 합니다.","3~4인 팀, 현장 팀 매칭 없음. 예약자 본인이 신분증을 들고 와야 합니다(대리 입장 불가).","2026년 운영기간(4.20~12.31)이 끝나면 예약이 닫힙니다. 2027년 일정은 새 공고 확인."],"checklist":["부산시 통합예약 회원가입","해운대수목원 파크골프장 신청","3~4인 팀 구성","다음날 10시 결과 확인"],"source":"부산광역시 통합예약 해운대수목원 파크골프장"},
+  {"id":"ulsan-taehwagang","bookingType":"online","region":"경상","name":"울산 태화강 파크골프장","sub":"A~D 36홀 · 3부제","kind":"공공","addr":"울산 남구 신정동 391 (태화강 둔치)","badge":"매일 09:00~17:00","openText":"매일 09:00~17:00에 다음 날부터 3일 안의 날짜를 온라인 예약 (부별 1인 1회)","openRule":{"kind":"always","text":"매일 09:00~17:00 (내일~3일)"},"fee":"남구민·관외 요금 구분 (예약 화면·현장 확인) · 카드·계좌이체","closed":"매주 월요일 / 기상·행사로 예약불가 표시","closedRule":{"weekdays":[1]},"window":{"kind":"days","n":3},"team":{"min":1,"max":4},"slots":[{"label":"1부 07:00~10:00","cap":150},{"label":"2부 10:30~13:30","cap":150},{"label":"3부 14:00~17:00","cap":150}],"phone":"052-226-0084","phoneNote":"울산남구도시관리공단 (~0086)","url":"https://crs.uncmc.or.kr/parkgolf/usr/rsv/parkgolf_rsv_info.jsp","urlLabel":"울산남구 체육시설예약(태화강)","out":"사전예약","cautions":["2026년 11~12월은 인터넷 예약과 현장 발권을 병행하는 시범운영 — 2027년 1월부터 인터넷 전면 전환입니다.","예약은 내일부터 3일 안의 날짜만 열립니다. 오늘·먼 날짜는 잡을 수 없습니다.","AB출발·CD출발(코스)까지 골라야 하며, 부마다 1인 1회만 예약됩니다."],"checklist":["울산남구 체육시설예약 회원가입","연회원이면 연회원 인증","날짜·부·코스(AB/CD) 선택","카드·계좌이체 결제"],"source":"울산남구도시관리공단 파크골프 온라인 예약 화면(실시간 확인)"},
+  {"id":"changwon-daesan","bookingType":"online","region":"경상","name":"창원 대산 파크골프장","sub":"10코스 90홀","kind":"공공","addr":"경남 창원시 의창구 대산면 북부리 195-3","badge":"관외 전월 20일 09:00","openText":"관외는 이용 달 전월 20일 09:00 ~ 전날 17:00 온라인 예약 (관내는 현장 발매기)","openRule":{"kind":"monthly","days":[{"day":20,"time":"09:00","label":"관외 다음 달분"}]},"fee":"관내 2,000원 / 관외 5,000원 (1회) · 연회원 100,000원(관내만)","closed":"매주 수요일 (공휴일이면 다음 날) / 1.1·설·추석 연휴","closedRule":{"weekdays":[3]},"window":{"kind":"nextMonth"},"team":{"min":1,"max":4},"slots":[{"label":"오전 (하절기 06:00~12:00)","cap":200},{"label":"오후 (하절기 13:00~19:00)","cap":200}],"phone":"055-712-0231","phoneNote":"대산면파크골프장 (0233)","url":"https://reserve.cwsisul.or.kr/golf.html","urlLabel":"창원시설공단 온라인 예약(파크골프)","out":"사전예약","cautions":["창원시민은 예약 없이 현장 발매기, 다른 지역만 온라인 예약 대상입니다.","예약 취소는 사이트가 아니라 구장 사무실 전화(055-712-0231·0233)로 해야 합니다.","연회원은 창원시민만 가입할 수 있고, 관외는 일일 이용만 됩니다."],"checklist":["창원시설공단 회원가입","시설예약 → 대산면 파크골프장","관외 오전/오후권 선택","현장에서 5,000원 결제"],"source":"창원시설공단 통합예약·대산면 파크골프장 시설안내"},
+  {"id":"gimhae-sulmoe","bookingType":"online","region":"경상","name":"김해 한림 술뫼 파크골프장","sub":"1·2공구 + 3구장","kind":"공공","addr":"경남 김해시 한림면 한림로 738 (시산리 506 일원)","badge":"관외 매주 화 14:00 추첨","openText":"관외는 매주 화요일 14:00부터 온라인 추첨 신청 (화~일) — 시민은 예약 없이 이용","openRule":{"kind":"weekly","dow":2,"time":"14:00","label":"관외 추첨 접수"},"fee":"공식 이용안내는 무료 개방 (2,000·5,000원 안내도 있어 현장 확인)","closed":"매주 월요일 / 신정·설·추석 연휴 / 4월경 잔디 휴장","closedRule":{"weekdays":[1]},"window":{"kind":"days","n":14},"team":{"min":1,"max":4},"slots":[{"label":"하절기 06:00~18:00","cap":120},{"label":"동절기 08:00~17:00","cap":120}],"phone":"055-344-5689","phoneNote":"김해시도시개발공사 조경시설관리팀","url":"https://www.gimhae.go.kr/yes/05561/05804/05864.web","urlLabel":"김해시 공공예약포털 파크골프장","out":"사전예약","cautions":["관외는 선착순이 아니라 추첨 — 신청 후 선정 결과를 확인해야 합니다.","예약자 본인 포함 최대 4명, 등록 이름이 신분증과 같아야 합니다.","요금 안내가 자료마다 갈립니다(무료 / 2,000·5,000원). 방문 전 055-344-5689 확인."],"checklist":["김해시 공공예약포털 회원가입","한림술뫼 → 타지역주민 추첨","본인 포함 4명 실명 등록","신분증 준비"],"source":"김해시 공공예약포털 파크골프장·한림술뫼 이용안내"},
+  {"id":"jinju-songbaek","bookingType":"online","region":"경상","name":"진주 송백지구 파크골프장","sub":"관외 전용 예약","kind":"공공","addr":"경남 진주시 송백지구 일원","badge":"관외 전월 15일 12:00","openText":"관외는 매월 전월 15일 12:00부터 예약 (진주시민은 예약 없이 무료)","openRule":{"kind":"monthly","days":[{"day":15,"time":"12:00","label":"관외 다음 달분"}]},"fee":"관외 1인 5,000원 (현장결제) · 진주시민 무료·예약 없이","closed":"토·일·공휴일 / 구장별 휴장일 (예약은 평일만)","closedRule":{"weekends":true},"window":{"kind":"nextMonth"},"team":{"min":3,"max":4},"slots":[{"label":"오전 09:00~12:00","cap":20},{"label":"오후 13:00~16:00","cap":20}],"phone":"055-749-8612","phoneNote":"진주시 체육진흥과 (055-749-5913)","url":"https://www.jinju.go.kr/yeyak/08871/10294/10295.web","urlLabel":"진주시 통합예약(송백지구)","out":"사전예약","cautions":["예약은 관외 주민만 — 진주시민은 예약 없이 신분증만 들고 가면 됩니다.","3~4명 팀으로만 예약되고, 예약자 전원이 신분증을 지참해야 합니다.","와룡지구만 오전·오후 2회, 송백·정촌 등은 오전 1회만 운영합니다."],"checklist":["진주시 통합예약 본인인증","체육시설 → 파크골프 → 송백지구","3~4명 팀·오전 선택","신분증·현장결제"],"source":"진주시 통합예약시스템 송백지구 파크골프장(실시간 달력 확인)"},
+  {"id":"andong-gangnam","bookingType":"online","region":"경상","name":"안동 강남 파크골프장","sub":"A~D 36홀 · 안동시민 전용","kind":"공공","addr":"경북 안동시 강남로 417-4 (정상동 779)","badge":"상시 온라인 · QR 입장","openText":"온라인 예약 후 QR 인증으로 입장 (안동시민만, 기본교육 수료·안전보험 가입 필요)","openRule":{"kind":"always","text":"상시 온라인 예약"},"fee":"무료 (안동시민) · 장비는 개인 지참(현장 대여 불가)","closed":"매월 15일·말일 / 설·추석 당일 / 3~4월 일부 제한","closedRule":{"monthDays":[15],"lastDay":true},"window":{"kind":"days","n":30},"team":{"min":3,"max":4},"slots":[{"label":"하절기 07:00~19:00 (1조 4인)","cap":80},{"label":"동절기 07:00~18:00 (1조 4인)","cap":80}],"phone":"054-858-9005","phoneNote":"강남파크골프장 사무실 (시 체육진흥과 054-840-3870)","url":"https://www.andong.go.kr/adsports/reservation/main.do","urlLabel":"안동강남파크골프장 예약","out":"전화 확인","cautions":["관외 주민은 이용할 수 없습니다 — 안동시 기본교육 수료와 안전보험 가입이 필요합니다.","QR 인증은 본인만 사용할 수 있고 타인 대여·양도가 금지됩니다.","3명 이상 4명 플레이가 원칙이고, 매월 15일·말일은 휴장입니다."],"checklist":["안동시 기본교육 수료","안전보험 가입","온라인 예약·QR 발급","개인 채·공 지참"],"source":"안동시 강남파크골프장 예약·이용기준"},
+  {"id":"daegu-suseong","bookingType":"online","region":"경상","name":"대구 수성·팔현 파크골프장","sub":"수성 242명·팔현 220명","kind":"공공","addr":"대구 수성구 팔현길 88-86 (수성) · 팔현길 88-40 (팔현)","badge":"이용일 2일 전 06:00","openText":"이용일 2일 전 06:00 오픈 — 출생연도·월에 따라 구장과 오전·오후가 배정됩니다","openRule":{"kind":"rolling","text":"이용일 2일 전 06:00"},"fee":"요금은 공식 공지에 미표기 — 수성구청 053-666-2192 확인","closed":"매주 월요일 / 공지로 알리는 날","closedRule":{"weekdays":[1]},"window":{"kind":"days","n":2},"team":{"min":1,"max":4},"slots":[{"label":"오전반 09:00~12:30","cap":462},{"label":"오후반 13:30~17:00","cap":462},{"label":"저녁반 16:30~일몰(자유입장)","cap":200}],"phone":"053-666-2192","phoneNote":"수성구 파크골프장 (협회 053-792-3383)","url":"https://www.suseong.kr/sspg/main","urlLabel":"수성구 파크골프장 예약","out":"사전예약","cautions":["출생연도·월에 따라 이용 구장과 오전·오후가 정해집니다 — 일행과 시간대가 엇갈릴 수 있습니다.","입장은 예약 후 발급되는 QR코드로 합니다.","16:30 이후 저녁반은 예약 없이 자유 입장입니다."],"checklist":["수성구 예약사이트 회원가입·본인인증","이용일 2일 전 06시 예약","배정 구장·회차 확인","QR 입장"],"source":"수성구 파크골프장 예약사이트·월 운영안내 공지"},
+  {"id":"gyeongju","bookingType":"online","region":"경상","name":"경주 파크골프장(1·2구장)","sub":"18홀×2 · 관외 예약제","kind":"공공","addr":"경북 경주시 석장동 1175-11(1구장) · 충효동 7-1(2구장)","badge":"관외 인터넷 예약(1일 20명)","openText":"경주시민은 현장 접수 / 경주시민 외는 경주공공서비스예약에서 인터넷 예약 (전화 예약 불가)","openRule":{"kind":"always","text":"관외 인터넷 예약(1일 20명)"},"fee":"경주시민 일일 6,000원 / 시민 외 10,000원 (1인 4시간) · 연간 시민 120,000원","closed":"매주 월요일 / 3~4월 잔디 보호 / 설·추석 당일","closedRule":{"weekdays":[1],"range":{"from":"03-01","to":"04-30"}},"window":{"kind":"days","n":14},"team":{"min":1,"max":4},"slots":[{"label":"하절기 07:00~19:00","cap":72},{"label":"동절기 08:00~18:00","cap":72}],"phone":"054-750-8595","phoneNote":"경주 1·2파크골프장 (알천 054-750-8590)","url":"https://www.gyeongju.go.kr/reserve/exp_facilities/facility_view.jsp?item_id=E0000010&mem_id=B0000042","urlLabel":"경주공공서비스예약(파크골프장)","out":"사전예약","cautions":["관외 예약 정원은 1일 20명(1팀 최대 4명)뿐입니다.","예약 후에도 18홀 정원(72명)이 차면 현장에서 대기해야 합니다.","신분증 또는 연회원증이 필수이고 현장 카드결제만 됩니다."],"checklist":["경주공공서비스예약 회원가입","구장(1·2·알천) 선택","1일 20명 정원 확인","신분증·카드"],"source":"경주공공서비스예약 파크골프장 이용안내"},
+  {"id":"sangju-nakdong","bookingType":"online","region":"경상","name":"상주 낙동강변 파크골프장","sub":"관외 예약제 · 무료","kind":"공공","addr":"경북 상주시 중동면 죽암리 1446-1","badge":"관외 15~1일 전","openText":"관내는 신분증 확인 후 현장 이용 / 관외는 이용일 15일~1일 전 상주시 통합예약 온라인 선착순","openRule":{"kind":"rolling","text":"관외 이용일 15일 ~ 1일 전"},"fee":"무료 (관내·관외)","closed":"매주 화요일 / 1월 1일·설·추석 당일 / 2~4월 잔디 보호","closedRule":{"weekdays":[2]},"window":{"kind":"days","n":15},"team":{"min":1,"max":4},"slots":[{"label":"오전 09:00~12:30 (50명)","cap":50},{"label":"오후 13:30~18:00 (50명, 동절기 17:00)","cap":50}],"phone":"054-536-0351","phoneNote":"낙동강변 파크골프장 (시 054-537-7651)","url":"https://www.sangju.go.kr/reserve/reservation/detail.tc?cyclNo=100631&mn=15393&searchTrgtClsfCd=RMS004005","urlLabel":"상주시 통합예약(낙동강변)","out":"사전예약","cautions":["전화·현장 접수는 안 됩니다 — 통합예약으로만 예약됩니다.","1인당 3명까지(총 4인) 예약되고, 1~2명이면 현장에서 조를 구성해야 합니다.","오전·오후 중복 예약은 자동 취소됩니다."],"checklist":["상주시 통합예약 로그인","낙동강변 선택","오전/오후·인원 선택","신분증"],"source":"상주시 통합예약 낙동강변 파크골프장 예약화면"},
+  {"id":"chilgok-seokjeok","bookingType":"phone","region":"경상","name":"칠곡 석적 파크골프장","sub":"36홀 · 관외 전화예약","kind":"공공","addr":"경북 칠곡군 석적읍 남율리 403","badge":"관외 7일 전부터 전화","openText":"칠곡군민은 신분증 제시 후 현장 입장 / 관외는 이용일 7일 전부터 전화예약","openRule":{"kind":"rolling","text":"관외 이용일 7일 전부터"},"fee":"무료","closed":"매주 월요일 / 1월 1일·설·추석 당일 / 근로자의 날","closedRule":{"weekdays":[1]},"window":{"kind":"days","n":7},"team":{"min":1,"max":4},"slots":[{"label":"관외 오전 09:00~13:00 (16명)","cap":16},{"label":"관외 오후 14:00~18:00 (16명)","cap":16}],"phone":"054-979-5213","phoneNote":"칠곡군 시설운영팀","url":"","urlLabel":"","out":"전화 확인","cautions":["관외 정원은 오전·오후 각 16명뿐입니다.","무료지만 예약 없이 바로 입장하는 조건은 아닙니다.","장비 대여 여부는 확인되지 않아 개인 채·공을 준비하세요."],"checklist":["054-979-5213 전화예약","희망 회차 확인","신분증","개인 장비"],"source":"칠곡군 석적파크골프장 이용방법 안내(2026-02-23)"},
+  {"id":"miryang-gagog","bookingType":"online","region":"경상","name":"밀양 가곡 파크골프장","sub":"12월 단위 예약","kind":"공공","addr":"경남 밀양시 가곡강변로 137","badge":"월 단위 접수(11월 26일~)","openText":"밀양시 통합예약에서 월 단위 접수 — 12월분은 11월 26일부터, 08:00~12:00 사이 3시간 이용","openRule":{"kind":"monthly","days":[{"day":26,"time":"09:00","label":"다음 달분(월별 변동)"}]},"fee":"유료 (요금은 예약 화면·공단 055-359-4675 확인)","closed":"매주 월요일 / 설·추석 연휴","closedRule":{"weekdays":[1]},"window":{"kind":"nextMonth"},"team":{"min":1,"max":4},"slots":[{"label":"08:00~12:00 사이 3시간","cap":40}],"phone":"055-359-4675","phoneNote":"밀양시시설관리공단 파크스포츠팀","url":"https://yeyak.miryang.go.kr/yeyak/00001/00044/00064.web","urlLabel":"밀양시 통합예약(가곡)","out":"사전예약","cautions":["월 단위로 접수하고 접수 시작일이 매달 달라집니다.","타지역 이용자는 시간이 제한됩니다(사전 예약 60명 이내).","요금은 예약 화면에서 확인해야 합니다."],"checklist":["밀양시 통합예약 회원가입","가곡 선택","월 접수일 확인","현장 카드결제"],"source":"밀양시 통합예약 가곡파크골프장·시설관리공단 이용안내"},
+  {"id":"miryang-hanam","bookingType":"online","region":"경상","name":"밀양 하남 파크골프장","sub":"12월 단위 예약","kind":"공공","addr":"경남 밀양시 하남읍 명품십리길 34","badge":"월 단위 접수(11월 25일~)","openText":"밀양시 통합예약에서 월 단위 접수 — 12월분은 11월 25일부터, 08:00~12:00 사이 3시간 이용","openRule":{"kind":"monthly","days":[{"day":25,"time":"09:00","label":"다음 달분(월별 변동)"}]},"fee":"유료 (요금은 예약 화면·공단 055-359-4676 확인)","closed":"매주 월요일 / 설·추석 연휴","closedRule":{"weekdays":[1]},"window":{"kind":"nextMonth"},"team":{"min":1,"max":4},"slots":[{"label":"08:00~12:00 사이 3시간","cap":40}],"phone":"055-359-4676","phoneNote":"밀양시시설관리공단 파크스포츠팀","url":"https://yeyak.miryang.go.kr/yeyak/00001/00044/00065.web","urlLabel":"밀양시 통합예약(하남)","out":"사전예약","cautions":["음식물 반입이 금지됩니다.","접수 시작일이 매달 바뀌어 공지 확인이 필요합니다.","관외는 1일 최대 3시간만 이용할 수 있습니다."],"checklist":["밀양시 통합예약 회원가입","하남 선택","월 접수일 확인","현장 카드결제"],"source":"밀양시 통합예약 하남파크골프장·시설관리공단 이용안내"},
+  {"id":"sacheon-mochung","bookingType":"online","region":"경상","name":"사천 모충 파크골프장","sub":"춘추절기 2부제","kind":"공공","addr":"경남 사천시 송포동 산165-1 일원","badge":"매주 월 09:00","openText":"매주 월요일 09:00 오픈 — 14일 뒤 월~일 이용분 예약 (1인 1일 1회)","openRule":{"kind":"weekly","dow":1,"time":"09:00","label":"2주 뒤 주간 예약"},"fee":"관내 2,000원 / 관외 8,000원 (만70세↑·장애인·국가유공자 50%)","closed":"매주 수요일 / 1월 1일·설·추석 당일","closedRule":{"weekdays":[3]},"window":{"kind":"days","n":14},"team":{"min":1,"max":4},"slots":[{"label":"1부 07:00~12:00 (관내 24팀·관외 12팀)","cap":144},{"label":"2부 13:00~17:30 (관내 24팀·관외 12팀)","cap":144}],"phone":"055-835-9177","phoneNote":"모충파크골프장 (녹지공원과 055-831-3416)","url":"https://www.sacheon.go.kr/sports/01170/01201/01295.web","urlLabel":"사천시 문화체육시설 통합예약(모충)","out":"사전예약","cautions":["관외 배정이 부당 12팀(35%)뿐입니다.","관내자가 관외로 신청하면 대표자는 관외요금이 적용됩니다.","예약 취소는 이용일 2일 전 16시까지입니다."],"checklist":["사천시 통합예약 회원가입","모충 선택","1부/2부 선택","현장 결제·신분증"],"source":"사천시 문화체육시설 통합예약 모충 파크골프장"},
+  {"id":"haman","bookingType":"online","region":"경상","name":"함안 파크골프장","sub":"27홀 · 관외 1부만","kind":"공공","addr":"경남 함안군 법수면 법정로 200-39 일원","badge":"매월 10·25일 10:00","openText":"매월 10일 10:00(당월 16~말일분)·25일 10:00(다음 달 1~15일분) 온라인 접수 — 관외는 1부만","openRule":{"kind":"monthly","days":[{"day":10,"time":"10:00","label":"당월 16~말일분"},{"day":25,"time":"10:00","label":"다음 달 1~15일분"}]},"fee":"함안군민 2,500원 / 관외 5,000원 (1일 1회 4시간) · 현장 결제","closed":"매주 수요일 / 설·추석 연휴·신정 / 기상특보","closedRule":{"weekdays":[3]},"window":{"kind":"days","n":30},"team":{"min":3,"max":4},"slots":[{"label":"1부 08:00~12:00 (하루 25팀)","cap":25}],"phone":"010-5169-2309","phoneNote":"함안파크골프장 (군 055-580-2321)","url":"https://www.haman.go.kr/02698/02714/02877.web?amode=view&idx=102","urlLabel":"함안군 통합예약 파크골프장","out":"사전예약","cautions":["접수일(10·25일)이 주말·공휴일이면 그 전 평일 10시에 열립니다.","관외는 오전 1부(08:00~12:00)만 이용할 수 있습니다.","1인당 접수마다 최대 5회까지만 예약됩니다.","예약현황 달력에서 하루 25팀(25/25) 단위로 잔여를 보여 줍니다."],"checklist":["함안군 통합예약 회원가입","3~4명 팀 구성","10·25일 10시 접수","허가완료 확인·현장 결제"],"source":"함안군 통합예약 파크골프장 안내"},
+  {"id":"jeju-hoechon","bookingType":"phone","region":"제주","name":"제주 회천(생활체육공원) 파크골프장","sub":"36홀","kind":"공공","addr":"제주 제주시 와흘전1길 32 (회천동)","badge":"사전예약 없음","openText":"제주 공공 파크골프장은 온라인 사전예약을 받지 않습니다 — 현장 이용, 전화로 운영 확인","openRule":{"kind":"always","text":"현장 이용 (사전예약 미운영)"},"fee":"요금은 구장 안내데스크 확인 (공식 안내에 금액 미표기)","closed":"매주 목요일 / 1.1·설·추석 연휴","closedRule":{"weekdays":[4]},"window":{"kind":"days","n":1},"team":{"min":1,"max":4},"slots":[{"label":"3~6월·10월 07:00~18:00","cap":80},{"label":"7~9월 06:00~19:00","cap":80},{"label":"11~2월 08:00~17:00","cap":80}],"phone":"064-759-8375","phoneNote":"제주시 체육진흥과 (구장 안내)","url":"https://www.psf.kr/sports/all?type=S010","urlLabel":"제주 공공체육시설 예약시스템(시설현황)","urlCta":"공식 시설 안내 열기","out":"전화 확인","cautions":["제주 공공체육시설 FAQ가 「파크골프장은 사전예약을 받지 않는다」고 안내합니다 — 가서 줄을 서는 방식입니다.","12:00~14:00은 휴게 시간이고, 매주 목요일은 휴관입니다.","관광지·민간 구장은 운영 방식이 다르니 따로 확인하세요."],"checklist":["방문 전 064-759-8375 운영 확인","목요일 휴관 피하기","개인 채·공 준비","신분증"],"source":"제주특별자치도 공공체육시설 예약시스템·제주시 파크골프장 운영표"}
+];
+
+/* v1.41 : 이 구장은 앱 8.공략 탭에 명품 모범 구장 코스 공략이 있습니다 */
+const PG_HUB_LINKS = {ydp:'yangpyeongnuri', pocheon:'pocheon', uiseong:'uiseong', gyeongsan:'hayang-mulbit', yecheon:'yecheon-hancheon', hwacheon:'hwacheon-sancheoneo', gumi:'gumi-dongrak', yangsan:'yangsan-hwangsan', westwood:'yeongcheon-westwood', phoenix:'seongju-phoenix', worldcup:'noeul'};
+
+/* =========================================================
+   저장소
+   ========================================================= */
+const K_FAV='pg_hub_fav_v1', K_RES='pg_hub_res_v1', K_CHK='pg_hub_chk_v1';
+let favs = read(K_FAV, []);
+let res  = read(K_RES, []);
+let chk  = read(K_CHK, {});
+let state = {view:'list', region:'전체', type:'전체', out:'전체', q:''};
+
+function read(k, d){ try{ const v=JSON.parse(localStorage.getItem(k)); return v==null?d:v; }catch(e){ return d; } }
+function write(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+function saveAll(){ write(K_FAV,favs); write(K_RES,res); write(K_CHK,chk); }
+function byId(id){ return COURSES.find(c=>c.id===id); }
+function esc(s){ return String(s).replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+
+/* =========================================================
+   날짜·오픈 계산
+   ========================================================= */
+const WD=['일','월','화','수','목','금','토'];
+function ymd(d){ return d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0'); }
+function ymdShort(d){ return (d.getMonth()+1)+'/'+d.getDate(); }
+function atTime(d, hhmm){ const x=new Date(d); x.setHours(+hhmm.slice(0,2), +hhmm.slice(3,5), 0, 0); return x; }
+function startOfToday(){ const t=new Date(); t.setHours(0,0,0,0); return t; }
+function addDays(d,n){ const x=new Date(d); x.setDate(x.getDate()+n); return x; }
+function diffDays(a,b){ return Math.round((b-a)/86400000); }
+
+function nextOpens(c){
+  const r=c.openRule||{}, now=new Date();
+  if(r.kind==='monthly'){
+    const out=[];
+    r.days.forEach(d=>{
+      let dt=atTime(new Date(now.getFullYear(), now.getMonth(), d.day), d.time);
+      if(dt<=now){ dt=atTime(new Date(now.getFullYear(), now.getMonth()+1, d.day), d.time); }
+      out.push({date:dt, label:d.label});
+    });
+    out.sort((a,b)=>a.date-b.date);
+    return out;
+  }
+  if(r.kind==='weekly'){
+    let dt=atTime(new Date(now), r.time);
+    let diff=(r.dow - dt.getDay() + 7) % 7;
+    if(diff===0 && dt<=now) diff=7;
+    dt=addDays(dt, diff);
+    return [{date:dt, label:r.label||'다음 오픈'}];
+  }
+  return null;
+}
+function ddayChip(c){
+  const o=nextOpens(c);
+  if(!o || !o.length) return {cls:'any', txt:'상시·공지 확인'};
+  const n=diffDays(startOfToday(), o[0].date);
+  if(n<=0) return {cls:'now', txt:'오늘 오픈'};
+  return {cls:n<=3?'now':'', txt:'D-'+n};
+}
+function closedReason(c, date){
+  const r=c.closedRule||{}, md=String(date.getMonth()+1).padStart(2,'0')+'-'+String(date.getDate()).padStart(2,'0');
+  if(r.range && md>=r.range.from && md<=r.range.to) return '잔디 생육 휴장';
+  if(r.monthDays && r.monthDays.indexOf(date.getDate())>=0) return '정기 휴장';
+  if(r.lastDay){
+    const last=new Date(date.getFullYear(), date.getMonth()+1, 0).getDate();
+    if(date.getDate()===last) return '정기 휴장(말일)';
+  }
+  if(r.weekdays && r.weekdays.indexOf(date.getDay())>=0){
+    if(r.weeks){
+      const w=Math.floor((date.getDate()-1)/7)+1;
+      if(r.weeks.indexOf(w)>=0) return '정기 휴장('+w+'주)';
+      return null;
+    }
+    return '정기 휴장';
+  }
+  return null;
+}
+function windowDates(c){
+  const t=startOfToday(), out=[];
+  if(c.window.kind==='nextMonth'){
+    const y=t.getFullYear(), m=t.getMonth()+1;
+    const first=new Date(y,m,1), last=new Date(y,m+1,0);
+    for(let d=new Date(first); d<=last; d=addDays(d,1)) out.push(new Date(d));
+  }else{
+    for(let i=0;i<c.window.n;i++) out.push(addDays(t,i));
+  }
+  return out;
+}
+function seatOf(c, dateStr, slotLabel){
+  let h=2166136261;
+  const s=c.id+'|'+dateStr+'|'+slotLabel;
+  for(let i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619); }
+  const hh=Math.abs(h);
+  const slot=c.slots.find(x=>x.label===slotLabel) || {cap:20};
+  return hh % (slot.cap+1);
+}
+function won(n){ return Number(n).toLocaleString('ko-KR'); }
+
+/* =========================================================
+   렌더 — 목록
+   ========================================================= */
+const REGIONS=['전체','서울','경기·인천','강원','충청','전라','경상','제주'];
+const TYPES=[{v:'전체',t:'전체'},{v:'online',t:'온라인'},{v:'phone',t:'전화·문자'}];
+const OUTS=[{v:'전체',t:'전체'},{v:'사전예약',t:'사전예약'},{v:'자유',t:'제한 없음'},{v:'전화 확인',t:'전화 확인'}];
+
+function chips(el, items, cur, key){
+  el.innerHTML=items.map(it=>{
+    const v=(typeof it==='string')?it:it.v, t=(typeof it==='string')?it:it.t;
+    return '<button class="chip" aria-pressed="'+(v===cur)+'" data-key="'+key+'" data-val="'+esc(v)+'">'+esc(t)+'</button>';
+  }).join('');
+}
+function initFilters(){
+  chips(document.getElementById('chipsRegion'), REGIONS, state.region, 'region');
+  chips(document.getElementById('chipsType'), TYPES, state.type, 'type');
+  chips(document.getElementById('chipsOut'), OUTS, state.out, 'out');
+}
+function filtered(){
+  const q=state.q.trim().toLowerCase();
+  return COURSES.filter(c=>{
+    if(state.region!=='전체' && c.region!==state.region) return false;
+    if(state.type!=='전체' && c.bookingType!==state.type) return false;
+    if(state.out!=='전체' && c.out!==state.out) return false;
+    if(q){
+      const hay=(c.name+' '+c.region+' '+c.addr+' '+c.sub+' '+c.badge+' '+c.openText).toLowerCase();
+      if(hay.indexOf(q)<0) return false;
+    }
+    return true;
+  });
+}
+function cardHTML(c){
+  const d=ddayChip(c), isFav=favs.indexOf(c.id)>=0;
+  const stg = PG_HUB_LINKS[c.id]
+    ? '<button class="btn-strategy" data-action="strategy" data-id="'+c.id+'">⛳ 이 구장 코스 공략 보기</button>'
+    : '';
+  const isPublic=c.kind==='공공';
+  const cap = isPublic
+    ? '<p class="cap">공공구장 · ‘바로 예약’은 제휴 모델 시제품입니다. 실제 확정은 아래 <b>공식 사이트</b>에서 하세요.</p>'
+    : '';
+  const official = c.url
+    ? '<a class="btn-official" href="'+esc(c.url)+'" target="_blank" rel="noopener">🌐 '+(c.urlCta||(isPublic?'공식 사이트에서 실예약':'공식 예약 열기'))+'</a>'
+    : '';
+  const phoneCls = c.bookingType==='phone' ? 'btn-phone strong' : 'btn-phone';
+  return ''
+  +'<article class="card'+(isFav?' faved':'')+'" data-card="'+c.id+'">'
+  +'  <div class="card-head">'
+  +'    <h3>'+esc(c.name)+'</h3>'
+  +'    <button class="fav" data-action="fav" data-id="'+c.id+'" aria-pressed="'+isFav+'" aria-label="관심 구장 '+(isFav?'해제':'추가')+'">'+(isFav?'⭐':'☆')+'</button>'
+  +'  </div>'
+  +'  <div class="meta">'
+  +'    <span class="pill reg">'+esc(c.region)+'</span>'
+  +'    <span class="pill '+(isPublic?'pub':'priv')+'">'+esc(c.kind)+'</span>'
+  +'    <span class="pill">'+esc(c.sub)+'</span>'
+  +'    <span class="pill">타구민 '+(c.out==='자유'?'제한 없음':esc(c.out))+'</span>'
+  +'  </div>'
+  +'  <div class="openline"><span class="badge-open">🗓 '+esc(c.badge)+'</span><span class="dday '+d.cls+'">'+d.txt+'</span></div>'
+  +'  <div class="facts">'
+  +'    <div class="fact"><b>예약 오픈</b><span>'+esc(c.openText)+'</span></div>'
+  +'    <div class="fact"><b>이용 요금</b><span>'+esc(c.fee)+'</span></div>'
+  +'    <div class="fact"><b>휴장일</b><span>'+esc(c.closed)+'</span></div>'
+  +'    <div class="fact"><b>문의</b><span>'+esc(c.phone)+' · '+esc(c.phoneNote)+'</span></div>'
+  +'  </div>'
+  +'  <ul class="cautions">'+c.cautions.slice(0,3).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'
+  +  cap
+  +'  <button class="btn-primary" data-action="book" data-id="'+c.id+'">📅 웹에서 바로 예약</button>'
+  +  stg
+  +'  <div class="sub-actions">'+official
+  +'    <a class="'+phoneCls+'" href="tel:'+esc(c.phone.replace(/[^0-9+]/g,''))+'">📞 전화 문의(차선)</a>'
+  +'  </div>'
+  +'  <p class="micro">'+(isPublic
+      ? '웹 예약은 제휴·민간 구장에 적용될 모습을 보여 주는 시연 화면입니다.'
+      : '민간구장 예약 화면도 시제품이며, 실제 확정 전 구장 전화 확인이 필요합니다.')+'</p>'
+  +'</article>';
+}
+function renderList(){
+  const list=filtered();
+  document.getElementById('countLine').textContent='전국 70곳 중 '+list.length+'곳 표시 · 공식사이트 실예약 기준 · 확인 2026.12.03';
+  document.getElementById('cards').innerHTML = list.length
+    ? list.map(cardHTML).join('')
+    : '<div class="empty"><div class="big">🔍</div><h3>조건에 맞는 구장이 없습니다</h3><p>지역·예약 방식을 바꾸거나 검색어를 짧게 입력해 보세요.</p><button data-action="reset">필터 초기화</button></div>';
+}
+
+/* =========================================================
+   렌더 — 관심 구장
+   ========================================================= */
+function favCardHTML(c){
+  const o=nextOpens(c);
+  let openLine='';
+  if(o && o.length){
+    openLine='<p class="v">'+ymd(o[0].date)+' ('+WD[o[0].date.getDay()]+') '+String(o[0].date.getHours()).padStart(2,'0')+':'+String(o[0].date.getMinutes()).padStart(2,'0')+' · '+esc(o[0].label)+'</p>';
+    if(o.length>1){
+      openLine+='<p class="s">다음 차수: '+ymd(o[1].date)+' ('+WD[o[1].date.getDay()]+') '+String(o[1].date.getHours()).padStart(2,'0')+':'+String(o[1].date.getMinutes()).padStart(2,'0')+' · '+esc(o[1].label)+'</p>';
+    }
+  }else{
+    openLine='<p class="v">'+esc(c.openText)+'</p>';
+  }
+  const d=ddayChip(c);
+  const checks=c.checklist.map((t,i)=>{
+    const key=c.id+':'+i, on=!!chk[key];
+    return '<li><label><input type="checkbox" data-chk="'+key+'" '+(on?'checked':'')+'><span>'+esc(t)+'</span></label></li>';
+  }).join('');
+  return ''
+  +'<article class="favcard" data-card="'+c.id+'">'
+  +'  <div class="fh"><h3>'+esc(c.name)+'</h3><span class="dday '+d.cls+'">'+d.txt+'</span></div>'
+  +'  <div class="openbox"><p class="t">다음 예약 오픈</p>'+openLine+'</div>'
+  +'  <p class="tiny" style="margin:0">'+esc(c.badge)+' · '+esc(c.fee)+'</p>'
+  +'  <ul class="checklist">'+checks+'</ul>'
+  +'  <div class="sub-actions" style="margin-top:10px">'
+  +'    <button class="btn-primary" style="min-height:52px;font-size:17px" data-action="book" data-id="'+c.id+'">📅 웹에서 바로 예약</button>'
+  +  (PG_HUB_LINKS[c.id]?'<button class="btn-strategy" style="min-height:52px;font-size:17px" data-action="strategy" data-id="'+c.id+'">⛳ 이 구장 코스 공략 보기</button>':'')
+  +'  </div>'
+  +'  <div class="sub-actions">'
+  +    (c.url?'<a class="btn-official" href="'+esc(c.url)+'" target="_blank" rel="noopener">🌐 '+(c.urlCta||'공식 사이트')+'</a>':'')
+  +'    <a class="btn-phone" href="tel:'+esc(c.phone.replace(/[^0-9+]/g,''))+'">📞 전화(차선)</a>'
+  +'  </div>'
+  +'</article>';
+}
+function renderFav(){
+  const el=document.getElementById('favList');
+  const list=favs.map(byId).filter(Boolean);
+  if(!list.length){
+    el.innerHTML='<div class="empty"><div class="big">⭐</div><h3>관심 구장을 담아 보세요</h3><p>구장 카드의 별을 누르면 다음 예약 오픈일과 준비 체크리스트가 여기에 모입니다.</p><button data-action="go-list">구장 둘러보기</button></div>';
+    return;
+  }
+  list.sort((a,b)=>{
+    const oa=nextOpens(a), ob=nextOpens(b);
+    if(oa&&ob) return oa[0].date-ob[0].date;
+    return 0;
+  });
+  el.innerHTML=list.map(favCardHTML).join('');
+}
+
+/* =========================================================
+   렌더 — 내 예약
+   ========================================================= */
+function renderRes(){
+  const el=document.getElementById('resList');
+  const alive=res.filter(r=>r.status!=='취소');
+  document.getElementById('resCount').textContent=String(alive.length);
+  if(!res.length){
+    el.innerHTML='<div class="empty"><div class="big">📅</div><h3>아직 예약 내역이 없습니다</h3><p>구장 카드에서 <b>웹에서 바로 예약</b>을 눌러 시제품 예약을 만들어 보세요. 이 폰에만 저장됩니다.</p><button data-action="go-list">구장 둘러보기</button></div>';
+    return;
+  }
+  el.innerHTML=res.slice().sort((a,b)=>a.date<b.date?1:-1).map(r=>{
+    const c=byId(r.courseId);
+    const canceled=r.status==='취소';
+    return ''
+    +'<article class="rescard '+(canceled?'canceled':'done')+'">'
+    +'  <div class="res-top"><span class="pill '+(canceled?'':'reg')+'">'+(canceled?'취소됨':'시연 예약')+'</span><span class="resno">'+esc(r.no)+'</span></div>'
+    +'  <h3>'+esc(r.courseName)+'</h3>'
+    +'  <p><b>'+esc(r.dateLabel)+'</b> · '+esc(r.slot)+' · '+r.party+'명</p>'
+    +'  <p class="who">예약자 '+esc(r.name)+' · '+esc(r.phone)+(r.companions.length?' · 동반 '+r.companions.map(esc).join(', '):'')+'</p>'
+    +'  <div class="res-actions">'
+    +    (canceled?'':'<button class="danger" data-action="cancel" data-id="'+r.no+'">예약 취소</button>')
+    +    (c&&c.url?'<a href="'+esc(c.url)+'" target="_blank" rel="noopener">공식 사이트 확인</a>':'<a href="tel:'+esc((c?c.phone:'').replace(/[^0-9+]/g,''))+'">전화 확인</a>')
+    +'  </div>'
+    +'</article>';
+  }).join('');
+}
+
+/* =========================================================
+   탭 전환
+   ========================================================= */
+function switchView(v){
+  state.view=v;
+  document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected', String(b.dataset.view===v)));
+  document.getElementById('view-list').hidden = v!=='list';
+  document.getElementById('view-fav').hidden  = v!=='fav';
+  document.getElementById('view-res').hidden  = v!=='res';
+  if(v==='fav') renderFav();
+  if(v==='res') renderRes();
+  window.scrollTo({top:0,behavior:'instant'});
+}
+
+/* =========================================================
+   예약 시트
+   ========================================================= */
+let bk=null;
+function openBooking(id){
+  const c=byId(id); if(!c) return;
+  bk={course:c, date:null, slot:null, party:c.team.min, name:'', phone:'', companions:[]};
+  document.getElementById('bkKind').textContent = c.kind+' · '+c.region+' · '+c.sub.replace(' · 민간','').replace(' · 공공','');
+  document.getElementById('bkTitle').textContent = c.name;
+  const pub=c.kind==='공공';
+  const notice = pub
+    ? '※ 공공구장은 현재 지자체 API 미개방으로 아래 <b>[공식 사이트에서 실예약]</b>이 최종 확정 경로이며, 본 화면은 제휴·민간 구장에 적용되는 즉시 웹 예약 시제품입니다.'
+    : '※ 이 화면은 <b>시제품 데모</b>입니다. 실제 예약 확정 전에 구장 전화('+esc(c.phone)+')·공식 안내로 확인해야 합니다.';
+  const official = c.url
+    ? '<a class="btn-official" style="margin:0 0 12px" href="'+esc(c.url)+'" target="_blank" rel="noopener">🌐 '+(pub?'공식 사이트에서 실예약':'공식 예약 페이지 열기')+'</a>'
+    : '';
+  document.getElementById('bkBody').innerHTML = ''
+    +'<div class="notice">'+notice+'</div>'
+    +official
+    +'<h3>1. 날짜 선택</h3>'
+    +'<p class="hint">'+esc(c.openText)+'<br>휴장: '+esc(c.closed)+'<br><b>날짜 줄은 옆으로 넘겨 고를 수 있습니다.</b></p>'
+    +'<div class="dates" id="bkDates"></div>'
+    +'<p class="micro" id="bkDateMsg" style="margin-top:2px">날짜를 선택하면 시간대가 열립니다.</p>'
+    +'<h3>2. 시간대 선택</h3>'
+    +'<div class="slots" id="bkSlots"><p class="micro">먼저 날짜를 선택하세요.</p></div>'
+    +'<h3>3. 인원과 예약자 정보</h3>'
+    +'<div class="field"><label for="bkParty">인원 ('+c.team.min+'~'+c.team.max+'명'+(c.team.min===c.team.max?' · 이 구장은 4명 필수':'')+')</label>'
+    +'<select id="bkParty">'+partyOptions(c)+'</select></div>'
+    +'<div class="people" id="bkPeople"></div>'
+    +'<div class="field"><label for="bkName">예약자 이름</label><input id="bkName" type="text" autocomplete="name" placeholder="예: 홍길동"></div>'
+    +'<div class="field"><label for="bkPhone">연락처</label><input id="bkPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000"></div>'
+    +'<div class="summary" id="bkSummary"></div>'
+    +'<button class="btn-confirm" id="bkConfirm" disabled>예약 확정하기</button>'
+    +'<p class="micro">잔여석은 화면 시연용 가상 수치입니다. 실제 잔여 여부는 공식 예약 화면에서 확인하세요.</p>';
+
+  document.getElementById('bkOverlay').hidden=false;
+  document.body.style.overflow='hidden';
+
+  renderDates();
+  renderSlots();
+  renderPeople();
+  bindBookEvents();
+  updateSummary();
+  setTimeout(()=>{ const el=document.getElementById('bkDates'); if(el) el.scrollLeft=0; }, 30);
+}
+function partyOptions(c){
+  let s='';
+  for(let n=c.team.min;n<=c.team.max;n++) s+='<option value="'+n+'">'+n+'명</option>';
+  return s;
+}
+function renderDates(){
+  const c=bk.course, box=document.getElementById('bkDates');
+  const dates=windowDates(c);
+  box.innerHTML=dates.map(d=>{
+    const reason=closedReason(c,d);
+    const sel=bk.date && bk.date.getTime()===d.getTime();
+    return '<button class="dbtn'+(reason?' closed':'')+'" '+(reason?'disabled aria-disabled="true"':'')+' aria-pressed="'+!!sel+'" data-date="'+d.toISOString()+'">'
+      +'<span class="w">'+WD[d.getDay()]+'</span><span class="d">'+d.getDate()+'</span><span class="m">'+(reason?'휴장':(d.getMonth()+1)+'월')+'</span></button>';
+  }).join('');
+  box.querySelectorAll('[data-date]').forEach(b=>{
+    b.addEventListener('click',()=>{
+      if(b.disabled) return;
+      const d=new Date(b.dataset.date);
+      bk.date=d; bk.slot=null;
+      renderDates(); renderSlots(); updateSummary();
+    });
+  });
+}
+function renderSlots(){
+  const c=bk.course, box=document.getElementById('bkSlots');
+  if(!bk.date){ box.innerHTML='<p class="micro">먼저 날짜를 선택하세요.</p>'; return; }
+  box.innerHTML=c.slots.map(s=>{
+    const seats=seatOf(c, ymdShort(bk.date), s.label);
+    const cls=seats===0?'full':(seats<=5?'low':'');
+    const txt=seats===0?'마감':'잔여 '+seats+'석';
+    return '<button class="sbtn" data-slot="'+esc(s.label)+'" '+(seats===0?'disabled':'')+' aria-pressed="'+(bk.slot===s.label)+'">'
+      +'<b>'+esc(s.label)+'</b><span class="seat '+cls+'">'+txt+'</span></button>';
+  }).join('');
+  box.querySelectorAll('[data-slot]').forEach(b=>{
+    b.addEventListener('click',()=>{
+      if(b.disabled) return;
+      bk.slot=b.dataset.slot;
+      renderSlots(); updateSummary();
+    });
+  });
+}
+function renderPeople(){
+  const c=bk.course, box=document.getElementById('bkPeople');
+  const n=Math.max(0, bk.party-1);
+  let html='';
+  for(let i=0;i<n;i++){
+    html+='<div class="field" style="margin:0"><label for="bkP'+i+'">동반자 '+(i+1)+' 이름</label>'
+      +'<input id="bkP'+i+'" data-comp="'+i+'" type="text" placeholder="동반자 이름"></div>';
+  }
+  box.innerHTML=html||'<p class="micro" style="margin:0">1명 예약입니다. 동반자 입력은 없습니다.</p>';
+  box.querySelectorAll('[data-comp]').forEach(inp=>{
+    inp.addEventListener('input',()=>{ bk.companions[+inp.dataset.comp]=inp.value; updateSummary(); });
+  });
+}
+function bindBookEvents(){
+  const party=document.getElementById('bkParty');
+  party.value=String(bk.party);
+  party.addEventListener('change',()=>{
+    bk.party=+party.value;
+    bk.companions=bk.companions.slice(0, bk.party-1);
+    renderPeople(); updateSummary();
+  });
+  const name=document.getElementById('bkName');
+  name.addEventListener('input',()=>{ bk.name=name.value; updateSummary(); });
+  const phone=document.getElementById('bkPhone');
+  phone.addEventListener('input',()=>{ bk.phone=phone.value; updateSummary(); });
+  const ok=document.getElementById('bkConfirm');
+  ok.addEventListener('click', confirmBooking);
+}
+function phoneOk(v){ return (v.replace(/[^0-9]/g,'').length>=9); }
+function updateSummary(){
+  const c=bk.course;
+  const s=document.getElementById('bkSummary');
+  if(!s) return;
+  const dateStr=bk.date? (ymd(bk.date)+' ('+WD[bk.date.getDay()]+')') : '날짜 미선택';
+  s.innerHTML=''
+    +'<div class="row"><span>구장</span><span>'+esc(c.name)+'</span></div>'
+    +'<div class="row"><span>날짜</span><span>'+dateStr+'</span></div>'
+    +'<div class="row"><span>시간</span><span>'+(bk.slot?esc(bk.slot):'시간 미선택')+'</span></div>'
+    +'<div class="row"><span>인원</span><span>'+bk.party+'명</span></div>'
+    +'<div class="row"><span>요금</span><span>'+esc(c.fee)+'</span></div>';
+  const btn=document.getElementById('bkConfirm');
+  if(btn){
+    const ok = bk.date && bk.slot && bk.name.trim().length>=2 && phoneOk(bk.phone);
+    btn.disabled=!ok;
+    btn.textContent = ok?'예약 확정하기':'날짜·시간·이름·연락처를 입력하세요';
+  }
+}
+function confirmBooking(){
+  const c=bk.course;
+  if(!(bk.date && bk.slot && bk.name.trim().length>=2 && phoneOk(bk.phone))) return;
+  const no='PG-'+String(bk.date.getFullYear()).slice(2)+String(bk.date.getMonth()+1).padStart(2,'0')+String(bk.date.getDate()).padStart(2,'0')+'-'+String(Math.floor(Math.random()*9000)+1000);
+  const rec={
+    no:no, courseId:c.id, courseName:c.name,
+    date:bk.date.toISOString().slice(0,10),
+    dateLabel:ymd(bk.date)+' ('+WD[bk.date.getDay()]+')',
+    slot:bk.slot, party:bk.party, name:bk.name.trim(), phone:bk.phone.trim(),
+    companions:bk.companions.filter(x=>x&&x.trim()).map(x=>x.trim()),
+    createdAt:new Date().toISOString(), status:'확정'
+  };
+  res.push(rec); saveAll(); renderRes();
+  showSuccess(rec, c);
+}
+function showSuccess(rec, c){
+  const pub=c.kind==='공공';
+  document.getElementById('bkBody').innerHTML=''
+    +'<div class="success">'
+    +'  <div class="tick">✓</div>'
+    +'  <h3>시연 예약이 저장되었습니다</h3>'
+    +'  <p class="big-no">'+esc(rec.no)+'</p>'
+    +'  <dl>'
+    +'    <dt>구장</dt><dd>'+esc(rec.courseName)+'</dd>'
+    +'    <dt>날짜·시간</dt><dd>'+esc(rec.dateLabel)+' · '+esc(rec.slot)+'</dd>'
+    +'    <dt>인원</dt><dd>'+rec.party+'명</dd>'
+    +'    <dt>예약자</dt><dd>'+esc(rec.name)+' · '+esc(rec.phone)+'</dd>'
+    +'  </dl>'
+    +'  <div class="notice" style="text-align:left">'+(pub
+        ? '이 번호는 이 브라우저에만 저장된 <b>시연 예약</b>입니다. 실제 구장 예약이 아닙니다. 아래 공식 사이트에서 실제 예약을 완료해 주세요.'
+        : '이 번호는 <b>시제품 예약</b>입니다. 실제 확정은 구장 전화('+esc(c.phone)+')로 확인해 주세요.')+'</div>'
+    +'  <div class="btns">'
+    +    (c.url?'<a href="'+esc(c.url)+'" target="_blank" rel="noopener">'+(pub?'🌐 공식 사이트에서 실예약':'🌐 공식 예약 페이지')+'</a>':'<a href="tel:'+esc(c.phone.replace(/[^0-9+]/g,''))+'">📞 구장에 전화하기</a>')
+    +'    <button class="ghost" data-action="go-res">📅 내 예약 내역 보기</button>'
+    +'    <button class="ghost" data-action="close">닫기</button>'
+    +'  </div>'
+    +'</div>';
+  document.querySelectorAll('#bkBody [data-action="go-res"]').forEach(b=>b.addEventListener('click',()=>{ closeBooking(); switchView('res'); }));
+  document.querySelectorAll('#bkBody [data-action="close"]').forEach(b=>b.addEventListener('click',closeBooking));
+}
+function closeBooking(){
+  document.getElementById('bkOverlay').hidden=true;
+  document.body.style.overflow='';
+  bk=null;
+  renderList(); if(state.view==='fav') renderFav(); if(state.view==='res') renderRes();
+}
+
+/* =========================================================
+   이벤트
+   ========================================================= */
+let toastTimer=null;
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('on'), 2200);
+}
+function toggleFav(id){
+  const i=favs.indexOf(id);
+  if(i>=0){ favs.splice(i,1); toast('관심 구장에서 뺐습니다.'); }
+  else { favs.push(id); toast('관심 구장에 담았습니다. ⭐ 탭에서 확인하세요.'); }
+  saveAll(); renderList(); renderFav();
+  document.getElementById('favCount').textContent=String(favs.length);
+}
+
+document.addEventListener('click', function(e){
+  const tab=e.target.closest('.tab');
+  if(tab){ switchView(tab.dataset.view); return; }
+  const chip=e.target.closest('.chip');
+  if(chip){
+    state[chip.dataset.key]=chip.dataset.val;
+    initFilters(); renderList(); return;
+  }
+  const act=e.target.closest('[data-action]');
+  if(!act) return;
+  const a=act.dataset.action;
+  if(a==='fav'){ toggleFav(act.dataset.id); }
+  else if(a==='book'){ openBooking(act.dataset.id); }
+  else if(a==='go-list'){ switchView('list'); }
+  else if(a==='reset'){ state.region='전체'; state.type='전체'; state.out='전체'; state.q=''; document.getElementById('q').value=''; initFilters(); renderList(); }
+  else if(a==='cancel'){ armCancel(act); }
+  else if(a==='strategy'){
+    const sl=PG_HUB_LINKS[act.dataset.id];
+    if(!sl) return;
+    if(window.parent&&window.parent!==window){
+      try{ window.parent.postMessage({pg:'pgHubStrategy', slug:sl}, '*'); return; }catch(e){}
+    }
+    /* v1.42 : 별도 주소(booking.html)로 열었을 때는 앱의 8.공략 탭으로 안내한다 */
+    toast('앱 [8.공략] 탭에서 이 구장의 명품 코스 공략을 볼 수 있습니다.');
+  }
+});
+
+let armed=null, armedTimer=null;
+function armCancel(btn){
+  const no=btn.dataset.id;
+  if(armed===no){
+    const r=res.find(x=>x.no===no);
+    if(r){ r.status='취소'; saveAll(); renderRes(); toast('시연 예약을 취소했습니다.'); }
+    armed=null; return;
+  }
+  armed=no;
+  const old=btn.textContent;
+  btn.textContent='한 번 더 누르면 취소';
+  clearTimeout(armedTimer);
+  armedTimer=setTimeout(()=>{ armed=null; if(document.body.contains(btn)) btn.textContent=old; }, 3000);
+}
+
+document.getElementById('q').addEventListener('input', function(){
+  state.q=this.value; renderList();
+});
+document.addEventListener('change', function(e){
+  const cb=e.target.closest('[data-chk]');
+  if(cb){ chk[cb.dataset.chk]=cb.checked; saveAll(); }
+});
+document.getElementById('bkClose').addEventListener('click', closeBooking);
+document.getElementById('bkOverlay').addEventListener('click', function(e){ if(e.target===this) closeBooking(); });
+document.addEventListener('keydown', function(e){ if(e.key==='Escape' && !document.getElementById('bkOverlay').hidden) closeBooking(); });
+
+/* =========================================================
+   시작
+   ========================================================= */
+function init(){
+  document.getElementById('favCount').textContent=String(favs.length);
+  const src=document.getElementById('sourceList');
+  const seen={};
+  src.innerHTML=COURSES.map(c=>{
+    const key=c.source;
+    if(seen[key]) return '';
+    seen[key]=1;
+    return '<li><b>'+esc(c.name)+'</b> — '+esc(c.source)+(c.url?' · <a href="'+esc(c.url)+'" target="_blank" rel="noopener">바로가기</a>':' · 전화 문의')+'</li>';
+  }).join('');
+  initFilters();
+  renderList();
+  renderFav();
+  renderRes();
+}
+/* ── v1.42 : about:srcdoc(iframe) 안에서는 target="_blank" 링크가 차단되어 아무 반응이 없다.
+   클릭을 가로채 앱(부모) 창에 열기를 넘기고, 그래도 막히면 실제 링크가 있는 안내 판을 띄운다. ── */
+function pgHubHost(url){
+  try { return String(new URL(url).hostname).replace(/^www\./,''); } catch(e){ return ''; }
+}
+function pgHubFallbackBar(url){
+  var old=document.getElementById('pgOpenBar');
+  if(old&&old.parentNode) old.parentNode.removeChild(old);
+  var bar=document.createElement('div');
+  bar.id='pgOpenBar';
+  bar.setAttribute('style','position:fixed;left:10px;right:10px;bottom:12px;z-index:99999;background:#0f172a;color:#fff;border-radius:16px;padding:13px 14px;box-shadow:0 12px 34px rgba(0,0,0,.38);font-size:14px;line-height:1.45;text-align:left');
+  var t=document.createElement('div');
+  t.setAttribute('style','font-weight:900;font-size:15px;margin-bottom:4px');
+  t.textContent='🌐 새 탭이 자동으로 열리지 않았습니다';
+  var s2=document.createElement('div');
+  s2.setAttribute('style','font-size:12.5px;opacity:.82;margin-bottom:10px');
+  s2.textContent='아래 버튼을 한 번 눌러 주세요 · '+(pgHubHost(url)||'공식 사이트');
+  var a=document.createElement('a');
+  a.href=url; a.target='_blank'; a.rel='noopener';
+  a.textContent='🌐 공식 사이트 새 탭에서 열기';
+  a.setAttribute('style','display:inline-block;background:#10b981;color:#062e26;font-weight:900;font-size:15px;padding:11px 14px;border-radius:12px;text-decoration:none;min-height:46px;line-height:24px');
+  var x=document.createElement('button');
+  x.type='button'; x.textContent='닫기';
+  x.setAttribute('style','margin-left:8px;background:transparent;color:#cbd5e1;border:1px solid #475569;border-radius:12px;padding:10px 14px;font-size:14px;font-weight:800;min-height:46px');
+  x.onclick=function(){ if(bar.parentNode) bar.parentNode.removeChild(bar); };
+  bar.appendChild(t); bar.appendChild(s2); bar.appendChild(a); bar.appendChild(x);
+  document.body.appendChild(bar);
+  setTimeout(function(){ if(bar.parentNode) bar.parentNode.removeChild(bar); },15000);
+  return false;
+}
+function pgHubOpenExternal(url){
+  /* 1) 사용자 제스처가 살아 있는 지금, 앱(부모) 창에서 동기적으로 열어 본다 */
+  var w=null;
+  try{
+    if(window.parent&&window.parent!==window) w=window.parent.open(url,'_blank');
+    else w=window.open(url,'_blank');
+    if(w){
+      try{ w.opener=null; }catch(e0){}
+      /* 브라우저가 창 개체는 주면서 실제로는 막는 경우까지 잡는다 */
+      setTimeout(function(){
+        var dead=false;
+        try{ dead=w.closed; }catch(e2){ dead=false; }
+        if(dead){
+          if(window.parent&&window.parent!==window){ try{ window.parent.postMessage({pg:'pgHubOpenUrl',url:url},'*'); return; }catch(e3){} }
+          pgHubFallbackBar(url);
+        }
+      },900);
+      return true;
+    }
+  }catch(err){ w=null; }
+  /* 2) 앱(부모)에 위임 — 부모가 직접 열거나 안내 판을 띄운다 */
+  if(window.parent&&window.parent!==window){
+    try{ window.parent.postMessage({pg:'pgHubOpenUrl',url:url},'*'); return true; }catch(e1){}
+  }
+  /* 3) 최후 폴백 — 이 화면 안에 실제 링크 안내 판 */
+  return pgHubFallbackBar(url);
+}
+document.addEventListener('click',function(e){
+  if(e.defaultPrevented) return;
+  if(e.button!==undefined&&e.button!==0) return;
+  if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;
+  var a=(e.target&&e.target.closest)?e.target.closest('a[href]'):null;
+  if(!a) return;
+  var href=a.getAttribute('href')||'';
+  if(!/^https?:\/\//i.test(href)) return; /* tel:·전화 링크는 그대로 둔다 */
+  e.preventDefault();
+  pgHubOpenExternal(href);
+},true);
+init();
+</script>
+<script>
+/* v1.44 : 예약 허브를 iframe(srcdoc)으로 격리해 앱의 CSS·JS·localStorage와 섞이지 않게 한다.
+   허브 저장 키는 pg_hub_fav_v1 / pg_hub_res_v1 / pg_hub_chk_v1 — 앱 키와 겹치지 않는다. */
+function pgHubSrcDoc() {
+  var el = document.getElementById("pgHubSrc");
+  if (!el) return "";
+  return el.textContent + "\n<\/script>\n</body>\n</html>";
+}
+function pgHubFit() {
+  var f = document.getElementById("pgHubFrame");
+  var tabs = document.querySelector(".tabs");
+  if (!f || !tabs) return;
+  var top = Math.max(0, Math.round(tabs.getBoundingClientRect().bottom));
+  var vh = window.innerHeight || document.documentElement.clientHeight;
+  f.style.top = top + "px";
+  f.style.height = Math.max(200, vh - top) + "px";
+}
+function pgHubOpen() {
+  var f = document.getElementById("pgHubFrame");
+  if (!f) return;
+  if (!f.getAttribute("data-loaded")) {
+    f.setAttribute("data-loaded", "1");
+    f.setAttribute("srcdoc", pgHubSrcDoc());
+  }
+  pgHubFit();
+  requestAnimationFrame(pgHubFit);
+  setTimeout(pgHubFit, 150);
+  setTimeout(pgHubFit, 500);
+}
+window.addEventListener("resize", function () { setTimeout(pgHubFit, 80); });
+window.addEventListener("orientationchange", function () { setTimeout(pgHubFit, 250); });
+if (window.visualViewport) { window.visualViewport.addEventListener("resize", function () { setTimeout(pgHubFit, 80); }); }
+/* 허브 카드의 [⛳ 이 구장 코스 공략 보기] → 앱 8.공략 탭의 그 구장 카드로 이동 */
+window.addEventListener("message", function (e) {
+  if (!e.data || e.data.pg !== "pgHubStrategy") return;
+  var f = document.getElementById("pgHubFrame");
+  if (!f || e.source !== f.contentWindow) return;
+  var slug = String(e.data.slug || "");
+  if (!slug) return;
+  try { openStrategy(slug); } catch (err) {}
+});
+/* v1.44 : 허브(iframe) 안에서 막힌 외부 공식 사이트 링크 열기를 앱 창이 대신 받는다 */
+window.addEventListener("message", function (e) {
+  if (!e.data || e.data.pg !== "pgHubOpenUrl") return;
+  var f = document.getElementById("pgHubFrame");
+  if (!f || e.source !== f.contentWindow) return;
+  var url = String(e.data.url || "");
+  if (!/^https?:\/\//i.test(url)) return;
+  var w = null;
+  try { w = window.open(url, "_blank"); if (w) { try { w.opener = null; } catch (e0) {} } } catch (err) { w = null; }
+  if (!w) pgShowOpenBar(url);
+});
+function pgShowOpenBar(url) {
+  var old = document.getElementById("pgOpenBarApp");
+  if (old && old.parentNode) old.parentNode.removeChild(old);
+  var bar = document.createElement("div");
+  bar.id = "pgOpenBarApp";
+  bar.setAttribute("style", "position:fixed;left:10px;right:10px;bottom:14px;z-index:99999;background:#0f172a;color:#fff;border-radius:16px;padding:13px 14px;box-shadow:0 12px 34px rgba(0,0,0,.38);font-size:14px;line-height:1.45;text-align:left");
+  var t = document.createElement("div");
+  t.setAttribute("style", "font-weight:900;font-size:15px;margin-bottom:4px");
+  t.textContent = "🌐 새 탭이 자동으로 열리지 않았습니다";
+  var s = document.createElement("div");
+  s.setAttribute("style", "font-size:12.5px;opacity:.82;margin-bottom:10px");
+  var host = "";
+  try { host = String(new URL(url).hostname).replace(/^www\./, ""); } catch (e1) {}
+  s.textContent = "아래 버튼을 한 번 눌러 주세요 · " + (host || "공식 사이트");
+  var a = document.createElement("a");
+  a.href = url; a.target = "_blank"; a.rel = "noopener";
+  a.textContent = "🌐 공식 사이트 새 탭에서 열기";
+  a.setAttribute("style", "display:inline-block;background:#10b981;color:#062e26;font-weight:900;font-size:15px;padding:11px 14px;border-radius:12px;text-decoration:none;min-height:46px;line-height:24px");
+  var x = document.createElement("button");
+  x.type = "button"; x.textContent = "닫기";
+  x.setAttribute("style", "margin-left:8px;background:transparent;color:#cbd5e1;border:1px solid #475569;border-radius:12px;padding:10px 14px;font-size:14px;font-weight:800;min-height:46px");
+  x.onclick = function () { if (bar.parentNode) bar.parentNode.removeChild(bar); };
+  bar.appendChild(t); bar.appendChild(s); bar.appendChild(a); bar.appendChild(x);
+  document.body.appendChild(bar);
+  setTimeout(function () { if (bar.parentNode) bar.parentNode.removeChild(bar); }, 15000);
+}
+</script>
+<style>
+/* ================= v1.45 : 📺 교실 TV 수업 모드 (복지관·활력충전소 빔프로젝터용) ================= */
+#clsTV{
+  --bg:linear-gradient(180deg,#f6fbff 0%,#eaf2fb 100%);
+  --card:#ffffff; --line:#d5e3f0; --ink:#0b1728; --muted:#48607a;
+  --head:#0f2b46; --soft:#eef6ff; --accent:#0f766e;
+  position:fixed; inset:0; z-index:9700; display:none; flex-direction:column;
+  background:var(--bg); color:var(--ink); font-family:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+  -webkit-text-size-adjust:100%; text-align:left; letter-spacing:-.2px;
+}
+#clsTV.on{display:flex}
+#clsTV[data-theme="dark"]{
+  --bg:linear-gradient(180deg,#08121f 0%,#0d1c2e 100%);
+  --card:#122238; --line:#27405c; --ink:#f2f7fd; --muted:#a7bcd2;
+  --head:#050d17; --soft:#16283f; --accent:#34d399;
+}
+#clsTV, #clsTV *{box-sizing:border-box;}
+#clsTV button{font-family:inherit; -webkit-appearance:none; appearance:none;}
+#clsTV .cls-head{
+  display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+  padding:8px clamp(10px,1.6vw,20px); background:var(--head); color:#fff;
+  box-shadow:0 2px 10px rgba(2,6,23,.28);
+}
+#clsTV .cls-brand{font-size:clamp(15px,2.1vh,22px); font-weight:900; white-space:nowrap;}
+#clsTV .cls-brand i{font-style:normal; font-size:11px; font-weight:800; background:#f59e0b; color:#3b2100; border-radius:999px; padding:2px 7px; margin-left:5px; vertical-align:middle;}
+#clsTV .cls-steps{display:flex; gap:6px; flex:1 1 420px; flex-wrap:wrap; justify-content:center;}
+#clsTV .cls-step{
+  display:inline-flex; align-items:center; gap:7px; cursor:pointer;
+  background:rgba(255,255,255,.13); border:2px solid transparent; color:#dbeafe;
+  border-radius:999px; padding:5px 11px; font-size:clamp(11px,1.55vh,15px); font-weight:800;
+}
+#clsTV .cls-step b{
+  display:inline-flex; align-items:center; justify-content:center; width:22px; height:22px;
+  border-radius:999px; background:rgba(255,255,255,.22); font-size:12px; font-weight:900;
+}
+#clsTV .cls-step.on{background:#f59e0b; border-color:#fff; color:#3b2100;}
+#clsTV .cls-step.on b{background:#fff; color:#3b2100;}
+#clsTV .cls-step.done{background:#0f9d6f; color:#fff;}
+#clsTV .cls-step .lb{display:inline;}
+#clsTV .cls-tools{display:flex; gap:6px;}
+#clsTV .cls-tool{
+  background:rgba(255,255,255,.16); color:#fff; border:0; border-radius:10px;
+  padding:8px 11px; font-size:clamp(12px,1.6vh,14px); font-weight:800; cursor:pointer; min-height:40px;
+}
+#clsTV .cls-tool:active{background:rgba(255,255,255,.32);}
+#clsTV .cls-body{flex:1 1 auto; overflow-y:auto; -webkit-overflow-scrolling:touch; padding:clamp(10px,2.1vh,26px) clamp(10px,2.4vw,46px);}
+#clsTV .cls-pane{display:none; max-width:1500px; margin:0 auto;}
+#clsTV .cls-pane.on{display:block;}
+#clsTV h2.cls-h{font-size:clamp(21px,3.7vh,40px); font-weight:900; margin:0 0 4px; line-height:1.2; letter-spacing:-1px;}
+#clsTV p.cls-sub{font-size:clamp(14px,2.1vh,21px); color:var(--muted); font-weight:700; margin:0 0 clamp(10px,1.8vh,18px); line-height:1.45;}
+#clsTV b{font-weight:900;}
+
+/* 1단계 체크리스트 */
+#clsTV .cls-checks{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(8px,1.2vh,14px);}
+@media (max-width:760px){#clsTV .cls-checks{grid-template-columns:1fr;}}
+#clsTV .cls-check{
+  display:flex; align-items:flex-start; gap:12px; width:100%; text-align:left; cursor:pointer;
+  background:var(--card); color:var(--ink); border:3px solid var(--line);
+  border-radius:18px; padding:clamp(10px,1.5vh,16px) clamp(12px,1.6vw,18px);
+  box-shadow:0 2px 6px rgba(15,43,70,.06); transition:transform .08s, border-color .15s, background .15s;
+}
+#clsTV .cls-check:active{transform:scale(.995);}
+#clsTV .cls-check .box{
+  flex:0 0 clamp(34px,5vh,44px); width:clamp(34px,5vh,44px); height:clamp(34px,5vh,44px);
+  border-radius:12px; border:3px solid #94a3b8; display:flex; align-items:center; justify-content:center;
+  font-size:clamp(20px,3vh,26px); font-weight:900; color:transparent; background:transparent;
+}
+#clsTV .cls-check .t{display:block; font-size:clamp(16px,2.35vh,25px); font-weight:900; line-height:1.3;}
+#clsTV .cls-check .d{display:block; font-size:clamp(12.5px,1.75vh,17px); color:var(--muted); font-weight:700; margin-top:3px; line-height:1.4;}
+#clsTV .cls-check.on{border-color:#10b981; background:#ecfdf5;}
+#clsTV[data-theme="dark"] .cls-check.on{background:#0c3a2e; border-color:#34d399;}
+#clsTV .cls-check.on .box{background:#10b981; border-color:#059669; color:#fff;}
+#clsTV .cls-check.on .t{color:#065f46;}
+#clsTV[data-theme="dark"] .cls-check.on .t{color:#d1fae5;}
+#clsTV .cls-prog{margin-top:clamp(10px,1.6vh,16px); display:flex; align-items:center; gap:12px; flex-wrap:wrap;}
+#clsTV .cls-bar{flex:1 1 220px; height:clamp(14px,2vh,20px); border-radius:999px; background:var(--soft); border:2px solid var(--line); overflow:hidden;}
+#clsTV .cls-bar i{display:block; height:100%; width:0%; background:linear-gradient(90deg,#10b981,#0ea5e9); transition:width .25s;}
+#clsTV .cls-progt{font-size:clamp(14px,2.05vh,21px); font-weight:900; color:var(--accent);}
+#clsTV .cls-allok{margin-top:10px; display:none; background:#dcfce7; color:#065f46; border:3px solid #16a34a; border-radius:16px; padding:12px 16px; font-size:clamp(15px,2.2vh,23px); font-weight:900; line-height:1.4;}
+#clsTV .cls-allok.on{display:block;}
+#clsTV[data-theme="dark"] .cls-allok{background:#0c3a2e; color:#d1fae5; border-color:#34d399;}
+
+/* 1단계 균형·보행 점수 간편 입력 */
+#clsTV .cls-score{margin-top:clamp(10px,1.7vh,18px); background:var(--card); border:3px dashed #60a5fa; border-radius:18px; padding:clamp(10px,1.6vh,16px) clamp(12px,1.6vw,18px);}
+#clsTV .cls-score h3{margin:0 0 8px; font-size:clamp(15px,2.2vh,22px); font-weight:900;}
+#clsTV .cls-score-row{display:flex; gap:clamp(8px,1vw,14px); flex-wrap:wrap; align-items:center;}
+#clsTV .cls-score-row label{display:flex; align-items:center; gap:8px; font-size:clamp(13px,1.9vh,18px); font-weight:900; color:var(--muted);}
+#clsTV .cls-score-row input{
+  width:clamp(76px,10vw,110px); font-family:inherit; font-size:clamp(19px,2.8vh,26px); font-weight:900; text-align:center;
+  padding:7px 8px; border:3px solid var(--line); border-radius:12px; background:var(--soft); color:var(--ink);
+}
+#clsTV .cls-score-row button{
+  min-height:clamp(44px,6.5vh,56px); padding:0 clamp(12px,1.6vw,20px); border-radius:14px; border:0; cursor:pointer;
+  font-size:clamp(13.5px,1.95vh,19px); font-weight:900; background:#0f766e; color:#fff;
+}
+#clsTV .cls-score-row button.ghost{background:transparent; color:var(--accent); border:3px solid var(--accent);}
+#clsTV .cls-score p{margin:8px 0 0; font-size:clamp(12px,1.7vh,16px); color:var(--muted); font-weight:700; line-height:1.45;}
+
+/* 2단계 레슨 슬라이드 */
+#clsTV .cls-lvrow{display:flex; gap:clamp(7px,1vw,12px); flex-wrap:wrap; margin-bottom:clamp(10px,1.6vh,16px);}
+#clsTV .cls-lv{
+  flex:1 1 150px; padding:clamp(9px,1.5vh,15px) 10px; border-radius:16px; cursor:pointer;
+  border:3px solid var(--line); background:var(--card); color:var(--ink);
+  font-size:clamp(15px,2.2vh,22px); font-weight:900; line-height:1.25;
+}
+#clsTV .cls-lv b{display:block; font-size:clamp(11px,1.55vh,14px); font-weight:800; color:var(--muted); margin-top:2px;}
+#clsTV .cls-lv.on{background:#0f2b46; color:#fff; border-color:#0f2b46;}
+#clsTV .cls-lv.on b{color:#bae6fd;}
+#clsTV .cls-slide{
+  background:var(--card); border:3px solid var(--line); border-radius:22px;
+  padding:clamp(14px,2.8vh,36px) clamp(14px,2.2vw,40px); min-height:min(46vh,400px);
+  box-shadow:0 6px 20px rgba(15,43,70,.08); display:flex; flex-direction:column; justify-content:center;
+}
+#clsTV .cls-slide .ic{font-size:clamp(30px,5.6vh,60px); line-height:1;}
+#clsTV .cls-slide .t{font-size:clamp(22px,4.3vh,48px); font-weight:900; line-height:1.22; margin:6px 0 clamp(8px,1.4vh,16px); letter-spacing:-1.2px;}
+#clsTV .cls-slide .p{font-size:clamp(16px,2.5vh,27px); line-height:1.55; font-weight:700; color:var(--muted);}
+#clsTV[data-theme="dark"] .cls-slide .p{color:#d7e4f1;}
+#clsTV .cls-slide .drill{
+  margin-top:clamp(10px,1.6vh,18px); background:#fff7ed; border-left:9px solid #f59e0b; border-radius:12px;
+  padding:clamp(9px,1.4vh,15px) clamp(11px,1.5vw,16px); font-size:clamp(14px,2.1vh,22px); font-weight:800; color:#7c2d12; line-height:1.45;
+}
+#clsTV[data-theme="dark"] .cls-slide .drill{background:#3a2a10; color:#fde68a;}
+#clsTV .cls-pager{display:flex; align-items:center; justify-content:center; gap:clamp(8px,1.2vw,16px); margin-top:clamp(9px,1.5vh,16px); flex-wrap:wrap;}
+#clsTV .cls-pager button{
+  min-width:clamp(56px,7vw,80px); min-height:clamp(46px,7vh,62px); border-radius:14px; cursor:pointer;
+  border:3px solid var(--line); background:var(--card); color:var(--ink); font-size:clamp(22px,3.2vh,30px); font-weight:900;
+}
+#clsTV .cls-pager button.say{font-size:clamp(14px,1.95vh,19px); padding:0 clamp(10px,1.4vw,18px); background:#0f766e; color:#fff; border-color:#0f766e;}
+#clsTV .cls-pager .no{font-size:clamp(16px,2.3vh,23px); font-weight:900; color:var(--muted); min-width:86px; text-align:center;}
+
+/* 3단계 구장 예습 */
+#clsTV .cls-pickrow{display:flex; gap:clamp(8px,1vw,12px); flex-wrap:wrap; margin-bottom:clamp(9px,1.5vh,15px);}
+#clsTV .cls-pickrow select{
+  flex:1 1 240px; min-height:clamp(46px,7vh,58px); padding:8px 10px; border-radius:14px; cursor:pointer;
+  border:3px solid var(--line); background:var(--card); color:var(--ink);
+  font-family:inherit; font-size:clamp(14px,2.05vh,20px); font-weight:800;
+}
+#clsTV .cls-holecard{background:var(--card); border:3px solid var(--line); border-radius:20px; padding:clamp(12px,2.2vh,26px) clamp(13px,2vw,30px);}
+#clsTV .cls-holecard .h{font-size:clamp(19px,3.2vh,34px); font-weight:900; margin:0 0 4px; line-height:1.25;}
+#clsTV .cls-holecard .story{font-size:clamp(14px,2.05vh,21px); font-weight:700; color:var(--muted); line-height:1.5; margin:0 0 clamp(8px,1.2vh,12px);}
+#clsTV[data-theme="dark"] .cls-holecard .story{color:#c9daea;}
+#clsTV .cls-kv{display:flex; gap:10px; padding:clamp(6px,1vh,10px) 0; border-top:2px solid var(--line); font-size:clamp(14px,2.05vh,21px); line-height:1.45;}
+#clsTV .cls-kv b{flex:0 0 clamp(74px,9vw,112px); color:var(--accent); font-weight:900;}
+#clsTV .cls-kv span{flex:1; font-weight:700; color:var(--ink);}
+#clsTV .cls-speak{display:flex; gap:clamp(7px,1vw,12px); flex-wrap:wrap; align-items:center; margin-top:clamp(9px,1.5vh,15px);}
+#clsTV .cls-speak button{
+  min-height:clamp(48px,7.4vh,64px); padding:0 clamp(14px,2vw,26px); border-radius:16px; border:0; cursor:pointer;
+  font-size:clamp(15px,2.2vh,23px); font-weight:900;
+}
+#clsTV .cls-speak .play{background:#0f766e; color:#fff;}
+#clsTV .cls-speak .stop{background:#ef4444; color:#fff;}
+#clsTV .cls-speak .stat{font-size:clamp(13px,1.85vh,18px); font-weight:800; color:var(--muted);}
+
+/* 4단계 OX 퀴즈 */
+#clsTV .cls-q{background:var(--card); border:3px solid var(--line); border-radius:22px; padding:clamp(13px,2.4vh,32px) clamp(13px,2vw,34px);}
+#clsTV .cls-q .qn{font-size:clamp(12.5px,1.8vh,18px); font-weight:900; color:var(--muted); letter-spacing:.5px;}
+#clsTV .cls-q .qt{font-size:clamp(21px,4vh,44px); font-weight:900; line-height:1.33; margin:8px 0 clamp(10px,1.8vh,20px); letter-spacing:-1px;}
+#clsTV .cls-ox{display:flex; gap:clamp(9px,1.4vw,18px); flex-wrap:wrap;}
+#clsTV .cls-ox button{
+  flex:1 1 170px; min-height:clamp(96px,18vh,180px); border-radius:24px; cursor:pointer;
+  border:5px solid; font-size:clamp(34px,7vh,80px); font-weight:900; line-height:1;
+}
+#clsTV .cls-ox .o{background:#ecfdf5; border-color:#10b981; color:#047857;}
+#clsTV .cls-ox .x{background:#fef2f2; border-color:#ef4444; color:#b91c1c;}
+#clsTV[data-theme="dark"] .cls-ox .o{background:#0c3a2e; color:#6ee7b7;}
+#clsTV[data-theme="dark"] .cls-ox .x{background:#3d1414; color:#fca5a5;}
+#clsTV .cls-ox button.picked{outline:6px solid #f59e0b; outline-offset:-6px;}
+#clsTV .cls-ox button:disabled{cursor:default;}
+#clsTV .cls-fb{margin-top:clamp(10px,1.6vh,16px); border-radius:18px; padding:clamp(10px,1.6vh,18px) clamp(12px,1.7vw,20px); display:none; border:4px solid;}
+#clsTV .cls-fb.on{display:block;}
+#clsTV .cls-fb.ok{background:#dcfce7; border-color:#16a34a; color:#065f46;}
+#clsTV .cls-fb.no{background:#fee2e2; border-color:#dc2626; color:#7f1d1d;}
+#clsTV[data-theme="dark"] .cls-fb.ok{background:#0c3a2e; border-color:#34d399; color:#d1fae5;}
+#clsTV[data-theme="dark"] .cls-fb.no{background:#3d1414; border-color:#f87171; color:#fecaca;}
+#clsTV .cls-fb .r{font-size:clamp(18px,2.7vh,28px); font-weight:900;}
+#clsTV .cls-fb .w{font-size:clamp(14px,2.05vh,21px); font-weight:700; margin-top:6px; line-height:1.5; color:var(--ink);}
+#clsTV .cls-fb .ref{font-size:clamp(11.5px,1.6vh,15px); font-weight:800; color:var(--muted); margin-top:5px;}
+#clsTV .cls-fb button{
+  margin-top:clamp(8px,1.2vh,12px); min-height:clamp(46px,7vh,58px); padding:0 clamp(16px,2.2vw,30px);
+  border-radius:14px; border:0; cursor:pointer; background:#0f2b46; color:#fff; font-size:clamp(15px,2.15vh,22px); font-weight:900;
+}
+#clsTV .cls-qsum{font-size:clamp(22px,3.6vh,38px); font-weight:900; line-height:1.35;}
+#clsTV .cls-qsum .sc{color:#0f766e;}
+
+/* 5단계 QR */
+#clsTV .cls-track{display:flex; gap:clamp(7px,1vw,12px); flex-wrap:wrap; margin-bottom:clamp(9px,1.4vh,14px);}
+#clsTV .cls-track button{
+  flex:1 1 150px; min-height:clamp(48px,7vh,60px); border-radius:14px; cursor:pointer;
+  border:3px solid var(--line); background:var(--card); color:var(--ink); font-size:clamp(13.5px,1.95vh,19px); font-weight:900;
+}
+#clsTV .cls-track button.on{background:#0f2b46; color:#fff; border-color:#0f2b46;}
+#clsTV .cls-qrwrap{display:flex; gap:clamp(12px,2.2vw,34px); align-items:center; justify-content:center; flex-wrap:wrap;}
+#clsTV .cls-qrbox{
+  background:#fff; padding:clamp(8px,1.6vh,20px); border-radius:18px; border:5px solid #0f2b46;
+  width:min(58vh,520px,84vw); box-shadow:0 8px 26px rgba(2,6,23,.18);
+}
+#clsTV .cls-qrbox svg{width:100%; height:auto; display:block;}
+#clsTV .cls-qrinfo{flex:1 1 260px; max-width:520px;}
+#clsTV .cls-qrinfo .big{font-size:clamp(17px,2.6vh,27px); font-weight:900; line-height:1.4; margin:0 0 8px;}
+#clsTV .cls-qrinfo p{font-size:clamp(13.5px,1.9vh,19px); font-weight:700; color:var(--muted); line-height:1.5; margin:0 0 8px;}
+#clsTV .cls-qrinfo input{
+  width:100%; min-height:clamp(44px,6.4vh,54px); padding:8px 12px; border-radius:12px; border:3px solid var(--line);
+  background:var(--soft); color:var(--ink); font-family:inherit; font-size:clamp(14px,2vh,19px); font-weight:800;
+}
+#clsTV .cls-qrinfo .url{margin-top:8px; word-break:break-all; font-size:clamp(10.5px,1.5vh,13px); font-weight:700; color:var(--muted);}
+#clsTV .cls-qrinfo button{
+  margin-top:8px; min-height:clamp(44px,6.4vh,54px); padding:0 clamp(12px,1.6vw,20px); border-radius:12px; border:0; cursor:pointer;
+  background:#0f766e; color:#fff; font-size:clamp(13.5px,1.9vh,18px); font-weight:900;
+}
+
+/* 하단 조작 */
+#clsTV .cls-foot{display:flex; gap:clamp(7px,1vw,12px); padding:clamp(7px,1.2vh,12px) clamp(10px,1.6vw,20px); background:var(--head); align-items:center; flex-wrap:wrap;}
+#clsTV .cls-foot button{
+  flex:1 1 150px; min-height:clamp(52px,8.6vh,72px); border-radius:16px; border:0; cursor:pointer;
+  font-size:clamp(15px,2.4vh,25px); font-weight:900; letter-spacing:-.5px;
+}
+#clsTV .cls-foot .prev{background:#1d4ed8; color:#fff;}
+#clsTV .cls-foot .next{background:#f59e0b; color:#3b2100;}
+#clsTV .cls-foot .end{flex:0 0 auto; min-width:clamp(112px,15vw,180px); background:#ef4444; color:#fff;}
+#clsTV .cls-foot button:disabled{opacity:.35;}
+
+/* AI 학교 탭의 시작 버튼 */
+.cls-startcard{
+  border:3px solid #0f766e; border-radius:18px; padding:14px 15px;
+  background:linear-gradient(135deg,#0f2b46 0%,#134e4a 100%); color:#fff;
+  box-shadow:0 8px 22px rgba(15,43,70,.22); margin-bottom:10px;
+}
+.cls-startcard .lg{display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
+.cls-startcard .lg span.t{font-size:19px; font-weight:900; letter-spacing:-.5px;}
+.cls-startcard .lg span.n{font-size:11px; font-weight:900; background:#f59e0b; color:#3b2100; border-radius:999px; padding:2px 8px;}
+.cls-startcard p{margin:6px 0 11px; font-size:13px; font-weight:700; color:#c7e6e0; line-height:1.5;}
+.cls-startcard .flow{display:flex; gap:5px; flex-wrap:wrap; margin:0 0 11px;}
+.cls-startcard .flow i{font-style:normal; font-size:11px; font-weight:800; background:rgba(255,255,255,.14); border-radius:999px; padding:3px 8px; color:#e6fffb;}
+.cls-startcard button{
+  width:100%; min-height:56px; border:0; border-radius:14px; cursor:pointer;
+  background:#f59e0b; color:#3b2100; font-family:inherit; font-size:19px; font-weight:900; letter-spacing:-.5px;
+}
+.cls-startcard button:active{transform:scale(.995);}
+
+/* ── 좁은 화면(세로 폰) : 머리·발바닥을 한 줄로 줄여 수업 화면을 넓게 ── */
+@media (max-width:640px){
+  #clsTV .cls-head{gap:5px; padding:6px 8px;}
+  #clsTV .cls-brand{font-size:13.5px;}
+  #clsTV .cls-brand i{display:none;}
+  #clsTV .cls-steps{flex:1 1 auto; gap:4px; justify-content:flex-start;}
+  #clsTV .cls-step{padding:4px 7px; font-size:12px;}
+  #clsTV .cls-step .lb{display:none;}
+  #clsTV .cls-step b{width:20px; height:20px; font-size:11px;}
+  #clsTV .cls-tools{margin-left:auto;}
+  #clsTV .cls-tool{padding:6px 8px; font-size:12px; min-height:34px;}
+  #clsTV .cls-tool.cls-only-wide{display:none;}
+  #clsTV .cls-body{padding:9px 10px;}
+  #clsTV h2.cls-h{font-size:20px; letter-spacing:-.6px;}
+  #clsTV p.cls-sub{font-size:13px; margin-bottom:9px;}
+  #clsTV .cls-foot{gap:6px; padding:6px 8px;}
+  #clsTV .cls-foot button{flex:1 1 0 !important; min-width:0 !important; font-size:13.5px; padding:0 3px; min-height:50px; letter-spacing:-.9px;}
+  #clsTV .cls-foot .end{flex:1 1 0 !important; min-width:0 !important;}
+  #clsTV .cls-qrbox{width:min(62vw,340px);}
+}
+
+</style>
+<!-- ================= v1.45 : 📺 교실 TV 수업 모드 (복지관·활력충전소 빔프로젝터·TV 연결용) ================= -->
+<div id="clsTV" data-theme="light" role="dialog" aria-modal="true" aria-label="교실 TV 수업 모드" aria-hidden="true">
+  <div class="cls-head">
+    <span class="cls-brand">📺 교실 TV 수업 모드<i>v1.45</i></span>
+    <div class="cls-steps" id="clsSteps"></div>
+    <div class="cls-tools">
+      <button class="cls-tool" onclick="clsTheme()" title="밝은 화면 / 어두운 화면">🌓 화면</button>
+      <button class="cls-tool cls-only-wide" onclick="clsFull()" title="전체 화면으로 크게">⛶ 전체화면</button>
+      <button class="cls-tool cls-only-wide" onclick="clsClose()">✕ 닫기</button>
+    </div>
+  </div>
+
+  <div class="cls-body" id="clsBody">
+    <!-- 1단계 -->
+    <div class="cls-pane on" data-pane="1">
+      <h2 class="cls-h">1단계 · 3분 안전·스트레칭 체크</h2>
+      <p class="cls-sub">어르신과 함께 하나씩 확인하세요. 화면의 카드를 손으로 누르면 체크됩니다. <b>6개를 다 확인하면</b> 준비 완료입니다.</p>
+      <div class="cls-checks" id="clsChecks"></div>
+      <div class="cls-prog">
+        <div class="cls-bar"><i id="clsBar"></i></div>
+        <span class="cls-progt" id="clsProgT">0 / 6 확인</span>
+      </div>
+      <div class="cls-allok" id="clsAllOk">✅ 모두 확인했습니다. 이제 스트레칭을 시작하세요. 무리하지 말고 숨을 쉬며 천천히!</div>
+
+      <div class="cls-score">
+        <h3>⚖️ 1·4주차 균형·보행 안전 점수 (100점)</h3>
+        <div class="cls-score-row">
+          <label>1주차 <input type="number" inputmode="numeric" min="0" max="100" id="clsSafeW1" placeholder="55"></label>
+          <label>4주차 <input type="number" inputmode="numeric" min="0" max="100" id="clsSafeW4" placeholder="72"></label>
+          <button onclick="clsScoreSave()">💾 앱 기록에 저장</button>
+          <button class="ghost" onclick="clsScoreGo()">📈 기록 카드로 가기</button>
+        </div>
+        <p>수업 첫날(1주차)과 수료일(4주차)에 같은 점수를 넣으면 개선율이 자동 계산됩니다. 복지관·평생교육원에 내는 핵심 지표입니다.</p>
+      </div>
+    </div>
+
+    <!-- 2단계 -->
+    <div class="cls-pane" data-pane="2">
+      <h2 class="cls-h">2단계 · 오늘의 핵심 레슨</h2>
+      <p class="cls-sub">수준을 고르고 <b>◀ ▶</b>로 한 주제씩 넘기며 강의하세요. <b>🔊 읽어 주기</b>를 누르면 스피커로 그대로 들려줍니다.</p>
+      <div class="cls-lvrow" id="clsLvRow"></div>
+      <div class="cls-slide" id="clsSlide"></div>
+      <div class="cls-pager">
+        <button onclick="clsSlideStep(-1)" aria-label="이전 레슨">◀</button>
+        <span class="no" id="clsSlideNo">1 / 5</span>
+        <button onclick="clsSlideStep(1)" aria-label="다음 레슨">▶</button>
+        <button class="say" onclick="clsSpeakLesson()">🔊 읽어 주기</button>
+      </div>
+    </div>
+
+    <!-- 3단계 -->
+    <div class="cls-pane" data-pane="3">
+      <h2 class="cls-h">3단계 · 전국 구장 3분 예습</h2>
+      <p class="cls-sub">명품 모범 구장 1~10호 중 오늘 구장과 홀을 고르세요. <b>🔊 성우 안내 듣기</b>를 누르면 교실 스피커로 그 홀 공략을 들려줍니다.</p>
+      <div class="cls-pickrow">
+        <select id="clsCourse" onchange="clsCourseChange()" aria-label="구장 선택"></select>
+        <select id="clsHole" onchange="clsPaintHole()" aria-label="홀 선택"></select>
+      </div>
+      <div class="cls-holecard" id="clsHoleCard"></div>
+      <div class="cls-speak">
+        <button class="play" onclick="clsSpeakHole()">🔊 성우 안내 듣기</button>
+        <button class="stop" onclick="clsStopHole()">⏹ 멈춤</button>
+        <span class="stat" id="clsSpeakStat">버튼을 누르면 그 홀 낭독이 시작됩니다.</span>
+      </div>
+    </div>
+
+    <!-- 4단계 -->
+    <div class="cls-pane" data-pane="4">
+      <h2 class="cls-h">4단계 · 다 함께 OX 퀴즈</h2>
+      <p class="cls-sub">정답이라고 생각하면 <b>⭕ O</b>, 틀렸다고 생각하면 <b>❌ X</b>를 누르세요. 바로 정답과 쉬운 해설이 크게 나옵니다.</p>
+      <div class="cls-q" id="clsQuiz"></div>
+    </div>
+
+    <!-- 5단계 -->
+    <div class="cls-pane" data-pane="5">
+      <h2 class="cls-h">5단계 · 집에서 복습 QR 띄우기</h2>
+      <p class="cls-sub">강의실 뒤쪽에서도 찍히도록 QR을 아주 크게 띄웠습니다. <b>스마트폰 카메라로 비추면</b> 오늘 배운 레슨과 성우 안내를 집에서 다시 들을 수 있어요.</p>
+      <div class="cls-track" id="clsTrack"></div>
+      <div class="cls-qrwrap">
+        <div class="cls-qrbox" id="clsQrBox"></div>
+        <div class="cls-qrinfo">
+          <p class="big" id="clsQrTitle">오늘의 복습 교재</p>
+          <p>수강생 폰 카메라 → QR 비추기 → <b>복습 교재가 바로 열립니다.</b> 앱 설치·회원가입 없이 열립니다.</p>
+          <label class="cls-sub" for="clsQrOrg" style="display:block;margin:0 0 4px;font-weight:900;">기관명 (선택)</label>
+          <input type="text" id="clsQrOrg" maxlength="40" placeholder="예: 서초스마트시니어교육센터" oninput="clsPaintQr()">
+          <div class="url" id="clsQrUrl"></div>
+          <button onclick="clsCopyQrLink()">🔗 복습 링크 복사</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cls-foot">
+    <button class="prev" id="clsPrev" onclick="clsGo(-1)">◀ 이전 단계</button>
+    <button class="next" id="clsNext" onclick="clsGo(1)">다음 단계 ▶</button>
+    <button class="end" onclick="clsClose()">✕ 수업 종료</button>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   v1.45 : 📺 교실 TV 수업 모드
+   - 복지관·활력충전소에서 태블릿을 TV·프로젝터에 연결해 수업하는 전체화면 모드
+   - 5단계 원클릭: ① 안전·스트레칭 체크 ② 핵심 레슨 ③ 구장 3분 예습
+                    ④ 다 함께 OX ⑤ 집에서 복습 QR
+   - 기존 자산(SFT_CHECKS·SCH_LEVELS·SCH_LESSONS·SCH_QUIZ·STRATEGY_DB·성우 MP3·QRCodeGen)을
+     그대로 불러 쓰고, 새 파일·용량은 늘리지 않는다(HTML/CSS/JS만).
+   ===================================================================== */
+var CLS_STEPS = [
+  { n: 1, t: "안전 체크" },
+  { n: 2, t: "핵심 레슨" },
+  { n: 3, t: "구장 예습" },
+  { n: 4, t: "OX 퀴즈" },
+  { n: 5, t: "복습 QR" }
+];
+var CLS_CHECKS = [
+  { ic: "🧘", t: "목 스트레칭", d: "고개를 천천히 좌우로 5번씩 돌립니다. 절대 빠르게 돌리지 않습니다." },
+  { ic: "💪", t: "어깨 스트레칭", d: "어깨를 앞으로 10번, 뒤로 10번 크게 돌립니다." },
+  { ic: "🧍", t: "허리 스트레칭", d: "두 손을 허리에 대고 좌우로 10번씩 천천히 굽힙니다." },
+  { ic: "✋", t: "손목 스트레칭", d: "손목을 좌우로 10번씩 돌리고 손가락을 쥐었다 폅니다." },
+  { ic: "🦵", t: "무릎 스트레칭", d: "무릎을 굽혔다 펴기 5번, 발끝 들기 10번으로 무릎을 깨웁니다." },
+  { ic: "💚", t: "오늘 컨디션 확인", d: "어지럼·가슴 답답함·관절 통증이 없습니다. 약 드신 것도 확인했습니다." }
+];
+var clsState = {
+  step: 1,
+  lv: "begin",
+  slide: 0,
+  checks: [false, false, false, false, false, false],
+  track: "basic",
+  built: false,
+  q: { i: 0, score: 0, picked: null, answered: false }
+};
+var clsAudio = { el: null, endAt: 0, on: false, slug: "" };
+
+function clsEl(id) { return document.getElementById(id); }
+function clsEsc(s) {
+  return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+function clsStat(msg) { var el = clsEl("clsSpeakStat"); if (el) el.textContent = msg; }
+
+/* ---------- 열기 / 닫기 ---------- */
+function clsOpen() {
+  var d = clsEl("clsTV"); if (!d) return;
+  if (!clsState.built) clsInit();
+  clsCloseSpeech();
+  d.classList.add("on");
+  d.setAttribute("aria-hidden", "false");
+  clsState.prevOverflowBody = document.body.style.overflow;
+  clsState.prevOverflowHtml = document.documentElement.style.overflow;
+  document.body.style.overflow = "hidden";
+  document.documentElement.style.overflow = "hidden";
+  clsSetStep(1);
+  if (window.innerWidth >= 900) clsFull(true);
+  document.addEventListener("keydown", clsKey, false);
+}
+function clsClose() {
+  var d = clsEl("clsTV"); if (!d) return;
+  clsStopHole();
+  clsCloseSpeech();
+  d.classList.remove("on");
+  d.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = clsState.prevOverflowBody || "";
+  document.documentElement.style.overflow = clsState.prevOverflowHtml || "";
+  document.removeEventListener("keydown", clsKey, false);
+  try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) {}
+}
+function clsKey(e) {
+  var d = clsEl("clsTV"); if (!d || !d.classList.contains("on")) return;
+  if (e.key === "Escape") { clsClose(); return; }
+  if (e.key === "ArrowRight") { clsGo(1); e.preventDefault(); }
+  if (e.key === "ArrowLeft") { clsGo(-1); e.preventDefault(); }
+}
+function clsFull(quiet) {
+  var d = clsEl("clsTV"); if (!d) return;
+  try {
+    if (document.fullscreenElement) { document.exitFullscreen(); return; }
+    if (d.requestFullscreen) { var p = d.requestFullscreen(); if (p && p.catch) p.catch(function () { if (!quiet) showToast("이 브라우저는 전체화면을 막았습니다. 화면은 그대로 크게 쓰셔도 됩니다."); }); }
+    else if (!quiet) showToast("전체화면 버튼이 없는 브라우저입니다. 화면은 그대로 크게 쓰셔도 됩니다.");
+  } catch (e) { if (!quiet) showToast("전체화면을 켜지 못했습니다. 화면은 그대로 크게 쓰셔도 됩니다."); }
+}
+function clsTheme() {
+  var d = clsEl("clsTV"); if (!d) return;
+  var next = d.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  d.setAttribute("data-theme", next);
+  try { localStorage.setItem("parkgolf_cls_theme_v145", next); } catch (e) {}
+  showToast(next === "dark" ? "어두운 화면으로 바꿨습니다. 조명을 낮춘 교실에 좋습니다." : "밝은 화면으로 바꿨습니다. 밝은 교실·프로젝터에 좋습니다.");
+}
+
+/* ---------- 단계 이동 ---------- */
+function clsInit() {
+  var saved = "light";
+  try { saved = localStorage.getItem("parkgolf_cls_theme_v145") || "light"; } catch (e) {}
+  var d = clsEl("clsTV"); if (d) d.setAttribute("data-theme", saved === "dark" ? "dark" : "light");
+  clsPaintSteps();
+  clsPaintChecks();
+  clsPaintLevels();
+  clsPaintSlide();
+  clsFillCourses();
+  clsPaintQuiz();
+  clsPaintTracks();
+  clsPaintQr();
+  clsState.built = true;
+}
+function clsPaintSteps() {
+  var box = clsEl("clsSteps"); if (!box) return;
+  box.innerHTML = CLS_STEPS.map(function (s) {
+    var cls = "cls-step" + (s.n === clsState.step ? " on" : (s.n < clsState.step ? " done" : ""));
+    return '<button class="' + cls + '" onclick="clsSetStep(' + s.n + ')"><b>' + (s.n < clsState.step ? "✓" : s.n) + '</b><span class="lb">' + clsEsc(s.t) + "</span></button>";
+  }).join("");
+}
+function clsSetStep(n) {
+  n = Math.max(1, Math.min(CLS_STEPS.length, n));
+  if (clsState.step === 3 && n !== 3) clsStopHole();
+  clsState.step = n;
+  var panes = document.querySelectorAll("#clsTV .cls-pane");
+  for (var i = 0; i < panes.length; i++) panes[i].classList.toggle("on", panes[i].getAttribute("data-pane") === String(n));
+  clsPaintSteps();
+  var prev = clsEl("clsPrev"), next = clsEl("clsNext");
+  if (prev) prev.disabled = n === 1;
+  if (next) { next.disabled = n === CLS_STEPS.length; next.textContent = n === CLS_STEPS.length ? "마지막 단계" : "다음 단계 ▶"; }
+  var body = clsEl("clsBody"); if (body) body.scrollTop = 0;
+}
+function clsGo(dir) {
+  if (dir > 0 && clsState.step === CLS_STEPS.length) return;
+  clsSetStep(clsState.step + dir);
+}
+
+/* ---------- 1단계 : 안전 체크 ---------- */
+function clsPaintChecks() {
+  var box = clsEl("clsChecks"); if (!box) return;
+  box.innerHTML = CLS_CHECKS.map(function (c, i) {
+    return '<button class="cls-check' + (clsState.checks[i] ? " on" : "") + '" onclick="clsToggleCheck(' + i + ')" aria-pressed="' + (clsState.checks[i] ? "true" : "false") + '">' +
+      '<span class="box">✓</span><span><span class="t">' + c.ic + " " + clsEsc(c.t) + "</span>" +
+      '<span class="d">' + clsEsc(c.d) + "</span></span></button>";
+  }).join("");
+  clsPaintProg();
+}
+function clsToggleCheck(i) {
+  clsState.checks[i] = !clsState.checks[i];
+  var box = clsEl("clsChecks");
+  if (box && box.children[i]) {
+    box.children[i].classList.toggle("on", clsState.checks[i]);
+    box.children[i].setAttribute("aria-pressed", clsState.checks[i] ? "true" : "false");
+  }
+  clsPaintProg();
+}
+function clsPaintProg() {
+  var n = clsState.checks.filter(function (v) { return v; }).length;
+  var bar = clsEl("clsBar"), t = clsEl("clsProgT"), all = clsEl("clsAllOk");
+  if (bar) bar.style.width = Math.round(n / CLS_CHECKS.length * 100) + "%";
+  if (t) t.textContent = n + " / " + CLS_CHECKS.length + " 확인";
+  if (all) all.classList.toggle("on", n === CLS_CHECKS.length);
+}
+function clsScoreSave() {
+  var a = parseInt((clsEl("clsSafeW1") || {}).value, 10);
+  var b = parseInt((clsEl("clsSafeW4") || {}).value, 10);
+  var okA = !isNaN(a) && a >= 0 && a <= 100, okB = !isNaN(b) && b >= 0 && b <= 100;
+  if (!okA && !okB) { showToast("1주차나 4주차 점수를 0~100 사이로 넣어 주세요."); return; }
+  var elA = clsEl("grwSafe-w1"), elB = clsEl("grwSafe-w4");
+  if (elA && okA) elA.value = a;
+  if (elB && okB) elB.value = b;
+  try { if (typeof grwPaintCompare === "function") grwPaintCompare(); } catch (e) {}
+  if (okA && okB) {
+    try { if (typeof grwSaveAll === "function") grwSaveAll(); } catch (e) {}
+    showToast("⚖️ 1주차 " + a + "점 → 4주차 " + b + "점으로 앱 기록에 저장했습니다.");
+  } else {
+    showToast((okA ? "1주차 " + a + "점" : "4주차 " + b + "점") + "을 넣었습니다. 나머지 주차도 넣으면 개선율이 계산됩니다.");
+  }
+}
+function clsScoreGo() {
+  clsClose();
+  try { switchTab("school"); } catch (e) {}
+  setTimeout(function () {
+    var el = clsEl("growCard");
+    if (!el) return;
+    try { el.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) {}
+    el.style.outline = "6px solid #f59e0b";
+    setTimeout(function () { el.style.outline = ""; }, 2600);
+  }, 240);
+}
+
+/* ---------- 2단계 : 핵심 레슨 ---------- */
+function clsLevels() { return (typeof SCH_LEVELS !== "undefined") ? SCH_LEVELS : []; }
+function clsLessons() {
+  if (typeof SCH_LESSONS === "undefined") return [];
+  return SCH_LESSONS.filter(function (l) { return l.lv === clsState.lv; });
+}
+function clsPaintLevels() {
+  var box = clsEl("clsLvRow"); if (!box) return;
+  box.innerHTML = clsLevels().map(function (l) {
+    return '<button class="cls-lv' + (l.k === clsState.lv ? " on" : "") + '" onclick="clsSetLv(\'' + l.k + '\')">' + clsEsc(l.n) + "<b>" + clsEsc(l.d) + "</b></button>";
+  }).join("");
+}
+function clsSetLv(k) {
+  if (clsState.lv === k) return;
+  clsState.lv = k; clsState.slide = 0;
+  clsPaintLevels(); clsPaintSlide();
+  clsCloseSpeech();
+}
+function clsPaintSlide() {
+  var box = clsEl("clsSlide"); if (!box) return;
+  var list = clsLessons();
+  if (!list.length) { box.innerHTML = '<div class="t">레슨을 불러오지 못했습니다.</div>'; return; }
+  if (clsState.slide >= list.length) clsState.slide = 0;
+  if (clsState.slide < 0) clsState.slide = list.length - 1;
+  var l = list[clsState.slide];
+  box.innerHTML =
+    '<div class="ic">' + (l.ic || "🎓") + "</div>" +
+    '<div class="t">' + clsEsc(l.t) + "</div>" +
+    '<div class="p">' + clsEsc(l.p) + "</div>" +
+    '<div class="drill">' + clsEsc(l.d) + "</div>";
+  var no = clsEl("clsSlideNo");
+  if (no) no.textContent = (clsState.slide + 1) + " / " + list.length;
+}
+function clsSlideStep(d) {
+  var list = clsLessons();
+  if (!list.length) return;
+  clsCloseSpeech();
+  clsState.slide = (clsState.slide + d + list.length) % list.length;
+  clsPaintSlide();
+}
+function clsSpeakLesson() {
+  var list = clsLessons(); if (!list.length) return;
+  var l = list[clsState.slide];
+  clsSay((l.t || "") + ". " + (l.p || "") + " " + (l.d || ""));
+}
+function clsSay(text) {
+  clsCloseSpeech();
+  if (!window.speechSynthesis) { showToast("이 브라우저는 읽어 주기를 지원하지 않습니다. 화면 글씨를 그대로 읽어 주세요."); return; }
+  var t = String(text || "").replace(/\s+/g, " ").trim();
+  if (!t) return;
+  var u = new SpeechSynthesisUtterance(t);
+  u.lang = "ko-KR"; u.rate = 0.92; u.pitch = 1.0;
+  clsAudio.utter = u;
+  try { window.speechSynthesis.cancel(); window.speechSynthesis.speak(u); } catch (e) {}
+  showToast("🔊 화면 글씨를 읽어 드립니다. 기기 볼륨을 확인하세요.");
+}
+function clsCloseSpeech() {
+  try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+  clsAudio.utter = null;
+}
+
+/* ---------- 3단계 : 구장 3분 예습 ---------- */
+function clsCourses() {
+  var list = ((typeof STRATEGY_DB !== "undefined" && STRATEGY_DB.courses) ? STRATEGY_DB.courses.slice() : []);
+  list.sort(function (a, b) {
+    var pa = (a.pick || a.marquee) ? 0 : 1, pb = (b.pick || b.marquee) ? 0 : 1;
+    if (pa !== pb) return pa - pb;
+    var ha = (a.holes || []).length, hb = (b.holes || []).length;
+    if (ha !== hb) return hb - ha;
+    return String(a.name).length - String(b.name).length;
+  });
+  return list;
+}
+function clsCourseName(c) { return c ? String(c.name).replace(/ 파크골프장| 파크골프/g, "") : ""; }
+function clsFillCourses() {
+  var sel = clsEl("clsCourse"); if (!sel) return;
+  var list = clsCourses();
+  sel.innerHTML = list.map(function (c) {
+    var pick = c.pick || c.marquee || "";
+    return '<option value="' + clsEsc(c.slug) + '">' + (pick ? "★ " : "") + clsEsc(clsCourseName(c)) + (c.city ? " · " + clsEsc(c.city) : "") + (pick ? " · " + clsEsc(pick) : "") + "</option>";
+  }).join("");
+  if (list.length) {
+    var hasYang = list.filter(function (c) { return c.slug === "yangpyeongnuri"; }).length;
+    sel.value = hasYang ? "yangpyeongnuri" : list[0].slug;
+  }
+  clsFillHoles();
+}
+function clsCourseObj(slug) {
+  var list = clsCourses();
+  for (var i = 0; i < list.length; i++) if (list[i].slug === slug) return list[i];
+  return null;
+}
+function clsFillHoles() {
+  var cs = clsEl("clsCourse"), hs = clsEl("clsHole");
+  if (!cs || !hs) return;
+  var c = clsCourseObj(cs.value);
+  if (!c) { hs.innerHTML = ""; return; }
+  var holes = c.holes || [];
+  if (!holes.length) {
+    hs.innerHTML = '<option value="">홀별 제원 없음 · 구장 요약으로 봅니다</option>';
+    clsPaintHole(); return;
+  }
+  hs.innerHTML = holes.map(function (h) {
+    var known = true;
+    try { known = (typeof ypnKnown === "function") ? ypnKnown(h) : (h.m != null && h.par != null); } catch (e) {}
+    return '<option value="' + clsEsc(h.c + "|" + h.h) + '">' + clsEsc(h.cl || (h.c + "코스")) + " " + h.h + "번" + (known ? " · " + h.m + "m 파" + h.par : " · 파·거리 미확인") + "</option>";
+  }).join("");
+  clsPaintHole();
+}
+function clsCourseChange() {
+  clsStopHole();
+  clsFillHoles();
+  clsPaintQr();
+}
+function clsHoleObj() {
+  var cs = clsEl("clsCourse"), hs = clsEl("clsHole");
+  if (!cs || !hs) return null;
+  var c = clsCourseObj(cs.value); if (!c) return null;
+  var v = String(hs.value || "").split("|");
+  var ck = v[0], hn = parseInt(v[1], 10);
+  var holes = c.holes || [];
+  for (var i = 0; i < holes.length; i++) if (holes[i].c === ck && holes[i].h === hn) return { c: c, h: holes[i] };
+  return null;
+}
+function clsPlan(text, h) {
+  return String(text == null ? "" : text).replace(/\{d(\d)\}/g, function (m, d) {
+    var p = h && h.plan ? h.plan["d" + d] : null;
+    return (p == null) ? m : String(p);
+  });
+}
+function clsPaintHole() {
+  var box = clsEl("clsHoleCard"); if (!box) return;
+  var cs = clsEl("clsCourse");
+  var c = clsCourseObj(cs ? cs.value : "");
+  if (!c) { box.innerHTML = '<div class="h">구장을 골라 주세요.</div>'; return; }
+  var pick = clsHoleObj();
+  if (!pick) {
+    var grades = (c.grades || []).map(function (g) { return "· " + g.n + (g.m ? " " + g.m + "m" : "") + (g.p ? " 파" + g.p : "") + (g.note ? " — " + g.note : ""); }).join("<br>");
+    box.innerHTML = '<div class="h">' + clsEsc(c.name) + "</div>" +
+      '<p class="story">' + clsEsc(c.verdict || c.overview || "") + "</p>" +
+      (grades ? '<div class="cls-kv"><b>코스</b><span>' + grades + "</span></div>" : "") +
+      (c.attack && c.attack.length ? '<div class="cls-kv"><b>핵심 공략</b><span>' + clsEsc(c.attack[0]) + "</span></div>" : "");
+    return;
+  }
+  var h = pick.h;
+  var rows = [
+    ["목표", clsPlan(h.aim, h)], ["힘 조절", clsPlan(h.power, h)], ["두 번째 샷", clsPlan(h.second, h)],
+    ["위험", clsPlan(h.risk, h)], ["퍼트", clsPlan(h.putt, h)]
+  ].filter(function (r) { return r[1]; }).map(function (r) {
+    return '<div class="cls-kv"><b>' + r[0] + "</b><span>" + clsEsc(r[1]) + "</span></div>";
+  }).join("");
+  box.innerHTML =
+    '<div class="h">' + (h.cl ? clsEsc(h.cl) + " " : "") + h.h + "번 홀" +
+      (h.title ? " · " + clsEsc(clsPlan(h.title, h)) : (h.m ? " · " + h.m + "m 파" + h.par : "")) + "</div>" +
+    '<p class="story">' + clsEsc(clsCourseName(c)) + (h.par ? " · 파" + h.par : "") + (h.m ? " · " + h.m + "m" : "") + (h.fact ? " · " + clsEsc(h.fact) : "") + "</p>" +
+    (h.story ? '<p class="story">' + clsEsc(clsPlan(h.story, h)) + "</p>" : (h.t ? '<p class="story">' + clsEsc(clsPlan(h.t, h)) + "</p>" : "")) + rows;
+}
+function clsVoiceKey(slug) {
+  var keys = [];
+  try { keys = (typeof strategyVoiceKeysFor === "function") ? (strategyVoiceKeysFor(slug) || []) : []; } catch (e) {}
+  var now = (typeof strategyVoice !== "undefined") ? strategyVoice : "v1";
+  if (keys.indexOf(now) >= 0) return now;
+  return keys[0] || "v1";
+}
+function clsTimingFor(slug) {
+  var key = clsVoiceKey(slug);
+  try {
+    if (typeof YPN_SLUG !== "undefined" && slug === YPN_SLUG && typeof YPN_TIMING !== "undefined") {
+      return YPN_TIMING[key] || null;
+    }
+  } catch (e) {}
+  try {
+    if (typeof YPN_TIMINGS_ALL !== "undefined" && YPN_TIMINGS_ALL[slug]) return YPN_TIMINGS_ALL[slug][key] || null;
+  } catch (e) {}
+  return null;
+}
+function clsSpeakHole() {
+  var pick = clsHoleObj();
+  if (!pick) { showToast("구장과 홀을 먼저 골라 주세요."); return; }
+  clsStopHole();
+  clsAudio.on = true;
+  var slug = pick.c.slug, ck = pick.h.c, hn = pick.h.h;
+  var tm = clsTimingFor(slug), idx = -1;
+  if (tm && tm.s) {
+    for (var i = 0; i < tm.s.length; i++) { if (tm.s[i][0] === ck && tm.s[i][1] === hn) { idx = i; break; } }
+  }
+  var url = "";
+  try { if (typeof STRATEGY_AUDIO_BASE === "string") url = STRATEGY_AUDIO_BASE + slug + "-" + clsVoiceKey(slug) + ".mp3"; } catch (e) {}
+  if (tm && idx >= 0 && url) {
+    if (!clsAudio.el) { clsAudio.el = new Audio(); clsAudio.el.preload = "auto"; }
+    var a = clsAudio.el;
+    try { a.pause(); } catch (e) {}
+    clsAudio.on = true; clsAudio.endAt = tm.s[idx][3]; clsAudio.slug = slug;
+    var start = tm.s[idx][2] + 0.05;
+    var begin = function () {
+      try { a.currentTime = start; } catch (e) {}
+      var p = a.play();
+      if (p && p.catch) p.catch(function () { clsFallbackSpeak(pick); });
+    };
+    a.onerror = function () { clsFallbackSpeak(pick); };
+    a.ontimeupdate = function () {
+      if (clsAudio.on && clsAudio.endAt && this.currentTime >= clsAudio.endAt - 0.15) {
+        try { this.pause(); } catch (e) {}
+        clsAudio.on = false; clsAudio.endAt = 0;
+        clsStat("낭독이 끝났습니다. 질문을 받고 다음 홀로 넘어가세요.");
+      }
+    };
+    a.src = url;
+    if (a.readyState >= 1) begin();
+    else { a.addEventListener("loadedmetadata", begin, { once: true }); setTimeout(function () { if (clsAudio.on && a.readyState < 1) clsFallbackSpeak(pick); }, 7000); }
+    var vn = "";
+    try { vn = strategyVoiceName ? strategyVoiceName(clsVoiceKey(slug)) : ""; } catch (e) {}
+    clsStat("🔊 " + (pick.h.cl || ck + "코스") + " " + hn + "번 홀 낭독 중" + (vn ? " · " + vn : "") + " — 교실 스피커 볼륨을 확인하세요.");
+    return;
+  }
+  clsFallbackSpeak(pick);
+}
+function clsFallbackSpeak(pick, force) {
+  if (!clsAudio.on && !force) return;
+  clsAudio.on = false;
+  var h = pick.h;
+  var txt = clsCourseName(pick.c) + " " + (h.cl || h.c + "코스") + " " + h.h + "번 홀. " + clsPlan(h.title || h.t || "", h) + " " + clsPlan(h.aim || "", h) + " " + clsPlan(h.power || "", h) + " " + clsPlan(h.second || "", h);
+  clsStat("🎙️ 이 구장은 홀별 녹음이 없어 기기 음성으로 읽어 드립니다.");
+  clsSay(txt.length > 700 ? txt.slice(0, 680) : txt);
+}
+function clsStopHole() {
+  clsAudio.on = false; clsAudio.endAt = 0;
+  if (clsAudio.el) { try { clsAudio.el.pause(); } catch (e) {} }
+  clsCloseSpeech();
+  clsStat("멈췄습니다. 다시 들으려면 [🔊 성우 안내 듣기]를 누르세요.");
+}
+
+/* ---------- 4단계 : OX 퀴즈 ---------- */
+function clsQuizList() { return (typeof SCH_QUIZ !== "undefined") ? SCH_QUIZ : []; }
+function clsPaintQuiz() {
+  var box = clsEl("clsQuiz"); if (!box) return;
+  var Q = clsQuizList(), st = clsState.q;
+  if (!Q.length) { box.innerHTML = '<div class="qt">퀴즈를 불러오지 못했습니다.</div>'; return; }
+  if (st.i >= Q.length) {
+    var all = st.score === Q.length;
+    box.innerHTML = '<div class="qsum">' + (all ? "🎉 10문제 모두 정답입니다!<br>오늘 라운딩은 룰 걱정 없이 가세요." : "10문제 중 <span class=\'sc\'>" + st.score + "문제</span>를 맞히셨습니다.<br>틀린 문제는 해설을 다시 읽어 주세요.") + "</div>" +
+      '<div class="cls-ox" style="margin-top:14px;"><button class="o" style="min-height:clamp(56px,9vh,76px);font-size:clamp(16px,2.3vh,24px);" onclick="clsQuizReset()">🔁 처음부터 다시 풀기</button></div>';
+    return;
+  }
+  var q = Q[st.i];
+  var fb = "";
+  if (st.answered) {
+    var ok = st.picked === q.a;
+    fb = '<div class="cls-fb on ' + (ok ? "ok" : "no") + '">' +
+      '<div class="r">' + (ok ? "⭕ 정답입니다!" : "❌ 아쉽습니다. 정답은 " + (q.a ? "O" : "X") + "입니다.") + "</div>" +
+      '<div class="w">' + clsEsc(q.w) + "</div>" +
+      (q.ref ? '<div class="ref">근거 · ' + clsEsc(q.ref) + "</div>" : "") +
+      '<button onclick="clsNextQuiz()">' + (st.i + 1 >= Q.length ? "결과 보기 ▶" : "다음 문제 ▶") + "</button></div>";
+  }
+  box.innerHTML =
+    '<div class="qn">문제 ' + (st.i + 1) + " / " + Q.length + " · 지금까지 정답 " + st.score + "</div>" +
+    '<div class="qt">' + clsEsc(q.q) + "</div>" +
+    '<div class="cls-ox">' +
+      '<button class="o' + (st.picked === true ? " picked" : "") + '" onclick="clsAnswer(true)"' + (st.answered ? " disabled" : "") + ">⭕ O</button>" +
+      '<button class="x' + (st.picked === false ? " picked" : "") + '" onclick="clsAnswer(false)"' + (st.answered ? " disabled" : "") + ">❌ X</button>" +
+    "</div>" + fb;
+}
+function clsAnswer(v) {
+  var Q = clsQuizList(), st = clsState.q;
+  if (st.i >= Q.length || st.answered) return;
+  st.picked = v; st.answered = true;
+  if (v === Q[st.i].a) st.score++;
+  clsPaintQuiz();
+}
+function clsNextQuiz() {
+  var st = clsState.q;
+  st.i++; st.picked = null; st.answered = false;
+  clsPaintQuiz();
+  var body = clsEl("clsBody"); if (body) body.scrollTop = 0;
+}
+function clsQuizReset() {
+  clsState.q = { i: 0, score: 0, picked: null, answered: false };
+  clsPaintQuiz();
+}
+
+/* ---------- 5단계 : 복습 QR ---------- */
+function clsTracks() {
+  var order = (typeof QRX_ORDER !== "undefined") ? QRX_ORDER : ["basic", "power", "putt"];
+  var T = (typeof QRX_TRACKS !== "undefined") ? QRX_TRACKS : {};
+  return order.filter(function (k) { return T[k]; }).map(function (k) { return T[k]; });
+}
+function clsPaintTracks() {
+  var box = clsEl("clsTrack"); if (!box) return;
+  var list = clsTracks();
+  if (list.length && !list.filter(function (t) { return t.k === clsState.track; }).length) clsState.track = list[0].k;
+  box.innerHTML = list.map(function (t) {
+    return '<button class="' + (t.k === clsState.track ? "on" : "") + '" onclick="clsSetTrack(\'' + t.k + '\')">' + (t.em || "") + " " + clsEsc(t.n) + "</button>";
+  }).join("");
+}
+function clsSetTrack(k) { clsState.track = k; clsPaintTracks(); clsPaintQr(); }
+function clsQrPayload() {
+  var orgEl = clsEl("clsQrOrg");
+  var org = (orgEl && orgEl.value ? orgEl.value : "").replace(/\s+/g, " ").trim();
+  if (!org) { try { org = localStorage.getItem("parkgolf_qr_org_v133") || ""; } catch (e) {} }
+  if (!org) org = "파크골프 아카데미";
+  var cs = clsEl("clsCourse");
+  var slug = (cs && cs.value) ? cs.value : "yangpyeongnuri";
+  var lv = clsState.track || "basic";
+  var T = (typeof QRX_TRACKS !== "undefined") ? QRX_TRACKS[lv] : null;
+  var note = "";
+  var url = "";
+  try { url = qrxLink({ org: org, course: slug, lv: lv, note: note, cur: "" }); } catch (e) { url = ""; }
+  return { org: org, slug: slug, lv: lv, note: note, url: url, track: T };
+}
+function clsPaintQr() {
+  var box = clsEl("clsQrBox"); if (!box) return;
+  var p = clsQrPayload();
+  var svg = "";
+  try {
+    var qr = QRCodeGen.encode(p.url, "M");
+    if (!qr) { p.note = ""; p.url = qrxLink({ org: p.org, course: p.slug, lv: p.lv, note: "", cur: "" }); qr = QRCodeGen.encode(p.url, "M"); }
+    svg = qr ? QRCodeGen.svgFrom(qr) : "";
+  } catch (e) { svg = ""; }
+  box.innerHTML = svg || '<div style="padding:26px;text-align:center;font-weight:900;color:#0f2b46;">QR을 만들지 못했습니다.<br>기관명을 조금 줄여 주세요.</div>';
+  var t = clsEl("clsQrTitle");
+  var c = clsCourseObj(p.slug);
+  if (t) t.textContent = (p.track ? p.track.em + " " + p.track.n : "오늘의 복습 교재") + " · " + clsCourseName(c);
+  var u = clsEl("clsQrUrl"); if (u) u.textContent = p.url;
+}
+function clsCopyQrLink() {
+  var p = clsQrPayload();
+  var ok = function () { showToast("🔗 복습 링크를 복사했습니다. 카톡으로 보내세요."); };
+  var fallback = function () {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = p.url; ta.readOnly = true;
+      ta.style.cssText = "position:fixed;left:-9999px;top:0;";
+      document.body.appendChild(ta); ta.select();
+      var done = document.execCommand("copy");
+      document.body.removeChild(ta);
+      if (done) ok(); else showToast("브라우저가 복사를 막았습니다. QR을 그대로 비추면 됩니다.");
+    } catch (e) { showToast("브라우저가 복사를 막았습니다. QR을 그대로 비추면 됩니다."); }
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(p.url).then(ok).catch(fallback);
+  } else fallback();
+}
+
 </script>
 </body>
 </html>
