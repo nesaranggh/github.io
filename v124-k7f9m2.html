@@ -29797,7 +29797,7 @@ const REGIONS=['전체','서울','경기·인천','강원','충청','전라','�
 /* v1.47 : 이용 방식 5분류 */
 const CATS=[{v:'전체',t:'전체'},{v:'online',t:'🌐 온라인'},{v:'phone',t:'📞 전화'},{v:'walkin',t:'🚶 현장 선착순'},{v:'other',t:'📌 기타'},{v:'unavailable',t:'🔒 예약 불가'}];
 const CATL={online:'🌐 온라인 예약',phone:'📞 전화 예약',walkin:'🚶 현장 선착순',other:'📌 기타 방식',unavailable:'🔒 예약 불가'};
-const CATD={online:'온라인 사전예약',phone:'전화·문자 사전예약',walkin:'예약 없이 현장 선착순',other:'추첨·요일제·신청서 등 별도 방식',unavailable:'시민 전용·휴장 등 일반 예약 불가'};
+const CATD={online:'온라인 사전예약',phone:'전화·문자 사전예약',walkin:'예약 없이 현장 선착순',other:'추첨·요일제·신청서 등 별도 방식 또는 예약 방식 확인 중',unavailable:'시민 전용·휴장 등 일반 예약 불가'};
 const CATCLS={online:'s-on',phone:'s-ph',walkin:'s-wk',other:'s-ot',unavailable:'s-na'};
 const OUTS=[{v:'전체',t:'전체'},{v:'사전예약',t:'사전예약'},{v:'자유',t:'제한 없음'},{v:'전화 확인',t:'전화 확인'}];
 
@@ -29911,7 +29911,7 @@ function cardHTML(c){
   +  cap + action + stg + sub
   +'  <p class="micro">'+(cat==='online'
       ? (isPublic?'웹 예약은 제휴·민간 구장에 적용될 모습을 보여 주는 시연 화면입니다.':'민간구장 예약 화면도 시제품이며, 실제 확정 전 구장 전화 확인이 필요합니다.')
-      : '이 구장은 허브 안에서 예약을 확정하지 않습니다 — 위 공식 안내·전화로 확인하세요.')+'</p>'
+      : (cat==='other' ? '예약 방식을 확인 중인 구장입니다 — 카드의 관리주체·전화·지도로 확인하세요.' : '이 구장은 허브 안에서 예약을 확정하지 않습니다 — 위 공식 안내·전화로 확인하세요.'))+'</p>'
   +'</article>';
 }
 const PAGE=40;
