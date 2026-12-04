@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>파크골프 경기위원장 · 조편성·공지·코스공략·3D드론뷰·AI학교·교실TV수업모드·4주전후기록·기관보고서·기록원스코어카드·전국예약허브 v1.53</title>
+<title>파크골프 경기위원장 · 조편성·공지·코스공략·3D드론뷰·AI학교·교실TV수업모드·4주전후기록·기관보고서·기록원스코어카드·전국예약허브 v1.54</title>
 <link rel="icon" type="image/png" sizes="512x512" href="icon-v124.png">
 <link rel="apple-touch-icon" sizes="512x512" href="icon-v124.png">
 <link rel="manifest" href="manifest-v124.json">
@@ -3061,7 +3061,7 @@
   </svg>
   <div class="header-top">
     <div class="title" id="headerTitle">⛳ 파크골프 경기위원장 조편성</div>
-    <span class="badge-ver">v1.53</span>
+    <span class="badge-ver">v1.54</span>
   </div>
   <div class="sub-status" id="headerStatus">참석 0명 · 선택 홀 0개 · 직전 이력 없음</div>
 </div>
@@ -3686,7 +3686,7 @@
     <div class="card sch-head">
       <div class="card-title">
         <span>🎓 파크골프 AI 학교</span>
-        <span class="sch-ver">v1.53</span>
+        <span class="sch-ver">v1.54</span>
       </div>
       <p class="sch-lead">예습 → 실전 → 성적표 처방까지 한 줄로 이어집니다. 라운드 전 3분만 투자하세요.</p>
       <div class="sch-flow">
@@ -5077,14 +5077,53 @@ function buildForbidSet() {
 }
 
 /* 조마다 신입이 몇 명인지 — 신입이 조 수보다 많으면 최소 편차(내림·올림)로 균등하게 */
-function newbieExcess(list) {
+/* v1.54 : 포섬(부부 같은 조)에서는 부부로 묶인 신입을 '한 쌍'으로 보고, 그 조에는 다른 신입을 더 넣지 않는다 */
+function newbieHeldByCouple(g, nbSet, coupleSet) {
+  const ns = g.filter(n => nbSet.has(n));
+  const used = new Set();
+  let held = 0;
+  ns.forEach(n => {
+    if (used.has(n)) return;
+    const spouse = g.find(o => o !== n && coupleSet.has(pairKey(n, o)));
+    if (!spouse) return;
+    held++; used.add(n);
+    if (nbSet.has(spouse) && !used.has(spouse)) { held++; used.add(spouse); }
+  });
+  return held;
+}
+
+function groupHoldsNewbieCouple(g, nbSet, coupleSet) {
+  return g.some(n => nbSet.has(n) && g.some(o => o !== n && coupleSet.has(pairKey(n, o))));
+}
+
+function newbieExcess(list, coupleSet) {
   const nb = getNewbieNames();
   if (!nb.length || !state.newbieSpread) return 0;
+  const set = new Set(nb);
   const G = Math.max(1, list.length);
+  let excess = 0;
+  if (state.coupleMode === "same") {
+    coupleSet = coupleSet || buildCoupleSet();
+    const prof = list.map(g => {
+      const count = g.filter(n => set.has(n)).length;
+      const held = newbieHeldByCouple(g, set, coupleSet);
+      return { count, held, solo: count - held, except: held > 0 };
+    });
+    const free = prof.filter(p => !p.except);
+    const freeTotal = free.reduce((s, p) => s + p.count, 0);
+    if (free.length) {
+      const lo = Math.floor(freeTotal / free.length);
+      const hi = Math.ceil(freeTotal / free.length);
+      free.forEach(p => {
+        if (p.count > hi) excess += p.count - hi;
+        else if (p.count < lo) excess += lo - p.count;
+      });
+    }
+    prof.forEach(p => { if (p.except) excess += p.solo; });
+    return excess;
+  }
   const lo = Math.floor(nb.length / G);
   const hi = Math.ceil(nb.length / G);
-  const set = new Set(nb);
-  let excess = 0;
   list.forEach(g => {
     const c = g.filter(n => set.has(n)).length;
     if (c > hi) excess += c - hi;
@@ -5267,34 +5306,64 @@ function runDraw() {
 
   const soloNames = shuffle(activeNames.filter(n => !usedNames.has(n)));
   const groups = lockedUnits.map(g => g.slice());
+  // v1.54 : 포섬은 부부를 먼저 조로 묶은 뒤, 남는 조 자리와 인원을 채운다 (부부 묶기가 신입 분산보다 우선)
+  if (state.coupleMode === "same" && coupleUnits.length) {
+    const coupleGroups = [];
+    const naturalG = Math.ceil(coupleUnits.length / 2);
+    const isNbCouple = cu => cu.some(n => isNewbieName(n));
+    const placeCouple = (cu, avoidNewbie) => {
+      let target = -1;
+      for (let i = 0; i < coupleGroups.length; i++) {
+        if (coupleGroups[i].length >= 4) continue;
+        if (avoidNewbie && coupleGroups[i].some(n => isNewbieName(n))) continue;
+        target = i; break;
+      }
+      if (target === -1 && avoidNewbie && coupleGroups.length < naturalG) {
+        coupleGroups.push(cu.slice());
+        return;
+      }
+      if (target === -1) {
+        let bestNb = 99;
+        coupleGroups.forEach((g, i) => {
+          if (g.length >= 4) return;
+          const k = g.filter(n => isNewbieName(n)).length;
+          if (k < bestNb) { bestNb = k; target = i; }
+        });
+      }
+      if (target === -1) coupleGroups.push(cu.slice());
+      else cu.forEach(n => coupleGroups[target].push(n));
+    };
+    // 신입 부부를 먼저 서로 다른 조로 흩어 놓고, 나머지 부부로 빈자리를 채운다
+    shuffle(coupleUnits.filter(isNbCouple)).forEach(cu => placeCouple(cu, true));
+    shuffle(coupleUnits.filter(cu => !isNbCouple(cu))).forEach(cu => placeCouple(cu, false));
+    coupleGroups.forEach(g => groups.push(g));
+  }
   // v1.53 : 계획한 조 수만큼 빈 조를 먼저 만들어 두고, 신입을 각 조에 한 명씩 흩어 놓는다
   const planSizes = computeGroupSizes(activeNames.length, state.groupPref || "4");
   const plannedG = Math.max(groups.length, planSizes.length);
   while (groups.length < plannedG) groups.push([]);
-  if (state.coupleMode === "same" && coupleUnits.length) {
-    // 부부 2쌍(4명)씩 우선 한 조로 묶고, 홀수 번째 남은 1쌍은 단독 2인 조로 둔 뒤 솔로 인원이 채워지도록 배치
-    for (let i = 0; i < coupleUnits.length; i += 2) {
-      if (i + 1 < coupleUnits.length) {
-        groups.push(coupleUnits[i].concat(coupleUnits[i + 1]));
-      } else {
-        groups.push(coupleUnits[i].slice());
-      }
-    }
-  }
 
   // 🌱 신입 먼저 — 신입이 가장 적은 조로 한 명씩
   const soloNewbies = [];
   const soloSeniors = [];
   soloNames.forEach(n => (isNewbieName(n) ? soloNewbies : soloSeniors).push(n));
+  const nbSetEarly = new Set(getNewbieNames());
+  const coupleSetEarly = buildCoupleSet();
   soloNewbies.forEach(name => {
     let target = -1, minNb = 99, minLen = 99;
     groups.forEach((g, i) => {
       if (g.length >= 4) return;
+      // v1.54 : 부부로 묶인 신입이 이미 있는 조에는 다른 (비부부) 신입을 넣지 않는다
+      if (groupHoldsNewbieCouple(g, nbSetEarly, coupleSetEarly)) return;
       const nb = g.filter(isNewbieName).length;
       if (nb < minNb || (nb === minNb && g.length < minLen)) { target = i; minNb = nb; minLen = g.length; }
     });
-    if (target === -1) groups.push([name]);
-    else groups[target].push(name);
+    if (target === -1) {
+      let fallback = -1;
+      groups.forEach((g, i) => { if (g.length < 4 && (fallback === -1 || g.length < groups[fallback].length)) fallback = i; });
+      if (fallback === -1) groups.push([name]);
+      else groups[fallback].push(name);
+    } else groups[target].push(name);
   });
   // 선배(일반) 회원 — 인원이 가장 적은 조부터 채운다
   soloSeniors.forEach(name => {
@@ -5368,8 +5437,10 @@ function runDraw() {
         for (let i = 0; i < g.length; i++) for (let j = i + 1; j < g.length; j++) if (forbidSet.has(pairKey(g[i], g[j]))) forbidHits++;
       });
     }
-    const nbExcess = newbieExcess(list);
-    return { coupleHits, prevHits, forbidHits, nbExcess, total: forbidHits * 100000 + nbExcess * 5000 + coupleHits * 1000 + prevHits * 10 };
+    const nbExcess = newbieExcess(list, coupleSet);
+    // v1.54 : 포섬(부부 같은 조)에서는 부부 묶기를 신입 분산보다 무겁게 본다
+    const coupleWeight = state.coupleMode === "same" ? 20000 : 1000;
+    return { coupleHits, prevHits, forbidHits, nbExcess, total: forbidHits * 100000 + coupleHits * coupleWeight + nbExcess * 5000 + prevHits * 10 };
   }
 
   let bestGroups = groups.map(g => g.slice());
@@ -5496,9 +5567,17 @@ function checkCurrentConflicts() {
     });
   }
   const newbieTotal = getNewbieNames().length;
-  const nbExcess = state.newbieSpread ? newbieExcess(list) : 0;
+  const nbExcess = state.newbieSpread ? newbieExcess(list, coupleSet) : 0;
   const newbieGroups = newbiePerGroup(list);
-  return { coupleHits, prevHits, forbidHits, nbExcess, newbieTotal, newbieGroups, memberFlags, coupleOK };
+  // v1.54 : 포섬에서 신입 부부가 한 조에 함께 배치된 조 수 (경고 대신 '부부 우선 적용' 안내)
+  let coupleNewbieGroups = 0;
+  if (state.coupleMode === "same") {
+    const nbSet = new Set(getNewbieNames());
+    state.currentDraw.groups.forEach(g => {
+      if (groupHoldsNewbieCouple(g.members, nbSet, coupleSet)) coupleNewbieGroups++;
+    });
+  }
+  return { coupleHits, prevHits, forbidHits, nbExcess, newbieTotal, newbieGroups, memberFlags, coupleOK, coupleNewbieGroups };
 }
 
 
@@ -5578,7 +5657,7 @@ function renderDraw() {
 
   const groups = state.currentDraw.groups;
   const totalPlayers = groups.reduce((s, g) => s + g.members.length, 0);
-  const { coupleHits, prevHits, forbidHits, nbExcess, newbieTotal, memberFlags, coupleOK } = checkCurrentConflicts();
+  const { coupleHits, prevHits, forbidHits, nbExcess, newbieTotal, memberFlags, coupleOK, coupleNewbieGroups } = checkCurrentConflicts();
   const isPlain = (state.bgKey || "") === "none";
   const plainCls = isPlain ? " plain-bg" : "";
 
@@ -5588,8 +5667,11 @@ function renderDraw() {
     const bits = [];
     if (nbOn) bits.push(`🌱 신입 분산 적용 · 신입 ${newbieTotal}명 · 충돌 ${nbExcess}건`);
     if (forbidTotal) bits.push(`🚫 분리 제약 ${forbidTotal}건 · 충돌 ${forbidHits}건`);
-    if (state.coupleMode === "same") bits.push(`💑 부부 같은 조 ${coupleOK}쌍${coupleHits ? ` · ${coupleHits}쌍은 나뉨` : ""}`);
-    else bits.push(`💑 부부 동조 ${coupleHits}건`);
+    if (state.coupleMode === "same") {
+      bits.push(`💑 부부 같은 조 ${coupleOK}쌍${coupleHits ? ` · ${coupleHits}쌍은 나뉨` : ""}`);
+      // v1.54 : 신입 부부 예외로 같은 조에 묶인 경우는 경고가 아니라 '부부 우선 적용' 안내로
+      if (coupleNewbieGroups) bits.push(`💑 부부 우선 적용 · 신입 부부 ${coupleNewbieGroups}조 함께 배치`);
+    } else bits.push(`💑 부부 동조 ${coupleHits}건`);
     bits.push(`지난조 중복 ${prevHits}건`);
     const clean = coupleHits === 0 && prevHits === 0 && forbidHits === 0 && nbExcess === 0;
     const head = clean
@@ -29683,7 +29765,7 @@ else window.addEventListener("load", v139Init);
       <ul id="sourceList"></ul>
       <p class="tiny" style="margin-top:8px">🏡 <b>민간 코너</b>는 대한파크골프연맹 민간 파크골프장 목록(2026-05-09), 파크길 사설 파크골프장 목록(2026-10-23), 각 구장·리조트 공식 이용안내를 교차 확인해 만들었습니다. 민간 구장은 요금·운영시간·예약 방법이 구장 자체 정책이므로 방문 전 전화 확인이 필요합니다.</p><p class="tiny" style="margin-top:8px">📌 <b>참고용(3자)</b>은 지자체·공유누리 공식 페이지에 이용 방법이 게시되지 않은 구장을, 블로그·지역 기사·시설 요약 사이트로 정리한 것입니다. 카드마다 확인일(2026.12.04)과 출처 링크를 달았고, 공식 근거가 확인되면 확정 분류로 옮깁니다. 요금·운영시간·휴장일은 운영기관 사정으로 바뀔 수 있습니다. 방문 전 공식 안내를 한 번 더 확인하세요.</p>
     </details>
-    <footer>전국 파크골프 예약 허브 v11 · 6분류 + 📌 참고용(3자) 105곳 · v1.53 · 시제품<br>확인 기준일 2026.12.04 · 공공구장 실제 예약은 공식 사이트에서</footer>
+    <footer>전국 파크골프 예약 허브 v11 · 6분류 + 📌 참고용(3자) 105곳 · v1.54 · 시제품<br>확인 기준일 2026.12.04 · 공공구장 실제 예약은 공식 사이트에서</footer>
   </section>
 
   
