@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>파크골프 경기위원장 · 조편성·공지·기록원스코어카드·사진스캔 v1.21a</title>
+<title>파크골프 경기위원장 · 조편성·공지·기록원스코어카드·사진스캔 v1.23a</title>
 <link rel="icon" type="image/png" sizes="512x512" href="icon-v120a.png">
 <link rel="apple-touch-icon" sizes="512x512" href="icon-v120a.png">
 <link rel="manifest" href="manifest-v120a.json">
@@ -253,6 +253,46 @@
     color: var(--muted);
     padding: 0 2px;
   }
+
+  /* ── v1.53 : 🌱 신입 배지 · 🚫 같은 조 금지(분리) ── */
+  .chip.nb {
+    border-color: #16a34a;
+    background: #ecfdf3;
+    box-shadow: inset 0 0 0 1.5px #86efac;
+    color: #14532d;
+  }
+  .chip .nb-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    line-height: 1;
+    padding: 2px 4px;
+    border-radius: 999px;
+    background: #ffffff;
+    border: 1px solid var(--line);
+    opacity: .4;
+  }
+  .chip .nb-btn.on { opacity: 1; background: #dcfce7; border-color: #16a34a; }
+  .nb-badge {
+    display: inline-block;
+    font-size: 11px;
+    line-height: 1;
+    margin-right: 3px;
+    vertical-align: middle;
+  }
+  /* 대진표 셀은 이름이 폭을 꽉 채우므로 배지는 글자 흐름 밖(모서리)에 작게 */
+  .excel-cell-tap { position: relative; }
+  .nb-corner {
+    position: absolute;
+    top: 0px;
+    right: 2px;
+    font-size: 12px;
+    line-height: 1.1;
+    filter: drop-shadow(0 0 1.5px #ffffff) drop-shadow(0 0 1.5px #ffffff);
+    pointer-events: none;
+  }
+  .summary-banner .bits { display: block; font-size: 12.5px; font-weight: 700; line-height: 1.5; }
 
   .preset-row {
     display: flex;
@@ -1532,7 +1572,7 @@
   </svg>
   <div class="header-top">
     <div class="title" id="headerTitle">⛳ 파크골프 경기위원장 조편성</div>
-    <span class="badge-ver">v1.21a</span>
+    <span class="badge-ver">v1.23a</span>
   </div>
   <div class="sub-status" id="headerStatus">참석 0명 · 선택 홀 0개 · 직전 이력 없음</div>
 </div>
@@ -1572,6 +1612,17 @@
       </div>
       <p class="hint">전체 명단을 저장해 둔 뒤, <b>오늘 불참인 분만 터치</b>해서 회색(취소선)으로 끄시면 됩니다.</p>
       <div class="chips" id="memberChips"></div>
+      <p class="hint" style="margin-top:8px;">이름을 누르면 <b>오늘 참석/불참</b>이 바뀝니다. 이름 옆 <b>🌱</b> 단추를 누르면 <b>신입</b>으로 표시됩니다.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>🌱 신입 회원 지정 (자동 분산 대상)</span></div>
+      <p class="hint">신입 회원은 조편성 때 <b>한 조에 몰리지 않고 각 조에 고르게</b> 나뉘어 선배들과 섞입니다. (2.규칙 탭에서 끄고 켤 수 있습니다)</p>
+      <div style="display:flex; gap:8px;">
+        <select id="newbieSelect" style="flex:1;"></select>
+        <button class="btn btn-soft" style="white-space:nowrap;" onclick="markNewbieFromSelect()">🌱 신입 지정</button>
+      </div>
+      <div class="chips" id="newbieChips" style="margin-top:10px;"></div>
     </div>
 
     <div class="card">
@@ -1621,6 +1672,24 @@
       </div>
       <div id="coupleList"></div>
     </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>🚫 같은 조 금지 (분리) 쌍 · 그룹</span>
+        <button class="btn btn-outline btn-sm" onclick="clearForbidGroups()">모두 해제</button>
+      </div>
+      <p class="hint">부부 말고도 <b>같은 조에 넣으면 안 되는 분</b>을 2~4명 골라 등록하세요. (친목·실력균형·진행 등) 조편성 때 서로 다른 조로 나뉘고, 결과 화면에 제약 건수와 충돌이 표시됩니다.</p>
+      <div class="chips" id="forbidPickChips"></div>
+      <div class="hint" id="forbidPickCount" style="margin:8px 0 0;">아직 아무도 고르지 않았습니다</div>
+      <div style="display:flex; gap:8px; margin-top:8px;">
+        <input type="text" id="forbidReason" placeholder="사유 (선택) 예: 친목 / 실력균형">
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" style="flex:1; min-height:44px; font-size:15px;" onclick="addForbidGroup()">🚫 같은 조 금지 추가</button>
+        <button class="btn btn-outline btn-sm" onclick="clearForbidPick()">선택 취소</button>
+      </div>
+      <div id="forbidGroupList"></div>
+    </div>
   </div>
 
   <!-- TAB 2: 36홀 지정 & 규칙 -->
@@ -1658,6 +1727,16 @@
         </div>
         <label class="switch">
           <input type="checkbox" id="optAvoidPrev" checked onchange="saveState()">
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="toggle-row">
+        <div>
+          <div class="toggle-label">🌱 신입 회원 자동 분산</div>
+          <div class="toggle-desc">신입끼리 같은 조 금지 · 선배와 섞어서 각 조에 고르게 배치</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="optNewbieSpread" checked onchange="saveState(); renderDraw();">
           <span class="slider"></span>
         </label>
       </div>
@@ -2300,6 +2379,9 @@ function loadState() {
       if (!state.coupleMode) state.coupleMode = (state.avoidCouple === false) ? "same" : "avoid";
       state.avoidCouple = state.coupleMode !== "same";
       if (!Array.isArray(state.lockedGroups)) state.lockedGroups = [];
+      if (typeof state.newbieSpread !== "boolean") state.newbieSpread = true;
+      if (!Array.isArray(state.forbidPairs)) state.forbidPairs = [];
+      (state.members || []).forEach(m => { if (typeof m.newbie !== "boolean") m.newbie = false; });
       if (!state.notice || typeof state.notice !== "object") state.notice = {};
       if (!state.notice.style) state.notice.style = "poster";
     } else {
@@ -2324,6 +2406,8 @@ function saveState() {
     }
     const av = document.getElementById("optAvoidPrev");
     if (av) state.avoidPrev = av.checked;
+    const nbs = document.getElementById("optNewbieSpread");
+    if (nbs) state.newbieSpread = nbs.checked;
     const t = document.getElementById("eventTitleInput");
     if (t) state.eventTitle = t.value.trim() || "파크골프 친선 라운딩 조편성";
     const d = document.getElementById("eventDateInput");
@@ -2518,6 +2602,8 @@ function saveRosterPreset() {
     name: title,
     savedAt: new Date().toLocaleDateString("ko-KR"),
     members: state.members.map(m => m.name),
+    newbies: state.members.filter(m => m.newbie).map(m => m.name),
+    forbidPairs: JSON.parse(JSON.stringify(state.forbidPairs || [])),
     couples: JSON.parse(JSON.stringify(state.couples))
   };
   state.rosterPresets.unshift(preset);
@@ -2531,8 +2617,9 @@ function saveRosterPreset() {
 function loadRosterPreset(idx) {
   const p = state.rosterPresets[idx];
   if (!p) return;
-  state.members = p.members.map(n => ({ name: n, active: true }));
+  state.members = p.members.map(n => ({ name: n, active: true, newbie: (p.newbies || []).indexOf(n) >= 0 }));
   state.couples = JSON.parse(JSON.stringify(p.couples || []));
+  if (Array.isArray(p.forbidPairs)) state.forbidPairs = JSON.parse(JSON.stringify(p.forbidPairs));
   saveState();
   renderAll();
   showToast(`"${p.name}" (${p.members.length}명) 불러왔습니다.`);
@@ -2852,15 +2939,20 @@ function deleteCouple(idx) {
 
 function renderMembers() {
   const activeCount = state.members.filter(m => m.active).length;
-  document.getElementById("memberCountLabel").textContent = `전체 회원 / 오늘 참석 (${activeCount} / ${state.members.length}명)`;
+  const newbieCount = (state.members || []).filter(m => m.newbie).length;
+  document.getElementById("memberCountLabel").textContent = `전체 회원 / 오늘 참석 (${activeCount} / ${state.members.length}명)${newbieCount ? ` · 🌱 신입 ${newbieCount}명` : ""}`;
+  renderNewbiePicker();
+  renderForbidPickChips();
+  renderForbidGroups();
   const box = document.getElementById("memberChips");
   if (state.members.length === 0) {
     box.innerHTML = '<span class="hint">등록된 회원이 없습니다. 위 입력칸에 이름을 넣어 보세요.</span>';
     return;
   }
   box.innerHTML = state.members.map((m, idx) => `
-    <span class="chip ${m.active ? "" : "off"}" onclick="toggleMember(${idx})">
-      ${m.name}
+    <span class="chip ${m.active ? "" : "off"} ${m.newbie ? "nb" : ""}" onclick="toggleMember(${idx})">
+      ${m.newbie ? "🌱 " : ""}${escapeHtml(m.name)}
+      <span class="nb-btn ${m.newbie ? "on" : ""}" onclick="toggleNewbie(${idx}, event)" title="신입 지정/해제">🌱</span>
       <span class="del" onclick="deleteMember(${idx}, event)">✕</span>
     </span>
   `).join("");
@@ -3008,6 +3100,225 @@ function shuffle(arr) {
   return a;
 }
 
+/* ================= v1.53 : 🌱 신입 분산 · 🚫 같은 조 금지(분리) ================= */
+let forbidPick = [];
+
+function isNewbieName(name) {
+  const m = (state.members || []).find(x => x.name === name);
+  return !!(m && m.newbie);
+}
+
+function getNewbieNames() {
+  return (state.members || []).filter(m => m.active && m.newbie).map(m => m.name);
+}
+
+function getForbidGroups() {
+  return (state.forbidPairs || [])
+    .map(p => (Array.isArray(p) ? p.slice() : ((p && Array.isArray(p.members)) ? p.members.slice() : [])))
+    .map(g => g.filter(Boolean))
+    .filter(g => g.length >= 2);
+}
+
+function buildForbidSet() {
+  const set = new Set();
+  getForbidGroups().forEach(g => {
+    for (let i = 0; i < g.length; i++) {
+      for (let j = i + 1; j < g.length; j++) set.add(pairKey(g[i], g[j]));
+    }
+  });
+  return set;
+}
+
+/* 조마다 신입이 몇 명인지 — 신입이 조 수보다 많으면 최소 편차(내림·올림)로 균등하게 */
+/* v1.54 : 포섬(부부 같은 조)에서는 부부로 묶인 신입을 '한 쌍'으로 보고, 그 조에는 다른 신입을 더 넣지 않는다 */
+function newbieHeldByCouple(g, nbSet, coupleSet) {
+  const ns = g.filter(n => nbSet.has(n));
+  const used = new Set();
+  let held = 0;
+  ns.forEach(n => {
+    if (used.has(n)) return;
+    const spouse = g.find(o => o !== n && coupleSet.has(pairKey(n, o)));
+    if (!spouse) return;
+    held++; used.add(n);
+    if (nbSet.has(spouse) && !used.has(spouse)) { held++; used.add(spouse); }
+  });
+  return held;
+}
+
+function groupHoldsNewbieCouple(g, nbSet, coupleSet) {
+  return g.some(n => nbSet.has(n) && g.some(o => o !== n && coupleSet.has(pairKey(n, o))));
+}
+
+function newbieExcess(list, coupleSet) {
+  const nb = getNewbieNames();
+  if (!nb.length || !state.newbieSpread) return 0;
+  const set = new Set(nb);
+  const G = Math.max(1, list.length);
+  let excess = 0;
+  if (state.coupleMode === "same") {
+    coupleSet = coupleSet || buildCoupleSet();
+    const prof = list.map(g => {
+      const count = g.filter(n => set.has(n)).length;
+      const held = newbieHeldByCouple(g, set, coupleSet);
+      return { count, held, solo: count - held, except: held > 0 };
+    });
+    const free = prof.filter(p => !p.except);
+    const freeTotal = free.reduce((s, p) => s + p.count, 0);
+    if (free.length) {
+      const lo = Math.floor(freeTotal / free.length);
+      const hi = Math.ceil(freeTotal / free.length);
+      free.forEach(p => {
+        if (p.count > hi) excess += p.count - hi;
+        else if (p.count < lo) excess += lo - p.count;
+      });
+    }
+    prof.forEach(p => { if (p.except) excess += p.solo; });
+    return excess;
+  }
+  const lo = Math.floor(nb.length / G);
+  const hi = Math.ceil(nb.length / G);
+  list.forEach(g => {
+    const c = g.filter(n => set.has(n)).length;
+    if (c > hi) excess += c - hi;
+    else if (c < lo) excess += lo - c;
+  });
+  return excess;
+}
+
+function newbiePerGroup(list) {
+  const set = new Set(getNewbieNames());
+  return list.map(g => g.filter(n => set.has(n)).length);
+}
+
+function toggleNewbie(idx, e) {
+  if (e) { e.stopPropagation(); e.preventDefault(); }
+  const m = state.members[idx];
+  if (!m) return;
+  m.newbie = !m.newbie;
+  saveState();
+  renderMembers();
+  showToast(m.newbie ? `🌱 ${m.name}님을 신입으로 표시했습니다.` : `${m.name}님 신입 표시를 해제했습니다.`);
+}
+
+function markNewbieFromSelect() {
+  const sel = document.getElementById("newbieSelect");
+  const name = sel ? sel.value : "";
+  const m = (state.members || []).find(x => x.name === name);
+  if (!m) { showToast("신입으로 지정할 회원을 먼저 골라 주세요."); return; }
+  if (m.newbie) { showToast(`${m.name}님은 이미 신입으로 표시되어 있습니다.`); return; }
+  m.newbie = true;
+  saveState();
+  renderMembers();
+  showToast(`🌱 ${m.name}님을 신입으로 지정했습니다.`);
+}
+
+function unmarkNewbie(name) {
+  const m = (state.members || []).find(x => x.name === name);
+  if (!m) return;
+  m.newbie = false;
+  saveState();
+  renderMembers();
+  showToast(`${name}님 신입 표시를 해제했습니다.`);
+}
+
+function renderNewbiePicker() {
+  const sel = document.getElementById("newbieSelect");
+  if (sel) {
+    const cur = sel.value;
+    sel.innerHTML = state.members.length
+      ? state.members.map(m => `<option value="${escapeHtml(m.name)}">${m.newbie ? "🌱 " : ""}${escapeHtml(m.name)}${m.active ? "" : " (불참)"}</option>`).join("")
+      : '<option value="">회원을 먼저 등록해 주세요</option>';
+    if (cur && state.members.some(m => m.name === cur)) sel.value = cur;
+  }
+  const box = document.getElementById("newbieChips");
+  if (!box) return;
+  const list = state.members.filter(m => m.newbie);
+  if (!list.length) {
+    box.innerHTML = '<p class="hint" style="margin:0;">아직 신입으로 지정한 회원이 없습니다.</p>';
+    return;
+  }
+  box.innerHTML = list.map(m => `
+    <span class="chip nb">🌱 ${escapeHtml(m.name)}${m.active ? "" : " (불참)"}
+      <span class="del" data-name="${escapeHtml(m.name)}" onclick="unmarkNewbie(this.dataset.name)">✕</span>
+    </span>`).join("");
+}
+
+function renderForbidPickChips() {
+  const box = document.getElementById("forbidPickChips");
+  if (!box) return;
+  const names = state.members.filter(m => m.active).map(m => m.name);
+  box.innerHTML = names.length
+    ? names.map(n => `<button class="pick-chip ${forbidPick.indexOf(n) >= 0 ? "on" : ""}" data-name="${escapeHtml(n)}" onclick="toggleForbidPick(this.dataset.name)">${escapeHtml(n)}</button>`).join("")
+    : '<p class="hint" style="margin:0;">1.명단 탭에서 참석자를 먼저 등록해 주세요.</p>';
+  const cnt = document.getElementById("forbidPickCount");
+  if (cnt) cnt.textContent = forbidPick.length ? `${forbidPick.length}명 선택됨 (2~4명)` : "아직 아무도 고르지 않았습니다";
+}
+
+function toggleForbidPick(name) {
+  const at = forbidPick.indexOf(name);
+  if (at >= 0) forbidPick.splice(at, 1);
+  else {
+    if (forbidPick.length >= 4) { showToast("한 번에 4명까지 고를 수 있습니다."); return; }
+    forbidPick.push(name);
+  }
+  renderForbidPickChips();
+}
+
+function clearForbidPick() {
+  forbidPick = [];
+  renderForbidPickChips();
+}
+
+function addForbidGroup() {
+  const names = forbidPick.slice();
+  if (names.length < 2) { showToast("같은 조에 넣지 않을 분을 2명 이상 골라 주세요."); return; }
+  const ri = document.getElementById("forbidReason");
+  const reason = ri ? ri.value.trim() : "";
+  if (!Array.isArray(state.forbidPairs)) state.forbidPairs = [];
+  state.forbidPairs.push({ members: names.slice(), reason: reason });
+  forbidPick = [];
+  if (ri) ri.value = "";
+  saveState();
+  renderForbidPickChips();
+  renderForbidGroups();
+  showToast(`🚫 ${names.join(" · ")} → 같은 조 금지로 등록했습니다.`);
+}
+
+function deleteForbidGroup(idx) {
+  if (!Array.isArray(state.forbidPairs)) return;
+  state.forbidPairs.splice(idx, 1);
+  saveState();
+  renderForbidGroups();
+  showToast("같은 조 금지 하나를 해제했습니다.");
+}
+
+function clearForbidGroups() {
+  state.forbidPairs = [];
+  saveState();
+  renderForbidGroups();
+  showToast("같은 조 금지 목록을 모두 비웠습니다.");
+}
+
+function renderForbidGroups() {
+  const box = document.getElementById("forbidGroupList");
+  if (!box) return;
+  const pairs = state.forbidPairs || [];
+  if (!getForbidGroups().length) {
+    box.innerHTML = '<p class="hint" style="margin:8px 0 0;">등록된 같은 조 금지가 없습니다. (없으면 부부·신입 규칙만 지킵니다)</p>';
+    return;
+  }
+  box.innerHTML = pairs.map((p, idx) => {
+    const mem = (Array.isArray(p) ? p : (p.members || [])).filter(Boolean);
+    if (mem.length < 2) return "";
+    const reason = (!Array.isArray(p) && p.reason) ? p.reason : "";
+    return `
+    <div class="lock-row">
+      <span>🚫 ${mem.map(escapeHtml).join(" · ")}${reason ? ` <span class="hint" style="display:inline;">(${escapeHtml(reason)})</span>` : ""}</span>
+      <button class="btn btn-rose btn-sm" data-idx="${idx}" onclick="deleteForbidGroup(Number(this.dataset.idx))">해제</button>
+    </div>`;
+  }).join("");
+}
+
 function runDraw() {
   const cmEl = document.getElementById("optCoupleMode");
   const qmEl = document.getElementById("drawCoupleModeQuick");
@@ -3048,18 +3359,67 @@ function runDraw() {
 
   const soloNames = shuffle(activeNames.filter(n => !usedNames.has(n)));
   const groups = lockedUnits.map(g => g.slice());
+  // v1.54 : 포섬은 부부를 먼저 조로 묶은 뒤, 남는 조 자리와 인원을 채운다 (부부 묶기가 신입 분산보다 우선)
   if (state.coupleMode === "same" && coupleUnits.length) {
-    // 부부 2쌍(4명)씩 우선 한 조로 묶고, 홀수 번째 남은 1쌍은 단독 2인 조로 둔 뒤 솔로 인원이 채워지도록 배치
-    for (let i = 0; i < coupleUnits.length; i += 2) {
-      if (i + 1 < coupleUnits.length) {
-        groups.push(coupleUnits[i].concat(coupleUnits[i + 1]));
-      } else {
-        groups.push(coupleUnits[i].slice());
+    const coupleGroups = [];
+    const naturalG = Math.ceil(coupleUnits.length / 2);
+    const isNbCouple = cu => cu.some(n => isNewbieName(n));
+    const placeCouple = (cu, avoidNewbie) => {
+      let target = -1;
+      for (let i = 0; i < coupleGroups.length; i++) {
+        if (coupleGroups[i].length >= 4) continue;
+        if (avoidNewbie && coupleGroups[i].some(n => isNewbieName(n))) continue;
+        target = i; break;
       }
-    }
+      if (target === -1 && avoidNewbie && coupleGroups.length < naturalG) {
+        coupleGroups.push(cu.slice());
+        return;
+      }
+      if (target === -1) {
+        let bestNb = 99;
+        coupleGroups.forEach((g, i) => {
+          if (g.length >= 4) return;
+          const k = g.filter(n => isNewbieName(n)).length;
+          if (k < bestNb) { bestNb = k; target = i; }
+        });
+      }
+      if (target === -1) coupleGroups.push(cu.slice());
+      else cu.forEach(n => coupleGroups[target].push(n));
+    };
+    // 신입 부부를 먼저 서로 다른 조로 흩어 놓고, 나머지 부부로 빈자리를 채운다
+    shuffle(coupleUnits.filter(isNbCouple)).forEach(cu => placeCouple(cu, true));
+    shuffle(coupleUnits.filter(cu => !isNbCouple(cu))).forEach(cu => placeCouple(cu, false));
+    coupleGroups.forEach(g => groups.push(g));
   }
+  // v1.53 : 계획한 조 수만큼 빈 조를 먼저 만들어 두고, 신입을 각 조에 한 명씩 흩어 놓는다
+  const planSizes = computeGroupSizes(activeNames.length, state.groupPref || "4");
+  const plannedG = Math.max(groups.length, planSizes.length);
+  while (groups.length < plannedG) groups.push([]);
 
-  soloNames.forEach(name => {
+  // 🌱 신입 먼저 — 신입이 가장 적은 조로 한 명씩
+  const soloNewbies = [];
+  const soloSeniors = [];
+  soloNames.forEach(n => (isNewbieName(n) ? soloNewbies : soloSeniors).push(n));
+  const nbSetEarly = new Set(getNewbieNames());
+  const coupleSetEarly = buildCoupleSet();
+  soloNewbies.forEach(name => {
+    let target = -1, minNb = 99, minLen = 99;
+    groups.forEach((g, i) => {
+      if (g.length >= 4) return;
+      // v1.54 : 부부로 묶인 신입이 이미 있는 조에는 다른 (비부부) 신입을 넣지 않는다
+      if (groupHoldsNewbieCouple(g, nbSetEarly, coupleSetEarly)) return;
+      const nb = g.filter(isNewbieName).length;
+      if (nb < minNb || (nb === minNb && g.length < minLen)) { target = i; minNb = nb; minLen = g.length; }
+    });
+    if (target === -1) {
+      let fallback = -1;
+      groups.forEach((g, i) => { if (g.length < 4 && (fallback === -1 || g.length < groups[fallback].length)) fallback = i; });
+      if (fallback === -1) groups.push([name]);
+      else groups[fallback].push(name);
+    } else groups[target].push(name);
+  });
+  // 선배(일반) 회원 — 인원이 가장 적은 조부터 채운다
+  soloSeniors.forEach(name => {
     let target = -1;
     groups.forEach((g, i) => {
       if (g.length < 4 && (target === -1 || g.length < groups[target].length)) target = i;
@@ -3067,6 +3427,8 @@ function runDraw() {
     if (target === -1) groups.push([name]);
     else groups[target].push(name);
   });
+  // 아무도 배치되지 않은 빈 조는 정리
+  for (let i = groups.length - 1; i >= 0; i--) if (!groups[i].length) groups.splice(i, 1);
 
   function movableIn(list, gi, idx) {
     const name = list[gi][idx];
@@ -3103,9 +3465,10 @@ function runDraw() {
 
   const coupleSet = buildCoupleSet();
   const prevSet = buildPrevPairSet();
+  const forbidSet = buildForbidSet();
 
   function scoreOf(list) {
-    let coupleHits = 0, prevHits = 0;
+    let coupleHits = 0, prevHits = 0, forbidHits = 0;
     if (state.coupleMode === "same") {
       const pos = {};
       list.forEach((g, gi) => g.forEach(n => { pos[n] = gi; }));
@@ -3122,15 +3485,23 @@ function runDraw() {
         for (let i = 0; i < g.length; i++) for (let j = i + 1; j < g.length; j++) if (prevSet.has(pairKey(g[i], g[j]))) prevHits++;
       });
     }
-    return { coupleHits, prevHits, total: coupleHits * 1000 + prevHits * 10 };
+    if (forbidSet.size) {
+      list.forEach(g => {
+        for (let i = 0; i < g.length; i++) for (let j = i + 1; j < g.length; j++) if (forbidSet.has(pairKey(g[i], g[j]))) forbidHits++;
+      });
+    }
+    const nbExcess = newbieExcess(list, coupleSet);
+    // v1.54 : 포섬(부부 같은 조)에서는 부부 묶기를 신입 분산보다 무겁게 본다
+    const coupleWeight = state.coupleMode === "same" ? 20000 : 1000;
+    return { coupleHits, prevHits, forbidHits, nbExcess, total: forbidHits * 100000 + coupleHits * coupleWeight + nbExcess * 5000 + prevHits * 10 };
   }
 
   let bestGroups = groups.map(g => g.slice());
   let bestScore = scoreOf(bestGroups);
-  for (let trial = 0; trial < 40 && bestScore.total > 0; trial++) {
+  for (let trial = 0; trial < 60 && bestScore.total > 0; trial++) {
     const work = bestGroups.map(g => g.slice());
     let cur = scoreOf(work);
-    for (let step = 0; step < 300 && cur.total > 0; step++) {
+    for (let step = 0; step < 400 && cur.total > 0; step++) {
       if (work.length < 2) break;
       const g1 = Math.floor(Math.random() * work.length);
       const g2 = Math.floor(Math.random() * work.length);
@@ -3146,6 +3517,29 @@ function runDraw() {
       else { const back = work[g1][i1]; work[g1][i1] = work[g2][i2]; work[g2][i2] = back; }
     }
     if (cur.total < bestScore.total) { bestScore = cur; bestGroups = work.map(g => g.slice()); }
+  }
+
+  // v1.53 : 남은 충돌은 조끼리 자리 맞바꾸기로 끝까지 줄인다 (분리 → 신입 분산 → 부부 → 지난조)
+  for (let pass = 0; pass < 40 && bestScore.total > 0; pass++) {
+    let improved = false;
+    for (let a = 0; a < bestGroups.length && !improved; a++) {
+      for (let i = 0; i < bestGroups[a].length && !improved; i++) {
+        if (!movableIn(bestGroups, a, i)) continue;
+        for (let b = 0; b < bestGroups.length && !improved; b++) {
+          if (a === b) continue;
+          for (let j = 0; j < bestGroups[b].length && !improved; j++) {
+            if (!movableIn(bestGroups, b, j)) continue;
+            const t = bestGroups[a][i];
+            bestGroups[a][i] = bestGroups[b][j];
+            bestGroups[b][j] = t;
+            const s = scoreOf(bestGroups);
+            if (s.total < bestScore.total) { bestScore = s; improved = true; }
+            else { const back = bestGroups[a][i]; bestGroups[a][i] = bestGroups[b][j]; bestGroups[b][j] = back; }
+          }
+        }
+      }
+    }
+    if (!improved) break;
   }
 
   const selectedHoles = [...state.holes];
@@ -3178,17 +3572,20 @@ function runDraw() {
   renderDraw();
   if (state.coupleMode === "same") showToast("💑 부부 같은 조(포섬 연습) 모드로 조편성 완료!");
   else if (lockedUnits.length) showToast(`조편성 완료! 수동 조 ${lockedUnits.length}개를 먼저 배치했습니다.`);
+  else if (state.newbieSpread && activeNames.filter(isNewbieName).length > 0) showToast(`🌱 신입 ${activeNames.filter(isNewbieName).length}명을 각 조에 나눠 조편성 완료!`);
   else showToast("조편성이 완료되었습니다!");
 }
 
 
 function checkCurrentConflicts() {
-  if (!state.currentDraw) return { coupleHits: 0, prevHits: 0, memberFlags: {}, coupleOK: 0 };
+  if (!state.currentDraw) return { coupleHits: 0, prevHits: 0, forbidHits: 0, nbExcess: 0, newbieTotal: 0, newbieGroups: [], memberFlags: {}, coupleOK: 0 };
   const coupleSet = buildCoupleSet();
   const prevSet = buildPrevPairSet();
-  let coupleHits = 0, prevHits = 0, coupleOK = 0;
+  const forbidSet = buildForbidSet();
+  let coupleHits = 0, prevHits = 0, forbidHits = 0, coupleOK = 0;
   const memberFlags = {};
   const pos = {};
+  const list = state.currentDraw.groups.map(g => g.members);
   state.currentDraw.groups.forEach((g, gi) => g.members.forEach(n => { pos[n] = gi; }));
 
   state.currentDraw.groups.forEach((g, gIdx) => {
@@ -3200,6 +3597,11 @@ function checkCurrentConflicts() {
           coupleHits++;
           memberFlags[`${gIdx}-${i}`] = (memberFlags[`${gIdx}-${i}`] || []).concat(`부부(${b})`);
           memberFlags[`${gIdx}-${j}`] = (memberFlags[`${gIdx}-${j}`] || []).concat(`부부(${a})`);
+        }
+        if (forbidSet.has(k)) {
+          forbidHits++;
+          memberFlags[`${gIdx}-${i}`] = (memberFlags[`${gIdx}-${i}`] || []).concat(`분리(${b})`);
+          memberFlags[`${gIdx}-${j}`] = (memberFlags[`${gIdx}-${j}`] || []).concat(`분리(${a})`);
         }
         if (state.avoidPrev && prevSet.has(k)) {
           prevHits++;
@@ -3217,7 +3619,18 @@ function checkCurrentConflicts() {
       else coupleHits++;
     });
   }
-  return { coupleHits, prevHits, memberFlags, coupleOK };
+  const newbieTotal = getNewbieNames().length;
+  const nbExcess = state.newbieSpread ? newbieExcess(list, coupleSet) : 0;
+  const newbieGroups = newbiePerGroup(list);
+  // v1.54 : 포섬에서 신입 부부가 한 조에 함께 배치된 조 수 (경고 대신 '부부 우선 적용' 안내)
+  let coupleNewbieGroups = 0;
+  if (state.coupleMode === "same") {
+    const nbSet = new Set(getNewbieNames());
+    state.currentDraw.groups.forEach(g => {
+      if (groupHoldsNewbieCouple(g.members, nbSet, coupleSet)) coupleNewbieGroups++;
+    });
+  }
+  return { coupleHits, prevHits, forbidHits, nbExcess, newbieTotal, newbieGroups, memberFlags, coupleOK, coupleNewbieGroups };
 }
 
 
@@ -3297,30 +3710,31 @@ function renderDraw() {
 
   const groups = state.currentDraw.groups;
   const totalPlayers = groups.reduce((s, g) => s + g.members.length, 0);
-  const { coupleHits, prevHits, memberFlags, coupleOK } = checkCurrentConflicts();
+  const { coupleHits, prevHits, forbidHits, nbExcess, newbieTotal, memberFlags, coupleOK, coupleNewbieGroups } = checkCurrentConflicts();
   const isPlain = (state.bgKey || "") === "none";
   const plainCls = isPlain ? " plain-bg" : "";
 
   if (banner) {
+    const nbOn = state.newbieSpread && newbieTotal > 0;
+    const forbidTotal = getForbidGroups().length;
+    const bits = [];
+    if (nbOn) bits.push(`🌱 신입 분산 적용 · 신입 ${newbieTotal}명 · 충돌 ${nbExcess}건`);
+    if (forbidTotal) bits.push(`🚫 분리 제약 ${forbidTotal}건 · 충돌 ${forbidHits}건`);
     if (state.coupleMode === "same") {
-      banner.innerHTML = `
-        <div class="summary-banner ${coupleHits === 0 ? "banner-ok" : "banner-warn"}">
-          <span>💑 부부 같은 조(포섬 연습) 모드 · 총 ${totalPlayers}명 · ${groups.length}개 조</span>
-          <span style="font-size:13px; font-weight:600;">부부 ${coupleOK}쌍이 같은 조에 배치되었습니다${coupleHits ? ` · ${coupleHits}쌍은 인원이 모자라 나뉘었습니다` : ""}.</span>
-        </div>`;
-    } else if (coupleHits === 0 && prevHits === 0) {
-      banner.innerHTML = `
-        <div class="summary-banner banner-ok">
-          <span>✅ 총 ${totalPlayers}명 · ${groups.length}개 조 배치 완료!</span>
-          <span style="font-size:13px; font-weight:600;">부부 동조 0건 · 지난번 동반자 중복 0건으로 깔끔하게 나뉘었습니다.</span>
-        </div>`;
-    } else {
-      banner.innerHTML = `
-        <div class="summary-banner banner-warn">
-          <span>⚠️ 총 ${totalPlayers}명 · ${groups.length}개 조 (충돌: 부부 ${coupleHits}건 / 지난조 ${prevHits}건)</span>
-          <span style="font-size:13px; font-weight:600;">이름을 눌러 바로 자리를 바꾸거나 조에서 뺄 수 있습니다.</span>
-        </div>`;
-    }
+      bits.push(`💑 부부 같은 조 ${coupleOK}쌍${coupleHits ? ` · ${coupleHits}쌍은 나뉨` : ""}`);
+      // v1.54 : 신입 부부 예외로 같은 조에 묶인 경우는 경고가 아니라 '부부 우선 적용' 안내로
+      if (coupleNewbieGroups) bits.push(`💑 부부 우선 적용 · 신입 부부 ${coupleNewbieGroups}조 함께 배치`);
+    } else bits.push(`💑 부부 동조 ${coupleHits}건`);
+    bits.push(`지난조 중복 ${prevHits}건`);
+    const clean = coupleHits === 0 && prevHits === 0 && forbidHits === 0 && nbExcess === 0;
+    const head = clean
+      ? `✅ 총 ${totalPlayers}명 · ${groups.length}개 조 배치 완료!`
+      : `⚠️ 총 ${totalPlayers}명 · ${groups.length}개 조 · 남은 충돌이 있습니다`;
+    banner.innerHTML = `
+      <div class="summary-banner ${clean ? "banner-ok" : "banner-warn"}">
+        <span>${head}</span>
+        <span class="bits">${bits.join(" · ")}<br>${clean ? "이름을 눌러 자리를 바꾸거나 조에서 뺄 수 있습니다." : "인원·조 수 한계로 일부만 맞췄습니다. 이름을 눌러 직접 조정하세요."}</span>
+      </div>`;
   }
 
   if (switchBox) switchBox.style.display = "flex";
@@ -3342,7 +3756,8 @@ function renderDraw() {
         const isSel = (swapSelected && swapSelected.gIdx === gIdx && swapSelected.mIdx === mIdx) ||
                       (quickTarget && quickTarget.gIdx === gIdx && quickTarget.mIdx === mIdx);
         const flags = memberFlags[`${gIdx}-${mIdx}`];
-        return `<td class="excel-cell-tap ${isSel ? "selected" : ""} ${flags ? "conflict" : ""}" onclick="onMemberTap(${gIdx}, ${mIdx})"><span class="name-plate">${escapeHtml(name)}</span></td>`;
+        const nbMark = isNewbieName(name) ? '<span class="nb-corner" title="신입">🌱</span>' : "";
+        return `<td class="excel-cell-tap ${isSel ? "selected" : ""} ${flags ? "conflict" : ""}" onclick="onMemberTap(${gIdx}, ${mIdx})"><span class="name-plate">${escapeHtml(name)}</span>${nbMark}</td>`;
       }).join("");
       return `<tr><td class="idx-cell"><span class="group-num-pill">${gIdx + 1}조</span></td><td class="idx-cell idx-end"><span class="hole-pill-sm" style="background:${holeColor};">${holeText}</span></td>${cells}</tr>`;
     }).join("");
@@ -3404,7 +3819,8 @@ function renderDraw() {
                     (quickTarget && quickTarget.gIdx === gIdx && quickTarget.mIdx === mIdx);
       const flags = memberFlags[`${gIdx}-${mIdx}`];
       if (flags) notes.push(`${name}: ${flags.join(", ")}`);
-      return `<div class="member-pill ${isSel ? "flash" : ""} ${flags ? "conflict" : ""}" style="font-weight:900;" onclick="onMemberTap(${gIdx}, ${mIdx})">${escapeHtml(name)}</div>`;
+      const nbMark = isNewbieName(name) ? '<span class="nb-badge" title="신입">🌱</span>' : "";
+      return `<div class="member-pill ${isSel ? "flash" : ""} ${flags ? "conflict" : ""}" style="font-weight:900;" onclick="onMemberTap(${gIdx}, ${mIdx})">${nbMark}${escapeHtml(name)}</div>`;
     }).join("");
 
     return `
@@ -4405,6 +4821,8 @@ function renderAll() {
   if (gp) gp.value = state.groupPref;
   const ap = document.getElementById("optAvoidPrev");
   if (ap) ap.checked = state.avoidPrev;
+  const nbs = document.getElementById("optNewbieSpread");
+  if (nbs) nbs.checked = state.newbieSpread !== false;
   const cm = document.getElementById("optCoupleMode");
   if (cm) cm.value = state.coupleMode === "same" ? "same" : "avoid";
   const qm = document.getElementById("drawCoupleModeQuick");
@@ -7885,7 +8303,7 @@ function recBuildPng() {
   g.textAlign = "center";
   g.fillStyle = "#94a3b8";
   g.font = "700 19px " + REC_FONT;
-  g.fillText("범용 v1.21a · 현장 기록원 스코어카드 · " + (formatKoreanDate(REC.date) || REC.date), W / 2, canvas.height - 13);
+  g.fillText("범용 v1.23a · 현장 기록원 스코어카드 · " + (formatKoreanDate(REC.date) || REC.date), W / 2, canvas.height - 13);
 
   return canvas;
 }
