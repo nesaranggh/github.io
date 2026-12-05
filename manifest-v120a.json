@@ -1,8 +1,9 @@
 {
   "name": "파크골프 조편성",
   "short_name": "조편성",
-  "start_url": "/github.io/",
-  "scope": "/github.io/",
+  "id": "/github.io/index.html",
+  "start_url": "/github.io/index.html",
+  "scope": "/github.io/index.html",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#0f3d24",

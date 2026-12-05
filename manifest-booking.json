@@ -3,7 +3,7 @@
   "short_name": "파크골프예약",
   "id": "/github.io/booking.html",
   "start_url": "/github.io/booking.html",
-  "scope": "/github.io/",
+  "scope": "/github.io/booking.html",
   "display": "standalone",
   "display_override": [
     "standalone",
