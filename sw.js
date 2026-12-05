@@ -1,9 +1,9 @@
-/* 파크골프 AI 프로 — Service Worker (v1.55 · 2026-12-05 로고 교체)
+/* 파크골프 AI 프로 — Service Worker (v156 · 2026-12-05 예약 허브·범용 앱 PWA 설치 보강)
    홈 화면 아이콘을 정식 앱(WebAPK)으로 설치되게 하는 최소 구성.
    전략: 네트워크 우선(network-first). 항상 최신 파일을 먼저 받고,
         인터넷이 없을 때만 캐시로 대신합니다. (오래된 버전이 눌러앉지 않음) */
 
-var PG_CACHE = "parkgolf-pro-2026-12-05-v155b";
+var PG_CACHE = "parkgolf-pro-2026-12-05-v156";
 
 self.addEventListener("install", function (event) {
   self.skipWaiting();
