@@ -5,9 +5,10 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#0f4725">
-<title>파크골프 기록원·심판 스코어카드 v1.35</title>
-<link rel="icon" type="image/png" sizes="512x512" href="icon-v124.png">
-<link rel="apple-touch-icon" sizes="512x512" href="icon-v124.png">
+<title>파크골프 기록원·심판 스코어카드 v1.36</title>
+<link rel="manifest" href="manifest-marker.json">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-marker.png">
+<link rel="apple-touch-icon" sizes="512x512" href="icon-marker.png">
 <style>
   :root {
     --bg: #eef6f0;
@@ -442,7 +443,7 @@
 <header class="hdr">
   <div class="hdr-t">📝 기록원·심판 스코어카드</div>
   <div class="hdr-s" id="hdrSub">대회명과 조를 적고 홀마다 타수를 찍으세요.</div>
-  <div class="hdr-v">v1.35</div>
+  <div class="hdr-v">v1.36</div>
 </header>
 
 <main>
@@ -527,7 +528,7 @@
     <div class="btns" style="grid-template-columns:1fr;">
       <button class="btn btn-r" id="resetBtn" onclick="mkReset()">🗑️ 새 카드 초기화</button>
     </div>
-    <p class="mini">결과 QR을 위원장(경기위원장) 폰의 <b>비밀병기 v1.35 → 4.성적 → [📷 기록원 결과 QR 합치기]</b>로 비추면 이 조 성적이 한 번에 들어갑니다.</p>
+    <p class="mini">결과 QR을 경기위원장 폰의 <b>성적집계 화면 → 4.성적 → [📷 기록원 결과 QR 합치기]</b>로 비추면 이 조 성적이 한 번에 들어갑니다.</p>
   </section>
 
 </main>
@@ -563,8 +564,8 @@
 
 <script>
 /* ============================================================
-   파크골프 기록원·심판 전용 초경량 스코어카드 v1.35
-   - 비밀병기 앱과 같은 내장 QR 엔진을 그대로 넣어 인터넷 없이도 QR이 뜹니다.
+   파크골프 기록원·심판 전용 초경량 스코어카드 v1.36
+   - 내장 QR 엔진을 넣어 인터넷 없이도 QR이 뜹니다.
    ============================================================ */
 var QRCodeGen = (function () {
   "use strict";
@@ -1920,7 +1921,7 @@ function mkBuildPng() {
   g.fillStyle = "#94a3b8";
   g.font = "800 18px " + MK_FONT;
   g.textAlign = "center";
-  g.fillText("기록원·심판 전용 스코어카드 v1.35 · " + (mkKoreanDate(MK.d) || MK.d), W / 2, canvas.height - 12);
+  g.fillText("기록원·심판 전용 스코어카드 v1.36 · " + (mkKoreanDate(MK.d) || MK.d), W / 2, canvas.height - 12);
   return canvas;
 }
 function mkSavePng() {
@@ -2076,6 +2077,15 @@ function mkBoot() {
   }
 }
 mkBoot();
+
+/* ===== 기록원 전용 독립 PWA (v1.36) ===== */
+if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) {
+  window.addEventListener("load", function () {
+    try {
+      navigator.serviceWorker.register("sw-marker.js", { scope: "./marker.html" }).catch(function () {});
+    } catch (e) {}
+  });
+}
 </script>
 </body>
 </html>

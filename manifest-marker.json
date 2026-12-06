@@ -1,0 +1,31 @@
+{
+  "name": "파크골프 기록원 · 심판 스코어카드",
+  "short_name": "파크골프기록원",
+  "id": "/github.io/marker.html",
+  "start_url": "./marker.html",
+  "scope": "./marker.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f4725",
+  "theme_color": "#0f4725",
+  "lang": "ko",
+  "dir": "ltr",
+  "categories": [
+    "sports",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "icon-marker-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-marker.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
