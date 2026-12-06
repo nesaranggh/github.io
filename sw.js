@@ -3,7 +3,7 @@
    전략: 네트워크 우선(network-first). 항상 최신 파일을 먼저 받고,
         인터넷이 없을 때만 캐시로 대신합니다. (오래된 버전이 눌러앉지 않음) */
 
-var PG_CACHE = "parkgolf-pro-2026-12-06-v163";
+var PG_CACHE = "parkgolf-pro-2026-12-06-v164";
 
 self.addEventListener("install", function (event) {
   self.skipWaiting();
