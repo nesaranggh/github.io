@@ -1,9 +1,9 @@
-/* 파크골프 AI 프로 — Service Worker (v162 · 2026-12-06 꾸미기 패널 기본 펼침·3. 조편성 탭 글꼴·색 연동·캐시 무효화)
+/* 파크골프 AI 프로 — Service Worker (v163 · 2026-12-06 조편성 한 줄 서식 바·문구 직접 수정·개별 이름 꾸미기·캐시 무효화)
    홈 화면 아이콘을 정식 앱(WebAPK)으로 설치되게 하는 최소 구성.
    전략: 네트워크 우선(network-first). 항상 최신 파일을 먼저 받고,
         인터넷이 없을 때만 캐시로 대신합니다. (오래된 버전이 눌러앉지 않음) */
 
-var PG_CACHE = "parkgolf-pro-2026-12-06-v162";
+var PG_CACHE = "parkgolf-pro-2026-12-06-v163";
 
 self.addEventListener("install", function (event) {
   self.skipWaiting();

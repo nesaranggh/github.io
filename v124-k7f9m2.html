@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>파크골프 경기위원장 · 조편성·공지·코스공략·3D드론뷰·AI학교·교실TV수업모드·4주전후기록·기관보고서·기록원스코어카드·전국예약허브 v1.62</title>
-<!-- v1.62 : 🎨 대진표 이미지 모달을 열면 '글꼴·색상 꾸미기' 패널이 처음부터 펼쳐지고(접기 가능), 모달에서 고른 조원·신입(🌱)·부부(💑) 글꼴·색이 3. 조편성 탭의 [대회 대진표 보기]·[조별 카드 보기] 이름에도 바로 반영됩니다(기본값이면 기존 화면 그대로, 흰색·금색 등 밝은 색은 어두운 칩으로 가독성 보정, 모달을 닫으면 조편성 화면 즉시 갱신) -->
+<title>파크골프 경기위원장 · 조편성·공지·코스공략·3D드론뷰·AI학교·교실TV수업모드·4주전후기록·기관보고서·기록원스코어카드·전국예약허브 v1.63</title>
+<!-- v1.63 : 3. 조편성 결과 바로 위에 문서작성기 스타일 한 줄 서식 바([대상 ▾] [글꼴 ▾] [글자색 ▾] [↩️]) — 제목·조원·신입·부부·멘트를 누르는 즉시 화면과 대진표 이미지에 함께 반영, 🎨 모달 꾸미기 패널과 같은 상태 공유. 제목·하단 멘트를 직접 눌러 문구·서식을 고치고(조편성 끝난 뒤에도), 조원 이름을 눌러 [✏️ 이름 수정]·[🎨 이 분만 글꼴·색]으로 오타·호칭·개별 강조까지(개별 지정 > 신입 > 부부 > 조원). 기본값이면 예전 화면과 픽셀 단위로 동일, localStorage 저장 / v1.62 : 🎨 대진표 이미지 모달을 열면 '글꼴·색상 꾸미기' 패널이 처음부터 펼쳐지고(접기 가능), 모달에서 고른 조원·신입(🌱)·부부(💑) 글꼴·색이 3. 조편성 탭의 [대회 대진표 보기]·[조별 카드 보기] 이름에도 바로 반영됩니다(기본값이면 기존 화면 그대로, 흰색·금색 등 밝은 색은 어두운 칩으로 가독성 보정, 모달을 닫으면 조편성 화면 즉시 갱신) -->
 <!-- v1.61 : 🎨 대진표 글꼴·색상 꾸미기 — 제목·조원·신입(🌱)·부부(💑)·멘트 5구역을 각각 다른 글꼴(고딕·제목체·명조·둥근체·손글씨·캘리)과 글자색(10색)으로 바꾸고 실시간 미리보기·localStorage 저장·[기본값 되돌리기], 신입이 부부면 신입 우선, 쇼츠형에도 적용 / v1.60 : 조편성 결과에서 조 안의 순서를 선배(일반) 먼저 → 신입(🌱) 뒤로 안정 정렬 — 신입을 각 조에 먼저 흩어 놓던 탓에 조 카드·카톡 복사·대진표 이미지·CSV에서 신입 이름이 맨 앞에 나와 '예의상 어색하다'는 지적을 반영했습니다. 선배끼리·신입끼리는 상대 순서를 그대로 두고 한 번만 나눠 붙입니다 / v1.59 : 🌱 신입 회원 일괄 지정 — 1명씩 고르던 드롭다운+[신입 지정] 버튼을 없애고, 전체 회원 이름 칩을 톡톡 눌러 한 번에 여러 명 지정·재터치로 해제하는 토글 UI로 개편(참석자 우선·불참 흐리게·카운트 배지·[전체 해제]), 위 명단 칩 🌱·아래 요약과 즉시 동기화 / v1.58 : 영천 웨스트우드 구장 일러스트 갤러리 수정 — 27홀 A·B·C라 D코스가 없는데 전 구장 공통으로 D코스 버튼이 붙어 404 깨진 그림이 났다. 구장별 일러스트 목록으로 분리해 영천은 대표·A·B·C·야간 라운드(yeongcheon_night.jpg), 36홀 구장은 대표·A·B·C·D로 두고, 장수 표기를 실제 장수로 바꿈 · 불러오기 실패 시 안내 문구 / v1.57 : v1.56 아이콘 유지 · 성우 8명→6명(남 v1·v3·v4 / 여 v2·v5·v8) 축소, v6·v7 오디오 24개(175.8MiB)와 도달 불가 gumi-dongnak 오디오 정리 / v1.56 : 홈 화면 앱 아이콘을 월계관 금테 풀블리드 엠블럼(crest_skygrass_master)으로 교체 -->
 <link rel="icon" type="image/png" sizes="192x192" href="icons/parkgolf-crest-192.png?v=156">
 <link rel="icon" type="image/png" sizes="512x512" href="icons/parkgolf-crest-512.png?v=156">
@@ -3115,7 +3115,7 @@
   <div class="header-top">
     <img class="brand-logo" src="icons/crest-secret-header.png?v=155" alt="파크골프 명문 클럽 엠블럼" width="38" height="38" decoding="async">
     <div class="title" id="headerTitle">파크골프 경기위원장 조편성</div>
-    <span class="badge-ver">v1.62</span>
+    <span class="badge-ver">v1.63</span>
   </div>
   <div class="sub-status" id="headerStatus">참석 0명 · 선택 홀 0개 · 직전 이력 없음</div>
 </div>
@@ -3385,7 +3385,17 @@
       <button class="view-btn" id="viewBtnCard" onclick="setViewMode('card')">🗂️ 조별 카드 보기</button>
     </div>
     <div id="swapGuide" class="hint" style="text-align:center; display:none;">
-      💡 이름을 누르면 <b>[자리 바꾸기] · [이번 조에서 빼기]</b> 메뉴가 열립니다. 두 이름을 차례로 눌러도 자리가 바뀝니다.
+      💡 이름을 누르면 <b>[✏️ 이름 수정]</b> · <b>[🎨 이 분만 글꼴·색]</b> 메뉴가 열립니다. 두 이름을 차례로 눌러도 자리가 바뀝니다.
+    </div>
+    <!-- v1.63 : 문서작성기 스타일 한 줄 서식 바 — 결과 바로 위에서 제목·조원·신입·부부·멘트의 글꼴·색을 바로 바꿉니다 -->
+    <div id="drawStyleBar" style="display:none; margin:0 0 8px; padding:7px 7px 6px; background:#ffffff; border:1.6px solid #166534; border-radius:12px; box-shadow:0 3px 10px rgba(22,101,52,0.12);">
+      <div style="display:grid; grid-template-columns:1.15fr 1fr 1fr auto; gap:5px; align-items:center;">
+        <select id="drawBarZone" aria-label="꾸밀 대상" onchange="onDrawBarZoneChange(this.value)" style="width:100%; padding:7px 1px; font-size:12px; font-weight:900; color:#14532d; background:#f0fdf4; border:1.5px solid #bbf7d0; border-radius:9px;"></select>
+        <select id="drawBarFont" aria-label="글꼴" onchange="setDrawBarFont(this.value)" style="width:100%; padding:7px 1px; font-size:12px; font-weight:900; color:#0f172a; background:#ffffff; border:1.5px solid #cbd5e1; border-radius:9px;"></select>
+        <select id="drawBarColor" aria-label="글자색" onchange="setDrawBarColor(this.value)" style="width:100%; padding:7px 1px 7px 19px; font-size:12px; font-weight:900; color:#0f172a; background:#ffffff; border:1.5px solid #cbd5e1; border-radius:9px;"></select>
+        <button type="button" onclick="resetDrawStyleAll()" title="글꼴·색상을 모두 기본값으로" aria-label="서식 초기화" style="min-height:36px; padding:0 5px; font-size:11px; font-weight:900; color:#334155; background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:9px; white-space:nowrap; line-height:1.1;">↩️<br>초기화</button>
+      </div>
+      <div id="drawBarHint" style="margin:5px 2px 0; font-size:10.5px; font-weight:800; line-height:1.35; color:#166534;"></div>
     </div>
     <div id="drawResults"></div>
     </div><!-- /drawPaneDraw -->
@@ -4055,9 +4065,76 @@
   <div class="quick-btns">
     <button class="btn btn-soft" onclick="quickSwapMode()">🔄 자리 바꾸기</button>
     <button class="btn btn-rose" onclick="quickRemoveMember()">❌ 이번 조에서 빼기</button>
+    <button class="btn btn-outline" onclick="quickEditName()">✏️ 이름 수정</button>
+    <button class="btn btn-outline" onclick="quickMemberStyle()">🎨 이 분만 글꼴·색 바꾸기</button>
     <button class="btn btn-outline" style="grid-column:1 / -1;" onclick="quickOpenEditor()">✏️ 이 조 인원 수정 · 추가</button>
   </div>
   <button class="btn btn-outline btn-sm quick-close" onclick="hideQuickBar(); renderDraw();">닫기</button>
+</div>
+
+<!-- v1.63 : 제목·하단 멘트 문구 + 서식 수정 -->
+<div class="modal-backdrop" id="textEditModal">
+  <div class="modal-box" style="max-width:400px;">
+    <div class="modal-head">
+      <span class="modal-title" id="textEditTitle">🏷️ 제목 문구 수정</span>
+      <button class="btn btn-outline btn-sm" onclick="closeTextEdit()">닫기</button>
+    </div>
+    <p class="hint" id="textEditHint" style="margin-bottom:8px;"></p>
+    <label class="field-label" for="textEditInput">문구</label>
+    <input type="text" id="textEditInput" placeholder="예: 제3회 안양천 친선 파크골프대회" oninput="applyTextEdit(this.value)" style="font-weight:900; font-size:15px;">
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:10px;">
+      <div>
+        <label class="field-label" for="textEditFont">글꼴</label>
+        <select id="textEditFont" onchange="setTextEditFont(this.value)" style="width:100%; padding:8px 2px; font-size:13px; font-weight:900;"></select>
+      </div>
+      <div>
+        <label class="field-label" for="textEditColor">글자색</label>
+        <select id="textEditColor" onchange="setTextEditColor(this.value)" style="width:100%; padding:8px 2px; font-size:13px; font-weight:900;"></select>
+      </div>
+    </div>
+    <p class="hint" style="margin:8px 0 0;">바꾸는 즉시 <b>3. 조편성 화면</b>과 <b>🎨 멋진 대진표 이미지</b>에 함께 반영되고, 앱을 닫아도 저장됩니다.</p>
+    <div class="btn-row" style="margin-top:10px;">
+      <button class="btn btn-soft" style="flex:1" onclick="resetTextEditZone()">↩️ 이 구역 기본값</button>
+      <button class="btn btn-primary" style="flex:1" onclick="closeTextEdit()">완료</button>
+    </div>
+  </div>
+</div>
+
+<!-- v1.63 : 조원 이름 수정 (조편성 끝난 뒤에도) -->
+<div class="modal-backdrop" id="nameEditModal">
+  <div class="modal-box" style="max-width:400px;">
+    <div class="modal-head">
+      <span class="modal-title">✏️ 조원 이름 수정</span>
+      <button class="btn btn-outline btn-sm" onclick="closeNameEdit()">닫기</button>
+    </div>
+    <p class="hint" style="margin-bottom:8px;" id="nameEditHint">조편성이 끝난 뒤에도 오타·호칭을 고칠 수 있습니다. 명단·부부·같은 조 묶기에도 함께 반영됩니다.</p>
+    <label class="field-label" for="nameEditInput">이름</label>
+    <input type="text" id="nameEditInput" placeholder="예: 김순자" onkeydown="if(event.key==='Enter'){event.preventDefault();saveNameEdit();}" style="font-weight:900; font-size:16px;">
+    <div class="btn-row" style="margin-top:10px;">
+      <button class="btn btn-primary" style="flex:1" onclick="saveNameEdit()">저장</button>
+      <button class="btn btn-outline" onclick="closeNameEdit()">취소</button>
+    </div>
+  </div>
+</div>
+
+<!-- v1.63 : 이 분만 글꼴·색 바꾸기 -->
+<div class="modal-backdrop" id="memberStyleModal">
+  <div class="modal-box" style="max-width:420px;">
+    <div class="modal-head">
+      <span class="modal-title" id="memberStyleTitle">🎨 이 분만 글꼴·색</span>
+      <button class="btn btn-outline btn-sm" onclick="closeMemberStyle()">닫기</button>
+    </div>
+    <p class="hint" id="memberStyleHint" style="margin-bottom:6px;"></p>
+    <div id="memberStylePreview" style="margin-bottom:8px;"></div>
+    <div style="font-size:11px; font-weight:900; color:#166534; margin:0 2px 4px;">가. 글꼴</div>
+    <div id="memberStyleFontChips" style="display:grid; grid-template-columns:repeat(3,1fr); gap:5px;"></div>
+    <div style="font-size:11px; font-weight:900; color:#166534; margin:10px 2px 4px;">나. 글자 색</div>
+    <div id="memberStyleColorChips" style="display:grid; grid-template-columns:repeat(5,1fr); gap:5px;"></div>
+    <div class="btn-row" style="margin-top:10px;">
+      <button class="btn btn-outline" style="flex:1" onclick="resetMemberStyle()">↩️ 기본(구역 따름)</button>
+      <button class="btn btn-primary" style="flex:1" onclick="closeMemberStyle()">완료</button>
+    </div>
+  </div>
 </div>
 
 <!-- 조 인원 즉석 수정 모달 -->
@@ -4392,6 +4469,7 @@ function loadState() {
       if (typeof state.newbieSpread !== "boolean") state.newbieSpread = true;
       if (!Array.isArray(state.forbidPairs)) state.forbidPairs = [];
       (state.members || []).forEach(m => { if (typeof m.newbie !== "boolean") m.newbie = false; });
+      if (!state.memberCustomStyles || typeof state.memberCustomStyles !== "object") state.memberCustomStyles = {};
       if (!state.notice || typeof state.notice !== "object") state.notice = {};
       if (!state.notice.style) state.notice.style = "poster";
     } else {
@@ -5794,6 +5872,7 @@ function renderDraw() {
   if (paneDraw) paneDraw.style.display = isMemo ? "none" : "";
   if (paneMemo) paneMemo.style.display = isMemo ? "" : "none";
   renderBgList();
+  renderDrawStyleBar();
 
   if (isMemo) {
     if (banner) banner.innerHTML = "";
@@ -5851,6 +5930,10 @@ function renderDraw() {
   if (state.viewMode === "table") {
     const titleStr = (state.eventTitle || "").trim() || "파크골프 친선 라운딩 조편성";
     const dateStr = formatKoreanDate(state.eventDate);
+    /* v1.63 : 제목·하단 멘트도 서식 바에서 고른 글꼴·색으로 (기본값이면 인라인 style 없음 = 예전 화면 그대로) */
+    const titleTabStyle = imgZoneTabStyle(imgZone("title"), 19, { noChip: true, darkPlate: true, maxPx: 21 });
+    const noteText = (state.eventGreeting || "").trim() || "⛳ 즐겁고 안전한 라운딩 되세요!";
+    const noteTabStyle = imgZoneTabStyle(imgZone("note"), 13.5, { maxPx: 16, chipPad: 5 });
     const rowsHtml = groups.map((g, gIdx) => {
       const holeText = formatHoleLabel(g.hole, g.wave);
       const holeColor = getHoleColor(g.hole);
@@ -5881,7 +5964,7 @@ function renderDraw() {
             <circle cx="118" cy="70" r="6" fill="#fff"/>
             <path d="M84 16 L104 68 Q107 75 115 73" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
           </svg>
-          <div class="scenic-banner-title">🏆 ${escapeHtml(titleStr)}</div>
+          <div class="scenic-banner-title" role="button" tabindex="0" onclick="openTextEdit('title')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openTextEdit('title');}" title="눌러서 제목 문구·글꼴·색 수정" style="cursor:pointer;${titleTabStyle}">🏆 ${escapeHtml(titleStr)}<span style="font-size:12px; font-weight:800; opacity:0.85; margin-left:3px;">✏️</span></div>
           <div class="scenic-banner-sub">📅 ${escapeHtml(dateStr)} · 총 ${totalPlayers}명 · ${groups.length}개 조</div>
           <div style="position:relative; z-index:3; margin-top:8px; display:flex; justify-content:flex-end; align-items:center; gap:6px; flex-wrap:wrap;">
             <div style="display:flex; gap:5px;">
@@ -5901,10 +5984,11 @@ function renderDraw() {
         </div>
         ${editStrip}
         <div style="position:relative; z-index:1; background:rgba(255,255,255,0.86); padding:10px 10px; display:flex; flex-direction:column; gap:6px; border-top:1.5px solid rgba(22,101,52,0.25);">
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
-            <input type="text" id="footerGreetingInput" value="${escapeHtml(state.eventGreeting || "")}" placeholder="하단 왼쪽 인사말" oninput="onFooterGreetingInput(this.value)" style="padding:7px 8px; font-size:13px; font-weight:800; background:#ffffff; border:1.5px solid #166534; border-radius:8px; color:#020617;">
-            <input type="text" id="footerDirectorInput" value="${escapeHtml(state.eventDirector || "")}" placeholder="하단 오른쪽 경기위원장" oninput="onFooterDirectorInput(this.value)" style="padding:7px 8px; font-size:13px; font-weight:900; text-align:right; background:#ffffff; border:1.5px solid #166534; border-radius:8px; color:#020617;">
-          </div>
+          <button type="button" onclick="openTextEdit('note')" title="눌러서 하단 멘트 문구·글꼴·색 수정" style="display:block; width:100%; text-align:left; padding:8px 10px; background:#ffffff; border:1.5px dashed #166534; border-radius:9px; line-height:1.35; min-height:44px;">
+            <span style="display:block; font-size:10px; font-weight:900; color:#166534; margin-bottom:2px;">💬 하단 멘트 · ✏️ 눌러서 문구·서식 수정</span>
+            <span style="display:block; font-weight:900; color:#1e293b; font-size:13.5px;${noteTabStyle}">${escapeHtml(noteText)}</span>
+          </button>
+          <input type="text" id="footerDirectorInput" value="${escapeHtml(state.eventDirector || "")}" placeholder="하단 오른쪽 경기위원장" oninput="onFooterDirectorInput(this.value)" style="padding:7px 8px; font-size:13px; font-weight:900; text-align:right; background:#ffffff; border:1.5px solid #166534; border-radius:8px; color:#020617;">
         </div>
       </div>
     `;
@@ -6324,11 +6408,33 @@ function drawImgText(ctx, text, x, y, zone, sizePx, align, opt) {
 function isCoupleName(name) {
   return (state.couples || []).some(function (p) { return Array.isArray(p) && (p[0] === name || p[1] === name); });
 }
-/* 신입이 부부이면 신입 규칙이 우선합니다. */
+/* v1.63 : 이름 한 분만 따로 고른 글꼴·색(state.memberCustomStyles[name]).
+   {font:'pen', color:'gold'} 형태이고, 없는 항목은 '구역 따름'입니다. */
+function memberCustomStyleOf(name) {
+  if (!state.memberCustomStyles || typeof state.memberCustomStyles !== "object") return null;
+  const s = state.memberCustomStyles[name];
+  if (!s || typeof s !== "object") return null;
+  const out = {};
+  if (s.font && IMG_FONTS[s.font]) out.font = s.font;
+  if (s.color && IMG_COLORS.some(function (c) { return c.key === s.color; })) out.color = s.color;
+  return (out.font || out.color) ? out : null;
+}
+/* 신입이 부부이면 신입 규칙이 우선하고, 개별 지정(memberCustomStyles)이 있으면 그것이 가장 우선합니다. */
 function imgZoneForName(name) {
-  if (isNewbieName(name)) return imgZone("newbie");
-  if (isCoupleName(name)) return imgZone("couple");
-  return imgZone("member");
+  const base = isNewbieName(name) ? imgZone("newbie") : (isCoupleName(name) ? imgZone("couple") : imgZone("member"));
+  const cs = memberCustomStyleOf(name);
+  if (!cs) return base;
+  const z = Object.assign({}, base);
+  z.custom = true;
+  if (cs.font && IMG_FONTS[cs.font]) {
+    const f = IMG_FONTS[cs.font];
+    z.css = f.css; z.weight = f.weight; z.scale = f.scale || 1; z.fontKey = cs.font;
+  }
+  if (cs.color) {
+    const c = IMG_COLORS.filter(function (x) { return x.key === cs.color; })[0];
+    if (c) { z.colorKey = c.key; z.color = c.hex; }
+  }
+  return z;
 }
 
 /* ================= v1.62 : 3. 조편성 탭(카드·대진표) 이름에도 같은 글꼴·색 ================= */
@@ -6339,8 +6445,7 @@ function imgHasCustomNameStyle() {
     return (g.members || []).some(function (n) {
       if (!n) return false;
       const z = imgZoneForName(n);
-      const zd = IMG_ZONES.filter(function (x) { return x.key === z.key; })[0];
-      return !!zd && (z.fontKey !== zd.defFont || z.colorKey !== zd.defColor);
+      return !!(z && (z.fontKey !== z.defFont || z.colorKey !== z.defColor));
     });
   });
 }
@@ -6355,15 +6460,13 @@ function ensureDrawTabFonts() {
     if (tab && tab.classList.contains("active")) renderDraw();
   });
 }
-/* 이름 한 명의 인라인 style 문자열.
+/* 구역(제목·조원·신입·부부·멘트) 하나의 인라인 style 문자열.
    기본값(고딕·원래 색)이면 빈 문자열 → 기존 화면과 100% 똑같습니다. */
-function imgNameTabStyle(name, basePx, opt) {
+function imgZoneTabStyle(z, basePx, opt) {
   const o = opt || {};
-  const z = imgZoneForName(name);
-  const zd = IMG_ZONES.filter(function (x) { return x.key === z.key; })[0];
-  if (!zd) return "";
-  const fontChanged = z.fontKey !== zd.defFont;
-  const colorChanged = z.colorKey !== zd.defColor;
+  if (!z) return "";
+  const fontChanged = z.fontKey !== z.defFont;
+  const colorChanged = z.colorKey !== z.defColor;
   if (!fontChanged && !colorChanged) return "";
   const d = {};
   if (fontChanged) {
@@ -6380,6 +6483,11 @@ function imgNameTabStyle(name, basePx, opt) {
   if (colorChanged) {
     d["color"] = z.color;
     if (imgIsLightColor(z.color)) {
+      if (o.noChip) {
+        /* 어두운 배너(제목) 위에서는 칩 없이 그림자만 */
+        d["-webkit-text-stroke"] = "0";
+        d["text-shadow"] = "0 1px 4px rgba(2,12,8,0.55)";
+      } else {
       /* 흰색·금색·연초록처럼 밝은 글자는 흰 바탕에서 사라지므로 어두운 칩을 깔아 읽히게 합니다.
          좁은 대진표 칸에서는 칩이 칸 폭을 밀어내지 않도록 좌우 여백만큼 당겨 씁니다. */
       const pad = o.chipPad || 3;
@@ -6390,9 +6498,20 @@ function imgNameTabStyle(name, basePx, opt) {
       d["padding"] = (o.chipV || 4) + "px " + pad + "px";
       if (o.chipPull) d["margin"] = "0 -" + pad + "px";
       d["box-shadow"] = "0 1px 3px rgba(2,6,23,0.35)";
+      }
+    } else if (o.darkPlate) {
+      /* 진한 글자는 초록 배너에서 묻히므로 흰 판을 깔아 읽히게 합니다. */
+      d["background"] = "rgba(255,255,255,0.92)";
+      d["border-radius"] = "10px";
+      d["padding"] = "2px 10px";
+      d["box-shadow"] = "0 1px 4px rgba(2,6,23,0.22)";
     }
   }
   return Object.keys(d).map(function (k) { return k + ":" + d[k]; }).join(";");
+}
+/* 이름 한 명의 인라인 style 문자열 (개별 지정 > 신입 > 부부 > 조원) */
+function imgNameTabStyle(name, basePx, opt) {
+  return imgZoneTabStyle(imgZoneForName(name), basePx, opt);
 }
 function setStylePanelOpen(open) {
   const body = document.getElementById("stylePanelBody");
@@ -6437,12 +6556,14 @@ function setImgStyleFont(fontKey) {
   saveState();
   renderStylePanel();
   refreshImagePreviewNow();
+  if (typeof syncDrawStyleBarValues === "function") syncDrawStyleBarValues();
 }
 function setImgStyleColor(colorKey) {
   getImageStyle()[imgStyleZone].color = colorKey;
   saveState();
   renderStylePanel();
   refreshImagePreviewNow();
+  if (typeof syncDrawStyleBarValues === "function") syncDrawStyleBarValues();
 }
 function resetImgZoneStyle() {
   const zd = IMG_ZONES.filter(function (z) { return z.key === imgStyleZone; })[0];
@@ -6504,6 +6625,380 @@ function renderStylePanel() {
       const light = imgIsLightColor(c.hex);
       const mark = on ? '<span style="display:block; font-size:14px; line-height:22px; font-weight:900; color:' + (light ? "#0f172a" : "#ffffff") + ';">✓</span>' : "";
       return '<button onclick="setImgStyleColor(\'' + c.key + '\')" aria-label="' + c.label + '" style="padding:3px 1px; border-radius:10px; border:2px solid ' + (on ? "#166534" : "#cbd5e1") + '; background:' + (on ? "#dcfce7" : "#ffffff") + ';"><span style="display:block; width:26px; height:22px; margin:0 auto; border-radius:8px; background:' + c.hex + '; border:1.5px solid ' + (light ? "#94a3b8" : "#334155") + ';">' + mark + '</span><span style="display:block; font-size:9.5px; font-weight:800; color:#334155; margin-top:1px;">' + c.label + '</span></button>';
+    }).join("");
+  }
+}
+
+
+/* ================= v1.63 : 조편성 한 줄 서식 바 · 문구 직접 수정 · 이 분만 꾸미기 ================= */
+var DRAW_BAR_ZONES = [
+  { key: "title",  label: "🏷️ 제목" },
+  { key: "member", label: "👤 조원" },
+  { key: "newbie", label: "🌱 신입" },
+  { key: "couple", label: "💑 부부" },
+  { key: "note",   label: "💬 하단 멘트" }
+];
+var drawBarZone = "title";
+
+function drawBarInfo() {
+  const key = DRAW_BAR_ZONES.some(function (z) { return z.key === drawBarZone; }) ? drawBarZone : "title";
+  const zd = IMG_ZONES.filter(function (z) { return z.key === key; })[0] || IMG_ZONES[0];
+  const st = getImageStyle()[key] || {};
+  const f = IMG_FONTS[st.font] || IMG_FONTS[zd.defFont];
+  const isAuto = (st.color === zd.defColor);
+  const c = IMG_COLORS.filter(function (x) { return x.key === st.color; })[0];
+  const hex = isAuto ? (zd.defHex || (IMG_COLORS.filter(function (x) { return x.key === zd.defColor; })[0] || {}).hex || "#94a3b8") : (c ? c.hex : "#94a3b8");
+  return { key: key, zd: zd, font: st.font || zd.defFont, colorKey: isAuto ? "auto" : st.color, fName: f.label, cName: isAuto ? "기본(자동)" : (c ? c.label : ""), hex: hex };
+}
+function renderDrawStyleBar() {
+  const bar = document.getElementById("drawStyleBar");
+  if (!bar) return;
+  const has = !!(state.drawMode !== "memo" && state.currentDraw && state.currentDraw.groups && state.currentDraw.groups.length);
+  bar.style.display = has ? "block" : "none";
+  if (!has) return;
+  const zSel = document.getElementById("drawBarZone");
+  if (zSel && !zSel.dataset.built) {
+    zSel.innerHTML = DRAW_BAR_ZONES.map(function (z) { return '<option value="' + z.key + '">' + z.label + '</option>'; }).join("");
+    zSel.dataset.built = "1";
+  }
+  const fSel = document.getElementById("drawBarFont");
+  if (fSel && !fSel.dataset.built) {
+    fSel.innerHTML = Object.keys(IMG_FONTS).map(function (k, i) {
+      return '<option value="' + k + '">' + (i === 0 ? "고딕(기본)" : IMG_FONTS[k].label) + '</option>';
+    }).join("");
+    fSel.dataset.built = "1";
+  }
+  const cSel = document.getElementById("drawBarColor");
+  if (cSel && !cSel.dataset.built) {
+    cSel.innerHTML = '<option value="auto">기본(자동)</option>' + IMG_COLORS.map(function (c) {
+      return '<option value="' + c.key + '">' + c.label + '</option>';
+    }).join("");
+    cSel.dataset.built = "1";
+  }
+  syncDrawStyleBarValues();
+}
+function syncDrawStyleBarValues() {
+  const zSel = document.getElementById("drawBarZone");
+  const fSel = document.getElementById("drawBarFont");
+  const cSel = document.getElementById("drawBarColor");
+  if (!zSel || !fSel || !cSel) return;
+  const info = drawBarInfo();
+  zSel.value = info.key;
+  fSel.value = info.font;
+  cSel.value = info.colorKey;
+  cSel.style.boxShadow = "inset 15px 0 0 0 " + info.hex + ", inset 0 0 0 1.5px #cbd5e1";
+  const hint = document.getElementById("drawBarHint");
+  if (hint) hint.innerHTML = "지금 <b>" + info.zd.label + "</b> · " + info.fName + " · " + info.cName + " — 고르면 <b>3. 조편성 화면</b>과 <b>🎨 대진표 이미지</b>에 바로 반영됩니다";
+}
+function onDrawBarZoneChange(key) {
+  drawBarZone = (DRAW_BAR_ZONES.some(function (z) { return z.key === key; })) ? key : "title";
+  imgStyleZone = drawBarZone;   /* 🎨 이미지 모달의 꾸미기 패널도 같은 구역을 보게 */
+  renderStylePanel();
+  syncDrawStyleBarValues();
+}
+function applyDrawZoneStyle(key, patch) {
+  const zd = IMG_ZONES.filter(function (z) { return z.key === key; })[0];
+  if (!zd) return;
+  const st = getImageStyle();
+  const cur = st[key] || { font: zd.defFont, color: zd.defColor };
+  let fontChanged = false;
+  if (patch && Object.prototype.hasOwnProperty.call(patch, "font")) {
+    const nf = IMG_FONTS[patch.font] ? patch.font : zd.defFont;
+    if (nf !== cur.font) fontChanged = true;
+    cur.font = nf;
+  }
+  if (patch && Object.prototype.hasOwnProperty.call(patch, "color")) {
+    cur.color = (patch.color === "auto" || !IMG_COLORS.some(function (c) { return c.key === patch.color; })) ? zd.defColor : patch.color;
+  }
+  st[key] = cur;
+  if (fontChanged) imgTabFontsDone = false;
+  saveState();
+  renderStylePanel();
+  renderDraw();
+  refreshImagePreviewNow();
+  syncDrawStyleBarValues();
+  ensureImgFontsLoaded();
+}
+function setDrawBarFont(fontKey) {
+  applyDrawZoneStyle(drawBarZone, { font: fontKey });
+  const info = drawBarInfo();
+  showToast("🏷️ " + info.zd.label.replace(/^[^가-힣A-Za-z]+/, "") + " 글꼴 → " + info.fName + " · 화면과 이미지에 바로 반영");
+}
+function setDrawBarColor(colorKey) {
+  applyDrawZoneStyle(drawBarZone, { color: colorKey });
+  const info = drawBarInfo();
+  showToast("🏷️ " + info.zd.label.replace(/^[^가-힣A-Za-z]+/, "") + " 글자색 → " + info.cName + " · 화면과 이미지에 바로 반영");
+}
+function resetDrawStyleAll() {
+  state.imageStyle = defaultImageStyle();
+  state.memberCustomStyles = {};
+  imgTabFontsDone = false;
+  saveState();
+  renderStylePanel();
+  renderDraw();
+  refreshImagePreviewNow();
+  showToast("↩️ 제목·조원·신입·부부·멘트 글꼴·색과 개별 지정을 모두 기본값으로 되돌렸습니다");
+}
+
+/* ---------- 제목 · 하단 멘트 직접 수정 ---------- */
+var textEditZone = "title";
+function ensureOptionList(sel, html) {
+  if (!sel || sel.dataset.built) return;
+  sel.innerHTML = html;
+  sel.dataset.built = "1";
+}
+function fontOptionsHtml() {
+  return Object.keys(IMG_FONTS).map(function (k, i) {
+    return '<option value="' + k + '">' + (i === 0 ? "고딕(기본)" : IMG_FONTS[k].label) + '</option>';
+  }).join("");
+}
+function colorOptionsHtml() {
+  return '<option value="auto">기본(자동)</option>' + IMG_COLORS.map(function (c) {
+    return '<option value="' + c.key + '">' + c.label + '</option>';
+  }).join("");
+}
+function buildTextEditSelects() {
+  const fSel = document.getElementById("textEditFont");
+  const cSel = document.getElementById("textEditColor");
+  ensureOptionList(fSel, fontOptionsHtml());
+  ensureOptionList(cSel, colorOptionsHtml());
+  const zd = IMG_ZONES.filter(function (z) { return z.key === textEditZone; })[0];
+  if (!zd) return;
+  const st = getImageStyle()[textEditZone] || {};
+  if (fSel) fSel.value = IMG_FONTS[st.font] ? st.font : zd.defFont;
+  if (cSel) cSel.value = (st.color === zd.defColor) ? "auto" : st.color;
+}
+function openTextEdit(zone) {
+  textEditZone = (zone === "note") ? "note" : "title";
+  const isT = textEditZone === "title";
+  const titleEl = document.getElementById("textEditTitle");
+  if (titleEl) titleEl.textContent = isT ? "🏷️ 제목 문구 수정" : "💬 하단 멘트 수정";
+  const hint = document.getElementById("textEditHint");
+  if (hint) hint.innerHTML = isT
+    ? "제목을 고치면 <b>3. 조편성 화면</b>과 <b>🎨 멋진 대진표 이미지</b>에 함께 그려집니다. (위쪽 [🏆 대회·모임 제목] 칸과 같은 값)"
+    : "하단 멘트를 고치면 <b>3. 조편성 화면</b>과 <b>🎨 멋진 대진표 이미지</b>에 함께 그려집니다. 비우면 기본 인사말로 돌아갑니다.";
+  const inp = document.getElementById("textEditInput");
+  if (inp) {
+    inp.value = isT ? (state.eventTitle || "") : (state.eventGreeting || "");
+    inp.placeholder = isT ? "예: 제3회 안양천 친선 파크골프대회" : "⛳ 즐겁고 안전한 라운딩 되세요!";
+  }
+  buildTextEditSelects();
+  ensureImgFontsLoaded();
+  const m = document.getElementById("textEditModal");
+  if (m) m.classList.add("open");
+  setTimeout(function () { try { if (inp) { inp.focus(); inp.select(); } } catch (e) {} }, 140);
+}
+function applyTextEdit(val) {
+  const v = String(val == null ? "" : val);
+  if (textEditZone === "title") {
+    state.eventTitle = v;
+    const t = document.getElementById("eventTitleInput"); if (t) t.value = v;
+  } else {
+    state.eventGreeting = v;
+    const t = document.getElementById("eventGreetingInput"); if (t) t.value = v;
+  }
+  saveState();
+  renderDraw();
+  refreshImagePreviewNow();
+}
+function setTextEditFont(k) {
+  applyDrawZoneStyle(textEditZone, { font: k });
+  buildTextEditSelects();
+}
+function setTextEditColor(k) {
+  applyDrawZoneStyle(textEditZone, { color: k });
+  buildTextEditSelects();
+}
+function resetTextEditZone() {
+  const zd = IMG_ZONES.filter(function (z) { return z.key === textEditZone; })[0];
+  if (!zd) return;
+  applyDrawZoneStyle(textEditZone, { font: zd.defFont, color: "auto" });
+  buildTextEditSelects();
+  showToast("↩️ " + zd.label + " 글꼴·색을 기본값으로 되돌렸습니다");
+}
+function closeTextEdit() {
+  const m = document.getElementById("textEditModal");
+  if (m) m.classList.remove("open");
+  renderDraw();
+}
+
+/* ---------- 조원 이름 수정 ---------- */
+var nameEditTarget = null;
+function quickEditName() {
+  if (!quickTarget) return;
+  const g = state.currentDraw && state.currentDraw.groups[quickTarget.gIdx];
+  if (!g) { hideQuickBar(); return; }
+  const name = g.members[quickTarget.mIdx] || "";
+  if (!name) { hideQuickBar(); renderDraw(); return; }
+  nameEditTarget = { gIdx: quickTarget.gIdx, mIdx: quickTarget.mIdx, name: name };
+  hideQuickBar();
+  renderDraw();
+  const inp = document.getElementById("nameEditInput");
+  if (inp) inp.value = name;
+  const hint = document.getElementById("nameEditHint");
+  if (hint) hint.innerHTML = "지금 <b>" + escapeHtml(name) + "</b>님 · 조편성이 끝난 뒤에도 오타·호칭을 고칠 수 있습니다. 명단·부부·같은 조 묶기에도 함께 반영됩니다.";
+  const m = document.getElementById("nameEditModal");
+  if (m) m.classList.add("open");
+  setTimeout(function () { try { if (inp) { inp.focus(); inp.select(); } } catch (e) {} }, 140);
+}
+function closeNameEdit() {
+  nameEditTarget = null;
+  const m = document.getElementById("nameEditModal");
+  if (m) m.classList.remove("open");
+}
+function saveNameEdit() {
+  if (!nameEditTarget) return;
+  const inp = document.getElementById("nameEditInput");
+  const newName = String((inp && inp.value) || "").trim();
+  const t = nameEditTarget;
+  const g = state.currentDraw && state.currentDraw.groups[t.gIdx];
+  if (!g) { closeNameEdit(); return; }
+  const oldName = g.members[t.mIdx] || t.name || "";
+  if (!newName) { showToast("이름을 적어 주세요."); return; }
+  if (newName === oldName) { closeNameEdit(); return; }
+  const dupGroup = state.currentDraw.groups.filter(function (gg, i) {
+    return i !== t.gIdx && (gg.members || []).indexOf(newName) >= 0;
+  });
+  if (dupGroup.length) { showToast("이미 이 조편성에 있는 이름입니다. 다른 호칭을 써 주세요."); return; }
+  renameDrawMember(t.gIdx, t.mIdx, oldName, newName);
+  closeNameEdit();
+}
+function renameDrawMember(gIdx, mIdx, oldName, newName) {
+  const g = state.currentDraw && state.currentDraw.groups[gIdx];
+  if (!g) return;
+  g.members[mIdx] = newName;
+  /* 명단 */
+  if (!Array.isArray(state.members)) state.members = [];
+  const roster = state.members.filter(function (m) { return m.name === oldName; })[0];
+  const dup = state.members.filter(function (m) { return m.name === newName && m !== roster; })[0];
+  if (roster && dup) {
+    dup.active = true;
+    const at = state.members.indexOf(roster);
+    if (at >= 0) state.members.splice(at, 1);
+  } else if (roster) {
+    roster.name = newName;
+  }
+  /* 부부 · 분리 제약 · 같은 조 묶기 */
+  const rep = function (n) { return n === oldName ? newName : n; };
+  (state.couples || []).forEach(function (p, i) { if (Array.isArray(p)) state.couples[i] = [rep(p[0]), rep(p[1])]; });
+  (state.forbidPairs || []).forEach(function (p, i) { if (Array.isArray(p)) state.forbidPairs[i] = [rep(p[0]), rep(p[1])]; });
+  (state.lockedGroups || []).forEach(function (arr, i) { if (Array.isArray(arr)) state.lockedGroups[i] = arr.map(rep); });
+  /* 개별 꾸미기 */
+  if (state.memberCustomStyles && state.memberCustomStyles[oldName]) {
+    state.memberCustomStyles[newName] = state.memberCustomStyles[oldName];
+    delete state.memberCustomStyles[oldName];
+  }
+  saveState();
+  renderDraw();
+  renderMembers();
+  renderCouples();
+  renderCoupleSelects();
+  renderLockedGroups();
+  renderLockPickChips();
+  updateHeaderStatus();
+  refreshImagePreviewNow();
+  showToast("✏️ " + oldName + " → " + newName + " 이름을 고쳤습니다 (화면·대진표 이미지 반영)");
+}
+
+/* ---------- 이 분만 글꼴·색 ---------- */
+var memberStyleTarget = null;
+function quickMemberStyle() {
+  if (!quickTarget) return;
+  const g = state.currentDraw && state.currentDraw.groups[quickTarget.gIdx];
+  if (!g) { hideQuickBar(); return; }
+  const name = g.members[quickTarget.mIdx] || "";
+  if (!name) { hideQuickBar(); renderDraw(); return; }
+  memberStyleTarget = { gIdx: quickTarget.gIdx, mIdx: quickTarget.mIdx, name: name };
+  hideQuickBar();
+  renderDraw();
+  renderMemberStyleModal();
+  ensureImgFontsLoaded();
+  const m = document.getElementById("memberStyleModal");
+  if (m) m.classList.add("open");
+}
+function closeMemberStyle() {
+  const m = document.getElementById("memberStyleModal");
+  if (m) m.classList.remove("open");
+  memberStyleTarget = null;
+  renderDraw();
+}
+function memberBaseZoneKey(name) {
+  return isNewbieName(name) ? "newbie" : (isCoupleName(name) ? "couple" : "member");
+}
+function setMemberCustomStyle(name, patch) {
+  if (!state.memberCustomStyles || typeof state.memberCustomStyles !== "object") state.memberCustomStyles = {};
+  const cur = Object.assign({}, state.memberCustomStyles[name] || {});
+  if (patch && Object.prototype.hasOwnProperty.call(patch, "font")) {
+    if (patch.font && IMG_FONTS[patch.font]) cur.font = patch.font; else delete cur.font;
+  }
+  if (patch && Object.prototype.hasOwnProperty.call(patch, "color")) {
+    if (patch.color && IMG_COLORS.some(function (c) { return c.key === patch.color; })) cur.color = patch.color; else delete cur.color;
+  }
+  if (cur.font || cur.color) state.memberCustomStyles[name] = cur;
+  else delete state.memberCustomStyles[name];
+  imgTabFontsDone = false;
+  saveState();
+  renderDraw();
+  refreshImagePreviewNow();
+  renderMemberStyleModal();
+  syncDrawStyleBarValues();
+  ensureImgFontsLoaded();
+}
+function setMemberStyleFont(k) {
+  if (!memberStyleTarget) return;
+  setMemberCustomStyle(memberStyleTarget.name, { font: k === "auto" ? null : k });
+}
+function setMemberStyleColor(k) {
+  if (!memberStyleTarget) return;
+  setMemberCustomStyle(memberStyleTarget.name, { color: k === "auto" ? null : k });
+}
+function resetMemberStyle() {
+  if (!memberStyleTarget) return;
+  const nm = memberStyleTarget.name;
+  setMemberCustomStyle(nm, { font: null, color: null });
+  showToast("↩️ " + nm + "님은 구역 서식(기본)을 따릅니다");
+}
+function renderMemberStyleModal() {
+  const t = memberStyleTarget;
+  if (!t) return;
+  const name = t.name;
+  const cs = memberCustomStyleOf(name) || {};
+  const baseKey = memberBaseZoneKey(name);
+  const baseLabel = (IMG_ZONES.filter(function (z) { return z.key === baseKey; })[0] || {}).label || "조원";
+  const titleEl = document.getElementById("memberStyleTitle");
+  if (titleEl) titleEl.textContent = "🎨 " + name + "님만 꾸미기";
+  const hint = document.getElementById("memberStyleHint");
+  if (hint) hint.innerHTML = "이 분만 따로 고르면 " + baseLabel + " 공통 서식보다 <b>우선</b>합니다. [기본(구역 따름)]으로 되돌리면 " + baseLabel + " 서식을 그대로 따릅니다.";
+  const prev = document.getElementById("memberStylePreview");
+  if (prev) {
+    const st = imgNameTabStyle(name, 22, { maxPx: 24, chipPad: 6 });
+    const inner = st
+      ? '<span style="' + st + '">' + escapeHtml(name) + '</span>'
+      : '<span style="font-weight:900; font-size:19px; color:#020617;">' + escapeHtml(name) + '</span>';
+    prev.innerHTML = '<div style="padding:11px 8px; text-align:center; background:#ffffff; border:1.5px dashed #bbf7d0; border-radius:10px;">' + inner + '</div>';
+  }
+  const fb = document.getElementById("memberStyleFontChips");
+  if (fb) {
+    const labels = [{ k: "auto", label: "기본<br><span style=\"font-size:13px;\">구역 따름</span>", fam: "inherit" }].concat(Object.keys(IMG_FONTS).map(function (k) {
+      return { k: k, label: IMG_FONTS[k].label + '<br><span style="font-size:15px;">가나 Aa</span>', fam: IMG_FONTS[k].css.replace(/"/g, "&quot;") };
+    }));
+    fb.innerHTML = labels.map(function (o) {
+      const on = o.k === "auto" ? !cs.font : cs.font === o.k;
+      return '<button type="button" onclick="setMemberStyleFont(\'' + o.k + '\')" style="min-height:46px; padding:5px 2px; border-radius:10px; border:2px solid ' + (on ? "#166534" : "#cbd5e1") + '; background:' + (on ? "#dcfce7" : "#ffffff") + '; color:#0f172a; font-family:' + o.fam + '; font-weight:700; font-size:14px; line-height:1.1;">' + o.label + '</button>';
+    }).join("");
+  }
+  const cb = document.getElementById("memberStyleColorChips");
+  if (cb) {
+    const items = [{ k: "auto", label: "기본", hex: "#ffffff", light: true }].concat(IMG_COLORS.map(function (c) {
+      return { k: c.key, label: c.label, hex: c.hex, light: imgIsLightColor(c.hex) };
+    }));
+    cb.innerHTML = items.map(function (c) {
+      const on = c.k === "auto" ? !cs.color : cs.color === c.k;
+      const mark = on ? '<span style="display:block; font-size:14px; line-height:22px; font-weight:900; color:' + (c.light ? "#0f172a" : "#ffffff") + ';">✓</span>' : "";
+      const dot = c.k === "auto"
+        ? '<span style="display:block; width:26px; height:22px; margin:0 auto; border-radius:8px; background:linear-gradient(135deg,#ffffff 45%,#94a3b8 55%); border:1.5px solid #94a3b8;">' + mark + '</span>'
+        : '<span style="display:block; width:26px; height:22px; margin:0 auto; border-radius:8px; background:' + c.hex + '; border:1.5px solid ' + (c.light ? "#94a3b8" : "#334155") + ';">' + mark + '</span>';
+      return '<button type="button" onclick="setMemberStyleColor(\'' + c.k + '\')" aria-label="' + c.label + '" style="padding:3px 1px; border-radius:10px; border:2px solid ' + (on ? "#166534" : "#cbd5e1") + '; background:' + (on ? "#dcfce7" : "#ffffff") + ';">' + dot + '<span style="display:block; font-size:9.5px; font-weight:800; color:#334155; margin-top:1px;">' + c.label + '</span></button>';
     }).join("");
   }
 }
@@ -9664,7 +10159,7 @@ function renderMemoShortsCanvas() {
 function shortsNameZone(name) {
   const key = isNewbieName(name) ? "newbie" : (isCoupleName(name) ? "couple" : "member");
   const z = imgZoneForName(name);
-  if (imgIsZoneDefault(key)) z.color = "#ffffff";
+  if (!z.custom && imgIsZoneDefault(key)) z.color = "#ffffff";
   return z;
 }
 function renderTableShortsCanvas() {
