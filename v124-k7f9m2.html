@@ -25320,7 +25320,8 @@ function noticeBgPaint(ctx, left, top, right, bottom, th, t, animated) {
   ctx.closePath();
   ctx.fill();
 
-  if (dark) {
+  /* 바탕색을 직접 고른 공지에서는 깃발이 서명 글자와 겹쳐 보이지 않도록 그리지 않습니다(기본 바탕은 예전 그대로). */
+  if (dark && !th.bg) {
     var fx = 690, fy = bottom - 96;
     var wave = animated ? Math.sin(t) * 12 : 6;
     ctx.fillStyle = "rgba(255,255,255,0.20)";
