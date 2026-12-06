@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>파크골프 경기위원장 · 조편성·공지·코스공략·3D드론뷰·AI학교·교실TV수업모드·4주전후기록·기관보고서·기록원스코어카드·전국예약허브 v1.57</title>
-<!-- v1.57 : v1.56 아이콘 유지 · 성우 8명→6명(남 v1·v3·v4 / 여 v2·v5·v8) 축소, v6·v7 오디오 24개(175.8MiB)와 도달 불가 gumi-dongnak 오디오 정리 / v1.56 : 홈 화면 앱 아이콘을 월계관 금테 풀블리드 엠블럼(crest_skygrass_master)으로 교체 -->
+<title>파크골프 경기위원장 · 조편성·공지·코스공략·3D드론뷰·AI학교·교실TV수업모드·4주전후기록·기관보고서·기록원스코어카드·전국예약허브 v1.58</title>
+<!-- v1.58 : 영천 웨스트우드 구장 일러스트 갤러리 수정 — 27홀 A·B·C라 D코스가 없는데 전 구장 공통으로 D코스 버튼이 붙어 404 깨진 그림이 났다. 구장별 일러스트 목록으로 분리해 영천은 대표·A·B·C·야간 라운드(yeongcheon_night.jpg), 36홀 구장은 대표·A·B·C·D로 두고, 장수 표기를 실제 장수로 바꿈 · 불러오기 실패 시 안내 문구 / v1.57 : v1.56 아이콘 유지 · 성우 8명→6명(남 v1·v3·v4 / 여 v2·v5·v8) 축소, v6·v7 오디오 24개(175.8MiB)와 도달 불가 gumi-dongnak 오디오 정리 / v1.56 : 홈 화면 앱 아이콘을 월계관 금테 풀블리드 엠블럼(crest_skygrass_master)으로 교체 -->
 <link rel="icon" type="image/png" sizes="192x192" href="icons/parkgolf-crest-192.png?v=156">
 <link rel="icon" type="image/png" sizes="512x512" href="icons/parkgolf-crest-512.png?v=156">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/parkgolf-crest-apple-180.png?v=156">
@@ -3077,7 +3077,7 @@
   <div class="header-top">
     <img class="brand-logo" src="icons/crest-secret-header.png?v=155" alt="파크골프 명문 클럽 엠블럼" width="38" height="38" decoding="async">
     <div class="title" id="headerTitle">파크골프 경기위원장 조편성</div>
-    <span class="badge-ver">v1.57</span>
+    <span class="badge-ver">v1.58</span>
   </div>
   <div class="sub-status" id="headerStatus">참석 0명 · 선택 홀 0개 · 직전 이력 없음</div>
 </div>
@@ -3700,7 +3700,7 @@
     <div class="card sch-head">
       <div class="card-title">
         <span>🎓 파크골프 AI 학교</span>
-        <span class="sch-ver">v1.57</span>
+        <span class="sch-ver">v1.58</span>
       </div>
       <p class="sch-lead">예습 → 실전 → 성적표 처방까지 한 줄로 이어집니다. 라운드 전 3분만 투자하세요.</p>
       <div class="sch-flow">
@@ -22048,24 +22048,36 @@ function ypnHero(c) {
   return '<div class="ypn-hero"><span class="ypn-hero-medal">🏅</span><div class="ypn-hero-tx"><b>' + factEsc(c.marquee) + '</b>' +
     '<span>' + factEsc(c.marqueeNote || "") + '</span></div><span class="ypn-hero-36">' + (c.holeCount || 36) + '<em>홀</em></span></div>';
 }
-/* v1.37 : 예천 한천 · 화천 산천어 구장 일러스트(assets/yecheon_hwacheon) — 누를 때만 불러오는 가벼운 갤러리 */
+/* v1.37 : 예천 한천 · 화천 산천어 구장 일러스트(assets/yecheon_hwacheon) — 누를 때만 불러오는 가벼운 갤러리
+   v1.58 : 구장별 일러스트 목록으로 분리. 36홀(A~D) 구장은 5장(대표·A·B·C·D)이지만,
+           영천 웨스트우드는 27홀 A·B·C 세 코스뿐이라 D코스가 없다. 그래서 5번째는 실제로 운영하는
+           야간 라운드(6/1~9/30 토요일 17:30~22:00) 일러스트 yeongcheon_night.jpg 로 두었다.
+           (이전에는 6개 구장 모두에 D코스 버튼을 붙여 영천에서만 404 깨진 그림이 났다) */
 const YPN_ILLUS_BASE = "https://nesaranggh.github.io/github.io/assets/yecheon_hwacheon/";
+const YPN_ILLUS_36 = [["hero", "대표"], ["a", "A코스"], ["b", "B코스"], ["c", "C코스"], ["d", "D코스"]];
 const YPN_ILLUS = {
-  "yecheon-hancheon": { pre: "yecheon", name: "예천 한천", base: YPN_ILLUS_BASE },
-  "hwacheon-sancheoneo": { pre: "hwacheon", name: "화천 산천어", base: YPN_ILLUS_BASE },
-  "gumi-dongrak": { pre: "gumi", name: "구미 동락", base: "https://nesaranggh.github.io/github.io/assets/gumi_yangsan/" },
-  "yangsan-hwangsan": { pre: "yangsan", name: "양산 황산", base: "https://nesaranggh.github.io/github.io/assets/gumi_yangsan/" },
-  "yeongcheon-westwood": { pre: "yeongcheon", name: "영천 웨스트우드", base: "https://nesaranggh.github.io/github.io/assets/yeongcheon_seongju/" },
-  "seongju-phoenix": { pre: "seongju", name: "성주 피닉스", base: "https://nesaranggh.github.io/github.io/assets/yeongcheon_seongju/" }
+  "yecheon-hancheon": { pre: "yecheon", name: "예천 한천", base: YPN_ILLUS_BASE, keys: YPN_ILLUS_36 },
+  "hwacheon-sancheoneo": { pre: "hwacheon", name: "화천 산천어", base: YPN_ILLUS_BASE, keys: YPN_ILLUS_36 },
+  "gumi-dongrak": { pre: "gumi", name: "구미 동락", base: "https://nesaranggh.github.io/github.io/assets/gumi_yangsan/", keys: YPN_ILLUS_36 },
+  "yangsan-hwangsan": { pre: "yangsan", name: "양산 황산", base: "https://nesaranggh.github.io/github.io/assets/gumi_yangsan/", keys: YPN_ILLUS_36 },
+  "yeongcheon-westwood": { pre: "yeongcheon", name: "영천 웨스트우드", base: "https://nesaranggh.github.io/github.io/assets/yeongcheon_seongju/",
+    keys: [["hero", "대표"], ["a", "A코스"], ["b", "B코스"], ["c", "C코스"], ["night", "야간 라운드"]] },
+  "seongju-phoenix": { pre: "seongju", name: "성주 피닉스", base: "https://nesaranggh.github.io/github.io/assets/yeongcheon_seongju/", keys: YPN_ILLUS_36 }
 };
+function ypnIllusKeys(meta) { return (meta && meta.keys) || YPN_ILLUS_36; }
+function ypnIllusLabel(meta, key) {
+  const ks = ypnIllusKeys(meta);
+  for (let i = 0; i < ks.length; i++) { if (ks[i][0] === key) return ks[i][1]; }
+  return key;
+}
 function ypnIllusStrip(c) {
   const meta = c && YPN_ILLUS[c.slug];
   if (!meta) return "";
-  const keys = [["hero", "대표"], ["a", "A코스"], ["b", "B코스"], ["c", "C코스"], ["d", "D코스"]];
+  const keys = ypnIllusKeys(meta);
   const btns = keys.map(function (k) {
     return '<button class="ypn-illus-b" onclick="ypnIllusOpen(\'' + c.slug + '\',\'' + k[0] + '\')">🖼️ ' + k[1] + "</button>";
   }).join("");
-  return '<div class="stg-sec"><div class="stg-sec-t">🖼️ 구장 일러스트 <span class="stg-hcount">자체 제작 5장 · 누르면 크게</span></div>' +
+  return '<div class="stg-sec"><div class="stg-sec-t">🖼️ 구장 일러스트 <span class="stg-hcount">자체 제작 ' + keys.length + '장 · 누르면 크게</span></div>' +
     '<div class="ypn-illus-row">' + btns + "</div>" +
     '<p class="ypn-vnote">저작권 걱정 없는 자체 제작 일러스트입니다. 실제 항공사진이 아니므로 야디지·현장감 도식과 함께 위치를 사실로 보지 마세요.</p></div>';
 }
@@ -22074,14 +22086,23 @@ function ypnIllusOpen(slug, key) {
   if (!meta) return;
   const old = document.getElementById("ypnIllusModal");
   if (old) old.parentNode.removeChild(old);
-  const label = { hero: "대표", a: "A코스", b: "B코스", c: "C코스", d: "D코스" }[key] || key;
+  const label = ypnIllusLabel(meta, key);
   const d = document.createElement("div");
   d.id = "ypnIllusModal"; d.className = "ypn-vmodal";
   d.innerHTML = '<div class="ypn-vbox"><div class="ypn-vhead"><b>' + factEsc(meta.name + " · " + label + " 일러스트") + '</b><button onclick="ypnIllusClose()">닫기 ✕</button></div>' +
-    '<div class="ypn-illus-frame"><img src="' + (meta.base || YPN_ILLUS_BASE) + meta.pre + "_" + key + '.jpg" alt="' + factEsc(meta.name + " " + label) + '"></div>' +
+    '<div class="ypn-illus-frame"><img src="' + (meta.base || YPN_ILLUS_BASE) + meta.pre + "_" + key + '.jpg" alt="' + factEsc(meta.name + " " + label) + '" onerror="ypnIllusFail(this)"></div>' +
     '<p class="ypn-vnote" style="padding:0 12px 12px;">자체 제작 일러스트 · 실제 항공사진이 아닙니다.</p></div>';
   d.setAttribute("onclick", "ypnIllusClose(true)");
   document.body.appendChild(d);
+}
+function ypnIllusFail(img) {
+  try {
+    img.style.display = "none";
+    const p = document.createElement("p");
+    p.className = "ypn-vnote";
+    p.textContent = "이 미리보기를 불러오지 못했습니다. 잠시 뒤 다시 눌러 주세요.";
+    img.parentNode.appendChild(p);
+  } catch (e) {}
 }
 function ypnIllusClose(bgOnly) { const d = document.getElementById("ypnIllusModal"); if (d) d.parentNode.removeChild(d); }
 function stgTop3Html(c) {
@@ -29779,7 +29800,7 @@ else window.addEventListener("load", v139Init);
       <ul id="sourceList"></ul>
       <p class="tiny" style="margin-top:8px">🏡 <b>민간 코너</b>는 대한파크골프연맹 민간 파크골프장 목록(2026-05-09), 파크길 사설 파크골프장 목록(2026-10-23), 각 구장·리조트 공식 이용안내를 교차 확인해 만들었습니다. 민간 구장은 요금·운영시간·예약 방법이 구장 자체 정책이므로 방문 전 전화 확인이 필요합니다.</p><p class="tiny" style="margin-top:8px">📌 <b>참고용(3자)</b>은 지자체·공유누리 공식 페이지에 이용 방법이 게시되지 않은 구장을, 블로그·지역 기사·시설 요약 사이트로 정리한 것입니다. 카드마다 확인일(2026.12.04)과 출처 링크를 달았고, 공식 근거가 확인되면 확정 분류로 옮깁니다. 요금·운영시간·휴장일은 운영기관 사정으로 바뀔 수 있습니다. 방문 전 공식 안내를 한 번 더 확인하세요.</p>
     </details>
-    <footer>전국 파크골프 예약 허브 v11 · 6분류 + 📌 참고용(3자) 105곳 · v1.57 · 시제품<br>확인 기준일 2026.12.04 · 공공구장 실제 예약은 공식 사이트에서</footer>
+    <footer>전국 파크골프 예약 허브 v11 · 6분류 + 📌 참고용(3자) 105곳 · v1.58 · 시제품<br>확인 기준일 2026.12.04 · 공공구장 실제 예약은 공식 사이트에서</footer>
   </section>
 
   
