@@ -34545,38 +34545,32 @@ function swgDrawFigure(ctx, pane, pose, col, ghost) {
     [hip, kF, 0.080], [kF, fF, 0.062],
     [hip, sh, 0.122], [sh, el, 0.052], [el, hn, 0.044]
   ];
+  var thin = !!col.thin;
   ctx.save();
-  if (ghost) ctx.globalAlpha = 0.55;
+  if (ghost) ctx.globalAlpha = 0.92;
   /* 바닥 그림자 */
   ctx.fillStyle = "rgba(0,0,0,.42)";
   ctx.beginPath(); ctx.ellipse(pane.cx, pane.gy + 2, 0.30 * s, 0.045 * s, 0, 0, Math.PI * 2); ctx.fill();
   ctx.lineCap = "round"; ctx.lineJoin = "round";
-  if (!col.fill) {
-    /* 테두리만 — 겹쳐 보기에서 모범 자세를 얇은 금선으로 */
-    ctx.strokeStyle = col.edge; ctx.lineWidth = Math.max(1.5, s * 0.009);
-    if (ctx.setLineDash) ctx.setLineDash([4, 3]);
-    ctx.shadowColor = col.edge; ctx.shadowBlur = Math.max(3, s * 0.03);
-    for (var q = 0; q < segs.length; q++) swgSeg(ctx, segs[q][0], segs[q][1], Math.max(1.5, s * 0.009));
-    ctx.beginPath(); ctx.arc(hds.x, hds.y, pose.head.r * s, 0, Math.PI * 2); ctx.stroke();
-    ctx.beginPath(); ctx.arc(hn.x, hn.y, Math.max(2, s * 0.024), 0, Math.PI * 2); ctx.stroke();
-    swgSeg(ctx, hn, cl, Math.max(1.5, s * 0.009));
-    ctx.restore();
-    return;
+  /* 테두리(엣지) — 겹쳐 보기의 모범은 얇은 금선 */
+  ctx.strokeStyle = col.edge; ctx.fillStyle = col.edge;
+  ctx.shadowColor = col.edge; ctx.shadowBlur = thin ? Math.max(3, s * 0.03) : Math.max(4, s * 0.06);
+  if (thin && ctx.setLineDash) ctx.setLineDash([5, 3]);
+  for (var i = 0; i < segs.length; i++) {
+    swgSeg(ctx, segs[i][0], segs[i][1], thin ? Math.max(1.6, s * 0.012) : segs[i][2] * s + Math.max(2, s * 0.024));
   }
-  /* 테두리(엣지) */
-  ctx.strokeStyle = col.edge; ctx.shadowColor = col.edge; ctx.shadowBlur = Math.max(4, s * 0.07);
-  for (var i = 0; i < segs.length; i++) swgSeg(ctx, segs[i][0], segs[i][1], segs[i][2] * s + Math.max(2, s * 0.024));
-  ctx.beginPath(); ctx.arc(hds.x, hds.y, pose.head.r * s + Math.max(1.6, s * 0.016), 0, Math.PI * 2); ctx.fillStyle = col.edge; ctx.fill();
-  swgSeg(ctx, hn, cl, Math.max(2.6, s * 0.030));
+  ctx.beginPath(); ctx.arc(hds.x, hds.y, pose.head.r * s + (thin ? 0 : Math.max(1.6, s * 0.016)), 0, Math.PI * 2);
+  if (thin) ctx.stroke(); else ctx.fill();
+  ctx.beginPath(); ctx.arc(hn.x, hn.y, Math.max(2.2, s * 0.024), 0, Math.PI * 2);
+  if (thin) ctx.stroke(); else ctx.fill();
+  swgSeg(ctx, hn, cl, thin ? Math.max(1.6, s * 0.012) : Math.max(2.6, s * 0.030));
+  if (thin && ctx.setLineDash) ctx.setLineDash([]);
+  if (!col.fill) { ctx.restore(); return; }
   /* 몸통 */
   ctx.shadowBlur = 0;
-  if (col.fill) {
-    ctx.strokeStyle = col.fill;
-    for (var j = 0; j < segs.length; j++) swgSeg(ctx, segs[j][0], segs[j][1], segs[j][2] * s);
-    ctx.beginPath(); ctx.arc(hds.x, hds.y, pose.head.r * s, 0, Math.PI * 2); ctx.fillStyle = col.fill; ctx.fill();
-  ctx.fillStyle = col.edge;
-  ctx.beginPath(); ctx.arc(hn.x, hn.y, Math.max(2, s * 0.024), 0, Math.PI * 2); ctx.fill();
-  }
+  ctx.strokeStyle = col.fill; ctx.fillStyle = col.fill;
+  for (var j = 0; j < segs.length; j++) swgSeg(ctx, segs[j][0], segs[j][1], segs[j][2] * s);
+  ctx.beginPath(); ctx.arc(hds.x, hds.y, pose.head.r * s, 0, Math.PI * 2); ctx.fill();
   /* 모자 챙 */
   ctx.strokeStyle = col.edge; ctx.lineWidth = Math.max(2, s * 0.017);
   ctx.beginPath(); ctx.moveTo(hds.x - 0.075 * s, hds.y - 0.012 * s); ctx.lineTo(hds.x + 0.085 * s, hds.y - 0.020 * s); ctx.stroke();
@@ -34750,8 +34744,8 @@ function swgDraw(cv, big) {
       else if (swgState.src === "image") swgDrawMedia(ctx, po, "image", 0.4);
       swgDrawArc(ctx, swgArcPts(po, p.amp, p.prof), "#38bdf8", 3, false, true);
       swgDrawArc(ctx, swgArcPts(po, p.amp, null), "#fbbf24", 2.4, true, true);
-      swgDrawFigure(ctx, po, swgPose(swgState.t, p.amp, p.prof), { fill: "rgba(230,246,255,.95)", edge: "#38bdf8" });
-      swgDrawFigure(ctx, po, swgPose(swgState.t, p.amp, null), { fill: null, edge: "#fbbf24" }, true);
+      swgDrawFigure(ctx, po, swgPose(swgState.t, p.amp, null), { fill: "rgba(16,185,129,.46)", edge: "#fbbf24", thin: true }, true);
+      swgDrawFigure(ctx, po, swgPose(swgState.t, p.amp, p.prof), { fill: "rgba(226,244,255,.60)", edge: "#38bdf8" });
       swgDrawGap(ctx, po);
       swgDrawBall(ctx, po, p.amp, null);
     });
