@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>파크골프 경기위원장 · 조편성·공지·코스공략·3D드론뷰·AI학교·교실TV수업모드·4주전후기록·기관보고서·기록원스코어카드·전국예약허브 v1.58</title>
-<!-- v1.58 : 영천 웨스트우드 구장 일러스트 갤러리 수정 — 27홀 A·B·C라 D코스가 없는데 전 구장 공통으로 D코스 버튼이 붙어 404 깨진 그림이 났다. 구장별 일러스트 목록으로 분리해 영천은 대표·A·B·C·야간 라운드(yeongcheon_night.jpg), 36홀 구장은 대표·A·B·C·D로 두고, 장수 표기를 실제 장수로 바꿈 · 불러오기 실패 시 안내 문구 / v1.57 : v1.56 아이콘 유지 · 성우 8명→6명(남 v1·v3·v4 / 여 v2·v5·v8) 축소, v6·v7 오디오 24개(175.8MiB)와 도달 불가 gumi-dongnak 오디오 정리 / v1.56 : 홈 화면 앱 아이콘을 월계관 금테 풀블리드 엠블럼(crest_skygrass_master)으로 교체 -->
+<title>파크골프 경기위원장 · 조편성·공지·코스공략·3D드론뷰·AI학교·교실TV수업모드·4주전후기록·기관보고서·기록원스코어카드·전국예약허브 v1.59</title>
+<!-- v1.59 : 🌱 신입 회원 일괄 지정 — 1명씩 고르던 드롭다운+[신입 지정] 버튼을 없애고, 전체 회원 이름 칩을 톡톡 눌러 한 번에 여러 명 지정·재터치로 해제하는 토글 UI로 개편(참석자 우선·불참 흐리게·카운트 배지·[전체 해제]), 위 명단 칩 🌱·아래 요약과 즉시 동기화 / v1.58 : 영천 웨스트우드 구장 일러스트 갤러리 수정 — 27홀 A·B·C라 D코스가 없는데 전 구장 공통으로 D코스 버튼이 붙어 404 깨진 그림이 났다. 구장별 일러스트 목록으로 분리해 영천은 대표·A·B·C·야간 라운드(yeongcheon_night.jpg), 36홀 구장은 대표·A·B·C·D로 두고, 장수 표기를 실제 장수로 바꿈 · 불러오기 실패 시 안내 문구 / v1.57 : v1.56 아이콘 유지 · 성우 8명→6명(남 v1·v3·v4 / 여 v2·v5·v8) 축소, v6·v7 오디오 24개(175.8MiB)와 도달 불가 gumi-dongnak 오디오 정리 / v1.56 : 홈 화면 앱 아이콘을 월계관 금테 풀블리드 엠블럼(crest_skygrass_master)으로 교체 -->
 <link rel="icon" type="image/png" sizes="192x192" href="icons/parkgolf-crest-192.png?v=156">
 <link rel="icon" type="image/png" sizes="512x512" href="icons/parkgolf-crest-512.png?v=156">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/parkgolf-crest-apple-180.png?v=156">
@@ -290,6 +290,40 @@
     opacity: .4;
   }
   .chip .nb-btn.on { opacity: 1; background: #dcfce7; border-color: #16a34a; }
+
+  /* ── v1.59 : 🌱 신입 회원 일괄 지정 — 이름 칩 토글 ── */
+  .nb-head {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; flex-wrap: wrap; margin: 4px 0 2px;
+  }
+  .nb-count {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 13.5px; font-weight: 900; line-height: 1.2;
+    padding: 6px 12px; border-radius: 999px;
+    border: 1.5px solid #86efac; background: #ecfdf3; color: #166534;
+  }
+  .nb-count.none { border-color: var(--line); background: #f3f4f6; color: #6b7280; }
+  .nb-toggle-wrap {
+    /* 회원 40명 안팎까지는 한눈에 다 보이게(중간에 잘린 줄 없이), 아주 큰 동호회만 안에서 넘김 */
+    max-height: 560px; overflow-y: auto; overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch; padding: 2px 2px 4px; border-radius: 12px;
+  }
+  .nb-head .btn:disabled { opacity: .42; box-shadow: none; }
+  .nb-toggle {
+    min-height: 40px; padding: 8px 13px; font-size: 14px;
+    border-color: var(--line); background: #fff; color: #374151;
+    transition: background .12s ease, border-color .12s ease, box-shadow .12s ease;
+  }
+  .nb-toggle:active { transform: scale(.97); }
+  .nb-toggle .nb-mark { font-size: 12px; line-height: 1; opacity: .3; filter: grayscale(1); transition: opacity .12s ease; }
+  .nb-toggle.on .nb-mark { opacity: 1; filter: none; }
+  .nb-toggle.off-mem { opacity: .6; border-style: dashed; color: #9ca3af; }
+  .nb-toggle.off-mem .nb-mark { opacity: .22; }
+  .nb-toggle.on {
+    background: #16a34a; border-color: #16a34a; color: #fff;
+    box-shadow: 0 2px 10px rgba(22, 163, 74, .28);
+  }
+  .nb-sub { margin-top: 12px; font-size: 12.5px; font-weight: 900; color: #166534; }
   .nb-badge {
     display: inline-block;
     font-size: 11px;
@@ -3077,7 +3111,7 @@
   <div class="header-top">
     <img class="brand-logo" src="icons/crest-secret-header.png?v=155" alt="파크골프 명문 클럽 엠블럼" width="38" height="38" decoding="async">
     <div class="title" id="headerTitle">파크골프 경기위원장 조편성</div>
-    <span class="badge-ver">v1.58</span>
+    <span class="badge-ver">v1.59</span>
   </div>
   <div class="sub-status" id="headerStatus">참석 0명 · 선택 홀 0개 · 직전 이력 없음</div>
 </div>
@@ -3127,11 +3161,14 @@
     <div class="card">
       <div class="card-title"><span>🌱 신입 회원 지정 (자동 분산 대상)</span></div>
       <p class="hint">신입 회원은 조편성 때 <b>한 조에 몰리지 않고 각 조에 고르게</b> 나뉘어 선배들과 섞입니다. (2.규칙 탭에서 끄고 켤 수 있습니다)</p>
-      <div style="display:flex; gap:8px;">
-        <select id="newbieSelect" style="flex:1;"></select>
-        <button class="btn btn-soft" style="white-space:nowrap;" onclick="markNewbieFromSelect()">🌱 신입 지정</button>
+      <div class="nb-head">
+        <span class="nb-count none" id="newbieCountBadge">🌱 0명 지정됨</span>
+        <button class="btn btn-outline btn-sm" id="newbieClearBtn" onclick="clearAllNewbies()" disabled>전체 해제</button>
       </div>
-      <div class="chips" id="newbieChips" style="margin-top:10px;"></div>
+      <p class="hint" style="margin:6px 0 0;">아래 이름을 <b>톡톡 눌러 한 번에 여러 명</b>을 지정하세요. 다시 누르면 바로 빠집니다. (불참 회원은 흐리게)</p>
+      <div class="chips nb-toggle-wrap" id="newbieToggleChips"></div>
+      <div class="nb-sub">🌱 지정된 신입</div>
+      <div class="chips" id="newbieChips" style="margin-top:6px;"></div>
     </div>
 
     <div class="card">
@@ -3700,7 +3737,7 @@
     <div class="card sch-head">
       <div class="card-title">
         <span>🎓 파크골프 AI 학교</span>
-        <span class="sch-ver">v1.58</span>
+        <span class="sch-ver">v1.59</span>
       </div>
       <p class="sch-lead">예습 → 실전 → 성적표 처방까지 한 줄로 이어집니다. 라운드 전 3분만 투자하세요.</p>
       <div class="sch-flow">
@@ -4896,9 +4933,7 @@ function deleteCouple(idx) {
 }
 
 function renderMembers() {
-  const activeCount = state.members.filter(m => m.active).length;
-  const newbieCount = (state.members || []).filter(m => m.newbie).length;
-  document.getElementById("memberCountLabel").textContent = `전체 회원 / 오늘 참석 (${activeCount} / ${state.members.length}명)${newbieCount ? ` · 🌱 신입 ${newbieCount}명` : ""}`;
+  updateMemberCountLabel();
   renderNewbiePicker();
   renderForbidPickChips();
   renderForbidGroups();
@@ -4908,11 +4943,7 @@ function renderMembers() {
     return;
   }
   box.innerHTML = state.members.map((m, idx) => `
-    <span class="chip ${m.active ? "" : "off"} ${m.newbie ? "nb" : ""}" onclick="toggleMember(${idx})">
-      ${m.newbie ? "🌱 " : ""}${escapeHtml(m.name)}
-      <span class="nb-btn ${m.newbie ? "on" : ""}" onclick="toggleNewbie(${idx}, event)" title="신입 지정/해제">🌱</span>
-      <span class="del" onclick="deleteMember(${idx}, event)">✕</span>
-    </span>
+    <span class="chip ${m.active ? "" : "off"} ${m.newbie ? "nb" : ""}" onclick="toggleMember(${idx})">${memberChipInner(m, idx)}</span>
   `).join("");
 }
 
@@ -5155,20 +5186,49 @@ function toggleNewbie(idx, e) {
   if (!m) return;
   m.newbie = !m.newbie;
   saveState();
-  renderMembers();
+  syncNewbieUI();
   showToast(m.newbie ? `🌱 ${m.name}님을 신입으로 표시했습니다.` : `${m.name}님 신입 표시를 해제했습니다.`);
 }
 
-function markNewbieFromSelect() {
-  const sel = document.getElementById("newbieSelect");
-  const name = sel ? sel.value : "";
+/* ── v1.59 : 🌱 신입 회원 일괄 지정 ──────────────────────────────
+   드롭다운 + [신입 지정] 버튼 대신, 전체 회원 이름 칩을 톡톡 눌러
+   한 번에 여러 명을 지정하고 다시 눌러 빼는 토글 방식.
+   · 참석자 먼저, 불참 회원은 흐리게 뒤쪽
+   · 칩을 누를 때마다 그 자리에서 상태만 바꿔 스크롤이 튀지 않음
+   · 위 명단 칩(🌱/테두리)과 아래 요약·카운트 배지는 즉시 동기화  */
+function memberChipInner(m, idx) {
+  return `
+      ${escapeHtml(m.name)}
+      <span class="nb-btn ${m.newbie ? "on" : ""}" onclick="toggleNewbie(${idx}, event)" title="신입 지정/해제">🌱</span>
+      <span class="del" onclick="deleteMember(${idx}, event)">✕</span>
+    `;
+}
+
+function updateMemberCountLabel() {
+  const el = document.getElementById("memberCountLabel");
+  if (!el) return;
+  const activeCount = state.members.filter(m => m.active).length;
+  // 신입 인원은 아래 신입 카드의 배지가 보여 줍니다. 여기서 글자를 늘리면
+  // 모바일에서 제목이 한 줄 더 늘어나 칩을 누를 때 화면이 밀리므로 넣지 않습니다.
+  el.textContent = `전체 회원 / 오늘 참석 (${activeCount} / ${state.members.length}명)`;
+}
+
+/* 이름 칩을 누를 때 — 즉시 지정/해제 (여러 명 연속 터치 대응, 토스트 없이 배지로 피드백) */
+function toggleNewbieByName(name) {
   const m = (state.members || []).find(x => x.name === name);
-  if (!m) { showToast("신입으로 지정할 회원을 먼저 골라 주세요."); return; }
-  if (m.newbie) { showToast(`${m.name}님은 이미 신입으로 표시되어 있습니다.`); return; }
-  m.newbie = true;
+  if (!m) return;
+  m.newbie = !m.newbie;
   saveState();
-  renderMembers();
-  showToast(`🌱 ${m.name}님을 신입으로 지정했습니다.`);
+  syncNewbieUI();
+}
+
+function clearAllNewbies() {
+  const list = (state.members || []).filter(m => m.newbie);
+  if (!list.length) { showToast("해제할 신입 회원이 없습니다."); return; }
+  list.forEach(m => { m.newbie = false; });
+  saveState();
+  syncNewbieUI();
+  showToast(`🌱 신입 지정을 모두 해제했습니다. (${list.length}명)`);
 }
 
 function unmarkNewbie(name) {
@@ -5176,30 +5236,83 @@ function unmarkNewbie(name) {
   if (!m) return;
   m.newbie = false;
   saveState();
-  renderMembers();
+  syncNewbieUI();
   showToast(`${name}님 신입 표시를 해제했습니다.`);
 }
 
-function renderNewbiePicker() {
-  const sel = document.getElementById("newbieSelect");
-  if (sel) {
-    const cur = sel.value;
-    sel.innerHTML = state.members.length
-      ? state.members.map(m => `<option value="${escapeHtml(m.name)}">${m.newbie ? "🌱 " : ""}${escapeHtml(m.name)}${m.active ? "" : " (불참)"}</option>`).join("")
-      : '<option value="">회원을 먼저 등록해 주세요</option>';
-    if (cur && state.members.some(m => m.name === cur)) sel.value = cur;
+/* 카운트 배지·전체 해제 버튼·지정된 신입 요약만 갱신 */
+function updateNewbieSummary() {
+  const members = state.members || [];
+  const list = members.filter(m => m.newbie);
+  const badge = document.getElementById("newbieCountBadge");
+  if (badge) {
+    badge.textContent = `🌱 ${list.length}명 지정됨`;
+    badge.classList.toggle("none", list.length === 0);
   }
+  const btn = document.getElementById("newbieClearBtn");
+  if (btn) btn.disabled = list.length === 0;
   const box = document.getElementById("newbieChips");
   if (!box) return;
-  const list = state.members.filter(m => m.newbie);
-  if (!list.length) {
-    box.innerHTML = '<p class="hint" style="margin:0;">아직 신입으로 지정한 회원이 없습니다.</p>';
-    return;
+  box.innerHTML = list.length
+    ? list.map(m => `
+      <span class="chip nb">🌱 ${escapeHtml(m.name)}${m.active ? "" : " (불참)"}
+        <span class="del" data-name="${escapeHtml(m.name)}" onclick="unmarkNewbie(this.dataset.name)">✕</span>
+      </span>`).join("")
+    : '<p class="hint" style="margin:0;">아직 신입으로 지정한 회원이 없습니다. 위 이름을 눌러 주세요.</p>';
+}
+
+/* 칩을 다시 그리지 않고 상태만 바꿔 스크롤·연속 터치 흐름 유지.
+   회원 구성이 바뀐 경우에만 전체를 다시 그린다. */
+function syncNewbieUI() {
+  const members = state.members || [];
+  const box = document.getElementById("newbieToggleChips");
+  const chips = box ? Array.from(box.querySelectorAll(".nb-toggle")) : [];
+  const chipMap = new Map(chips.map(el => [el.dataset.name, el]));
+  const sameSet = chips.length === members.length && members.every(m => chipMap.has(m.name));
+  if (!box || !sameSet) { renderNewbiePicker(); updateMemberCountLabel(); return; }
+
+  members.forEach(m => {
+    const el = chipMap.get(m.name);
+    if (!el) return;
+    el.classList.toggle("on", !!m.newbie);
+    el.classList.toggle("off-mem", !m.active);
+    el.setAttribute("aria-pressed", m.newbie ? "true" : "false");
+  });
+
+  const mbox = document.getElementById("memberChips");
+  if (mbox) {
+    const mchips = mbox.querySelectorAll(".chip");
+    members.forEach((m, idx) => {
+      const el = mchips[idx];
+      if (!el) return;
+      el.classList.toggle("off", !m.active);
+      el.classList.toggle("nb", !!m.newbie);
+      const btn = el.querySelector(".nb-btn");
+      if (btn) btn.classList.toggle("on", !!m.newbie);
+    });
   }
-  box.innerHTML = list.map(m => `
-    <span class="chip nb">🌱 ${escapeHtml(m.name)}${m.active ? "" : " (불참)"}
-      <span class="del" data-name="${escapeHtml(m.name)}" onclick="unmarkNewbie(this.dataset.name)">✕</span>
-    </span>`).join("");
+  updateMemberCountLabel();
+  updateNewbieSummary();
+}
+
+function renderNewbiePicker() {
+  const box = document.getElementById("newbieToggleChips");
+  const members = state.members || [];
+  if (box) {
+    if (!members.length) {
+      box.innerHTML = '<p class="hint" style="margin:0;">회원을 먼저 등록해 주세요.</p>';
+    } else {
+      // 참석자를 먼저, 불참 회원은 흐리게 뒤쪽에 (원래 명단 순서는 유지)
+      const ordered = members
+        .map((m, i) => ({ m, i }))
+        .sort((a, b) => (a.m.active === b.m.active ? a.i - b.i : a.m.active ? -1 : 1));
+      box.innerHTML = ordered.map(({ m }) => `
+        <button type="button" class="chip nb-toggle ${m.newbie ? "on" : ""} ${m.active ? "" : "off-mem"}"
+          data-name="${escapeHtml(m.name)}" aria-pressed="${m.newbie ? "true" : "false"}"
+          onclick="toggleNewbieByName(this.dataset.name)"><span class="nb-mark">🌱</span><span class="nb-name">${escapeHtml(m.name)}</span>${m.active ? "" : " (불참)"}</button>`).join("");
+    }
+  }
+  updateNewbieSummary();
 }
 
 function renderForbidPickChips() {
@@ -29800,7 +29913,7 @@ else window.addEventListener("load", v139Init);
       <ul id="sourceList"></ul>
       <p class="tiny" style="margin-top:8px">🏡 <b>민간 코너</b>는 대한파크골프연맹 민간 파크골프장 목록(2026-05-09), 파크길 사설 파크골프장 목록(2026-10-23), 각 구장·리조트 공식 이용안내를 교차 확인해 만들었습니다. 민간 구장은 요금·운영시간·예약 방법이 구장 자체 정책이므로 방문 전 전화 확인이 필요합니다.</p><p class="tiny" style="margin-top:8px">📌 <b>참고용(3자)</b>은 지자체·공유누리 공식 페이지에 이용 방법이 게시되지 않은 구장을, 블로그·지역 기사·시설 요약 사이트로 정리한 것입니다. 카드마다 확인일(2026.12.04)과 출처 링크를 달았고, 공식 근거가 확인되면 확정 분류로 옮깁니다. 요금·운영시간·휴장일은 운영기관 사정으로 바뀔 수 있습니다. 방문 전 공식 안내를 한 번 더 확인하세요.</p>
     </details>
-    <footer>전국 파크골프 예약 허브 v11 · 6분류 + 📌 참고용(3자) 105곳 · v1.58 · 시제품<br>확인 기준일 2026.12.04 · 공공구장 실제 예약은 공식 사이트에서</footer>
+    <footer>전국 파크골프 예약 허브 v11 · 6분류 + 📌 참고용(3자) 105곳 · v1.59 · 시제품<br>확인 기준일 2026.12.04 · 공공구장 실제 예약은 공식 사이트에서</footer>
   </section>
 
   
