@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<!-- v1.27b : 🎨 대진표 글꼴·색상 꾸미기 — 제목·조원·신입(🌱)·부부(💑)·멘트 5구역 독립 글꼴·색상, 실시간 미리보기·localStorage 저장·[기본값 되돌리기] (비밀병기 v1.61과 동일) / v1.26b : 조편성 결과에서 조 안의 순서를 선배(일반) 먼저 → 신입(🌱) 뒤로 안정 정렬 (비밀병기 v1.60과 동일) / v1.25b : 🌱 신입 회원 일괄 지정 칩 토글 UI (비밀병기 v1.59와 동일) -->
-<title>파크골프 경기위원장 · 조편성·공지·기록원스코어카드·사진스캔 v1.27b</title>
+<!-- v1.28b : 🎨 대진표 이미지 모달을 열면 '글꼴·색상 꾸미기' 패널이 처음부터 펼쳐지고(접기 가능), 모달에서 고른 조원·신입(🌱)·부부(💑) 글꼴·색이 3. 조편성 탭의 [대회 대진표 보기]·[조별 카드 보기] 이름에도 바로 반영(기본값이면 기존 화면 그대로, 밝은 색은 어두운 칩 보정, 모달을 닫으면 즉시 갱신) / v1.27b : 🎨 대진표 글꼴·색상 꾸미기 — 제목·조원·신입(🌱)·부부(💑)·멘트 5구역 독립 글꼴·색상, 실시간 미리보기·localStorage 저장·[기본값 되돌리기] (비밀병기 v1.61과 동일) / v1.26b : 조편성 결과에서 조 안의 순서를 선배(일반) 먼저 → 신입(🌱) 뒤로 안정 정렬 (비밀병기 v1.60과 동일) / v1.25b : 🌱 신입 회원 일괄 지정 칩 토글 UI (비밀병기 v1.59와 동일) -->
+<title>파크골프 경기위원장 · 조편성·공지·기록원스코어카드·사진스캔 v1.28b</title>
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-public-192.png?v=124a">
 <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-public-512.png?v=124a">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-public-180.png?v=124a">
@@ -1625,7 +1625,7 @@
   <div class="header-top">
     <img class="brand-logo" src="icons/icon-public-header.png?v=124a" alt="파크골프 경기위원장 앱 로고" width="38" height="38" decoding="async">
     <div class="title" id="headerTitle">파크골프 경기위원장 조편성</div>
-    <span class="badge-ver">v1.27b</span>
+    <span class="badge-ver">v1.28b</span>
   </div>
   <div class="sub-status" id="headerStatus">참석 0명 · 선택 홀 0개 · 직전 이력 없음</div>
 </div>
@@ -2196,7 +2196,7 @@
     <!-- v1.61 : 🎨 글꼴·색상 꾸미기 (제목·조원·신입·부부·멘트 5구역 독립) -->
     <div id="stylePanelWrap" style="margin:10px 0 8px;">
       <button class="btn btn-sm" id="stylePanelToggle" style="width:100%; display:flex; justify-content:space-between; align-items:center; gap:8px; font-weight:900; color:#ffffff; border:none; background:linear-gradient(135deg,#166534,#15803d); box-shadow:0 3px 10px rgba(22,101,52,0.25);" onclick="toggleStylePanel()">
-        <span>🎨 글꼴·색상 꾸미기 <span style="font-size:11px; font-weight:800; color:#dcfce7;">제목·조원·신입·부부·멘트 (원하실 때만)</span></span>
+        <span>🎨 글꼴·색상 꾸미기 <span style="font-size:11px; font-weight:800; color:#dcfce7;">제목·조원·신입·부부·멘트 (접기 가능)</span></span>
         <span id="stylePanelArrow">▸</span>
       </button>
       <div id="stylePanelBody" style="display:none; border:2px solid #bbf7d0; border-radius:12px; background:#f0fdf4; padding:8px; margin-top:6px;">
@@ -3867,6 +3867,7 @@ function renderDraw() {
     return;
   }
 
+  ensureDrawTabFonts();
   const groups = state.currentDraw.groups;
   const totalPlayers = groups.reduce((s, g) => s + g.members.length, 0);
   const { coupleHits, prevHits, forbidHits, nbExcess, newbieTotal, memberFlags, coupleOK, coupleNewbieGroups } = checkCurrentConflicts();
@@ -3916,7 +3917,8 @@ function renderDraw() {
                       (quickTarget && quickTarget.gIdx === gIdx && quickTarget.mIdx === mIdx);
         const flags = memberFlags[`${gIdx}-${mIdx}`];
         const nbMark = isNewbieName(name) ? '<span class="nb-corner" title="신입">🌱</span>' : "";
-        return `<td class="excel-cell-tap ${isSel ? "selected" : ""} ${flags ? "conflict" : ""}" onclick="onMemberTap(${gIdx}, ${mIdx})"><span class="name-plate">${escapeHtml(name)}</span>${nbMark}</td>`;
+        const nStyle = imgNameTabStyle(name, 20.5, { maxPx: 20, ls: "-0.6px", chipPad: 3, chipV: 4, chipPull: true });
+        return `<td class="excel-cell-tap ${isSel ? "selected" : ""} ${flags ? "conflict" : ""}" onclick="onMemberTap(${gIdx}, ${mIdx})"><span class="name-plate"${nStyle ? ` style="${nStyle}"` : ""}>${escapeHtml(name)}</span>${nbMark}</td>`;
       }).join("");
       return `<tr><td class="idx-cell"><span class="group-num-pill">${gIdx + 1}조</span></td><td class="idx-cell idx-end"><span class="hole-pill-sm" style="background:${holeColor};">${holeText}</span></td>${cells}</tr>`;
     }).join("");
@@ -3979,7 +3981,9 @@ function renderDraw() {
       const flags = memberFlags[`${gIdx}-${mIdx}`];
       if (flags) notes.push(`${name}: ${flags.join(", ")}`);
       const nbMark = isNewbieName(name) ? '<span class="nb-badge" title="신입">🌱</span>' : "";
-      return `<div class="member-pill ${isSel ? "flash" : ""} ${flags ? "conflict" : ""}" style="font-weight:900;" onclick="onMemberTap(${gIdx}, ${mIdx})">${nbMark}${escapeHtml(name)}</div>`;
+      const nStyle = imgNameTabStyle(name, 15, { maxPx: 19, chipPad: 6 });
+      const nHtml = nStyle ? `<span class="styled-name" style="${nStyle}">${escapeHtml(name)}</span>` : escapeHtml(name);
+      return `<div class="member-pill ${isSel ? "flash" : ""} ${flags ? "conflict" : ""}" style="font-weight:900;" onclick="onMemberTap(${gIdx}, ${mIdx})">${nbMark}${nHtml}</div>`;
     }).join("");
 
     return `
@@ -4074,7 +4078,11 @@ function shareTextNative() {
   else showToast("이 브라우저에서는 바로 공유를 지원하지 않아 복사를 이용해 주세요.");
 }
 
-function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+function closeModal(id) {
+  document.getElementById(id).classList.remove("open");
+  /* v1.62 : 대진표 이미지 모달에서 글꼴·색을 바꿨다면 모달 밖 3. 조편성 화면도 바로 갱신 */
+  if (id === "imageModal") { try { renderDraw(); } catch (e) {} }
+}
 
 /* ====== Scenic Tournament Poster + Table Generator (Canvas) ====== */
 const THEMES = {
@@ -4302,7 +4310,7 @@ function imgZone(key) {
   const f = IMG_FONTS[s.font] || IMG_FONTS[zd.defFont];
   const c = IMG_COLORS.filter(function (x) { return x.key === s.color; })[0] || IMG_COLORS[1];
   const hex = (s.color === zd.defColor && zd.defHex) ? zd.defHex : c.hex;
-  return { key: key, css: f.css, weight: f.weight, scale: f.scale || 1, baseWeight: zd.weight || f.weight, halo: zd.halo || "none", fontKey: s.font, color: hex, colorKey: c.key, defColor: zd.defColor };
+  return { key: key, css: f.css, weight: f.weight, scale: f.scale || 1, baseWeight: zd.weight || f.weight, halo: zd.halo || "none", fontKey: s.font, color: hex, colorKey: c.key, defColor: zd.defColor, defFont: zd.defFont };
 }
 /* 손글씨·캘리체는 같은 px에서 글자가 작아 보여 글꼴별 배율을 곱합니다.
    기본 고딕은 원래 대진표와 똑같이 보이도록 구역별 원래 굵기(제목 700·나머지 900)를 씁니다. */
@@ -4370,6 +4378,78 @@ function imgZoneForName(name) {
   if (isCoupleName(name)) return imgZone("couple");
   return imgZone("member");
 }
+
+/* ================= v1.62 : 3. 조편성 탭(카드·대진표) 이름에도 같은 글꼴·색 ================= */
+let imgTabFontsDone = false;
+function imgHasCustomNameStyle() {
+  if (!state.currentDraw || !Array.isArray(state.currentDraw.groups)) return false;
+  return state.currentDraw.groups.some(function (g) {
+    return (g.members || []).some(function (n) {
+      if (!n) return false;
+      const z = imgZoneForName(n);
+      const zd = IMG_ZONES.filter(function (x) { return x.key === z.key; })[0];
+      return !!zd && (z.fontKey !== zd.defFont || z.colorKey !== zd.defColor);
+    });
+  });
+}
+/* 구글 폰트가 아직 안 왔을 수 있으므로, 3. 조편성 탭에서 이름을 그리기 전에 한 번 받아 두고
+   도착하면 그때 한 번만 다시 그립니다(이미 받았으면 즉시 통과). */
+function ensureDrawTabFonts() {
+  if (!imgHasCustomNameStyle()) return;
+  ensureImgFontsLoaded().then(function () {
+    if (imgTabFontsDone) return;
+    imgTabFontsDone = true;
+    const tab = document.getElementById("tab-draw");
+    if (tab && tab.classList.contains("active")) renderDraw();
+  });
+}
+/* 이름 한 명의 인라인 style 문자열.
+   기본값(고딕·원래 색)이면 빈 문자열 → 기존 화면과 100% 똑같습니다. */
+function imgNameTabStyle(name, basePx, opt) {
+  const o = opt || {};
+  const z = imgZoneForName(name);
+  const zd = IMG_ZONES.filter(function (x) { return x.key === z.key; })[0];
+  if (!zd) return "";
+  const fontChanged = z.fontKey !== zd.defFont;
+  const colorChanged = z.colorKey !== zd.defColor;
+  if (!fontChanged && !colorChanged) return "";
+  const d = {};
+  if (fontChanged) {
+    const w = (z.fontKey === "gothic" && z.baseWeight) ? z.baseWeight : z.weight;
+    let px = Math.round(basePx * (z.scale || 1));
+    if (o.maxPx) px = Math.min(px, o.maxPx);
+    d["font-family"] = z.css.replace(/"/g, "'");
+    d["font-weight"] = w;
+    d["font-size"] = px + "px";
+    d["letter-spacing"] = o.ls || "0";
+    d["-webkit-text-stroke"] = "0";
+    d["line-height"] = "1.15";
+  }
+  if (colorChanged) {
+    d["color"] = z.color;
+    if (imgIsLightColor(z.color)) {
+      /* 흰색·금색·연초록처럼 밝은 글자는 흰 바탕에서 사라지므로 어두운 칩을 깔아 읽히게 합니다.
+         좁은 대진표 칸에서는 칩이 칸 폭을 밀어내지 않도록 좌우 여백만큼 당겨 씁니다. */
+      const pad = o.chipPad || 3;
+      d["-webkit-text-stroke"] = "0";
+      d["text-shadow"] = "none";
+      d["background"] = "#0f172a";
+      d["border-radius"] = "7px";
+      d["padding"] = (o.chipV || 4) + "px " + pad + "px";
+      if (o.chipPull) d["margin"] = "0 -" + pad + "px";
+      d["box-shadow"] = "0 1px 3px rgba(2,6,23,0.35)";
+    }
+  }
+  return Object.keys(d).map(function (k) { return k + ":" + d[k]; }).join(";");
+}
+function setStylePanelOpen(open) {
+  const body = document.getElementById("stylePanelBody");
+  const arrow = document.getElementById("stylePanelArrow");
+  if (!body) return;
+  body.style.display = open ? "block" : "none";
+  if (arrow) arrow.textContent = open ? "▾" : "▸";
+  if (open) { ensureImgFontsLoaded(); renderStylePanel(); }
+}
 function ensureImgFontsLoaded() {
   if (imgFontsPromise) return imgFontsPromise;
   const sample = "가나다라마바사아자차카타파하 ABC 0123";
@@ -4392,12 +4472,8 @@ function ensureImgFontsLoaded() {
 }
 function toggleStylePanel() {
   const body = document.getElementById("stylePanelBody");
-  const arrow = document.getElementById("stylePanelArrow");
   if (!body) return;
-  const open = body.style.display !== "none";
-  body.style.display = open ? "none" : "block";
-  if (arrow) arrow.textContent = open ? "▸" : "▾";
-  if (!open) { ensureImgFontsLoaded(); renderStylePanel(); }
+  setStylePanelOpen(body.style.display === "none");
 }
 function selectImgStyleZone(key) {
   imgStyleZone = key;
@@ -4405,6 +4481,7 @@ function selectImgStyleZone(key) {
 }
 function setImgStyleFont(fontKey) {
   getImageStyle()[imgStyleZone].font = fontKey;
+  imgTabFontsDone = false;
   saveState();
   renderStylePanel();
   refreshImagePreviewNow();
@@ -4500,7 +4577,8 @@ function openTableImageModal() {
   imgModalMode = "table";
   const styleWrap = document.getElementById("stylePanelWrap");
   if (styleWrap) styleWrap.style.display = isMemo ? "none" : "";
-  if (!isMemo) { renderStylePanel(); ensureImgFontsLoaded().then(function () { if (imgModalMode === "table") renderTableImageCanvas(); }); }
+  /* v1.62 : 대진표 이미지 모달은 꾸미기 패널을 처음부터 펼쳐 둡니다(접기 버튼으로 접을 수 있음). */
+  if (!isMemo) { setStylePanelOpen(true); ensureImgFontsLoaded().then(function () { if (imgModalMode === "table") renderTableImageCanvas(); }); }
   renderBgList();
   renderTableImageCanvas();
   document.getElementById("imageModal").classList.add("open");
@@ -7172,6 +7250,8 @@ function handleBackPressed() {
     .filter(el => el.id !== "exitConfirmModal");
   if (openModals.length) {
     openModals.forEach(el => el.classList.remove("open"));
+    /* v1.62 : 뒤로가기로 대진표 이미지 모달을 닫아도 3. 조편성 화면을 갱신 */
+    if (openModals.some(el => el.id === "imageModal")) { try { renderDraw(); } catch (e) {} }
     return;
   }
   const qb = document.getElementById("quickBar");
@@ -8702,7 +8782,7 @@ function recBuildPng() {
   g.textAlign = "center";
   g.fillStyle = "#94a3b8";
   g.font = "700 19px " + REC_FONT;
-  g.fillText("범용 v1.27b · 현장 기록원 스코어카드 · " + (formatKoreanDate(REC.date) || REC.date), W / 2, canvas.height - 13);
+  g.fillText("범용 v1.28b · 현장 기록원 스코어카드 · " + (formatKoreanDate(REC.date) || REC.date), W / 2, canvas.height - 13);
 
   return canvas;
 }
