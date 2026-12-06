@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>파크골프 경기위원장 · 조편성·공지·코스공략·3D드론뷰·AI학교·교실TV수업모드·4주전후기록·기관보고서·기록원스코어카드·전국예약허브 v1.59</title>
-<!-- v1.59 : 🌱 신입 회원 일괄 지정 — 1명씩 고르던 드롭다운+[신입 지정] 버튼을 없애고, 전체 회원 이름 칩을 톡톡 눌러 한 번에 여러 명 지정·재터치로 해제하는 토글 UI로 개편(참석자 우선·불참 흐리게·카운트 배지·[전체 해제]), 위 명단 칩 🌱·아래 요약과 즉시 동기화 / v1.58 : 영천 웨스트우드 구장 일러스트 갤러리 수정 — 27홀 A·B·C라 D코스가 없는데 전 구장 공통으로 D코스 버튼이 붙어 404 깨진 그림이 났다. 구장별 일러스트 목록으로 분리해 영천은 대표·A·B·C·야간 라운드(yeongcheon_night.jpg), 36홀 구장은 대표·A·B·C·D로 두고, 장수 표기를 실제 장수로 바꿈 · 불러오기 실패 시 안내 문구 / v1.57 : v1.56 아이콘 유지 · 성우 8명→6명(남 v1·v3·v4 / 여 v2·v5·v8) 축소, v6·v7 오디오 24개(175.8MiB)와 도달 불가 gumi-dongnak 오디오 정리 / v1.56 : 홈 화면 앱 아이콘을 월계관 금테 풀블리드 엠블럼(crest_skygrass_master)으로 교체 -->
+<title>파크골프 경기위원장 · 조편성·공지·코스공략·3D드론뷰·AI학교·교실TV수업모드·4주전후기록·기관보고서·기록원스코어카드·전국예약허브 v1.60</title>
+<!-- v1.60 : 조편성 결과에서 조 안의 순서를 선배(일반) 먼저 → 신입(🌱) 뒤로 안정 정렬 — 신입을 각 조에 먼저 흩어 놓던 탓에 조 카드·카톡 복사·대진표 이미지·CSV에서 신입 이름이 맨 앞에 나와 '예의상 어색하다'는 지적을 반영했습니다. 선배끼리·신입끼리는 상대 순서를 그대로 두고 한 번만 나눠 붙입니다 / v1.59 : 🌱 신입 회원 일괄 지정 — 1명씩 고르던 드롭다운+[신입 지정] 버튼을 없애고, 전체 회원 이름 칩을 톡톡 눌러 한 번에 여러 명 지정·재터치로 해제하는 토글 UI로 개편(참석자 우선·불참 흐리게·카운트 배지·[전체 해제]), 위 명단 칩 🌱·아래 요약과 즉시 동기화 / v1.58 : 영천 웨스트우드 구장 일러스트 갤러리 수정 — 27홀 A·B·C라 D코스가 없는데 전 구장 공통으로 D코스 버튼이 붙어 404 깨진 그림이 났다. 구장별 일러스트 목록으로 분리해 영천은 대표·A·B·C·야간 라운드(yeongcheon_night.jpg), 36홀 구장은 대표·A·B·C·D로 두고, 장수 표기를 실제 장수로 바꿈 · 불러오기 실패 시 안내 문구 / v1.57 : v1.56 아이콘 유지 · 성우 8명→6명(남 v1·v3·v4 / 여 v2·v5·v8) 축소, v6·v7 오디오 24개(175.8MiB)와 도달 불가 gumi-dongnak 오디오 정리 / v1.56 : 홈 화면 앱 아이콘을 월계관 금테 풀블리드 엠블럼(crest_skygrass_master)으로 교체 -->
 <link rel="icon" type="image/png" sizes="192x192" href="icons/parkgolf-crest-192.png?v=156">
 <link rel="icon" type="image/png" sizes="512x512" href="icons/parkgolf-crest-512.png?v=156">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/parkgolf-crest-apple-180.png?v=156">
@@ -3111,7 +3111,7 @@
   <div class="header-top">
     <img class="brand-logo" src="icons/crest-secret-header.png?v=155" alt="파크골프 명문 클럽 엠블럼" width="38" height="38" decoding="async">
     <div class="title" id="headerTitle">파크골프 경기위원장 조편성</div>
-    <span class="badge-ver">v1.59</span>
+    <span class="badge-ver">v1.60</span>
   </div>
   <div class="sub-status" id="headerStatus">참석 0명 · 선택 홀 0개 · 직전 이력 없음</div>
 </div>
@@ -3737,7 +3737,7 @@
     <div class="card sch-head">
       <div class="card-title">
         <span>🎓 파크골프 AI 학교</span>
-        <span class="sch-ver">v1.59</span>
+        <span class="sch-ver">v1.60</span>
       </div>
       <p class="sch-lead">예습 → 실전 → 성적표 처방까지 한 줄로 이어집니다. 라운드 전 3분만 투자하세요.</p>
       <div class="sch-flow">
@@ -5634,6 +5634,14 @@ function runDraw() {
   combined.sort((a, b) => {
     const diff = holeOrder.indexOf(a.hole) - holeOrder.indexOf(b.hole);
     return diff !== 0 ? diff : a.wave - b.wave;
+  });
+
+  // v1.60 : 예의상 조 안에서 선배(일반) 회원이 먼저, 신입(🌱)이 뒤 — 조 카드·카톡 복사·이미지/CSV·성적 연동이 모두 이 순서를 따른다.
+  //         선배끼리·신입끼리는 기존 상대 순서를 유지하는 안정 정렬(partition).
+  combined.forEach(g => {
+    const seniors = g.members.filter(n => !isNewbieName(n));
+    const newbies = g.members.filter(n => isNewbieName(n));
+    g.members = seniors.concat(newbies);
   });
 
   state.currentDraw = { createdAt: new Date().toLocaleString("ko-KR"), groups: combined };
@@ -29913,7 +29921,7 @@ else window.addEventListener("load", v139Init);
       <ul id="sourceList"></ul>
       <p class="tiny" style="margin-top:8px">🏡 <b>민간 코너</b>는 대한파크골프연맹 민간 파크골프장 목록(2026-05-09), 파크길 사설 파크골프장 목록(2026-10-23), 각 구장·리조트 공식 이용안내를 교차 확인해 만들었습니다. 민간 구장은 요금·운영시간·예약 방법이 구장 자체 정책이므로 방문 전 전화 확인이 필요합니다.</p><p class="tiny" style="margin-top:8px">📌 <b>참고용(3자)</b>은 지자체·공유누리 공식 페이지에 이용 방법이 게시되지 않은 구장을, 블로그·지역 기사·시설 요약 사이트로 정리한 것입니다. 카드마다 확인일(2026.12.04)과 출처 링크를 달았고, 공식 근거가 확인되면 확정 분류로 옮깁니다. 요금·운영시간·휴장일은 운영기관 사정으로 바뀔 수 있습니다. 방문 전 공식 안내를 한 번 더 확인하세요.</p>
     </details>
-    <footer>전국 파크골프 예약 허브 v11 · 6분류 + 📌 참고용(3자) 105곳 · v1.59 · 시제품<br>확인 기준일 2026.12.04 · 공공구장 실제 예약은 공식 사이트에서</footer>
+    <footer>전국 파크골프 예약 허브 v11 · 6분류 + 📌 참고용(3자) 105곳 · v1.60 · 시제품<br>확인 기준일 2026.12.04 · 공공구장 실제 예약은 공식 사이트에서</footer>
   </section>
 
   
