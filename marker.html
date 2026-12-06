@@ -5,10 +5,11 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#0f4725">
-<title>파크골프 기록원·심판 스코어카드 v1.36</title>
-<link rel="manifest" href="manifest-marker.json">
-<link rel="icon" type="image/png" sizes="512x512" href="icon-marker.png">
-<link rel="apple-touch-icon" sizes="512x512" href="icon-marker.png">
+<title>파크골프 기록원·심판 스코어카드 v1.37</title>
+<!-- v1.37 : 🎨 앱 아이콘 교체 — '조편성 클립보드 & 4색 깃발' 아이콘(512·192 풀블리드)으로 바꿨습니다. 아이콘·manifest 쿼리 ?v=137, 전용 SW 캐시 parkgolf-marker-2026-12-07-v137로 을렸습니다. -->
+<link rel="manifest" href="manifest-marker.json?v=137">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-marker.png?v=137">
+<link rel="apple-touch-icon" sizes="512x512" href="icon-marker.png?v=137">
 <style>
   :root {
     --bg: #eef6f0;
@@ -443,7 +444,7 @@
 <header class="hdr">
   <div class="hdr-t">📝 기록원·심판 스코어카드</div>
   <div class="hdr-s" id="hdrSub">대회명과 조를 적고 홀마다 타수를 찍으세요.</div>
-  <div class="hdr-v">v1.36</div>
+  <div class="hdr-v">v1.37</div>
 </header>
 
 <main>
@@ -564,7 +565,7 @@
 
 <script>
 /* ============================================================
-   파크골프 기록원·심판 전용 초경량 스코어카드 v1.36
+   파크골프 기록원·심판 전용 초경량 스코어카드 v1.37
    - 내장 QR 엔진을 넣어 인터넷 없이도 QR이 뜹니다.
    ============================================================ */
 var QRCodeGen = (function () {
@@ -1921,7 +1922,7 @@ function mkBuildPng() {
   g.fillStyle = "#94a3b8";
   g.font = "800 18px " + MK_FONT;
   g.textAlign = "center";
-  g.fillText("기록원·심판 전용 스코어카드 v1.36 · " + (mkKoreanDate(MK.d) || MK.d), W / 2, canvas.height - 12);
+  g.fillText("기록원·심판 전용 스코어카드 v1.37 · " + (mkKoreanDate(MK.d) || MK.d), W / 2, canvas.height - 12);
   return canvas;
 }
 function mkSavePng() {
@@ -2078,7 +2079,7 @@ function mkBoot() {
 }
 mkBoot();
 
-/* ===== 기록원 전용 독립 PWA (v1.36) ===== */
+/* ===== 기록원 전용 독립 PWA (v1.37) ===== */
 if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) {
   window.addEventListener("load", function () {
     try {
