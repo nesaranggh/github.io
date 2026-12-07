@@ -1041,9 +1041,9 @@
     border-top: 1.5px solid rgba(22,101,52,0.25);
   }
   .edit-chip {
-    border: 1.5px solid #166534;
+    border: 1.5px solid #1e3a5f;
     background: #fff;
-    color: #166534;
+    color: #1e3a5f;
     border-radius: 999px;
     padding: 8px 12px;
     font-size: 12.5px;
@@ -1091,7 +1091,7 @@
     font-weight: 700 !important;
     min-height: 170px;
   }
-  .memo-board { border: 2px solid #166534; }
+  .memo-board { border: 2px solid #1e3a5f; }
   .memo-inner {
     position: relative; z-index: 1;
     margin: 14px;
@@ -1185,7 +1185,7 @@
   /* 흰 바탕 배경일 때 대진표 글자 대비 보정 */
   .scenic-board.plain-bg { background: #ffffff; }
   .scenic-board.plain-bg .scenic-banner {
-    background: linear-gradient(180deg, #0f4725 0%, #166534 100%);
+    background: linear-gradient(180deg, #0b132b 0%, #1e3a5f 100%);
   }
   .scenic-board.plain-bg .excel-table td.idx-cell { background: #eef6f0 !important; }
   .scenic-board.plain-bg .excel-wrap { background: #ffffff; }
@@ -1196,10 +1196,10 @@
   .rt-bar { display: grid; grid-template-columns: 1fr 1fr auto; gap: 5px; align-items: center; margin-bottom: 6px; }
   .rt-bar select { width: 100%; padding: 8px 2px; font-size: 12.5px; font-weight: 900; color: #0f172a; background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 9px; font-family: inherit; }
   .rt-bar .rt-reset { min-height: 38px; padding: 0 8px; font-size: 13px; font-weight: 900; color: #334155; background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 9px; font-family: inherit; }
-  .rt-editor { width: 100%; box-sizing: border-box; min-height: 46px; padding: 8px 10px; background: #fff; border: 1.6px solid #166534; border-radius: 10px; font-size: 15px; font-weight: 800; line-height: 1.45; color: #0f172a; white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; outline: none; -webkit-user-select: text; user-select: text; }
-  .rt-editor:focus { box-shadow: 0 0 0 3px rgba(22,101,52,0.16); }
+  .rt-editor { width: 100%; box-sizing: border-box; min-height: 46px; padding: 8px 10px; background: #fff; border: 1.6px solid #1e3a5f; border-radius: 10px; font-size: 15px; font-weight: 800; line-height: 1.45; color: #0f172a; white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; outline: none; -webkit-user-select: text; user-select: text; }
+  .rt-editor:focus { box-shadow: 0 0 0 3px rgba(30,58,95,0.18); }
   .rt-editor:empty:before { content: attr(data-ph); color: #94a3b8; font-weight: 700; }
-  .rt-hint { margin: 5px 2px 0; font-size: 10.5px; font-weight: 800; color: #166534; line-height: 1.4; }
+  .rt-hint { margin: 5px 2px 0; font-size: 10.5px; font-weight: 800; color: #4b5c78; line-height: 1.4; }
   /* 에디터 안에서도 실제 글꼴·색이 그대로 보이게(진짜 문서 편집기처럼) */
   .rt-editor span[data-f="gothic"] { font-family: sans-serif; font-weight: 900; }
   .rt-editor span[data-f="heavy"] { font-family: "Black Han Sans", "Noto Sans KR", sans-serif; font-weight: 400; }
@@ -1220,7 +1220,7 @@
   .rt-notice .rt-editor { font-size: 14px; }
   .bg-palette { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
   .bg-chip { padding: 4px 2px; border-radius: 10px; border: 2px solid #cbd5e1; background: #fff; font-size: 10px; font-weight: 900; color: #334155; line-height: 1.15; font-family: inherit; }
-  .bg-chip.active { border-color: #166534; background: #dcfce7; color: #14532d; }
+  .bg-chip.active { border-color: #1e3a5f; background: #e6ecf5; color: #0f172a; }
   .bg-chip .sw { display: block; height: 22px; border-radius: 7px; margin-bottom: 2px; border: 1px solid rgba(15,23,42,0.18); }
 
   /* ================= v1.24 추가 스타일 : 🎙️ 음성 AI 캐디 ================= */
@@ -1268,9 +1268,10 @@
     justify-content: space-between;
     gap: 8px;
     padding: 13px 14px 11px;
-    background: linear-gradient(135deg, #0f4725 0%, #166534 58%, #1e824c 100%);
+    background: linear-gradient(135deg, #0b132b 0%, #162447 58%, #1f4068 100%);
     color: #fff;
     flex: 0 0 auto;
+    border-bottom: 2px solid #d4af37;
   }
   .ai-top-l { display: flex; align-items: center; gap: 7px; min-width: 0; }
   .ai-title { font-size: 17px; font-weight: 900; letter-spacing: -0.3px; white-space: nowrap; }
@@ -1410,9 +1411,9 @@
 
   .ai-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 2px; }
   .ai-chip {
-    border: 1.5px solid #bbf7d0;
-    background: #f0fdf4;
-    color: #14532d;
+    border: 1.5px solid #c3d3e8;
+    background: #eef3fa;
+    color: #1e3a5f;
     border-radius: 999px;
     padding: 8px 12px;
     font-size: 13px;
@@ -1421,18 +1422,18 @@
     cursor: pointer;
     letter-spacing: -0.3px;
   }
-  .ai-chip:active { background: #dcfce7; }
+  .ai-chip:active { background: #dbe6f4; }
 
   .ai-q {
     margin: 12px 2px 8px;
     font-size: 13px;
     font-weight: 900;
-    color: #166534;
+    color: #1e3a5f;
     word-break: keep-all;
   }
   .ai-card {
     border: 1px solid var(--line);
-    border-left: 5px solid #166534;
+    border-left: 5px solid #1e3a5f;
     border-radius: 14px;
     background: #fff;
     padding: 12px 12px 10px;
@@ -1449,8 +1450,8 @@
   .ai-cat {
     font-size: 11px;
     font-weight: 900;
-    color: #166534;
-    background: #e6f6eb;
+    color: #1e3a5f;
+    background: #e6ecf5;
     border-radius: 999px;
     padding: 3px 8px;
     letter-spacing: -0.3px;
@@ -1467,7 +1468,7 @@
   .ai-card-title {
     font-size: 17px;
     font-weight: 900;
-    color: #0f2a18;
+    color: #0f172a;
     line-height: 1.35;
     margin-bottom: 7px;
     word-break: keep-all;
@@ -1668,30 +1669,30 @@
   .ai-vpbtn.on { background: linear-gradient(135deg,#b45309,#f59e0b); color: #fff; border-color: #b45309; }
   .ai-vp-note { font-size: 11px; font-weight: 700; color: #92400e; margin: 4px 0 0; line-height: 1.4; }
 
-  .ai-sit { background: #f0fdf4; border: 1.5px solid #bbf7d0; border-radius: 12px; padding: 9px 9px 8px; margin-top: 8px; }
-  .ai-sit-t { font-size: 12.5px; font-weight: 900; color: #065f46; letter-spacing: -.3px; }
-  .ai-sit-s { font-size: 11.5px; font-weight: 700; color: #047857; margin: 2px 0 6px; line-height: 1.4; }
+  .ai-sit { background: #eef3fa; border: 1.5px solid #c3d3e8; border-radius: 12px; padding: 9px 9px 8px; margin-top: 8px; }
+  .ai-sit-t { font-size: 12.5px; font-weight: 900; color: #1e3a5f; letter-spacing: -.3px; }
+  .ai-sit-s { font-size: 11.5px; font-weight: 700; color: #52627a; margin: 2px 0 6px; line-height: 1.4; }
   .ai-sit-row { display: grid; grid-template-columns: 1.25fr .9fr .75fr; gap: 5px; }
   .ai-sit-row select {
-    font-family: inherit; font-size: 12px; font-weight: 800; color: #0f172a; border: 1.5px solid #86efac;
+    font-family: inherit; font-size: 12px; font-weight: 800; color: #0f172a; border: 1.5px solid #b9cbe2;
     background: #fff; border-radius: 9px; padding: 8px 4px; min-height: 40px;
   }
   .ai-sit-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
   .ai-schip {
-    border: 1.5px solid #86efac; background: #fff; color: #065f46; border-radius: 9px;
+    border: 1.5px solid #b9cbe2; background: #fff; color: #1e3a5f; border-radius: 9px;
     padding: 7px 9px; font-family: inherit; font-size: 12px; font-weight: 900; cursor: pointer; line-height: 1.2;
   }
-  .ai-schip.on { background: linear-gradient(135deg,#065f46,#0f766e); color: #fff; border-color: #065f46; }
+  .ai-schip.on { background: linear-gradient(135deg,#162447,#1e3a5f); color: #fff; border-color: #d4af37; }
   .ai-sit-foot { display: flex; gap: 5px; margin-top: 6px; }
   .ai-sit-dist {
-    width: 96px; border: 1.5px solid #86efac; border-radius: 9px; padding: 9px 8px; font-family: inherit;
+    width: 96px; border: 1.5px solid #b9cbe2; border-radius: 9px; padding: 9px 8px; font-family: inherit;
     font-size: 12.5px; font-weight: 800; color: #0f172a;
   }
   .ai-sit-go {
     flex: 1; border: 0; border-radius: 10px; padding: 10px 8px; font-family: inherit; font-size: 13px;
-    font-weight: 900; color: #fff; background: linear-gradient(135deg,#065f46,#0f766e); cursor: pointer; letter-spacing: -.4px;
+    font-weight: 900; color: #fff; background: linear-gradient(135deg,#162447,#1e3a5f); border: 1px solid rgba(212,175,55,.55); cursor: pointer; letter-spacing: -.4px;
   }
-  .ai-sit-prev { font-size: 11.5px; font-weight: 800; color: #065f46; margin-top: 5px; line-height: 1.45; }
+  .ai-sit-prev { font-size: 11.5px; font-weight: 800; color: #1e3a5f; margin-top: 5px; line-height: 1.45; }
   /* v1.26 보정 : 모달 안 입력칸이 남는 폭을 다 먹지 않게 고정 */
   .ai-sit .ai-sit-foot .ai-sit-dist { width: 88px; min-width: 88px; max-width: 88px; flex: 0 0 88px; height: 46px; padding: 8px; text-align: center; }
   .ai-sit .ai-sit-foot .ai-sit-go { flex: 1 1 auto; min-width: 0; height: 46px; white-space: nowrap; }
@@ -2540,8 +2541,9 @@
     position: sticky;
     top: 0;
     z-index: 26;
-    background: linear-gradient(135deg, #0f4725 0%, #166534 55%, #1e824c 100%);
+    background: linear-gradient(135deg, #0b132b 0%, #162447 55%, #1f4068 100%);
     color: #fff;
+    border-bottom: 2px solid #d4af37;
     padding: 11px 14px 10px;
     box-shadow: 0 3px 14px rgba(0, 0, 0, 0.18);
   }
@@ -3662,7 +3664,7 @@
         <button class="notice-preset" data-preset="dinner" onclick="applyNoticePreset('dinner')">🍻 회식 장소 안내</button>
         <button class="notice-preset" data-preset="event" onclick="applyNoticePreset('event')">🏆 월례회·대회 안내</button>
       </div>
-      <label class="field-label" style="margin-top:12px;">제목 <span style="font-weight:800; color:#166534;">— 글자·단어마다 글꼴·색</span></label>
+      <label class="field-label" style="margin-top:12px;">제목 <span style="font-weight:800; color:#1e3a5f;">— 글자·단어마다 글꼴·색</span></label>
       <div id="rtNoticeTitle" class="rt-host rt-notice"></div>
       <label class="field-label" style="margin-top:8px;">내용 (한 줄에 하나씩 · 앞의 • 는 자동으로 붙습니다)</label>
       <div id="rtNoticeBody" class="rt-host rt-notice"></div>
@@ -4178,7 +4180,7 @@
       <button class="btn btn-outline btn-sm" onclick="closeTextEdit()">닫기</button>
     </div>
     <p class="hint" id="textEditHint" style="margin-bottom:8px;"></p>
-    <label class="field-label">문구 <span style="font-weight:800; color:#166534;">— 글자·단어마다 글꼴·색</span></label>
+    <label class="field-label">문구 <span style="font-weight:800; color:#1e3a5f;">— 글자·단어마다 글꼴·색</span></label>
     <div id="rtTextEdit" class="rt-host"></div>
     <p class="hint" style="margin:8px 0 0;">글자를 <b>끌어 선택</b>하고 [글꼴▾][글자색▾]을 고르면 그 부분만, <b>커서만 두고</b> 고르면 이어서 쓰는 글자가 바뀝니다. 바꾸는 즉시 <b>3. 조편성 화면</b>과 <b>🎨 멋진 대진표 이미지</b>에 함께 반영되고, 앱을 닫아도 저장됩니다.</p>
     <div class="btn-row" style="margin-top:10px;">
