@@ -11,25 +11,25 @@
   "lang": "ko",
   "icons": [
     {
-      "src": "icons/icon-public-192.png?v=133b",
+      "src": "icons/icon-public-192.png?v=134b",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icons/icon-public-192.png?v=133b",
+      "src": "icons/icon-public-192.png?v=134b",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "icons/icon-public-512.png?v=133b",
+      "src": "icons/icon-public-512.png?v=134b",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icons/icon-public-512-maskable.png?v=133b",
+      "src": "icons/icon-public-512-maskable.png?v=134b",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"

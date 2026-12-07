@@ -1,10 +1,10 @@
-/* 파크골프 AI 프로 — Service Worker (v169 · 2026-12-07 4개 앱 마스터피스 디자인: 비밀병기 샴페인 골드·마스터스 그린)
+/* 파크골프 AI 프로 — Service Worker (v170 · 2026-12-07 4개 앱 헤더 좌→우 그라데이션: 비밀병기 샴페인 골드 → 아이보리)
    홈 화면 아이콘을 정식 앱(WebAPK)으로 설치되게 하는 최소 구성.
    전략: 네트워크 우선(network-first). 항상 최신 파일을 먼저 받고,
         인터넷이 없을 때만 캐시로 대신합니다. (오래된 버전이 눌러앉지 않음) */
 
-var PG_CACHE = "parkgolf-pro-2026-12-07-v169";
-/* v169 : 새 헤더 로고(앱 아이콘)는 오프라인에서도 바로 보이도록 미리 받아 둡니다. 실패해도 설치는 계속됩니다. */
+var PG_CACHE = "parkgolf-pro-2026-12-07-v170";
+/* v170 : 헤더 그라데이션 개편 — 새 파일을 바로 받도록 캐시 이름을 올렸습니다. */
 var PG_PRECACHE = ["./icons/parkgolf-crest-192.png", "./icons/icon-public-header.png", "./icons/icon-booking-header.png"];
 
 self.addEventListener("install", function (event) {
