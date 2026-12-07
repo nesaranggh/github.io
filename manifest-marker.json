@@ -6,8 +6,8 @@
   "scope": "./marker.html",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0f4725",
-  "theme_color": "#0f4725",
+  "background_color": "#1e3a8a",
+  "theme_color": "#1e3a8a",
   "lang": "ko",
   "dir": "ltr",
   "categories": [
@@ -16,13 +16,13 @@
   ],
   "icons": [
     {
-      "src": "icon-marker-192.png?v=137",
+      "src": "icon-marker-192.png?v=138",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "icon-marker.png?v=137",
+      "src": "icon-marker.png?v=138",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
