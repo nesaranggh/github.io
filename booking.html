@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b323b">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-booking-192.png?v=125">
-<link rel="icon" type="image/png" sizes="512x512" href="icons/icon-booking-512.png?v=125">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/icon-booking-180.png?v=125">
-<link rel="manifest" href="manifest-booking.json?v=125">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-booking-192.png?v=126">
+<link rel="icon" type="image/png" sizes="512x512" href="icons/icon-booking-512.png?v=126">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/icon-booking-180.png?v=126">
+<link rel="manifest" href="manifest-booking.json?v=126">
+<!-- v12.6 : 📱 가로 회전·반응형 — 폰을 가로로 돌려도(845×390)·폴더블을 펼쳐도(768px+) 세로 한 줄에 갇히지 않게 다듬었습니다. ① 앱 매니페스트 회전 잠금 해제(manifest-booking.json orientation portrait→any) ② 640px 이상에서 본문이 560→1004px로 넓어지고 구장 카드가 2열로 펼쳐져, 세로로 3만 픽셀 넘게 이어지던 목록이 절반 길이로 줄어 한 화면에 두 곳씩 봅니다(민간·참고용 안내 배너와 [구장 더 보기]는 폭 전체) ③ 예약 시트도 560→760px로 넓혀 날짜·회차를 편하게 고릅니다 ④ 폰 가로 낮은 화면(max-height 520px)에서는 헤더·탭을 납작하게 해 목록 자리를 살렸습니다 ⑤ 세로 화면(390×844) 디자인·여백·기능·JS·저장 데이터는 그대로이고, 로고 이미지는 이번에 건드리지 않았습니다. 공용 SW 캐시는 v172, manifest·아이콘 쿼리는 ?v=126으로 올렸습니다. -->
 <!-- v12.5 : 🌗 헤더 좌→우 그라데이션 — 새벽 틸 바탕을 왼쪽 깊은 새벽 틸(#082931~#0d5260)에서 오른쪽 밝은 에메랄드·아쿠아 틸(#168393~#45adba)으로 90deg로 점점 옅어지게 다듬었습니다. 아래 중앙 일출 선버스트·능선 웨이브·앰버 절취선·탭 레일은 그대로이고, 위쪽 어둡게 누르던 세로 스크림을 왼쪽에서 오른쪽으로 옅어지는 가로 스크림으로 바꿔 왼쪽 브랜드 글자의 가독성을 지키면서 옅어지는 방향을 살렸습니다. 기능·JS·저장 데이터·주소는 그대로입니다. 공용 SW 캐시는 v170, manifest·아이콘 쿼리는 ?v=125로 올렸습니다. -->
 <!-- v12.4 : 🌅 아침 티오프 일출 선버스트 × 리조트 보딩패스 — 헤더를 깊은 새벽 틸(#0b323b)~바다 청록(#0e5a67)으로 두고 아래 중앙에서 황금·코랄 일출 선버스트(방사형 햇살)와 층진 능선 웨이브 SVG가 퍼져 나오게 했습니다. 헤더 아래 점선은 예약 티켓 절취선처럼 양 끝에 노치 홈을 뚫어 '전국 파크골프 여행 예약 포털' 감성을 냈고, 메뉴는 앰버→코랄 그라데이션 활성 필 탭 + 반투명 글래스 칩으로 따뜻하게 맞췄습니다. 기능·JS·저장 데이터·주소는 그대로입니다. -->
-<title>전국 파크골프 예약 허브 · 623개 구장 한곳에 (v12.5)</title>
+<title>전국 파크골프 예약 허브 · 623개 구장 한곳에 (v12.6)</title>
 <style>
   :root{
     --emerald:#0f766e; --emerald2:#059669; --emerald3:#047857;
@@ -450,6 +451,30 @@
   .refsrc li{font-size:12.5px;color:#556664;margin:0 0 3px;line-height:1.45}
   .refsrc a{color:#0e7490;text-decoration:underline;word-break:break-all}
   @media (max-width:480px){ .catsum{grid-template-columns:repeat(4,1fr)} }
+
+  /* ================= v12.6 : 📱 가로 회전 · 반응형 — 세로 화면은 그대로, 가로/펼침에서는 화면을 시원하게 ================= */
+  /* 폰 가로(845×390)·폴더블 펼침·태블릿(640px 이상) — 구장 카드를 2열로 */
+  @media (min-width:640px){
+    .wrap{max-width:1004px}
+    main{padding:16px 20px 92px}
+    #cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+    #cards>.card{margin-bottom:0}
+    #cards>.catban,#cards>.morewrap,#cards>.empty{grid-column:1 / -1}
+    .sheet{max-width:760px}
+  }
+  /* 폰을 가로로 돌린 낮은 화면 — 헤더·탭을 한 줄로 모아 목록 자리를 살린다 */
+  @media (orientation: landscape) and (max-height:520px){
+    header.top{padding:7px 14px 7px;display:flex;align-items:center;gap:12px;flex-wrap:nowrap}
+    header.top .brand{flex:0 1 auto;min-width:0}
+    header.top .brand .mark{width:32px;height:32px;flex:0 0 32px}
+    header.top .brand h1{font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    header.top .brand p{display:none}
+    header.top .sunline{display:none}
+    header.top .tabs{margin:0 0 0 auto;padding:0;gap:6px;flex:0 0 auto}
+    header.top .tab{flex:0 0 auto;min-height:40px;padding:8px 15px;font-size:13px}
+    header.top .hdr-waves{height:26px;opacity:.7}
+    main{padding-top:10px}
+  }
 </style>
 
 </head>
@@ -460,9 +485,9 @@
     <path d="M0 86 C66 68 128 100 198 86 C268 72 330 96 400 80 L400 120 L0 120 Z" fill="#082e37" opacity="0.72"/>
   </svg>
   <div class="brand">
-    <img class="mark" src="icons/icon-booking-header.png?v=125" alt="전국 파크골프 예약 허브 로고" width="44" height="44" decoding="async">
+    <img class="mark" src="icons/icon-booking-header.png?v=126" alt="전국 파크골프 예약 허브 로고" width="44" height="44" decoding="async">
     <div>
-      <h1>전국 파크골프 예약 허브 <span class="ver">v12.5</span></h1>
+      <h1>전국 파크골프 예약 허브 <span class="ver">v12.6</span></h1>
       <p>전국 623개 구장 · 이용 방식 6분류 + 📌 참고용(3자)</p>
     </div>
   </div>
@@ -518,7 +543,7 @@
       <ul id="sourceList"></ul>
       <p class="tiny" style="margin-top:8px">🏡 <b>민간 코너</b>는 대한파크골프연맹 민간 파크골프장 목록(2026-05-09), 파크길 사설 파크골프장 목록(2026-10-23), 각 구장·리조트 공식 이용안내를 교차 확인해 만들었습니다. 민간 구장은 요금·운영시간·예약 방법이 구장 자체 정책이므로 방문 전 전화 확인이 필요합니다.</p><p class="tiny" style="margin-top:8px">📌 <b>참고용(3자)</b>은 지자체·공유누리 공식 페이지에 이용 방법이 게시되지 않은 구장을, 블로그·지역 기사·시설 요약 사이트로 정리한 것입니다. 카드마다 확인일(2026.12.04)과 출처 링크를 달았고, 공식 근거가 확인되면 확정 분류로 옮깁니다. 요금·운영시간·휴장일은 운영기관 사정으로 바뀔 수 있습니다. 방문 전 공식 안내를 한 번 더 확인하세요.</p>
     </details>
-    <footer>전국 파크골프 예약 허브 v12.5 · 6분류 + 📌 참고용(3자) 105곳 · v1.55 · 시제품<br>확인 기준일 2026.12.04 · 공공구장 실제 예약은 공식 사이트에서</footer>
+    <footer>전국 파크골프 예약 허브 v12.6 · 6분류 + 📌 참고용(3자) 105곳 · v1.55 · 시제품<br>확인 기준일 2026.12.04 · 공공구장 실제 예약은 공식 사이트에서</footer>
   </section>
 
   
