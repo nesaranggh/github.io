@@ -1,10 +1,10 @@
-/* 파크골프 AI 프로 — Service Worker (v173 · 2026-12-08 비밀병기 v1.72 🎨 새 아이콘 — 세 앱 공통)
+/* 파크골프 AI 프로 — Service Worker (v174 · 2026-12-09 비밀병기 v1.73 📊 파크핏 4주 성과 리포트 — 세 앱 공통)
    홈 화면 아이콘을 정식 앱(WebAPK)으로 설치되게 하는 최소 구성.
    전략: 네트워크 우선(network-first). 항상 최신 파일을 먼저 받고,
         인터넷이 없을 때만 캐시로 대신합니다. (오래된 버전이 눌러앉지 않음) */
 
-var PG_CACHE = "parkgolf-pro-2026-12-08-v173";
-/* v173 : 새 아이콘(비밀병기 1번·범용 3번) — 헤더 로고까지 새 그림으로 바뀌므로 캐시 이름을 올렸습니다. */
+var PG_CACHE = "parkgolf-pro-2026-12-09-v174";
+/* v174 : v1.73 파크핏 4주 성과 리포트 — 새 카드 CSS·JS가 늘었으므로 캐시 이름을 올렸습니다. */
 var PG_PRECACHE = ["./icons/icon-pro-192.png", "./icons/icon-pro-header.png", "./icons/icon-draw-header.png", "./icons/icon-booking-header.png"];
 
 self.addEventListener("install", function (event) {
