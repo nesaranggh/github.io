@@ -1,11 +1,11 @@
-/* 파크골프 AI 프로 — Service Worker (v172 · 2026-12-08 비밀병기 v1.71 📱 가로 회전·반응형 — 세 앱 공통)
+/* 파크골프 AI 프로 — Service Worker (v173 · 2026-12-08 비밀병기 v1.72 🎨 새 아이콘 — 세 앱 공통)
    홈 화면 아이콘을 정식 앱(WebAPK)으로 설치되게 하는 최소 구성.
    전략: 네트워크 우선(network-first). 항상 최신 파일을 먼저 받고,
         인터넷이 없을 때만 캐시로 대신합니다. (오래된 버전이 눌러앉지 않음) */
 
-var PG_CACHE = "parkgolf-pro-2026-12-08-v172";
-/* v172 : 가로 회전·반응형(v1.71·v1.35b·v12.6) — 새 화면을 바로 받도록 캐시 이름을 올렸습니다. */
-var PG_PRECACHE = ["./icons/parkgolf-crest-192.png", "./icons/icon-public-header.png", "./icons/icon-booking-header.png"];
+var PG_CACHE = "parkgolf-pro-2026-12-08-v173";
+/* v173 : 새 아이콘(비밀병기 1번·범용 3번) — 헤더 로고까지 새 그림으로 바뀌므로 캐시 이름을 올렸습니다. */
+var PG_PRECACHE = ["./icons/icon-pro-192.png", "./icons/icon-pro-header.png", "./icons/icon-draw-header.png", "./icons/icon-booking-header.png"];
 
 self.addEventListener("install", function (event) {
   self.skipWaiting();
