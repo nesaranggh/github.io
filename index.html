@@ -2,20 +2,21 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0f4725">
 <!-- v1.30b : ✍️ 리치 텍스트(한 글자·한 단어·한 문장 단위 글꼴·색 혼합) 에디터 + 공지 바탕색(9종·어두우면 글자색 자동 반전) — 3. 조편성 제목·하단 멘트·자유 공지 메모장, 5. 공지 제목·본문·서명에 [글꼴▾][글자색▾][↩️ 초기화] 적용, 화면·대진표 PNG·공지 포스터 PNG·GIF에 글자별 서식 그대로 (비밀병기 v1.64와 동일) / v1.29b : 3. 조편성 결과 바로 위 문서작성기 스타일 한 줄 서식 바([대상 ▾] [글꼴 ▾] [글자색 ▾] [↩️]) + 제목·하단 멘트 눌러 문구·서식 수정 + 조원 이름 눌러 [✏️ 이름 수정]·[🎨 이 분만 꾸미기] (비밀병기 v1.63과 동일) / v1.28b : 🎨 대진표 이미지 모달을 열면 '글꼴·색상 꾸미기' 패널이 처음부터 펼쳐지고(접기 가능), 모달에서 고른 조원·신입(🌱)·부부(💑) 글꼴·색이 3. 조편성 탭의 [대회 대진표 보기]·[조별 카드 보기] 이름에도 바로 반영(기본값이면 기존 화면 그대로, 밝은 색은 어두운 칩 보정, 모달을 닫으면 즉시 갱신) / v1.27b : 🎨 대진표 글꼴·색상 꾸미기 — 제목·조원·신입(🌱)·부부(💑)·멘트 5구역 독립 글꼴·색상, 실시간 미리보기·localStorage 저장·[기본값 되돌리기] (비밀병기 v1.61과 동일) / v1.26b : 조편성 결과에서 조 안의 순서를 선배(일반) 먼저 → 신입(🌱) 뒤로 안정 정렬 (비밀병기 v1.60과 동일) / v1.25b : 🌱 신입 회원 일괄 지정 칩 토글 UI (비밀병기 v1.59와 동일) -->
-<title>파크골프 경기위원장 · 조편성·공지·기록원스코어카드·사진스캔 v1.36b</title>
+<title>파크골프 경기위원장 · 조편성·공지·기록원스코어카드·사진스캔 v1.37b</title>
+<!-- v1.37b : 📱 두 손가락 핀치 줌 허용 — 어르신이 화면을 확대·축소할 수 있게 viewport의 maximum-scale=1.0·user-scalable=no 제한을 풀어 "width=device-width, initial-scale=1.0, viewport-fit=cover"로 바꿨습니다(비밀병기·예약 허브와 동일). 레이아웃·여백·기능·JS·저장 데이터는 그대로이고, 공용 SW 캐시를 v175로 올려 바로 반영되게 했습니다. -->
 <!-- v1.36b : 🎨 앱 아이콘 교체(사용자 선택 3번) — 잔디 위 원목 파크골프 헤드와 4색 크리스탈 공(빨강·하늘·연두·노랑)을 담은 '잔디 위 티샷' 그림으로 홈 화면 아이콘을 바꿨습니다. 180·192·512 풀블리드(여백 0%)에 더해 maskable 192·512는 공 4개와 원목 헤드가 원형 마스크 안에 모두 들어오도록 79%로 줄이고 바깥은 잔디·나뭇잎 톤으로 자연스럽게 이어 붙었습니다. 앱 안 헤더 로고도 새 그림(icon-draw-header.png)으로 교체했고, 캐시가 남지 않도록 아이콘·manifest 쿼리를 ?v=136b, 공용 SW 캐시를 v173으로 올렸습니다. 앱 이름·주소·기능·JS·저장 데이터는 그대로입니다. -->
 <!-- v1.35b : 📱 가로 회전·반응형 — 폰을 가로로 돌려도(845×390)·폴더블을 펼쳐도(768px+) 세로 한 줄에 갇히지 않게 다듬었습니다. ① 앱 매니페스트 회전 잠금 해제(manifest-v120a.json orientation portrait→any) ② 640px 이상에서 본문이 680→1004px로 넓어지고 1.명단 카드가 2열로 펼쳐져 회원 칩·부부 명단을 한 화면에 더 많이 봅니다 ③ 폰 가로 낮은 화면(max-height 520px)에서는 헤더·탭을 납작하게 해 본문 자리를 살렸습니다 ④ 세로 화면(390×844) 디자인·여백·기능·JS·저장 데이터는 그대로이고, 로고 이미지는 이번에 건드리지 않았습니다. 공용 SW 캐시는 v172, manifest·아이콘 쿼리는 ?v=135b로 올렸습니다. -->
 <!-- v1.34b : 🌗 헤더 좌→우 그라데이션 — 잔디 그린 바탕을 왼쪽 깊은 에메랄드(#0d4222~#166534)에서 오른쪽 싱그러운 잔디 그린(#2c9257~#46ac6f)으로 90deg로 점점 옅어지게 다듬었습니다. 개나리 사선 줄무늬·해·공 궤적·노란 햇살 라인은 그대로이고, 흰 제목·부제와 노란 버전 배지의 가독성도 지켰습니다. 기능·JS·저장 데이터·주소는 그대로입니다. 공용 SW 캐시는 v170, 아이콘·manifest 쿼리는 ?v=134b로 올렸습니다. -->
 <!-- v1.33b : 🌼 봄기운 가득한 잔디 그린 × 개나리 옐로우 스트라이프 — 헤더의 싱그러운 잔디 그린 바탕은 그대로 두고, 그 위에 #fde047·#facc15의 경쾌한 사선 줄무늬와 잔디 결, 노란 해·날아가는 공 궤적 SVG를 올렸습니다. 제목은 흰 글씨에 옐로우 글로우와 짧은 옐로우 밑줄, 버전 배지는 봄 노랑, 메뉴 캡슐 탭은 활성 탭에 옐로우 링·그림자와 노란 점 포인트를 더했습니다. 기능·JS·저장 데이터·주소는 그대로입니다. 공용 SW 캐시는 v169, 아이콘·manifest 쿼리는 ?v=133b로 올렸습니다. -->
 <!-- v1.32b : 🎨 접속 화면 개성화 — 싱그러운 잔디 그린 회원 친화 정석. 시그니처 에메랄드 헤더는 그대로 두고, 밋밋한 밑줄형 메뉴를 부드러운 둥근 캡슐(pill) 탭으로 바꿨습니다(활성 탭 초록 그라데이션 채움 + 흰 글씨, 비활성 연한 민트 칩). 헤더 로고는 3D 홀인원 아이콘, 버전 배지는 v1.32b. 기능·JS·저장 데이터·주소는 그대로입니다. -->
 <!-- v1.31b : 🎨 앱 아이콘 교체 — 회원용 범용 앱은 '3D 홀인원 기념사진'(환하게 웃는 홀인원 순간, 노란 공·빨간 깃대) 아이콘으로 바꿨습니다. 아이콘·manifest 쿼리 ?v=131b로 캐시를 비웠고 앱 이름·주소·기능은 그대로입니다. -->
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-draw-192.png?v=136b">
-<link rel="icon" type="image/png" sizes="512x512" href="icons/icon-draw-512.png?v=136b">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/icon-draw-180.png?v=136b">
-<link rel="manifest" href="manifest-v120a.json?v=136b">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-draw-192.png?v=137b">
+<link rel="icon" type="image/png" sizes="512x512" href="icons/icon-draw-512.png?v=137b">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/icon-draw-180.png?v=137b">
+<link rel="manifest" href="manifest-v120a.json?v=137b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Jua&family=Nanum+Pen+Script&family=Noto+Serif+KR:wght@700;900&family=Yeon+Sung&display=swap" rel="stylesheet">
@@ -1759,9 +1760,9 @@
     <path d="M120 62 L143 69 L120 76 Z" fill="#facc15"/>
   </svg>
   <div class="header-top">
-    <img class="brand-logo" src="icons/icon-draw-header.png?v=136b" alt="파크골프 경기위원장 앱 로고 — 잔디 위 원목 헤드와 4색 공" width="40" height="40" decoding="async">
+    <img class="brand-logo" src="icons/icon-draw-header.png?v=137b" alt="파크골프 경기위원장 앱 로고 — 잔디 위 원목 헤드와 4색 공" width="40" height="40" decoding="async">
     <div class="title" id="headerTitle">파크골프 경기위원장 조편성</div>
-    <span class="badge-ver">v1.36b</span>
+    <span class="badge-ver">v1.37b</span>
   </div>
   <div class="sub-status" id="headerStatus">참석 0명 · 선택 홀 0개 · 직전 이력 없음</div>
 </div>
