@@ -1,10 +1,10 @@
-/* 파크골프 AI 프로 — Service Worker (v177 · 2026-12-09 비밀병기 v1.76 · 범용 v1.39b 🗑️ 초록 지도자 제거 · 🌅 집결 안내 일러스트 카드 — 세 앱 공통)
+/* 파크골프 AI 프로 — Service Worker (v178 · 2026-12-09 비밀병기 v1.77 · 범용 v1.39b 📸 AI 3초 스윙 진단 스크린 프로버전 — 세 앱 공통)
    홈 화면 아이콘을 정식 앱(WebAPK)으로 설치되게 하는 최소 구성.
    전략: 네트워크 우선(network-first). 항상 최신 파일을 먼저 받고,
         인터넷이 없을 때만 캐시로 대신합니다. (오래된 버전이 눌러앉지 않음) */
 
-var PG_CACHE = "parkgolf-pro-2026-12-09-v177";
-/* v177 : 비밀병기 v1.76 · 범용 v1.39b — 5 공지 감사 엽서 2종(남·여 임원진)만 유지하고 초록 지도자 이미지 삭제, 새 🌅 집결 안내 일러스트 카드(notices/gathering_illust.webp)는 처음 열 때 바로 쓰도록 미리 받아 둡니다. */
+var PG_CACHE = "parkgolf-pro-2026-12-09-v178";
+/* v178 : 비밀병기 v1.77 — 9 학교 AI 3초 스윙 진단을 스크린 프로버전(실사풍 타석·탄도 트레이서·입체 골퍼·체중이동 발판·키오스크 HUD·0.25배속·나스모 기준선)으로 교체. 새 파일 없이 HTML 안에서만 그립니다. */
 var PG_PRECACHE = ["./icons/icon-pro-192.png", "./icons/icon-pro-header.png", "./icons/icon-draw-header.png", "./icons/icon-booking-header.png", "./notices/gathering_illust.webp"];
 
 self.addEventListener("install", function (event) {
