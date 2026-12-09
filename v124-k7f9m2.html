@@ -36313,7 +36313,7 @@ var SWG_FIN = { hx: -0.12, hy: 0.71, ang: 150 }; /* 피니시 */
 var SWG_PRESETS = [
   { k: "driver", ic: "🏌️", n: "드라이버 티샷", s: "어깨 들림 교정", amp: 1.0,
     tempo: "2.8:1", stab: 94, face: "스퀘어", dist: 48, flagX: 0.86, flagH: 0.25,
-    fly: { mode: "fly", peak: 0.52, land: 0.90, flight: 0.62 },
+    fly: { mode: "fly", peak: 0.52, land: 0.86, flight: 0.62 },
     fix: [ "백스윙 때 왼어깨를 턱 아래로 유지하세요",
            "임팩트 뒤 1초만 공 자리를 더 보세요" ],
     why: "어깨가 들리면 공 뒤쪽을 못 봐서 공 위를 때리는 토핑이 납니다.",
@@ -36321,8 +36321,8 @@ var SWG_PRESETS = [
     say: "드라이버 티샷, 어깨 들림 교정입니다. 첫째, 백스윙 때 왼어깨를 턱 아래로 유지하세요. 둘째, 임팩트 뒤에 일 초만 공 자리를 더 보세요." },
 
   { k: "approach", ic: "🎯", n: "어프로치", s: "손목 꺾임 교정", amp: 0.62,
-    tempo: "2.4:1", stab: 91, face: "1.2°오픈", dist: 18, flagX: 0.72, flagH: 0.28,
-    fly: { mode: "lob", peak: 0.30, land: 0.72, flight: 0.70 },
+    tempo: "2.4:1", stab: 91, face: "1.2°오픈", dist: 18, flagX: 0.84, flagH: 0.26,
+    fly: { mode: "lob", peak: 0.30, land: 0.84, flight: 0.70 },
     fix: [ "어프로치에서는 손목을 꺾지 말고 팔로만 보내세요",
            "백스윙은 3분의 1, 끝까지 낮게 보내세요" ],
     why: "손목을 꺾으면 헤드가 먼저 올라와 거리가 들쭉날쭉해집니다.",
@@ -36330,8 +36330,8 @@ var SWG_PRESETS = [
     say: "어프로치, 손목 꺾임 교정입니다. 첫째, 손목을 꺾지 말고 팔로만 보내세요. 둘째, 백스윙은 삼 분의 일, 끝까지 낮게 보내세요." },
 
   { k: "putt", ic: "⛳", n: "퍼팅 스트로크", s: "헤드업 교정", amp: 0.30,
-    tempo: "1.8:1", stab: 97, face: "스퀘어", dist: 6, flagX: 0.70, flagH: 0.32,
-    fly: { mode: "roll", peak: 0.0, land: 0.70, flight: 0.99 },
+    tempo: "1.8:1", stab: 97, face: "스퀘어", dist: 6, flagX: 0.82, flagH: 0.28,
+    fly: { mode: "roll", peak: 0.0, land: 0.82, flight: 0.99 },
     fix: [ "퍼팅에서는 공을 칠 때까지 머리를 고정하세요",
            "임팩트 후 1초 세고 나서 고개를 드세요" ],
     why: "머리가 먼저 움직이면 페이스가 열려 짧은 퍼트를 놓칩니다.",
@@ -36418,7 +36418,7 @@ function swgPose(t, amp, prof) {
   var ang = b.ang + d.ang;
   var sh = { x: 0.035 + (hands.x - SWG_A.hx) * 0.18, y: 0.745 + d.shY };
   var hip = { x: 0, y: 0.44 };
-  var head = { x: sh.x + 0.03 + d.headX, y: 0.855 + d.shY + d.headY, r: 0.062 };
+  var head = { x: sh.x + 0.03 + d.headX, y: 0.848 + d.shY + d.headY, r: 0.062 };
   return { hands: hands, ang: ang, sh: sh, hip: hip, head: head };
 }
 function swgClubHead(p) {
@@ -36454,7 +36454,7 @@ function swgPhaseName(t) {
 var SWG_IMP_T = 0.58;
 
 function swgPane(x, y, w, h) {
-  return { x: x, y: y, w: w, h: h, cx: x + w * 0.30, gy: y + h * 0.78, ph: Math.min(w * 0.78, h * 0.60) };
+  return { x: x, y: y, w: w, h: h, cx: x + w * 0.30, gy: y + h * 0.775, ph: Math.min(w * 0.78, h * 0.56) };
 }
 function swgPt(pane, u) { return { x: pane.cx + u.x * pane.ph, y: pane.gy - u.y * pane.ph }; }
 function swgClamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
@@ -36535,8 +36535,8 @@ function swgPaintScene(ctx, W, H) {
 
   /* 벙커 (먼 곳 왼쪽) */
   ctx.save();
-  ctx.fillStyle = "rgba(232,220,178,.85)";
-  ctx.beginPath(); ctx.ellipse(W * 0.16, hz + (H - hz) * 0.20, W * 0.055, (H - hz) * 0.028, -0.12, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = "rgba(232,220,178,.72)";
+  ctx.beginPath(); ctx.ellipse(W * 0.21, hz + (H - hz) * 0.11, W * 0.032, (H - hz) * 0.013, -0.12, 0, Math.PI * 2); ctx.fill();
   ctx.strokeStyle = "rgba(120,105,70,.35)"; ctx.lineWidth = 1; ctx.stroke();
   ctx.restore();
 
@@ -36626,8 +36626,8 @@ function swgDrawFlag(ctx, pane) {
   ctx.fillStyle = "#e11d48";
   ctx.beginPath();
   ctx.moveTo(fx, gy - fh);
-  ctx.quadraticCurveTo(fx + s * 0.10, gy - fh + s * (0.020 + 0.012 * wave), fx + s * 0.155, gy - fh + s * 0.055);
-  ctx.quadraticCurveTo(fx + s * 0.085, gy - fh + s * 0.0780, fx, gy - fh + s * 0.078);
+  ctx.quadraticCurveTo(fx + s * 0.09, gy - fh + s * (0.020 + 0.012 * wave), fx + s * 0.135, gy - fh + s * 0.055);
+  ctx.quadraticCurveTo(fx + s * 0.075, gy - fh + s * 0.0780, fx, gy - fh + s * 0.078);
   ctx.closePath(); ctx.fill();
   ctx.fillStyle = "rgba(255,255,255,.55)";
   ctx.beginPath(); ctx.arc(fx + s * 0.02, gy - fh + s * 0.035, Math.max(1, s * 0.008), 0, Math.PI * 2); ctx.fill();
@@ -36700,6 +36700,19 @@ function swgDrawPlane(ctx, pane, kind) {
   ctx.restore();
 }
 
+function swgDrawMedia(ctx, pane, kind, alpha) {
+  var m = kind === "video" ? swgState.video : swgState.img;
+  if (!m) return;
+  var mw = kind === "video" ? m.videoWidth : m.naturalWidth;
+  var mh = kind === "video" ? m.videoHeight : m.naturalHeight;
+  if (!mw || !mh) return;
+  var sc = Math.max(pane.w / mw, pane.h / mh);
+  ctx.save();
+  ctx.globalAlpha = alpha === undefined ? 0.85 : alpha;
+  try { ctx.drawImage(m, pane.x + (pane.w - mw * sc) / 2, pane.y + (pane.h - mh * sc) / 2, mw * sc, mh * sc); } catch (e) {}
+  ctx.restore();
+}
+
 /* ===== 60mm 파크골프공 · 탄도 트레이서 ===== */
 function swgBallRest(pane) {
   var ch = swgClubHead(swgPose(0, 1.0, null));
@@ -36755,7 +36768,7 @@ function swgDrawFlight(ctx, pane, kind) {
   var col = (kind === "model") ? "255,225,140" : "120,220,255";
   ctx.save();
   if (ctx.setLineDash) ctx.setLineDash([3, 5]);
-  ctx.strokeStyle = "rgba(" + col + ",.22)"; ctx.lineWidth = 1.2;
+  ctx.strokeStyle = "rgba(" + col + ",.30)"; ctx.lineWidth = 1.3;
   swgPath(ctx, swgFlightPts(pane, 1)); ctx.stroke();
   if (ctx.setLineDash) ctx.setLineDash([]);
   ctx.restore();
@@ -36797,7 +36810,9 @@ function swgDrawFlight(ctx, pane, kind) {
   lg.addColorStop(0, "rgba(" + col + ",.10)");
   lg.addColorStop(0.55, "rgba(" + col + ",.72)");
   lg.addColorStop(1, "rgba(255,255,255,.95)");
-  ctx.strokeStyle = lg; ctx.lineWidth = Math.max(1.7, pane.ph * 0.014);
+  ctx.strokeStyle = lg; ctx.lineWidth = Math.max(1.9, pane.ph * 0.016);
+  swgPath(ctx, pts); ctx.stroke();
+  ctx.strokeStyle = "rgba(255,255,255,.72)"; ctx.lineWidth = Math.max(1, pane.ph * 0.006);
   swgPath(ctx, pts); ctx.stroke();
   ctx.restore();
 
@@ -36811,7 +36826,11 @@ function swgDrawFlight(ctx, pane, kind) {
     ctx.beginPath(); ctx.ellipse(L.x, L.y + 1, pane.ph * 0.045, pane.ph * 0.013, 0, 0, Math.PI * 2); ctx.stroke();
     ctx.restore();
     var label = (f.mode === "roll") ? "IN · " + p.dist + "m" : p.dist + "m";
-    swgChip(ctx, Math.min(pane.x + pane.w - 52, L.x + 5), L.y - pane.ph * 0.16, label, "rgba(6,18,28,.78)", "#ffe9a8", Math.max(7.5, pane.ph * 0.055));
+    var lfs = Math.max(7.5, pane.ph * 0.055);
+    ctx.save(); ctx.font = "900 " + lfs + "px 'Noto Sans KR',sans-serif";
+    var lw2 = ctx.measureText(label).width + lfs * 1.35; ctx.restore();
+    var lx2 = Math.max(pane.x + 4, Math.min(pane.x + pane.w - lw2 - 4, L.x - lw2 / 2));
+    swgChip(ctx, lx2, L.y - pane.ph * 0.17, label, "rgba(6,18,28,.80)", "#ffe9a8", lfs);
     /* 바운스 먼지 */
     if (f.mode !== "roll" && u < f.flight + 0.18) {
       ctx.save();
@@ -36844,8 +36863,13 @@ function swgDrawWeight(ctx, W, H) {
   var wl = swgWeight(swgState.t), wr = 100 - wl;
   var pad = Math.max(7, W * 0.020);
   var fs = Math.max(8, Math.min(12.5, W * 0.027));
-  var y = H * 0.795;
+  var y = H * 0.838;
   ctx.save();
+  /* 게이지 판 (다크글래스) */
+  var gy0 = y - fs * 1.05, gh0 = fs * 2.35;
+  ctx.fillStyle = "rgba(3,14,22,.52)";
+  if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(pad - 4, gy0, W - (pad - 4) * 2, gh0, gh0 * 0.28); ctx.fill(); }
+  else ctx.fillRect(pad - 4, gy0, W - (pad - 4) * 2, gh0);
   ctx.textBaseline = "alphabetic";
   ctx.textAlign = "left";
   ctx.font = "900 " + fs + "px 'Noto Sans KR','Malgun Gothic',sans-serif";
@@ -36886,13 +36910,13 @@ function swgDrawWeight(ctx, W, H) {
 }
 
 /* ===== 스크린 키오스크 HUD ===== */
-function swgHudBox(W) {
+function swgHudBox(W, H) {
   var pad = Math.max(6, W * 0.018);
-  var bh = Math.round(swgClamp(W * 0.105, 30, 56));
+  var bh = Math.round(swgClamp(Math.min(W * 0.105, H * 0.16), 28, 56));
   return { x: pad, y: pad, w: W - pad * 2, h: bh, pad: pad };
 }
 function swgDrawHud(ctx, W, H) {
-  var p = swgPreset(), b = swgHudBox(W);
+  var p = swgPreset(), b = swgHudBox(W, H);
   ctx.save();
   ctx.fillStyle = "rgba(4,16,26,.76)";
   if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(b.x, b.y, b.w, b.h, b.h * 0.30); ctx.fill(); }
@@ -36949,7 +36973,7 @@ function swgLimb(ctx, a, b, w, c1, c2, c3) {
 }
 function swgDrawClub(ctx, pane, hn, angDeg) {
   var s = pane.ph;
-  var a = angDeg * Math.PI / 180;
+  var a = -angDeg * Math.PI / 180;   /* 단위좌표(y 위) → 화면(y 아래) */
   var L = s * 0.50;
   var tip = { x: hn.x + Math.cos(a) * L, y: hn.y + Math.sin(a) * L };
   ctx.save();
@@ -36987,7 +37011,7 @@ function swgDrawGolfer(ctx, pane, pose, look, opt) {
   var hip = P(pose.hip), sh = P(pose.sh), hd = P(pose.head), hn = P(pose.hands);
   var hr = R(pose.head.r);
   ctx.save();
-  if (ghost) ctx.globalAlpha = 0.50;
+  if (ghost) ctx.globalAlpha = 0.62;
 
   /* 바닥 그림자 */
   ctx.save();
@@ -37002,9 +37026,9 @@ function swgDrawGolfer(ctx, pane, pose, look, opt) {
   var hipU = pose.hip;
   var hipB = P({ x: hipU.x - 0.018, y: hipU.y - 0.006 });
   var hipF = P({ x: hipU.x + 0.020, y: hipU.y - 0.006 });
-  var kneeB = P({ x: -0.082, y: 0.238 }), kneeF = P({ x: 0.082, y: 0.238 });
-  var ankleB = P({ x: -0.140, y: 0.062 }), ankleF = P({ x: 0.136, y: 0.062 });
-  var footB = P({ x: -0.152, y: 0.030 }), footF = P({ x: 0.148, y: 0.030 });
+  var kneeB = P({ x: -0.108, y: 0.238 }), kneeF = P({ x: 0.106, y: 0.238 });
+  var ankleB = P({ x: -0.172, y: 0.062 }), ankleF = P({ x: 0.168, y: 0.062 });
+  var footB = P({ x: -0.186, y: 0.030 }), footF = P({ x: 0.182, y: 0.030 });
 
   function shoe(ft, col, col2, wid) {
     ctx.save();
@@ -37026,13 +37050,13 @@ function swgDrawGolfer(ctx, pane, pose, look, opt) {
     return { x: mx + vx / L * R(amt), y: my + vy / L * R(amt) };
   }
 
-  var shFar = { x: sh.x - R(0.036), y: sh.y - R(0.013) };
+  var shFar = { x: sh.x - R(0.030), y: sh.y - R(0.008) };
   var shNear = { x: sh.x + R(0.012), y: sh.y + R(0.004) };
   var elFar = elbowOf(shFar, 0.040), elNear = elbowOf(shNear, 0.052);
 
   /* ---- 먼 쪽 다리 ---- */
-  swgLimb(ctx, hipB, kneeB, R(0.098), look.pants2, "#243247", look.pants2);
-  swgLimb(ctx, kneeB, ankleB, R(0.072), look.pants2, "#243247", look.pants2);
+  swgLimb(ctx, hipB, kneeB, R(0.090), look.pants2, "#243247", look.pants2);
+  swgLimb(ctx, kneeB, ankleB, R(0.068), look.pants2, "#243247", look.pants2);
   shoe(footB, look.shoe2, "#8b9bb0", 1);
 
   /* ---- 먼 쪽 팔 ---- */
@@ -37079,8 +37103,8 @@ function swgDrawGolfer(ctx, pane, pose, look, opt) {
   ctx.fillRect(hip.x + hw * 0.10, hip.y - R(0.002), R(0.022), R(0.016));
 
   /* ---- 가까운 다리 ---- */
-  swgLimb(ctx, hipF, kneeF, R(0.104), "#4a5b72", look.pants, look.pants2);
-  swgLimb(ctx, kneeF, ankleF, R(0.076), "#4a5b72", look.pants, look.pants2);
+  swgLimb(ctx, hipF, kneeF, R(0.096), "#4a5b72", look.pants, look.pants2);
+  swgLimb(ctx, kneeF, ankleF, R(0.072), "#4a5b72", look.pants, look.pants2);
   shoe(footF, look.shoe, look.shoe2, 1);
 
   /* ---- 목 · 머리 · 바이저 ---- */
@@ -37118,8 +37142,8 @@ function swgDrawGolfer(ctx, pane, pose, look, opt) {
   ctx.fillStyle = look.cap2;
   ctx.beginPath();
   ctx.moveTo(hd.x - hr * 0.30, hd.y - hr * 0.44);
-  ctx.lineTo(hd.x + hr * 1.62, hd.y - hr * 0.30);
-  ctx.lineTo(hd.x + hr * 1.56, hd.y - hr * 0.06);
+  ctx.lineTo(hd.x + hr * 1.34, hd.y - hr * 0.31);
+  ctx.lineTo(hd.x + hr * 1.28, hd.y - hr * 0.11);
   ctx.lineTo(hd.x - hr * 0.28, hd.y - hr * 0.20);
   ctx.closePath(); ctx.fill();
   ctx.strokeStyle = "rgba(0,0,0,.20)"; ctx.lineWidth = Math.max(0.8, hr * 0.06); ctx.stroke();
@@ -37177,8 +37201,9 @@ function swgDrawNasmo(ctx, pane, pose) {
   ctx.save();
   ctx.font = "900 " + fs + "px 'Noto Sans KR',sans-serif";
   var lx = Math.min(pane.x + pane.w - 62, Math.max(pane.x + 4, hd.x - 46));
-  swgChip(ctx, lx, hd.y - hr - fs * 2.1, "📐 척추 " + Math.abs(ang) + "°", "rgba(6,24,36,.80)", "#bae6fd", fs);
-  swgChip(ctx, Math.max(pane.x + 4, sh.x - 60), sh.y + fs * 0.7, "어깨 수평", "rgba(6,24,36,.72)", "#bae6fd", fs * 0.92);
+  var ly = Math.max(hd.y - hr - fs * 2.1, pane.y + pane.h * 0.185);
+  swgChip(ctx, lx, ly, "📐 척추 " + Math.abs(ang) + "°", "rgba(6,24,36,.82)", "#bae6fd", fs);
+  swgChip(ctx, pane.x + 4, sh.y + fs * 0.9, "어깨 수평", "rgba(6,24,36,.74)", "#bae6fd", fs * 0.92);
   ctx.restore();
 }
 
@@ -37194,6 +37219,15 @@ function swgChip(ctx, x, y, text, bg, fg, size) {
   ctx.fillStyle = fg; ctx.textBaseline = "middle"; ctx.textAlign = "left";
   ctx.fillText(text, x + fs * 0.68, y + h / 2 + 0.5);
   ctx.restore();
+  return w;
+}
+function swgChipR(ctx, xRight, y, text, bg, fg, size) {
+  var fs = size || 10.5;
+  ctx.save();
+  ctx.font = "900 " + fs + "px 'Noto Sans KR','Malgun Gothic',sans-serif";
+  var w = ctx.measureText(text).width + fs * 1.35;
+  ctx.restore();
+  swgChip(ctx, xRight - w, y, text, bg, fg, fs);
   return w;
 }
 function swgLegend(ctx, x, y) {
@@ -37275,7 +37309,7 @@ function swgDraw(cv, big) {
   var ctx = sz.ctx, W = sz.w, H = sz.h;
   ctx.clearRect(0, 0, W, H);
   swgPaintScene(ctx, W, H);
-  var hb = swgHudBox(W);
+  var hb = swgHudBox(W, H);
   var chipY = hb.y + hb.h + Math.max(4, W * 0.010);
   if (swgState.mode === "side") {
     var gap = Math.max(5, Math.round(W * 0.024));
@@ -37287,12 +37321,13 @@ function swgDraw(cv, big) {
     ctx.strokeStyle = "rgba(226,240,255,.22)"; ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(pw + gap / 2, hb.y + hb.h + 6); ctx.lineTo(pw + gap / 2, H * 0.88); ctx.stroke();
     ctx.restore();
-    swgChip(ctx, 6, chipY, "모범 아바타", "rgba(16,185,129,.92)", "#04231a", Math.max(8, Math.min(10.5, W * 0.026)));
-    swgChip(ctx, pw + gap + 6, chipY, swgState.src === "preset" ? "내 스윙" : (swgState.src === "video" ? "내 영상" : "내 사진"), "rgba(56,189,248,.94)", "#04222f", Math.max(8, Math.min(10.5, W * 0.026)));
+    var chipFs = Math.max(8, Math.min(10.5, W * 0.026));
+    swgChipR(ctx, pw - 6, chipY, "모범 아바타", "rgba(16,185,129,.92)", "#04231a", chipFs);
+    swgChipR(ctx, W - 6, chipY, swgState.src === "preset" ? "내 스윙" : (swgState.src === "video" ? "내 영상" : "내 사진"), "rgba(56,189,248,.94)", "#04222f", chipFs);
   } else {
     var po = swgPane(0, 0, W, H);
     swgDrawPane(ctx, po, "ghost");
-    swgChip(ctx, 6, chipY, "겹쳐 보기", "rgba(251,191,36,.95)", "#3b2100", Math.max(8, Math.min(10.5, W * 0.026)));
+    swgChipR(ctx, W - 6, chipY, "겹쳐 보기", "rgba(251,191,36,.95)", "#3b2100", Math.max(8, Math.min(10.5, W * 0.026)));
     swgLegend(ctx, 6, chipY + Math.max(19, W * 0.055));
   }
   swgDrawHud(ctx, W, H);
