@@ -7404,7 +7404,7 @@ function renderTablePosterCanvas() {
   const headerH = 160;
   const thH = 66;
   const rowH = 88;
-  const footerH = 150;
+  const footerH = 168;
   const cardH = headerH + thH + groups.length * rowH + footerH;
   const H = pad + cardH + pad + 26;
 
@@ -7613,11 +7613,11 @@ function renderTablePosterCanvas() {
     /* 인사말 — 뱃지 아래, 넉넉한 여백 */
     const zNote = imgZone("note");
     const greetText = (state.eventGreeting || "").trim() || "⛳ 즐겁고 안전한 라운딩 되세요!";
-    const noteMaxW = cardW - 56;
+    const noteMaxW = cardW - 90;
     if (rtIsRichHtml(state.eventGreetingRich || "")) {
       const nRuns = rtRunsWithZones(state.eventGreetingRich, zNote, 26);
       const nSize = rtFitSize(ctx, nRuns, noteMaxW, 26, 13, 1);
-      rtDrawRuns(ctx, nRuns, pad + 28, yFoot + 96, nSize, "left");
+      rtDrawRuns(ctx, nRuns, pad + 28, yFoot + 92, nSize, "left");
     } else {
       let noteSize = 26;
       ctx.font = imgFont(noteSize, zNote);
@@ -7630,25 +7630,33 @@ function renderTablePosterCanvas() {
       nLines.forEach(function (line) {
         if (wrapped.length >= 2) return;
         let cur = "";
-        Array.from(line).forEach(function (ch) {
-          if (ctx.measureText(cur + ch).width <= noteMaxW - dirW * 0) { cur += ch; return; }
-          if (cur) wrapped.push(cur);
-          cur = ch;
+        line.split(/\s+/).forEach(function (word) {
+          const test = cur ? cur + " " + word : word;
+          if (ctx.measureText(test).width <= noteMaxW) { cur = test; return; }
+          if (cur) { wrapped.push(cur); cur = ""; }
+          if (ctx.measureText(word).width <= noteMaxW) { cur = word; return; }
+          let chunk = "";
+          Array.from(word).forEach(function (ch) {
+            if (ctx.measureText(chunk + ch).width <= noteMaxW) { chunk += ch; return; }
+            if (chunk) wrapped.push(chunk);
+            chunk = ch;
+          });
+          cur = chunk;
         });
         if (cur) wrapped.push(cur);
       });
       const showLines = wrapped.slice(0, 2);
-      while (noteSize > 14 && showLines.length * noteSize * 1.28 > 54) { noteSize -= 1; ctx.font = imgFont(noteSize, zNote); }
+      while (noteSize > 14 && showLines.length * Math.round(noteSize * 1.28) > 62) { noteSize -= 1; ctx.font = imgFont(noteSize, zNote); }
       showLines.forEach(function (line, i) {
-        drawImgText(ctx, line, pad + 28, yFoot + 92 + i * Math.round(noteSize * 1.28), zNote, noteSize, "left");
+        drawImgText(ctx, line, pad + 28, yFoot + 84 + i * Math.round(noteSize * 1.28), zNote, noteSize, "left");
       });
     }
 
     /* 아래 작은 안내 */
     ctx.textAlign = "left";
     ctx.fillStyle = "rgba(15,23,42,0.55)";
-    ctx.font = "800 15px sans-serif";
-    ctx.fillText("⛳ " + course.name + "  ·  파크골프 모임 공지", pad + 28, yFoot + footerH - 16);
+    ctx.font = "800 14px sans-serif";
+    ctx.fillText("⛳ " + course.name + "  ·  파크골프 모임 공지", pad + 28, yFoot + footerH - 20);
 
     ctx.restore();
 
