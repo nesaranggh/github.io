@@ -28592,8 +28592,10 @@ var PG_GUARD_MIN = 2;          /* 항상 깔아 두는 바닥 가드 엔트리 �
 var PG_GUARD_MAX = 60;         /* 히스토리가 끝없이 길어지지 않게 */
 var PG_IN_POP = false;         /* v1.82 : popstate(뒤로가기) 처리 중인가 — 이때는 어떤 pushState 도 금지 */
 function pgHasGesture() {
-  try { if (navigator.userActivation && navigator.userActivation.isActive) return true; } catch (e) {}
-  return false;
+  try {
+    if (!navigator.userActivation) return true;   /* 옛 브라우저: 터치 리스너에서만 불리므로 허용 */
+    return !!navigator.userActivation.isActive;
+  } catch (e) { return true; }
 }
 /* 지금 히스토리 엔트리에 적힌 '앱 안에서 쓸 수 있는 뒤로가기 횟수' */
 function pgStateG() {
