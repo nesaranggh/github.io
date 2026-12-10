@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#d4af37">
 <!-- v1.85 : 🎙️ 구장 팟캐스트 서머리 — [⛳ 8 공략] 구장 카드 맨 위에 [📋 코스 전체] [🎙️ 팟캐스트] 보기 전환 탭을 붙였습니다. ① 무작위로 뽑힌 남·녀 성우 2명(pg-tts.js 남 3명 v1·v3·v4 / 여 3명 v2·v5·v8)이 그 구장을 6~8턴 대화로 1분 안에 요약하고, [🎲 성우 다시 섞기]로 언제든 새 조합을 뽑습니다 ② 대본은 그 구장의 실제 데이터(name·city·holeCount·parTotal·length·overview·verdict·charm·safety·field·top3·terrain·cautions·holeNote)와 지금 고른 바람·잔디·특수 컨디션만 조합해 만들고, 확인되지 않은 사실은 지어내지 않습니다 ③ 재생/일시정지/정지, 진행 표시(예: 2 / 7), 지금 말하는 성우 말풍선 하이라이트, 현재 턴을 읽는 동안 다음 턴 오디오를 미리 합성(pre-synth)해 턴 사이 공백을 줄입니다 ④ AI 성우 모델(약 277MB) 준비 전이거나 [📱 폰 기본 성우]를 고르면 기기 내장 음성으로 남/여 톤을 갈라 즉시 읽고, 화면에 지금 엔진(🤖 AI 성우 / 📱 폰 음성)을 표시합니다 ⑤ 뒤로가기·탭 이동·목록 다시 그리기에서 재생 중인 오디오/TTS를 즉시 멈춥니다 ⑥ 추가 MP3 0개(저장소 용량 그대로) · 기존 Supertonic 2(OpenRAIL-M)·ONNX Runtime Web(MIT) 외 새 에셋 없음 ⑦ v1.85 / sw v186 -->
+<!-- v1.86 : 🎙️ AI 캐디 팟캐스트 + ⚡ 성우 읽기 속도 — ① AI 캐디(#aiCaddyModal) 위에 [🎯 샷·상황 묻기] [🎙️ 구장 팟캐스트] 전환 탭을 넣어, AI 캐디 안에서 지금 고른 구장(없으면 첫 구장)의 남·녀 랜덤 성우 팟캐스트를 그대로 듣습니다(🎲 성우 다시 섞기 · ▶/⏸/⏹ · 0/8 진행 · 말풍선 하이라이트 · 엔진 표시, 구장을 바꾸면 대본도 갱신) ② 모드 전환이 AI_CADDY_HIST 뒤로가기 스택에 쌓여, 팟캐스트를 보다 뒤로가기를 누르면 AI 캐디가 꺼지지 않고 이전 화면으로 돌아가며 재생 중인 오디오/TTS는 즉시 멈춥니다 ③ 성우 읽기 기본 속도를 1.0×→1.2×로 올리고 0.8×·1.0×·1.2×·1.4×·1.6× 배속 칩을 AI 캐디·8 공략 성우 바·팟캐스트 세 곳에 넣어 한 곳에서 바꾸면 전 화면이 함께 바뀝니다(localStorage pg_voice_speed_v1) ④ pg-tts.js speak/synth 가 opts.speedMul 을 받아 style.speed × speedMul(0.6~1.9배)로 합성하고, 📱 폰 기본 성우는 utterance.rate = 기본 속도 × 배속(0.6~2.0)으로 읽습니다 ⑤ 추가 MP3 0개 · v1.86 / sw v187 -->
 <!-- v1.84 : 🏅 11호 명품 모범 구장 = 경북 울진 파크골프장(왕피천) — ① 왕피천 하구 둔치 A·B·C·D 각 9홀 파132 2,597m(공인 제45호·무료)를 홀별 8요소 공략·야디지·현장감으로 구축, A~D 36홀 전부 수치 공략(상투어 0건) ② 자체 제작 현장감 일러스트 5장(assets/uljin_wangpicheon, 1280×720 JPG 240KB대) ③ 유튜브 12편 oembed 확인(낙동TV A·B·C·D 코스분석, SBS Golf 장관기, 뉴스·답사) ④ 울진 맞춤 컨디션 6종(동해 해풍·왕피천 강바람·문체부장관기 핀·하절기/동절기 잔디·초행 36홀 페이스) ⑤ 참신 디테일 '문체부장관기 36홀 에너지·바람 카드' — 홀을 열면 전체 36홀 중 지금 위치·남은 홀·권장 스윙 상한이 바뀌고 컨디션 스위치에 반응 ⑥ 저장소 1GB 초과 대응 — MP3 8개를 만들지 않고 v1.83의 🤖 Supertonic 실시간 AI 성우·📱 폰 기본 성우가 36홀 전체·티샷·어프로치·퍼팅·AI 캐디를 즉시 낭독(빈 STRATEGY_AUDIO_MAP 으로 404 없음) ⑦ 검색 별칭 '울진·왕피천' ⑧ v1.84 / sw v185 -->
 <!-- v1.83 : 🤖 실시간 AI 성우(Supertone Supertonic 2 · ONNX Runtime Web) — ① [⛳ 8 공략] 성우 탭에 엔진 선택 두 개를 붙였다: [🤖 AI 성우 6명 = Supertonic 실시간 합성] · [📱 폰 기본 성우 = 기기 내장 음성, 내려받기 없이 즉시]. 고른 쪽이 모든 [🔊] 버튼 라벨과 상태줄에 그대로 보인다. ② AI 성우를 고르면 티샷·어프로치·퍼팅 개별 듣기, 조건 변경 공략, AI 캐디 답변, 코스 전체 낭독까지 지금 화면의 글을 그 자리에서 문장 단위로 합성해 읽는다(미리 녹음한 MP3 아님). ③ 성우 6명은 Supertonic 화자 프리셋과 1:1 — v1 차분한 아나운서 M1 · v2 다정한 여 코치 F1 · v3 묵직한 베테랑 M2 · v4 활기찬 필드 캐디 M3 · v5 밝은 안내 성우 F2 · v8 빠른 핵심 요약 F3. ④ 모델 262MB + 엔진 15MB는 저장소에 넣지 않고 처음 한 번만 허깅페이스 CDN에서 받아 CacheStorage 에 보관한다(진행률 바 표시, 이후 오프라인 합성). ⑤ 모델 준비 전·실패·미지원이면 폰 내장 speechSynthesis 로 자동 폴백. ⑥ 저작권 고지: Supertone Supertonic 2(OpenRAIL-M) · ONNX Runtime Web(MIT). ⑦ 뒤로가기 바닥 가드(v1.82)와 2단계 홈/종료 확인은 그대로. ⑧ v1.83 / sw v184 -->
 <!-- v1.82 : ⬅️ 안드로이드 뒤로가기 가드·성우 경로 최종 점검 — ① history.pushState 를 사용자 터치(pointerdown·click·touchend·keydown) 안에서만 부른다. popstate 콜백(handleBackPressed) 안에서는 절대 부르지 않고, 대신 터치마다 history.state.pgG 를 보고 바닥 가드 엔트리 2칸을 채워 둔다(Android Chrome 이 제스처 없는 pushState 를 건너뛰어 뒤로가기 한 번에 탭이 닫히던 버그) ② 8 공략 홀 상세의 [전체][티샷][어프로치][퍼팅] 탭 전환(stgShotPick)과 9 학교 입문·중급·고수 수준 탭(schSetLevel)도 PG_NAV_STACK 에 쌓여 단계별 뒤로가기가 된다 ③ AI 캐디를 열 때 뒤로가기 1칸을 터치 안에서 쌓고, 모달 안 뒤로가기는 pushState 없이 직전 샷 단계·답변으로 ④ 스택이 비면 미리 깔아 둔 바닥 가드 위에서 [홈 화면(1 명단)으로 이동] 확인 → 첫 화면에서는 [앱 종료] 확인이 확실히 뜬다 ⑤ 🔊 버튼마다 '🎙️ 실제 성우 MP3' 와 '📱 폰 음성' 을 라벨·안내 문구로 분명히 구분([이 홀 전체 듣기]·[이 구장 전체 듣기] = 실제 성우 MP3 / [티샷만·어프로치만·퍼팅만]·[AI 캐디 바로 듣기] = 폰 음성) ⑥ strategyAudioUrl·ypnTimingFor·stgHoleSpeak·stgPlayHoleSegment·playStrategyHoles 가 모두 strategyAudioVoiceKey 하나로 같은 MP3 성우 키를 쓰고, 고른 성우 MP3가 없는 구장은 대신 트는 성우 MP3(=남성 폴백) 타이밍을 쓴다 ⑦ v1.82 / sw v183 -->
@@ -16,7 +17,7 @@
 <!-- v1.77 : 📸 9 학교 「AI 3초 스윙 진단」을 스크린 프로버전으로 전면 교체 — ① 어두운 단색 무대를 버리고 맑은 하늘·해·구름·먼 산·나무 숲·원근 페어웨이(깎은 잔디 줄무늬)·벙커·그린, 티박스 매트와 홀컵·붉은 깃발이 있는 실사풍 타석으로 다시 그렸습니다. ② 60mm 딤플 없는 파크골프공이 임팩트 뒤 실제로 날아가며 빛나는 탄도 트레이서·착지 링·바운스·먼지·거리 표시(48m/18m/6m)를 보여 주고, 드라이버는 힘찬 포물선+런, 어프로치는 부드러운 로브+스톱, 퍼팅은 잔디 위 매끈한 직선 롤링으로 샘플마다 다르게 날아갑니다. ③ 스틱맨을 폐기하고 모자(바이저)·얼굴·카라티·베스트·장갑 낀 손·바지·골프화에 그라데이션 음영과 지면 그림자를 갖춘 입체 스포츠 마네킹 골퍼로 다시 그렸고, 클럽도 원목 말렛 헤드+수직 카본 페이스+바닥 황동 솔+무광 카본 샤프트가 스윙 각도에 맞춰 회전합니다. ④ 반투명 에메랄드·골드 스윙 플레인 밴드와 선명한 클럽 헤드 잔상 라인(스윙 궤적선), 어드레스 50:50 → 백스윙 35:65 → 임팩트 70:30 → 피니시 85:15로 실시간 움직이는 체중이동 발판 게이지(모션플레이트)를 넣었습니다. ⑤ 상단에 반투명 다크글래스 키오스크 HUD(템포 2.8:1 · 진자 안정도 94% · 페이스 각 · 예상 비거리)를 띄우고, ▶재생·0.5배속·4단계 점프에 🐌 0.25배속 초슬로우 버튼을 더했습니다. ⑥ 내 영상·사진을 올렸을 때 척추각·어깨 수평선·스윙 아크 기준선을 겹쳐 보는 ‘📐 나스모 기준선’ 토글(기본 ON)을 넣었고, 교실 TV 수업 모드 6단계(swgBigCanvas)도 같은 렌더러를 써서 TV에서 0.25배속까지 됩니다. 기존 촬영·샘플·나란히/겹쳐·교정 포인트 음성·1·4주차 기록·저장 데이터·주소는 그대로이고, 공용 SW 캐시 v178·아이콘/manifest 쿼리 ?v=178로 올렸습니다. -->
 <!-- v1.76 : 🗑️ 5 공지 '인물 감사 엽서형'에서 초록 지도자 테마를 완전히 걷어냈습니다 — 캐릭터 선택 버튼과 기본값, 이미지를 모두 지우고 남 임원진(네이비 점퍼)·여 임원진(핑크 점퍼) 2종만 남겼습니다. 예전에 초록을 골라 저장해 둔 설정은 앱을 열 때 자동으로 남 임원진으로 바뀌고, 3 조편성의 [💌 감사 카드 만들기]에서도 두 종만 씁니다. 프리셋 이름은 '마무리 감사(2종)', 안내 문구도 2종 기준으로 다듬었습니다. 함께 🌅 집결 안내 일러스트형 모양을 새로 넣었습니다 — 회원님들께 인사하는 일러스트(notices/gathering_illust.webp, 1000px WebP) 위에 날짜는 가운데 달력, 시간·장소는 큰 배너, 내용은 오른쪽 점선 말풍선, 인사·서명은 아래 띠에 얹고, [원본 이미지 그대로 저장]도 됩니다. 🌅 아침 리마인드 프리셋과 3 조편성 [🌅 집결 안내 카드]가 이 모양으로 바로 이어집니다. 기능·저장 데이터·주소는 그대로, 공용 SW 캐시 v177. -->
 <!-- v1.75 : 📢 범용·비밀병기 공지 탭 대폭 강화 — ① 5 공지 프리셋 4종→14종(규칙·경기 / 날씨·안전 / 모임·행사 / 회원·운영 4묶음: 로컬룰·에티켓10가지·협회대회요강·우천휴장·폭염한파·아침리마인드·회식·월례회·번개라운딩·홀인원축하·정기총회·신입환영·회비결산·마무리감사)을 누르면 제목·본문·날짜·장소·시간·회비와 어울리는 모양까지 한 번에 세팅 ② 공지 모양 3종→8종 — 🦸 에티켓 10컷형(원본 인포그래픽 10컷 그대로 + 아래 날짜·모임명·서명 띠) · 💌 인물 감사 엽서형(네이비 남 임원진/핑크 여 임원진 2종, 오른쪽 메모지에 제목·본문, 아래 종이 쪽지에 인사말, 나무 팻말에 서명, '원본 이미지 그대로' 토글) · 📰 스포츠 신문 특보형(제호·속보 배지·헤드라인·리드·정보표·2단 기사) · 🎫 D-Day 티켓형(날짜로 D-Day 자동 계산, 절취선 스텁·체크리스트·바코드) · 🚨 긴급 기상·결산 영수증형(지그재그 영수증·품목/금액·합계) ③ 3 조편성 공지 — 공지란 위 원클릭 칩 6종(📍집결·주차 📜로컬룰 ☔우천·안전 🍻식사·뒷풀이 💌마무리감사 ✅핵심에티켓), [🎨 에티켓 10가지 저장]·[💌 감사 카드 만들기] 빠른 연결, 대진표 PNG 하단을 구분선·📢 공지사항 뱃지·넉넉한 여백의 카드형 푸터로 개편(글자별 글꼴·색·공지 바탕색 유지), 카톡 복사에 공지사항+핵심 에티켓 한 줄 추가 ④ 새 이미지 4장을 notices/ 에 1000px WebP(약 220KB)로 최적화해 저장소 용량 절약. 공용 SW 캐시 v176. -->
-<title>파크골프 경기위원장 · 조편성·공지·코스공략·3D드론뷰·AI학교·3D입체스윙스튜디오·교실TV수업모드·4주전후기록·기관보고서·기록원스코어카드·전국예약허브·XR파크룸수업OS·파크핏4주성과리포트·구장팟캐스트서머리 v1.85</title>
+<title>파크골프 경기위원장 · 조편성·공지·코스공략·3D드론뷰·AI학교·3D입체스윙스튜디오·교실TV수업모드·4주전후기록·기관보고서·기록원스코어카드·전국예약허브·XR파크룸수업OS·파크핏4주성과리포트·구장팟캐스트서머리·AI캐디팟캐스트·성우배속 v1.86</title>
 <!-- v1.74 : 🎨 비밀병기 앱 아이콘 교체(사용자 선택 2번 · 새 원본 pro_pg5_02) — 금빛 이중 원 안에 원목 파크골프 헤드와 에메랄드 공, 좌우 월계관을 담은 '마스터스 메달리언 v2'로 홈 화면 아이콘을 바꿨습니다. 180·192·512 풀블리드(여백 0%) + maskable 192·512(피사체 79%·원형 마스크 안에 월계 인장·그립 끝·하단 헤드가 들어오게, 바깥은 아이보리 톤) + 앱 안 헤더 로고(icon-pro-header.png)까지 모두 새 그림으로 교체했고, 캐시가 남지 않도록 아이콘·manifest 쿼리를 ?v=175, 공용 SW 캐시를 v175로 올렸습니다. 핀치 줌(v1.73에서 해제)은 그대로 두었고, 앱 이름·주소·기능·JS·저장 데이터는 그대로입니다. -->
 <!-- v1.73 : 📊 파크핏(ParkFit) 4주 성과 리포트 — 9 학교 탭, 🏛️ XR·스크린 파크룸 수업 OS 카드 아래. ① 수강생 이름·반 구분(시니어 기본반·인지케어 집중반·3세대 짝꿍반) ② 1주차(사전)와 4주차(사후)의 4대 지표(하체 균형 안정성·보행·스윙 리듬·인지·규칙 반응·스윙 자세 정확도, 0~100점)를 큰 −·＋ 버튼과 슬라이더로 입력(초기값 62/58/65/60 → 81/79/84/82, '초기값은 예시 수치' 안내) ③ 1주차 연한 회색 vs 4주차 에메랄드 그린 가로 비교 바·변화량(+19점)과 종합 평균·향상률(+33%) 배지 실시간 자동 계산 ④ 🖼️ 성과 리포트 이미지 저장(Canvas 1080×1440 PNG, 한국어 폰트) · 📋 기관 보고용 요약 복사(토스트). 저장 키는 parkgolf_parkfit_v173 하나만 새로 쓰고, 범용·심판·기록원·예약 허브·로고·회전 설정은 건드리지 않았습니다. 공용 SW 캐시는 v174, 아이콘·manifest 쿼리는 ?v=173으로 올렸습니다. 함께, 어르신·강사가 두 손가락으로 화면을 확대·축소(핀치 줌)할 수 있게 viewport의 maximum-scale=1.0·user-scalable=no 제한을 풀어 width=device-width, initial-scale=1.0, viewport-fit=cover로 바꿨습니다(서명판 .rec-sign의 touch-action:none은 그리기용으로만 남김). -->
 <!-- v1.72 : 🎨 앱 아이콘 교체(사용자 선택 1번) — 골드 월계관 인장에 원목 파크골프체와 에메랄드 공을 담은 '마스터스 메달리언'으로 홈 화면 아이콘을 바꿨습니다. 180·192·512 풀블리드(여백 0%)에 더해 maskable 192·512는 피사체를 79%로 줄여 원형 마스크에서도 월계 인장·그립 끝·하단 헤드가 잘리지 않게 하고 바깥은 아이보리 바탕색으로 자연스럽게 이어 붙었습니다. 앱 안 헤더 로고도 새 그림(icon-pro-header.png)으로 교체했고, 캐시가 남지 않도록 아이콘·manifest 쿼리를 ?v=172, 공용 SW 캐시를 v173으로 올렸습니다. 앱 이름·주소·기능·JS·저장 데이터는 그대로입니다. -->
@@ -3499,6 +3500,29 @@
   .s3d-head p{ display:none; }
 }
 
+/* ===== v1.86 : ⚡ 성우 읽기 속도 + AI 캐디 안 구장 팟캐스트 ===== */
+.pg-speed{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:8px 0 6px;padding:7px 9px;border-radius:12px;background:linear-gradient(135deg,#ecfdf5,#f0fdf4);border:1px solid #a7f3d0;}
+.pg-speed-t{font-size:12px;font-weight:900;color:#166534;letter-spacing:-.3px;white-space:nowrap;}
+.pg-speed-btns{display:flex;gap:4px;flex-wrap:wrap;}
+.pg-speed-btn{min-height:33px;padding:0 9px;border:1.5px solid #bbf7d0;border-radius:9px;background:#fff;color:#14532d;font-family:inherit;font-size:12.5px;font-weight:900;letter-spacing:-.3px;cursor:pointer;}
+.pg-speed-btn.on{background:linear-gradient(135deg,#176036,#0a2e18);border-color:#0a2e18;color:#fffdf3;box-shadow:0 2px 8px rgba(15,71,37,.3);}
+.pg-speed-note{margin-left:auto;font-size:11px;font-weight:800;color:#166534;white-space:nowrap;}
+.ai-modes{display:flex;gap:5px;flex:0 0 auto;padding:8px 12px 9px;background:linear-gradient(135deg,#0b3a1f,#14532d);border-bottom:2px solid #d4af37;}
+.ai-mode{flex:1;min-height:40px;border:0;border-radius:11px;background:rgba(255,255,255,.13);color:#e9f7ee;font-family:inherit;font-size:13px;font-weight:900;letter-spacing:-.3px;cursor:pointer;}
+.ai-mode.on{background:linear-gradient(135deg,#fffdf3,#fde68a);color:#0a2e18;box-shadow:0 2px 9px rgba(0,0,0,.26);}
+.ai-pod-pane{display:block;padding-top:10px;}
+.ai-pod-course{display:flex;align-items:center;gap:8px;margin:0 0 9px;}
+.ai-pod-course-t{font-size:12.5px;font-weight:900;color:#14532d;white-space:nowrap;}
+.ai-pod-course select{flex:1;min-height:40px;padding:0 9px;border:1.5px solid #86efac;border-radius:10px;background:#fff;color:#0f172a;font-family:inherit;font-size:13.5px;font-weight:800;}
+@media (max-height:520px) and (orientation:landscape){
+  .pg-speed{margin:6px 0 5px;padding:6px 8px;}
+  .pg-speed-btn{min-height:30px;font-size:12px;}
+  .ai-modes{padding:6px 10px 7px;}
+  .ai-mode{min-height:36px;font-size:12.5px;}
+  .ai-pod-course{margin-bottom:6px;}
+  .ai-pod-course select{min-height:36px;}
+}
+
 /* ===== v1.85 : 🎙️ 구장 팟캐스트 서머리 ===== */
 .pg-pod-switch{display:flex;gap:5px;margin:9px 0 10px;padding:4px;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:13px;}
 .pg-pod-tab{flex:1;min-height:40px;border:0;border-radius:10px;background:transparent;color:#475569;font-size:13.5px;font-weight:800;letter-spacing:-.3px;cursor:pointer;}
@@ -3537,6 +3561,12 @@
 @media (max-height:520px) and (orientation:landscape){
   .pg-pod-list{max-height:190px;}
   .pg-pod-lead{display:none;}
+  .pg-pod-cast{margin-bottom:6px;}
+  .pg-pod-face{padding:5px 4px;}
+  .pg-pod-face .pg-pod-av{font-size:17px;}
+  .pg-pod-shuffle{min-height:36px;margin-bottom:6px;}
+  .pg-pod-ctrl{margin-bottom:6px;}
+  .pg-pod-play,.pg-pod-stop{min-height:42px;}
 }
 </style>
 </head>
@@ -3569,7 +3599,7 @@
   <div class="header-top">
     <img class="brand-logo" src="icons/icon-pro-header.png?v=182" alt="파크골프 AI 프로 — 골드 월계관 마스터스 메달리언" width="40" height="40" decoding="async">
     <div class="title" id="headerTitle">파크골프 경기위원장 조편성</div>
-    <span class="badge-ver">v1.85</span>
+    <span class="badge-ver">v1.86</span>
   </div>
   <div class="sub-status" id="headerStatus">참석 0명 · 선택 홀 0개 · 직전 이력 없음</div>
 </div>
@@ -4249,6 +4279,7 @@
           <button class="stg-ebtn" id="pgEngDev" onclick="pgSetEngine('device')">📱 폰 기본 성우<em>기기 내장 음성 · 즉시 재생</em></button>
         </div>
         <div class="pg-ai-status" id="pgAiStatus">🤖 AI 성우 대기 — 성우를 고르거나 [🔊]를 누르면 첫 1회만 준비합니다.</div>
+        <div class="pg-speed-host" id="stgSpeedHost"></div>
         <p class="stg-voice-note" id="stgVoiceNote">지금 성우: 🎙️ 차분한 아나운서 · 음성 듣기·MP3에 적용됩니다.</p>
         <p class="pg-license">음성 합성: Supertone Supertonic 2 (OpenRAIL-M) · ONNX Runtime Web (MIT) — 모델은 최초 1회만 내려받아 기기에 보관하고, 그 뒤에는 인터넷 없이도 읽습니다.</p>
         <p class="ypn-synchint">🎙️ <b>낭독 싱크 레이어 v1.41</b> — <b>1호 양평누리</b>·<b>2호 포천 한여울</b>·<b>3호 의성 비안</b>·<b>4호 하양 물빛</b>·<b>5호 예천 한천</b>·<b>6호 화천 산천어</b>·<b>7호 구미 동락</b>·<b>8호 양산 황산</b>·<b>9호 영천 웨스트우드</b>·<b>10호 성주 피닉스</b>·<b>11호 울진 왕피천</b> 어느 구장이든 [🔊 1~마지막 홀 전체 듣기]를 누르면, 지금 읽는 홀의 야디지와 1줄 공략이 화면에 자동으로 떠오르고 홀이 바뀌면 저절로 갈아 끼워집니다. 이전·다음 홀, 홀 번호 칩, [🎙️ 이 홀만 듣기]가 모두 그 홀 시작 지점으로 이동합니다. 야디지의 강 표시도 구장별로 갈라 양평누리는 안양천, 포천 한여울은 한탄강(구라이골 C·D), 의성 비안은 위천, 하양 물빛은 금호강, 예천 한천은 한천, 화천 산천어는 북한강, 구미 동락·양산 황산은 낙동강, 울진 왕피천은 왕피천 하구로 그립니다. <b>[🏞️ 현장감]</b> 탭을 누르면 같은 자리에서 그 구장의 강·산세·시설을 그린 자체 제작 일러스트로 바뀌고 (예천 한천 둔치 소나무 숲·산책로, 화천 400년 사랑나무·메타세콰이어 길, 구미 동락 금오산·소나무 숲·자전거길, 양산 황산 메타세콰이어 길, 영천 웨스트우드 천연잔디 그린·B코스 지그재그 경사, 성주 피닉스 인공 연못·물레방아·야산 도그레그·모래벙커, 울진 왕피천 하구·동해·해송 숲), <b>[🎬 영상]</b>은 그 코스의 실제 라운딩 영상을 바로 엽니다.</p><p class="ypn-vnote" style="margin-top:6px;">※ 2026-11-28 일부 다국어 성우 서버가 응답하지 않아, 묵직한 베테랑·활기찬 캐디·부드러운 해설·듬직한 원로·빠른 요약은 한국어 성우(인준·선희)를 높낮이와 속도로 확실히 달리해 만들었습니다. 차분한 아나운서·다정한 여 코치·밝은 안내 성우는 원래 음성 그대로입니다.</p>
@@ -4274,7 +4305,7 @@
     <div class="card sch-head">
       <div class="card-title">
         <span>🎓 파크골프 AI 학교</span>
-        <span class="sch-ver">v1.85</span>
+        <span class="sch-ver">v1.86</span>
       </div>
       <p class="sch-lead">예습 → 실전 → 성적표 처방까지 한 줄로 이어집니다. 라운드 전 3분만 투자하세요.</p>
       <div class="sch-flow">
@@ -4898,7 +4929,13 @@
       </div>
       <button class="ai-close" onclick="closeAiCaddy()" aria-label="AI 캐디 닫기">✕</button>
     </div>
-    <div class="ai-scroll">
+    <!-- v1.86 : 🎯 샷·상황 묻기 ↔ 🎙️ 구장 팟캐스트 -->
+    <div class="ai-modes" id="aiCaddyModes" role="tablist" aria-label="AI 캐디 화면 전환">
+      <button class="ai-mode on" data-aimode="shot" role="tab" aria-selected="true" aria-pressed="true" onclick="aiCaddyMode('shot')">🎯 샷·상황 묻기</button>
+      <button class="ai-mode" data-aimode="pod" role="tab" aria-selected="false" aria-pressed="false" onclick="aiCaddyMode('pod')">🎙️ 구장 팟캐스트</button>
+    </div>
+    <div class="ai-scroll" id="aiShotPane">
+      <div class="pg-speed-host" id="aiSpeedHost"></div>
       <p class="ai-sub">말로 물어보세요. <b>28개 구장 729홀 홀별 공략 · 내 볼 위치 다음 샷 · 우리 구장 로컬룰 · 협회 규칙 · 용어 · 실전 코칭</b>을 앱 안에서 바로 찾아 <b>음성으로 읽어</b> 드립니다. “이순신 B5번 홀인데 티샷이 오른쪽 러프에 빠졌어요. 다음 샷 어떻게 칠까요?”처럼 물어보시면 그 홀 제원에 맞춰 답합니다.</p>
       <button class="ai-mic" id="aiMicBtn" onclick="startAiCaddyListening()">
         <span class="ai-mic-ico">🎙️</span>
@@ -4957,6 +4994,14 @@
       <div class="ai-chips" id="aiCaddyChips"></div>
       <div class="ai-answer" id="aiCaddyAnswer" aria-live="polite"></div>
       <p class="ai-foot">※ 앱 안의 자료로 답합니다. 대회에서는 그날 대회 요강과 로컬룰이 먼저입니다.<br>음성이 안 들리면 [🔊 다시 듣기]를 누르거나, 폰의 한국어 음성(TTS) 설정을 확인해 주세요.</p>
+    </div>
+    <!-- v1.86 : AI 캐디 안에서 바로 듣는 🎙️ 구장 팟캐스트 (지금 고른 구장 · 없으면 첫 구장) -->
+    <div class="ai-scroll ai-pod-pane" id="aiPodPane" style="display:none;">
+      <div class="ai-pod-course">
+        <span class="ai-pod-course-t">⛳ 구장</span>
+        <select id="aiPodCourse" onchange="aiCaddyPodCourseChange(this.value)" aria-label="팟캐스트 구장 선택"></select>
+      </div>
+      <div id="aiPodHost"></div>
     </div>
   </div>
 </div>
@@ -5070,7 +5115,7 @@
 </div>
 
 <!-- v1.83 : 🤖 실시간 AI 성우 엔진 (Supertone Supertonic 2 + ONNX Runtime Web) — 메인 스크립트보다 먼저 읽습니다 -->
-<script src="pg-tts.js?v=185"></script>
+<script src="pg-tts.js?v=186"></script>
 <script>
 const STORAGE_KEY = "parkgolf_draw_v1_state";
 const COURSES = ["A", "B", "C", "D"];
@@ -13781,6 +13826,68 @@ try {
 const STRATEGY_CORE_VOICES = ["v1", "v2"];
 let strategyVoice = "v1";
 
+/* ================= v1.86 : ⚡ 성우 읽기 속도(배속) =================
+   ① 기본 1.2배 — 지금까지 1.0배가 "너무 느리다"는 말에 맞춰 처음부터 20% 빠르게 읽습니다.
+   ② 0.8× · 1.0× · 1.2× · 1.4× · 1.6× 다섯 단계. 고르면 localStorage(pg_voice_speed_v1)에
+      남겨 다음에 앱을 열어도 그 속도로 읽습니다.
+   ③ 칩은 AI 캐디 성우 영역 · 8 공략 성우 바 · 팟캐스트 플레이어 세 곳에 있고,
+      한 곳에서 바꾸면 세 화면이 즉시 함께 바뀝니다.
+   ④ 🤖 AI 성우에는 PG_TTS.speak/synth 의 speedMul 로, 📱 폰 기본 성우에는
+      utterance.rate = 성우 기본 속도 × 배속(0.6~2.0)으로 전달합니다. */
+const PG_VOICE_SPEED_KEY = "pg_voice_speed_v1";
+const PG_VOICE_SPEED_STEPS = [0.8, 1.0, 1.2, 1.4, 1.6];
+const PG_VOICE_SPEED_DEFAULT = 1.2;
+let pgVoiceSpeedMul = PG_VOICE_SPEED_DEFAULT;
+try {
+  const __sp = parseFloat(localStorage.getItem(PG_VOICE_SPEED_KEY));
+  if (PG_VOICE_SPEED_STEPS.indexOf(Math.round(__sp * 10) / 10) >= 0) pgVoiceSpeedMul = Math.round(__sp * 10) / 10;
+} catch (e) {}
+function pgSpeedLabel(m) { return (Math.round((Number(m) || 0) * 10) / 10).toFixed(1) + "×"; }
+function pgSpeedChipsHtml(where) {
+  return '<div class="pg-speed" data-pgspeed-where="' + where + '">' +
+    '<span class="pg-speed-t">⚡ 읽기 속도</span>' +
+    '<div class="pg-speed-btns">' + PG_VOICE_SPEED_STEPS.map(function (m) {
+      const on = Math.abs(m - pgVoiceSpeedMul) < 0.001;
+      return '<button class="pg-speed-btn' + (on ? " on" : "") + '" data-pgspeed="' + m + '" onclick="setPgVoiceSpeed(' + m + ')" aria-pressed="' + (on ? "true" : "false") + '">' + pgSpeedLabel(m) + "</button>";
+    }).join("") + "</div>" +
+    '<span class="pg-speed-note" data-pgspeed-note>지금 ' + pgSpeedLabel(pgVoiceSpeedMul) + "</span>" +
+    "</div>";
+}
+function pgSpeedMount() {
+  [["aiSpeedHost", "ai"], ["stgSpeedHost", "stg"]].forEach(function (h) {
+    const el = document.getElementById(h[0]);
+    if (el && !el.dataset.mounted) { el.innerHTML = pgSpeedChipsHtml(h[1]); el.dataset.mounted = "1"; }
+  });
+  pgSpeedPaint();
+}
+function pgSpeedPaint() {
+  document.querySelectorAll("[data-pgspeed]").forEach(function (b) {
+    const m = Math.round(parseFloat(b.getAttribute("data-pgspeed")) * 10) / 10;
+    const on = Math.abs(m - pgVoiceSpeedMul) < 0.001;
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  document.querySelectorAll("[data-pgspeed-note]").forEach(function (n) {
+    n.textContent = "지금 " + pgSpeedLabel(pgVoiceSpeedMul);
+  });
+}
+function setPgVoiceSpeed(mul) {
+  const m = Math.round((Number(mul) || 0) * 10) / 10;
+  if (!isFinite(m) || PG_VOICE_SPEED_STEPS.indexOf(m) < 0) return;
+  pgVoiceSpeedMul = m;
+  try { localStorage.setItem(PG_VOICE_SPEED_KEY, String(m)); } catch (e) {}
+  /* 미리 합성해 둔 팟캐스트 조각은 옛 속도라 버린다 — 다음 턴부터 새 속도로 읽는다 */
+  try { PG_POD.pcm = {}; PG_POD.jobs = {}; PG_POD.chain = Promise.resolve(); } catch (e) {}
+  pgSpeedPaint();
+  try { pgPodState(); } catch (e) {}
+  showToast("⚡ 읽기 속도를 " + pgSpeedLabel(m) + "로 바꿨습니다 — 다음 발화부터 바로 적용됩니다.");
+}
+/* 📱 폰 기본 성우 — 성우 기본 속도 × 배속 (0.6~2.0) */
+function pgPhoneRate(base) {
+  const r = (Number(base) || 1) * pgVoiceSpeedMul;
+  return Math.max(0.6, Math.min(2.0, Math.round(r * 100) / 100));
+}
+
 function strategyVoiceObj(k) {
   const a = STRATEGY_VOICES.filter(function (v) { return v.k === k; });
   return a.length ? a[0] : STRATEGY_VOICES[0];
@@ -13848,6 +13955,7 @@ function strategyVoicePaint() {
   }
   /* v1.83 : 엔진 선택·준비 상태를 성우 안내줄과 상태줄에 함께 적는다 */
   try { if (typeof pgVoiceUi === "function") pgVoiceUi(); } catch (e) {}
+  try { if (typeof pgSpeedPaint === "function") pgSpeedPaint(); } catch (e) {}
   const note = document.getElementById("stgVoiceNote");
   const toneNote = aiCaddyToneNote();
   if (note) note.textContent = "지금 성우: " + strategyVoiceName() + " · 음성 듣기·MP3에 적용됩니다. 1~8호 명품 모범 구장(양평누리·포천 한여울·의성 비안·하양 물빛·예천 한천·화천 산천어·구미 동락·양산 황산)은 6성우 모두(v1·v2·v3·v4·v5·v8), 9호 영천 웨스트우드·10호 성주 피닉스는 남 InJoon(v1)·여 SunHi(v2) 2성우가 홀별 낭독 MP3가 있습니다. 11호 울진 왕피천은 녹음 MP3 없이 🤖 AI 성우 6명·📱 폰 기본 성우가 36홀 전체를 그 자리에서 읽습니다. 재생하면 지금 읽는 홀의 야디지와 현장감 그림이 화면에 함께 뜹니다." + (toneNote ? " · ⚠️ " + toneNote : "");
@@ -13951,6 +14059,7 @@ function pgTryAiSpeak(text, opts) {
     if (!pgEngineIsAI()) return false;
     const ok = PG_TTS.trySpeak(text, {
       voiceKey: strategyVoice,
+      speedMul: pgVoiceSpeedMul,          /* v1.86 : ⚡ 배속 */
       onstart: function () { try { if (opts.onstart) opts.onstart(); } catch (e) {} pgVoiceUi(); },
       onend: function () { try { if (opts.onend) opts.onend(); } catch (e) {} pgVoiceUi(); },
       onfallback: function (err) {
@@ -27161,7 +27270,7 @@ function stgWalkTts(c, gen) {
   try {
     window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(strategyWalkText(c));
-    u.lang = "ko-KR"; u.rate = aiVoiceRate(); u.pitch = aiVoicePitch(); u.volume = 1;
+    u.lang = "ko-KR"; u.rate = pgPhoneRate(aiVoiceRate()); u.pitch = aiVoicePitch(); u.volume = 1;
     const v = aiCaddyPickVoice();
     if (v) u.voice = v;
     u.onend = function () { if (gen === STG_HOLE.gen) stopStrategyHoles(false); };
@@ -27618,14 +27727,16 @@ function pgPodSwitchHtml(c) {
     "</div>";
 }
 function pgPodEngineLabel() {
-  if (PG_POD.playing && PG_POD.mode === "phone") return "📱 폰 음성";
-  try {
-    if (window.PG_TTS && PG_TTS.engine && PG_TTS.engine() === "ai") {
-      if (PG_TTS.ready()) return "🤖 AI 성우 · " + PG_TTS.presetName();
-      return "📱 폰 음성 (AI 준비 전)";
-    }
-  } catch (e) {}
-  return "📱 폰 음성";
+  let lab = "📱 폰 음성";
+  if (!(PG_POD.playing && PG_POD.mode === "phone")) {
+    try {
+      if (window.PG_TTS && PG_TTS.engine && PG_TTS.engine() === "ai") {
+        lab = PG_TTS.ready() ? ("🤖 AI 성우 · " + PG_TTS.presetName()) : "📱 폰 음성 (AI 준비 전)";
+      }
+    } catch (e) {}
+  }
+  /* v1.86 : 지금 배속을 엔진 표시에 함께 적어 준다 */
+  return lab + " · ⚡ " + pgSpeedLabel(pgVoiceSpeedMul);
 }
 function pgPodEngineNote() {
   if (PG_POD.playing && PG_POD.mode === "phone") return "📱 지금은 폰 기본 성우로 읽습니다 — 목소리가 끊기지 않게 이어서 읽고, 남/여는 음높이와 속도로 구분합니다.";
@@ -27650,6 +27761,7 @@ function pgPodHtml(c) {
   return '<div class="pg-pod" id="pgPod-' + c.slug + '">' +
     '<div class="pg-pod-hd"><span class="pg-pod-t">🎙️ 구장 팟캐스트 서머리</span>' +
       '<span class="pg-pod-eng" id="pgPodEng-' + c.slug + '">' + pgPodEngineLabel() + "</span></div>" +
+    pgSpeedChipsHtml("pod") +
     '<p class="pg-pod-lead">무작위로 뽑힌 <b>남·녀 성우 2명</b>이 이 구장의 실제 자료만으로 <b>' + turns.length + '턴</b>, 1분 남짓에 정리합니다. 지금 고른 바람·잔디 컨디션도 대본에 반영됩니다.</p>' +
     '<div class="pg-pod-cast">' +
       '<div class="pg-pod-face m"><span class="pg-pod-av">' + m.emo + "</span><b>" + factEsc(m.n) + "</b><em>남 · " + factEsc(String(m.d || "").split(" ")[0]) + "</em></div>" +
@@ -27698,6 +27810,13 @@ function pgPodPaint(slug) {
   }
   if (on) pgPodState();
 }
+/* v1.86 : AI 캐디 안에 같은 구장 팟캐스트가 떠 있으면 그 화면도 함께 새로 그린다 */
+function pgPodSyncCaddy(slug) {
+  try {
+    if (typeof AI_CADDY_MODE === "undefined" || AI_CADDY_MODE !== "pod") return;
+    if (typeof aiCaddyPodSlug === "function" && aiCaddyPodSlug() === slug) aiCaddyPodRender();
+  } catch (e) {}
+}
 function pgPodShuffle(slug) {
   const c = strategyBySlug(slug);
   if (!c) return;
@@ -27709,25 +27828,28 @@ function pgPodShuffle(slug) {
   delete PG_POD.turns[slug];
   delete PG_POD.sig[slug];
   pgPodPaint(slug);
+  pgPodSyncCaddy(slug);
   showToast("🎲 성우를 새로 섞었습니다 — " + pgPodV(nm).n + " · " + pgPodV(nf).n);
+}
+/* v1.86 : 같은 구장 팟캐스트가 8 공략 탭과 AI 캐디 안에 동시에 떠 있을 수 있어
+   id 가 겹친다 — 화면 갱신은 id 가 같은 '모든' 요소에 함께 적용한다(한 곳에서 눌러도 둘 다 따라온다). */
+function pgPodEls(id) {
+  try { return document.querySelectorAll('[id="' + id + '"]'); } catch (e) { return []; }
 }
 function pgPodState() {
   const slug = PG_POD.slug;
   if (!slug) return;
   const turns = PG_POD.turns[slug] || [];
-  const play = document.getElementById("pgPodPlay-" + slug);
-  const prog = document.getElementById("pgPodProg-" + slug);
-  const eng = document.getElementById("pgPodEng-" + slug);
-  const note = document.getElementById("pgPodNote-" + slug);
-  const list = document.getElementById("pgPodList-" + slug);
-  if (play) {
-    if (PG_POD.playing && PG_POD.synthing && !PG_POD.paused) play.textContent = "⏳ 합성 중…";
-    else play.textContent = !PG_POD.playing && PG_POD.idx >= turns.length && turns.length ? "↻ 처음부터" : (PG_POD.playing && !PG_POD.paused ? "⏸ 일시정지" : "▶ 재생");
-  }
-  if (prog) prog.textContent = (turns.length ? Math.min(PG_POD.idx + (PG_POD.playing ? 1 : 0), turns.length) : 0) + " / " + turns.length;
-  if (eng) eng.textContent = pgPodEngineLabel();
-  if (note) note.textContent = pgPodEngineNote();
-  if (list) {
+  let playTxt = "▶ 재생";
+  if (PG_POD.playing && PG_POD.synthing && !PG_POD.paused) playTxt = "⏳ 합성 중…";
+  else if (!PG_POD.playing && PG_POD.idx >= turns.length && turns.length) playTxt = "↻ 처음부터";
+  else if (PG_POD.playing && !PG_POD.paused) playTxt = "⏸ 일시정지";
+  pgPodEls("pgPodPlay-" + slug).forEach(function (b) { b.textContent = playTxt; });
+  const progTxt = (turns.length ? Math.min(PG_POD.idx + (PG_POD.playing ? 1 : 0), turns.length) : 0) + " / " + turns.length;
+  pgPodEls("pgPodProg-" + slug).forEach(function (n) { n.textContent = progTxt; });
+  pgPodEls("pgPodEng-" + slug).forEach(function (n) { n.textContent = pgPodEngineLabel(); });
+  pgPodEls("pgPodNote-" + slug).forEach(function (n) { n.textContent = pgPodEngineNote(); });
+  pgPodEls("pgPodList-" + slug).forEach(function (list) {
     const rows = list.querySelectorAll(".pg-pod-turn");
     for (let i = 0; i < rows.length; i++) {
       const on = PG_POD.playing && i === PG_POD.idx;
@@ -27737,13 +27859,12 @@ function pgPodState() {
         try { list.scrollTop = Math.max(0, rows[i].offsetTop - 6); } catch (e) {}
       }
     }
-  }
+  });
 }
 function pgPodStateAll() {
   Object.keys(PG_POD.view).forEach(function (slug) {
     if (PG_POD.view[slug] !== "pod") return;
-    const eng = document.getElementById("pgPodEng-" + slug);
-    if (eng) eng.textContent = pgPodEngineLabel();
+    pgPodEls("pgPodEng-" + slug).forEach(function (n) { n.textContent = pgPodEngineLabel(); });
   });
   if (PG_POD.playing) pgPodState();
 }
@@ -27801,7 +27922,7 @@ function pgPodSynthTurn(turn) {
   let chain = Promise.resolve();
   sents.forEach(function (s) {
     chain = chain.then(function () {
-      return PG_TTS.synthBase64(s, turn.key).then(function (r) {
+      return PG_TTS.synthBase64(s, turn.key, { speedMul: pgVoiceSpeedMul }).then(function (r) {
         if (!r || !r.b64) return;
         rate = r.rate || rate;
         const f = pgPodB64ToFloat(r.b64);
@@ -27818,7 +27939,7 @@ function pgPodSynthTurn(turn) {
   return chain.then(function () { return all ? { pcm: all, rate: rate } : null; });
 }
 function pgPodTurnPcm(gen, i, turn) {
-  const k = turn.key + "#" + i;
+  const k = turn.key + "#" + i + "@" + pgVoiceSpeedMul;   /* v1.86 : 속도가 바뀌면 옛 합성 조각을 쓰지 않는다 */
   if (PG_POD.pcm[k]) return Promise.resolve(PG_POD.pcm[k]);
   if (PG_POD.jobs[k]) return PG_POD.jobs[k];
   const job = (PG_POD.chain || Promise.resolve()).then(function () {
@@ -27886,7 +28007,7 @@ function pgPodSayPhone(gen, i, turn) {
       const u = new SpeechSynthesisUtterance(pgPodSpeakText(turn.text));
       u.lang = "ko-KR";
       const prof = pgPodV(turn.key);
-      u.rate = prof.rate || 1;
+      u.rate = pgPhoneRate(prof.rate || 1);
       u.pitch = prof.pitch || 1;
       u.volume = 1;
       const v = pgPodPickDeviceVoice(turn.who);
@@ -28016,6 +28137,7 @@ function pgPodConditionsChanged(slug) {
   if (PG_POD.view[slug] !== "pod") return;
   pgPodStop(true);
   pgPodPaint(slug);
+  pgPodSyncCaddy(slug);
 }
 
 
@@ -28378,7 +28500,7 @@ function speakAiCaddyPhone(speakText) {
       if (!window.speechSynthesis || !aiCaddyTtsSupported()) return;
       const u = new SpeechSynthesisUtterance(speakText);
       u.lang = "ko-KR";
-      u.rate = aiVoiceRate();
+      u.rate = pgPhoneRate(aiVoiceRate());
       u.pitch = aiVoicePitch();
       u.volume = 1;
       aiCaddyVoiceObj = aiCaddyPickVoice() || aiCaddyVoiceObj;
@@ -28736,17 +28858,21 @@ function aiCaddySnapNow() {
     q: qEl ? qEl.textContent : "",
     answerHtml: box ? box.innerHTML : "",
     lastAnswer: (aiCaddyLastAnswer || []).slice(),
-    scrollTop: scr ? scr.scrollTop : 0
+    scrollTop: scr ? scr.scrollTop : 0,
+    /* v1.86 : 지금 화면이 샷인지 팟캐스트인지, 팟캐스트면 어느 구장인지도 함께 기억한다 */
+    mode: (typeof AI_CADDY_MODE === "string") ? AI_CADDY_MODE : "shot",
+    pod: (typeof AI_CADDY_MODE === "string" && AI_CADDY_MODE === "pod" && typeof aiCaddyPodSlug === "function") ? aiCaddyPodSlug() : ""
   };
 }
 function aiCaddySnapKey(s) {
   if (!s) return "";
-  return [s.course, s.ckey, s.hole, s.stage, (s.chips || []).join(","), s.q].join("~");
+  return [s.mode || "shot", s.pod || "", s.course, s.ckey, s.hole, s.stage, (s.chips || []).join(","), s.q].join("~");
 }
 function aiCaddyHistReset() {
   AI_CADDY_HIST = [];
   __aiCaddyCur = null;
   __aiCaddyCurNoPush = false;
+  __aiCaddyModeSwitching = false;
 }
 /* 새 답변을 그린 직후에 부른다 — 바뀐 화면이면 '바뀌기 전 화면'을 한 칸 쌓는다 */
 function aiCaddyHistRemember() {
@@ -28754,6 +28880,8 @@ function aiCaddyHistRemember() {
     const m = document.getElementById("aiCaddyModal");
     if (!m || !m.classList.contains("open")) return;
     if (__aiCaddyHistRestoring) return;
+    if (__aiCaddyModeSwitching) return;      /* v1.86 : 모드 전환 중 자동 갱신은 기록하지 않는다 */
+    if (AI_CADDY_MODE === "pod") return;     /* v1.86 : 팟캐스트 화면은 aiCaddyMode 가 직접 한 칸 쌓는다 */
     const now = aiCaddySnapNow();
     if (!now.answerHtml || !String(now.answerHtml).trim()) return;
     if (__aiCaddyCur && aiCaddySnapKey(__aiCaddyCur) === aiCaddySnapKey(now)) return;
@@ -28771,6 +28899,7 @@ function aiCaddyHistRestore(s) {
   try {
     stopAiCaddySpeech(false);
     try { stopStrategyHoles(false); } catch (e) {}
+    try { if (PG_POD.playing || PG_POD.paused) pgPodStop(true); } catch (e) {}
     const sc = document.getElementById("aiSitCourse");
     if (sc && s.course && sc.value !== s.course) {
       sc.value = s.course;
@@ -28787,7 +28916,14 @@ function aiCaddyHistRestore(s) {
     const box = document.getElementById("aiCaddyAnswer");
     if (box) box.innerHTML = s.answerHtml || "";
     aiCaddyLastAnswer = (s.lastAnswer || []).slice();
-    try { aiSitPreview(); } catch (e) {}
+    /* v1.86 : 팟캐스트 ↔ 샷 화면도 함께 되돌린다 */
+    const wantMode = (s.mode === "pod") ? "pod" : "shot";
+    if (wantMode !== AI_CADDY_MODE) {
+      __aiCaddyModeSwitching = true;
+      try { AI_CADDY_MODE = wantMode; aiCaddyModePaint(); } finally { __aiCaddyModeSwitching = false; }
+    }
+    if (wantMode === "pod") { try { aiCaddyPodRender(); } catch (e) {} }
+    else { try { aiSitPreview(); } catch (e) {} }
     const scr = aiCaddyScroller();
     if (scr && typeof s.scrollTop === "number") { try { scr.scrollTop = s.scrollTop; } catch (e) {} }
     __aiCaddyCur = s;
@@ -28806,18 +28942,119 @@ function aiCaddyHistBack() {
   return true;
 }
 
+/* ================= v1.86 : AI 캐디 안 🎙️ 구장 팟캐스트 =================
+   ① AI 캐디 위 전환 탭으로 샷 화면과 팟캐스트 화면을 오갑니다. 팟캐스트는
+      8 공략 탭과 똑같은 플레이어(남·녀 랜덤 성우 · 🎲 다시 섞기 · ▶/⏸/⏹ ·
+      진행 표시 · 말풍선 하이라이트 · 엔진 표시)를 AI 캐디 안에 그대로 그립니다.
+   ② 대본은 AI 캐디에서 지금 고른 구장(없으면 첫 구장)의 실제 자료로 만들고,
+      팟캐스트 화면의 구장 선택을 바꾸면 AI 캐디의 구장·코스도 함께 바뀝니다.
+   ③ 모드 전환은 AI_CADDY_HIST 에 한 칸씩 쌓여, 팟캐스트를 보다 뒤로가기를 누르면
+      AI 캐디가 꺼지지 않고 이전 화면으로 돌아갑니다. 그때 재생 중이던 오디오/TTS는
+      즉시 멈춥니다(뒤로가기·닫기·탭 이동 모두). */
+var AI_CADDY_MODE = "shot";              /* shot = 샷·상황 묻기 · pod = 구장 팟캐스트 */
+var __aiCaddyModeSwitching = false;
+
+function aiCaddyModePaint() {
+  const pod = AI_CADDY_MODE === "pod";
+  const shot = document.getElementById("aiShotPane");
+  const pane = document.getElementById("aiPodPane");
+  if (shot) shot.style.display = pod ? "none" : "";
+  if (pane) pane.style.display = pod ? "" : "none";
+  document.querySelectorAll("#aiCaddyModes .ai-mode").forEach(function (b) {
+    const on = b.getAttribute("data-aimode") === AI_CADDY_MODE;
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-selected", on ? "true" : "false");
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  try { pgSpeedPaint(); } catch (e) {}
+}
+/* AI 캐디에서 지금 고른 구장 (아직 안 골랐으면 첫 구장) */
+function aiCaddyPodSlug() {
+  const sc = document.getElementById("aiSitCourse");
+  const v = sc ? sc.value : "";
+  if (v && strategyBySlug(v)) return v;
+  const first = (STRATEGY_DB.courses || [])[0];
+  return first ? first.slug : "";
+}
+function aiCaddyPodFillSelect() {
+  const sel = document.getElementById("aiPodCourse");
+  if (!sel || sel.dataset.built) return;
+  sel.innerHTML = (STRATEGY_DB.courses || []).map(function (c) {
+    return '<option value="' + factEsc(c.slug) + '">' + factEsc(c.name.replace(/ 파크골프장| 파크골프/g, "")) + "</option>";
+  }).join("");
+  sel.dataset.built = "1";
+}
+function aiCaddyPodRender() {
+  const host = document.getElementById("aiPodHost");
+  if (!host) return;
+  aiCaddyPodFillSelect();
+  const slug = aiCaddyPodSlug();
+  const sel = document.getElementById("aiPodCourse");
+  if (sel && slug && sel.value !== slug) sel.value = slug;
+  const c = slug ? strategyBySlug(slug) : null;
+  if (!c) {
+    host.innerHTML = '<p class="ai-sub">구장 목록을 아직 불러오지 못했습니다. [⛳ 8 공략] 탭을 한 번 열어 주세요.</p>';
+    return;
+  }
+  host.innerHTML = pgPodHtml(c);
+  try { pgPodState(); } catch (e) {}
+  try { pgSpeedPaint(); } catch (e) {}
+}
+/* 팟캐스트 화면에서 구장을 바꾸면 AI 캐디의 구장·코스도 같이 바뀌고 대본도 새로 만든다 */
+function aiCaddyPodCourseChange(slug) {
+  if (!slug) return;
+  try { if (PG_POD.playing || PG_POD.paused) pgPodStop(true); } catch (e) {}
+  const sc = document.getElementById("aiSitCourse");
+  if (sc && sc.value !== slug) {
+    sc.value = slug;
+    try { aiSitCourseChange(); } catch (e) {}
+  }
+  aiCaddyPodRender();
+  showToast("🎙️ " + (strategyBySlug(slug) || {}).name + " 팟캐스트로 바꿨습니다.");
+}
+function aiCaddyMode(m, quiet) {
+  const next = (m === "pod") ? "pod" : "shot";
+  if (next === AI_CADDY_MODE) {
+    if (next === "pod") { try { aiCaddyPodRender(); } catch (e) {} }
+    aiCaddyModePaint();
+    return;
+  }
+  const before = aiCaddySnapNow();          /* 바뀌기 전 화면을 뒤로가기 한 칸으로 */
+  try { if (PG_POD.playing || PG_POD.paused) pgPodStop(true); } catch (e) {}
+  try { stopAiCaddySpeech(false); } catch (e) {}
+  __aiCaddyModeSwitching = true;
+  try {
+    AI_CADDY_MODE = next;
+    aiCaddyModePaint();
+    if (next === "pod") aiCaddyPodRender();
+    else { try { aiSitPreview(); } catch (e) {} }   /* 샷 화면으로 돌아오면 고른 홀 공략을 다시 그린다 */
+  } finally {
+    __aiCaddyModeSwitching = false;
+  }
+  __aiCaddyCur = aiCaddySnapNow();
+  __aiCaddyCurNoPush = false;
+  if (!quiet) {
+    AI_CADDY_HIST.push(before);
+    while (AI_CADDY_HIST.length > AI_CADDY_HIST_MAX) AI_CADDY_HIST.shift();
+  }
+}
+
 function openAiCaddy() {
   const m = document.getElementById("aiCaddyModal");
   if (!m) return;
   m.classList.add("open");
   aiCaddyHistReset();            /* v1.81 : 모달을 열면 뒤로가기 스택은 새로 시작 */
+  aiCaddyModePaint();            /* v1.86 : 지금 화면(샷/팟캐스트)과 탭 표시를 맞춘다 */
+  aiCaddyPodFillSelect();
+  if (AI_CADDY_MODE === "pod") aiCaddyPodRender();
+  try { pgSpeedMount(); } catch (e) {}
   strategyVoicePaint();          /* v1.79 : 지금 성우(.on)·#aiVoiceNote 즉시 동기화 */
   aiShotPaint();
   renderAiCaddyChips();
   updateAiCaddyVoiceUi();
   updateAiCaddySrUi();
   const box = document.getElementById("aiCaddyAnswer");
-  if (box && !box.innerHTML.trim()) {
+  if (box && !box.innerHTML.trim() && AI_CADDY_MODE !== "pod") {
     /* v1.80 : 처음 열어도 '선택했는데 반응이 없다'가 아니게 — 지금 고른 구장·코스·홀 공략을 바로 보여 준다 */
     try { aiSitAsk(true); } catch (e) {}
     if (box && !box.innerHTML.trim()) renderAiCaddyWelcome();
@@ -28826,7 +29063,7 @@ function openAiCaddy() {
   try {
     if (!__aiCaddyCur) {
       const s0 = aiCaddySnapNow();
-      if (s0.answerHtml && s0.answerHtml.trim()) __aiCaddyCur = s0;
+      if (AI_CADDY_MODE === "pod" || (s0.answerHtml && s0.answerHtml.trim())) __aiCaddyCur = s0;
     }
     /* 모달을 열 때 자동으로 보여 준 화면은 사용자가 고른 단계가 아니므로 뒤로가기 칸으로 쌓지 않는다 */
     __aiCaddyCurNoPush = !!__aiCaddyCur;
@@ -28837,6 +29074,7 @@ function openAiCaddy() {
 
 function closeAiCaddy() {
   stopAiCaddySpeech(false);
+  try { if (PG_POD.playing || PG_POD.paused) pgPodStop(true); } catch (e) {}   /* v1.86 : 팟캐스트도 즉시 정지 */
   aiCaddyHistReset();            /* v1.81 : 닫으면 스택도 비운다 */
   try { if (aiCaddyRecognition && aiCaddyListening) aiCaddyRecognition.stop(); } catch (e) {}
   setAiMicState(false);
@@ -29496,6 +29734,7 @@ function aiSitLive() {
   const m = document.getElementById("aiCaddyModal");
   if (!m || !m.classList.contains("open")) return;
   if (__aiCaddyHistRestoring) return;   /* v1.81 : 뒤로가기로 되돌리는 중엔 새로 그리지 않는다 */
+  if (typeof AI_CADDY_MODE !== "undefined" && AI_CADDY_MODE === "pod") return;   /* v1.86 : 팟캐스트 화면에선 샷 답변을 그리지 않는다 */
   if (aiSitLive._busy) return;
   aiSitLive._busy = true;
   try { aiSitAsk(true); } catch (e) {} finally { aiSitLive._busy = false; }
@@ -29597,6 +29836,7 @@ function copyPlainText(text) {
 
 /* ---- 7) 시작 ---- */
 strategyVoiceLoad();
+try { pgSpeedMount(); } catch (e) {}          /* v1.86 : AI 캐디·8 공략 속도 칩을 심는다 */
 strategyVoicePaint();
 /* v1.83 : 엔진 선택(🤖 AI 성우 / 📱 폰 기본 성우)과 준비 상태를 첫 화면부터 맞춰 둔다 */
 try { if (typeof pgVoiceUi === "function") pgVoiceUi(); } catch (e) {}

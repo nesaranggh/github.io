@@ -1,9 +1,15 @@
-/* 파크골프 AI 프로 — Service Worker (v186 · 2026-12-11 비밀병기 v1.85 · 범용 v1.39b 🎙️ 구장 팟캐스트 서머리(남·녀 랜덤 2인·AI/폰 성우) — 세 앱 공통)
+/* 파크골프 AI 프로 — Service Worker (v187 · 2026-12-11 비밀병기 v1.86 · 범용 v1.39b ⚡ 성우 읽기 배속(기본 1.2×·0.8~1.6×) + AI 캐디 안 🎙️ 구장 팟캐스트 — 세 앱 공통)
    홈 화면 아이콘을 정식 앱(WebAPK)으로 설치되게 하는 최소 구성.
    전략: 네트워크 우선(network-first). 항상 최신 파일을 먼저 받고,
         인터넷이 없을 때만 캐시로 대신합니다. (오래된 버전이 눌러앉지 않음) */
 
-var PG_CACHE = "parkgolf-pro-2026-12-11-v186";
+var PG_CACHE = "parkgolf-pro-2026-12-11-v187";
+/* v187 : 비밀병기 v1.86 — ① AI 캐디 안에 [🎯 샷·상황 묻기] [🎙️ 구장 팟캐스트] 전환 탭,
+   지금 고른 구장의 팟캐스트 플레이어를 그대로(구장을 바꾸면 대본도 갱신) ② 모드 전환도
+   AI_CADDY_HIST 뒤로가기 스택에 쌓임 ③ 성우 읽기 기본 1.2× + 0.8~1.6× 배속 칩을
+   AI 캐디·8 공략 성우 바·팟캐스트에 넣어 한 곳에서 바꾸면 전 화면 동기화
+   ④ pg-tts.js speak/synth 의 opts.speedMul(style.speed × 배속, 0.6~1.9) · 폰 성우 rate 도 배속.
+   추가 MP3 0개. */
 /* v186 : 비밀병기 v1.85 — [⛳ 8 공략] 구장 카드 맨 위 [📋 코스 전체] [🎙️ 팟캐스트] 보기 전환 탭.
    팟캐스트는 남·녀 성우 2명을 무작위로 뽑아 6~8턴으로 그 구장을 요약하고, [🎲 성우 다시 섞기]로 새 조합을 뽑습니다.
    대본은 구장 데이터와 지금 고른 바람·잔디·특수 컨디션만으로 만들며, 추가 MP3는 없습니다 —
@@ -22,7 +28,7 @@ var PG_CACHE = "parkgolf-pro-2026-12-11-v186";
    저장소 1GB 초과에 대응해 이 구장은 녹음 MP3를 만들지 않고, v1.83의 🤖 Supertonic 실시간 AI 성우·📱 폰 기본 성우가
    36홀 전체·티샷·어프로치·퍼팅·AI 캐디를 그 자리에서 읽습니다(STRATEGY_AUDIO_MAP 빈 목록 → 없는 MP3 요청 없음).
    현장감 일러스트 5장은 assets/uljin_wangpicheon/ 에서 같은 출처 GET 이라 자동 캐시됩니다. */
-var PG_PRECACHE = ["./icons/icon-pro-192.png", "./icons/icon-pro-header.png", "./icons/icon-draw-header.png", "./icons/icon-booking-header.png", "./notices/gathering_illust.webp", "./pg-tts.js?v=185"];
+var PG_PRECACHE = ["./icons/icon-pro-192.png", "./icons/icon-pro-header.png", "./icons/icon-draw-header.png", "./icons/icon-booking-header.png", "./notices/gathering_illust.webp", "./pg-tts.js?v=186"];
 
 self.addEventListener("install", function (event) {
   self.skipWaiting();

@@ -1,6 +1,10 @@
 /* ============================================================================
-   pg-tts.js — 파크골프 경기위원장 비밀병기 v1.83
+   pg-tts.js — 파크골프 경기위원장 비밀병기 v1.86
    🤖 실시간 AI 성우 (Supertone Supertonic 2 · ONNX Runtime Web)
+
+   v1.86 : ⚡ 읽기 배속 — speak·synth 가 opts.speedMul 을 받아
+     style.speed * speedMul 로 합성 속도를 계산한다(기본 1.2배, 허용 0.6~1.9배).
+     속도는 매 호출마다 새로 계산해 styleCache 를 덮어쓰지 않는다.
 
    · 완전 무료·온디바이스: 모델을 허깅페이스 CDN에서 한 번만 받아 브라우저
      CacheStorage 에 보관하고, 그 뒤로는 인터넷 없이도 합성한다.
@@ -54,9 +58,25 @@
   ];
   var TOTAL_MB = 277;   /* 음성 모델 262MB + 추론 엔진 15MB */
 
+  /* v1.86 : ⚡ 배속 — 호출할 때 넘긴 speedMul 을 성우 기본 속도에 곱한다.
+     기본 1.2배(예전 1.0배보다 또렷하고 경쾌하게), 허용 0.6~1.9배. */
+  var DEFAULT_SPEED_MUL = 1.2;
+  function speedMulOf(opts) {
+    var m = (opts && typeof opts.speedMul === "number") ? opts.speedMul : DEFAULT_SPEED_MUL;
+    if (!isFinite(m) || m <= 0) m = DEFAULT_SPEED_MUL;
+    return Math.max(0.5, Math.min(2.0, m));
+  }
+  /* 성우 기본 속도 × 배속 — 매 호출마다 계산한다(styleCache 는 건드리지 않는다) */
+  function effSpeed(style, mul) {
+    var base = (style && typeof style.speed === "number" && style.speed > 0) ? style.speed : 1;
+    var m = (typeof mul === "number" && isFinite(mul) && mul > 0) ? mul : DEFAULT_SPEED_MUL;
+    return Math.max(0.6, Math.min(1.9, base * m));
+  }
+
   var S = {
     state: "idle",          /* idle | loading | ready | error | unsupported */
     progress: 0,
+    lastSpeed: 0,           /* v1.86 : 마지막으로 합성한 실제 속도 */
     note: "",
     cacheWarn: false,
     error: "",
@@ -422,7 +442,7 @@
     return { data: data, dims: [1, latentDim, latentLen], mask: mask, maskLen: latentLen };
   }
 
-  function synthSentence(text, style) {
+  function synthSentence(text, style, speedIn) {
     var t0 = (window.performance && performance.now) ? performance.now() : Date.now();
     var ids = encode(text);
     if (!ids.length) return Promise.resolve(null);
@@ -431,7 +451,10 @@
     for (var i = 0; i < len; i++) idArr[i] = BigInt(ids[i]);
     var idsT = new ort.Tensor("int64", idArr, [1, len]);
     var maskT = new ort.Tensor("float32", new Float32Array(len).fill(1), [1, 1, len]);
-    var speed = Math.max(0.6, Math.min(1.6, style.speed || 1));
+    /* v1.86 : 호출마다 계산된 실제 속도 — style.speed 를 직접 고치지 않는다 */
+    var speed = (typeof speedIn === "number" && isFinite(speedIn)) ? speedIn : (style.speed || 1);
+    speed = Math.max(0.6, Math.min(1.9, speed));
+    S.lastSpeed = speed;
 
     S.stage = "dp";
     return sess.dp.run({ text_ids: idsT, style_dp: style.dp, text_mask: maskT }).then(function (o) {
@@ -531,21 +554,23 @@
   }
 
   /* ------------------------------------------------ 공개 동작 */
-  function speakFlow(text, myGen, styleIn) {
+  function speakFlow(text, myGen, styleIn, speedIn) {
     var sentences = splitSentences(text);
     if (!sentences.length) { S.speaking = false; return Promise.resolve(); }
     var style = styleIn || styleCache[addr(S.voiceKey).preset];
+    var speed = (typeof speedIn === "number" && isFinite(speedIn)) ? speedIn : effSpeed(style, DEFAULT_SPEED_MUL);
+    speed = Math.max(0.6, Math.min(1.9, speed));
     var rate = cfgs.ae.sample_rate;
     S.speaking = true;
     var next = null;
     var i = 0;
     function loop() {
       if (myGen !== gen) { S.speaking = false; return Promise.resolve(); }
-      var job = next || synthSentence(sentences[i], style);
+      var job = next || synthSentence(sentences[i], style, speed);
       next = null;
       return job.then(function (pcm) {
         if (myGen !== gen) { S.speaking = false; return; }
-        if (i + 1 < sentences.length) next = synthSentence(sentences[i + 1], style);
+        if (i + 1 < sentences.length) next = synthSentence(sentences[i + 1], style, speed);
         if (!pcm) { i++; return (i < sentences.length) ? loop() : null; }
         return playPcm(pcm, rate, myGen).then(function (ok) {
           i++;
@@ -568,6 +593,7 @@
     if (!t) return false;
     var key = pickVoiceKey(opts.voiceKey);
     if (key !== S.voiceKey) { S.voiceKey = key; try { localStorage.setItem(STYLE_KEY, key); } catch (e) {} }
+    var speedMul = speedMulOf(opts);   /* v1.86 : ⚡ 이번 발화의 배속 */
 
     /* 새로 읽기 전에 지금 나오던 소리를 즉시 끊는다(성우를 바꾸거나 다른 버튼을 눌렀을 때 겹치지 않게) */
     try { if (currentSource) { currentSource.onended = null; currentSource.stop(0); currentSource = null; } } catch (e0) {}
@@ -578,7 +604,7 @@
     if (S.state === "ready") {
       /* 성우를 막 바꾼 직후일 수 있으니 그 프리셋 스타일을 확인한 뒤 읽는다 */
       ensureStyle(S.voiceKey).then(function (st) {
-        return speakFlow(t, myGen, st);
+        return speakFlow(t, myGen, st, effSpeed(st, speedMul));
       }).then(function () { if (opts.onend) { try { opts.onend(); } catch (e2) {} } });
       return true;
     }
@@ -595,7 +621,7 @@
         if (ok) {
           ensureStyle(S.voiceKey).then(function (st) {
             styleCache[addr(S.voiceKey).preset] = st;
-            speakFlow(t, myGen, st).then(function () { if (opts.onend) { try { opts.onend(); } catch (e3) {} } });
+            speakFlow(t, myGen, st, effSpeed(st, speedMul)).then(function () { if (opts.onend) { try { opts.onend(); } catch (e3) {} } });
           });
         } else if (opts.onfallback) {
           try { opts.onfallback(S.error); } catch (e4) {}
@@ -607,7 +633,7 @@
         if (ok) {
           ensureStyle(S.voiceKey).then(function (st) {
             styleCache[addr(S.voiceKey).preset] = st;
-            speakFlow(t, myGen, st).then(function () { if (opts.onend) { try { opts.onend(); } catch (e5) {} } });
+            speakFlow(t, myGen, st, effSpeed(st, speedMul)).then(function () { if (opts.onend) { try { opts.onend(); } catch (e5) {} } });
           });
         } else if (opts.onfallback) {
           try { opts.onfallback(S.error); } catch (e6) {}
@@ -654,28 +680,46 @@
     return "🤖 AI 성우 대기";
   }
 
-  /* 디버그·검수용: 문장 하나를 합성해 16bit PCM(base64)로 돌려준다 */
-  function synthBase64(text, key) {
-    var k = pickVoiceKey(key);
+  /* 디버그·검수용: 16bit PCM 을 base64 로 — 합성 결과를 앱이 직접 재생할 때도 쓴다 */
+  function packPcm(pcm, key, speed, mul) {
+    var n = pcm.length, u8 = new Uint8Array(n * 2), dv = new DataView(u8.buffer);
+    for (var i = 0; i < n; i++) {
+      var v = Math.max(-1, Math.min(1, pcm[i]));
+      dv.setInt16(i * 2, v < 0 ? v * 0x8000 : v * 0x7fff, true);
+    }
+    var bin = "", step = 0x8000;
+    for (var j = 0; j < u8.length; j += step) bin += String.fromCharCode.apply(null, u8.subarray(j, j + step));
+    return {
+      b64: btoa(bin), rate: cfgs.ae.sample_rate, ms: S.lastSynthMs,
+      preset: addr(key).preset, speed: speed, speedMul: mul
+    };
+  }
+  /* v1.86 : 문장 하나를 합성해 돌려준다 — opts.speedMul 로 배속을 넘길 수 있다 */
+  function synth(text, opts) {
+    opts = opts || {};
+    var k = pickVoiceKey(opts.voiceKey);
+    var mul = speedMulOf(opts);
+    var speed = 0;
     return prepare().then(function (ok) {
       if (!ok) throw new Error("not ready: " + S.error);
       return ensureStyle(k);
     }).then(function (st) {
-      return synthSentence(text, st);
+      speed = effSpeed(st, mul);
+      return synthSentence(text, st, speed);
     }).then(function (pcm) {
-      var n = pcm.length, u8 = new Uint8Array(n * 2), dv = new DataView(u8.buffer);
-      for (var i = 0; i < n; i++) {
-        var v = Math.max(-1, Math.min(1, pcm[i]));
-        dv.setInt16(i * 2, v < 0 ? v * 0x8000 : v * 0x7fff, true);
-      }
-      var bin = "", step = 0x8000;
-      for (var j = 0; j < u8.length; j += step) bin += String.fromCharCode.apply(null, u8.subarray(j, j + step));
-      return { b64: btoa(bin), rate: cfgs.ae.sample_rate, ms: S.lastSynthMs, preset: addr(k).preset };
+      return packPcm(pcm, k, speed, mul);
     });
+  }
+  /* v1.83 부터 쓰던 이름 — 두 번째 인자 key, 세 번째 인자로 opts(speedMul) */
+  function synthBase64(text, key, opts) {
+    var o = {};
+    if (opts && typeof opts === "object") { for (var kk in opts) { if (Object.prototype.hasOwnProperty.call(opts, kk)) o[kk] = opts[kk]; } }
+    o.voiceKey = key;
+    return synth(text, o);
   }
 
   window.PG_TTS = {
-    version: "1.83",
+    version: "1.86",
     state: S,
     supported: supported,
     prepare: prepare,
@@ -693,12 +737,15 @@
     showBar: showBar,
     hideBar: hideBar,
     synthBase64: synthBase64,
+    synth: synth,                                  /* v1.86 : opts.speedMul 지원 */
+    speedFor: function (key, mul) { return effSpeed(addr(pickVoiceKey(key)), (typeof mul === "number" ? mul : DEFAULT_SPEED_MUL)); },
     setSteps: function (n) { S.steps = Math.max(2, Math.min(16, n | 0)); },
     info: function () {
       return {
         state: S.state, enabled: S.enabled, engine: S.engine, progress: S.progress, error: S.error,
         mb: S.loadedMb, preset: addr(S.voiceKey).preset, voiceKey: S.voiceKey,
         steps: S.steps, lastSynthMs: S.lastSynthMs, speaking: S.speaking,
+        lastSpeed: S.lastSpeed, speedMul: speedMulOf({}),
         note: S.note, cached: cacheable(), cacheWarn: S.cacheWarn, stage: S.stage
       };
     }
