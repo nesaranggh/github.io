@@ -1,15 +1,19 @@
-/* 파크골프 AI 프로 — Service Worker (v183 · 2026-12-10 비밀병기 v1.82 · 범용 v1.39b ⬅️ 안드로이드 뒤로가기 바닥 가드·단계별 복원·성우 경로 통일 — 세 앱 공통)
+/* 파크골프 AI 프로 — Service Worker (v184 · 2026-12-10 비밀병기 v1.83 · 범용 v1.39b 🤖 실시간 AI 성우(Supertonic 2)·폰 기본 성우 엔진 선택 — 세 앱 공통)
    홈 화면 아이콘을 정식 앱(WebAPK)으로 설치되게 하는 최소 구성.
    전략: 네트워크 우선(network-first). 항상 최신 파일을 먼저 받고,
         인터넷이 없을 때만 캐시로 대신합니다. (오래된 버전이 눌러앉지 않음) */
 
-var PG_CACHE = "parkgolf-pro-2026-12-10-v183";
+var PG_CACHE = "parkgolf-pro-2026-12-10-v184";
 /* v183 : 비밀병기 v1.82 — ① history.pushState 는 사용자 터치 안에서만(popstate 안에서는 금지) + 터치마다
    history.state.pgG 를 보고 바닥 가드 엔트리 2칸 유지(Android Chrome 이 제스처 없는 pushState 를 건너뛰어
    뒤로가기 한 번에 탭이 닫히던 버그) ② 8 공략 샷 단계 탭·9 학교 수준 탭도 화면 히스토리에 쌓임
    ③ 스택이 빈 뒤에만 [홈 화면으로] 확인 → 첫 화면에서만 [앱 종료] 확인 ④ 🔊 버튼에서 실제 성우 MP3 와
    폰 음성을 라벨·안내로 구분, strategyAudioUrl·ypnTimingFor·stgHoleSpeak·stgPlayHoleSegment 가 같은 성우 키 사용.
    HTML 안에서만 고칩니다. */
+/* v184 : 비밀병기 v1.83 — 🤖 실시간 AI 성우(Supertone Supertonic 2 + ONNX Runtime Web) 를 pg-tts.js 로 붙였습니다.
+   성우 탭에서 [🤖 AI 성우 6명(실시간 합성)] / [📱 폰 기본 성우(기기 내장·즉시)] 를 고르고, 고른 쪽이 모든 [🔊] 라벨에 보입니다.
+   모델(약 262MB)은 저장소가 아니라 허깅페이스 CDN 에서 처음 한 번만 받아 CacheStorage(pg-supertonic-2-v1) 에 보관하며,
+   이 서비스워커의 외부 출처 캐시에는 넣지 않습니다(용량·쿼터 분리). pg-tts.js 는 같은 출처 GET 이라 자동 캐시됩니다. */
 var PG_PRECACHE = ["./icons/icon-pro-192.png", "./icons/icon-pro-header.png", "./icons/icon-draw-header.png", "./icons/icon-booking-header.png", "./notices/gathering_illust.webp"];
 
 self.addEventListener("install", function (event) {
