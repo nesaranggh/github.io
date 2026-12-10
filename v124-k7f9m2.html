@@ -5,11 +5,12 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#d4af37">
+<!-- v1.79 : 🎙️ AI 캐디 4가지 수정 — ① 성우 선택 모달 복구: 여분 </div> 하나로 .ai-scroll 이 조기 종료되던 HTML 구조 오류를 고치고, .ai-vp/.ai-vp-btns 를 2열 그리드로 바꿔 6명 성우(v1·v2·v3·v4·v5·v8) 버튼이 2열 3행으로 잘리지 않게 보이게 했습니다. openAiCaddy() 가 strategyVoicePaint() 를 불러 지금 성우(.on)와 #aiVoiceNote 를 즉시 맞춥니다. ② 실전 음성: aiVoicePitch()·aiCaddyPickVoice() 에 남아 있던 옛 strategyVoice === "f" 하드코딩을 지우고 STRATEGY_VOICES 의 성별(g)·pitch·rate 를 그대로 쓰게 했습니다. aiVoiceRate() 를 새로 만들어 speakAiCaddy()·stgWalkTts() 모두 u.rate = aiVoiceRate(), u.pitch = aiVoicePitch() 로 읽습니다(폰 TTS 속도 0.94 고정 해제). 6명 프로필은 v1 0.90/0.95 · v2 1.08/0.97 · v3 0.72/0.86 · v4 1.15/1.02 · v5 1.25/1.00 · v8 1.32/1.08(높낮이/속도)로 남녀·높낮이·속도가 확실히 갈립니다. ③ 승부처 TOP 3 가독성: .stg-top3-row 를 크림 바탕(#fffbeb)·앰버 테두리·진한 앰버 뱃지(#b45309)·짙은 갈색 홀명(#78350f)·차콜 이유(#111827)·포레스트 그린 공략(#065f46)의 고대비로 바꿨습니다. ④ 코스·홀·샷 단계 구분: AI 캐디 터치 조회에 🎯 티샷 / ↗️ 세컨샷(어프로치) / ⛳ 퍼팅 샷 단계 칩을 상황 칩과 따로 넣고, aiNextShotLines() 가 고른 단계의 칸(티샷 aim·power, 세컨샷 second·러프/벙커/그린 앞/경사/바람, 퍼팅 putt·오르막/내리막/거리)만 골라 답하게 했습니다. holes 가 빈 원주·창원·포항·나주 4곳도 grades 의 A~D 글자로 코스 + 1~9번 홀 선택지가 뜨고(파·거리는 '미확인·티 표지판 확인'으로 유지), 8.공략 홀 상세에는 [전체] [🎯 티샷] [↗️ 세컨샷·어프로치] [⛳ 퍼팅] 빠른 필터 탭과 [🎙️ 이 홀 AI 캐디에 묻기] 버튼을 넣었습니다. 공용 SW 캐시 v180, 아이콘·manifest 쿼리 ?v=179. -->
 <!-- v1.78 : 🏌️ 9 학교 「AI 스윙 진단」을 3D 입체 스윙 스튜디오로 전면 교체 — ① Three.js(WebGL) 입체 골퍼 아바타(머리·모자·상체·골반·양팔·양다리·신발)와 원목 말렛 헤드·수직 카본 페이스·바닥 황동 솔 파크골프채, 그린 타석, 뒤쪽 반투명 가상 벽을 모두 자체 제작 메쉬로 그렸습니다. ② 오류 동작 vs 모범 동작을 '나란히 비교'와 '고스트 겹쳐 보기'로 360° 회전·핀치 줌(OrbitControls)하며 보고, 정면(FO)·후방(DTL)·측면·탑뷰 원터치 시점과 백스윙(파랑)·다운스윙(노랑)·팔로스루(보라) 3색 3D 궤적 리본, 0.25×·0.5×·1.0× 속도, 프레임 스크러버, P1~P6 구간 점프를 넣었습니다. ③ 배치기·헤드업·치킨윙·뒤땅 4대 교정 시나리오마다 척추각·힙 전방·머리 흔들림·왼팔 각·템포를 실시간 수치와 함께 보여 주고 1분 드릴을 붙였습니다. ④ getUserMedia 실시간 촬영에 전신 가이드 실루엣·수평선·어드레스 존을 겹쳐 그리고, 어드레스 정지 감지 핸즈프리 자동컷과 3·5초 타이머·수동 녹화·갤러리 영상 불러오기를 지원합니다. ⑤ MediaPipe tasks-vision(Apache-2.0)로 33개 관절을 온디바이스 분석해 척추각 변화·힙 전방 이동·머리 흔들림·왼팔 각·템포를 실제 수치로 산출하고, 영상 위 스켈레톤·손목 궤적·머리 원·척추선·가상 벽 기준선과 0.25× 슬로우·프레임 이동을 제공하며 내 관절을 3D 입체 아바타로 변환해 모범 동작과 나란히 돌려 봅니다. ⑥ IndexedDB 스윙 보관함과 이전↔최근 전후 비교, 1·4주차 기록 연동, 교실 TV 수업 모드 6단계는 같은 3D 무대를 큰 화면으로 그립니다. 외부 유료 모델·이미지·영상·음성과 타사 서비스 상표는 쓰지 않았고, Three.js(MIT)·MediaPipe(Apache-2.0)만 CDN으로 사용합니다. 공용 SW 캐시 v179, 아이콘·manifest 쿼리 ?v=178. -->
 <!-- v1.77 : 📸 9 학교 「AI 3초 스윙 진단」을 스크린 프로버전으로 전면 교체 — ① 어두운 단색 무대를 버리고 맑은 하늘·해·구름·먼 산·나무 숲·원근 페어웨이(깎은 잔디 줄무늬)·벙커·그린, 티박스 매트와 홀컵·붉은 깃발이 있는 실사풍 타석으로 다시 그렸습니다. ② 60mm 딤플 없는 파크골프공이 임팩트 뒤 실제로 날아가며 빛나는 탄도 트레이서·착지 링·바운스·먼지·거리 표시(48m/18m/6m)를 보여 주고, 드라이버는 힘찬 포물선+런, 어프로치는 부드러운 로브+스톱, 퍼팅은 잔디 위 매끈한 직선 롤링으로 샘플마다 다르게 날아갑니다. ③ 스틱맨을 폐기하고 모자(바이저)·얼굴·카라티·베스트·장갑 낀 손·바지·골프화에 그라데이션 음영과 지면 그림자를 갖춘 입체 스포츠 마네킹 골퍼로 다시 그렸고, 클럽도 원목 말렛 헤드+수직 카본 페이스+바닥 황동 솔+무광 카본 샤프트가 스윙 각도에 맞춰 회전합니다. ④ 반투명 에메랄드·골드 스윙 플레인 밴드와 선명한 클럽 헤드 잔상 라인(스윙 궤적선), 어드레스 50:50 → 백스윙 35:65 → 임팩트 70:30 → 피니시 85:15로 실시간 움직이는 체중이동 발판 게이지(모션플레이트)를 넣었습니다. ⑤ 상단에 반투명 다크글래스 키오스크 HUD(템포 2.8:1 · 진자 안정도 94% · 페이스 각 · 예상 비거리)를 띄우고, ▶재생·0.5배속·4단계 점프에 🐌 0.25배속 초슬로우 버튼을 더했습니다. ⑥ 내 영상·사진을 올렸을 때 척추각·어깨 수평선·스윙 아크 기준선을 겹쳐 보는 ‘📐 나스모 기준선’ 토글(기본 ON)을 넣었고, 교실 TV 수업 모드 6단계(swgBigCanvas)도 같은 렌더러를 써서 TV에서 0.25배속까지 됩니다. 기존 촬영·샘플·나란히/겹쳐·교정 포인트 음성·1·4주차 기록·저장 데이터·주소는 그대로이고, 공용 SW 캐시 v178·아이콘/manifest 쿼리 ?v=178로 올렸습니다. -->
 <!-- v1.76 : 🗑️ 5 공지 '인물 감사 엽서형'에서 초록 지도자 테마를 완전히 걷어냈습니다 — 캐릭터 선택 버튼과 기본값, 이미지를 모두 지우고 남 임원진(네이비 점퍼)·여 임원진(핑크 점퍼) 2종만 남겼습니다. 예전에 초록을 골라 저장해 둔 설정은 앱을 열 때 자동으로 남 임원진으로 바뀌고, 3 조편성의 [💌 감사 카드 만들기]에서도 두 종만 씁니다. 프리셋 이름은 '마무리 감사(2종)', 안내 문구도 2종 기준으로 다듬었습니다. 함께 🌅 집결 안내 일러스트형 모양을 새로 넣었습니다 — 회원님들께 인사하는 일러스트(notices/gathering_illust.webp, 1000px WebP) 위에 날짜는 가운데 달력, 시간·장소는 큰 배너, 내용은 오른쪽 점선 말풍선, 인사·서명은 아래 띠에 얹고, [원본 이미지 그대로 저장]도 됩니다. 🌅 아침 리마인드 프리셋과 3 조편성 [🌅 집결 안내 카드]가 이 모양으로 바로 이어집니다. 기능·저장 데이터·주소는 그대로, 공용 SW 캐시 v177. -->
 <!-- v1.75 : 📢 범용·비밀병기 공지 탭 대폭 강화 — ① 5 공지 프리셋 4종→14종(규칙·경기 / 날씨·안전 / 모임·행사 / 회원·운영 4묶음: 로컬룰·에티켓10가지·협회대회요강·우천휴장·폭염한파·아침리마인드·회식·월례회·번개라운딩·홀인원축하·정기총회·신입환영·회비결산·마무리감사)을 누르면 제목·본문·날짜·장소·시간·회비와 어울리는 모양까지 한 번에 세팅 ② 공지 모양 3종→8종 — 🦸 에티켓 10컷형(원본 인포그래픽 10컷 그대로 + 아래 날짜·모임명·서명 띠) · 💌 인물 감사 엽서형(네이비 남 임원진/핑크 여 임원진 2종, 오른쪽 메모지에 제목·본문, 아래 종이 쪽지에 인사말, 나무 팻말에 서명, '원본 이미지 그대로' 토글) · 📰 스포츠 신문 특보형(제호·속보 배지·헤드라인·리드·정보표·2단 기사) · 🎫 D-Day 티켓형(날짜로 D-Day 자동 계산, 절취선 스텁·체크리스트·바코드) · 🚨 긴급 기상·결산 영수증형(지그재그 영수증·품목/금액·합계) ③ 3 조편성 공지 — 공지란 위 원클릭 칩 6종(📍집결·주차 📜로컬룰 ☔우천·안전 🍻식사·뒷풀이 💌마무리감사 ✅핵심에티켓), [🎨 에티켓 10가지 저장]·[💌 감사 카드 만들기] 빠른 연결, 대진표 PNG 하단을 구분선·📢 공지사항 뱃지·넉넉한 여백의 카드형 푸터로 개편(글자별 글꼴·색·공지 바탕색 유지), 카톡 복사에 공지사항+핵심 에티켓 한 줄 추가 ④ 새 이미지 4장을 notices/ 에 1000px WebP(약 220KB)로 최적화해 저장소 용량 절약. 공용 SW 캐시 v176. -->
-<title>파크골프 경기위원장 · 조편성·공지·코스공략·3D드론뷰·AI학교·3D입체스윙스튜디오·교실TV수업모드·4주전후기록·기관보고서·기록원스코어카드·전국예약허브·XR파크룸수업OS·파크핏4주성과리포트 v1.78</title>
+<title>파크골프 경기위원장 · 조편성·공지·코스공략·3D드론뷰·AI학교·3D입체스윙스튜디오·교실TV수업모드·4주전후기록·기관보고서·기록원스코어카드·전국예약허브·XR파크룸수업OS·파크핏4주성과리포트 v1.79</title>
 <!-- v1.74 : 🎨 비밀병기 앱 아이콘 교체(사용자 선택 2번 · 새 원본 pro_pg5_02) — 금빛 이중 원 안에 원목 파크골프 헤드와 에메랄드 공, 좌우 월계관을 담은 '마스터스 메달리언 v2'로 홈 화면 아이콘을 바꿨습니다. 180·192·512 풀블리드(여백 0%) + maskable 192·512(피사체 79%·원형 마스크 안에 월계 인장·그립 끝·하단 헤드가 들어오게, 바깥은 아이보리 톤) + 앱 안 헤더 로고(icon-pro-header.png)까지 모두 새 그림으로 교체했고, 캐시가 남지 않도록 아이콘·manifest 쿼리를 ?v=175, 공용 SW 캐시를 v175로 올렸습니다. 핀치 줌(v1.73에서 해제)은 그대로 두었고, 앱 이름·주소·기능·JS·저장 데이터는 그대로입니다. -->
 <!-- v1.73 : 📊 파크핏(ParkFit) 4주 성과 리포트 — 9 학교 탭, 🏛️ XR·스크린 파크룸 수업 OS 카드 아래. ① 수강생 이름·반 구분(시니어 기본반·인지케어 집중반·3세대 짝꿍반) ② 1주차(사전)와 4주차(사후)의 4대 지표(하체 균형 안정성·보행·스윙 리듬·인지·규칙 반응·스윙 자세 정확도, 0~100점)를 큰 −·＋ 버튼과 슬라이더로 입력(초기값 62/58/65/60 → 81/79/84/82, '초기값은 예시 수치' 안내) ③ 1주차 연한 회색 vs 4주차 에메랄드 그린 가로 비교 바·변화량(+19점)과 종합 평균·향상률(+33%) 배지 실시간 자동 계산 ④ 🖼️ 성과 리포트 이미지 저장(Canvas 1080×1440 PNG, 한국어 폰트) · 📋 기관 보고용 요약 복사(토스트). 저장 키는 parkgolf_parkfit_v173 하나만 새로 쓰고, 범용·심판·기록원·예약 허브·로고·회전 설정은 건드리지 않았습니다. 공용 SW 캐시는 v174, 아이콘·manifest 쿼리는 ?v=173으로 올렸습니다. 함께, 어르신·강사가 두 손가락으로 화면을 확대·축소(핀치 줌)할 수 있게 viewport의 maximum-scale=1.0·user-scalable=no 제한을 풀어 width=device-width, initial-scale=1.0, viewport-fit=cover로 바꿨습니다(서명판 .rec-sign의 touch-action:none은 그리기용으로만 남김). -->
 <!-- v1.72 : 🎨 앱 아이콘 교체(사용자 선택 1번) — 골드 월계관 인장에 원목 파크골프체와 에메랄드 공을 담은 '마스터스 메달리언'으로 홈 화면 아이콘을 바꿨습니다. 180·192·512 풀블리드(여백 0%)에 더해 maskable 192·512는 피사체를 79%로 줄여 원형 마스크에서도 월계 인장·그립 끝·하단 헤드가 잘리지 않게 하고 바깥은 아이보리 바탕색으로 자연스럽게 이어 붙었습니다. 앱 안 헤더 로고도 새 그림(icon-pro-header.png)으로 교체했고, 캐시가 남지 않도록 아이콘·manifest 쿼리를 ?v=172, 공용 SW 캐시를 v173으로 올렸습니다. 앱 이름·주소·기능·JS·저장 데이터는 그대로입니다. -->
@@ -22,10 +23,10 @@
 <!-- v1.65 : 📸 AI 3초 스윙 진단 · 메타버스 아바타 미러링 — 9 학교 탭에 새 카드. 폰으로 찍은 3초 영상·사진 또는 샘플 3종(드라이버 티샷·어프로치·퍼팅)을 골라 모범 아바타(에메랄드·금 실루엣 + 이상 궤적 호)와 나란히/겹쳐 보기로 비교하고, ▶⏸ 재생·🐢 0.5배속·어드레스/백스윙/임팩트/피니시 4단계 점프로 한 자세씩 확인. 올린 영상은 무대 안에서 실제로 재생되며 움직임이 가장 큰 순간을 임팩트로 잡아 그 구간을 되짚습니다. 교정 포인트는 큰 글씨 1~2개 + 한국어 음성(ko-KR, 미지원 시 안전 안내), 1·4주차 기록 카드 메모 연동, 교실 TV 수업 모드 6단계에서 크게 시연. SW 캐시 v165 -->
 <!-- v1.64 : ✍️ 리치 텍스트(한 글자·한 단어·한 문장 단위 글꼴·색 혼합) 에디터 + 공지 바탕색(9종·어두우면 글자색 자동 반전) — 3. 조편성 제목·하단 멘트·자유 공지 메모장, 5. 공지 제목·본문·서명에 [글꼴▾][글자색▾][↩️ 초기화] 적용, 화면·대진표 PNG·공지 포스터 PNG·GIF에 글자별 서식 그대로 / v1.63 : 3. 조편성 결과 바로 위에 문서작성기 스타일 한 줄 서식 바([대상 ▾] [글꼴 ▾] [글자색 ▾] [↩️]) — 제목·조원·신입·부부·멘트를 누르는 즉시 화면과 대진표 이미지에 함께 반영, 🎨 모달 꾸미기 패널과 같은 상태 공유. 제목·하단 멘트를 직접 눌러 문구·서식을 고치고(조편성 끝난 뒤에도), 조원 이름을 눌러 [✏️ 이름 수정]·[🎨 이 분만 글꼴·색]으로 오타·호칭·개별 강조까지(개별 지정 > 신입 > 부부 > 조원). 기본값이면 예전 화면과 픽셀 단위로 동일, localStorage 저장 / v1.62 : 🎨 대진표 이미지 모달을 열면 '글꼴·색상 꾸미기' 패널이 처음부터 펼쳐지고(접기 가능), 모달에서 고른 조원·신입(🌱)·부부(💑) 글꼴·색이 3. 조편성 탭의 [대회 대진표 보기]·[조별 카드 보기] 이름에도 바로 반영됩니다(기본값이면 기존 화면 그대로, 흰색·금색 등 밝은 색은 어두운 칩으로 가독성 보정, 모달을 닫으면 조편성 화면 즉시 갱신) -->
 <!-- v1.61 : 🎨 대진표 글꼴·색상 꾸미기 — 제목·조원·신입(🌱)·부부(💑)·멘트 5구역을 각각 다른 글꼴(고딕·제목체·명조·둥근체·손글씨·캘리)과 글자색(10색)으로 바꾸고 실시간 미리보기·localStorage 저장·[기본값 되돌리기], 신입이 부부면 신입 우선, 쇼츠형에도 적용 / v1.60 : 조편성 결과에서 조 안의 순서를 선배(일반) 먼저 → 신입(🌱) 뒤로 안정 정렬 — 신입을 각 조에 먼저 흩어 놓던 탓에 조 카드·카톡 복사·대진표 이미지·CSV에서 신입 이름이 맨 앞에 나와 '예의상 어색하다'는 지적을 반영했습니다. 선배끼리·신입끼리는 상대 순서를 그대로 두고 한 번만 나눠 붙입니다 / v1.59 : 🌱 신입 회원 일괄 지정 — 1명씩 고르던 드롭다운+[신입 지정] 버튼을 없애고, 전체 회원 이름 칩을 톡톡 눌러 한 번에 여러 명 지정·재터치로 해제하는 토글 UI로 개편(참석자 우선·불참 흐리게·카운트 배지·[전체 해제]), 위 명단 칩 🌱·아래 요약과 즉시 동기화 / v1.58 : 영천 웨스트우드 구장 일러스트 갤러리 수정 — 27홀 A·B·C라 D코스가 없는데 전 구장 공통으로 D코스 버튼이 붙어 404 깨진 그림이 났다. 구장별 일러스트 목록으로 분리해 영천은 대표·A·B·C·야간 라운드(yeongcheon_night.jpg), 36홀 구장은 대표·A·B·C·D로 두고, 장수 표기를 실제 장수로 바꿈 · 불러오기 실패 시 안내 문구 / v1.57 : v1.56 아이콘 유지 · 성우 8명→6명(남 v1·v3·v4 / 여 v2·v5·v8) 축소, v6·v7 오디오 24개(175.8MiB)와 도달 불가 gumi-dongnak 오디오 정리 / v1.56 : 홈 화면 앱 아이콘을 월계관 금테 풀블리드 엠블럼(crest_skygrass_master)으로 교체 -->
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-pro-192.png?v=178">
-<link rel="icon" type="image/png" sizes="512x512" href="icons/icon-pro-512.png?v=178">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/icon-pro-180.png?v=178">
-<link rel="manifest" href="manifest-v124.json?v=178">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-pro-192.png?v=179">
+<link rel="icon" type="image/png" sizes="512x512" href="icons/icon-pro-512.png?v=179">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/icon-pro-180.png?v=179">
+<link rel="manifest" href="manifest-v124.json?v=179">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Jua&family=Nanum+Pen+Script&family=Noto+Serif+KR:wght@700;900&family=Yeon+Sung&display=swap" rel="stylesheet">
@@ -1739,14 +1740,24 @@
   }
   .stg-hd-btn.say { background: linear-gradient(135deg,#065f46,#0f766e); color: #fff; border: 0; }
   .stg-hd-note { font-size: 11.5px; font-weight: 700; color: #b45309; margin: 7px 0 0; line-height: 1.45; }
+  /* v1.79 : 홀 상세 샷 빠른 필터 — [전체][🎯 티샷][↗️ 세컨샷·어프로치][⛳ 퍼팅] */
+  .stg-shot-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin: 4px 0 8px; }
+  .stg-shot-tab {
+    min-width: 0; border: 1.5px solid #94a3b8; background: #fff; color: #334155;
+    border-radius: 9px; padding: 8px 6px; font-family: inherit; font-size: 11.5px; font-weight: 900;
+    cursor: pointer; letter-spacing: -.3px; line-height: 1.25; word-break: keep-all;
+  }
+  .stg-shot-tab.on { background: linear-gradient(135deg,#b45309,#f59e0b); border-color: #b45309; color: #fff; }
+  .stg-shot-note { font-size: 11.5px; font-weight: 800; color: #b45309; margin: 0 0 6px; line-height: 1.45; }
 
   /* ================= v1.26 : 🎙️ AI 캐디 성우·상황 도우미 ================= */
-  .ai-vp { display: flex; align-items: center; gap: 6px; margin: 8px 0 0; flex-wrap: wrap; }
+  .ai-vp { display: flex; flex-direction: column; align-items: stretch; gap: 5px; margin: 8px 0 0; }
   .ai-vp-t { font-size: 12px; font-weight: 900; color: #78350f; }
-  .ai-vp-btns { display: flex; gap: 5px; flex: 1; }
+  .ai-vp-btns { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
   .ai-vpbtn {
-    flex: 1; border: 1.5px solid #fcd34d; background: #fffbeb; color: #92400e; border-radius: 10px;
-    padding: 8px 4px; font-family: inherit; font-size: 12px; font-weight: 900; cursor: pointer; line-height: 1.25;
+    border: 1.5px solid #fcd34d; background: #fffbeb; color: #92400e; border-radius: 10px;
+    padding: 9px 4px; min-height: 40px; font-family: inherit; font-size: 12.5px; font-weight: 900;
+    cursor: pointer; line-height: 1.25; white-space: nowrap;
   }
   .ai-vpbtn.on { background: linear-gradient(135deg,#b45309,#f59e0b); color: #fff; border-color: #b45309; }
   .ai-vp-note { font-size: 11px; font-weight: 700; color: #92400e; margin: 4px 0 0; line-height: 1.4; }
@@ -1765,6 +1776,17 @@
     padding: 7px 9px; font-family: inherit; font-size: 12px; font-weight: 900; cursor: pointer; line-height: 1.2;
   }
   .ai-schip.on { background: linear-gradient(135deg,#14532d,#176036); color: #fff; border-color: #d4af37; }
+  /* v1.79 : 샷 단계(티샷 / 세컨샷·어프로치 / 퍼팅) 선택 — 상황 칩과 별도 그룹 */
+  .ai-shot { margin-top: 7px; padding-top: 7px; border-top: 1px dashed #b9cbe4; }
+  .ai-shot-t { font-size: 11.5px; font-weight: 900; color: #14532d; letter-spacing: -.2px; }
+  .ai-shot-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-top: 4px; }
+  .ai-shotbtn {
+    border: 1.5px solid #c3d9ba; background: #fff; color: #14532d; border-radius: 9px;
+    padding: 8px 2px; min-height: 42px; font-family: inherit; font-size: 11.5px; font-weight: 900;
+    cursor: pointer; line-height: 1.22; letter-spacing: -.3px; word-break: keep-all;
+  }
+  .ai-shotbtn.on { background: linear-gradient(135deg,#b45309,#f59e0b); color: #fff; border-color: #b45309; }
+  .ai-shotnote { font-size: 10.5px; font-weight: 700; color: #14532d; margin: 4px 0 0; line-height: 1.4; }
   .ai-sit-foot { display: flex; gap: 5px; margin-top: 6px; }
   .ai-sit-dist {
     width: 96px; border: 1.5px solid #c3d9ba; border-radius: 9px; padding: 9px 8px; font-family: inherit;
@@ -1982,13 +2004,14 @@
     border: 1.5px solid #6ee7b7; font-size: 12px; font-weight: 800; color: #065f46; line-height: 1.5;
   }
   .stg-top3 { display: flex; flex-direction: column; gap: 7px; margin-top: 7px; }
-  .stg-top3-row { display: flex; gap: 8px; align-items: flex-start; background: rgba(251,191,36,.10); border: 1px solid rgba(251,191,36,.35); border-radius: 11px; padding: 8px 10px; }
-  .stg-top3-rank { flex: 0 0 22px; height: 22px; border-radius: 50%; background: #f59e0b; color: #1f2937; font-size: 12.5px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
-  .stg-top3-h { font-size: 13px; font-weight: 900; color: #fde68a; letter-spacing: -.2px; }
-  .stg-top3-w { font-size: 12.5px; font-weight: 700; color: #f3f4f6; line-height: 1.5; margin-top: 1px; }
-  .stg-top3-p { font-size: 12.5px; font-weight: 750; color: #a7f3d0; line-height: 1.5; margin-top: 2px; }
+  .stg-top3-row { display: flex; gap: 8px; align-items: flex-start; background: #fffbeb; border: 1.5px solid #f59e0b; border-radius: 11px; padding: 9px 10px; box-shadow: 0 1px 3px rgba(180,83,9,.12); }
+  .stg-top3-rank { flex: 0 0 22px; height: 22px; border-radius: 50%; background: #b45309; color: #fff; font-size: 12.5px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+  .stg-top3-h { font-size: 13.5px; font-weight: 900; color: #78350f; letter-spacing: -.2px; }
+  .stg-top3-w { font-size: 12.5px; font-weight: 700; color: #111827; line-height: 1.5; margin-top: 2px; }
+  .stg-top3-p { font-size: 12.5px; font-weight: 800; color: #065f46; line-height: 1.5; margin-top: 3px; }
   .stg-hd-grid { display: grid; grid-template-columns: 1fr; gap: 6px; }
-  .stg-hd-cell b { color: #fde68a; }
+  /* v1.79 : 밝은 카드(#f8fafc) 위의 연노랑 제목(#fde68a)은 읽히지 않아 진한 청록으로 바꿈 */
+  .stg-hd-cell b { color: #0f766e; }
 
   /* ================= v1.29 : 양평누리 1호 명품 모범 구장 ================= */
   .ypn-hero { display: flex; align-items: center; gap: 9px; margin: 10px 0 2px; padding: 10px 11px; border-radius: 13px;
@@ -3458,9 +3481,9 @@
     <path d="M102 18 L126 76 Q130 84 140 81 L142 75" stroke="#0f4725" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
   </svg>
   <div class="header-top">
-    <img class="brand-logo" src="icons/icon-pro-header.png?v=178" alt="파크골프 AI 프로 — 골드 월계관 마스터스 메달리언" width="40" height="40" decoding="async">
+    <img class="brand-logo" src="icons/icon-pro-header.png?v=179" alt="파크골프 AI 프로 — 골드 월계관 마스터스 메달리언" width="40" height="40" decoding="async">
     <div class="title" id="headerTitle">파크골프 경기위원장 조편성</div>
-    <span class="badge-ver">v1.78</span>
+    <span class="badge-ver">v1.79</span>
   </div>
   <div class="sub-status" id="headerStatus">참석 0명 · 선택 홀 0개 · 직전 이력 없음</div>
 </div>
@@ -4159,7 +4182,7 @@
     <div class="card sch-head">
       <div class="card-title">
         <span>🎓 파크골프 AI 학교</span>
-        <span class="sch-ver">v1.78</span>
+        <span class="sch-ver">v1.79</span>
       </div>
       <p class="sch-lead">예습 → 실전 → 성적표 처방까지 한 줄로 이어집니다. 라운드 전 3분만 투자하세요.</p>
       <div class="sch-flow">
@@ -4782,7 +4805,7 @@
       </div>
       <div class="ai-vp">
         <span class="ai-vp-t">🎙️ 성우</span>
-        <div class="ai-vp-btns" style="grid-template-columns:repeat(2,1fr);">
+        <div class="ai-vp-btns">
           <button class="ai-vpbtn" data-voice="v1" onclick="setAiCaddyVoiceGender('v1')">🎙️ 아나운서</button>
           <button class="ai-vpbtn" data-voice="v2" onclick="setAiCaddyVoiceGender('v2')">🌿 코치</button>
           <button class="ai-vpbtn" data-voice="v3" onclick="setAiCaddyVoiceGender('v3')">🏌️ 베테랑</button>
@@ -4791,7 +4814,6 @@
           <button class="ai-vpbtn" data-voice="v8" onclick="setAiCaddyVoiceGender('v8')">⚡ 요약</button>
         </div>
       </div>
-      </div>
       <p class="ai-vp-note" id="aiVoiceNote">지금 성우: 🎙️ 차분한 아나운서</p>
       <div class="ai-input-row">
         <input type="text" id="aiCaddyInput" placeholder="예: A1번망 맞았는데 어떻게 하죠?" onkeydown="if(event.key==='Enter'){event.preventDefault();askAiCaddy();}">
@@ -4799,11 +4821,20 @@
       </div>
       <div class="ai-sit">
         <div class="ai-sit-t">⚡ 터치로 다음 샷 묻기</div>
-        <p class="ai-sit-s">구장·홀을 고르고 지금 공 위치를 누르면, 그 홀 제원에 맞춰 다음 샷을 알려 드립니다.</p>
+        <p class="ai-sit-s">구장·홀을 고르고 샷 단계와 지금 공 위치를 누르면, 그 홀 제원에 맞춰 그 단계의 공략만 골라 알려 드립니다.</p>
         <div class="ai-sit-row">
           <select id="aiSitCourse" onchange="aiSitCourseChange()" aria-label="구장 선택"></select>
           <select id="aiSitCourseKey" onchange="aiSitKeyChange()" aria-label="코스 선택"></select>
           <select id="aiSitHole" onchange="aiSitPreview()" aria-label="홀 선택"></select>
+        </div>
+        <div class="ai-shot" id="aiShotChips">
+          <span class="ai-shot-t">🏌️ 샷 단계</span>
+          <div class="ai-shot-btns">
+            <button class="ai-shotbtn" data-shot="tee" onclick="aiShotPick('tee')">🎯 티샷</button>
+            <button class="ai-shotbtn" data-shot="second" onclick="aiShotPick('second')">↗️ 세컨샷(어프로치)</button>
+            <button class="ai-shotbtn" data-shot="putt" onclick="aiShotPick('putt')">⛳ 퍼팅</button>
+          </div>
+          <p class="ai-shotnote" id="aiShotNote">샷 단계를 고르면 그 단계 공략만 답합니다. 고르지 않으면 지금 위치로 자동 판단합니다.</p>
         </div>
         <div class="ai-sit-chips" id="aiSitChips"></div>
         <div class="ai-sit-foot">
@@ -13588,11 +13619,11 @@ function saveStrategyTxt(slug) {
 const STRATEGY_VOICE_KEY = "parkgolf_strategy_voice_v128";
 const STRATEGY_VOICES = [
   { k: "v1", n: "차분한 아나운서", g: "남", emo: "🎙️", rate: 0.95, pitch: 0.90, d: "인준 · 낮고 차분하게" },
-  { k: "v2", n: "다정한 여 코치", g: "여", emo: "🌿", rate: 0.97, pitch: 1.05, d: "선희 · 부드럽고 또렷하게" },
-  { k: "v3", n: "묵직한 베테랑", g: "남", emo: "🏌️", rate: 0.88, pitch: 0.75, d: "인준 · 아주 느리고 낮게" },
-  { k: "v4", n: "활기찬 필드 캐디", g: "남", emo: "⛳", rate: 1.00, pitch: 1.15, d: "인준 · 밝고 경쾌하게" },
+  { k: "v2", n: "다정한 여 코치", g: "여", emo: "🌿", rate: 0.97, pitch: 1.08, d: "선희 · 부드럽고 또렷하게" },
+  { k: "v3", n: "묵직한 베테랑", g: "남", emo: "🏌️", rate: 0.86, pitch: 0.72, d: "인준 · 아주 느리고 낮게" },
+  { k: "v4", n: "활기찬 필드 캐디", g: "남", emo: "⛳", rate: 1.02, pitch: 1.15, d: "인준 · 밝고 경쾌하게" },
   { k: "v5", n: "밝은 안내 성우", g: "여", emo: "☀️", rate: 1.00, pitch: 1.25, d: "엠마 · 환하고 또박또박" },
-  { k: "v8", n: "빠른 핵심 요약", g: "여", emo: "⚡", rate: 1.06, pitch: 1.35, d: "선희 · 빠르고 또렷하게" }
+  { k: "v8", n: "빠른 핵심 요약", g: "여", emo: "⚡", rate: 1.08, pitch: 1.32, d: "선희 · 빠르고 또렷하게" }
 ];
 const STRATEGY_AUDIO_MAP = {"hwacheon-sancheoneo":["v1","v2","v3","v4","v5","v8"],"yecheon-hancheon":["v1","v2","v3","v4","v5","v8"],"changwon-daesan":["v1","v2"],"asan-isunsin":["v1","v2","v3","v4","v5","v8"],"yeouido":["v1","v2","v3","v4","v5","v8"],"icheon":["v1","v2"],"gumi-dongrak":["v1","v2","v3","v4","v5","v8"],"yangsan-hwangsan":["v1","v2","v3","v4","v5","v8"],"yangpyeongnuri":["v1","v2","v3","v4","v5","v8"],"pocheon":["v1","v2","v3","v4","v5","v8"],"uiseong":["v1","v2","v3","v4","v5","v8"],"hayang-mulbit":["v1","v2","v3","v4","v5","v8"],"chuncheon-soyanggang":["v1","v2"],"busan-samnak":["v1","v2"],"cheongju-mihogang":["v1","v2","v3"],"gwangju-seungchon":["v1","v2"],"daejeon-gapcheon":["v1","v2","v3"],"wonju-taejang":["v1","v2"],"buyeo-baekmagang":["v1","v2"],"jamsil":["v1","v2"],"daegu-geumho":["v1","v2"],"pohang-gokgang":["v1","v2"],"chuncheon-seomyeon":["v1","v2"],"noeul":["v1","v2","v3"],"yangpyeong-gangsang":["v1","v2"],"jeju-hoecheon":["v1","v2"],"gyeongsan":["v1","v2"],"naju-yeongsangang":["v1","v2"]};
 /* v1.40 : 9호 영천·10호 성주는 남 InJoon(v1)·여 SunHi(v2) 2성우만 녹음되어 있다.
@@ -13644,6 +13675,7 @@ function setStrategyVoice(k) {
   if (!STRATEGY_VOICES.filter(function (x) { return x.k === k; }).length) return;
   strategyVoice = k;
   strategyVoiceSave();
+  aiCaddyVoiceObj = null;          /* v1.79 : 성우를 바꾸면 폰 음성도 새로 고른다(옛 목소리 접착 방지) */
   strategyVoicePaint();
   playStrategySample(k);
   if (STG_HOLE.slug) playStrategyHoles(STG_HOLE.slug, true);
@@ -24826,12 +24858,31 @@ function stgHoleDetailHtml(c, h) {
   const secondTxt = ypn ? ypnFill(h.second, a) : h.second;
   const powerTxt = ypn ? (h.power + " " + ypnPowerNote()) : h.power;
   const puttTxt = ypn ? (h.putt + (ypnPuttNote(c) ? " " + ypnPuttNote(c) : "")) : h.putt;
+  /* v1.79 : 선택한 샷 단계(티샷 / 세컨샷·어프로치 / 퍼팅)에 맞는 칸만 보여 준다 — [전체]면 모두 */
+  const SHOT = (typeof STG_SHOT === "string") ? STG_SHOT : "";
+  const shotCells = [
+    { st: ["tee"], t: "🎯 티샷 조준", v: aimTxt },
+    { st: ["tee"], t: "💪 스윙 강도", v: powerTxt },
+    { st: ["second"], t: "↗️ 세컨드·어프로치", v: secondTxt },
+    { st: ["tee", "second"], t: "⚠️ 위험 요소", v: h.risk },
+    { st: ["tee", "second"], t: "⚔️ 공격 루트", v: h.attack },
+    { st: ["tee", "second"], t: "🛡️ 안전 루트", v: h.safe },
+    { st: ["putt"], t: "⛳ 그린·퍼트", v: puttTxt }
+  ];
+  let cellHtml = "";
+  shotCells.forEach(function (x) { if (!SHOT || x.st.indexOf(SHOT) >= 0) cellHtml += stgHoleCell(x.t, x.v); });
+  const shotTabDef = [["", "전체"], ["tee", "🎯 티샷"], ["second", "↗️ 세컨샷·어프로치"], ["putt", "⛳ 퍼팅"]];
+  const shotTabsHtml = '<div class="stg-shot-tabs">' + shotTabDef.map(function (t) {
+    return '<button class="stg-shot-tab' + (SHOT === t[0] ? " on" : "") + '" onclick="stgShotPick(\'' + t[0] + '\')">' + t[1] + "</button>";
+  }).join("") + "</div>";
   let s = '<div class="stg-hd-box">' +
     '<div class="stg-hd-head"><span class="stg-hd-name">' + factEsc(h.cl) + " " + h.h + "번 홀 · 실전 공략</span>" +
       (ypnKnown(h) ? "<span " + pill + ">파" + h.par + "</span><span " + pill + ">" + h.m + "m</span>"
         : '<span class="stg-hd-pill" style="background:#fef3c7;color:#92400e;border-color:#fcd34d;">' + YPN_UNK_PM + "</span>") +
       (ypn && h.basis ? '<span class="stg-hd-basis">' + factEsc(h.basis) + "</span>" : "") +
       '<button class="stg-hd-btn" style="margin-left:auto;padding:6px 10px;" onclick="stgCloseHole()">닫기</button></div>';
+  s += shotTabsHtml;
+  if (SHOT) s += '<p class="stg-shot-note">' + (SHOT === "tee" ? "🎯 티샷" : (SHOT === "second" ? "↗️ 세컨샷·어프로치" : "⛳ 퍼팅")) + " 단계만 보고 있습니다. 위 칸을 누르면 그 단계 공략만 바뀝니다.</p>";
   if (ypn) {
     s += '<p class="ypn-h-title">' + factEsc(h.title || "") + "</p>";
     s += '<p class="ypn-story">' + factEsc(h.story || "") + "</p>";
@@ -24841,15 +24892,8 @@ function stgHoleDetailHtml(c, h) {
     else s += '<p class="ypn-live">🎯 ' + ypnPlanLine(h) + " · 힘 " + (h.m <= 45 ? "35" : (h.m <= 55 ? "40~45" : "45~50")) + "퍼센트</p>";
     s += ypnCondBar("Hole", c);
   }
-  s += '<div class="stg-hd-grid">' +
-      stgHoleCell("🎯 티샷 조준", aimTxt) +
-      stgHoleCell("💪 스윙 강도", powerTxt) +
-      stgHoleCell("↗️ 세컨드·어프로치", secondTxt) +
-      stgHoleCell("⚠️ 위험 요소", h.risk) +
-      stgHoleCell("⚔️ 공격 루트", h.attack) +
-      stgHoleCell("🛡️ 안전 루트", h.safe) +
-      stgHoleCell("⛳ 그린·퍼트", puttTxt) +
-    "</div>" +
+  s += '<div class="stg-hd-grid">' + cellHtml + "</div>" +
+    (SHOT && !cellHtml ? '<p class="stg-hd-tips">이 홀은 그 단계 공략 칸이 비어 있습니다. [전체]를 누르면 나머지 공략을 볼 수 있습니다.</p>' : "") +
     (h.t ? '<p class="stg-hd-tips">' + factEsc(h.t) + "</p>" : "") +
     (ypn && h.fact ? '<p class="ypn-fact">📌 근거 · ' + factEsc(h.fact) + "</p>" : "");
   let btns = '<div class="stg-hd-btns">' +
@@ -24861,8 +24905,31 @@ function stgHoleDetailHtml(c, h) {
     const v = ypnVideoFor(c, h.c);
     if (v) btns += '<button class="stg-hd-btn" onclick="ypnPlayVideo(\'' + v.id + '\',\'' + factEsc(String(v.title).replace(/'/g, "")) + '\')">🎬 ' + h.c + '코스 영상</button>';
   }
+  btns += '<button class="stg-hd-btn" style="grid-column:1/-1;background:linear-gradient(135deg,#b45309,#f59e0b);color:#fff;border:0;min-height:44px;font-size:13.5px;" onclick="stgAskAiCaddy()">🎙️ 이 홀 AI 캐디에 묻기</button>';
   btns += "</div></div>";
   return s + btns;
+}
+
+/* v1.79 : 8 공략 홀 상세 — 샷 단계 빠른 필터 상태와 다시 그리기 */
+let STG_SHOT = "";
+function stgShotPick(k) {
+  STG_SHOT = (k === "tee" || k === "second" || k === "putt") ? k : "";
+  stgHoleDetailRender();
+}
+function stgHoleDetailRender() {
+  const c = strategyBySlug(STG_CUR.slug);
+  if (!c) return;
+  const h = (c.holes || []).filter(function (x) { return x.c === STG_CUR.ckey && x.h === STG_CUR.h; })[0];
+  if (!h) return;
+  const det = document.getElementById("stgHole-" + c.slug);
+  if (det) det.innerHTML = stgHoleDetailHtml(c, h);
+}
+function stgAskAiCaddy() {
+  const c = strategyBySlug(STG_CUR.slug);
+  if (!c) return;
+  const h = (c.holes || []).filter(function (x) { return x.c === STG_CUR.ckey && x.h === STG_CUR.h; })[0];
+  if (!h) return;
+  aiCaddyPrefill(c.slug, h.c, h.h, STG_SHOT);
 }
 
 function stgHoleText(c, h) {
@@ -25017,7 +25084,7 @@ function stgWalkTts(c, gen) {
   try {
     window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(strategyWalkText(c));
-    u.lang = "ko-KR"; u.rate = 0.94; u.pitch = aiVoicePitch(); u.volume = 1;
+    u.lang = "ko-KR"; u.rate = aiVoiceRate(); u.pitch = aiVoicePitch(); u.volume = 1;
     const v = aiCaddyPickVoice();
     if (v) u.voice = v;
     u.onend = function () { if (gen === STG_HOLE.gen) stopStrategyHoles(false); };
@@ -25515,15 +25582,21 @@ function aiCaddyTtsSupported() {
 function aiCaddyPickVoice() {
   try {
     const vs = window.speechSynthesis.getVoices() || [];
-    const want = strategyVoice === "f" ? /(sunhi|female|woman|여|yuna|jimin|seo|heami)/i : /(injoon|male|man|남|gook|min|hyunsu)/i;
-    let v = null, ko = null;
+    /* v1.79 : 옛 "f" 하드코딩 대신 STRATEGY_VOICES 프로필의 성별(g)을 그대로 쓴다 */
+    const male = strategyVoiceObj(strategyVoice).g !== "여";
+    const want = male ? /(injoon|male|man|남|gook|min|hyunsu|inhoon)/i
+      : /(sunhi|female|woman|여|yuna|jimin|seo|heami)/i;
+    let v = null, ko = null, koOther = null;
     for (let i = 0; i < vs.length; i++) {
       const nm = (vs[i].name || "") + " " + (vs[i].voiceURI || "");
       if (!/^ko/i.test(vs[i].lang || "")) continue;
       if (!ko) ko = vs[i];
       if (want.test(nm)) { v = vs[i]; break; }
+      if (!koOther && /(male|female|man|woman|남|여)/i.test(nm)) koOther = vs[i];
     }
-    return v || ko;
+    /* 이름에 성별 단서가 없는 폰(안드로이드 기본 TTS 등)은 기본 한국어 음성 하나로 읽고,
+       높낮이(pitch)·속도(rate)로 성우 6명을 구분한다. */
+    return v || ko || koOther;
   } catch (e) { return null; }
 }
 function updateAiCaddyVoiceUi() {
@@ -25572,7 +25645,7 @@ function speakAiCaddy(text, force) {
     window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
     u.lang = "ko-KR";
-    u.rate = 0.94;
+    u.rate = aiVoiceRate();
     u.pitch = aiVoicePitch();
     u.volume = 1;
     aiCaddyVoiceObj = aiCaddyPickVoice() || aiCaddyVoiceObj;
@@ -25897,6 +25970,8 @@ function openAiCaddy() {
   const m = document.getElementById("aiCaddyModal");
   if (!m) return;
   m.classList.add("open");
+  strategyVoicePaint();          /* v1.79 : 지금 성우(.on)·#aiVoiceNote 즉시 동기화 */
+  aiShotPaint();
   renderAiCaddyChips();
   updateAiCaddyVoiceUi();
   updateAiCaddySrUi();
@@ -26050,8 +26125,10 @@ function aiCaddyCopyText(text) {
 
 /* ================= v1.26 : 🎯 구장·홀 지정 조회 + 내 볼 위치 기반 다음 샷 ================= */
 
-/* ---- 성우 높낮이 (MP3는 실제 성우, 폰 TTS는 높낮이로 구분) ---- */
-function aiVoicePitch() { return strategyVoice === "f" ? 1.12 : 0.86; }
+/* ---- 성우 높낮이·속도 (MP3는 실제 성우, 폰 TTS는 성우 프로필의 높낮이·속도로 구분) ----
+   v1.79 : 옛 strategyVoice === "f" 하드코딩을 없애고 STRATEGY_VOICES 의 pitch·rate 를 그대로 쓴다. */
+function aiVoicePitch() { return Number(strategyVoiceObj(strategyVoice).pitch) || 1; }
+function aiVoiceRate() { return Number(strategyVoiceObj(strategyVoice).rate) || 1; }
 
 /* ---- 1) 질문에서 구장·코스·홀·상황을 뽑아낸다 ---- */
 const AI_SIT_WORDS = [
@@ -26135,16 +26212,94 @@ function aiParseHoleQuery(q, c) {
   return { ck: key, h: hn, hole: hole };
 }
 
-/* ---- 2) 다음 샷 공략 문장 만들기 ---- */
+/* ---- 2) 샷 단계·위치별 공략 문장 만들기 (v1.79) ----
+   stage: ""(자동 판단) | "tee"(티샷) | "second"(세컨샷·어프로치) | "putt"(퍼팅)
+   - 티샷   : 조준(aim)·스윙 강도(power)·바람·위험·공격/안전 루트
+   - 세컨샷 : second·러프/벙커/그린 앞·경사·바람
+   - 퍼팅   : putt·오르막/내리막·거리
+   상황 칩(words)은 세 단계 안에서 위치·경사를 다듬는 데 함께 쓴다. */
+const AI_SHOT_STAGES = [
+  { k: "tee", n: "🎯 티샷", label: "티샷" },
+  { k: "second", n: "↗️ 세컨샷(어프로치)", label: "세컨샷(어프로치)" },
+  { k: "putt", n: "⛳ 퍼팅", label: "퍼팅" }
+];
+let aiShotStage = "";
+function aiShotStageObj(k) {
+  const a = AI_SHOT_STAGES.filter(function (x) { return x.k === k; });
+  return a.length ? a[0] : null;
+}
+function aiShotStageLabel(k) { const o = aiShotStageObj(k); return o ? o.label : "자동 판단"; }
+function aiShotStageName(k) { const o = aiShotStageObj(k); return o ? o.n : ""; }
+function aiShotSet(k) { aiShotStage = (k === "tee" || k === "second" || k === "putt") ? k : ""; aiShotPaint(); }
+function aiShotPick(k) {
+  if (!aiShotStageObj(k)) return;
+  aiShotStage = (aiShotStage === k) ? "" : k;   /* 같은 칩을 다시 누르면 자동 판단으로 돌아간다 */
+  aiShotPaint();
+  aiSitPreview();
+}
+function aiShotPaint() {
+  const chips = document.querySelectorAll("#aiShotChips .ai-shotbtn");
+  for (let i = 0; i < chips.length; i++) chips[i].classList.toggle("on", chips[i].getAttribute("data-shot") === aiShotStage);
+  const note = document.getElementById("aiShotNote");
+  if (note) note.textContent = aiShotStage
+    ? ("지금 샷 단계: " + aiShotStageName(aiShotStage) + " — 이 단계 공략만 답합니다.")
+    : "샷 단계를 고르면 그 단계 공략만 답합니다. 고르지 않으면 지금 위치로 자동 판단합니다.";
+}
+
 function aiNextShotLines(c, h, sit) {
   const plan = stgHolePlan(h);
   const words = sit.words || [];
   const has = function (k) { return words.indexOf(k) >= 0; };
   const rest = sit.dist || 0;
+  const known = ypnKnown(h);
   const L = [];
+  let stage = sit.stage || "";
   const pos = has("그린 위") ? "그린 위" : (has("벙커") ? "벙커" : (has("그린 앞") ? "그린 앞" : (has("러프") ? "러프" : "페어웨이")));
+  /* 그린 위에서 '세컨샷'을 고르면 실제로는 퍼트 단계다 */
+  if (stage === "second" && pos === "그린 위") stage = "putt";
   L.push("📍 " + h.cl + " " + h.h + "번 · " + ypnPM(h, " · ") +
-    (rest ? " · 남은 거리 약 " + rest + "m" : "") + " · 지금 위치 " + pos);
+    (rest ? " · 남은 거리 약 " + rest + "m" : "") +
+    (stage ? " · " + aiShotStageName(stage) + " 단계" : " · 지금 위치 " + pos));
+  if (!known) L.push("ℹ️ 이 구장·코스는 홀별 파·거리가 공개되지 않았습니다. 티 표지판의 숫자를 함께 보고, 아래 단계별 정석을 쓰세요.");
+
+  /* ---------- ① 티샷 ---------- */
+  if (stage === "tee") {
+    const teeTxt = known ? String((ypnIs(c) ? ypnFill(plan.tee, ypnAdj(h)) : plan.tee) || "페어웨이 중앙").replace(/[.\s]+$/, "") : "파3이면 그린 중앙, 파4·5면 페어웨이 중앙 — 티 표지판의 파를 먼저 읽습니다";
+    L.push("🎯 티샷 목표: " + teeTxt + ".");
+    L.push("💪 스윙: " + (h.power || (known ? (h.par === 3 ? "힘 35~45퍼센트, 백스윙 3분의 1." : (h.par === 5 ? "힘 65퍼센트로 세 번에 나눠 칩니다." : "힘 60~65퍼센트, 백스윙 3분의 2.")) : "파3은 힘 35~45퍼센트, 파4는 60~65퍼센트, 파5는 3분의 1씩 나눠 칩니다.")));
+    if (has("맞바람")) L.push("🌬️ 바람: 맞바람은 백스윙 한 단계 크게, 공은 낮게. 방향이 흔들리면 방향부터 잡습니다.");
+    else if (has("뒷바람")) L.push("🌬️ 바람: 뒷바람은 공이 더 갑니다. 한 단계 줄이고 그린 뒤를 먼저 봅니다.");
+    else if (has("옆바람")) L.push("🌬️ 바람: 옆바람은 바람 부는 쪽으로 조금 겨냥합니다.");
+    else L.push("🌬️ 바람: 티 위에서 깃발을 한 번 확인하고, 바람이 있으면 탄도를 낮춰 방향부터 잡습니다.");
+    if (h.risk) L.push("⚠️ 위험: " + h.risk);
+    if (h.attack) L.push("⚔️ 공격 루트: " + h.attack);
+    if (h.safe) L.push("🛡️ 안전 루트: " + h.safe);
+    if (rest) L.push("📏 참고: 남은 " + rest + "m면 티샷을 " + (rest <= 60 ? "그린 앞에 떨어뜨리는" : "페어웨이 중앙에 두는") + " 쪽으로 잡습니다.");
+    L.push("🛡️ 티샷 원칙: 첫 샷은 그린을 넘기지 말고 페어웨이 안쪽에 두는 것이 먼저입니다.");
+    return L;
+  }
+
+  /* ---------- ② 퍼팅 ---------- */
+  if (stage === "putt") {
+    const puttTxt = h.putt ? (ypnIs(c) ? h.putt + (ypnPuttNote(c) ? " " + ypnPuttNote(c) : "") : h.putt) : "";
+    L.push("⛳ 퍼트 목표: 홀컵을 바로 보지 말고 홀 뒤 30cm를 지나가게 칩니다.");
+    if (puttTxt) L.push("⛳ 그린·퍼트 공략: " + puttTxt);
+    if (has("내리막")) L.push("💪 스윙: 내리막은 백스윙을 절반으로 줄이고 팔로스루도 짧게 끊어 속도를 죽입니다.");
+    else if (has("오르막")) L.push("💪 스윙: 오르막은 조금 단단하게. 백스윙은 짧고 팔로스루를 길게 보냅니다.");
+    else L.push("💪 스윙: 백스윙과 팔로스루를 같은 길이로, 손목은 쓰지 않고 어깨로만.");
+    if (rest) L.push("📏 거리: 남은 " + rest + "m면 " + (rest <= 2 ? "손목 퍼트로 짧게" : (rest <= 5 ? "백스윙 4분의 1" : (rest <= 10 ? "백스윙 3분의 1" : "백스윙 절반"))) + ", 홀컵 " + (rest <= 3 ? "20" : "30") + "cm 지나치는 힘으로 칩니다.");
+    else L.push("📏 거리: 경사 위쪽 발에 체중 60퍼센트를 두고, 남은 거리의 3분의 1을 랜딩으로 생각합니다.");
+    if (has("맞바람")) L.push("🌬️ 바람: 마른 그린에 맞바람이면 퍼트가 짧게 남습니다. 조금 세게.");
+    L.push("🛡️ 안전: 3퍼트를 피하는 것이 먼저. 첫 퍼트는 홀컵 30cm 지나치는 거리면 충분합니다.");
+    return L;
+  }
+
+  /* ---------- ③ 세컨샷·어프로치 : 단계 표시를 먼저 달고, 아래 위치별 공략을 이어 쓴다 ---------- */
+  if (stage === "second") {
+    L.push("↗️ 세컨샷·어프로치 단계 — 지금 위치에서 그린에 올리는 한 타만 봅니다." +
+      (pos === "러프" ? " 러프에서는 먼저 페어웨이 복귀입니다." : (pos === "벙커" ? " 벙커에서는 탈출이 먼저입니다." : "")));
+    if (h.second) L.push("↗️ 세컨드 공략: " + (ypnIs(c) ? ypnFill(h.second, ypnAdj(h)) : h.second));
+  }
 
   if (pos === "그린 위") {
     L.push("🎯 목표: 홀컵을 바로 보지 말고 홀 뒤 30cm를 지나가게 칩니다.");
@@ -26153,6 +26308,7 @@ function aiNextShotLines(c, h, sit) {
     else L.push("💪 스윙: 백스윙과 팔로스루를 같은 길이로, 손목은 쓰지 않고 어깨로만.");
     L.push("📐 탄도: 띄우지 않고 굴립니다. " + (rest ? "남은 " + rest + "m면 홀까지 3분의 1 지점을 랜딩으로." : "경사 위쪽 발에 체중 60%."));
     L.push("🛡️ 안전: 3퍼트를 피하는 것이 먼저. 첫 퍼트는 홀을 30cm 지나치는 거리면 충분합니다.");
+    if (stage === "second") L.push("⛳ 그린 위는 [⛳ 퍼팅] 단계로 물어보시면 더 자세히 답합니다.");
     return L;
   }
   if (pos === "벙커") {
@@ -26194,7 +26350,7 @@ function aiNextShotLines(c, h, sit) {
     L.push("🎯 목표: 그린까지 " + rest + "m면 한 번에 노리지 않습니다. 넓은 페어웨이에 보내 다음 샷을 남깁니다.");
     L.push("💪 스윙: 백스윙 3분의 2, 힘 80~90%까지만. 방향을 먼저 잡습니다.");
   } else {
-    L.push("🎯 목표: " + plan.tee + ".");
+    L.push("🎯 목표: " + (stage === "second" ? "그린 중앙. 남은 거리를 넣어 주시면 힘을 배분해 드립니다." : plan.tee + "."));
     L.push("💪 스윙: 백스윙과 팔로스루를 같은 길이로, 힘은 70~80%.");
   }
   if (has("오르막")) L.push("📐 경사: 오르막은 거리가 10~20% 줄어듭니다. 한 단계 크게 잡고 낮게 보냅니다.");
@@ -26292,19 +26448,21 @@ function aiAnswerHole(c, hole, sit, q, fromVoice) {
   const box = document.getElementById("aiCaddyAnswer");
   if (!box) return;
   const lines = sit ? aiNextShotLines(c, hole, sit) : aiHoleSpecLines(c, hole);
+  const known = ypnKnown(hole);
+  const stageName = (sit && sit.stage) ? aiShotStageName(sit.stage) : "";
   const it = {
-    cat: sit ? "다음 샷 공략" : "홀 공략",
+    cat: sit ? (stageName ? aiShotStageLabel(sit.stage) + " 공략" : "다음 샷 공략") : "홀 공략",
     icon: sit ? "🎯" : "⛳",
-    title: (sit ? "다음 샷 · " : "") + hole.cl + " " + hole.h + "번 · 파" + hole.par + " · " + hole.m + "m",
+    title: (sit ? (stageName ? stageName + " · " : "다음 샷 · ") : "") + hole.cl + " " + hole.h + "번 · " + ypnPM(hole, " · "),
     lines: lines,
-    ref: "8.공략 · " + c.name + " / " + (c.verified || "홀별 표"),
+    ref: "8.공략 · " + c.name + " / " + (known ? (c.verified || "홀별 표") : "홀별 제원 미공개 · 단계별 정석"),
     slug: c.slug, ckey: hole.c, h: hole.h, sit: !!sit,
     cname: c.name, holeLabel: hole.cl + " " + hole.h + "번 홀"
   };
   aiCaddyLastAnswer = [it];
   let html = '<div class="ai-q">“' + factEsc(q) + '”</div>' + aiHoleCardHtml(it, 0);
   html += '<div class="ai-more">' + (sit
-    ? "남은 거리·경사·바람을 함께 말하면 더 정확합니다. 아래 [⚡ 터치로 다음 샷 묻기]로도 바로 됩니다."
+    ? "샷 단계 칩을 바꾸면 그 단계 공략만 따로 보여 드립니다. 남은 거리·경사·바람을 함께 고르면 더 정확합니다."
     : "지금 공 위치(러프·벙커·오르막·맞바람 등)를 함께 말하면 다음 샷 공략까지 답해 드립니다.") + "</div>";
   if (fromVoice && !aiCaddyVoiceOn) html += '<div class="ai-more">🔊 음성 읽기가 꺼져 있습니다. [🔊 다시 듣기]를 누르면 읽어 드립니다.</div>';
   box.innerHTML = html;
@@ -26348,6 +26506,34 @@ function aiHoleTryAnswer(q, fromVoice) {
 /* ---- 4) 터치로 다음 샷 묻기 (구장 + 홀 + 위치 칩 + 남은 거리) ---- */
 const AI_SIT_CHIPS = ["페어웨이", "러프", "벙커", "오르막", "내리막", "맞바람", "뒷바람", "그린 앞"];
 
+/* v1.79 : 홀별 제원이 없는 구장(원주·창원·포항·나주)도 코스·홀 선택지가 비지 않게 하는 폴백
+   - holes 가 있으면 그대로 쓰고,
+   - 없으면 grades 이름에서 코스 글자(A~F)를 뽑아 A~D코스 + 1~9번 홀을 만든다.
+   - 만든 홀은 파·거리를 null 로 두어 '파·거리 미확인 · 티 표지판 확인'으로만 표시한다(추측 숫자 금지). */
+function aiSitFallbackKeys(c) {
+  const out = [];
+  ((c && c.grades) || []).forEach(function (g) {
+    const m = String(g.n || "").match(/[A-F]/g);
+    if (m) m.forEach(function (k) { if (out.indexOf(k) < 0) out.push(k); });
+  });
+  return out.length ? out.slice(0, 6) : ["A", "B"];
+}
+function aiSitHoleLabel(c, k) {
+  const h = ((c && c.holes) || []).filter(function (x) { return x.c === k; })[0];
+  return h ? h.cl : (k + "코스");
+}
+function aiSitKeys(c) {
+  const keys = stgHoleCourseKeys(c);
+  return keys.length ? keys : aiSitFallbackKeys(c);
+}
+function aiSitHoles(c, key) {
+  const hs = ((c && c.holes) || []).filter(function (h) { return h.c === key; });
+  if (hs.length) return hs;
+  const out = [];
+  for (let i = 1; i <= 9; i++) out.push({ c: key, cl: aiSitHoleLabel(c, key), h: i, par: null, m: null, guess: true });
+  return out;
+}
+
 function aiSitCourse() { return strategyBySlug(document.getElementById("aiSitCourse").value); }
 function aiSitKey() { const el = document.getElementById("aiSitCourseKey"); return el ? el.value : ""; }
 function aiSitHoleNo() { const el = document.getElementById("aiSitHole"); return el ? parseInt(el.value, 10) || 0 : 0; }
@@ -26365,6 +26551,7 @@ function aiSitInit() {
   if (chips) chips.innerHTML = AI_SIT_CHIPS.map(function (k) {
     return '<button class="ai-schip" data-k="' + k + '" onclick="aiSitToggle(this)">' + k + "</button>";
   }).join("");
+  aiShotPaint();
   aiSitCourseChange();
 }
 
@@ -26373,17 +26560,11 @@ function aiSitCourseChange() {
   const keyEl = document.getElementById("aiSitCourseKey");
   const holeEl = document.getElementById("aiSitHole");
   if (!c || !keyEl || !holeEl) return;
-  const keys = stgHoleCourseKeys(c);
-  if (!keys.length) {
-    keyEl.innerHTML = '<option value="">코스 단위</option>';
-    holeEl.innerHTML = '<option value="">—</option>';
-    aiSitPreview();
-    return;
-  }
+  const keys = aiSitKeys(c);
   keyEl.innerHTML = keys.map(function (k) {
-    return '<option value="' + k + '">' + factEsc(stgHoleLabel(c, k)) + "</option>";
+    return '<option value="' + k + '">' + factEsc(aiSitHoleLabel(c, k)) + "</option>";
   }).join("");
-  const hs = (c.holes || []).filter(function (h) { return h.c === keys[0]; });
+  const hs = aiSitHoles(c, keys[0]);
   holeEl.innerHTML = hs.map(function (h) {
     return '<option value="' + h.h + '">' + h.h + "번</option>";
   }).join("");
@@ -26393,7 +26574,7 @@ function aiSitKeyChange() {
   const c = aiSitCourse();
   const holeEl = document.getElementById("aiSitHole");
   if (!c || !holeEl) return;
-  const hs = (c.holes || []).filter(function (h) { return h.c === aiSitKey(); });
+  const hs = aiSitHoles(c, aiSitKey());
   holeEl.innerHTML = hs.map(function (h) { return '<option value="' + h.h + '">' + h.h + "번</option>"; }).join("");
   aiSitPreview();
 }
@@ -26406,16 +26587,21 @@ function aiSitChipsOn() {
 function aiSitCurrentHole() {
   const c = aiSitCourse();
   if (!c) return null;
-  return (c.holes || []).filter(function (h) { return h.c === aiSitKey() && h.h === aiSitHoleNo(); })[0] || null;
+  return aiSitHoles(c, aiSitKey()).filter(function (h) { return h.h === aiSitHoleNo(); })[0] || null;
 }
 function aiSitPreview() {
   const box = document.getElementById("aiSitPrev");
   if (!box) return;
   const c = aiSitCourse(), h = aiSitCurrentHole();
   if (!c) { box.textContent = ""; return; }
+  const st = aiShotStage ? " · " + aiShotStageName(aiShotStage) + " 단계" : "";
   if (!h) { box.textContent = "이 구장은 홀별 제원이 확인되지 않아 코스 단위 공략으로 답합니다."; return; }
+  if (h.guess) {
+    box.textContent = "선택: " + h.cl + " " + h.h + "번 · " + YPN_UNK_PM + st + " — 홀별 제원이 공개되지 않아 단계별 정석으로 답합니다.";
+    return;
+  }
   const plan = stgHolePlan(h);
-  box.textContent = "선택: " + h.cl + " " + h.h + "번 · " + ypnPM(h, " · ") + " — " + plan.tee;
+  box.textContent = "선택: " + h.cl + " " + h.h + "번 · " + ypnPM(h, " · ") + " — " + (ypnIs(c) ? ypnFill(plan.tee, ypnAdj(h)) : plan.tee) + st;
 }
 function aiSitAsk() {
   const c = aiSitCourse();
@@ -26425,25 +26611,50 @@ function aiSitAsk() {
   const dEl = document.getElementById("aiSitDist");
   const dist = dEl ? parseInt(String(dEl.value).replace(/[^0-9]/g, ""), 10) || 0 : 0;
   if (!h) {
-    // 홀별 제원이 없는 구장: 코스 공략 카드로 안내
+    /* 홀 선택지가 만들어지지 않은 예외 상황: 코스 공략 카드로 안내 */
     const res = aiCaddySearch(c.name + " 코스 공략");
     const box = document.getElementById("aiCaddyAnswer");
     if (res.cards.length && box) {
       aiCaddyLastAnswer = res.cards;
-      box.innerHTML = '<div class="ai-q">“' + factEsc(c.name + " 다음 샷") + '”</div>' + res.cards.map(aiCaddyCardHtml).join("") +
-        '<div class="ai-more">이 구장은 홀별 제원이 확인되지 않아, 코스 단위 공략과 실전 코칭으로 답합니다. 위치·바람을 말해 주시면 일반 코칭 카드를 드립니다.</div>';
+      box.innerHTML = '<div class="ai-q">“' + factEsc(c.name + " " + (aiShotStage ? aiShotStageLabel(aiShotStage) : "다음 샷")) + '”</div>' + res.cards.map(aiCaddyCardHtml).join("") +
+        '<div class="ai-more">이 구장은 홀별 제원이 확인되지 않아, 코스 단위 공략과 실전 코칭으로 답합니다.</div>';
       speakAiCaddy(aiCaddySpeakText(res.cards), false);
     }
     return;
   }
-  const sit = { words: words, dist: dist };
-  const q = [c.name, h.cl, h.h + "번 홀", words.join(" "), dist ? "남은 거리 " + dist + "m" : "", "다음 샷 어떻게 칠까요?"]
+  const sit = { words: words, dist: dist, stage: aiShotStage };
+  const q = [c.name, h.cl, h.h + "번 홀",
+    aiShotStage ? aiShotStageLabel(aiShotStage) + " 단계" : "",
+    words.join(" "), dist ? "남은 거리 " + dist + "m" : "",
+    aiShotStage === "putt" ? "퍼트 어떻게 칠까요?" : (aiShotStage === "second" ? "세컨샷 어떻게 칠까요?" : "다음 샷 어떻게 칠까요?")]
     .filter(function (x) { return x; }).join(" ");
   stopAiCaddySpeech(false);
   aiAnswerHole(c, h, sit, q, false);
 }
 
 /* ---- 5) 공략 탭에서 특정 홀 열기 ---- */
+/* v1.79 : 8 공략 홀 상세의 [🎙️ 이 홀 AI 캐디에 묻기] — 구장·코스·홀·샷 단계를 그대로 넘긴다 */
+function aiCaddyPrefill(slug, ckey, hn, stage) {
+  openAiCaddy();
+  const sc = document.getElementById("aiSitCourse");
+  if (!sc) return;
+  if ((STRATEGY_DB.courses || []).filter(function (x) { return x.slug === slug; }).length) sc.value = slug;
+  aiSitCourseChange();
+  const kc = document.getElementById("aiSitCourseKey");
+  if (kc) { kc.value = ckey; aiSitKeyChange(); }
+  const hc = document.getElementById("aiSitHole");
+  if (hc) hc.value = String(hn);
+  /* 앞 홀에서 입력해 둔 상황 칩·남은 거리는 새 홀에 맞지 않으니 비운다 */
+  document.querySelectorAll("#aiSitChips .ai-schip.on").forEach(function (b) { b.classList.remove("on"); });
+  const dEl = document.getElementById("aiSitDist");
+  if (dEl) dEl.value = "";
+  aiShotSet(stage || "");
+  aiSitPreview();
+  aiSitAsk();
+  setTimeout(function () {
+    try { const p = document.getElementById("aiSitPrev"); if (p) p.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) {}
+  }, 80);
+}
 function openStrategyHole(slug, ckey, hn) {
   closeAiCaddy();
   openStrategy(slug);
