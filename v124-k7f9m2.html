@@ -5,6 +5,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#d4af37">
+<!-- v1.82 : ⬅️ 안드로이드 뒤로가기 가드·성우 경로 최종 점검 — ① history.pushState 를 사용자 터치(pointerdown·click·touchend·keydown) 안에서만 부른다. popstate 콜백(handleBackPressed) 안에서는 절대 부르지 않고, 대신 터치마다 history.state.pgG 를 보고 바닥 가드 엔트리 2칸을 채워 둔다(Android Chrome 이 제스처 없는 pushState 를 건너뛰어 뒤로가기 한 번에 탭이 닫히던 버그) ② 8 공략 홀 상세의 [전체][티샷][어프로치][퍼팅] 탭 전환(stgShotPick)과 9 학교 입문·중급·고수 수준 탭(schSetLevel)도 PG_NAV_STACK 에 쌓여 단계별 뒤로가기가 된다 ③ AI 캐디를 열 때 뒤로가기 1칸을 터치 안에서 쌓고, 모달 안 뒤로가기는 pushState 없이 직전 샷 단계·답변으로 ④ 스택이 비면 미리 깔아 둔 바닥 가드 위에서 [홈 화면(1 명단)으로 이동] 확인 → 첫 화면에서는 [앱 종료] 확인이 확실히 뜬다 ⑤ 🔊 버튼마다 '🎙️ 실제 성우 MP3' 와 '📱 폰 음성' 을 라벨·안내 문구로 분명히 구분([이 홀 전체 듣기]·[이 구장 전체 듣기] = 실제 성우 MP3 / [티샷만·어프로치만·퍼팅만]·[AI 캐디 바로 듣기] = 폰 음성) ⑥ strategyAudioUrl·ypnTimingFor·stgHoleSpeak·stgPlayHoleSegment·playStrategyHoles 가 모두 strategyAudioVoiceKey 하나로 같은 MP3 성우 키를 쓰고, 고른 성우 MP3가 없는 구장은 대신 트는 성우 MP3(=남성 폴백) 타이밍을 쓴다 ⑦ v1.82 / sw v183 -->
 <!-- v1.81 : 🔊 샷 바로 듣기·성우 6명 목소리 확실히·AI 캐디 뒤로가기·2단계 종료 4가지 — ① 8 공략 홀 상세의 [전체][🎯 티샷][↗️ 세컨샷·어프로치][⛳ 퍼팅] 탭 '바로 아래'에 재생 버튼(이 홀 전체 듣기 / 티샷만 / 어프로치만 / 퍼팅만 — 고른 단계 문구·재생 대상이 즉시 바뀌고 한 번 누르면 재생, 다시 누르면 정지) ② AI 캐디 모달의 샷 단계 칩 바로 아래에 [🔊 선택한 샷 바로 듣기] — 카드 맨 아래 [다시 듣기]까지 스크롤하지 않아도 됨 ③ 성우 6명 폰 TTS 차이 확대(v1 .68/.95 · v3 .55/.85 · v4 .74/1.04 · 여 1.12~1.36/0.97~1.10) + aiCaddyPickVoice 한국어 음성 여러 개·성별 매칭 개선 + cancel() 뒤 40ms 지연 + 남자 성우를 골랐는데 기기에 남성 음성이 없으면 저음 톤 안내, 고른 성우 MP3가 없는 구장은 남자 성우 MP3로 대신 재생(옛 여성 목소리로 재생되던 문제) ④ AI 캐디 모달 안 뒤로가기 = 닫지 않고 직전 샷 단계·답변으로 되돌아가기(AI_CADDY_HIST 최대 30칸) ⑤ 앱 뒤로가기 2단계 — 스택이 비면 [홈 화면(1 명단)으로 이동] 확인 → 첫 화면에서만 [앱 종료] 확인 ⑥ v1.81 / sw v182 -->
 <!-- v1.80 : ⬅️ 뒤로가기·나가기·성우·AI 캐디 4가지 수정 — ① 뒤로가기 = 직전 탭·공략 구장·홀로 되돌아가기(PG_NAV_STACK 히스토리 스택, 모달 먼저 닫기, 스택이 빈 뒤에만 나가기 확인, [나가기]는 window.close()+히스토리 이탈) ② 좌측 하단 AI 캐디의 구장·코스·홀·샷 단계 칩을 바꾸면 [다음 샷 공략 받기]를 누르기 전에도 답변 카드가 즉시 갱신(aiSitAsk(true) 미리보기), 처음 열 때도 지금 고른 홀 공략이 바로 보임 ③ 8 공략 성우 6명 실전 적용 — 재생 전 오디오 소스 완전 초기화(removeAttribute+load), [🔊 홀 음성]이 성우 MP3 홀 구간을 우선 재생, 성우 교체 시 폰 음성 즉시 cancel ④ v1.80 / sw v181 -->
 <!-- v1.79 : 🎙️ AI 캐디 4가지 수정 — ① 성우 선택 모달 복구: 여분 </div> 하나로 .ai-scroll 이 조기 종료되던 HTML 구조 오류를 고치고, .ai-vp/.ai-vp-btns 를 2열 그리드로 바꿔 6명 성우(v1·v2·v3·v4·v5·v8) 버튼이 2열 3행으로 잘리지 않게 보이게 했습니다. openAiCaddy() 가 strategyVoicePaint() 를 불러 지금 성우(.on)와 #aiVoiceNote 를 즉시 맞춥니다. ② 실전 음성: aiVoicePitch()·aiCaddyPickVoice() 에 남아 있던 옛 strategyVoice === "f" 하드코딩을 지우고 STRATEGY_VOICES 의 성별(g)·pitch·rate 를 그대로 쓰게 했습니다. aiVoiceRate() 를 새로 만들어 speakAiCaddy()·stgWalkTts() 모두 u.rate = aiVoiceRate(), u.pitch = aiVoicePitch() 로 읽습니다(폰 TTS 속도 0.94 고정 해제). 6명 프로필은 v1 0.90/0.95 · v2 1.08/0.97 · v3 0.72/0.86 · v4 1.15/1.02 · v5 1.25/1.00 · v8 1.32/1.08(높낮이/속도)로 남녀·높낮이·속도가 확실히 갈립니다. ③ 승부처 TOP 3 가독성: .stg-top3-row 를 크림 바탕(#fffbeb)·앰버 테두리·진한 앰버 뱃지(#b45309)·짙은 갈색 홀명(#78350f)·차콜 이유(#111827)·포레스트 그린 공략(#065f46)의 고대비로 바꿨습니다. ④ 코스·홀·샷 단계 구분: AI 캐디 터치 조회에 🎯 티샷 / ↗️ 세컨샷(어프로치) / ⛳ 퍼팅 샷 단계 칩을 상황 칩과 따로 넣고, aiNextShotLines() 가 고른 단계의 칸(티샷 aim·power, 세컨샷 second·러프/벙커/그린 앞/경사/바람, 퍼팅 putt·오르막/내리막/거리)만 골라 답하게 했습니다. holes 가 빈 원주·창원·포항·나주 4곳도 grades 의 A~D 글자로 코스 + 1~9번 홀 선택지가 뜨고(파·거리는 '미확인·티 표지판 확인'으로 유지), 8.공략 홀 상세에는 [전체] [🎯 티샷] [↗️ 세컨샷·어프로치] [⛳ 퍼팅] 빠른 필터 탭과 [🎙️ 이 홀 AI 캐디에 묻기] 버튼을 넣었습니다. 공용 SW 캐시 v180, 아이콘·manifest 쿼리 ?v=179. -->
@@ -25,10 +26,10 @@
 <!-- v1.65 : 📸 AI 3초 스윙 진단 · 메타버스 아바타 미러링 — 9 학교 탭에 새 카드. 폰으로 찍은 3초 영상·사진 또는 샘플 3종(드라이버 티샷·어프로치·퍼팅)을 골라 모범 아바타(에메랄드·금 실루엣 + 이상 궤적 호)와 나란히/겹쳐 보기로 비교하고, ▶⏸ 재생·🐢 0.5배속·어드레스/백스윙/임팩트/피니시 4단계 점프로 한 자세씩 확인. 올린 영상은 무대 안에서 실제로 재생되며 움직임이 가장 큰 순간을 임팩트로 잡아 그 구간을 되짚습니다. 교정 포인트는 큰 글씨 1~2개 + 한국어 음성(ko-KR, 미지원 시 안전 안내), 1·4주차 기록 카드 메모 연동, 교실 TV 수업 모드 6단계에서 크게 시연. SW 캐시 v165 -->
 <!-- v1.64 : ✍️ 리치 텍스트(한 글자·한 단어·한 문장 단위 글꼴·색 혼합) 에디터 + 공지 바탕색(9종·어두우면 글자색 자동 반전) — 3. 조편성 제목·하단 멘트·자유 공지 메모장, 5. 공지 제목·본문·서명에 [글꼴▾][글자색▾][↩️ 초기화] 적용, 화면·대진표 PNG·공지 포스터 PNG·GIF에 글자별 서식 그대로 / v1.63 : 3. 조편성 결과 바로 위에 문서작성기 스타일 한 줄 서식 바([대상 ▾] [글꼴 ▾] [글자색 ▾] [↩️]) — 제목·조원·신입·부부·멘트를 누르는 즉시 화면과 대진표 이미지에 함께 반영, 🎨 모달 꾸미기 패널과 같은 상태 공유. 제목·하단 멘트를 직접 눌러 문구·서식을 고치고(조편성 끝난 뒤에도), 조원 이름을 눌러 [✏️ 이름 수정]·[🎨 이 분만 글꼴·색]으로 오타·호칭·개별 강조까지(개별 지정 > 신입 > 부부 > 조원). 기본값이면 예전 화면과 픽셀 단위로 동일, localStorage 저장 / v1.62 : 🎨 대진표 이미지 모달을 열면 '글꼴·색상 꾸미기' 패널이 처음부터 펼쳐지고(접기 가능), 모달에서 고른 조원·신입(🌱)·부부(💑) 글꼴·색이 3. 조편성 탭의 [대회 대진표 보기]·[조별 카드 보기] 이름에도 바로 반영됩니다(기본값이면 기존 화면 그대로, 흰색·금색 등 밝은 색은 어두운 칩으로 가독성 보정, 모달을 닫으면 조편성 화면 즉시 갱신) -->
 <!-- v1.61 : 🎨 대진표 글꼴·색상 꾸미기 — 제목·조원·신입(🌱)·부부(💑)·멘트 5구역을 각각 다른 글꼴(고딕·제목체·명조·둥근체·손글씨·캘리)과 글자색(10색)으로 바꾸고 실시간 미리보기·localStorage 저장·[기본값 되돌리기], 신입이 부부면 신입 우선, 쇼츠형에도 적용 / v1.60 : 조편성 결과에서 조 안의 순서를 선배(일반) 먼저 → 신입(🌱) 뒤로 안정 정렬 — 신입을 각 조에 먼저 흩어 놓던 탓에 조 카드·카톡 복사·대진표 이미지·CSV에서 신입 이름이 맨 앞에 나와 '예의상 어색하다'는 지적을 반영했습니다. 선배끼리·신입끼리는 상대 순서를 그대로 두고 한 번만 나눠 붙입니다 / v1.59 : 🌱 신입 회원 일괄 지정 — 1명씩 고르던 드롭다운+[신입 지정] 버튼을 없애고, 전체 회원 이름 칩을 톡톡 눌러 한 번에 여러 명 지정·재터치로 해제하는 토글 UI로 개편(참석자 우선·불참 흐리게·카운트 배지·[전체 해제]), 위 명단 칩 🌱·아래 요약과 즉시 동기화 / v1.58 : 영천 웨스트우드 구장 일러스트 갤러리 수정 — 27홀 A·B·C라 D코스가 없는데 전 구장 공통으로 D코스 버튼이 붙어 404 깨진 그림이 났다. 구장별 일러스트 목록으로 분리해 영천은 대표·A·B·C·야간 라운드(yeongcheon_night.jpg), 36홀 구장은 대표·A·B·C·D로 두고, 장수 표기를 실제 장수로 바꿈 · 불러오기 실패 시 안내 문구 / v1.57 : v1.56 아이콘 유지 · 성우 8명→6명(남 v1·v3·v4 / 여 v2·v5·v8) 축소, v6·v7 오디오 24개(175.8MiB)와 도달 불가 gumi-dongnak 오디오 정리 / v1.56 : 홈 화면 앱 아이콘을 월계관 금테 풀블리드 엠블럼(crest_skygrass_master)으로 교체 -->
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-pro-192.png?v=181">
-<link rel="icon" type="image/png" sizes="512x512" href="icons/icon-pro-512.png?v=181">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/icon-pro-180.png?v=181">
-<link rel="manifest" href="manifest-v124.json?v=181">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-pro-192.png?v=182">
+<link rel="icon" type="image/png" sizes="512x512" href="icons/icon-pro-512.png?v=182">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/icon-pro-180.png?v=182">
+<link rel="manifest" href="manifest-v124.json?v=182">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Jua&family=Nanum+Pen+Script&family=Noto+Serif+KR:wght@700;900&family=Yeon+Sung&display=swap" rel="stylesheet">
@@ -3497,9 +3498,9 @@
     <path d="M102 18 L126 76 Q130 84 140 81 L142 75" stroke="#0f4725" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
   </svg>
   <div class="header-top">
-    <img class="brand-logo" src="icons/icon-pro-header.png?v=181" alt="파크골프 AI 프로 — 골드 월계관 마스터스 메달리언" width="40" height="40" decoding="async">
+    <img class="brand-logo" src="icons/icon-pro-header.png?v=182" alt="파크골프 AI 프로 — 골드 월계관 마스터스 메달리언" width="40" height="40" decoding="async">
     <div class="title" id="headerTitle">파크골프 경기위원장 조편성</div>
-    <span class="badge-ver">v1.81</span>
+    <span class="badge-ver">v1.82</span>
   </div>
   <div class="sub-status" id="headerStatus">참석 0명 · 선택 홀 0개 · 직전 이력 없음</div>
 </div>
@@ -4198,7 +4199,7 @@
     <div class="card sch-head">
       <div class="card-title">
         <span>🎓 파크골프 AI 학교</span>
-        <span class="sch-ver">v1.81</span>
+        <span class="sch-ver">v1.82</span>
       </div>
       <p class="sch-lead">예습 → 실전 → 성적표 처방까지 한 줄로 이어집니다. 라운드 전 3분만 투자하세요.</p>
       <div class="sch-flow">
@@ -4866,7 +4867,7 @@
           <p class="ai-shotnote" id="aiShotNote">샷 단계를 고르면 그 단계 공략만 답합니다. 고르지 않으면 지금 위치로 자동 판단합니다.</p>
         </div>
         <!-- v1.81 : 샷 단계 칩 바로 아래 — 카드 맨 아래 [다시 듣기]까지 스크롤하지 않고 바로 재생 -->
-        <button class="ai-shot-speak" id="aiShotSpeakBtn" onclick="aiSitSpeakNow()">🔊 선택한 샷 바로 듣기</button>
+        <button class="ai-shot-speak" id="aiShotSpeakBtn" onclick="aiSitSpeakNow()">🔊 선택한 샷 바로 듣기 · 📱 폰 음성</button>
         <div class="ai-sit-chips" id="aiSitChips"></div>
         <div class="ai-sit-foot">
           <input class="ai-sit-dist" id="aiSitDist" type="text" inputmode="numeric" placeholder="남은 m" aria-label="남은 거리">
@@ -13773,6 +13774,9 @@ function setStrategyVoice(k) {
   strategyVoiceSave();
   aiCaddyVoiceObj = null;          /* v1.79 : 성우를 바꾸면 폰 음성도 새로 고른다(옛 목소리 접착 방지) */
   strategyVoicePaint();
+  /* v1.82 : 성우를 바꾸면 [성우 MP3 / 폰 음성] 안내·구장 버튼 문구도 바로 갱신 */
+  try { stgPlayButtons(); } catch (e) {}
+  try { if (STG_CUR.slug) { stgHoleDetailRender(); stgShotPaint(); } } catch (e) {}
   /* v1.80 : 폰 음성으로 읽는 중이었으면 옛 목소리를 즉시 끊고 새 성우로 갈아 끼운다 */
   let wasSpeaking = false;
   try { wasSpeaking = !!(window.speechSynthesis && window.speechSynthesis.speaking); } catch (e) {}
@@ -13819,9 +13823,16 @@ const YPN_TIMINGS_ALL = { "pocheon": PCHEON_TIMING, "uiseong": UISEONG_TIMING, "
 const YPN_SYNC = { idx: -1, open: false, chips: -1, slug: "" };
 function ypnSyncSlug() { return YPN_SYNC.slug || STG_HOLE.slug || YPN_SLUG; }
 function ypnTimingFor(slug) {
-  /* v1.81 : 실제로 트는 MP3 성우 키를 쓴다(남성 폴백 포함) */
-  let vk = strategyVoice;
-  try { if (typeof strategyAudioVoiceKey === "function") vk = strategyAudioVoiceKey(slug) || strategyVoice; } catch (e) {}
+  /* v1.82 : 실제로 트는 MP3 성우 키를 쓴다(남성 폴백 포함). 고른 성우의 MP3 자체가 없으면
+     낭독 타이밍도 없으므로 null — 폰 음성으로 읽는 길로 간다(재생 안 되는 오디오에 싱크를 걸지 않게). */
+  let vk = strategyVoice, hasAudio = false;
+  try {
+    if (typeof strategyAudioVoiceKey === "function") {
+      const k = strategyAudioVoiceKey(slug);
+      if (k) { vk = k; hasAudio = true; }
+    } else { hasAudio = true; }
+  } catch (e) { hasAudio = true; }
+  if (!hasAudio) return null;
   if (slug === YPN_SLUG) return YPN_TIMING[vk] || YPN_TIMING[strategyVoice] || null;
   const T = YPN_TIMINGS_ALL[slug];
   return (T && (T[vk] || T[strategyVoice])) || null;
@@ -14154,13 +14165,13 @@ function stgHoleSectionHtml(c) {
   if (!count) {
     h += '<p class="stg-hd-note">' + factEsc(c.holeNote || "홀별 제원은 확인되지 않았습니다.") + "</p>";
     h += '<div class="stg-htools"><button class="stg-htool" id="stgPlay-' + c.slug +
-      '" onclick="playStrategyHoles(\'' + c.slug + '\')">🔊 이 구장 코스 공략 듣기</button>' +
+      '" onclick="playStrategyHoles(\'' + c.slug + '\')">' + stgCoursePlayLabel(c) + "</button>" +
       '<button class="stg-htool ghost" onclick="stopStrategyHoles(true)">⏹ 멈춤</button></div>';
     h += "</div>";
     return h;
   }
   h += '<div class="stg-htools"><button class="stg-htool" id="stgPlay-' + c.slug +
-    '" onclick="playStrategyHoles(\'' + c.slug + '\')">🔊 이 구장 1~마지막 홀 전체 듣기</button>' +
+    '" onclick="playStrategyHoles(\'' + c.slug + '\')">' + stgCoursePlayLabel(c) + "</button>" +
     '<button class="stg-htool ghost" onclick="stopStrategyHoles(true)">⏹ 멈춤</button></div>';
   h += stgCourseTabsHtml(c);
   const cur = STG_OPEN[c.slug] || stgHoleCourseKeys(c)[0];
@@ -24997,6 +25008,7 @@ function stgHoleDetailHtml(c, h) {
   s += shotTabsHtml;
   /* v1.81 : 샷 구분 탭 '바로 아래' 재생 버튼 — 고른 필터에 따라 문구와 재생 대상이 즉시 바뀐다 */
   s += '<button class="stg-shot-play' + (stgShotPlaying() ? " on" : "") + '" id="stgShotPlay" onclick="stgShotSpeak()">' + stgShotPlayLabel() + "</button>";
+  s += '<p class="stg-shot-note">' + stgShotVoiceNote() + "</p>";
   if (SHOT) s += '<p class="stg-shot-note">' + (SHOT === "tee" ? "🎯 티샷" : (SHOT === "second" ? "↗️ 세컨샷·어프로치" : "⛳ 퍼팅")) + " 단계만 보고 있습니다. 위 칸을 누르면 그 단계 공략만 바뀝니다.</p>";
   if (ypn) {
     s += '<p class="ypn-h-title">' + factEsc(h.title || "") + "</p>";
@@ -25028,8 +25040,11 @@ function stgHoleDetailHtml(c, h) {
 /* v1.79 : 8 공략 홀 상세 — 샷 단계 빠른 필터 상태와 다시 그리기 */
 let STG_SHOT = "";
 function stgShotPick(k) {
+  /* v1.82 : 전체 → 티샷 → 어프로치 → 퍼팅 탭 전환도 뒤로가기 한 단계로 기억한다 */
+  const __navBefore = pgNavBegin();
   STG_SHOT = (k === "tee" || k === "second" || k === "putt") ? k : "";
   stgHoleDetailRender();
+  pgNavCommit(__navBefore);
 }
 function stgHoleDetailRender() {
   const c = strategyBySlug(STG_CUR.slug);
@@ -25048,10 +25063,33 @@ function stgShotStageName(k) {
   return k === "tee" ? "티샷" : (k === "second" ? "세컨샷·어프로치" : (k === "putt" ? "퍼팅" : "전체"));
 }
 function stgShotPlayLabel() {
-  if (!STG_SHOT) return "🔊 이 홀 전체 듣기";
-  if (STG_SHOT === "tee") return "🔊 티샷만 듣기";
-  if (STG_SHOT === "second") return "🔊 어프로치만 듣기";
-  return "🔊 퍼팅만 듣기";
+  if (!STG_SHOT) return stgHoleMp3Ready() ? "🔊 이 홀 전체 듣기 · 🎙️ 성우 MP3" : "🔊 이 홀 전체 듣기 · 📱 폰 음성";
+  if (STG_SHOT === "tee") return "🔊 티샷만 듣기 · 📱 폰 음성";
+  if (STG_SHOT === "second") return "🔊 어프로치만 듣기 · 📱 폰 음성";
+  return "🔊 퍼팅만 듣기 · 📱 폰 음성";
+}
+/* v1.82 : 지금 열린 홀에 '고른 성우의 실제 MP3 낭독 구간'이 있는지 */
+function stgHoleMp3Ready() {
+  try {
+    const c = strategyBySlug(STG_CUR.slug);
+    if (!c || !strategyAudioVoiceKey(c.slug)) return false;
+    const tm = ypnTimingFor(c.slug);
+    if (!tm || !tm.s) return false;
+    return !!tm.s.filter(function (r) { return r[0] === STG_CUR.ckey && r[1] === STG_CUR.h; })[0];
+  } catch (e) { return false; }
+}
+/* v1.82 : 실제 성우 MP3 와 폰 음성 읽기를 버튼 아래에서 짧고 분명히 가른다 */
+function stgShotVoiceNote() {
+  if (STG_SHOT) return "📱 폰 음성으로 이 단계 문장만 읽습니다 · 실제 성우 MP3는 [전체]·[🔊 홀 음성]에서";
+  return stgHoleMp3Ready()
+    ? "🎙️ 실제 성우 MP3 — 고른 성우의 이 홀 낭독 구간"
+    : "📱 폰 음성으로 읽습니다 (이 구장에 고른 성우 MP3 없음)";
+}
+/* v1.82 : 구장 전체 듣기 버튼 문구 — 실제 성우 MP3 / 폰 음성 구분 */
+function stgCoursePlayLabel(c, on) {
+  if (on) return "⏹ 이 구장 듣기 멈춤";
+  const tag = strategyAudioUrl(c.slug) ? "🎙️ 성우 MP3" : "📱 폰 음성";
+  return ((c.holes || []).length ? "🔊 이 구장 전체 듣기 · " : "🔊 이 구장 코스 공략 듣기 · ") + tag;
 }
 function stgShotPlaying() {
   try { if (window.speechSynthesis && window.speechSynthesis.speaking) return true; } catch (e) {}
@@ -25222,9 +25260,7 @@ function stgPlayBtn(slug, on, txt) {
 }
 function stgPlayButtons() {
   (STRATEGY_DB.courses || []).forEach(function (c) {
-    const on = STG_HOLE.slug === c.slug;
-    stgPlayBtn(c.slug, on, on ? "⏹ 이 구장 듣기 멈춤"
-      : ((c.holes || []).length ? "🔊 이 구장 1~마지막 홀 전체 듣기" : "🔊 이 구장 코스 공략 듣기"));
+    stgPlayBtn(c.slug, STG_HOLE.slug === c.slug, stgCoursePlayLabel(c, STG_HOLE.slug === c.slug));
   });
 }
 
@@ -25321,17 +25357,18 @@ function stopStrategyHoles(showMsg) {
 function playStrategyTts(slug) { playStrategyHoles(slug); }
 function saveStrategyMp3(slug) {
   const c = strategyBySlug(slug); if (!c) return;
-  const has = strategyVoiceHasAudio(slug);
-  const url = has ? strategyAudioUrl(slug) : strategyAudioUrlAny(slug);
+  /* v1.82 : 고른 성우 MP3가 없으면 대신 트는 성우(strategyAudioVoiceKey)의 MP3를 그대로 저장한다 */
+  const own = strategyAudioUrl(slug);
+  const url = own || strategyAudioUrlAny(slug);
   const a = document.createElement("a");
   a.href = url;
-  a.download = c.name.replace(/\s+/g, "_") + "_코스공략_" + strategyVoiceName(strategyVoice) + ".mp3";
+  a.download = c.name.replace(/\s+/g, "_") + "_코스공략_" + strategyVoiceName(strategyAudioVoiceKey(slug) || strategyVoice) + ".mp3";
   a.target = "_blank";
   a.rel = "noopener";
   document.body.appendChild(a);
   try { a.click(); } catch (e) {}
   setTimeout(function () { try { a.remove(); } catch (e) {} }, 1200);
-  showToast((has ? strategyVoiceName() + " 성우" : strategyVoiceName() + " MP3는 이 구장에 없어 아나운서(인준) 성우") + " MP3를 엽니다. 저장은 브라우저 메뉴의 '다운로드'를 눌러 주세요.");
+  showToast((own ? strategyVoiceName(strategyAudioVoiceKey(slug)) + " 성우" : strategyVoiceName() + " MP3는 이 구장에 없어 아나운서(인준) 성우") + " MP3를 엽니다. 저장은 브라우저 메뉴의 '다운로드'를 눌러 주세요.");
 }
 function openStrategy(slug) {
   const __navBefore = pgNavBegin();
@@ -26295,7 +26332,7 @@ function aiCaddyHistBack() {
   if (!AI_CADDY_HIST || !AI_CADDY_HIST.length) return false;
   const s = AI_CADDY_HIST.pop();
   aiCaddyHistRestore(s);
-  try { pgNavPushState(); } catch (e) {}   /* 모달은 그대로 두고 뒤로가기 한 칸을 다시 세운다 */
+  /* v1.82 : popstate 안에서는 pushState 를 하지 않는다 — 뒤로가기 한 칸으로 이미 되돌렸다 */
   return true;
 }
 
@@ -26324,6 +26361,8 @@ function openAiCaddy() {
     /* 모달을 열 때 자동으로 보여 준 화면은 사용자가 고른 단계가 아니므로 뒤로가기 칸으로 쌓지 않는다 */
     __aiCaddyCurNoPush = !!__aiCaddyCur;
   } catch (e) {}
+  /* v1.82 : AI 캐디를 열 때 뒤로가기 한 칸을 이 터치 안에서 쌓아 둔다 — 첫 뒤로가기가 닫기로 색지 않게 */
+  try { pgNavArm(true); } catch (e) {}
 }
 
 function closeAiCaddy() {
@@ -26597,7 +26636,7 @@ function aiShotPaint() {
   /* v1.81 : 샷 단계 칩 바로 아래 [바로 듣기] 버튼 문구·재생 상태 동기화 */
   const sb = document.getElementById("aiShotSpeakBtn");
   if (sb) {
-    sb.textContent = aiShotStage ? ("🔊 " + aiShotStageLabel(aiShotStage) + " 바로 듣기") : "🔊 선택한 샷 바로 듣기";
+    sb.textContent = aiShotStage ? ("🔊 " + aiShotStageLabel(aiShotStage) + " 바로 듣기 · 📱 폰 음성") : "🔊 선택한 샷 바로 듣기 · 📱 폰 음성";
     sb.classList.toggle("on", aiSitSpeaking());
   }
 }
@@ -28156,10 +28195,13 @@ function schRenderLevels() {
   }).join("");
 }
 function schSetLevel(k) {
+  /* v1.82 : 입문·중급·고수 수준 탭 전환도 뒤로가기 한 단계로 기억한다 */
+  const __navBefore = pgNavBegin();
   schLevel = k;
   schRenderLevels();
   schRenderLessons();
   showToast("수준을 " + (k === "begin" ? "입문" : k === "mid" ? "중급" : "고수·경기위원장") + "으로 바꿨습니다.");
+  pgNavCommit(__navBefore);
 }
 function schLessonCardHtml(l, idx) {
   const tags = (l.tags || []).map(function (t) { return '<span class="sch-tag">' + factEsc(t) + "</span>"; }).join("");
@@ -28535,19 +28577,54 @@ function aiRxGoSchool() {
   }
 }
 
-/* ================= v1.80 : 뒤로가기 = 직전 탭·공략 구장·홀로 되돌아가기 =================
-   ① 화면(탭 · 8 공략 구장/코스/홀 · 9 학교 하위 탭)이 바뀔 때마다 '바뀌기 전 화면'을 PG_NAV_STACK 에
-      쌓고 history.pushState 로 히스토리를 한 칸씩 쌓는다. 같은 화면이면 쌓지 않고, 최대 50칸.
-   ② 뒤로가기가 오면  (1) 열린 모달·빠른 메뉴를 먼저 닫고
-                       (2) 스택이 남아 있으면 그 탭/구장/홀로 되돌린다 — 이때는 나가기 확인을 절대 띄우지 않는다
-                       (3) 스택이 완전히 빈 뒤에만 [앱을 나가시겠습니까?]를 띄운다. */
-function pgNavPushState() {
+/* ================= v1.82 : 뒤로가기 — 안드로이드 Chrome 히스토리 조작 정책 대응 =================
+   ① history.pushState 는 반드시 '사용자 터치가 살아 있는 순간'(click·pointerdown·touchend·keydown)에만
+      부른다. popstate 콜백(handleBackPressed) 안에서는 절대 부르지 않는다 — Chrome/Android 는 제스처
+      없이 부른 pushState(특히 popstate 콜백 안)를 뒤로가기에서 건너뛰어, 그 엔트리가 없으면 뒤로가기
+      한 번에 탭이 그대로 닫혀 버린다(2026-12-10 실기기 신고).
+   ② 대신 사용자 터치마다 history.state.pgG(이 앱 안에서 더 눌러 볼 수 있는 뒤로가기 횟수)를 보고
+      바닥 가드 엔트리 2칸(PG_GUARD_MIN)을 채워 둔다. 화면 이동(pgNavCommit)도 같은 터치 안에서 1칸씩
+      쌓이므로, 가드가 바닥에 깔린 위에서 단계별 복원이 이뤄진다.
+   ③ 뒤로가기가 오면  (1) 열린 모달·빠른 메뉴를 먼저 닫고
+                     (2) PG_NAV_STACK 에 남은 화면(탭·8 공략 구장/홀·샷 단계·9 학교 수준)으로 되돌리고
+                     (3) 스택이 비면 [홈 화면(1 명단)으로 이동] 확인 → 첫 화면에서는 [앱 종료] 확인. */
+var PG_GUARD_MIN = 2;          /* 항상 깔아 두는 바닥 가드 엔트리 수 */
+var PG_GUARD_MAX = 60;         /* 히스토리가 끝없이 길어지지 않게 */
+var PG_IN_POP = false;         /* v1.82 : popstate(뒤로가기) 처리 중인가 — 이때는 어떤 pushState 도 금지 */
+function pgHasGesture() {
+  try { if (navigator.userActivation && navigator.userActivation.isActive) return true; } catch (e) {}
+  return false;
+}
+/* 지금 히스토리 엔트리에 적힌 '앱 안에서 쓸 수 있는 뒤로가기 횟수' */
+function pgStateG() {
+  try { const st = history.state; if (st && typeof st.pgG === "number") return st.pgG; } catch (e) {}
+  return 0;
+}
+/* 엔트리를 하나 쌓는다 — 뒤로가기 1회분 여유(pgG)가 함께 늘어난다 */
+function pgPushEntry(kind) {
+  const g = pgStateG();
+  if (g >= PG_GUARD_MAX) return false;
+  try { if (PG_IN_POP) return false; } catch (e) {}
   try {
-    history.pushState({ pgAppGuard: true, pgNav: (PG_NAV_STACK || []).length }, "");
+    history.pushState({ pgAppGuard: true, pgNav: (PG_NAV_STACK || []).length, pgG: g + 1, pgKind: kind || "guard" }, "");
+    return true;
   } catch (e) {
     try { backGuardHashMode = true; } catch (e2) {}
+    return false;
   }
 }
+/* 바닥 가드를 PG_GUARD_MIN 칸까지 채운다 — 사용자 터치 안에서만 실제로 쌓인다 */
+function pgNavArm(force) {
+  try { if (allowAppExit || __pgRestoringNav) return 0; } catch (e) { return 0; }
+  if (PG_IN_POP) return 0;            /* v1.82 : 뒤로가기 처리 중에는 절대 쌓지 않는다 */
+  if (!pgHasGesture()) return 0;
+  let fill = PG_GUARD_MIN - pgStateG();
+  if (force && fill < 1) fill = 1;
+  let n = 0;
+  while (fill-- > 0) { if (!pgPushEntry("guard")) break; n++; }
+  return n;
+}
+function pgNavPushState() { return pgPushEntry("guard"); }   /* 옛 호출 호환 — 터치 안에서만 실제로 쌓인다 */
 
 function pgActiveTabName() {
   const b = document.querySelector(".tab-btn.active");
@@ -28563,14 +28640,19 @@ function pgNavSnap() {
   try { cur = { slug: STG_CUR.slug, ckey: STG_CUR.ckey, h: STG_CUR.h }; } catch (e) {}
   let s3 = "";
   try { s3 = (s3d && s3d.tab) || ""; } catch (e) {}
-  return { tab: pgActiveTabName(), slug: cur.slug, ckey: cur.ckey, h: cur.h, open: open, s3d: s3 };
+  /* v1.82 : 8 공략 홀 상세의 샷 단계 탭·9 학교 수준 탭도 화면 상태로 함께 기억한다 */
+  let shot = "";
+  try { shot = (typeof STG_SHOT === "string") ? STG_SHOT : ""; } catch (e) {}
+  let schl = "";
+  try { schl = (typeof schLevel === "string") ? schLevel : ""; } catch (e) {}
+  return { tab: pgActiveTabName(), slug: cur.slug, ckey: cur.ckey, h: cur.h, open: open, s3d: s3, shot: shot, schl: schl };
 }
 
 function pgNavKey(s) {
   if (!s) return "";
   const o = s.open || {};
   const ok = Object.keys(o).sort().map(function (k) { return k + "=" + o[k]; }).join("|");
-  return [s.tab, s.slug, s.ckey, s.h, s.s3d, ok].join("~");
+  return [s.tab, s.slug, s.ckey, s.h, s.s3d, s.shot || "", s.schl || "", ok].join("~");
 }
 
 /* 화면을 바꾸기 직전에 불러 상태를 잡아 두고, 바뀐 뒤 pgNavCommit 으로 확정한다 */
@@ -28591,7 +28673,7 @@ function pgNavCommit(before) {
     if (top === a) return 0;                    /* 바로 아래 칸과 같은 화면이면 겹쳐 쌓지 않는다 */
   }
   PG_NAV_STACK.push(before);
-  pgNavPushState();
+  pgPushEntry("nav");          /* v1.82 : 이 호출은 언제나 사용자 터치(탭 이동) 안에서 일어난다 */
   return 1;
 }
 
@@ -28599,12 +28681,14 @@ function pgNavRestore(s) {
   if (!s) return;
   __pgRestoringNav = true;
   try {
-    /* ① 8 공략의 열어 둔 구장·코스 값을 먼저 되살린다(탭을 그릴 때 이 값을 읽는다) */
+    /* ① 8 공략의 열어 둔 구장·코스·샷 단계와 9 학교 수준을 먼저 되살린다(탭을 그릴 때 이 값을 읽는다) */
     try {
       Object.keys(STG_OPEN).forEach(function (k) { delete STG_OPEN[k]; });
       Object.keys(s.open || {}).forEach(function (k) { STG_OPEN[k] = s.open[k]; });
       STG_CUR = { slug: "", ckey: "", h: 0 };
     } catch (e) {}
+    try { if (typeof STG_SHOT !== "undefined") STG_SHOT = s.shot || ""; } catch (e) {}
+    try { if (s.schl && typeof schLevel !== "undefined" && schLevel !== s.schl) schLevel = s.schl; } catch (e) {}
     /* ② 탭 되돌리기 */
     if (s.tab && pgActiveTabName() !== s.tab) { try { switchTab(s.tab); } catch (e) {} }
     /* ③ 공략 탭이면 코스·홀까지 그 상태로 다시 그린다 */
@@ -28612,44 +28696,36 @@ function pgNavRestore(s) {
       try { renderStrategies(); } catch (e) {}
       if (s.slug && s.ckey && s.h) { try { stgPickHole(s.slug, s.ckey, s.h); } catch (e) {} }
       else { try { stgCloseHole(); } catch (e) {} }
+      try { stgHoleDetailRender(); } catch (e) {}
     }
     /* ④ 9 학교 하위 탭 */
     try {
-      if (s.s3d && s3d && s3d.tab !== s.s3d && typeof s3dTab === "function") s3dTab(s.s3d);
+      if (s3d && s3d.tab !== s.s3d && typeof s3dTab === "function") s3dTab(s.s3d);
+    } catch (e) {}
+    /* ⑤ 9 학교 수준 탭 */
+    try {
+      if (s.schl && typeof schRenderLevels === "function") { schRenderLevels(); schRenderLessons(); }
     } catch (e) {}
   } finally {
     __pgRestoringNav = false;
   }
 }
 
-/* 모달·빠른 메뉴를 닫는 데 뒤로가기를 썼다 — 스택과 히스토리 깊이를 다시 맞춘다 */
-function pgNavConsumeBack() {
-  if (PG_NAV_STACK && PG_NAV_STACK.length) PG_NAV_STACK.pop();
-  pgNavPushState();
-}
+/* v1.82 : 모달·빠른 메뉴를 뒤로가기로 닫았다 — 그 뒤로가기 한 칸은 이미 모달 닫기에 썼으므로
+   화면 히스토리(PG_NAV_STACK)는 건드리지 않는다. popstate 안이라 pushState 도 하지 않는다. */
+function pgNavConsumeBack() { /* no-op (하위 호환) */ }
 
-function pushBackGuardState() {
-  try { if (allowAppExit) return; } catch (e) {}
-  try {
-    const st = history.state;
-    if (st && st.pgAppGuard) return;      /* 이미 가드가 서 있다 */
-    if (st && st.pgNav != null) return;   /* v1.80 : 화면 히스토리를 덮어쓰지 않는다 */
-    history.pushState({ pgAppGuard: true, pgNav: (PG_NAV_STACK || []).length }, "");
-    return;
-  } catch (e) {}
-  try {
-    backGuardHashMode = true;
-    if (location.hash !== "#pg-app") location.hash = "#pg-app";
-  } catch (e2) {}
-}
+/* 바닥 가드를 채운다 — 사용자 터치 안에서만 실제로 쌓인다 */
+function pushBackGuardState() { return pgNavArm(true); }
 
 function handleBackPressed() {
   try { if (allowAppExit) return; } catch (e) {}
   const exitModal = document.getElementById("exitConfirmModal");
-  if (exitModal && exitModal.classList.contains("open")) { cancelAppExit(); return; }
+  /* v1.82 : 뒤로가기로 확인창을 닫을 때는 pushState 를 하지 않는다(창을 그냥 닫기만) */
+  if (exitModal && exitModal.classList.contains("open")) { exitModal.classList.remove("open"); return; }
   /* v1.81 : 홈 화면 이동 확인창이 떠 있으면 뒤로가기는 그 창을 닫는다(이 화면 유지) */
   const homeModal = document.getElementById("homeConfirmModal");
-  if (homeModal && homeModal.classList.contains("open")) { cancelHomeMove(); return; }
+  if (homeModal && homeModal.classList.contains("open")) { homeModal.classList.remove("open"); return; }
   /* ① 열려 있는 모달을 먼저 닫는다 (나가기·홈 이동 확인 모달은 제외) */
   const openModals = Array.from(document.querySelectorAll(".modal-backdrop.open"))
     .filter(el => el.id !== "exitConfirmModal" && el.id !== "homeConfirmModal");
@@ -28660,13 +28736,12 @@ function handleBackPressed() {
     try { stopAiCaddySpeech(false); } catch (e) {}
     /* v1.62 : 뒤로가기로 대진표 이미지 모달을 닫아도 3. 조편성 화면을 갱신 */
     if (openModals.some(el => el.id === "imageModal")) { try { renderDraw(); } catch (e) {} }
-    pgNavConsumeBack();
+    /* v1.82 : 뒤로가기 한 칸은 이 모달 닫기에 썼다. 화면 히스토리는 그대로 둔다. */
     return;
   }
   const qb = document.getElementById("quickBar");
   if (qb && qb.classList.contains("open")) {
     hideQuickBar();
-    pgNavConsumeBack();
     return;
   }
   /* ② 화면 히스토리가 남아 있으면 그 탭·구장·홀로 되돌린다 — 나가기 확인은 띄우지 않는다 */
@@ -28682,12 +28757,10 @@ function handleBackPressed() {
   if (tabNow !== "members" && homeModal) {
     if (exitModal) exitModal.classList.remove("open");
     homeModal.classList.add("open");
-    pgNavPushState();      /* 확인창이 떠 있는 동안 뒤로가기를 한 번 더 눌러도 앱을 벗어나지 않게 */
-    return;
+    return;      /* v1.82 : 미리 깔아 둔 바닥 가드 위에서 뜬다 — 여기서 pushState 하지 않는다 */
   }
   if (exitModal) {
     exitModal.classList.add("open");
-    pgNavPushState();
   }
 }
 
@@ -28695,7 +28768,7 @@ function handleBackPressed() {
 function cancelHomeMove() {
   const m = document.getElementById("homeConfirmModal");
   if (m) m.classList.remove("open");
-  pushBackGuardState();
+  pgNavArm(true);      /* 버튼으로 닫았다면 터치 안이므로 여기서 가드를 다시 채운다(뒤로가기로 닫았다면 아무 일 없음) */
 }
 /* v1.81 : 뒤로가기 1단계 — [홈 화면으로] : 1 명단 첫 화면으로 이동하고 스택을 비운다 */
 function confirmHomeMove() {
@@ -28708,14 +28781,14 @@ function confirmHomeMove() {
     document.querySelectorAll(".panel").forEach(function (p) { p.classList.toggle("active", p.id === "tab-members"); });
   } catch (e) {}
   try { window.scrollTo({ top: 0, behavior: "auto" }); } catch (e) {}
-  pushBackGuardState();
+  pgNavArm(true);
   showToast("홈 화면(1 명단)으로 이동했습니다. 한 번 더 뒤로가기를 누르면 앱 종료를 묻습니다.");
 }
 
 function cancelAppExit() {
   const m = document.getElementById("exitConfirmModal");
   if (m) m.classList.remove("open");
-  pushBackGuardState();
+  pgNavArm(true);
 }
 
 function confirmAppExit() {
@@ -28744,15 +28817,9 @@ function confirmAppExit() {
 }
 
 (function initBackGuard() {
-  const rearmOnUserGesture = () => {
-    try { if (allowAppExit || __pgRestoringNav) return; } catch (e) {}
-    try {
-      const st = history.state;
-      /* v1.80 : 이미 쌓아 둔 화면 히스토리(pgAppGuard·pgNav)는 건드리지 않는다 */
-      if (st && (st.pgAppGuard || st.pgNav != null)) return;
-    } catch (e) {}
-    pushBackGuardState();
-  };
+  /* v1.82 : 터치가 살아 있는 순간에만 바닥 가드를 채운다(제스처 없는 pushState 는 Chrome 이 버린다) */
+  const rearmOnUserGesture = () => { try { pgNavArm(false); } catch (e) {} };
+  document.addEventListener("pointerdown", rearmOnUserGesture, { passive: true, capture: true });
   document.addEventListener("click", rearmOnUserGesture, true);
   document.addEventListener("touchend", rearmOnUserGesture, { passive: true, capture: true });
   document.addEventListener("keydown", rearmOnUserGesture, true);
@@ -28760,12 +28827,14 @@ function confirmAppExit() {
   window.addEventListener("popstate", () => {
     try { if (allowAppExit) return; } catch (e) {}
     if (backGuardHashMode && location.hash === "#pg-app") return;
-    handleBackPressed();
+    PG_IN_POP = true;
+    try { handleBackPressed(); } catch (e) {} finally { PG_IN_POP = false; }
   });
 
   window.addEventListener("hashchange", () => {
     if (backGuardHashMode && location.hash !== "#pg-app") {
-      handleBackPressed();
+      PG_IN_POP = true;
+      try { handleBackPressed(); } catch (e) {} finally { PG_IN_POP = false; }
     }
   });
 
@@ -28776,12 +28845,8 @@ function confirmAppExit() {
     }
   });
 
-  /* 첫 화면에서도 뒤로가기 한 번은 앱 안에서 잡는다 */
-  try {
-    if (!history.state || (!history.state.pgAppGuard && history.state.pgNav == null)) {
-      history.pushState({ pgAppGuard: true, pgNav: 0 }, "");
-    }
-  } catch (e) {}
+  /* v1.82 : 페이지 로드 직후의 pushState(사용자 제스처 없음)는 Chrome/Android 가 뒤로가기에서
+     건너뛰므로 더 이상 쌓지 않는다. 첫 터치(pointerdown/click)에서 바닥 가드 2칸이 채워진다. */
 })();
 
 /* ============================================================
