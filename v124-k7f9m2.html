@@ -5,6 +5,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#d4af37">
+<!-- v1.81 : 🔊 샷 바로 듣기·성우 6명 목소리 확실히·AI 캐디 뒤로가기·2단계 종료 4가지 — ① 8 공략 홀 상세의 [전체][🎯 티샷][↗️ 세컨샷·어프로치][⛳ 퍼팅] 탭 '바로 아래'에 재생 버튼(이 홀 전체 듣기 / 티샷만 / 어프로치만 / 퍼팅만 — 고른 단계 문구·재생 대상이 즉시 바뀌고 한 번 누르면 재생, 다시 누르면 정지) ② AI 캐디 모달의 샷 단계 칩 바로 아래에 [🔊 선택한 샷 바로 듣기] — 카드 맨 아래 [다시 듣기]까지 스크롤하지 않아도 됨 ③ 성우 6명 폰 TTS 차이 확대(v1 .68/.95 · v3 .55/.85 · v4 .74/1.04 · 여 1.12~1.36/0.97~1.10) + aiCaddyPickVoice 한국어 음성 여러 개·성별 매칭 개선 + cancel() 뒤 40ms 지연 + 남자 성우를 골랐는데 기기에 남성 음성이 없으면 저음 톤 안내, 고른 성우 MP3가 없는 구장은 남자 성우 MP3로 대신 재생(옛 여성 목소리로 재생되던 문제) ④ AI 캐디 모달 안 뒤로가기 = 닫지 않고 직전 샷 단계·답변으로 되돌아가기(AI_CADDY_HIST 최대 30칸) ⑤ 앱 뒤로가기 2단계 — 스택이 비면 [홈 화면(1 명단)으로 이동] 확인 → 첫 화면에서만 [앱 종료] 확인 ⑥ v1.81 / sw v182 -->
 <!-- v1.80 : ⬅️ 뒤로가기·나가기·성우·AI 캐디 4가지 수정 — ① 뒤로가기 = 직전 탭·공략 구장·홀로 되돌아가기(PG_NAV_STACK 히스토리 스택, 모달 먼저 닫기, 스택이 빈 뒤에만 나가기 확인, [나가기]는 window.close()+히스토리 이탈) ② 좌측 하단 AI 캐디의 구장·코스·홀·샷 단계 칩을 바꾸면 [다음 샷 공략 받기]를 누르기 전에도 답변 카드가 즉시 갱신(aiSitAsk(true) 미리보기), 처음 열 때도 지금 고른 홀 공략이 바로 보임 ③ 8 공략 성우 6명 실전 적용 — 재생 전 오디오 소스 완전 초기화(removeAttribute+load), [🔊 홀 음성]이 성우 MP3 홀 구간을 우선 재생, 성우 교체 시 폰 음성 즉시 cancel ④ v1.80 / sw v181 -->
 <!-- v1.79 : 🎙️ AI 캐디 4가지 수정 — ① 성우 선택 모달 복구: 여분 </div> 하나로 .ai-scroll 이 조기 종료되던 HTML 구조 오류를 고치고, .ai-vp/.ai-vp-btns 를 2열 그리드로 바꿔 6명 성우(v1·v2·v3·v4·v5·v8) 버튼이 2열 3행으로 잘리지 않게 보이게 했습니다. openAiCaddy() 가 strategyVoicePaint() 를 불러 지금 성우(.on)와 #aiVoiceNote 를 즉시 맞춥니다. ② 실전 음성: aiVoicePitch()·aiCaddyPickVoice() 에 남아 있던 옛 strategyVoice === "f" 하드코딩을 지우고 STRATEGY_VOICES 의 성별(g)·pitch·rate 를 그대로 쓰게 했습니다. aiVoiceRate() 를 새로 만들어 speakAiCaddy()·stgWalkTts() 모두 u.rate = aiVoiceRate(), u.pitch = aiVoicePitch() 로 읽습니다(폰 TTS 속도 0.94 고정 해제). 6명 프로필은 v1 0.90/0.95 · v2 1.08/0.97 · v3 0.72/0.86 · v4 1.15/1.02 · v5 1.25/1.00 · v8 1.32/1.08(높낮이/속도)로 남녀·높낮이·속도가 확실히 갈립니다. ③ 승부처 TOP 3 가독성: .stg-top3-row 를 크림 바탕(#fffbeb)·앰버 테두리·진한 앰버 뱃지(#b45309)·짙은 갈색 홀명(#78350f)·차콜 이유(#111827)·포레스트 그린 공략(#065f46)의 고대비로 바꿨습니다. ④ 코스·홀·샷 단계 구분: AI 캐디 터치 조회에 🎯 티샷 / ↗️ 세컨샷(어프로치) / ⛳ 퍼팅 샷 단계 칩을 상황 칩과 따로 넣고, aiNextShotLines() 가 고른 단계의 칸(티샷 aim·power, 세컨샷 second·러프/벙커/그린 앞/경사/바람, 퍼팅 putt·오르막/내리막/거리)만 골라 답하게 했습니다. holes 가 빈 원주·창원·포항·나주 4곳도 grades 의 A~D 글자로 코스 + 1~9번 홀 선택지가 뜨고(파·거리는 '미확인·티 표지판 확인'으로 유지), 8.공략 홀 상세에는 [전체] [🎯 티샷] [↗️ 세컨샷·어프로치] [⛳ 퍼팅] 빠른 필터 탭과 [🎙️ 이 홀 AI 캐디에 묻기] 버튼을 넣었습니다. 공용 SW 캐시 v180, 아이콘·manifest 쿼리 ?v=179. -->
 <!-- v1.78 : 🏌️ 9 학교 「AI 스윙 진단」을 3D 입체 스윙 스튜디오로 전면 교체 — ① Three.js(WebGL) 입체 골퍼 아바타(머리·모자·상체·골반·양팔·양다리·신발)와 원목 말렛 헤드·수직 카본 페이스·바닥 황동 솔 파크골프채, 그린 타석, 뒤쪽 반투명 가상 벽을 모두 자체 제작 메쉬로 그렸습니다. ② 오류 동작 vs 모범 동작을 '나란히 비교'와 '고스트 겹쳐 보기'로 360° 회전·핀치 줌(OrbitControls)하며 보고, 정면(FO)·후방(DTL)·측면·탑뷰 원터치 시점과 백스윙(파랑)·다운스윙(노랑)·팔로스루(보라) 3색 3D 궤적 리본, 0.25×·0.5×·1.0× 속도, 프레임 스크러버, P1~P6 구간 점프를 넣었습니다. ③ 배치기·헤드업·치킨윙·뒤땅 4대 교정 시나리오마다 척추각·힙 전방·머리 흔들림·왼팔 각·템포를 실시간 수치와 함께 보여 주고 1분 드릴을 붙였습니다. ④ getUserMedia 실시간 촬영에 전신 가이드 실루엣·수평선·어드레스 존을 겹쳐 그리고, 어드레스 정지 감지 핸즈프리 자동컷과 3·5초 타이머·수동 녹화·갤러리 영상 불러오기를 지원합니다. ⑤ MediaPipe tasks-vision(Apache-2.0)로 33개 관절을 온디바이스 분석해 척추각 변화·힙 전방 이동·머리 흔들림·왼팔 각·템포를 실제 수치로 산출하고, 영상 위 스켈레톤·손목 궤적·머리 원·척추선·가상 벽 기준선과 0.25× 슬로우·프레임 이동을 제공하며 내 관절을 3D 입체 아바타로 변환해 모범 동작과 나란히 돌려 봅니다. ⑥ IndexedDB 스윙 보관함과 이전↔최근 전후 비교, 1·4주차 기록 연동, 교실 TV 수업 모드 6단계는 같은 3D 무대를 큰 화면으로 그립니다. 외부 유료 모델·이미지·영상·음성과 타사 서비스 상표는 쓰지 않았고, Three.js(MIT)·MediaPipe(Apache-2.0)만 CDN으로 사용합니다. 공용 SW 캐시 v179, 아이콘·manifest 쿼리 ?v=178. -->
@@ -24,10 +25,10 @@
 <!-- v1.65 : 📸 AI 3초 스윙 진단 · 메타버스 아바타 미러링 — 9 학교 탭에 새 카드. 폰으로 찍은 3초 영상·사진 또는 샘플 3종(드라이버 티샷·어프로치·퍼팅)을 골라 모범 아바타(에메랄드·금 실루엣 + 이상 궤적 호)와 나란히/겹쳐 보기로 비교하고, ▶⏸ 재생·🐢 0.5배속·어드레스/백스윙/임팩트/피니시 4단계 점프로 한 자세씩 확인. 올린 영상은 무대 안에서 실제로 재생되며 움직임이 가장 큰 순간을 임팩트로 잡아 그 구간을 되짚습니다. 교정 포인트는 큰 글씨 1~2개 + 한국어 음성(ko-KR, 미지원 시 안전 안내), 1·4주차 기록 카드 메모 연동, 교실 TV 수업 모드 6단계에서 크게 시연. SW 캐시 v165 -->
 <!-- v1.64 : ✍️ 리치 텍스트(한 글자·한 단어·한 문장 단위 글꼴·색 혼합) 에디터 + 공지 바탕색(9종·어두우면 글자색 자동 반전) — 3. 조편성 제목·하단 멘트·자유 공지 메모장, 5. 공지 제목·본문·서명에 [글꼴▾][글자색▾][↩️ 초기화] 적용, 화면·대진표 PNG·공지 포스터 PNG·GIF에 글자별 서식 그대로 / v1.63 : 3. 조편성 결과 바로 위에 문서작성기 스타일 한 줄 서식 바([대상 ▾] [글꼴 ▾] [글자색 ▾] [↩️]) — 제목·조원·신입·부부·멘트를 누르는 즉시 화면과 대진표 이미지에 함께 반영, 🎨 모달 꾸미기 패널과 같은 상태 공유. 제목·하단 멘트를 직접 눌러 문구·서식을 고치고(조편성 끝난 뒤에도), 조원 이름을 눌러 [✏️ 이름 수정]·[🎨 이 분만 글꼴·색]으로 오타·호칭·개별 강조까지(개별 지정 > 신입 > 부부 > 조원). 기본값이면 예전 화면과 픽셀 단위로 동일, localStorage 저장 / v1.62 : 🎨 대진표 이미지 모달을 열면 '글꼴·색상 꾸미기' 패널이 처음부터 펼쳐지고(접기 가능), 모달에서 고른 조원·신입(🌱)·부부(💑) 글꼴·색이 3. 조편성 탭의 [대회 대진표 보기]·[조별 카드 보기] 이름에도 바로 반영됩니다(기본값이면 기존 화면 그대로, 흰색·금색 등 밝은 색은 어두운 칩으로 가독성 보정, 모달을 닫으면 조편성 화면 즉시 갱신) -->
 <!-- v1.61 : 🎨 대진표 글꼴·색상 꾸미기 — 제목·조원·신입(🌱)·부부(💑)·멘트 5구역을 각각 다른 글꼴(고딕·제목체·명조·둥근체·손글씨·캘리)과 글자색(10색)으로 바꾸고 실시간 미리보기·localStorage 저장·[기본값 되돌리기], 신입이 부부면 신입 우선, 쇼츠형에도 적용 / v1.60 : 조편성 결과에서 조 안의 순서를 선배(일반) 먼저 → 신입(🌱) 뒤로 안정 정렬 — 신입을 각 조에 먼저 흩어 놓던 탓에 조 카드·카톡 복사·대진표 이미지·CSV에서 신입 이름이 맨 앞에 나와 '예의상 어색하다'는 지적을 반영했습니다. 선배끼리·신입끼리는 상대 순서를 그대로 두고 한 번만 나눠 붙입니다 / v1.59 : 🌱 신입 회원 일괄 지정 — 1명씩 고르던 드롭다운+[신입 지정] 버튼을 없애고, 전체 회원 이름 칩을 톡톡 눌러 한 번에 여러 명 지정·재터치로 해제하는 토글 UI로 개편(참석자 우선·불참 흐리게·카운트 배지·[전체 해제]), 위 명단 칩 🌱·아래 요약과 즉시 동기화 / v1.58 : 영천 웨스트우드 구장 일러스트 갤러리 수정 — 27홀 A·B·C라 D코스가 없는데 전 구장 공통으로 D코스 버튼이 붙어 404 깨진 그림이 났다. 구장별 일러스트 목록으로 분리해 영천은 대표·A·B·C·야간 라운드(yeongcheon_night.jpg), 36홀 구장은 대표·A·B·C·D로 두고, 장수 표기를 실제 장수로 바꿈 · 불러오기 실패 시 안내 문구 / v1.57 : v1.56 아이콘 유지 · 성우 8명→6명(남 v1·v3·v4 / 여 v2·v5·v8) 축소, v6·v7 오디오 24개(175.8MiB)와 도달 불가 gumi-dongnak 오디오 정리 / v1.56 : 홈 화면 앱 아이콘을 월계관 금테 풀블리드 엠블럼(crest_skygrass_master)으로 교체 -->
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-pro-192.png?v=180">
-<link rel="icon" type="image/png" sizes="512x512" href="icons/icon-pro-512.png?v=180">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/icon-pro-180.png?v=180">
-<link rel="manifest" href="manifest-v124.json?v=180">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-pro-192.png?v=181">
+<link rel="icon" type="image/png" sizes="512x512" href="icons/icon-pro-512.png?v=181">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/icon-pro-180.png?v=181">
+<link rel="manifest" href="manifest-v124.json?v=181">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Jua&family=Nanum+Pen+Script&family=Noto+Serif+KR:wght@700;900&family=Yeon+Sung&display=swap" rel="stylesheet">
@@ -1750,6 +1751,13 @@
   }
   .stg-shot-tab.on { background: linear-gradient(135deg,#b45309,#f59e0b); border-color: #b45309; color: #fff; }
   .stg-shot-note { font-size: 11.5px; font-weight: 800; color: #b45309; margin: 0 0 6px; line-height: 1.45; }
+  /* v1.81 : 샷 구분 탭 바로 아래 재생 버튼 — 고른 단계만 골라 즉시 읽어 준다 */
+  .stg-shot-play {
+    display: block; width: 100%; min-height: 46px; margin: 0 0 8px; border-radius: 10px;
+    border: 1px solid #d4af37; background: linear-gradient(135deg,#0a2e18,#176036); color: #fdf6d8;
+    font-family: inherit; font-size: 13px; font-weight: 900; cursor: pointer; letter-spacing: -.4px;
+  }
+  .stg-shot-play.on { background: linear-gradient(135deg,#7f1d1d,#b91c1c); border-color: #fca5a5; }
 
   /* ================= v1.26 : 🎙️ AI 캐디 성우·상황 도우미 ================= */
   .ai-vp { display: flex; flex-direction: column; align-items: stretch; gap: 5px; margin: 8px 0 0; }
@@ -1788,6 +1796,13 @@
   }
   .ai-shotbtn.on { background: linear-gradient(135deg,#b45309,#f59e0b); color: #fff; border-color: #b45309; }
   .ai-shotnote { font-size: 10.5px; font-weight: 700; color: #14532d; margin: 4px 0 0; line-height: 1.4; }
+  /* v1.81 : 샷 단계 칩 바로 아래 [선택한 샷 바로 듣기] — 카드 끝까지 스크롤하지 않게 */
+  .ai-shot-speak {
+    display: block; width: 100%; min-height: 46px; margin-top: 6px; border-radius: 10px;
+    border: 1px solid #d4af37; background: linear-gradient(135deg,#0a2e18,#176036); color: #fdf6d8;
+    font-family: inherit; font-size: 13px; font-weight: 900; cursor: pointer; letter-spacing: -.4px;
+  }
+  .ai-shot-speak.on { background: linear-gradient(135deg,#7f1d1d,#b91c1c); border-color: #fca5a5; }
   .ai-sit-foot { display: flex; gap: 5px; margin-top: 6px; }
   .ai-sit-dist {
     width: 96px; border: 1.5px solid #c3d9ba; border-radius: 9px; padding: 9px 8px; font-family: inherit;
@@ -3482,9 +3497,9 @@
     <path d="M102 18 L126 76 Q130 84 140 81 L142 75" stroke="#0f4725" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
   </svg>
   <div class="header-top">
-    <img class="brand-logo" src="icons/icon-pro-header.png?v=180" alt="파크골프 AI 프로 — 골드 월계관 마스터스 메달리언" width="40" height="40" decoding="async">
+    <img class="brand-logo" src="icons/icon-pro-header.png?v=181" alt="파크골프 AI 프로 — 골드 월계관 마스터스 메달리언" width="40" height="40" decoding="async">
     <div class="title" id="headerTitle">파크골프 경기위원장 조편성</div>
-    <span class="badge-ver">v1.80</span>
+    <span class="badge-ver">v1.81</span>
   </div>
   <div class="sub-status" id="headerStatus">참석 0명 · 선택 홀 0개 · 직전 이력 없음</div>
 </div>
@@ -4183,7 +4198,7 @@
     <div class="card sch-head">
       <div class="card-title">
         <span>🎓 파크골프 AI 학교</span>
-        <span class="sch-ver">v1.80</span>
+        <span class="sch-ver">v1.81</span>
       </div>
       <p class="sch-lead">예습 → 실전 → 성적표 처방까지 한 줄로 이어집니다. 라운드 전 3분만 투자하세요.</p>
       <div class="sch-flow">
@@ -4768,11 +4783,24 @@
 <div class="modal-backdrop" id="exitConfirmModal" style="z-index:9999;">
   <div class="modal-box" style="max-width:360px; text-align:center;">
     <div style="font-size:34px; margin-bottom:6px;">⛳</div>
-    <div class="modal-title" style="font-size:18px; margin-bottom:8px;">앱을 나가시겠습니까?</div>
+    <div class="modal-title" style="font-size:18px; margin-bottom:8px;" id="exitConfirmTitle">앱을 종료하시겠습니까?</div>
     <p class="hint" style="margin:0 0 14px;">입력한 명단·부부·조편성은 자동 저장되어 있습니다.<br><b>브라우저 탭을 살려두려면 폰의 [홈 버튼]</b>으로 나가 주세요!</p>
     <div class="btn-row" style="gap:10px;">
       <button class="btn btn-primary" style="flex:1; min-height:46px;" onclick="cancelAppExit()">취소 (아니오)</button>
-      <button class="btn btn-rose" style="flex:1; min-height:46px;" onclick="confirmAppExit()">나가기</button>
+      <button class="btn btn-rose" style="flex:1; min-height:46px;" onclick="confirmAppExit()">종료 (나가기)</button>
+    </div>
+  </div>
+</div>
+
+<!-- v1.81 : 뒤로가기 1단계 — 첫 화면(1 명단)이 아니고 스택도 비었을 때 -->
+<div class="modal-backdrop" id="homeConfirmModal" style="z-index:9998;">
+  <div class="modal-box" style="max-width:360px; text-align:center;">
+    <div style="font-size:34px; margin-bottom:6px;">🏠</div>
+    <div class="modal-title" style="font-size:18px; margin-bottom:8px;">홈 화면(1 명단)으로 이동하시겠습니까?</div>
+    <p class="hint" style="margin:0 0 14px;">지금 보시는 화면에서 더 돌아갈 곳이 없습니다.<br><b>[홈 화면으로]</b>를 누르면 <b>1. 명단</b> 첫 화면으로 이동하고,<br>그 첫 화면에서 뒤로가기를 한 번 더 누르면 앱 종료를 묻습니다.</p>
+    <div class="btn-row" style="gap:10px;">
+      <button class="btn btn-soft" style="flex:1; min-height:46px;" onclick="cancelHomeMove()">이 화면 유지</button>
+      <button class="btn btn-primary" style="flex:1; min-height:46px;" onclick="confirmHomeMove()">홈 화면으로</button>
     </div>
   </div>
 </div>
@@ -4837,6 +4865,8 @@
           </div>
           <p class="ai-shotnote" id="aiShotNote">샷 단계를 고르면 그 단계 공략만 답합니다. 고르지 않으면 지금 위치로 자동 판단합니다.</p>
         </div>
+        <!-- v1.81 : 샷 단계 칩 바로 아래 — 카드 맨 아래 [다시 듣기]까지 스크롤하지 않고 바로 재생 -->
+        <button class="ai-shot-speak" id="aiShotSpeakBtn" onclick="aiSitSpeakNow()">🔊 선택한 샷 바로 듣기</button>
         <div class="ai-sit-chips" id="aiSitChips"></div>
         <div class="ai-sit-foot">
           <input class="ai-sit-dist" id="aiSitDist" type="text" inputmode="numeric" placeholder="남은 m" aria-label="남은 거리">
@@ -13272,6 +13302,9 @@ renderFacts();
 */
 const AI_CADDY_VOICE_KEY = "parkgolf_ai_caddy_voice_v1";
 
+/* v1.81 : 음성 재생 세대 번호 — cancel() 뒤 40ms 지연 재생이 그 사이에 취소된 요청을 덮어쓰지 않게 */
+var aiCaddySpeechGen = 0;
+
 let aiCaddyVoiceOn = true;
 let aiCaddyVoiceObj = null;
 let aiCaddySpeaking = false;
@@ -13594,7 +13627,24 @@ function strategySpeakText(c) {
   }
   return t;
 }
-function strategyAudioUrl(slug) { return strategyVoiceHasAudio(slug) ? STRATEGY_AUDIO_BASE + slug + "-" + strategyVoice + ".mp3" : ""; }
+/* v1.81 : 이 구장에서 '실제로 틀 성우 키'. 고른 성우의 MP3가 없는데 기기에 한국어 남성 음성도 없으면
+   엉뚱한 여성 폰 음성 대신 이 구장의 남자 성우 MP3로 들려 준다(사용자 피드백 2026-12-10). */
+function strategyAudioVoiceKey(slug) {
+  const keys = strategyVoiceKeysFor(slug);
+  if (keys.indexOf(strategyVoice) >= 0) return strategyVoice;
+  try {
+    if (strategyVoiceObj(strategyVoice).g !== "여" && !aiCaddyHasMaleKoVoice()) {
+      for (let i = 0; i < keys.length; i++) {
+        if (strategyVoiceObj(keys[i]).g !== "여") return keys[i];
+      }
+    }
+  } catch (e) {}
+  return "";
+}
+function strategyAudioUrl(slug) {
+  const k = strategyAudioVoiceKey(slug);
+  return k ? STRATEGY_AUDIO_BASE + slug + "-" + k + ".mp3" : "";
+}
 function strategyAudioFallbackVoice(slug) { return strategyVoiceKeysFor(slug)[0]; }
 function strategyAudioUrlAny(slug) { return STRATEGY_AUDIO_BASE + slug + "-" + strategyAudioFallbackVoice(slug) + ".mp3"; }
 
@@ -13627,13 +13677,16 @@ function saveStrategyTxt(slug) {
      MP3 파일명은 그대로 두어, 기존에 저장된 성우 선택값은 목록에 없으면 v1로 자동 복귀한다.
    성우를 바꾸면 ① 그 성우의 MP3가 있는 구장은 MP3 ② 없으면 폰 음성을 그 성우의 높낮이·속도 프로필로 읽습니다. */
 const STRATEGY_VOICE_KEY = "parkgolf_strategy_voice_v128";
+/* v1.81 : 안드로이드 폰처럼 한국어 음성이 1개(대개 여성)인 TTS에서도 남·여와 개성이 확실히 갈리게
+   남성은 pitch 를 과감하게 낮추고(0.55~0.74), 여성은 높여(1.12~1.36) rate 도 함께 달리한다.
+   (사용자 피드백 2026-12-10 : 남자 성우를 골랐는데도 예전 여성 목소리로 들린다) */
 const STRATEGY_VOICES = [
-  { k: "v1", n: "차분한 아나운서", g: "남", emo: "🎙️", rate: 0.95, pitch: 0.90, d: "인준 · 낮고 차분하게" },
-  { k: "v2", n: "다정한 여 코치", g: "여", emo: "🌿", rate: 0.97, pitch: 1.08, d: "선희 · 부드럽고 또렷하게" },
-  { k: "v3", n: "묵직한 베테랑", g: "남", emo: "🏌️", rate: 0.86, pitch: 0.72, d: "인준 · 아주 느리고 낮게" },
-  { k: "v4", n: "활기찬 필드 캐디", g: "남", emo: "⛳", rate: 1.02, pitch: 1.15, d: "인준 · 밝고 경쾌하게" },
-  { k: "v5", n: "밝은 안내 성우", g: "여", emo: "☀️", rate: 1.00, pitch: 1.25, d: "엠마 · 환하고 또박또박" },
-  { k: "v8", n: "빠른 핵심 요약", g: "여", emo: "⚡", rate: 1.08, pitch: 1.32, d: "선희 · 빠르고 또렷하게" }
+  { k: "v1", n: "차분한 아나운서", g: "남", emo: "🎙️", rate: 0.95, pitch: 0.68, d: "인준 · 낮고 차분하게" },
+  { k: "v2", n: "다정한 여 코치", g: "여", emo: "🌿", rate: 0.97, pitch: 1.12, d: "선희 · 부드럽고 또렷하게" },
+  { k: "v3", n: "묵직한 베테랑", g: "남", emo: "🏌️", rate: 0.85, pitch: 0.55, d: "인준 · 아주 느리고 낮게" },
+  { k: "v4", n: "활기찬 필드 캐디", g: "남", emo: "⛳", rate: 1.04, pitch: 0.74, d: "인준 · 밝고 경쾌하게" },
+  { k: "v5", n: "밝은 안내 성우", g: "여", emo: "☀️", rate: 1.00, pitch: 1.26, d: "엠마 · 환하고 또박또박" },
+  { k: "v8", n: "빠른 핵심 요약", g: "여", emo: "⚡", rate: 1.10, pitch: 1.36, d: "선희 · 빠르고 또렷하게" }
 ];
 const STRATEGY_AUDIO_MAP = {"hwacheon-sancheoneo":["v1","v2","v3","v4","v5","v8"],"yecheon-hancheon":["v1","v2","v3","v4","v5","v8"],"changwon-daesan":["v1","v2"],"asan-isunsin":["v1","v2","v3","v4","v5","v8"],"yeouido":["v1","v2","v3","v4","v5","v8"],"icheon":["v1","v2"],"gumi-dongrak":["v1","v2","v3","v4","v5","v8"],"yangsan-hwangsan":["v1","v2","v3","v4","v5","v8"],"yangpyeongnuri":["v1","v2","v3","v4","v5","v8"],"pocheon":["v1","v2","v3","v4","v5","v8"],"uiseong":["v1","v2","v3","v4","v5","v8"],"hayang-mulbit":["v1","v2","v3","v4","v5","v8"],"chuncheon-soyanggang":["v1","v2"],"busan-samnak":["v1","v2"],"cheongju-mihogang":["v1","v2","v3"],"gwangju-seungchon":["v1","v2"],"daejeon-gapcheon":["v1","v2","v3"],"wonju-taejang":["v1","v2"],"buyeo-baekmagang":["v1","v2"],"jamsil":["v1","v2"],"daegu-geumho":["v1","v2"],"pohang-gokgang":["v1","v2"],"chuncheon-seomyeon":["v1","v2"],"noeul":["v1","v2","v3"],"yangpyeong-gangsang":["v1","v2"],"jeju-hoecheon":["v1","v2"],"gyeongsan":["v1","v2"],"naju-yeongsangang":["v1","v2"]};
 /* v1.40 : 9호 영천·10호 성주는 남 InJoon(v1)·여 SunHi(v2) 2성우만 녹음되어 있다.
@@ -13655,10 +13708,42 @@ function strategyVoiceKeysFor(slug) {
   return (a && a.length) ? a : STRATEGY_CORE_VOICES.slice();
 }
 function strategyVoiceHasAudio(slug) { return strategyVoiceKeysFor(slug).indexOf(strategyVoice) >= 0; }
+/* v1.81 : 기기에 한국어 남성 음성이 있는지 확인한다.
+   안드로이드는 한국어 음성이 여성 1개뿐인 경우가 많아, 남성 성우를 고르면 pitch 를 낮춰 저음 톤으로 읽고
+   그 사실을 화면과 안내말로 알린다(실제 남자 성우 목소리는 구장·홀 전체 듣기 MP3). */
+var AI_MALE_VOICE_RE = /(injoon|male|man|남|gook|min|hyunsu|inhoon|jun)/i;
+var AI_FEMALE_VOICE_RE = /(sunhi|female|woman|여|yuna|jimin|seo|heami|sora)/i;
+function aiCaddyKoVoices() {
+  try {
+    return (window.speechSynthesis.getVoices() || []).filter(function (v) {
+      return /^ko/i.test(v.lang || "") || /korean|한국/i.test(v.name || "");
+    });
+  } catch (e) { return []; }
+}
+function aiCaddyVoiceIsMale(v) { return !!v && AI_MALE_VOICE_RE.test(((v && v.name) || "") + " " + ((v && v.voiceURI) || "")); }
+function aiCaddyHasMaleKoVoice() {
+  const list = aiCaddyKoVoices();
+  for (let i = 0; i < list.length; i++) { if (aiCaddyVoiceIsMale(list[i])) return true; }
+  return false;
+}
+function aiCaddyToneNote() {
+  const male = strategyVoiceObj(strategyVoice).g !== "여";
+  if (!male) return "";
+  if (!aiCaddyTtsSupported()) return "";
+  const list = aiCaddyKoVoices();
+  /* v1.81 : 아직 음성 목록을 받기 전(getVoices 빈 배열)에는 단정하지 않는다 */
+  if (!list.length) return "";
+  for (let i = 0; i < list.length; i++) { if (aiCaddyVoiceIsMale(list[i])) return ""; }
+  return "기기에 한국어 남성 음성이 없어 분위기 있는 저음 톤으로 읽습니다 (구장·홀 전체 듣기는 실제 남자 성우 MP3)";
+}
 function strategyVoiceLoad() {
   try {
     const v = localStorage.getItem(STRATEGY_VOICE_KEY);
-    if (v && STRATEGY_VOICES.filter(function (x) { return x.k === v; }).length) strategyVoice = v;
+    if (!v) return;
+    if (STRATEGY_VOICES.filter(function (x) { return x.k === v; }).length) { strategyVoice = v; return; }
+    /* v1.81 : 옛 "f"·"v6"·"v7" 처럼 지금 목록에 없는 값이 남아 있으면 지운다(엉뚱한 성우로 읽히지 않게) */
+    try { localStorage.removeItem(STRATEGY_VOICE_KEY); } catch (e) {}
+    strategyVoice = "v1";
   } catch (e) {}
 }
 function strategyVoiceSave() {
@@ -13677,9 +13762,10 @@ function strategyVoicePaint() {
     btns[i].title = avail ? "" : "이 구장은 " + keys.map(function (x) { return strategyVoiceObj(x).n; }).join("·") + " 성우만 녹음되어 있습니다 — 이 성우로 고르면 폰 음성이 대신 읽습니다.";
   }
   const note = document.getElementById("stgVoiceNote");
-  if (note) note.textContent = "지금 성우: " + strategyVoiceName() + " · 음성 듣기·MP3에 적용됩니다. 1~8호 명품 모범 구장(양평누리·포천 한여울·의성 비안·하양 물빛·예천 한천·화천 산천어·구미 동락·양산 황산)은 6성우 모두(v1·v2·v3·v4·v5·v8), 9호 영천 웨스트우드·10호 성주 피닉스는 남 InJoon(v1)·여 SunHi(v2) 2성우가 홀별 낭독 MP3가 있어, 재생하면 지금 읽는 홀의 야디지와 현장감 그림이 화면에 함께 뜹니다. 구장에 따라 MP3가 있는 성우가 다르고, 없는 성우는 폰 음성이 그 높낮이·속도로 읽습니다.";
+  const toneNote = aiCaddyToneNote();
+  if (note) note.textContent = "지금 성우: " + strategyVoiceName() + " · 음성 듣기·MP3에 적용됩니다. 1~8호 명품 모범 구장(양평누리·포천 한여울·의성 비안·하양 물빛·예천 한천·화천 산천어·구미 동락·양산 황산)은 6성우 모두(v1·v2·v3·v4·v5·v8), 9호 영천 웨스트우드·10호 성주 피닉스는 남 InJoon(v1)·여 SunHi(v2) 2성우가 홀별 낭독 MP3가 있어, 재생하면 지금 읽는 홀의 야디지와 현장감 그림이 화면에 함께 뜹니다. 구장에 따라 MP3가 있는 성우가 다르고, 없는 성우는 폰 음성이 그 높낮이·속도로 읽습니다." + (toneNote ? " · ⚠️ " + toneNote : "");
   const aiNote = document.getElementById("aiVoiceNote");
-  if (aiNote) aiNote.textContent = "지금 성우: " + strategyVoiceName() + " · 코스 공략·AI 캐디 읽기에 함께 적용됩니다";
+  if (aiNote) aiNote.textContent = "지금 성우: " + strategyVoiceName() + " · 코스 공략·AI 캐디 읽기에 함께 적용됩니다" + (toneNote ? " · ⚠️ " + toneNote : "");
 }
 function setStrategyVoice(k) {
   if (!STRATEGY_VOICES.filter(function (x) { return x.k === k; }).length) return;
@@ -13693,7 +13779,10 @@ function setStrategyVoice(k) {
   if (wasSpeaking) { try { window.speechSynthesis.cancel(); } catch (e) {} }
   playStrategySample(k);
   if (STG_HOLE.slug) playStrategyHoles(STG_HOLE.slug, true);
-  if (wasSpeaking) showToast("성우를 " + strategyVoiceName() + " 로 바꿨습니다. 화면의 [🔊] 버튼을 누르면 새 성우로 읽습니다.");
+  /* v1.81 : 남성 성우인데 기기에 한국어 남성 음성이 없으면 그 사실을 바로 알린다 */
+  const toneNow = aiCaddyToneNote();
+  if (toneNow) showToast(strategyVoiceName() + " — " + toneNow);
+  else if (wasSpeaking) showToast("성우를 " + strategyVoiceName() + " 로 바꿨습니다. 화면의 [🔊] 버튼을 누르면 새 성우로 읽습니다.");
 }
 function setAiCaddyVoiceGender(k) { setStrategyVoice(k); }
 /* 성우 인사말(샘플) 재생 — 바꾼 목소리가 바로 들리게 */
@@ -13730,9 +13819,12 @@ const YPN_TIMINGS_ALL = { "pocheon": PCHEON_TIMING, "uiseong": UISEONG_TIMING, "
 const YPN_SYNC = { idx: -1, open: false, chips: -1, slug: "" };
 function ypnSyncSlug() { return YPN_SYNC.slug || STG_HOLE.slug || YPN_SLUG; }
 function ypnTimingFor(slug) {
-  if (slug === YPN_SLUG) return YPN_TIMING[strategyVoice] || null;
+  /* v1.81 : 실제로 트는 MP3 성우 키를 쓴다(남성 폴백 포함) */
+  let vk = strategyVoice;
+  try { if (typeof strategyAudioVoiceKey === "function") vk = strategyAudioVoiceKey(slug) || strategyVoice; } catch (e) {}
+  if (slug === YPN_SLUG) return YPN_TIMING[vk] || YPN_TIMING[strategyVoice] || null;
   const T = YPN_TIMINGS_ALL[slug];
-  return (T && T[strategyVoice]) || null;
+  return (T && (T[vk] || T[strategyVoice])) || null;
 }
 function ypnTiming() { return ypnTimingFor(ypnSyncSlug()); }
 function ypnSegAt(tm, t) {
@@ -13948,7 +14040,7 @@ function stgPlayHoleSegment(slug, ckey, hn) {
     setTimeout(setYpnSyncPlayBtn, 80);
   };
   if (a.readyState >= 1) go(); else a.addEventListener("loadedmetadata", go, { once: true });
-  showToast(ckey + "코스 " + hn + "번 홀 낭독만 들려 드립니다 · " + strategyVoiceName());
+  showToast(ckey + "코스 " + hn + "번 홀 낭독만 들려 드립니다 · " + strategyVoiceName((typeof strategyAudioVoiceKey === "function" && strategyAudioVoiceKey(slug)) || strategyVoice));
 }
 function stgHoleOnly() {
   if (!ypnIs(strategyBySlug(STG_CUR.slug))) { stgHoleSpeak(); return; }
@@ -24903,6 +24995,8 @@ function stgHoleDetailHtml(c, h) {
       (ypn && h.basis ? '<span class="stg-hd-basis">' + factEsc(h.basis) + "</span>" : "") +
       '<button class="stg-hd-btn" style="margin-left:auto;padding:6px 10px;" onclick="stgCloseHole()">닫기</button></div>';
   s += shotTabsHtml;
+  /* v1.81 : 샷 구분 탭 '바로 아래' 재생 버튼 — 고른 필터에 따라 문구와 재생 대상이 즉시 바뀐다 */
+  s += '<button class="stg-shot-play' + (stgShotPlaying() ? " on" : "") + '" id="stgShotPlay" onclick="stgShotSpeak()">' + stgShotPlayLabel() + "</button>";
   if (SHOT) s += '<p class="stg-shot-note">' + (SHOT === "tee" ? "🎯 티샷" : (SHOT === "second" ? "↗️ 세컨샷·어프로치" : "⛳ 퍼팅")) + " 단계만 보고 있습니다. 위 칸을 누르면 그 단계 공략만 바뀝니다.</p>";
   if (ypn) {
     s += '<p class="ypn-h-title">' + factEsc(h.title || "") + "</p>";
@@ -24944,6 +25038,81 @@ function stgHoleDetailRender() {
   if (!h) return;
   const det = document.getElementById("stgHole-" + c.slug);
   if (det) det.innerHTML = stgHoleDetailHtml(c, h);
+}
+
+/* ================= v1.81 : 🔊 샷 구분 탭 바로 아래 재생 버튼 =================
+   [전체] → 기존처럼 이 구장·이 성우의 홀 낭독 MP3가 있으면 MP3, 없으면 폰 음성.
+   [티샷]/[세컨샷·어프로치]/[퍼팅] → 그 단계 공략 칸만 뽑아 고른 성우 프로필로 즉시 읽는다.
+   한 번 누르면 재생, 재생 중 다시 누르면 정지. */
+function stgShotStageName(k) {
+  return k === "tee" ? "티샷" : (k === "second" ? "세컨샷·어프로치" : (k === "putt" ? "퍼팅" : "전체"));
+}
+function stgShotPlayLabel() {
+  if (!STG_SHOT) return "🔊 이 홀 전체 듣기";
+  if (STG_SHOT === "tee") return "🔊 티샷만 듣기";
+  if (STG_SHOT === "second") return "🔊 어프로치만 듣기";
+  return "🔊 퍼팅만 듣기";
+}
+function stgShotPlaying() {
+  try { if (window.speechSynthesis && window.speechSynthesis.speaking) return true; } catch (e) {}
+  try { const a = STG_HOLE.audio; if (a && STG_HOLE.slug && !a.paused && !a.ended) return true; } catch (e) {}
+  return false;
+}
+function stgShotPaint() {
+  const b = document.getElementById("stgShotPlay");
+  if (!b) return;
+  b.classList.toggle("on", stgShotPlaying());
+  b.textContent = stgShotPlayLabel();
+}
+function stgShotStop() {
+  stopStrategyHoles(false);
+  try { stopAiCaddySpeech(false); } catch (e) {}
+  stgShotPaint();
+}
+/* 홀 상세와 같은 값(컨디션 보정 포함)을 그대로 읽는다 */
+function stgShotCellValues(c, h) {
+  const ypn = ypnIs(c);
+  const a = ypn ? ypnAdj(h) : null;
+  return {
+    aim: (ypn ? ypnFill(h.aim, a) : h.aim) || "",
+    power: (ypn ? (h.power + " " + ypnPowerNote()) : h.power) || "",
+    second: (ypn ? ypnFill(h.second, a) : h.second) || "",
+    risk: h.risk || "", attack: h.attack || "", safe: h.safe || "",
+    putt: (ypn ? (h.putt + (ypnPuttNote(c) ? " " + ypnPuttNote(c) : "")) : h.putt) || ""
+  };
+}
+function stgShotSpeechText(c, h, shot) {
+  const v = stgShotCellValues(c, h);
+  const L = [h.cl + " " + h.h + "번 홀, " + stgShotStageName(shot) + " 공략입니다."];
+  const add = function (label, txt) { if (String(txt || "").trim()) L.push(label + " " + String(txt).trim().replace(/[.\s]+$/, "") + "."); };
+  if (shot === "tee") {
+    add("티샷 조준은", v.aim);
+    add("스윙 강도는", v.power);
+    add("위험 요소는", v.risk);
+    add("공격 루트는", v.attack);
+    add("안전 루트는", v.safe);
+  } else if (shot === "second") {
+    add("세컨샷·어프로치는", v.second);
+    add("위험 요소는", v.risk);
+    add("공격 루트는", v.attack);
+    add("안전 루트는", v.safe);
+  } else {
+    add("그린과 퍼트는", v.putt);
+  }
+  if (L.length === 1) L.push("이 홀은 " + stgShotStageName(shot) + " 단계 공략 칸이 비어 있습니다. 전체 듣기를 눌러 주세요.");
+  return aiCleanSpeech(L.join(" "));
+}
+function stgShotSpeak() {
+  const c = strategyBySlug(STG_CUR.slug); if (!c) return;
+  const h = (c.holes || []).filter(function (x) { return x.c === STG_CUR.ckey && x.h === STG_CUR.h; })[0];
+  if (!h) return;
+  if (stgShotPlaying()) { stgShotStop(); showToast("재생을 멈췄습니다."); return; }
+  if (!STG_SHOT) { stgHoleSpeak(); return; }
+  const t = stgShotSpeechText(c, h, STG_SHOT);
+  stgShotStop();
+  speakAiCaddy(t, true);
+  stgShotPaint();
+  showToast(h.cl + " " + h.h + "번 " + stgShotStageName(STG_SHOT) + " 공략을 " + strategyVoiceName() + " 성우로 읽어 드립니다." + (aiCaddyToneNote() ? " · " + aiCaddyToneNote() : ""));
 }
 function stgAskAiCaddy() {
   const c = strategyBySlug(STG_CUR.slug);
@@ -24988,8 +25157,9 @@ function stgHoleSpeak() {
   const c = strategyBySlug(STG_CUR.slug); if (!c) return;
   const h = (c.holes || []).filter(function (x) { return x.c === STG_CUR.ckey && x.h === STG_CUR.h; })[0];
   if (!h) return;
-  /* v1.80 : 이 구장·이 성우의 실제 낭독 MP3에 이 홀 구간이 있으면 폰 음성 대신 성우 목소리로 그 홀만 들려준다 */
-  if (strategyVoiceHasAudio(c.slug) && typeof ypnTimingFor === "function") {
+  /* v1.80 : 이 구장·이 성우의 실제 낭독 MP3에 이 홀 구간이 있으면 폰 음성 대신 성우 목소리로 그 홀만 들려준다
+     v1.81 : 고른 성우 MP3가 없어도 남자 성우를 골랐는데 기기에 남성 음성이 없으면 남자 성우 MP3 구간을 쓴다 */
+  if (typeof strategyAudioVoiceKey === "function" && strategyAudioVoiceKey(c.slug) && typeof ypnTimingFor === "function") {
     const tmV = ypnTimingFor(c.slug);
     const seg = tmV ? tmV.s.filter(function (r) { return r[0] === h.c && r[1] === h.h; })[0] : null;
     if (seg && typeof stgPlayHoleSegment === "function") { stgPlayHoleSegment(c.slug, h.c, h.h); return; }
@@ -25011,7 +25181,7 @@ function stgHoleSpeak() {
   }
   stopStrategyHoles(false);
   speakAiCaddy(t, true);
-  showToast(h.cl + " " + h.h + "번 홀 실전 공략을 " + strategyVoiceName() + " 성우로 읽어 드립니다.");
+  showToast(h.cl + " " + h.h + "번 홀 실전 공략을 " + strategyVoiceName() + " 성우로 읽어 드립니다." + (aiCaddyToneNote() ? " · " + aiCaddyToneNote() : ""));
 }
 
 /* ---------- 한 구장 1~마지막 홀 전체 듣기 (MP3 우선, 실패하면 TTS) ---------- */
@@ -25074,7 +25244,7 @@ function playStrategyHoles(slug, restart) {
   /* v1.80 : 성우를 바꿔 다시 틀 때 옛 소리가 남지 않도록 소스를 완전히 비우고 새로 연다 */
   try { a.removeAttribute("src"); a.load(); } catch (e) {}
   const url = strategyAudioUrl(slug);
-  if (!url) { stgWalkTts(c, gen); showToast(c.name + " — 이 구장은 " + strategyVoiceName() + " MP3가 없어 폰 음성으로 읽습니다. (성우별 높낮이·속도로 구분)"); return; }
+  if (!url) { stgWalkTts(c, gen); showToast(c.name + " — 이 구장은 " + strategyVoiceName() + " MP3가 없어 폰 음성으로 읽습니다. (성우별 높낮이·속도로 구분)" + (aiCaddyToneNote() ? " · " + aiCaddyToneNote() : "")); return; }
   a.src = url;
   STG_HOLE.onlyEnd = 0;
   try { a.currentTime = 0; } catch (e) {}
@@ -25100,11 +25270,14 @@ function playStrategyHoles(slug, restart) {
   const p = a.play();
   if (p && typeof p.catch === "function") p.catch(function () { if (gen === STG_HOLE.gen) stgWalkTts(c, gen); });
   if (ypnIs(c) && ypnTiming()) ypnSyncShow(0);
-  showToast(c.name + " 공략을 " + strategyVoiceName(strategyVoice) + " 성우로 들려 드립니다.");
+  showToast(c.name + " 공략을 " + strategyVoiceName(strategyAudioVoiceKey(slug) || strategyVoice) + " 성우로 들려 드립니다.");
   setTimeout(setYpnSyncPlayBtn, 120);
 }
 function stgWalkTts(c, gen) {
   if (gen !== STG_HOLE.gen) return;
+  /* v1.81 : MP3가 실패하면 onerror 와 play().catch 가 둘 다 불러 같은 글을 두 번 읽는 일이 있었다 — 한 번만 */
+  if (STG_HOLE.ttsGen === gen) return;
+  STG_HOLE.ttsGen = gen;
   if (!aiCaddyTtsSupported()) {
     showToast("이 브라우저에서는 소리가 나지 않습니다. [🎧 음성 파일 저장]으로 MP3를 받아 들으세요.");
     stopStrategyHoles(false);
@@ -25135,6 +25308,8 @@ function stopStrategyHoles(showMsg) {
     try { a.removeAttribute("src"); a.load(); } catch (e) {}
   }
   try { if (aiCaddyTtsSupported()) window.speechSynthesis.cancel(); } catch (e) {}
+  /* v1.81 : 여기서 끊은 뒤 예약된 지연 재생(40ms)이 되살아나지 않도록 세대 번호를 올린다 */
+  try { window.aiCaddySpeechGen = (window.aiCaddySpeechGen || 0) + 1; } catch (e) {}
   STG_HOLE.slug = "";
   stgPlayButtons();
   if (showMsg) showToast("코스 공략 듣기를 멈췄습니다.");
@@ -25615,19 +25790,30 @@ function aiCaddyPickVoice() {
     const vs = window.speechSynthesis.getVoices() || [];
     /* v1.79 : 옛 "f" 하드코딩 대신 STRATEGY_VOICES 프로필의 성별(g)을 그대로 쓴다 */
     const male = strategyVoiceObj(strategyVoice).g !== "여";
-    const want = male ? /(injoon|male|man|남|gook|min|hyunsu|inhoon)/i
-      : /(sunhi|female|woman|여|yuna|jimin|seo|heami)/i;
-    let v = null, ko = null, koOther = null;
+    const want = male ? /(injoon|male|man|남|gook|min|hyunsu|inhoon|jun)/i
+      : /(sunhi|female|woman|여|yuna|jimin|seo|heami|sora)/i;
+    /* v1.81 : 한국어 음성을 모두 모아 두고, ① 이름에 성별 단서가 있으면 그것을 쓰고
+       ② 단서가 없는 폰(안드로이드 기본 TTS)은 남/여가 서로 다른 음성 인덱스를 쓰게 해
+       목소리가 겹치지 않게 한다. 음성이 하나뿐이면 pitch·rate 로만 구분한다. */
+    const ko = [];
     for (let i = 0; i < vs.length; i++) {
-      const nm = (vs[i].name || "") + " " + (vs[i].voiceURI || "");
-      if (!/^ko/i.test(vs[i].lang || "")) continue;
-      if (!ko) ko = vs[i];
-      if (want.test(nm)) { v = vs[i]; break; }
-      if (!koOther && /(male|female|man|woman|남|여)/i.test(nm)) koOther = vs[i];
+      if (/^ko/i.test(vs[i].lang || "") || /korean|한국/i.test(vs[i].name || "")) ko.push(vs[i]);
     }
-    /* 이름에 성별 단서가 없는 폰(안드로이드 기본 TTS 등)은 기본 한국어 음성 하나로 읽고,
-       높낮이(pitch)·속도(rate)로 성우 6명을 구분한다. */
-    return v || ko || koOther;
+    if (!ko.length) return null;
+    for (let i = 0; i < ko.length; i++) {
+      const nm = (ko[i].name || "") + " " + (ko[i].voiceURI || "");
+      if (want.test(nm)) return ko[i];
+    }
+    /* 반대 성별 이름이 붙은 음성만 있으면 그것은 피한다 */
+    const other = male ? /(sunhi|female|woman|여|yuna|jimin|seo|heami|sora)/i
+      : /(injoon|male|man|남|gook|min|hyunsu|inhoon|jun)/i;
+    const plain = ko.filter(function (v) { return !other.test((v.name || "") + " " + (v.voiceURI || "")); });
+    const pool = plain.length ? plain : ko;
+    if (pool.length > 1) {
+      const idx = male ? 0 : 1;            /* 남성 첫 번째 · 여성 두 번째 음성 */
+      return pool[Math.min(idx, pool.length - 1)];
+    }
+    return pool[0];
   } catch (e) { return null; }
 }
 function updateAiCaddyVoiceUi() {
@@ -25663,6 +25849,7 @@ function toggleAiCaddyVoice() {
 }
 
 function stopAiCaddySpeech(showMsg) {
+  aiCaddySpeechGen = (aiCaddySpeechGen || 0) + 1;
   try { if (aiCaddyTtsSupported()) window.speechSynthesis.cancel(); } catch (e) {}
   aiCaddySpeaking = false;
   if (showMsg) showToast("음성 안내를 멈췄습니다.");
@@ -25672,34 +25859,48 @@ function speakAiCaddy(text, force) {
   if (!text) return;
   if (!force && !aiCaddyVoiceOn) return;
   if (!aiCaddyTtsSupported()) return;
-  try {
-    window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = "ko-KR";
-    u.rate = aiVoiceRate();
-    u.pitch = aiVoicePitch();
-    u.volume = 1;
-    aiCaddyVoiceObj = aiCaddyPickVoice() || aiCaddyVoiceObj;
-    if (aiCaddyVoiceObj) u.voice = aiCaddyVoiceObj;
-    u.onstart = function () { aiCaddySpeaking = true; };
-    u.onend = function () { aiCaddySpeaking = false; };
-    u.onerror = function (ev) {
-      aiCaddySpeaking = false;
-      const code = ev && ev.error ? ev.error : "";
-      if (code === "not-allowed") {
-        showToast("브라우저가 자동 음성 재생을 막았습니다. [🔊 다시 듣기]를 한 번 눌러 주세요.");
+  const speakText = String(text);
+  aiCaddySpeechGen = (aiCaddySpeechGen || 0) + 1;
+  const gen = aiCaddySpeechGen;
+  try { window.speechSynthesis.cancel(); } catch (e) {}
+  /* v1.81 : 안드로이드 WebView·삼성 인터넷에서 cancel() 직후 speak()가 씹히거나 옛 목소리가 남는 일이 있어
+     40ms 뒤에 새 성우로 시작한다. 그 사이 다른 재생 요청이 오면 세대 번호로 걸러 낸다. */
+  setTimeout(function () {
+    if (gen !== aiCaddySpeechGen) return;
+    try {
+      if (!window.speechSynthesis || !aiCaddyTtsSupported()) return;
+      const u = new SpeechSynthesisUtterance(speakText);
+      u.lang = "ko-KR";
+      u.rate = aiVoiceRate();
+      u.pitch = aiVoicePitch();
+      u.volume = 1;
+      aiCaddyVoiceObj = aiCaddyPickVoice() || aiCaddyVoiceObj;
+      if (aiCaddyVoiceObj) u.voice = aiCaddyVoiceObj;
+      u.onstart = function () {
+        aiCaddySpeaking = true;
+        try { if (typeof stgShotPaint === "function") stgShotPaint(); } catch (e) {}
+      };
+      u.onend = function () {
+        aiCaddySpeaking = false;
+        try { if (typeof stgShotPaint === "function") stgShotPaint(); } catch (e) {}
+      };
+      u.onerror = function (ev) {
+        aiCaddySpeaking = false;
+        try { if (typeof stgShotPaint === "function") stgShotPaint(); } catch (e) {}
+        const code = ev && ev.error ? ev.error : "";
+        if (code === "not-allowed") {
+          showToast("브라우저가 자동 음성 재생을 막았습니다. [🔊 다시 듣기]를 한 번 눌러 주세요.");
+        }
+      };
+      window.speechSynthesis.speak(u);
+      aiCaddySpeaking = true;
+      if (!aiCaddyVoiceObj) {
+        setTimeout(function () { aiCaddyVoiceObj = aiCaddyPickVoice(); }, 400);
       }
-    };
-    window.speechSynthesis.speak(u);
-    aiCaddySpeaking = true;
-    if (!aiCaddyVoiceObj) {
-      setTimeout(function () {
-        aiCaddyVoiceObj = aiCaddyPickVoice();
-      }, 400);
+    } catch (e) {
+      showToast("이 브라우저에서는 음성 안내가 열리지 않습니다. 답변은 화면에서 보세요.");
     }
-  } catch (e) {
-    showToast("이 브라우저에서는 음성 안내가 열리지 않습니다. 답변은 화면에서 보세요.");
-  }
+  }, 40);
 }
 
 /* 음성으로 읽을 때 이모지·기호는 빼고 우리말만 읽게 합니다. */
@@ -25997,10 +26198,109 @@ function aiCaddyStartRecognition(Ctor) {
 }
 
 /* ---- 10) 화면 그리기 ---- */
+/* ================= v1.81 : AI 캐디 모달 내부 뒤로가기 스택 (AI_CADDY_HIST) =================
+   모달이 열려 있는 동안 구장·코스·홀·샷 단계·상황 칩·질문을 바꿔 새 답변을 볼 때마다
+   '직전 상태'를 쌓아 두고, 뒤로가기가 오면 모달을 닫지 않고 그 상태로 되돌린다.
+   스택이 비었을 때만 뒤로가기가 모달을 닫는다. (모달 열 때 초기화 · 최대 30칸) */
+var AI_CADDY_HIST = [];
+var AI_CADDY_HIST_MAX = 30;
+var __aiCaddyCur = null;
+var __aiCaddyHistRestoring = false;
+
+function aiCaddyScroller() {
+  return document.querySelector("#aiCaddyModal .ai-scroll");
+}
+function aiCaddySnapNow() {
+  const sc = document.getElementById("aiSitCourse");
+  const kc = document.getElementById("aiSitCourseKey");
+  const hc = document.getElementById("aiSitHole");
+  const box = document.getElementById("aiCaddyAnswer");
+  const qEl = box ? box.querySelector(".ai-q") : null;
+  const scr = aiCaddyScroller();
+  let chips = [];
+  try { chips = aiSitChipsOn(); } catch (e) {}
+  return {
+    course: sc ? sc.value : "",
+    ckey: kc ? kc.value : "",
+    hole: hc ? (parseInt(hc.value, 10) || 0) : 0,
+    stage: (typeof aiShotStage === "string") ? aiShotStage : "",
+    chips: chips,
+    q: qEl ? qEl.textContent : "",
+    answerHtml: box ? box.innerHTML : "",
+    lastAnswer: (aiCaddyLastAnswer || []).slice(),
+    scrollTop: scr ? scr.scrollTop : 0
+  };
+}
+function aiCaddySnapKey(s) {
+  if (!s) return "";
+  return [s.course, s.ckey, s.hole, s.stage, (s.chips || []).join(","), s.q].join("~");
+}
+function aiCaddyHistReset() {
+  AI_CADDY_HIST = [];
+  __aiCaddyCur = null;
+}
+/* 새 답변을 그린 직후에 부른다 — 바뀐 화면이면 '바뀌기 전 화면'을 한 칸 쌓는다 */
+function aiCaddyHistRemember() {
+  try {
+    const m = document.getElementById("aiCaddyModal");
+    if (!m || !m.classList.contains("open")) return;
+    if (__aiCaddyHistRestoring) return;
+    const now = aiCaddySnapNow();
+    if (!now.answerHtml || !String(now.answerHtml).trim()) return;
+    if (__aiCaddyCur && aiCaddySnapKey(__aiCaddyCur) === aiCaddySnapKey(now)) return;
+    if (__aiCaddyCur) {
+      AI_CADDY_HIST.push(__aiCaddyCur);
+      while (AI_CADDY_HIST.length > AI_CADDY_HIST_MAX) AI_CADDY_HIST.shift();
+    }
+    __aiCaddyCur = now;
+  } catch (e) {}
+}
+function aiCaddyHistRestore(s) {
+  if (!s) return;
+  __aiCaddyHistRestoring = true;
+  try {
+    stopAiCaddySpeech(false);
+    try { stopStrategyHoles(false); } catch (e) {}
+    const sc = document.getElementById("aiSitCourse");
+    if (sc && s.course && sc.value !== s.course) {
+      sc.value = s.course;
+      try { aiSitCourseChange(); } catch (e) {}
+    }
+    const kc = document.getElementById("aiSitCourseKey");
+    if (kc && s.ckey && kc.value !== s.ckey) { kc.value = s.ckey; try { aiSitKeyChange(); } catch (e) {} }
+    const hc = document.getElementById("aiSitHole");
+    if (hc && s.hole) hc.value = String(s.hole);
+    try { aiShotSet(s.stage || ""); } catch (e) {}
+    document.querySelectorAll("#aiSitChips .ai-schip").forEach(function (b) {
+      b.classList.toggle("on", (s.chips || []).indexOf(b.getAttribute("data-k")) >= 0);
+    });
+    const box = document.getElementById("aiCaddyAnswer");
+    if (box) box.innerHTML = s.answerHtml || "";
+    aiCaddyLastAnswer = (s.lastAnswer || []).slice();
+    try { aiSitPreview(); } catch (e) {}
+    const scr = aiCaddyScroller();
+    if (scr && typeof s.scrollTop === "number") { try { scr.scrollTop = s.scrollTop; } catch (e) {} }
+    __aiCaddyCur = s;
+  } finally {
+    __aiCaddyHistRestoring = false;
+  }
+}
+/* 뒤로가기 한 번 = 직전 샷 단계·답변으로. 되돌렸으면 true */
+function aiCaddyHistBack() {
+  const m = document.getElementById("aiCaddyModal");
+  if (!m || !m.classList.contains("open")) return false;
+  if (!AI_CADDY_HIST || !AI_CADDY_HIST.length) return false;
+  const s = AI_CADDY_HIST.pop();
+  aiCaddyHistRestore(s);
+  try { pgNavPushState(); } catch (e) {}   /* 모달은 그대로 두고 뒤로가기 한 칸을 다시 세운다 */
+  return true;
+}
+
 function openAiCaddy() {
   const m = document.getElementById("aiCaddyModal");
   if (!m) return;
   m.classList.add("open");
+  aiCaddyHistReset();            /* v1.81 : 모달을 열면 뒤로가기 스택은 새로 시작 */
   strategyVoicePaint();          /* v1.79 : 지금 성우(.on)·#aiVoiceNote 즉시 동기화 */
   aiShotPaint();
   renderAiCaddyChips();
@@ -26012,10 +26312,18 @@ function openAiCaddy() {
     try { aiSitAsk(true); } catch (e) {}
     if (box && !box.innerHTML.trim()) renderAiCaddyWelcome();
   }
+  /* v1.81 : 앞서 보던 답변이 남아 있으면 그 화면을 '직전 상태'로 잡아 둔다(첫 뒤로가기가 닫기로 새지 않게) */
+  try {
+    if (!__aiCaddyCur) {
+      const s0 = aiCaddySnapNow();
+      if (s0.answerHtml && s0.answerHtml.trim()) __aiCaddyCur = s0;
+    }
+  } catch (e) {}
 }
 
 function closeAiCaddy() {
   stopAiCaddySpeech(false);
+  aiCaddyHistReset();            /* v1.81 : 닫으면 스택도 비운다 */
   try { if (aiCaddyRecognition && aiCaddyListening) aiCaddyRecognition.stop(); } catch (e) {}
   setAiMicState(false);
   const m = document.getElementById("aiCaddyModal");
@@ -26099,6 +26407,7 @@ function aiCaddyAsk(text, fromVoice) {
   if (!res.cards.length) {
     aiCaddyLastAnswer = [];
     box.innerHTML = aiCaddyNoMatchHtml(q);
+    aiCaddyHistRemember();          /* v1.81 */
     return;
   }
   aiCaddyLastAnswer = res.cards;
@@ -26112,6 +26421,7 @@ function aiCaddyAsk(text, fromVoice) {
   }
   box.innerHTML = html;
   speakAiCaddy(aiCaddySpeakText(res.cards), false);
+  aiCaddyHistRemember();          /* v1.81 */
   try { box.scrollIntoView({ block: "nearest" }); } catch (e) {}
 }
 
@@ -26279,6 +26589,36 @@ function aiShotPaint() {
   if (note) note.textContent = aiShotStage
     ? ("지금 샷 단계: " + aiShotStageName(aiShotStage) + " — 이 단계 공략만 답합니다.")
     : "샷 단계를 고르면 그 단계 공략만 답합니다. 고르지 않으면 지금 위치로 자동 판단합니다.";
+  /* v1.81 : 샷 단계 칩 바로 아래 [바로 듣기] 버튼 문구·재생 상태 동기화 */
+  const sb = document.getElementById("aiShotSpeakBtn");
+  if (sb) {
+    sb.textContent = aiShotStage ? ("🔊 " + aiShotStageLabel(aiShotStage) + " 바로 듣기") : "🔊 선택한 샷 바로 듣기";
+    sb.classList.toggle("on", aiSitSpeaking());
+  }
+}
+/* v1.81 : 지금 카드의 답변을 고른 성우로 바로 읽기(카드 끝까지 스크롤 불필요) — 재생 중 다시 누르면 정지 */
+function aiSitSpeaking() {
+  try { if (aiCaddySpeaking) return true; } catch (e) {}
+  try { if (window.speechSynthesis && window.speechSynthesis.speaking) return true; } catch (e) {}
+  return false;
+}
+function aiSitSpeakNow() {
+  const m = document.getElementById("aiCaddyModal");
+  if (!m || !m.classList.contains("open")) return;
+  if (aiSitSpeaking()) {
+    stopAiCaddySpeech(true);
+    aiShotPaint();
+    return;
+  }
+  const it = (aiCaddyLastAnswer || [])[0];
+  if (!it) {
+    showToast("홀을 먼저 고르면 그 샷 공략을 바로 읽어 드립니다.");
+    return;
+  }
+  const t = (typeof aiSpeakHole === "function") ? aiSpeakHole(it) : aiCaddySpeakText(aiCaddyLastAnswer);
+  speakAiCaddy(t, true);
+  setTimeout(function () { try { aiShotPaint(); } catch (e) {} }, 120);
+  showToast((aiShotStage ? aiShotStageLabel(aiShotStage) + " 공략을 " : "") + strategyVoiceName() + " 성우로 읽어 드립니다.");
 }
 
 function aiNextShotLines(c, h, sit) {
@@ -26503,6 +26843,7 @@ function aiAnswerHole(c, hole, sit, q, fromVoice, silent) {
   if (fromVoice && !aiCaddyVoiceOn) html += '<div class="ai-more">🔊 음성 읽기가 꺼져 있습니다. [🔊 다시 듣기]를 누르면 읽어 드립니다.</div>';
   box.innerHTML = html;
   if (!silent) speakAiCaddy(aiSpeakHole(it), false);
+  aiCaddyHistRemember();          /* v1.81 : 바뀐 답변이면 직전 상태를 뒤로가기 스택에 */
   try { if (!silent) box.scrollIntoView({ block: "nearest" }); } catch (e) {}
 }
 
@@ -26520,6 +26861,7 @@ function aiAnswerCourseKey(c, ck, q) {
   aiCaddyLastAnswer = [it];
   box.innerHTML = '<div class="ai-q">“' + factEsc(q) + '”</div>' + aiHoleCardHtml(it, 0) +
     '<div class="ai-more">“' + stgHoleLabel(c, ck) + ' 5번 홀”처럼 홀 번호를 붙여 물어보시면 그 홀만 콕 집어 답해 드립니다.</div>';
+  aiCaddyHistRemember();          /* v1.81 */
   speakAiCaddy(aiSpeakHole(it), false);
   return true;
 }
@@ -26639,6 +26981,7 @@ function aiSitCurrentHole() {
 function aiSitLive() {
   const m = document.getElementById("aiCaddyModal");
   if (!m || !m.classList.contains("open")) return;
+  if (__aiCaddyHistRestoring) return;   /* v1.81 : 뒤로가기로 되돌리는 중엔 새로 그리지 않는다 */
   if (aiSitLive._busy) return;
   aiSitLive._busy = true;
   try { aiSitAsk(true); } catch (e) {} finally { aiSitLive._busy = false; }
@@ -26675,6 +27018,7 @@ function aiSitAsk(silent) {
       box.innerHTML = '<div class="ai-q">“' + factEsc(c.name + " " + (aiShotStage ? aiShotStageLabel(aiShotStage) : "다음 샷")) + '”</div>' + res.cards.map(aiCaddyCardHtml).join("") +
         '<div class="ai-more">이 구장은 홀별 제원이 확인되지 않아, 코스 단위 공략과 실전 코칭으로 답합니다.</div>';
       if (!silent) speakAiCaddy(aiCaddySpeakText(res.cards), false);
+      aiCaddyHistRemember();          /* v1.81 */
     }
     return;
   }
@@ -26742,7 +27086,7 @@ strategyVoiceLoad();
 strategyVoicePaint();
 aiSitInit();
 if (aiCaddyTtsSupported()) {
-  window.speechSynthesis.onvoiceschanged = function () { aiCaddyVoiceObj = aiCaddyPickVoice(); };
+  window.speechSynthesis.onvoiceschanged = function () { aiCaddyVoiceObj = aiCaddyPickVoice(); try { strategyVoicePaint(); } catch (e) {} };
 }
 
 
@@ -26758,7 +27102,7 @@ if (aiCaddyTtsSupported()) {
   if (aiCaddyTtsSupported()) {
     try {
       aiCaddyVoiceObj = aiCaddyPickVoice();
-      window.speechSynthesis.onvoiceschanged = function () { aiCaddyVoiceObj = aiCaddyPickVoice(); };
+      window.speechSynthesis.onvoiceschanged = function () { aiCaddyVoiceObj = aiCaddyPickVoice(); try { strategyVoicePaint(); } catch (e) {} };
     } catch (e) {}
   }
 })();
@@ -28298,10 +28642,15 @@ function handleBackPressed() {
   try { if (allowAppExit) return; } catch (e) {}
   const exitModal = document.getElementById("exitConfirmModal");
   if (exitModal && exitModal.classList.contains("open")) { cancelAppExit(); return; }
-  /* ① 열려 있는 모달을 먼저 닫는다 (나가기 확인 모달은 제외) */
+  /* v1.81 : 홈 화면 이동 확인창이 떠 있으면 뒤로가기는 그 창을 닫는다(이 화면 유지) */
+  const homeModal = document.getElementById("homeConfirmModal");
+  if (homeModal && homeModal.classList.contains("open")) { cancelHomeMove(); return; }
+  /* ① 열려 있는 모달을 먼저 닫는다 (나가기·홈 이동 확인 모달은 제외) */
   const openModals = Array.from(document.querySelectorAll(".modal-backdrop.open"))
-    .filter(el => el.id !== "exitConfirmModal");
+    .filter(el => el.id !== "exitConfirmModal" && el.id !== "homeConfirmModal");
   if (openModals.length) {
+    /* v1.81 : AI 캐디 모달은 바로 닫지 않고, 바꾼 샷 단계·답변을 한 칸씩 되돌린다 */
+    if (openModals.length === 1 && openModals[0].id === "aiCaddyModal" && typeof aiCaddyHistBack === "function" && aiCaddyHistBack()) return;
     openModals.forEach(el => el.classList.remove("open"));
     try { stopAiCaddySpeech(false); } catch (e) {}
     /* v1.62 : 뒤로가기로 대진표 이미지 모달을 닫아도 3. 조편성 화면을 갱신 */
@@ -28321,11 +28670,41 @@ function handleBackPressed() {
     pgNavRestore(s);
     return;
   }
-  /* ③ 스택이 완전히 비었을 때만 나가기 확인 */
+  /* ③ 스택이 완전히 비었을 때 — v1.81 2단계 확인
+         (a) 첫 화면(1 명단)이 아니면 [홈 화면으로 이동] 확인
+         (b) 이미 첫 화면이면 [앱 종료] 확인 */
+  const tabNow = pgActiveTabName();
+  if (tabNow !== "members" && homeModal) {
+    if (exitModal) exitModal.classList.remove("open");
+    homeModal.classList.add("open");
+    pgNavPushState();      /* 확인창이 떠 있는 동안 뒤로가기를 한 번 더 눌러도 앱을 벗어나지 않게 */
+    return;
+  }
   if (exitModal) {
     exitModal.classList.add("open");
-    pgNavPushState();      /* 확인창이 떠 있는 동안 뒤로가기를 한 번 더 눌러도 앱을 벗어나지 않게 */
+    pgNavPushState();
   }
+}
+
+/* v1.81 : 뒤로가기 1단계 — 홈 화면(1 명단) 이동 확인 — [이 화면 유지] */
+function cancelHomeMove() {
+  const m = document.getElementById("homeConfirmModal");
+  if (m) m.classList.remove("open");
+  pushBackGuardState();
+}
+/* v1.81 : 뒤로가기 1단계 — [홈 화면으로] : 1 명단 첫 화면으로 이동하고 스택을 비운다 */
+function confirmHomeMove() {
+  const m = document.getElementById("homeConfirmModal");
+  if (m) m.classList.remove("open");
+  try { switchTab("members"); } catch (e) {}
+  try { if (PG_NAV_STACK) PG_NAV_STACK.length = 0; } catch (e) {}
+  try {
+    document.querySelectorAll(".tab-btn").forEach(function (b) { b.classList.toggle("active", b.getAttribute("data-tab") === "members"); });
+    document.querySelectorAll(".panel").forEach(function (p) { p.classList.toggle("active", p.id === "tab-members"); });
+  } catch (e) {}
+  try { window.scrollTo({ top: 0, behavior: "auto" }); } catch (e) {}
+  pushBackGuardState();
+  showToast("홈 화면(1 명단)으로 이동했습니다. 한 번 더 뒤로가기를 누르면 앱 종료를 묻습니다.");
 }
 
 function cancelAppExit() {
