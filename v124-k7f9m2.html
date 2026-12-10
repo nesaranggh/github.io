@@ -13883,7 +13883,9 @@ function pgVoiceUi() {
   const box = document.getElementById("pgAiStatus");
   if (box) {
     let cls = "", txt = "";
-    if (!ai) { cls = ""; txt = "📱 폰 기본 성우 — 기기 내장 음성으로 바로 읽습니다. 내려받기 없음 · 익숙한 목소리"; }
+    if (!window.PG_TTS) { cls = "bad"; txt = "🤖 AI 성우 엔진을 열지 못했습니다 — 📱 폰 내장 음성으로 읽습니다 (인터넷 연결을 확인하면 AI 성우 6명을 쓸 수 있습니다)"; }
+    if (!window.PG_TTS) { box.className = "pg-ai-status " + cls; box.textContent = txt; }
+    else if (!ai) { cls = ""; txt = "📱 폰 기본 성우 — 기기 내장 음성으로 바로 읽습니다. 내려받기 없음 · 익숙한 목소리"; }
     else if (info.state === "ready") { cls = "ok"; txt = "🤖 AI 성우 준비 완료 — 지금 성우 " + strategyVoiceName() + " · Supertonic " + info.preset + " 실시간 합성 (기기에 보관, 오프라인 가능)"; }
     else if (info.state === "loading") { cls = "busy"; txt = "🤖 AI 성우 준비 중… " + Math.round((info.progress || 0) * 100) + "% (최초 1회 약 277MB · 이후 오프라인 가능)"; }
     else if (info.state === "error") { cls = "bad"; txt = "🙁 AI 성우를 준비하지 못했습니다 — 폰 음성으로 읽습니다. (" + (info.error || "네트워크") + ")"; }
