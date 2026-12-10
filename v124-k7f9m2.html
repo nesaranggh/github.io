@@ -26205,6 +26205,7 @@ function aiCaddyStartRecognition(Ctor) {
 var AI_CADDY_HIST = [];
 var AI_CADDY_HIST_MAX = 30;
 var __aiCaddyCur = null;
+var __aiCaddyCurNoPush = false;   /* 모달을 열 때 자동으로 보여 준 첫 화면은 '되돌릴 단계'로 쌓지 않는다 */
 var __aiCaddyHistRestoring = false;
 
 function aiCaddyScroller() {
@@ -26238,6 +26239,7 @@ function aiCaddySnapKey(s) {
 function aiCaddyHistReset() {
   AI_CADDY_HIST = [];
   __aiCaddyCur = null;
+  __aiCaddyCurNoPush = false;
 }
 /* 새 답변을 그린 직후에 부른다 — 바뀐 화면이면 '바뀌기 전 화면'을 한 칸 쌓는다 */
 function aiCaddyHistRemember() {
@@ -26248,10 +26250,11 @@ function aiCaddyHistRemember() {
     const now = aiCaddySnapNow();
     if (!now.answerHtml || !String(now.answerHtml).trim()) return;
     if (__aiCaddyCur && aiCaddySnapKey(__aiCaddyCur) === aiCaddySnapKey(now)) return;
-    if (__aiCaddyCur) {
+    if (__aiCaddyCur && !__aiCaddyCurNoPush) {
       AI_CADDY_HIST.push(__aiCaddyCur);
       while (AI_CADDY_HIST.length > AI_CADDY_HIST_MAX) AI_CADDY_HIST.shift();
     }
+    __aiCaddyCurNoPush = false;
     __aiCaddyCur = now;
   } catch (e) {}
 }
@@ -26318,6 +26321,8 @@ function openAiCaddy() {
       const s0 = aiCaddySnapNow();
       if (s0.answerHtml && s0.answerHtml.trim()) __aiCaddyCur = s0;
     }
+    /* 모달을 열 때 자동으로 보여 준 화면은 사용자가 고른 단계가 아니므로 뒤로가기 칸으로 쌓지 않는다 */
+    __aiCaddyCurNoPush = !!__aiCaddyCur;
   } catch (e) {}
 }
 
