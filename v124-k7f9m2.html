@@ -5,6 +5,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#d4af37">
+<!-- v1.80 : ⬅️ 뒤로가기·나가기·성우·AI 캐디 4가지 수정 — ① 뒤로가기 = 직전 탭·공략 구장·홀로 되돌아가기(PG_NAV_STACK 히스토리 스택, 모달 먼저 닫기, 스택이 빈 뒤에만 나가기 확인, [나가기]는 window.close()+히스토리 이탈) ② 좌측 하단 AI 캐디의 구장·코스·홀·샷 단계 칩을 바꾸면 [다음 샷 공략 받기]를 누르기 전에도 답변 카드가 즉시 갱신(aiSitAsk(true) 미리보기), 처음 열 때도 지금 고른 홀 공략이 바로 보임 ③ 8 공략 성우 6명 실전 적용 — 재생 전 오디오 소스 완전 초기화(removeAttribute+load), [🔊 홀 음성]이 성우 MP3 홀 구간을 우선 재생, 성우 교체 시 폰 음성 즉시 cancel ④ v1.80 / sw v181 -->
 <!-- v1.79 : 🎙️ AI 캐디 4가지 수정 — ① 성우 선택 모달 복구: 여분 </div> 하나로 .ai-scroll 이 조기 종료되던 HTML 구조 오류를 고치고, .ai-vp/.ai-vp-btns 를 2열 그리드로 바꿔 6명 성우(v1·v2·v3·v4·v5·v8) 버튼이 2열 3행으로 잘리지 않게 보이게 했습니다. openAiCaddy() 가 strategyVoicePaint() 를 불러 지금 성우(.on)와 #aiVoiceNote 를 즉시 맞춥니다. ② 실전 음성: aiVoicePitch()·aiCaddyPickVoice() 에 남아 있던 옛 strategyVoice === "f" 하드코딩을 지우고 STRATEGY_VOICES 의 성별(g)·pitch·rate 를 그대로 쓰게 했습니다. aiVoiceRate() 를 새로 만들어 speakAiCaddy()·stgWalkTts() 모두 u.rate = aiVoiceRate(), u.pitch = aiVoicePitch() 로 읽습니다(폰 TTS 속도 0.94 고정 해제). 6명 프로필은 v1 0.90/0.95 · v2 1.08/0.97 · v3 0.72/0.86 · v4 1.15/1.02 · v5 1.25/1.00 · v8 1.32/1.08(높낮이/속도)로 남녀·높낮이·속도가 확실히 갈립니다. ③ 승부처 TOP 3 가독성: .stg-top3-row 를 크림 바탕(#fffbeb)·앰버 테두리·진한 앰버 뱃지(#b45309)·짙은 갈색 홀명(#78350f)·차콜 이유(#111827)·포레스트 그린 공략(#065f46)의 고대비로 바꿨습니다. ④ 코스·홀·샷 단계 구분: AI 캐디 터치 조회에 🎯 티샷 / ↗️ 세컨샷(어프로치) / ⛳ 퍼팅 샷 단계 칩을 상황 칩과 따로 넣고, aiNextShotLines() 가 고른 단계의 칸(티샷 aim·power, 세컨샷 second·러프/벙커/그린 앞/경사/바람, 퍼팅 putt·오르막/내리막/거리)만 골라 답하게 했습니다. holes 가 빈 원주·창원·포항·나주 4곳도 grades 의 A~D 글자로 코스 + 1~9번 홀 선택지가 뜨고(파·거리는 '미확인·티 표지판 확인'으로 유지), 8.공략 홀 상세에는 [전체] [🎯 티샷] [↗️ 세컨샷·어프로치] [⛳ 퍼팅] 빠른 필터 탭과 [🎙️ 이 홀 AI 캐디에 묻기] 버튼을 넣었습니다. 공용 SW 캐시 v180, 아이콘·manifest 쿼리 ?v=179. -->
 <!-- v1.78 : 🏌️ 9 학교 「AI 스윙 진단」을 3D 입체 스윙 스튜디오로 전면 교체 — ① Three.js(WebGL) 입체 골퍼 아바타(머리·모자·상체·골반·양팔·양다리·신발)와 원목 말렛 헤드·수직 카본 페이스·바닥 황동 솔 파크골프채, 그린 타석, 뒤쪽 반투명 가상 벽을 모두 자체 제작 메쉬로 그렸습니다. ② 오류 동작 vs 모범 동작을 '나란히 비교'와 '고스트 겹쳐 보기'로 360° 회전·핀치 줌(OrbitControls)하며 보고, 정면(FO)·후방(DTL)·측면·탑뷰 원터치 시점과 백스윙(파랑)·다운스윙(노랑)·팔로스루(보라) 3색 3D 궤적 리본, 0.25×·0.5×·1.0× 속도, 프레임 스크러버, P1~P6 구간 점프를 넣었습니다. ③ 배치기·헤드업·치킨윙·뒤땅 4대 교정 시나리오마다 척추각·힙 전방·머리 흔들림·왼팔 각·템포를 실시간 수치와 함께 보여 주고 1분 드릴을 붙였습니다. ④ getUserMedia 실시간 촬영에 전신 가이드 실루엣·수평선·어드레스 존을 겹쳐 그리고, 어드레스 정지 감지 핸즈프리 자동컷과 3·5초 타이머·수동 녹화·갤러리 영상 불러오기를 지원합니다. ⑤ MediaPipe tasks-vision(Apache-2.0)로 33개 관절을 온디바이스 분석해 척추각 변화·힙 전방 이동·머리 흔들림·왼팔 각·템포를 실제 수치로 산출하고, 영상 위 스켈레톤·손목 궤적·머리 원·척추선·가상 벽 기준선과 0.25× 슬로우·프레임 이동을 제공하며 내 관절을 3D 입체 아바타로 변환해 모범 동작과 나란히 돌려 봅니다. ⑥ IndexedDB 스윙 보관함과 이전↔최근 전후 비교, 1·4주차 기록 연동, 교실 TV 수업 모드 6단계는 같은 3D 무대를 큰 화면으로 그립니다. 외부 유료 모델·이미지·영상·음성과 타사 서비스 상표는 쓰지 않았고, Three.js(MIT)·MediaPipe(Apache-2.0)만 CDN으로 사용합니다. 공용 SW 캐시 v179, 아이콘·manifest 쿼리 ?v=178. -->
 <!-- v1.77 : 📸 9 학교 「AI 3초 스윙 진단」을 스크린 프로버전으로 전면 교체 — ① 어두운 단색 무대를 버리고 맑은 하늘·해·구름·먼 산·나무 숲·원근 페어웨이(깎은 잔디 줄무늬)·벙커·그린, 티박스 매트와 홀컵·붉은 깃발이 있는 실사풍 타석으로 다시 그렸습니다. ② 60mm 딤플 없는 파크골프공이 임팩트 뒤 실제로 날아가며 빛나는 탄도 트레이서·착지 링·바운스·먼지·거리 표시(48m/18m/6m)를 보여 주고, 드라이버는 힘찬 포물선+런, 어프로치는 부드러운 로브+스톱, 퍼팅은 잔디 위 매끈한 직선 롤링으로 샘플마다 다르게 날아갑니다. ③ 스틱맨을 폐기하고 모자(바이저)·얼굴·카라티·베스트·장갑 낀 손·바지·골프화에 그라데이션 음영과 지면 그림자를 갖춘 입체 스포츠 마네킹 골퍼로 다시 그렸고, 클럽도 원목 말렛 헤드+수직 카본 페이스+바닥 황동 솔+무광 카본 샤프트가 스윙 각도에 맞춰 회전합니다. ④ 반투명 에메랄드·골드 스윙 플레인 밴드와 선명한 클럽 헤드 잔상 라인(스윙 궤적선), 어드레스 50:50 → 백스윙 35:65 → 임팩트 70:30 → 피니시 85:15로 실시간 움직이는 체중이동 발판 게이지(모션플레이트)를 넣었습니다. ⑤ 상단에 반투명 다크글래스 키오스크 HUD(템포 2.8:1 · 진자 안정도 94% · 페이스 각 · 예상 비거리)를 띄우고, ▶재생·0.5배속·4단계 점프에 🐌 0.25배속 초슬로우 버튼을 더했습니다. ⑥ 내 영상·사진을 올렸을 때 척추각·어깨 수평선·스윙 아크 기준선을 겹쳐 보는 ‘📐 나스모 기준선’ 토글(기본 ON)을 넣었고, 교실 TV 수업 모드 6단계(swgBigCanvas)도 같은 렌더러를 써서 TV에서 0.25배속까지 됩니다. 기존 촬영·샘플·나란히/겹쳐·교정 포인트 음성·1·4주차 기록·저장 데이터·주소는 그대로이고, 공용 SW 캐시 v178·아이콘/manifest 쿼리 ?v=178로 올렸습니다. -->
@@ -23,10 +24,10 @@
 <!-- v1.65 : 📸 AI 3초 스윙 진단 · 메타버스 아바타 미러링 — 9 학교 탭에 새 카드. 폰으로 찍은 3초 영상·사진 또는 샘플 3종(드라이버 티샷·어프로치·퍼팅)을 골라 모범 아바타(에메랄드·금 실루엣 + 이상 궤적 호)와 나란히/겹쳐 보기로 비교하고, ▶⏸ 재생·🐢 0.5배속·어드레스/백스윙/임팩트/피니시 4단계 점프로 한 자세씩 확인. 올린 영상은 무대 안에서 실제로 재생되며 움직임이 가장 큰 순간을 임팩트로 잡아 그 구간을 되짚습니다. 교정 포인트는 큰 글씨 1~2개 + 한국어 음성(ko-KR, 미지원 시 안전 안내), 1·4주차 기록 카드 메모 연동, 교실 TV 수업 모드 6단계에서 크게 시연. SW 캐시 v165 -->
 <!-- v1.64 : ✍️ 리치 텍스트(한 글자·한 단어·한 문장 단위 글꼴·색 혼합) 에디터 + 공지 바탕색(9종·어두우면 글자색 자동 반전) — 3. 조편성 제목·하단 멘트·자유 공지 메모장, 5. 공지 제목·본문·서명에 [글꼴▾][글자색▾][↩️ 초기화] 적용, 화면·대진표 PNG·공지 포스터 PNG·GIF에 글자별 서식 그대로 / v1.63 : 3. 조편성 결과 바로 위에 문서작성기 스타일 한 줄 서식 바([대상 ▾] [글꼴 ▾] [글자색 ▾] [↩️]) — 제목·조원·신입·부부·멘트를 누르는 즉시 화면과 대진표 이미지에 함께 반영, 🎨 모달 꾸미기 패널과 같은 상태 공유. 제목·하단 멘트를 직접 눌러 문구·서식을 고치고(조편성 끝난 뒤에도), 조원 이름을 눌러 [✏️ 이름 수정]·[🎨 이 분만 글꼴·색]으로 오타·호칭·개별 강조까지(개별 지정 > 신입 > 부부 > 조원). 기본값이면 예전 화면과 픽셀 단위로 동일, localStorage 저장 / v1.62 : 🎨 대진표 이미지 모달을 열면 '글꼴·색상 꾸미기' 패널이 처음부터 펼쳐지고(접기 가능), 모달에서 고른 조원·신입(🌱)·부부(💑) 글꼴·색이 3. 조편성 탭의 [대회 대진표 보기]·[조별 카드 보기] 이름에도 바로 반영됩니다(기본값이면 기존 화면 그대로, 흰색·금색 등 밝은 색은 어두운 칩으로 가독성 보정, 모달을 닫으면 조편성 화면 즉시 갱신) -->
 <!-- v1.61 : 🎨 대진표 글꼴·색상 꾸미기 — 제목·조원·신입(🌱)·부부(💑)·멘트 5구역을 각각 다른 글꼴(고딕·제목체·명조·둥근체·손글씨·캘리)과 글자색(10색)으로 바꾸고 실시간 미리보기·localStorage 저장·[기본값 되돌리기], 신입이 부부면 신입 우선, 쇼츠형에도 적용 / v1.60 : 조편성 결과에서 조 안의 순서를 선배(일반) 먼저 → 신입(🌱) 뒤로 안정 정렬 — 신입을 각 조에 먼저 흩어 놓던 탓에 조 카드·카톡 복사·대진표 이미지·CSV에서 신입 이름이 맨 앞에 나와 '예의상 어색하다'는 지적을 반영했습니다. 선배끼리·신입끼리는 상대 순서를 그대로 두고 한 번만 나눠 붙입니다 / v1.59 : 🌱 신입 회원 일괄 지정 — 1명씩 고르던 드롭다운+[신입 지정] 버튼을 없애고, 전체 회원 이름 칩을 톡톡 눌러 한 번에 여러 명 지정·재터치로 해제하는 토글 UI로 개편(참석자 우선·불참 흐리게·카운트 배지·[전체 해제]), 위 명단 칩 🌱·아래 요약과 즉시 동기화 / v1.58 : 영천 웨스트우드 구장 일러스트 갤러리 수정 — 27홀 A·B·C라 D코스가 없는데 전 구장 공통으로 D코스 버튼이 붙어 404 깨진 그림이 났다. 구장별 일러스트 목록으로 분리해 영천은 대표·A·B·C·야간 라운드(yeongcheon_night.jpg), 36홀 구장은 대표·A·B·C·D로 두고, 장수 표기를 실제 장수로 바꿈 · 불러오기 실패 시 안내 문구 / v1.57 : v1.56 아이콘 유지 · 성우 8명→6명(남 v1·v3·v4 / 여 v2·v5·v8) 축소, v6·v7 오디오 24개(175.8MiB)와 도달 불가 gumi-dongnak 오디오 정리 / v1.56 : 홈 화면 앱 아이콘을 월계관 금테 풀블리드 엠블럼(crest_skygrass_master)으로 교체 -->
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-pro-192.png?v=179">
-<link rel="icon" type="image/png" sizes="512x512" href="icons/icon-pro-512.png?v=179">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/icon-pro-180.png?v=179">
-<link rel="manifest" href="manifest-v124.json?v=179">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-pro-192.png?v=180">
+<link rel="icon" type="image/png" sizes="512x512" href="icons/icon-pro-512.png?v=180">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/icon-pro-180.png?v=180">
+<link rel="manifest" href="manifest-v124.json?v=180">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Jua&family=Nanum+Pen+Script&family=Noto+Serif+KR:wght@700;900&family=Yeon+Sung&display=swap" rel="stylesheet">
@@ -3481,9 +3482,9 @@
     <path d="M102 18 L126 76 Q130 84 140 81 L142 75" stroke="#0f4725" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
   </svg>
   <div class="header-top">
-    <img class="brand-logo" src="icons/icon-pro-header.png?v=179" alt="파크골프 AI 프로 — 골드 월계관 마스터스 메달리언" width="40" height="40" decoding="async">
+    <img class="brand-logo" src="icons/icon-pro-header.png?v=180" alt="파크골프 AI 프로 — 골드 월계관 마스터스 메달리언" width="40" height="40" decoding="async">
     <div class="title" id="headerTitle">파크골프 경기위원장 조편성</div>
-    <span class="badge-ver">v1.79</span>
+    <span class="badge-ver">v1.80</span>
   </div>
   <div class="sub-status" id="headerStatus">참석 0명 · 선택 홀 0개 · 직전 이력 없음</div>
 </div>
@@ -4182,7 +4183,7 @@
     <div class="card sch-head">
       <div class="card-title">
         <span>🎓 파크골프 AI 학교</span>
-        <span class="sch-ver">v1.79</span>
+        <span class="sch-ver">v1.80</span>
       </div>
       <p class="sch-lead">예습 → 실전 → 성적표 처방까지 한 줄로 이어집니다. 라운드 전 3분만 투자하세요.</p>
       <div class="sch-flow">
@@ -5204,7 +5205,15 @@ function showToast(msg) {
   setTimeout(() => el.classList.remove("show"), 2400);
 }
 
+/* ================= v1.80 : 뒤로가기 화면 히스토리 (선언) =================
+   탭·공략 구장/홀·학교 하위 탭을 옮길 때마다 '바뀌기 전 화면'을 PG_NAV_STACK 에 쌓는다.
+   쌓기·되돌리기·나가기 구현은 파일 뒤쪽 'v1.80 뒤로가기' 절(pushBackGuardState 근처)에 있다. */
+var PG_NAV_STACK = [];
+var PG_NAV_MAX = 50;
+var __pgRestoringNav = false;
+
 function switchTab(name) {
+  const __navBefore = pgNavBegin();
   if (name === 'score' && (!state.scores || state.scores.length === 0)) { syncPlayersToScore(); }
   document.querySelectorAll(".tab-btn").forEach(b => {
     b.classList.toggle("active", b.getAttribute("data-tab") === name);
@@ -5224,6 +5233,7 @@ function switchTab(name) {
   else { try { if (STG_PLAYER.i >= 0) stgPlayerStop(false); } catch (e) {} }
   if (name !== "notices") stopNoticeAnimation();
   window.scrollTo({ top: 0, behavior: "auto" });
+  pgNavCommit(__navBefore);
 }
 
 
@@ -13677,8 +13687,13 @@ function setStrategyVoice(k) {
   strategyVoiceSave();
   aiCaddyVoiceObj = null;          /* v1.79 : 성우를 바꾸면 폰 음성도 새로 고른다(옛 목소리 접착 방지) */
   strategyVoicePaint();
+  /* v1.80 : 폰 음성으로 읽는 중이었으면 옛 목소리를 즉시 끊고 새 성우로 갈아 끼운다 */
+  let wasSpeaking = false;
+  try { wasSpeaking = !!(window.speechSynthesis && window.speechSynthesis.speaking); } catch (e) {}
+  if (wasSpeaking) { try { window.speechSynthesis.cancel(); } catch (e) {} }
   playStrategySample(k);
   if (STG_HOLE.slug) playStrategyHoles(STG_HOLE.slug, true);
+  if (wasSpeaking) showToast("성우를 " + strategyVoiceName() + " 로 바꿨습니다. 화면의 [🔊] 버튼을 누르면 새 성우로 읽습니다.");
 }
 function setAiCaddyVoiceGender(k) { setStrategyVoice(k); }
 /* 성우 인사말(샘플) 재생 — 바꾼 목소리가 바로 들리게 */
@@ -14065,6 +14080,7 @@ function stgHoleSectionHtml(c) {
 }
 
 function stgPickCourse(slug, ckey) {
+  const __navBefore = pgNavBegin();
   const c = strategyBySlug(slug);
   if (!c) return;
   STG_OPEN[slug] = ckey;
@@ -14075,8 +14091,10 @@ function stgPickCourse(slug, ckey) {
   if (grid) grid.innerHTML = stgHoleGridHtml(c, ckey);
   const det = document.getElementById("stgHole-" + slug);
   if (det) det.innerHTML = "";
+  pgNavCommit(__navBefore);
 }
 function stgPickHole(slug, ckey, hn) {
+  const __navBefore = pgNavBegin();
   const c = strategyBySlug(slug);
   if (!c) return;
   const h = (c.holes || []).filter(function (x) { return x.c === ckey && x.h === hn; })[0];
@@ -14091,13 +14109,16 @@ function stgPickHole(slug, ckey, hn) {
     det.innerHTML = stgHoleDetailHtml(c, h);
     try { det.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) {}
   }
+  pgNavCommit(__navBefore);
 }
 function stgCloseHole() {
+  const __navBefore = pgNavBegin();
   STG_CUR = { slug: "", ckey: "", h: 0 };
   strategyVoicePaint();
   const box = document.querySelectorAll(".stg-hdetail");
   for (let i = 0; i < box.length; i++) box[i].innerHTML = "";
   document.querySelectorAll(".stg-hole.on").forEach(function (b) { b.classList.remove("on"); });
+  pgNavCommit(__navBefore);
 }
 
 
@@ -24967,6 +24988,12 @@ function stgHoleSpeak() {
   const c = strategyBySlug(STG_CUR.slug); if (!c) return;
   const h = (c.holes || []).filter(function (x) { return x.c === STG_CUR.ckey && x.h === STG_CUR.h; })[0];
   if (!h) return;
+  /* v1.80 : 이 구장·이 성우의 실제 낭독 MP3에 이 홀 구간이 있으면 폰 음성 대신 성우 목소리로 그 홀만 들려준다 */
+  if (strategyVoiceHasAudio(c.slug) && typeof ypnTimingFor === "function") {
+    const tmV = ypnTimingFor(c.slug);
+    const seg = tmV ? tmV.s.filter(function (r) { return r[0] === h.c && r[1] === h.h; })[0] : null;
+    if (seg && typeof stgPlayHoleSegment === "function") { stgPlayHoleSegment(c.slug, h.c, h.h); return; }
+  }
   const ypn = ypnIs(c), a = ypn ? ypnAdj(h) : null;
   let t;
   if (ypn) {
@@ -25044,6 +25071,8 @@ function playStrategyHoles(slug, restart) {
   if (!a) { a = new Audio(); a.preload = "auto"; STG_HOLE.audio = a; }
   a.onended = null; a.onerror = null; a.ontimeupdate = null;
   try { a.pause(); } catch (e) {}
+  /* v1.80 : 성우를 바꿔 다시 틀 때 옛 소리가 남지 않도록 소스를 완전히 비우고 새로 연다 */
+  try { a.removeAttribute("src"); a.load(); } catch (e) {}
   const url = strategyAudioUrl(slug);
   if (!url) { stgWalkTts(c, gen); showToast(c.name + " — 이 구장은 " + strategyVoiceName() + " MP3가 없어 폰 음성으로 읽습니다. (성우별 높낮이·속도로 구분)"); return; }
   a.src = url;
@@ -25130,6 +25159,7 @@ function saveStrategyMp3(slug) {
   showToast((has ? strategyVoiceName() + " 성우" : strategyVoiceName() + " MP3는 이 구장에 없어 아나운서(인준) 성우") + " MP3를 엽니다. 저장은 브라우저 메뉴의 '다운로드'를 눌러 주세요.");
 }
 function openStrategy(slug) {
+  const __navBefore = pgNavBegin();
   closeAiCaddy();
   strategyRegion = "all"; strategyQuery = "";
   const inp = document.getElementById("stgSearchInput"); if (inp) inp.value = "";
@@ -25143,6 +25173,7 @@ function openStrategy(slug) {
       setTimeout(function () { el.classList.remove("flash"); }, 3000);
     }
   }, 120);
+  pgNavCommit(__navBefore);
 }
 function setStrategyRegion(r) {
   strategyRegion = r;
@@ -25976,7 +26007,11 @@ function openAiCaddy() {
   updateAiCaddyVoiceUi();
   updateAiCaddySrUi();
   const box = document.getElementById("aiCaddyAnswer");
-  if (box && !box.innerHTML.trim()) renderAiCaddyWelcome();
+  if (box && !box.innerHTML.trim()) {
+    /* v1.80 : 처음 열어도 '선택했는데 반응이 없다'가 아니게 — 지금 고른 구장·코스·홀 공략을 바로 보여 준다 */
+    try { aiSitAsk(true); } catch (e) {}
+    if (box && !box.innerHTML.trim()) renderAiCaddyWelcome();
+  }
 }
 
 function closeAiCaddy() {
@@ -26350,7 +26385,8 @@ function aiNextShotLines(c, h, sit) {
     L.push("🎯 목표: 그린까지 " + rest + "m면 한 번에 노리지 않습니다. 넓은 페어웨이에 보내 다음 샷을 남깁니다.");
     L.push("💪 스윙: 백스윙 3분의 2, 힘 80~90%까지만. 방향을 먼저 잡습니다.");
   } else {
-    L.push("🎯 목표: " + (stage === "second" ? "그린 중앙. 남은 거리를 넣어 주시면 힘을 배분해 드립니다." : plan.tee + "."));
+    L.push("🎯 목표: " + (stage === "second" ? "그린 중앙. 남은 거리를 넣어 주시면 힘을 배분해 드립니다."
+      : (ypnIs(c) ? ypnFill(plan.tee, ypnAdj(h)) : plan.tee).replace(/[.\s]+$/, "") + "."));
     L.push("💪 스윙: 백스윙과 팔로스루를 같은 길이로, 힘은 70~80%.");
   }
   if (has("오르막")) L.push("📐 경사: 오르막은 거리가 10~20% 줄어듭니다. 한 단계 크게 잡고 낮게 보냅니다.");
@@ -26444,7 +26480,7 @@ function aiSpeakHole(it) {
   return t.length > 620 ? t.slice(0, 600) + " 자세한 내용은 화면을 봐 주세요." : t;
 }
 
-function aiAnswerHole(c, hole, sit, q, fromVoice) {
+function aiAnswerHole(c, hole, sit, q, fromVoice, silent) {
   const box = document.getElementById("aiCaddyAnswer");
   if (!box) return;
   const lines = sit ? aiNextShotLines(c, hole, sit) : aiHoleSpecLines(c, hole);
@@ -26466,8 +26502,8 @@ function aiAnswerHole(c, hole, sit, q, fromVoice) {
     : "지금 공 위치(러프·벙커·오르막·맞바람 등)를 함께 말하면 다음 샷 공략까지 답해 드립니다.") + "</div>";
   if (fromVoice && !aiCaddyVoiceOn) html += '<div class="ai-more">🔊 음성 읽기가 꺼져 있습니다. [🔊 다시 듣기]를 누르면 읽어 드립니다.</div>';
   box.innerHTML = html;
-  speakAiCaddy(aiSpeakHole(it), false);
-  try { box.scrollIntoView({ block: "nearest" }); } catch (e) {}
+  if (!silent) speakAiCaddy(aiSpeakHole(it), false);
+  try { if (!silent) box.scrollIntoView({ block: "nearest" }); } catch (e) {}
 }
 
 function aiAnswerCourseKey(c, ck, q) {
@@ -26598,7 +26634,18 @@ function aiSitCurrentHole() {
   if (!c) return null;
   return aiSitHoles(c, aiSitKey()).filter(function (h) { return h.h === aiSitHoleNo(); })[0] || null;
 }
+/* v1.80 : 구장·코스·홀·샷 단계·상황 칩을 바꾸면 [🎯 다음 샷 공략 받기]를 누르기 전에도
+   아래 답변 카드가 그 코스·홀·샷 단계 공략으로 바로 바뀐다(음성은 읽지 않는 미리보기). */
+function aiSitLive() {
+  const m = document.getElementById("aiCaddyModal");
+  if (!m || !m.classList.contains("open")) return;
+  if (aiSitLive._busy) return;
+  aiSitLive._busy = true;
+  try { aiSitAsk(true); } catch (e) {} finally { aiSitLive._busy = false; }
+}
+
 function aiSitPreview() {
+  aiSitLive();
   const box = document.getElementById("aiSitPrev");
   if (!box) return;
   const c = aiSitCourse(), h = aiSitCurrentHole();
@@ -26612,7 +26659,7 @@ function aiSitPreview() {
   const plan = stgHolePlan(h);
   box.textContent = "선택: " + h.cl + " " + h.h + "번 · " + ypnPM(h, " · ") + " — " + (ypnIs(c) ? ypnFill(plan.tee, ypnAdj(h)) : plan.tee) + st;
 }
-function aiSitAsk() {
+function aiSitAsk(silent) {
   const c = aiSitCourse();
   if (!c) return;
   const h = aiSitCurrentHole();
@@ -26627,7 +26674,7 @@ function aiSitAsk() {
       aiCaddyLastAnswer = res.cards;
       box.innerHTML = '<div class="ai-q">“' + factEsc(c.name + " " + (aiShotStage ? aiShotStageLabel(aiShotStage) : "다음 샷")) + '”</div>' + res.cards.map(aiCaddyCardHtml).join("") +
         '<div class="ai-more">이 구장은 홀별 제원이 확인되지 않아, 코스 단위 공략과 실전 코칭으로 답합니다.</div>';
-      speakAiCaddy(aiCaddySpeakText(res.cards), false);
+      if (!silent) speakAiCaddy(aiCaddySpeakText(res.cards), false);
     }
     return;
   }
@@ -26637,8 +26684,8 @@ function aiSitAsk() {
     words.join(" "), dist ? "남은 거리 " + dist + "m" : "",
     aiShotStage === "putt" ? "퍼트 어떻게 칠까요?" : (aiShotStage === "second" ? "세컨샷 어떻게 칠까요?" : "다음 샷 어떻게 칠까요?")]
     .filter(function (x) { return x; }).join(" ");
-  stopAiCaddySpeech(false);
-  aiAnswerHole(c, h, sit, q, false);
+  if (!silent) stopAiCaddySpeech(false);
+  aiAnswerHole(c, h, sit, q, false, !!silent);
 }
 
 /* ---- 5) 공략 탭에서 특정 홀 열기 ---- */
@@ -28139,24 +28186,119 @@ function aiRxGoSchool() {
   }
 }
 
-function pushBackGuardState() {
-  if (allowAppExit) return;
+/* ================= v1.80 : 뒤로가기 = 직전 탭·공략 구장·홀로 되돌아가기 =================
+   ① 화면(탭 · 8 공략 구장/코스/홀 · 9 학교 하위 탭)이 바뀔 때마다 '바뀌기 전 화면'을 PG_NAV_STACK 에
+      쌓고 history.pushState 로 히스토리를 한 칸씩 쌓는다. 같은 화면이면 쌓지 않고, 최대 50칸.
+   ② 뒤로가기가 오면  (1) 열린 모달·빠른 메뉴를 먼저 닫고
+                       (2) 스택이 남아 있으면 그 탭/구장/홀로 되돌린다 — 이때는 나가기 확인을 절대 띄우지 않는다
+                       (3) 스택이 완전히 빈 뒤에만 [앱을 나가시겠습니까?]를 띄운다. */
+function pgNavPushState() {
   try {
-    if (!history.state || !history.state.pgAppGuard) {
-      history.pushState({ pgAppGuard: true }, "");
+    history.pushState({ pgAppGuard: true, pgNav: (PG_NAV_STACK || []).length }, "");
+  } catch (e) {
+    try { backGuardHashMode = true; } catch (e2) {}
+  }
+}
+
+function pgActiveTabName() {
+  const b = document.querySelector(".tab-btn.active");
+  if (b) return b.getAttribute("data-tab") || "members";
+  const p = document.querySelector(".panel.active");
+  return p && p.id ? p.id.replace(/^tab-/, "") : "members";
+}
+
+function pgNavSnap() {
+  const open = {};
+  try { Object.keys(STG_OPEN).forEach(function (k) { open[k] = STG_OPEN[k]; }); } catch (e) {}
+  let cur = { slug: "", ckey: "", h: 0 };
+  try { cur = { slug: STG_CUR.slug, ckey: STG_CUR.ckey, h: STG_CUR.h }; } catch (e) {}
+  let s3 = "";
+  try { s3 = (s3d && s3d.tab) || ""; } catch (e) {}
+  return { tab: pgActiveTabName(), slug: cur.slug, ckey: cur.ckey, h: cur.h, open: open, s3d: s3 };
+}
+
+function pgNavKey(s) {
+  if (!s) return "";
+  const o = s.open || {};
+  const ok = Object.keys(o).sort().map(function (k) { return k + "=" + o[k]; }).join("|");
+  return [s.tab, s.slug, s.ckey, s.h, s.s3d, ok].join("~");
+}
+
+/* 화면을 바꾸기 직전에 불러 상태를 잡아 두고, 바뀐 뒤 pgNavCommit 으로 확정한다 */
+function pgNavBegin() {
+  try { if (allowAppExit || __pgRestoringNav) return null; } catch (e) { return null; }
+  if (!PG_NAV_STACK) PG_NAV_STACK = [];
+  return pgNavSnap();
+}
+
+function pgNavCommit(before) {
+  if (!before || __pgRestoringNav) return 0;
+  const after = pgNavSnap();
+  const a = pgNavKey(before);
+  if (a === pgNavKey(after)) return 0;          /* 화면이 그대로면 뒤로가기 한 칸을 만들지 않는다 */
+  if (PG_NAV_STACK.length >= PG_NAV_MAX) return 0;
+  if (PG_NAV_STACK.length) {
+    const top = pgNavKey(PG_NAV_STACK[PG_NAV_STACK.length - 1]);
+    if (top === a) return 0;                    /* 바로 아래 칸과 같은 화면이면 겹쳐 쌓지 않는다 */
+  }
+  PG_NAV_STACK.push(before);
+  pgNavPushState();
+  return 1;
+}
+
+function pgNavRestore(s) {
+  if (!s) return;
+  __pgRestoringNav = true;
+  try {
+    /* ① 8 공략의 열어 둔 구장·코스 값을 먼저 되살린다(탭을 그릴 때 이 값을 읽는다) */
+    try {
+      Object.keys(STG_OPEN).forEach(function (k) { delete STG_OPEN[k]; });
+      Object.keys(s.open || {}).forEach(function (k) { STG_OPEN[k] = s.open[k]; });
+      STG_CUR = { slug: "", ckey: "", h: 0 };
+    } catch (e) {}
+    /* ② 탭 되돌리기 */
+    if (s.tab && pgActiveTabName() !== s.tab) { try { switchTab(s.tab); } catch (e) {} }
+    /* ③ 공략 탭이면 코스·홀까지 그 상태로 다시 그린다 */
+    if (s.tab === "strategy") {
+      try { renderStrategies(); } catch (e) {}
+      if (s.slug && s.ckey && s.h) { try { stgPickHole(s.slug, s.ckey, s.h); } catch (e) {} }
+      else { try { stgCloseHole(); } catch (e) {} }
     }
+    /* ④ 9 학교 하위 탭 */
+    try {
+      if (s.s3d && s3d && s3d.tab !== s.s3d && typeof s3dTab === "function") s3dTab(s.s3d);
+    } catch (e) {}
+  } finally {
+    __pgRestoringNav = false;
+  }
+}
+
+/* 모달·빠른 메뉴를 닫는 데 뒤로가기를 썼다 — 스택과 히스토리 깊이를 다시 맞춘다 */
+function pgNavConsumeBack() {
+  if (PG_NAV_STACK && PG_NAV_STACK.length) PG_NAV_STACK.pop();
+  pgNavPushState();
+}
+
+function pushBackGuardState() {
+  try { if (allowAppExit) return; } catch (e) {}
+  try {
+    const st = history.state;
+    if (st && st.pgAppGuard) return;      /* 이미 가드가 서 있다 */
+    if (st && st.pgNav != null) return;   /* v1.80 : 화면 히스토리를 덮어쓰지 않는다 */
+    history.pushState({ pgAppGuard: true, pgNav: (PG_NAV_STACK || []).length }, "");
     return;
   } catch (e) {}
   try {
     backGuardHashMode = true;
-    if (location.hash !== "#pg-app") {
-      location.hash = "#pg-app";
-    }
+    if (location.hash !== "#pg-app") location.hash = "#pg-app";
   } catch (e2) {}
 }
 
 function handleBackPressed() {
-  if (allowAppExit) return;
+  try { if (allowAppExit) return; } catch (e) {}
+  const exitModal = document.getElementById("exitConfirmModal");
+  if (exitModal && exitModal.classList.contains("open")) { cancelAppExit(); return; }
+  /* ① 열려 있는 모달을 먼저 닫는다 (나가기 확인 모달은 제외) */
   const openModals = Array.from(document.querySelectorAll(".modal-backdrop.open"))
     .filter(el => el.id !== "exitConfirmModal");
   if (openModals.length) {
@@ -28164,20 +28306,25 @@ function handleBackPressed() {
     try { stopAiCaddySpeech(false); } catch (e) {}
     /* v1.62 : 뒤로가기로 대진표 이미지 모달을 닫아도 3. 조편성 화면을 갱신 */
     if (openModals.some(el => el.id === "imageModal")) { try { renderDraw(); } catch (e) {} }
+    pgNavConsumeBack();
     return;
   }
   const qb = document.getElementById("quickBar");
   if (qb && qb.classList.contains("open")) {
     hideQuickBar();
+    pgNavConsumeBack();
     return;
   }
-  const exitModal = document.getElementById("exitConfirmModal");
+  /* ② 화면 히스토리가 남아 있으면 그 탭·구장·홀로 되돌린다 — 나가기 확인은 띄우지 않는다 */
+  if (PG_NAV_STACK && PG_NAV_STACK.length) {
+    const s = PG_NAV_STACK.pop();
+    pgNavRestore(s);
+    return;
+  }
+  /* ③ 스택이 완전히 비었을 때만 나가기 확인 */
   if (exitModal) {
-    if (exitModal.classList.contains("open")) {
-      cancelAppExit();
-    } else {
-      exitModal.classList.add("open");
-    }
+    exitModal.classList.add("open");
+    pgNavPushState();      /* 확인창이 떠 있는 동안 뒤로가기를 한 번 더 눌러도 앱을 벗어나지 않게 */
   }
 }
 
@@ -28191,16 +28338,43 @@ function confirmAppExit() {
   allowAppExit = true;
   const m = document.getElementById("exitConfirmModal");
   if (m) m.classList.remove("open");
-  showToast("저장 완료! 브라우저 탭을 남기려면 [홈 버튼]을, 탭을 닫으려면 뒤로가기를 한 번 더 누르세요.", 3500);
+  let left = false;
+  try { window.addEventListener("pagehide", function () { left = true; }); } catch (e) {}
+  try { window.close(); } catch (e) {}
+  /* 탭 닫기를 막는 브라우저(삼성 인터넷·PWA)에서도 히스토리 끝까지 빠져나가 앱을 벗어난다 */
+  let step = 0;
+  const goOut = function () {
+    if (left) return;
+    if (step >= 3) {
+      showToast("입력한 내용은 모두 저장되어 있습니다. 브라우저가 나가기를 막으면 폰의 [홈]으로 나가시거나 탭을 직접 닫아 주세요.");
+      return;
+    }
+    step++;
+    try {
+      if (step === 1 && window.history.length > 1) window.history.go(-(window.history.length - 1));
+      else if (window.history && window.history.back) window.history.back();
+    } catch (e) {}
+    setTimeout(goOut, 260);
+  };
+  setTimeout(goOut, 60);
 }
 
 (function initBackGuard() {
-  const rearmOnUserGesture = () => { pushBackGuardState(); };
+  const rearmOnUserGesture = () => {
+    try { if (allowAppExit || __pgRestoringNav) return; } catch (e) {}
+    try {
+      const st = history.state;
+      /* v1.80 : 이미 쌓아 둔 화면 히스토리(pgAppGuard·pgNav)는 건드리지 않는다 */
+      if (st && (st.pgAppGuard || st.pgNav != null)) return;
+    } catch (e) {}
+    pushBackGuardState();
+  };
   document.addEventListener("click", rearmOnUserGesture, true);
   document.addEventListener("touchend", rearmOnUserGesture, { passive: true, capture: true });
   document.addEventListener("keydown", rearmOnUserGesture, true);
 
   window.addEventListener("popstate", () => {
+    try { if (allowAppExit) return; } catch (e) {}
     if (backGuardHashMode && location.hash === "#pg-app") return;
     handleBackPressed();
   });
@@ -28217,6 +28391,13 @@ function confirmAppExit() {
       e.returnValue = "";
     }
   });
+
+  /* 첫 화면에서도 뒤로가기 한 번은 앱 안에서 잡는다 */
+  try {
+    if (!history.state || (!history.state.pgAppGuard && history.state.pgNav == null)) {
+      history.pushState({ pgAppGuard: true, pgNav: 0 }, "");
+    }
+  } catch (e) {}
 })();
 
 /* ============================================================
@@ -36952,6 +37133,7 @@ function s3dPhaseAt(t) {
 
 /* ---------- 탭 ---------- */
 function s3dTab(k) {
+  const __navBefore = pgNavBegin();
   s3d.tab = k;
   var tabs = s3dEl("s3dTabs");
   if (tabs) {
@@ -36970,6 +37152,7 @@ function s3dTab(k) {
   if (k === "analyze") { setTimeout(s3dMirrorPaint, 80); }
   if (k === "vault") s3dVaultRefresh();
   try { if (typeof s3dScrollTo === "function") s3dScrollTo(null); } catch (e) {}
+  pgNavCommit(__navBefore);
 }
 
 /* ---------- 정적 UI 만들기 ---------- */

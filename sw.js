@@ -1,10 +1,10 @@
-/* 파크골프 AI 프로 — Service Worker (v180 · 2026-12-10 비밀병기 v1.79 · 범용 v1.39b 🎙️ AI 캐디 성우·샷 단계 수정 — 세 앱 공통)
+/* 파크골프 AI 프로 — Service Worker (v181 · 2026-12-10 비밀병기 v1.80 · 범용 v1.39b ⬅️ 뒤로가기·나가기·성우·AI 캐디 4가지 수정 — 세 앱 공통)
    홈 화면 아이콘을 정식 앱(WebAPK)으로 설치되게 하는 최소 구성.
    전략: 네트워크 우선(network-first). 항상 최신 파일을 먼저 받고,
         인터넷이 없을 때만 캐시로 대신합니다. (오래된 버전이 눌러앉지 않음) */
 
-var PG_CACHE = "parkgolf-pro-2026-12-10-v180";
-/* v180 : 비밀병기 v1.79 — AI 캐디 성우 선택 6명(2열 3행) 복구·실전 음성 높낮이/속도 적용, 승부처 TOP 3 고대비, 코스·홀·샷 단계(티샷/세컨샷·어프로치/퍼팅) 구분과 8.공략 샷 필터. HTML 안에서만 고칩니다. */
+var PG_CACHE = "parkgolf-pro-2026-12-10-v181";
+/* v181 : 비밀병기 v1.80 — ① 뒤로가기 = 직전 탭·공략 구장·홀로 되돌아가기(PG_NAV_STACK 히스토리 스택, 스택이 빈 뒤에만 나가기 확인) ② 좌측 하단 AI 캐디가 구장·코스·홀·샷 단계 선택 즉시 카드 갱신 ③ 8 공략 성우 6명 실전 적용(오디오 소스 완전 초기화·홀 음성 성우 MP3 우선·교체 시 폰 음성 즉시 cancel). HTML 안에서만 고칩니다. */
 var PG_PRECACHE = ["./icons/icon-pro-192.png", "./icons/icon-pro-header.png", "./icons/icon-draw-header.png", "./icons/icon-booking-header.png", "./notices/gathering_illust.webp"];
 
 self.addEventListener("install", function (event) {
