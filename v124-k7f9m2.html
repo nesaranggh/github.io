@@ -26327,7 +26327,7 @@ const YPN_SCENES = {
   },
   "uljin-wangpicheon": {
     key: "ulj", sky: ["#cfe7ff", "#fff6e2"], ridge: ["#a8c4c0", "#7d9d99"], water: "#8fc4dd",
-    river: "왕피천", landmark: "pine",
+    river: "왕피천", landmark: "uljin",
     title: "왕피천 하구와 동해, 해송 숲",
     note: "왕피천이 동해로 빠지는 하구 둔치·해송 숲·동해 수평선을 그린 자체 제작 일러스트입니다. 사진이 아닙니다."
   }
@@ -26420,6 +26420,20 @@ function ypnScene(h, c) {
       '<ellipse cx="236" cy="240" rx="16" ry="9"/><ellipse cx="256" cy="230" rx="18" ry="10"/><ellipse cx="276" cy="246" rx="15" ry="9"/></g>';
     mark2 += '<rect x="230" y="198" width="62" height="13" rx="5" fill="#f0fdf4" opacity=".92"/>';
     mark2 += '<text x="288" y="208" font-size="8" fill="#2f5d3a" font-weight="800" text-anchor="end">소나무 숲</text>';
+  } else if (L === "uljin") {
+    /* 울진 왕피천 — 하구 둔치 산책로·해송 숲·동해 수평선 (2025 현장·언론 자료) */
+    mark += '<rect x="0" y="196" width="300" height="9" fill="#8fc4dd" opacity=".55"/>';
+    mark += '<text x="292" y="194" font-size="8" fill="#2b6f8f" font-weight="800" text-anchor="end">동해</text>';
+    mark += '<path d="M0 306 Q90 296 160 302 Q230 308 300 300" stroke="#efe8d2" stroke-width="9" fill="none" opacity=".95"/>';
+    mark += '<path d="M0 306 Q90 296 160 302 Q230 308 300 300" stroke="#c9bf9e" stroke-width="1" fill="none"/>';
+    mark += '<text x="10" y="296" font-size="8" fill="#6b5a3a" font-weight="800">왕피천 산책로</text>';
+    mark += '<g stroke="#5b6b4a" stroke-width="2.6" fill="none" opacity=".95">' +
+      '<path d="M236 300 L236 246"/><path d="M256 302 L256 236"/><path d="M276 300 L276 252"/>' +
+      '<path d="M226 250 q10 -10 20 0"/><path d="M246 240 q10 -11 20 0"/><path d="M266 256 q10 -10 20 0"/></g>';
+    mark += '<g fill="#2f6b45" opacity=".95">' +
+      '<ellipse cx="236" cy="240" rx="16" ry="9"/><ellipse cx="256" cy="230" rx="18" ry="10"/><ellipse cx="276" cy="246" rx="15" ry="9"/></g>';
+    mark2 += '<rect x="230" y="198" width="62" height="13" rx="5" fill="#f0fdf4" opacity=".92"/>';
+    mark2 += '<text x="288" y="208" font-size="8" fill="#2f5d3a" font-weight="800" text-anchor="end">해송 숲</text>';
   } else if (L === "lovetree") {
     /* 화천 산천어 — 메타세콰이어 가로수 길과 거례리 사랑나무(A5 티에서 보임) */
     mark += '<g opacity=".95">';
