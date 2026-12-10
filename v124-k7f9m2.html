@@ -5,6 +5,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#d4af37">
+<!-- v1.85 : 🎙️ 구장 팟캐스트 서머리 — [⛳ 8 공략] 구장 카드 맨 위에 [📋 코스 전체] [🎙️ 팟캐스트] 보기 전환 탭을 붙였습니다. ① 무작위로 뽑힌 남·녀 성우 2명(pg-tts.js 남 3명 v1·v3·v4 / 여 3명 v2·v5·v8)이 그 구장을 6~8턴 대화로 1분 안에 요약하고, [🎲 성우 다시 섞기]로 언제든 새 조합을 뽑습니다 ② 대본은 그 구장의 실제 데이터(name·city·holeCount·parTotal·length·overview·verdict·charm·safety·field·top3·terrain·cautions·holeNote)와 지금 고른 바람·잔디·특수 컨디션만 조합해 만들고, 확인되지 않은 사실은 지어내지 않습니다 ③ 재생/일시정지/정지, 진행 표시(예: 2 / 7), 지금 말하는 성우 말풍선 하이라이트, 현재 턴을 읽는 동안 다음 턴 오디오를 미리 합성(pre-synth)해 턴 사이 공백을 줄입니다 ④ AI 성우 모델(약 277MB) 준비 전이거나 [📱 폰 기본 성우]를 고르면 기기 내장 음성으로 남/여 톤을 갈라 즉시 읽고, 화면에 지금 엔진(🤖 AI 성우 / 📱 폰 음성)을 표시합니다 ⑤ 뒤로가기·탭 이동·목록 다시 그리기에서 재생 중인 오디오/TTS를 즉시 멈춥니다 ⑥ 추가 MP3 0개(저장소 용량 그대로) · 기존 Supertonic 2(OpenRAIL-M)·ONNX Runtime Web(MIT) 외 새 에셋 없음 ⑦ v1.85 / sw v186 -->
 <!-- v1.84 : 🏅 11호 명품 모범 구장 = 경북 울진 파크골프장(왕피천) — ① 왕피천 하구 둔치 A·B·C·D 각 9홀 파132 2,597m(공인 제45호·무료)를 홀별 8요소 공략·야디지·현장감으로 구축, A~D 36홀 전부 수치 공략(상투어 0건) ② 자체 제작 현장감 일러스트 5장(assets/uljin_wangpicheon, 1280×720 JPG 240KB대) ③ 유튜브 12편 oembed 확인(낙동TV A·B·C·D 코스분석, SBS Golf 장관기, 뉴스·답사) ④ 울진 맞춤 컨디션 6종(동해 해풍·왕피천 강바람·문체부장관기 핀·하절기/동절기 잔디·초행 36홀 페이스) ⑤ 참신 디테일 '문체부장관기 36홀 에너지·바람 카드' — 홀을 열면 전체 36홀 중 지금 위치·남은 홀·권장 스윙 상한이 바뀌고 컨디션 스위치에 반응 ⑥ 저장소 1GB 초과 대응 — MP3 8개를 만들지 않고 v1.83의 🤖 Supertonic 실시간 AI 성우·📱 폰 기본 성우가 36홀 전체·티샷·어프로치·퍼팅·AI 캐디를 즉시 낭독(빈 STRATEGY_AUDIO_MAP 으로 404 없음) ⑦ 검색 별칭 '울진·왕피천' ⑧ v1.84 / sw v185 -->
 <!-- v1.83 : 🤖 실시간 AI 성우(Supertone Supertonic 2 · ONNX Runtime Web) — ① [⛳ 8 공략] 성우 탭에 엔진 선택 두 개를 붙였다: [🤖 AI 성우 6명 = Supertonic 실시간 합성] · [📱 폰 기본 성우 = 기기 내장 음성, 내려받기 없이 즉시]. 고른 쪽이 모든 [🔊] 버튼 라벨과 상태줄에 그대로 보인다. ② AI 성우를 고르면 티샷·어프로치·퍼팅 개별 듣기, 조건 변경 공략, AI 캐디 답변, 코스 전체 낭독까지 지금 화면의 글을 그 자리에서 문장 단위로 합성해 읽는다(미리 녹음한 MP3 아님). ③ 성우 6명은 Supertonic 화자 프리셋과 1:1 — v1 차분한 아나운서 M1 · v2 다정한 여 코치 F1 · v3 묵직한 베테랑 M2 · v4 활기찬 필드 캐디 M3 · v5 밝은 안내 성우 F2 · v8 빠른 핵심 요약 F3. ④ 모델 262MB + 엔진 15MB는 저장소에 넣지 않고 처음 한 번만 허깅페이스 CDN에서 받아 CacheStorage 에 보관한다(진행률 바 표시, 이후 오프라인 합성). ⑤ 모델 준비 전·실패·미지원이면 폰 내장 speechSynthesis 로 자동 폴백. ⑥ 저작권 고지: Supertone Supertonic 2(OpenRAIL-M) · ONNX Runtime Web(MIT). ⑦ 뒤로가기 바닥 가드(v1.82)와 2단계 홈/종료 확인은 그대로. ⑧ v1.83 / sw v184 -->
 <!-- v1.82 : ⬅️ 안드로이드 뒤로가기 가드·성우 경로 최종 점검 — ① history.pushState 를 사용자 터치(pointerdown·click·touchend·keydown) 안에서만 부른다. popstate 콜백(handleBackPressed) 안에서는 절대 부르지 않고, 대신 터치마다 history.state.pgG 를 보고 바닥 가드 엔트리 2칸을 채워 둔다(Android Chrome 이 제스처 없는 pushState 를 건너뛰어 뒤로가기 한 번에 탭이 닫히던 버그) ② 8 공략 홀 상세의 [전체][티샷][어프로치][퍼팅] 탭 전환(stgShotPick)과 9 학교 입문·중급·고수 수준 탭(schSetLevel)도 PG_NAV_STACK 에 쌓여 단계별 뒤로가기가 된다 ③ AI 캐디를 열 때 뒤로가기 1칸을 터치 안에서 쌓고, 모달 안 뒤로가기는 pushState 없이 직전 샷 단계·답변으로 ④ 스택이 비면 미리 깔아 둔 바닥 가드 위에서 [홈 화면(1 명단)으로 이동] 확인 → 첫 화면에서는 [앱 종료] 확인이 확실히 뜬다 ⑤ 🔊 버튼마다 '🎙️ 실제 성우 MP3' 와 '📱 폰 음성' 을 라벨·안내 문구로 분명히 구분([이 홀 전체 듣기]·[이 구장 전체 듣기] = 실제 성우 MP3 / [티샷만·어프로치만·퍼팅만]·[AI 캐디 바로 듣기] = 폰 음성) ⑥ strategyAudioUrl·ypnTimingFor·stgHoleSpeak·stgPlayHoleSegment·playStrategyHoles 가 모두 strategyAudioVoiceKey 하나로 같은 MP3 성우 키를 쓰고, 고른 성우 MP3가 없는 구장은 대신 트는 성우 MP3(=남성 폴백) 타이밍을 쓴다 ⑦ v1.82 / sw v183 -->
@@ -15,7 +16,7 @@
 <!-- v1.77 : 📸 9 학교 「AI 3초 스윙 진단」을 스크린 프로버전으로 전면 교체 — ① 어두운 단색 무대를 버리고 맑은 하늘·해·구름·먼 산·나무 숲·원근 페어웨이(깎은 잔디 줄무늬)·벙커·그린, 티박스 매트와 홀컵·붉은 깃발이 있는 실사풍 타석으로 다시 그렸습니다. ② 60mm 딤플 없는 파크골프공이 임팩트 뒤 실제로 날아가며 빛나는 탄도 트레이서·착지 링·바운스·먼지·거리 표시(48m/18m/6m)를 보여 주고, 드라이버는 힘찬 포물선+런, 어프로치는 부드러운 로브+스톱, 퍼팅은 잔디 위 매끈한 직선 롤링으로 샘플마다 다르게 날아갑니다. ③ 스틱맨을 폐기하고 모자(바이저)·얼굴·카라티·베스트·장갑 낀 손·바지·골프화에 그라데이션 음영과 지면 그림자를 갖춘 입체 스포츠 마네킹 골퍼로 다시 그렸고, 클럽도 원목 말렛 헤드+수직 카본 페이스+바닥 황동 솔+무광 카본 샤프트가 스윙 각도에 맞춰 회전합니다. ④ 반투명 에메랄드·골드 스윙 플레인 밴드와 선명한 클럽 헤드 잔상 라인(스윙 궤적선), 어드레스 50:50 → 백스윙 35:65 → 임팩트 70:30 → 피니시 85:15로 실시간 움직이는 체중이동 발판 게이지(모션플레이트)를 넣었습니다. ⑤ 상단에 반투명 다크글래스 키오스크 HUD(템포 2.8:1 · 진자 안정도 94% · 페이스 각 · 예상 비거리)를 띄우고, ▶재생·0.5배속·4단계 점프에 🐌 0.25배속 초슬로우 버튼을 더했습니다. ⑥ 내 영상·사진을 올렸을 때 척추각·어깨 수평선·스윙 아크 기준선을 겹쳐 보는 ‘📐 나스모 기준선’ 토글(기본 ON)을 넣었고, 교실 TV 수업 모드 6단계(swgBigCanvas)도 같은 렌더러를 써서 TV에서 0.25배속까지 됩니다. 기존 촬영·샘플·나란히/겹쳐·교정 포인트 음성·1·4주차 기록·저장 데이터·주소는 그대로이고, 공용 SW 캐시 v178·아이콘/manifest 쿼리 ?v=178로 올렸습니다. -->
 <!-- v1.76 : 🗑️ 5 공지 '인물 감사 엽서형'에서 초록 지도자 테마를 완전히 걷어냈습니다 — 캐릭터 선택 버튼과 기본값, 이미지를 모두 지우고 남 임원진(네이비 점퍼)·여 임원진(핑크 점퍼) 2종만 남겼습니다. 예전에 초록을 골라 저장해 둔 설정은 앱을 열 때 자동으로 남 임원진으로 바뀌고, 3 조편성의 [💌 감사 카드 만들기]에서도 두 종만 씁니다. 프리셋 이름은 '마무리 감사(2종)', 안내 문구도 2종 기준으로 다듬었습니다. 함께 🌅 집결 안내 일러스트형 모양을 새로 넣었습니다 — 회원님들께 인사하는 일러스트(notices/gathering_illust.webp, 1000px WebP) 위에 날짜는 가운데 달력, 시간·장소는 큰 배너, 내용은 오른쪽 점선 말풍선, 인사·서명은 아래 띠에 얹고, [원본 이미지 그대로 저장]도 됩니다. 🌅 아침 리마인드 프리셋과 3 조편성 [🌅 집결 안내 카드]가 이 모양으로 바로 이어집니다. 기능·저장 데이터·주소는 그대로, 공용 SW 캐시 v177. -->
 <!-- v1.75 : 📢 범용·비밀병기 공지 탭 대폭 강화 — ① 5 공지 프리셋 4종→14종(규칙·경기 / 날씨·안전 / 모임·행사 / 회원·운영 4묶음: 로컬룰·에티켓10가지·협회대회요강·우천휴장·폭염한파·아침리마인드·회식·월례회·번개라운딩·홀인원축하·정기총회·신입환영·회비결산·마무리감사)을 누르면 제목·본문·날짜·장소·시간·회비와 어울리는 모양까지 한 번에 세팅 ② 공지 모양 3종→8종 — 🦸 에티켓 10컷형(원본 인포그래픽 10컷 그대로 + 아래 날짜·모임명·서명 띠) · 💌 인물 감사 엽서형(네이비 남 임원진/핑크 여 임원진 2종, 오른쪽 메모지에 제목·본문, 아래 종이 쪽지에 인사말, 나무 팻말에 서명, '원본 이미지 그대로' 토글) · 📰 스포츠 신문 특보형(제호·속보 배지·헤드라인·리드·정보표·2단 기사) · 🎫 D-Day 티켓형(날짜로 D-Day 자동 계산, 절취선 스텁·체크리스트·바코드) · 🚨 긴급 기상·결산 영수증형(지그재그 영수증·품목/금액·합계) ③ 3 조편성 공지 — 공지란 위 원클릭 칩 6종(📍집결·주차 📜로컬룰 ☔우천·안전 🍻식사·뒷풀이 💌마무리감사 ✅핵심에티켓), [🎨 에티켓 10가지 저장]·[💌 감사 카드 만들기] 빠른 연결, 대진표 PNG 하단을 구분선·📢 공지사항 뱃지·넉넉한 여백의 카드형 푸터로 개편(글자별 글꼴·색·공지 바탕색 유지), 카톡 복사에 공지사항+핵심 에티켓 한 줄 추가 ④ 새 이미지 4장을 notices/ 에 1000px WebP(약 220KB)로 최적화해 저장소 용량 절약. 공용 SW 캐시 v176. -->
-<title>파크골프 경기위원장 · 조편성·공지·코스공략·3D드론뷰·AI학교·3D입체스윙스튜디오·교실TV수업모드·4주전후기록·기관보고서·기록원스코어카드·전국예약허브·XR파크룸수업OS·파크핏4주성과리포트 v1.84</title>
+<title>파크골프 경기위원장 · 조편성·공지·코스공략·3D드론뷰·AI학교·3D입체스윙스튜디오·교실TV수업모드·4주전후기록·기관보고서·기록원스코어카드·전국예약허브·XR파크룸수업OS·파크핏4주성과리포트·구장팟캐스트서머리 v1.85</title>
 <!-- v1.74 : 🎨 비밀병기 앱 아이콘 교체(사용자 선택 2번 · 새 원본 pro_pg5_02) — 금빛 이중 원 안에 원목 파크골프 헤드와 에메랄드 공, 좌우 월계관을 담은 '마스터스 메달리언 v2'로 홈 화면 아이콘을 바꿨습니다. 180·192·512 풀블리드(여백 0%) + maskable 192·512(피사체 79%·원형 마스크 안에 월계 인장·그립 끝·하단 헤드가 들어오게, 바깥은 아이보리 톤) + 앱 안 헤더 로고(icon-pro-header.png)까지 모두 새 그림으로 교체했고, 캐시가 남지 않도록 아이콘·manifest 쿼리를 ?v=175, 공용 SW 캐시를 v175로 올렸습니다. 핀치 줌(v1.73에서 해제)은 그대로 두었고, 앱 이름·주소·기능·JS·저장 데이터는 그대로입니다. -->
 <!-- v1.73 : 📊 파크핏(ParkFit) 4주 성과 리포트 — 9 학교 탭, 🏛️ XR·스크린 파크룸 수업 OS 카드 아래. ① 수강생 이름·반 구분(시니어 기본반·인지케어 집중반·3세대 짝꿍반) ② 1주차(사전)와 4주차(사후)의 4대 지표(하체 균형 안정성·보행·스윙 리듬·인지·규칙 반응·스윙 자세 정확도, 0~100점)를 큰 −·＋ 버튼과 슬라이더로 입력(초기값 62/58/65/60 → 81/79/84/82, '초기값은 예시 수치' 안내) ③ 1주차 연한 회색 vs 4주차 에메랄드 그린 가로 비교 바·변화량(+19점)과 종합 평균·향상률(+33%) 배지 실시간 자동 계산 ④ 🖼️ 성과 리포트 이미지 저장(Canvas 1080×1440 PNG, 한국어 폰트) · 📋 기관 보고용 요약 복사(토스트). 저장 키는 parkgolf_parkfit_v173 하나만 새로 쓰고, 범용·심판·기록원·예약 허브·로고·회전 설정은 건드리지 않았습니다. 공용 SW 캐시는 v174, 아이콘·manifest 쿼리는 ?v=173으로 올렸습니다. 함께, 어르신·강사가 두 손가락으로 화면을 확대·축소(핀치 줌)할 수 있게 viewport의 maximum-scale=1.0·user-scalable=no 제한을 풀어 width=device-width, initial-scale=1.0, viewport-fit=cover로 바꿨습니다(서명판 .rec-sign의 touch-action:none은 그리기용으로만 남김). -->
 <!-- v1.72 : 🎨 앱 아이콘 교체(사용자 선택 1번) — 골드 월계관 인장에 원목 파크골프체와 에메랄드 공을 담은 '마스터스 메달리언'으로 홈 화면 아이콘을 바꿨습니다. 180·192·512 풀블리드(여백 0%)에 더해 maskable 192·512는 피사체를 79%로 줄여 원형 마스크에서도 월계 인장·그립 끝·하단 헤드가 잘리지 않게 하고 바깥은 아이보리 바탕색으로 자연스럽게 이어 붙었습니다. 앱 안 헤더 로고도 새 그림(icon-pro-header.png)으로 교체했고, 캐시가 남지 않도록 아이콘·manifest 쿼리를 ?v=172, 공용 SW 캐시를 v173으로 올렸습니다. 앱 이름·주소·기능·JS·저장 데이터는 그대로입니다. -->
@@ -3498,6 +3499,45 @@
   .s3d-head p{ display:none; }
 }
 
+/* ===== v1.85 : 🎙️ 구장 팟캐스트 서머리 ===== */
+.pg-pod-switch{display:flex;gap:5px;margin:9px 0 10px;padding:4px;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:13px;}
+.pg-pod-tab{flex:1;min-height:40px;border:0;border-radius:10px;background:transparent;color:#475569;font-size:13.5px;font-weight:800;letter-spacing:-.3px;cursor:pointer;}
+.pg-pod-tab.on{background:linear-gradient(135deg,#176036,#0a2e18);color:#fffdf3;box-shadow:0 2px 9px rgba(15,71,37,.3);}
+.pg-pod{padding:2px 0 2px;}
+.pg-pod-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:2px 0 6px;}
+.pg-pod-t{font-size:15px;font-weight:900;color:#0a2e18;letter-spacing:-.4px;}
+.pg-pod-eng{font-size:11px;font-weight:800;color:#166534;background:#dcfce7;border:1px solid #86efac;border-radius:99px;padding:3px 9px;}
+.pg-pod-lead{margin:0 0 9px;font-size:12.5px;line-height:1.55;color:#475569;}
+.pg-pod-lead b{color:#0f4725;}
+.pg-pod-cast{display:grid;grid-template-columns:1fr 26px 1fr;gap:6px;align-items:center;margin:0 0 8px;}
+.pg-pod-face{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 5px;border-radius:13px;border:1.5px solid #e2e8f0;background:#f8fafc;text-align:center;}
+.pg-pod-face.m{border-color:#bfdbfe;background:linear-gradient(180deg,#eff6ff,#ffffff);}
+.pg-pod-face.f{border-color:#fbcfe8;background:linear-gradient(180deg,#fdf2f8,#ffffff);}
+.pg-pod-face .pg-pod-av{font-size:21px;line-height:1.1;}
+.pg-pod-face b{font-size:12.5px;font-weight:900;color:#0f172a;letter-spacing:-.3px;}
+.pg-pod-face em{font-size:10.5px;font-style:normal;color:#64748b;}
+.pg-pod-vs{text-align:center;font-size:17px;}
+.pg-pod-shuffle{width:100%;min-height:40px;margin:0 0 9px;border:1.5px solid #d4af37;border-radius:11px;background:linear-gradient(135deg,#fffbeb,#fef3c7);color:#7c2d12;font-size:13px;font-weight:900;letter-spacing:-.3px;cursor:pointer;}
+.pg-pod-ctrl{display:flex;align-items:center;gap:7px;margin:0 0 9px;}
+.pg-pod-play{flex:1;min-height:46px;border:0;border-radius:12px;background:linear-gradient(135deg,#176036,#0a2e18);color:#fffdf3;font-size:15px;font-weight:900;letter-spacing:-.3px;cursor:pointer;box-shadow:0 3px 10px rgba(15,71,37,.28);}
+.pg-pod-stop{min-height:46px;padding:0 13px;border:1.5px solid #cbd5e1;border-radius:12px;background:#fff;color:#334155;font-size:13px;font-weight:800;cursor:pointer;}
+.pg-pod-prog{margin-left:auto;font-size:12.5px;font-weight:900;color:#0f4725;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:99px;padding:4px 10px;white-space:nowrap;}
+.pg-pod-list{position:relative;max-height:330px;overflow-y:auto;padding:2px;border-radius:13px;background:#f8fafc;border:1px solid #e8eef5;}
+.pg-pod-turn{display:block;padding:9px 11px;border-radius:11px;margin:4px;background:#fff;border:1.5px solid transparent;}
+.pg-pod-turn.f{background:#fffafc;}
+.pg-pod-turn.m{background:#f7fbff;}
+.pg-pod-turn .pg-pod-who{display:inline-block;margin:0 0 4px;font-size:10.5px;font-weight:900;color:#475569;letter-spacing:-.3px;line-height:1.4;background:#eef2f7;border-radius:99px;padding:2px 8px;}
+.pg-pod-turn .pg-pod-who em{font-style:normal;font-weight:700;color:#94a3b8;}
+.pg-pod-turn p{margin:0;font-size:13.5px;line-height:1.6;color:#1e293b;letter-spacing:-.25px;word-break:keep-all;}
+.pg-pod-turn.on{border-color:#d4af37;background:linear-gradient(180deg,#fffdf3,#fffbeb);box-shadow:0 3px 12px rgba(180,131,9,.18);}
+.pg-pod-turn.on .pg-pod-who{color:#92400e;background:#fef3c7;}
+.pg-pod-turn.on p{color:#0a2e18;font-weight:700;}
+.pg-pod-turn.done{opacity:.72;}
+.pg-pod-note{margin:8px 0 0;font-size:11.5px;line-height:1.55;color:#64748b;}
+@media (max-height:520px) and (orientation:landscape){
+  .pg-pod-list{max-height:190px;}
+  .pg-pod-lead{display:none;}
+}
 </style>
 </head>
 <body>
@@ -3529,7 +3569,7 @@
   <div class="header-top">
     <img class="brand-logo" src="icons/icon-pro-header.png?v=182" alt="파크골프 AI 프로 — 골드 월계관 마스터스 메달리언" width="40" height="40" decoding="async">
     <div class="title" id="headerTitle">파크골프 경기위원장 조편성</div>
-    <span class="badge-ver">v1.84</span>
+    <span class="badge-ver">v1.85</span>
   </div>
   <div class="sub-status" id="headerStatus">참석 0명 · 선택 홀 0개 · 직전 이력 없음</div>
 </div>
@@ -4193,7 +4233,7 @@
         <span>⛳ 전국 파크골프 코스 공략</span>
         <span class="fact-ver" style="background:#fef3c7;color:#7c2d12;">v1.41</span>
       </div>
-      <p class="stg-lead">내가 갈 <b>한 구장</b>을 골라 <b>1번 홀부터 마지막 홀까지</b> 빠뜨리지 않고 들을 수 있습니다. <b>1호 양평누리 36홀</b>·<b>2호 포천 한여울 36홀</b>·<b>3호 의성 비안 36홀</b>·<b>4호 경산 하양 물빛 27홀</b>·<b>5호 예천 한천 36홀</b>·<b>6호 화천 산천어 36홀</b>·<b>7호 구미 동락 36홀</b>·<b>8호 양산 황산 36홀</b>·<b>9호 영천 웨스트우드 27홀</b>·<b>10호 성주 피닉스 36홀</b>·<b>11호 울진 왕피천 36홀</b>은 홀마다 사실 기반 야디지 도식·현장감 일러스트·컨디션 보정·실제 라운딩 영상까지 담았고(울진은 녹음 MP3 없이 AI·폰 성우가 낭독), 다른 구장도 홀마다 <b>티샷 조준·스윙 강도·세컨드·위험·공격/안전 루트·퍼트</b> 6칸 실전 공략을 담았고, 홀별 표가 공개되지 않은 4개 구장은 코스 단위로 적었습니다. 카드 안에서 <b>성우 6명 · 전체 듣기 · 홀 지정 · 복사 · 저장 · MP3</b>와, <b>낭독하는 홀의 야디지가 자동으로 따라오는 싱크 레이어</b>까지 됩니다.</p>
+      <p class="stg-lead">내가 갈 <b>한 구장</b>을 골라 <b>1번 홀부터 마지막 홀까지</b> 빠뜨리지 않고 들을 수 있습니다. <b>1호 양평누리 36홀</b>·<b>2호 포천 한여울 36홀</b>·<b>3호 의성 비안 36홀</b>·<b>4호 경산 하양 물빛 27홀</b>·<b>5호 예천 한천 36홀</b>·<b>6호 화천 산천어 36홀</b>·<b>7호 구미 동락 36홀</b>·<b>8호 양산 황산 36홀</b>·<b>9호 영천 웨스트우드 27홀</b>·<b>10호 성주 피닉스 36홀</b>·<b>11호 울진 왕피천 36홀</b>은 홀마다 사실 기반 야디지 도식·현장감 일러스트·컨디션 보정·실제 라운딩 영상까지 담았고(울진은 녹음 MP3 없이 AI·폰 성우가 낭독), 다른 구장도 홀마다 <b>티샷 조준·스윙 강도·세컨드·위험·공격/안전 루트·퍼트</b> 6칸 실전 공략을 담았고, 홀별 표가 공개되지 않은 4개 구장은 코스 단위로 적었습니다. 카드 안에서 <b>성우 6명 · 전체 듣기 · 홀 지정 · 복사 · 저장 · MP3</b>와, <b>낭독하는 홀의 야디지가 자동으로 따라오는 싱크 레이어</b>까지 됩니다. 구장 카드 맨 위 <b>[🎙️ 팟캐스트]</b> 탭을 누르면 랜덤 남·녀 성우 2명이 그 구장을 1분으로 요약해 줍니다.</p>
       <div class="stg-voice">
         <div class="stg-voice-t">🎙️ 성우 6명 — 누르면 그 목소리로 인사말이 바로 나옵니다</div>
         <div class="stg-voice-btns" id="stgVoiceBtns">
@@ -4234,7 +4274,7 @@
     <div class="card sch-head">
       <div class="card-title">
         <span>🎓 파크골프 AI 학교</span>
-        <span class="sch-ver">v1.84</span>
+        <span class="sch-ver">v1.85</span>
       </div>
       <p class="sch-lead">예습 → 실전 → 성적표 처방까지 한 줄로 이어집니다. 라운드 전 3분만 투자하세요.</p>
       <div class="sch-flow">
@@ -5030,7 +5070,7 @@
 </div>
 
 <!-- v1.83 : 🤖 실시간 AI 성우 엔진 (Supertone Supertonic 2 + ONNX Runtime Web) — 메인 스크립트보다 먼저 읽습니다 -->
-<script src="pg-tts.js?v=183"></script>
+<script src="pg-tts.js?v=185"></script>
 <script>
 const STORAGE_KEY = "parkgolf_draw_v1_state";
 const COURSES = ["A", "B", "C", "D"];
@@ -5286,6 +5326,7 @@ var __pgRestoringNav = false;
 
 function switchTab(name) {
   const __navBefore = pgNavBegin();
+  try { if (PG_POD.playing) pgPodStop(true); } catch (e) {}
   if (name === 'score' && (!state.scores || state.scores.length === 0)) { syncPlayersToScore(); }
   document.querySelectorAll(".tab-btn").forEach(b => {
     b.classList.toggle("active", b.getAttribute("data-tab") === name);
@@ -26687,6 +26728,7 @@ function ypnSetCond(kind, val, slug) {
       if (h0 && det0) det0.innerHTML = stgHoleDetailHtml(cur0, h0);
     }
     const sp0 = ypnSpecialOf(cur0);
+    try { pgPodConditionsChanged(slug); } catch (e) {}
     showToast(sp0 ? "특수 컨디션: " + sp0.n + " — " + sp0.note : "특수 컨디션을 해제했습니다.");
     return;
   }
@@ -26700,6 +26742,7 @@ function ypnSetCond(kind, val, slug) {
     const det = document.getElementById("stgHole-" + STG_CUR.slug);
     if (h && det) det.innerHTML = stgHoleDetailHtml(c, h);
   }
+  try { pgPodConditionsChanged(slug); } catch (e) {}
   showToast("컨디션 보정: " + ypnWindName(YPN.wind, cur) + " · " + YPN_GRASS[YPN.grass].n);
 }
 function ypnPaintCond() {
@@ -26733,6 +26776,7 @@ function ypnVideoSection(c) {
     '<p class="ypn-vnote">유튜브 oembed로 실존과 임베드 가능을 확인한 영상입니다. 영상에 홀별 타임스탬프가 없어 코스 단위로 연결하고, 없는 구간 표시는 만들지 않았습니다.</p></div>';
 }
 function ypnPlayVideo(id, title) {
+  try { if (PG_POD.playing) pgPodStop(true); } catch (e) {}
   ypnCloseVideo();
   const d = document.createElement("div");
   d.id = "ypnVideoModal"; d.className = "ypn-vmodal";
@@ -27280,6 +27324,7 @@ function stgTop3Html(c) {
 function strategyCardHtml(c) {
   const hc = c.holeCount || (c.holes || []).length;
   const ypn = ypnIs(c);
+  const podOn = PG_POD.view[c.slug] === "pod";
   const gt = (c.grades || []).map(function (g) {
     const bits = [];
     if (g.m) bits.push(g.m + "m");
@@ -27297,6 +27342,9 @@ function strategyCardHtml(c) {
       (c.pick ? '<span class="stg-pick">' + factEsc(c.pick) + '</span>' : '') + "</div>" +
       '<span class="stg-city">' + factEsc(c.city) + "</span></div>" +
       '<span class="stg-check">' + factEsc(c.verified || "확인") + "</span></div>" +
+    pgPodSwitchHtml(c) +
+    '<div class="pg-pod-panel" id="pgPodPanel-' + c.slug + '"' + (podOn ? "" : ' style="display:none;"') + '>' + (podOn ? pgPodHtml(c) : "") + "</div>" +
+    '<div class="pg-course-body" id="pgCourseBody-' + c.slug + '"' + (podOn ? ' style="display:none;"' : "") + '>' +
     ypnHero(c) +
     stgThumbStrip(c) +
     '<div class="stg-meta">' +
@@ -27319,6 +27367,7 @@ function strategyCardHtml(c) {
     (c.field && c.field.length ? '<div class="stg-sec"><div class="stg-sec-t">📍 현장 포인트</div><ul>' + li(c.field) + "</ul></div>" : "") +
     (c.cautions && c.cautions.length ? '<div class="stg-sec stg-warn" style="margin-top:9px;"><div class="stg-sec-t">⚠️ 주의</div><ul>' + li(c.cautions) + "</ul></div>" : "") +
     (c.safety && c.safety.length ? '<div class="stg-sec stg-safety" style="margin-top:9px;"><div class="stg-sec-t">🦺 안전·에티켓</div><ul>' + li(c.safety) + "</ul></div>" : "") +
+    "</div>" +
     '<div class="stg-src">근거 · ' + src + "<br>🗺️ <a href=\"" + mapUrl + "\" target=\"_blank\" rel=\"noopener noreferrer\">네이버 지도·길찾기</a> · 🎬 <a href=\"" + ytUrl + "\" target=\"_blank\" rel=\"noopener noreferrer\">유튜브에서 코스 영상 찾기</a></div>" +
     '<div class="stg-btns">' +
       '<button class="stg-btn stg-copy" onclick="copyStrategy(\'' + c.slug + '\')">📋 공략 복사</button>' +
@@ -27328,6 +27377,7 @@ function strategyCardHtml(c) {
     "</div></div>";
 }
 function renderStrategies() {
+  try { if (PG_POD.playing) pgPodStop(true); } catch (e) {}
   const box = document.getElementById("stgList");
   const cnt = document.getElementById("stgCount");
   if (!box) return;
@@ -27364,8 +27414,606 @@ function renderStrategies() {
       if (h && det) det.innerHTML = stgHoleDetailHtml(c, h);
     }
   }
+  try { pgPodStateAll(); } catch (e) {}
 }
 function strategyCardJsonSafe(c) { return strategyCardHtml(c); }
+
+/* ================= v1.85 : 🎙️ 구장 팟캐스트 서머리 =================
+   ① [⛳ 8 공략] 구장 카드 맨 위에 [📋 코스 전체] [🎙️ 팟캐스트] 보기 전환 탭을 붙였습니다.
+   ② 팟캐스트 탭을 열면 그 구장을 남·녀 성우 2명이 6~8턴 대화로 1분 안에 요약합니다.
+      대본은 그 구장의 실제 데이터(name·city·holeCount·parTotal·length·overview·verdict·
+      charm·safety·field·top3·terrain·cautions·holeNote)와 지금 고른 바람·잔디·특수
+      컨디션만 조합해 만듭니다 — 확인되지 않은 사실은 하나도 지어내지 않습니다.
+   ③ 성우는 pg-tts.js 의 남 3명(v1·v3·v4) · 여 3명(v2·v5·v8) 풀에서 무작위로 한 명씩 뽑고,
+      [🎲 성우 다시 섞기]로 언제든 새 조합으로 바꿉니다.
+   ④ AI 성우가 준비되어 있으면 Supertonic 실시간 합성으로 읽고, 지금 턴을 재생하는 동안
+      다음 턴을 미리 합성해(pre-synth) 턴 사이 공백을 줄입니다. 모델 준비 전이거나
+      [📱 폰 기본 성우]를 고른 경우에는 기기 내장 음성으로 남/여 톤을 갈라 즉시 읽습니다.
+   ⑤ 뒤로가기·탭 이동·목록 다시 그리기에서는 재생 중인 오디오/TTS를 즉시 멈춥니다.
+   ※ 추가 MP3 0개 — 저장소 용량을 늘리지 않습니다. */
+const PG_POD_MALE = ["v1", "v3", "v4"];
+const PG_POD_FEMALE = ["v2", "v5", "v8"];
+const PG_POD = {
+  view: {}, combo: {}, turns: {}, sig: {}, active: [],
+  slug: "", idx: 0, playing: false, paused: false, mode: "phone",
+  gen: 0, ctx: null, src: null, pcm: {}, jobs: {}, chain: null
+};
+
+function pgPodRand(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+function pgPodCombo(slug) {
+  if (!PG_POD.combo[slug]) {
+    PG_POD.combo[slug] = { m: pgPodRand(PG_POD_MALE), f: pgPodRand(PG_POD_FEMALE), first: Math.random() < 0.5 ? "m" : "f" };
+  }
+  return PG_POD.combo[slug];
+}
+function pgPodV(k) {
+  try { const v = strategyVoiceObj(k); if (v) return v; } catch (e) {}
+  return { k: "v1", n: "차분한 아나운서", g: "남", emo: "🎙️", rate: 0.95, pitch: 0.68 };
+}
+function pgPodClean(s) {
+  return String(s == null ? "" : s).replace(/[\u201C\u201D"]/g, "").replace(/\s+/g, " ").trim();
+}
+/* 대본 한 줄이 너무 길면 문장 → 쉼표 → 낱말 순서로 자른다. 숫자·단위는 건드리지 않는다. */
+function pgPodClip(s, max) {
+  s = pgPodClean(s);
+  if (!s) return "";
+  if (s.length <= max) return s;
+  const parts = s.split(/(?<=[.!?])\s+/);
+  let out = "";
+  for (let i = 0; i < parts.length; i++) {
+    const next = out ? out + " " + parts[i] : parts[i];
+    if (next.length > max) break;
+    out = next;
+  }
+  if (out.length >= Math.min(18, Math.floor(max * 0.45))) return out;
+  let cut = s.slice(0, max);
+  const c = Math.max(cut.lastIndexOf("다 "), cut.lastIndexOf(","), cut.lastIndexOf(" "));
+  if (c > max * 0.5) cut = cut.slice(0, c);
+  cut = cut.replace(/[\s,\u00B7]+$/, "");
+  const toks = cut.split(" ");
+  while (toks.length > 2 && /^[0-9.,~\u00B7]+$/.test(toks[toks.length - 1])) toks.pop();
+  cut = toks.join(" ").replace(/[,\u00B7]+$/, "");
+  return cut ? cut + "\u2026" : "";
+}
+/* 문장 단위로만 고른다 — 문장을 중간에서 끊지 않아 대본이 자연스럽다 */
+function pgPodPick(text, max) {
+  const src = pgPodClean(text);
+  if (!src) return "";
+  const sents = pgPodSentences(src);
+  let out = "";
+  for (let i = 0; i < sents.length; i++) {
+    const next = out ? out + " " + sents[i] : sents[i];
+    if (next.length > max) break;
+    out = next;
+  }
+  /* 한 문장이 조금 길면 문장을 살린다(중간에서 자르지 않는다) */
+  if (!out && sents.length) out = (sents[0].length <= max + 30) ? sents[0] : pgPodClip(sents[0], max);
+  return out;
+}
+function pgPodDot(x) {
+  x = pgPodClean(x);
+  if (!x) return "";
+  return /[.!?]$/.test(x) ? x : x + ".";
+}
+/* 운영시간·요금처럼 짧게 줄여 쓰는 사실 — 숫자의 쉼표(3,000원)는 건드리지 않는다 */
+function pgPodShortFact(text, max) {
+  let t = pgPodClean(String(text || "").replace(/\([^)]*\)/g, " ")).split(/\s*\u00B7\s*/)[0];
+  t = pgPodClean(t);
+  if (t.length > max) {
+    const seg = pgPodClean(t.split(/,\s*/)[0]);
+    t = (seg && seg.length >= 4) ? seg : pgPodClean(t.slice(0, max).replace(/[0-9,\s]+$/, ""));
+  }
+  return t;
+}
+function pgPodFirst(arr, n) {
+  const a = (arr || []).filter(function (x) { return x && String(x).trim(); });
+  return a.length ? a.slice(0, n || 1).join(" ") : "";
+}
+/* 낭독용 글자 바꿈 — 화면에는 원문 그대로, 소리로만 읽기 좋게 */
+function pgPodSpeakText(s) {
+  let t = pgPodClean(s);
+  t = t.replace(/(\d),(\d{3})/g, "$1$2");            /* 2,538 → 2538 (쉼표에서 끊기지 않게) */
+  t = t.replace(/(\d)\s*m(?![a-zA-Z])/g, "$1미터");
+  t = t.replace(/%/g, "퍼센트");
+  t = t.replace(/[()]/g, " ");
+  t = t.replace(/\u00B7/g, ",");
+  t = t.replace(/\u2192/g, " ");
+  t = t.replace(/([A-D])(\d{1,2})(?![\d])/g, "$1 $2");
+  t = t.replace(/\s+/g, " ").trim();
+  if (!/[.!?]$/.test(t)) t += ".";
+  return t;
+}
+function pgPodSig(c) {
+  let sp = "";
+  try { const s = ypnSpecialOf(c); sp = s ? s.k : ""; } catch (e) {}
+  let w = "", g = "";
+  try { w = YPN.wind; g = YPN.grass; } catch (e) {}
+  return [c.slug, w, g, sp].join("|");
+}
+function pgPodTurns(c) {
+  const sig = pgPodSig(c);
+  if (PG_POD.turns[c.slug] && PG_POD.sig[c.slug] === sig) return PG_POD.turns[c.slug];
+  const turns = pgPodBuildTurns(c);
+  PG_POD.turns[c.slug] = turns;
+  PG_POD.sig[c.slug] = sig;
+  return turns;
+}
+/* 6~8턴 대본 — 실제 구장 데이터만으로 조립한다 (없는 사실은 만들지 않는다) */
+function pgPodBuildTurns(c) {
+  const combo = pgPodCombo(c.slug);
+  const name = pgPodClean(c.name);
+  const hc = c.holeCount || (c.holes || []).length || 0;
+  let lenMain = pgPodClean(String(c.length || "").split("(")[0]);
+  if (!/(m|미터)\s*$/i.test(lenMain) && !/[0-9].*m/.test(lenMain)) lenMain = "";   /* "정규 90홀" 같은 표기는 길이가 아니다 */
+  const parTxt = c.parTotal ? "파" + c.parTotal : "";
+  const t3 = c.top3 || [];
+  const lines = [];
+  const push = function (text) { const t = pgPodClean(text); if (t) lines.push(t); };
+
+  /* ① 오프닝 — 구장 이름·코스 수·파·길이 */
+  push("안녕하세요, 구장 팟캐스트입니다. " + name + (hc ? " " + hc + "홀" : "") + (parTxt ? " " + parTxt : "") +
+    (lenMain ? ", " + lenMain : "") + " 요약을 시작합니다.");
+
+  /* ② 구장 소개·매력 — charm → 코스 총평 → 개요 순서로 있는 것만 */
+  const intro = pgPodFirst(c.charm, 1) || c.verdict || c.overview;
+  push((c.city ? pgPodPick(c.city, 20) + "에 있습니다. " : "") + pgPodPick(intro, 52));
+
+  /* ③ 오늘 컨디션·바람 팁 — 지금 고른 바람·잔디·특수 그대로 */
+  let cond = "";
+  try {
+    const w = YPN_WIND[YPN.wind], g = YPN_GRASS[YPN.grass];
+    const pct = Math.round(w.f * g.f * 100);
+    cond = "오늘은 " + ypnWindName(YPN.wind, c) + ", " + g.n + "입니다. 목표 거리는 " + pct + "%로 잡습니다.";
+    const sp = ypnSpecialOf(c);
+    if (sp) cond += " " + sp.n + "도 켜 두었습니다.";
+  } catch (e) {}
+  push(cond + " " + pgPodPick(pgPodFirst(c.terrain, 1) || pgPodFirst(c.attack, 1), 40));
+
+  /* ④ 승부처 1 */
+  if (t3[0]) push("첫 승부처는 " + pgPodClean(t3[0].h) + " 홀. " + pgPodPick(t3[0].why, 30) + " " + pgPodDot(pgPodPick(t3[0].plan, 50)));
+  else if (c.attack && c.attack.length) push("핵심 공략입니다. " + pgPodPick(c.attack[0], 66));
+
+  /* ⑤ 승부처 2 · 3 */
+  if (t3[1]) push("둘째는 " + pgPodClean(t3[1].h) + " 홀. " + pgPodPick(t3[1].why, 26) + " " + pgPodDot(pgPodPick(t3[1].plan, 36)) +
+    (t3[2] ? " 셋째는 " + pgPodClean(t3[2].h) + " 홀입니다." : ""));
+
+  /* ⑥ 현장 안내 — 짧은 현장 포인트가 있으면 그것, 길면 운영시간·요금으로 */
+  const f0 = pgPodFirst(c.field, 1);
+  const hShort = pgPodShortFact(c.hours, 26);
+  const feeShort = pgPodShortFact(c.fee, 26);
+  const field = (f0 && pgPodClean(f0).length <= 56) ? f0
+    : ((hShort ? "운영은 " + hShort : "") + (feeShort ? ", 이용료는 " + feeShort : "") + "입니다.");
+  push(pgPodPick(field, 50));
+
+  /* ⑦ 안전·에티켓 — 현장 안내와 같은 문장이면 다음 항목을 쓴다(같은 말 두 번 방지) */
+  let safe = pgPodFirst(c.safety, 1) || pgPodFirst(c.cautions, 1);
+  if (safe && field) {
+    const fs = pgPodSentences(pgPodClean(field))[0] || "";
+    const ss = pgPodSentences(pgPodClean(safe))[0] || "";
+    if (fs && ss && (fs === ss || pgPodClean(field).indexOf(ss) >= 0 || pgPodClean(safe).indexOf(fs) >= 0)) {
+      safe = pgPodFirst((c.safety || []).slice(1), 1) || pgPodFirst((c.cautions || []).slice(1), 1);
+    }
+  }
+  push(pgPodPick(safe, 46));
+
+  /* ⑧ 마무리 */
+  push(name + (hc ? " " + hc + "홀" : "") + " 요약이었습니다. 즐거운 라운딩 하세요.");
+
+  let who = combo.first === "f" ? "f" : "m";
+  return lines.map(function (text) {
+    const t = { who: who, key: who === "m" ? combo.m : combo.f, text: text };
+    who = who === "m" ? "f" : "m";
+    return t;
+  });
+}
+
+/* ---------------- 화면 ---------------- */
+function pgPodSwitchHtml(c) {
+  const on = PG_POD.view[c.slug] === "pod";
+  return '<div class="pg-pod-switch" id="pgPodSwitch-' + c.slug + '">' +
+    '<button class="pg-pod-tab' + (on ? "" : " on") + '" onclick="pgPodView(\'' + c.slug + '\',\'course\')">📋 코스 전체</button>' +
+    '<button class="pg-pod-tab' + (on ? " on" : "") + '" onclick="pgPodView(\'' + c.slug + '\',\'pod\')">🎙️ 팟캐스트</button>' +
+    "</div>";
+}
+function pgPodEngineLabel() {
+  if (PG_POD.playing && PG_POD.mode === "phone") return "📱 폰 음성";
+  try {
+    if (window.PG_TTS && PG_TTS.engine && PG_TTS.engine() === "ai") {
+      if (PG_TTS.ready()) return "🤖 AI 성우 · " + PG_TTS.presetName();
+      return "📱 폰 음성 (AI 준비 전)";
+    }
+  } catch (e) {}
+  return "📱 폰 음성";
+}
+function pgPodEngineNote() {
+  if (PG_POD.playing && PG_POD.mode === "phone") return "📱 지금은 폰 기본 성우로 읽습니다 — 목소리가 끊기지 않게 이어서 읽고, 남/여는 음높이와 속도로 구분합니다.";
+  try {
+    if (window.PG_TTS && PG_TTS.engine && PG_TTS.engine() === "ai") {
+      if (PG_TTS.ready()) return "🤖 Supertonic 실시간 성우 — 지금 턴을 읽는 동안 다음 턴을 미리 만들어 턴 사이 공백을 줄입니다. 모델은 기기에 보관되어 오프라인에서도 읽습니다.";
+      return "📱 AI 성우 모델(약 277MB)을 아직 받지 않아 폰 기본 성우로 바로 읽습니다. AI 성우를 쓰려면 [⛳ 8 공략] 위 [🤖 AI 성우 6명]을 눌러 한 번만 준비하세요.";
+    }
+  } catch (e) {}
+  return "📱 폰 기본 성우 — 기기 내장 음성이라 내려받기 없이 바로 나옵니다. 남/여는 음높이와 속도로 구분합니다.";
+}
+function pgPodHtml(c) {
+  const combo = pgPodCombo(c.slug);
+  const turns = pgPodTurns(c);
+  const m = pgPodV(combo.m), f = pgPodV(combo.f);
+  const rows = turns.map(function (t, i) {
+    const v = pgPodV(t.key);
+    return '<div class="pg-pod-turn ' + (t.who === "m" ? "m" : "f") + '" data-pgpod-turn="' + i + '">' +
+      '<span class="pg-pod-who">' + v.emo + " " + factEsc(v.n) + " <em>" + (t.who === "m" ? "남" : "여") + "</em></span>" +
+      "<p>" + factEsc(t.text) + "</p></div>";
+  }).join("");
+  return '<div class="pg-pod" id="pgPod-' + c.slug + '">' +
+    '<div class="pg-pod-hd"><span class="pg-pod-t">🎙️ 구장 팟캐스트 서머리</span>' +
+      '<span class="pg-pod-eng" id="pgPodEng-' + c.slug + '">' + pgPodEngineLabel() + "</span></div>" +
+    '<p class="pg-pod-lead">무작위로 뽑힌 <b>남·녀 성우 2명</b>이 이 구장의 실제 자료만으로 <b>' + turns.length + '턴</b>, 1분 남짓에 정리합니다. 지금 고른 바람·잔디 컨디션도 대본에 반영됩니다.</p>' +
+    '<div class="pg-pod-cast">' +
+      '<div class="pg-pod-face m"><span class="pg-pod-av">' + m.emo + "</span><b>" + factEsc(m.n) + "</b><em>남 · " + factEsc(String(m.d || "").split(" ")[0]) + "</em></div>" +
+      '<div class="pg-pod-vs">🎧</div>' +
+      '<div class="pg-pod-face f"><span class="pg-pod-av">' + f.emo + "</span><b>" + factEsc(f.n) + "</b><em>여 · " + factEsc(String(f.d || "").split(" ")[0]) + "</em></div>" +
+    "</div>" +
+    '<button class="pg-pod-shuffle" onclick="pgPodShuffle(\'' + c.slug + '\')">🎲 성우 다시 섞기</button>' +
+    '<div class="pg-pod-ctrl">' +
+      '<button class="pg-pod-play" id="pgPodPlay-' + c.slug + '" onclick="pgPodToggle(\'' + c.slug + '\')">▶ 재생</button>' +
+      '<button class="pg-pod-stop" onclick="pgPodStop(false)">⏹ 정지</button>' +
+      '<span class="pg-pod-prog" id="pgPodProg-' + c.slug + '">0 / ' + turns.length + "</span>" +
+    "</div>" +
+    '<div class="pg-pod-list" id="pgPodList-' + c.slug + '">' + rows + "</div>" +
+    '<p class="pg-pod-note" id="pgPodNote-' + c.slug + '">' + pgPodEngineNote() + "</p>" +
+    "</div>";
+}
+function pgPodView(slug, v) {
+  const __navBefore = pgNavBegin();
+  pgPodStop(true);
+  if (v === "pod") PG_POD.view[slug] = "pod"; else delete PG_POD.view[slug];
+  pgPodPaint(slug);
+  pgNavCommit(__navBefore);
+  if (v === "pod") pgPodScroll(slug);
+}
+/* 위에 붙박이로 있는 헤더·탭 높이만큼 빼고 굴려, 보기 전환 탭이 가려지지 않게 */
+function pgPodScroll(slug) {
+  const el = document.getElementById("pgPodSwitch-" + slug) || document.getElementById("pgPodPanel-" + slug);
+  if (!el) return;
+  const head = document.querySelector(".header"), tabs = document.querySelector(".tabs");
+  const off = (head ? head.offsetHeight : 76) + (tabs ? tabs.offsetHeight : 44) + 10;
+  const y = el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - off;
+  try { window.scrollTo({ top: Math.max(0, Math.round(y)), behavior: "smooth" }); } catch (e) { window.scrollTo(0, Math.max(0, y)); }
+}
+function pgPodPaint(slug) {
+  const c = strategyBySlug(slug);
+  if (!c) return;
+  const on = PG_POD.view[slug] === "pod";
+  const sw = document.getElementById("pgPodSwitch-" + slug);
+  if (sw) sw.outerHTML = pgPodSwitchHtml(c);
+  const body = document.getElementById("pgCourseBody-" + slug);
+  const panel = document.getElementById("pgPodPanel-" + slug);
+  if (body) body.style.display = on ? "none" : "";
+  if (panel) {
+    panel.style.display = on ? "" : "none";
+    panel.innerHTML = on ? pgPodHtml(c) : "";
+  }
+  if (on) pgPodState();
+}
+function pgPodShuffle(slug) {
+  const c = strategyBySlug(slug);
+  if (!c) return;
+  const old = pgPodCombo(slug);
+  pgPodStop(true);
+  let nm = pgPodRand(PG_POD_MALE), nf = pgPodRand(PG_POD_FEMALE), guard = 0;
+  while (nm === old.m && nf === old.f && guard++ < 8) { nm = pgPodRand(PG_POD_MALE); nf = pgPodRand(PG_POD_FEMALE); }
+  PG_POD.combo[slug] = { m: nm, f: nf, first: old.first === "m" ? "f" : "m" };
+  delete PG_POD.turns[slug];
+  delete PG_POD.sig[slug];
+  pgPodPaint(slug);
+  showToast("🎲 성우를 새로 섞었습니다 — " + pgPodV(nm).n + " · " + pgPodV(nf).n);
+}
+function pgPodState() {
+  const slug = PG_POD.slug;
+  if (!slug) return;
+  const turns = PG_POD.turns[slug] || [];
+  const play = document.getElementById("pgPodPlay-" + slug);
+  const prog = document.getElementById("pgPodProg-" + slug);
+  const eng = document.getElementById("pgPodEng-" + slug);
+  const note = document.getElementById("pgPodNote-" + slug);
+  const list = document.getElementById("pgPodList-" + slug);
+  if (play) {
+    if (PG_POD.playing && PG_POD.synthing && !PG_POD.paused) play.textContent = "⏳ 합성 중…";
+    else play.textContent = !PG_POD.playing && PG_POD.idx >= turns.length && turns.length ? "↻ 처음부터" : (PG_POD.playing && !PG_POD.paused ? "⏸ 일시정지" : "▶ 재생");
+  }
+  if (prog) prog.textContent = (turns.length ? Math.min(PG_POD.idx + (PG_POD.playing ? 1 : 0), turns.length) : 0) + " / " + turns.length;
+  if (eng) eng.textContent = pgPodEngineLabel();
+  if (note) note.textContent = pgPodEngineNote();
+  if (list) {
+    const rows = list.querySelectorAll(".pg-pod-turn");
+    for (let i = 0; i < rows.length; i++) {
+      const on = PG_POD.playing && i === PG_POD.idx;
+      rows[i].classList.toggle("on", on);
+      rows[i].classList.toggle("done", PG_POD.playing && i < PG_POD.idx);
+      if (on) {
+        try { list.scrollTop = Math.max(0, rows[i].offsetTop - 6); } catch (e) {}
+      }
+    }
+  }
+}
+function pgPodStateAll() {
+  Object.keys(PG_POD.view).forEach(function (slug) {
+    if (PG_POD.view[slug] !== "pod") return;
+    const eng = document.getElementById("pgPodEng-" + slug);
+    if (eng) eng.textContent = pgPodEngineLabel();
+  });
+  if (PG_POD.playing) pgPodState();
+}
+
+/* ---------------- 재생 ---------------- */
+function pgPodEngineMode() {
+  try {
+    if (window.PG_TTS && PG_TTS.engine && PG_TTS.engine() === "ai" && PG_TTS.ready()) return "ai";
+  } catch (e) {}
+  return "phone";
+}
+function pgPodCtx() {
+  if (PG_POD.ctx) return PG_POD.ctx;
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    PG_POD.ctx = new AC();
+  } catch (e) { return null; }
+  return PG_POD.ctx;
+}
+function pgPodB64ToFloat(b64) {
+  const bin = atob(b64);
+  const n = bin.length >> 1;
+  const out = new Float32Array(n);
+  for (let i = 0; i < n; i++) {
+    let v = (bin.charCodeAt(i * 2 + 1) << 8) | bin.charCodeAt(i * 2);
+    if (v >= 0x8000) v -= 0x10000;
+    out[i] = v / 32768;
+  }
+  return out;
+}
+function pgPodSentences(text) {
+  const src = pgPodClean(text);
+  if (!src) return [];
+  const out = [];
+  src.split(/(?<=[.!?])\s+/).forEach(function (p) {
+    p = pgPodClean(p);
+    if (!p) return;
+    if (p.length <= 70) { out.push(p); return; }
+    let buf = "";
+    p.split(/(?<=[,])\s*/).forEach(function (q) {
+      if ((buf + q).length > 60 && buf) { out.push(buf.trim()); buf = q; }
+      else buf += q;
+    });
+    if (buf.trim()) out.push(buf.trim());
+  });
+  return out;
+}
+/* 턴 하나를 문장별로 합성해 한 덩어리 PCM 으로 만든다 (재생하지는 않는다) */
+function pgPodSynthTurn(turn) {
+  if (!window.PG_TTS || !PG_TTS.synthBase64) return Promise.resolve(null);
+  const sents = pgPodSentences(pgPodSpeakText(turn.text));
+  if (!sents.length) return Promise.resolve(null);
+  let all = null, rate = 24000;
+  let chain = Promise.resolve();
+  sents.forEach(function (s) {
+    chain = chain.then(function () {
+      return PG_TTS.synthBase64(s, turn.key).then(function (r) {
+        if (!r || !r.b64) return;
+        rate = r.rate || rate;
+        const f = pgPodB64ToFloat(r.b64);
+        if (!all) { all = f; return; }
+        const gap = new Float32Array(Math.round(rate * 0.14));
+        const merged = new Float32Array(all.length + gap.length + f.length);
+        merged.set(all, 0);
+        merged.set(gap, all.length);
+        merged.set(f, all.length + gap.length);
+        all = merged;
+      });
+    });
+  });
+  return chain.then(function () { return all ? { pcm: all, rate: rate } : null; });
+}
+function pgPodTurnPcm(gen, i, turn) {
+  const k = turn.key + "#" + i;
+  if (PG_POD.pcm[k]) return Promise.resolve(PG_POD.pcm[k]);
+  if (PG_POD.jobs[k]) return PG_POD.jobs[k];
+  const job = (PG_POD.chain || Promise.resolve()).then(function () {
+    if (PG_POD.pcm[k]) return PG_POD.pcm[k];
+    if (gen !== PG_POD.gen) return null;
+    return pgPodSynthTurn(turn).then(function (pcm) {
+      if (pcm) PG_POD.pcm[k] = pcm;
+      return pcm;
+    });
+  });
+  PG_POD.chain = job.then(function () {}, function () {});
+  PG_POD.jobs[k] = job;
+  return job;
+}
+function pgPodPrefetch(gen, i) {
+  const turns = PG_POD.active || [];
+  if (gen !== PG_POD.gen || PG_POD.mode !== "ai" || i >= turns.length) return;
+  try { pgPodTurnPcm(gen, i, turns[i]).catch(function () {}); } catch (e) {}
+}
+function pgPodPlayPcm(obj, gen) {
+  return new Promise(function (resolve) {
+    const ctx = pgPodCtx();
+    if (!ctx || !obj || !obj.pcm || !obj.pcm.length) { resolve(false); return; }
+    const go = function () {
+      if (gen !== PG_POD.gen) { resolve(false); return; }
+      let src;
+      try {
+        const buf = ctx.createBuffer(1, obj.pcm.length, obj.rate);
+        if (buf.copyToChannel) buf.copyToChannel(obj.pcm, 0); else buf.getChannelData(0).set(obj.pcm);
+        src = ctx.createBufferSource();
+        src.buffer = buf;
+        src.connect(ctx.destination);
+      } catch (e) { resolve(false); return; }
+      PG_POD.src = src;
+      src.onended = function () { if (PG_POD.src === src) PG_POD.src = null; resolve(true); };
+      try { src.start(0); } catch (e) { resolve(false); }
+    };
+    if (ctx.state === "suspended" && !PG_POD.paused) ctx.resume().then(go, go);
+    else go();
+  });
+}
+function pgPodPickDeviceVoice(who) {
+  const ko = aiCaddyKoVoices();
+  if (!ko.length) return null;
+  const pick = function (re) {
+    for (let i = 0; i < ko.length; i++) {
+      const nm = (ko[i].name || "") + " " + (ko[i].voiceURI || "");
+      if (re.test(nm)) return ko[i];
+    }
+    return null;
+  };
+  if (who === "m") return pick(AI_MALE_VOICE_RE) || ko[0];
+  return pick(AI_FEMALE_VOICE_RE) || (ko.length > 1 ? ko[1] : ko[0]);
+}
+/* 📱 폰 기본 성우 — 남/여를 음높이·속도로 갈라 한 턴씩 읽는다 */
+function pgPodSayPhone(gen, i, turn) {
+  return new Promise(function (resolve) {
+    if (!aiCaddyTtsSupported()) { resolve(false); return; }
+    if (gen !== PG_POD.gen) { resolve(false); return; }
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+    setTimeout(function () {
+      if (gen !== PG_POD.gen) { resolve(false); return; }
+      let done = false;
+      const fin = function () { if (done) return; done = true; clearTimeout(wd); resolve(true); };
+      const u = new SpeechSynthesisUtterance(pgPodSpeakText(turn.text));
+      u.lang = "ko-KR";
+      const prof = pgPodV(turn.key);
+      u.rate = prof.rate || 1;
+      u.pitch = prof.pitch || 1;
+      u.volume = 1;
+      const v = pgPodPickDeviceVoice(turn.who);
+      if (v) u.voice = v;
+      u.onend = fin;
+      u.onerror = fin;
+      const wd = setTimeout(fin, Math.max(14000, pgPodClean(turn.text).length * 400));
+      try {
+        window.speechSynthesis.speak(u);
+      } catch (e) { fin(); }
+    }, 40);
+  });
+}
+function pgPodSay(gen, i, turn) {
+  if (PG_POD.mode === "ai") {
+    PG_POD.synthing = true;
+    pgPodState();
+    return pgPodTurnPcm(gen, i, turn).then(function (pcm) {
+      PG_POD.synthing = false;
+      if (gen !== PG_POD.gen) return false;
+      if (!pcm) { PG_POD.mode = "phone"; pgPodState(); return pgPodSayPhone(gen, i, turn); }
+      pgPodPrefetch(gen, i + 1);
+      return pgPodPlayPcm(pcm, gen);
+    }).catch(function () {
+      PG_POD.synthing = false;
+      if (gen !== PG_POD.gen) return false;
+      PG_POD.mode = "phone";
+      pgPodState();
+      return pgPodSayPhone(gen, i, turn);
+    });
+  }
+  return pgPodSayPhone(gen, i, turn);
+}
+function pgPodRun(gen, i, turns) {
+  if (gen !== PG_POD.gen) return;
+  if (i >= turns.length) {
+    PG_POD.playing = false;
+    PG_POD.paused = false;
+    PG_POD.idx = turns.length;
+    pgPodState();
+    return;
+  }
+  PG_POD.idx = i;
+  pgPodState();
+  pgPodSay(gen, i, turns[i]).then(function () {
+    if (gen !== PG_POD.gen) return;
+    pgPodRun(gen, i + 1, turns);
+  });
+}
+function pgPodStart(slug, from) {
+  const c = strategyBySlug(slug);
+  if (!c) return;
+  const turns = pgPodTurns(c);
+  if (!turns.length) { showToast("이 구장은 요약할 자료가 아직 없습니다."); return; }
+  pgPodStop(true);
+  PG_POD.slug = slug;
+  PG_POD.active = turns;
+  const gen = ++PG_POD.gen;
+  PG_POD.playing = true;
+  PG_POD.paused = false;
+  PG_POD.idx = Math.max(0, Math.min(from || 0, turns.length - 1));
+  PG_POD.mode = pgPodEngineMode();
+  PG_POD.pcm = {};
+  PG_POD.jobs = {};
+  PG_POD.chain = Promise.resolve();
+  if (PG_POD.mode === "phone" && !aiCaddyTtsSupported()) {
+    PG_POD.playing = false;
+    pgPodState();
+    showToast("이 브라우저는 음성 읽기를 지원하지 않습니다 — 아래 대본을 그대로 읽어 주세요.");
+    return;
+  }
+  pgPodState();
+  pgPodRun(gen, PG_POD.idx, turns);
+}
+function pgPodToggle(slug) {
+  if (PG_POD.playing && PG_POD.slug === slug) {
+    if (PG_POD.paused) pgPodResume(); else pgPodPause();
+    return;
+  }
+  const turns = PG_POD.turns[slug] || [];
+  const from = (PG_POD.slug === slug && PG_POD.idx >= turns.length) ? 0 : (PG_POD.slug === slug ? PG_POD.idx : 0);
+  pgPodStart(slug, from);
+}
+function pgPodPause() {
+  if (!PG_POD.playing) return;
+  PG_POD.paused = true;
+  if (PG_POD.mode === "phone") { try { window.speechSynthesis.pause(); } catch (e) {} }
+  else if (PG_POD.ctx) { try { PG_POD.ctx.suspend(); } catch (e) {} }
+  pgPodState();
+}
+function pgPodResume() {
+  if (!PG_POD.playing) return;
+  PG_POD.paused = false;
+  if (PG_POD.mode === "phone") {
+    try { window.speechSynthesis.resume(); } catch (e) {}
+    const gen = PG_POD.gen, at = PG_POD.idx;
+    setTimeout(function () {
+      if (gen !== PG_POD.gen || PG_POD.paused || !PG_POD.playing) return;
+      let alive = false;
+      try { alive = !!(window.speechSynthesis.speaking || window.speechSynthesis.pending); } catch (e) {}
+      if (!alive) pgPodStart(PG_POD.slug, at);      /* 폰 음성이 이어지지 않으면 그 턴부터 다시 */
+    }, 700);
+  } else if (PG_POD.ctx) { try { PG_POD.ctx.resume(); } catch (e) {} }
+  pgPodState();
+}
+function pgPodStop(quiet) {
+  PG_POD.gen++;
+  PG_POD.synthing = false;
+  PG_POD.playing = false;
+  PG_POD.paused = false;
+  PG_POD.idx = 0;
+  try { if (PG_POD.src) { PG_POD.src.onended = null; PG_POD.src.stop(0); } } catch (e) {}
+  PG_POD.src = null;
+  try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+  try { if (PG_POD.ctx && PG_POD.ctx.state === "running") PG_POD.ctx.suspend(); } catch (e) {}
+  pgPodState();
+  if (!quiet) showToast("팟캐스트를 멈췄습니다.");
+}
+function pgPodIsPlaying() { return !!(PG_POD && PG_POD.playing); }
+/* 컨디션(바람·잔디·특수)을 바꾸면 대본을 새로 만든다 — 대본에 지금 조건이 들어가므로 */
+function pgPodConditionsChanged(slug) {
+  if (!slug) return;
+  delete PG_POD.turns[slug];
+  delete PG_POD.sig[slug];
+  if (PG_POD.view[slug] !== "pod") return;
+  pgPodStop(true);
+  pgPodPaint(slug);
+}
+
 
 /* AI 캐디가 코스 공략을 답할 때 저장 버튼까지 붙이도록 카드에 slug를 실어 준다 */
 function aiStrategyKeys(c) {
@@ -30467,14 +31115,17 @@ function pgNavSnap() {
   try { shot = (typeof STG_SHOT === "string") ? STG_SHOT : ""; } catch (e) {}
   let schl = "";
   try { schl = (typeof schLevel === "string") ? schLevel : ""; } catch (e) {}
-  return { tab: pgActiveTabName(), slug: cur.slug, ckey: cur.ckey, h: cur.h, open: open, s3d: s3, shot: shot, schl: schl };
+  let pod = {};
+  try { Object.keys(PG_POD.view).forEach(function (k) { pod[k] = PG_POD.view[k]; }); } catch (e) {}
+  return { tab: pgActiveTabName(), slug: cur.slug, ckey: cur.ckey, h: cur.h, open: open, s3d: s3, shot: shot, schl: schl, pod: pod };
 }
 
 function pgNavKey(s) {
   if (!s) return "";
   const o = s.open || {};
   const ok = Object.keys(o).sort().map(function (k) { return k + "=" + o[k]; }).join("|");
-  return [s.tab, s.slug, s.ckey, s.h, s.s3d, s.shot || "", s.schl || "", ok].join("~");
+  const pd = Object.keys(s.pod || {}).sort().map(function (k) { return k + "=" + s.pod[k]; }).join("|");
+  return [s.tab, s.slug, s.ckey, s.h, s.s3d, s.shot || "", s.schl || "", ok, pd].join("~");
 }
 
 /* 화면을 바꾸기 직전에 불러 상태를 잡아 두고, 바뀐 뒤 pgNavCommit 으로 확정한다 */
@@ -30501,8 +31152,14 @@ function pgNavCommit(before) {
 
 function pgNavRestore(s) {
   if (!s) return;
+  try { if (PG_POD.playing) pgPodStop(true); } catch (e) {}
   __pgRestoringNav = true;
   try {
+    /* v1.85 : 구장별 [코스 전체 ↔ 팟캐스트] 보기 상태도 함께 되살린다 */
+    try {
+      Object.keys(PG_POD.view).forEach(function (k) { delete PG_POD.view[k]; });
+      Object.keys(s.pod || {}).forEach(function (k) { PG_POD.view[k] = s.pod[k]; });
+    } catch (e) {}
     /* ① 8 공략의 열어 둔 구장·코스·샷 단계와 9 학교 수준을 먼저 되살린다(탭을 그릴 때 이 값을 읽는다) */
     try {
       Object.keys(STG_OPEN).forEach(function (k) { delete STG_OPEN[k]; });
@@ -30542,6 +31199,8 @@ function pushBackGuardState() { return pgNavArm(true); }
 
 function handleBackPressed() {
   try { if (allowAppExit) return; } catch (e) {}
+  /* v1.85 : 팟캐스트를 듣던 중 뒤로가기면 소리를 먼저 끊고 화면 히스토리를 되돌린다 */
+  try { if (PG_POD.playing) pgPodStop(true); } catch (e) {}
   const exitModal = document.getElementById("exitConfirmModal");
   /* v1.82 : 뒤로가기로 확인창을 닫을 때는 pushState 를 하지 않는다(창을 그냥 닫기만) */
   if (exitModal && exitModal.classList.contains("open")) { exitModal.classList.remove("open"); return; }
