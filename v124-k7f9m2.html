@@ -26512,10 +26512,19 @@ const AI_SIT_CHIPS = ["페어웨이", "러프", "벙커", "오르막", "내리�
    - 만든 홀은 파·거리를 null 로 두어 '파·거리 미확인 · 티 표지판 확인'으로만 표시한다(추측 숫자 금지). */
 function aiSitFallbackKeys(c) {
   const out = [];
+  const add = function (k) { if (out.indexOf(k) < 0) out.push(k); };
   ((c && c.grades) || []).forEach(function (g) {
-    const m = String(g.n || "").match(/[A-F]/g);
-    if (m) m.forEach(function (k) { if (out.indexOf(k) < 0) out.push(k); });
+    const nm = String(g.n || "");
+    const rg = nm.match(/([A-F])\s*[~∼〜\-]\s*([A-F])/);
+    if (rg) {   /* 'A~D코스' 같은 범위 표기는 A·B·C·D 로 펼친다 */
+      const a = rg[1].charCodeAt(0), b = rg[2].charCodeAt(0);
+      for (let i = a; i <= b && i < a + 6; i++) add(String.fromCharCode(i));
+      return;
+    }
+    const m = nm.match(/[A-F]/g);
+    if (m) m.forEach(add);
   });
+  out.sort();
   return out.length ? out.slice(0, 6) : ["A", "B"];
 }
 function aiSitHoleLabel(c, k) {
