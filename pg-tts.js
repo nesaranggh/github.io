@@ -569,6 +569,8 @@
     var key = pickVoiceKey(opts.voiceKey);
     if (key !== S.voiceKey) { S.voiceKey = key; try { localStorage.setItem(STYLE_KEY, key); } catch (e) {} }
 
+    /* 새로 읽기 전에 지금 나오던 소리를 즉시 끊는다(성우를 바꾸거나 다른 버튼을 눌렀을 때 겹치지 않게) */
+    try { if (currentSource) { currentSource.onended = null; currentSource.stop(0); currentSource = null; } } catch (e0) {}
     var myGen = ++gen;
     S.lastText = t;
     if (opts.onstart) { try { opts.onstart(); } catch (e) {} }
