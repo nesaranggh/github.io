@@ -531,10 +531,10 @@
   }
 
   /* ------------------------------------------------ 공개 동작 */
-  function speakFlow(text, myGen) {
+  function speakFlow(text, myGen, styleIn) {
     var sentences = splitSentences(text);
     if (!sentences.length) { S.speaking = false; return Promise.resolve(); }
-    var style = styleCache[addr(S.voiceKey).preset];
+    var style = styleIn || styleCache[addr(S.voiceKey).preset];
     var rate = cfgs.ae.sample_rate;
     S.speaking = true;
     var next = null;
@@ -576,7 +576,10 @@
     if (opts.onstart) { try { opts.onstart(); } catch (e) {} }
 
     if (S.state === "ready") {
-      speakFlow(t, myGen).then(function () { if (opts.onend) { try { opts.onend(); } catch (e2) {} } });
+      /* 성우를 막 바꾼 직후일 수 있으니 그 프리셋 스타일을 확인한 뒤 읽는다 */
+      ensureStyle(S.voiceKey).then(function (st) {
+        return speakFlow(t, myGen, st);
+      }).then(function () { if (opts.onend) { try { opts.onend(); } catch (e2) {} } });
       return true;
     }
     if (S.state === "unsupported") return false;
@@ -592,7 +595,7 @@
         if (ok) {
           ensureStyle(S.voiceKey).then(function (st) {
             styleCache[addr(S.voiceKey).preset] = st;
-            speakFlow(t, myGen).then(function () { if (opts.onend) { try { opts.onend(); } catch (e3) {} } });
+            speakFlow(t, myGen, st).then(function () { if (opts.onend) { try { opts.onend(); } catch (e3) {} } });
           });
         } else if (opts.onfallback) {
           try { opts.onfallback(S.error); } catch (e4) {}
@@ -604,7 +607,7 @@
         if (ok) {
           ensureStyle(S.voiceKey).then(function (st) {
             styleCache[addr(S.voiceKey).preset] = st;
-            speakFlow(t, myGen).then(function () { if (opts.onend) { try { opts.onend(); } catch (e5) {} } });
+            speakFlow(t, myGen, st).then(function () { if (opts.onend) { try { opts.onend(); } catch (e5) {} } });
           });
         } else if (opts.onfallback) {
           try { opts.onfallback(S.error); } catch (e6) {}
