@@ -14,7 +14,7 @@ var PG_CACHE = "parkgolf-pro-2026-12-10-v184";
    성우 탭에서 [🤖 AI 성우 6명(실시간 합성)] / [📱 폰 기본 성우(기기 내장·즉시)] 를 고르고, 고른 쪽이 모든 [🔊] 라벨에 보입니다.
    모델(약 262MB)은 저장소가 아니라 허깅페이스 CDN 에서 처음 한 번만 받아 CacheStorage(pg-supertonic-2-v1) 에 보관하며,
    이 서비스워커의 외부 출처 캐시에는 넣지 않습니다(용량·쿼터 분리). pg-tts.js 는 같은 출처 GET 이라 자동 캐시됩니다. */
-var PG_PRECACHE = ["./icons/icon-pro-192.png", "./icons/icon-pro-header.png", "./icons/icon-draw-header.png", "./icons/icon-booking-header.png", "./notices/gathering_illust.webp"];
+var PG_PRECACHE = ["./icons/icon-pro-192.png", "./icons/icon-pro-header.png", "./icons/icon-draw-header.png", "./icons/icon-booking-header.png", "./notices/gathering_illust.webp", "./pg-tts.js?v=183"];
 
 self.addEventListener("install", function (event) {
   self.skipWaiting();
