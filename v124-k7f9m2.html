@@ -27950,6 +27950,8 @@ function pgPodStart(slug, from) {
   PG_POD.pcm = {};
   PG_POD.jobs = {};
   PG_POD.chain = Promise.resolve();
+  /* 사용자 터치 안에서 오디오 문을 열어 둔다 — 첫 합성이 늦게 끝나도 소리가 나게 */
+  try { const c0 = pgPodCtx(); if (c0 && c0.state === "suspended") c0.resume(); } catch (e) {}
   if (PG_POD.mode === "phone" && !aiCaddyTtsSupported()) {
     PG_POD.playing = false;
     pgPodState();
