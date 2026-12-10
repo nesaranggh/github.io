@@ -37167,7 +37167,7 @@ function s3dMakeGrassTexture(TH) {
 
 function s3dBuildEngine(TH, canvas) {
   var renderer = new TH.WebGLRenderer({ canvas: canvas, antialias: true, alpha: false, powerPreference: "high-performance", preserveDrawingBuffer: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = TH.PCFSoftShadowMap;
   if ("outputColorSpace" in renderer) renderer.outputColorSpace = TH.SRGBColorSpace;
@@ -37849,8 +37849,13 @@ function s3dLoop(ts) {
     s3d.t += dt * s3d.spd / 3.6;
     if (s3d.t > 1) { s3d.t = 0; }
   }
-  if (s3d.tab === "lesson" || s3d.ready) s3dTickPose();
-  if (s3d.mir.open) s3dMirrorPaint();
+  /* 무대는 최대 30fps 로만 그린다(폰 발열·배터리·녹화 중 버벅임 방지) */
+  if (!s3d.renderAt) s3d.renderAt = 0;
+  if (ts - s3d.renderAt >= 32) {
+    s3d.renderAt = ts;
+    if (s3d.tab === "lesson" || s3d.ready) s3dTickPose();
+    if (s3d.mir.open) s3dMirrorPaint();
+  }
   s3dBigRenderIfVisible();
   s3dCamOverlayTick();
 }
