@@ -37592,7 +37592,7 @@ function s3dFrameCamera() {
   if (!eng) return;
   var cam = eng.camera;
   var dual = s3d.mode !== "ghost";
-  var halfW = dual ? 1.95 : 1.05;
+  var halfW = dual ? 2.05 : 1.05;
   var halfH = 1.32;
   var vf = cam.fov * Math.PI / 360;
   var hf = Math.atan(Math.tan(vf) * Math.max(cam.aspect, 0.4));
@@ -37734,10 +37734,10 @@ function s3dTickPose() {
   var je = s3dPose(t, s3d.scn, true);
   var dual = s3d.mode !== "ghost";
   var alongZ = (s3d.view === "dtl" || s3d.view === "side");
-  eng.err.offsetX = dual && !alongZ ? -0.95 : 0;
-  eng.model.offsetX = dual && !alongZ ? 0.95 : 0;
-  eng.err.offsetZ = dual && alongZ ? 0.95 : 0;
-  eng.model.offsetZ = dual && alongZ ? -0.95 : 0;
+  eng.err.offsetX = dual && !alongZ ? -0.86 : 0;
+  eng.model.offsetX = dual && !alongZ ? 0.86 : 0;
+  eng.err.offsetZ = dual && alongZ ? 0.86 : 0;
+  eng.model.offsetZ = dual && alongZ ? -0.86 : 0;
   /* 고스트 모드에서는 오류 아바타를 반투명으로 */
   s3dSetOpacity(eng.err, dual ? 1 : 0.45);
   s3dSetOpacity(eng.model, 1);
