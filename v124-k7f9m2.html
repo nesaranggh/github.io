@@ -27596,8 +27596,10 @@ function pgPodBuildTurns(c) {
   }
   push(pgPodPick(safe, 46));
 
-  /* ⑧ 마무리 */
-  push(name + (hc ? " " + hc + "홀" : "") + " 요약이었습니다. 즐거운 라운딩 하세요.");
+  /* ⑧ 마무리 — 확인 범위(holeNote)가 짧으면 그대로 한 줄 덧붙인다(지어내지 않기) */
+  const hn = pgPodClean(c.holeNote || "");
+  const caveat = (hn && hn.length <= 60) ? pgPodDot(pgPodPick(hn, 58)) : "";
+  push(name + (hc ? " " + hc + "홀" : "") + " 요약이었습니다. " + (caveat ? caveat + " " : "") + "즐거운 라운딩 하세요.");
 
   let who = combo.first === "f" ? "f" : "m";
   return lines.map(function (text) {
