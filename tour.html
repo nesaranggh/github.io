@@ -8,6 +8,10 @@
 <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-booking-180.png?v=191">
 <link rel="manifest" href="manifest-tour.json?v=191">
 <title>전국 파크골프 투어 · 기차·버스타고 · 내차타고 · 배낭매고 (전자책 초안)</title>
+<!-- v1.94 : 🍽🏞 명품 4곳(영등포 양평누리·포천 한여울·화천 산천어·경산 하양 물빛)의 주변 맛집·명소를
+     구장당 맛집 14~15곳·명소 10~13곳으로 넓혔습니다(카카오맵 장소 정보 2026-12-11 확인, 거리·차량 시간은 도로 경로로 계산).
+     📍 지도에서 보기·🗺️ 길찾기는 구장명에서 괄호··~ 를 걷어낸 이름과 좌표로 카카오맵 장소/길찾기 링크를 열고,
+     맛집·명소 지도 링크는 place.map.kakao.com 장소 ID(https)로 통일했습니다. v1.94 / sw v195 -->
 <!-- v1.93 : ⭐ 맛집·명소 카드를 누르면 상세 시트 — 별표(★★★) 선호 등급·분류·영업시간·대표 메뉴·주차·팁·주소 복사·전화·카카오맵·길찾기.
      카드는 별표 내림차순 → 거리 오름차순으로 정렬하고, 6곳 이상이면 상위 5곳 + [전체 N곳 더보기]로 접어 둡니다(구장당 10~20곳 확장 대비).
      상세 시트를 열면 사용자 터치 안에서 history 1칸을 쌓고, 닫기 버튼·바깥 터치·안드로이드 뒤로가기가 모두 history.go(-1) 같은 길로 구장 상세 화면에 정확히 돌아옵니다.
@@ -488,7 +492,7 @@
       명품 11선은 구장별 상세 자료로 코스·운영·가는 길을 보강했습니다.
       연락처와 주소는 원천에 있는 값만 실었고, 없는 곳은 비워 두었습니다.
       방문 전에는 꼭 구장·지자체 공지로 운영 시간과 예약 가능 여부를 확인하세요.
-      <br><b>2026-12-11 · 전자책 초안 v1.93</b>
+      <br><b>2026-12-11 · 전자책 초안 v1.94</b>
     </div>
   </main>
 
@@ -917,7 +921,7 @@
     var addrExtra = p.address ? '<br><button class="pmini" data-copy2="' + esc(p.address) + '">📋 주소 복사</button>' : "";
     rows += row("주소", addrVal, addrExtra);
     var distVal = esc(dist.length ? dist.join(" · ") : "구장 인근");
-    rows += row("거리", distVal, '<br><span style="font-size:10.5px;color:#9a8f78;font-weight:800">' + fmtDay(c.checkedAt) + " 기준 길찾기 값</span>");
+    rows += row("거리", distVal, '<br><span style="font-size:10.5px;color:#9a8f78;font-weight:800">' + fmtDay(c.checkedAt) + " 도로 경로 기준</span>");
     var hoursVal = p.hours ? esc(p.hours) : '<span class="warn2">확인된 시간이 없습니다 — 방문 전 확인 권장</span>';
     rows += row(food ? "영업시간" : "운영시간", hoursVal);
     if (p.signature) rows += row(food ? "대표 메뉴" : "볼거리", esc(p.signature));
@@ -926,11 +930,11 @@
 
     var btns = "";
     if (tel) btns += '<a class="pact" href="tel:' + esc(tel) + '">📞 전화 걸기</a>';
-    var mapHref = p.mapUrl || ("https://map.kakao.com/?q=" + encodeURIComponent(p.name + " " + (p.address || "")));
+    var mapHref = p.mapUrl || ("https://map.kakao.com/?q=" + encodeURIComponent(placeLabel(p) + " " + (p.address || "")));
     btns += '<a class="pact" href="' + esc(mapHref) + '" target="_blank" rel="noopener">📍 카카오맵 보기</a>';
     var dirHref = (p.lat && p.lon)
-      ? ("https://map.kakao.com/link/to/" + encodeURIComponent(p.name) + "," + p.lat + "," + p.lon)
-      : ("https://map.kakao.com/?q=" + encodeURIComponent(p.name + " " + (p.address || "")));
+      ? ("https://map.kakao.com/link/to/" + encodeURIComponent(placeLabel(p)) + "," + p.lat + "," + p.lon)
+      : ("https://map.kakao.com/?q=" + encodeURIComponent(placeLabel(p) + " " + (p.address || "")));
     btns += '<a class="pact k" href="' + esc(dirHref) + '" target="_blank" rel="noopener">🧭 길찾기</a>';
 
     var head = "";
@@ -942,7 +946,7 @@
     head += "</div>";
 
     var foot = '<p class="pfootn">최근 확인 : ' + fmtDay(c.checkedAt) + " · 자료 · 카카오맵 장소 정보";
-    foot += food ? " · 방문 전 영업시간·휴무를 한 번 더 확인하세요." : " · 계절·날씨·정비로 쉬는 날이 있습니다.";
+    foot += food ? " · 시간이 등록되지 않은 요일은 '휴무'로 적었습니다. 방문 전 영업시간·휴무를 한 번 더 확인하세요." : " · 계절·날씨·정비로 쉬는 날이 있습니다.";
     foot += "</p>";
 
     return head + rows + foot + '<div class="pacts">' + btns + "</div>";
@@ -1004,10 +1008,32 @@
     closePlaceRaw();
   }
 
+  /* ── v1.94 : 카카오맵 링크 — 구장명을 깔끔하게 만들고, 좌표가 있으면 장소/길찾기 링크로 연다 ── */
+  function cleanCourseName(c){
+    var n = String((c && c.name) || "")
+      .replace(/\([^)]*\)/g, " ").replace(/\[[^\]]*\]/g, " ").replace(/[·~,]/g, " ");
+    n = n.replace(/일원|일대|부지|인근/g, " ").replace(/\s+/g, " ").trim();
+    var sg = String(c.sigungu || "").replace(/\s+/g, "");
+    var sgCore = sg.replace(/(특별자치도|특별시|광역시|시|군|구)$/, "");
+    if (sgCore && n.replace(/\s+/g, "").indexOf(sgCore) < 0) n = c.sigungu + " " + n;
+    return n;
+  }
+  function courseMapHref(c, mode){
+    var nm = cleanCourseName(c).replace(/[,\/]/g, " ").replace(/\s+/g, " ").trim();
+    if (c.lat && c.lon){
+      return "https://map.kakao.com/link/" + (mode === "to" ? "to" : "map") + "/" +
+        encodeURIComponent(nm) + "," + c.lat + "," + c.lon;
+    }
+    return "https://map.kakao.com/?q=" + encodeURIComponent(nm);
+  }
+  function placeLabel(p){
+    return String((p && p.name) || "").replace(/[,\/]/g, " ").replace(/\s+/g, " ").trim();
+  }
+
   function pageHTML(c){
     var telM = /(0\d{1,2}-\d{3,4}-\d{4}|1[5-9]\d{2}-\d{4}|\d{4}-\d{4})/.exec(c.phone || "");
     var tel = telM ? telM[0].replace(/[^0-9]/g, "") : (c.phone || "").replace(/[^0-9+]/g, "");
-    var mapQ = encodeURIComponent((c.name || "").replace(/\s*파크골프장\s*/g, " 파크골프장 ") + " " + (c.address || ""));
+    var mapQ = encodeURIComponent(cleanCourseName(c)); /* v1.94 : 예비용 */
     var tags = [];
     if (c.featured) tags.push('<span class="tag gold">⭐ ' + (c.tourNo ? "제" + c.tourNo + "호 명품 투어" : "명품 투어") + "</span>");
     tags.push('<span class="tag">' + esc(catText(c)) + "</span>");
@@ -1026,7 +1052,7 @@
     var rows = "";
     rows += '<dt>주소</dt><dd>' + esc(c.address || "주소 확인 중") +
       '<div class="addrline">' +
-      '<a class="mini" href="https://map.kakao.com/?q=' + mapQ + '" target="_blank" rel="noopener">📍 지도에서 보기</a>' +
+      '<a class="mini" href="' + esc(courseMapHref(c, "map")) + '" target="_blank" rel="noopener">📍 지도에서 보기</a>' +
       '<button class="mini" data-copy="' + esc(c.address || "") + '">📋 주소 복사</button>' +
       "</div></dd>";
     rows += '<dt>전화</dt><dd>' + (c.phone
@@ -1076,14 +1102,14 @@
       "주차·진입로 정보는 아직 정리 전입니다. 대부분 하천 둔치·공원 구장이라 구장 앞 주차장을 함께 쓰니, " +
       "대회·행사가 있는 날은 조금 일찍 도착하는 편이 좋습니다.");
     html += nearBlock("🏞️ 주변 가 볼만한 곳 (관광명소 추천)", c.spots,
-      "<b>운영시간·주차를 확인하고 가세요</b> — 명소는 계절·날씨·정비로 잠시 달힐 수 있습니다. 별표는 파크골퍼 기준 선호 등급이고, 거리와 차량 시간은 " + fmtDay(c.checkedAt) + " 기준 길찾기 값입니다.",
+      "<b>운영시간·주차를 확인하고 가세요</b> — 명소는 계절·날씨·정비로 잠시 닫힐 수 있습니다. 별표는 파크골퍼 기준 선호 등급이고, 거리와 차량 시간은 " + fmtDay(c.checkedAt) + " 도로 경로 기준(교통 상황 제외)입니다.",
       "이 구장의 주변 관광명소는 아직 정리 전입니다. <b>매일 순환 업데이트 중</b>이라 차례가 오면 채워집니다. 그전에는 위 주소로 지도를 열어 주변 명소를 찾아보세요.", "spots");
     html += nearBlock("🍽️ 주변 맛집 (먹거리 추천)", c.food,
-      "<b>방문 전 영업시간·휴무 확인 권장</b> — 카드를 누르면 영업시간·대표 메뉴·주차·길찾기가 한창에 열립니다. 거리와 차량 시간은 " + fmtDay(c.checkedAt) + " 기준 길찾기 값입니다.",
+      "<b>방문 전 영업시간·휴무 확인 권장</b> — 카드를 누르면 영업시간·대표 메뉴·주차·길찾기가 한창에 열립니다. 거리와 차량 시간은 " + fmtDay(c.checkedAt) + " 도로 경로 기준(교통 상황 제외)입니다.",
       "이 구장의 주변 맛집은 아직 정리 전입니다. <b>매일 순환 업데이트 중</b>이라 차례가 오면 채워집니다. 그전에는 위 지도 링크로 주변 식당을 찾아보세요.", "food");
     html += '<div class="acts">' +
       '<a class="act k" href="booking.html" target="_blank" rel="noopener">🌐 예약 페이지</a>' +
-      '<a class="act g" href="https://map.kakao.com/?q=' + mapQ + '" target="_blank" rel="noopener">🗺️ 길찾기</a>' +
+      '<a class="act g" href="' + esc(courseMapHref(c, "to")) + '" target="_blank" rel="noopener">🗺️ 길찾기</a>' +
       '<a class="act" href="tel:' + esc(tel) + '">📞 전화 걸기</a>' +
       '<button class="act" data-fav2="' + esc(c.id) + '">' + (S.favs[c.id] ? "❤️ 찜 해제" : "🤍 찜하기") + "</button>" +
       "</div>";

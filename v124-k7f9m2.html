@@ -12,6 +12,8 @@
 <!-- v1.86 : 🎙️ AI 캐디 팟캐스트 + ⚡ 성우 읽기 속도 — ① AI 캐디(#aiCaddyModal) 위에 [🎯 샷·상황 묻기] [🎙️ 구장 팟캐스트] 전환 탭을 넣어, AI 캐디 안에서 지금 고른 구장(없으면 첫 구장)의 남·녀 랜덤 성우 팟캐스트를 그대로 듣습니다(🎲 성우 다시 섞기 · ▶/⏸/⏹ · 0/8 진행 · 말풍선 하이라이트 · 엔진 표시, 구장을 바꾸면 대본도 갱신) ② 모드 전환이 AI_CADDY_HIST 뒤로가기 스택에 쌓여, 팟캐스트를 보다 뒤로가기를 누르면 AI 캐디가 꺼지지 않고 이전 화면으로 돌아가며 재생 중인 오디오/TTS는 즉시 멈춥니다 ③ 성우 읽기 기본 속도를 1.0×→1.2×로 올리고 0.8×·1.0×·1.2×·1.4×·1.6× 배속 칩을 AI 캐디·8 공략 성우 바·팟캐스트 세 곳에 넣어 한 곳에서 바꾸면 전 화면이 함께 바뀝니다(localStorage pg_voice_speed_v1) ④ pg-tts.js speak/synth 가 opts.speedMul 을 받아 style.speed × speedMul(0.6~1.9배)로 합성하고, 📱 폰 기본 성우는 utterance.rate = 기본 속도 × 배속(0.6~2.0)으로 읽습니다 ⑤ 추가 MP3 0개 · v1.86 / sw v187 -->
 <!-- v1.84 : 🏅 11호 명품 모범 구장 = 경북 울진 파크골프장(왕피천) — ① 왕피천 하구 둔치 A·B·C·D 각 9홀 파132 2,597m(공인 제45호·무료)를 홀별 8요소 공략·야디지·현장감으로 구축, A~D 36홀 전부 수치 공략(상투어 0건) ② 자체 제작 현장감 일러스트 5장(assets/uljin_wangpicheon, 1280×720 JPG 240KB대) ③ 유튜브 12편 oembed 확인(낙동TV A·B·C·D 코스분석, SBS Golf 장관기, 뉴스·답사) ④ 울진 맞춤 컨디션 6종(동해 해풍·왕피천 강바람·문체부장관기 핀·하절기/동절기 잔디·초행 36홀 페이스) ⑤ 참신 디테일 '문체부장관기 36홀 에너지·바람 카드' — 홀을 열면 전체 36홀 중 지금 위치·남은 홀·권장 스윙 상한이 바뀌고 컨디션 스위치에 반응 ⑥ 저장소 1GB 초과 대응 — MP3 8개를 만들지 않고 v1.83의 🤖 Supertonic 실시간 AI 성우·📱 폰 기본 성우가 36홀 전체·티샷·어프로치·퍼팅·AI 캐디를 즉시 낭독(빈 STRATEGY_AUDIO_MAP 으로 404 없음) ⑦ 검색 별칭 '울진·왕피천' ⑧ v1.84 / sw v185 -->
 <!-- v1.83 : 🤖 실시간 AI 성우(Supertone Supertonic 2 · ONNX Runtime Web) — ① [⛳ 8 공략] 성우 탭에 엔진 선택 두 개를 붙였다: [🤖 AI 성우 6명 = Supertonic 실시간 합성] · [📱 폰 기본 성우 = 기기 내장 음성, 내려받기 없이 즉시]. 고른 쪽이 모든 [🔊] 버튼 라벨과 상태줄에 그대로 보인다. ② AI 성우를 고르면 티샷·어프로치·퍼팅 개별 듣기, 조건 변경 공략, AI 캐디 답변, 코스 전체 낭독까지 지금 화면의 글을 그 자리에서 문장 단위로 합성해 읽는다(미리 녹음한 MP3 아님). ③ 성우 6명은 Supertonic 화자 프리셋과 1:1 — v1 차분한 아나운서 M1 · v2 다정한 여 코치 F1 · v3 묵직한 베테랑 M2 · v4 활기찬 필드 캐디 M3 · v5 밝은 안내 성우 F2 · v8 빠른 핵심 요약 F3. ④ 모델 262MB + 엔진 15MB는 저장소에 넣지 않고 처음 한 번만 허깅페이스 CDN에서 받아 CacheStorage 에 보관한다(진행률 바 표시, 이후 오프라인 합성). ⑤ 모델 준비 전·실패·미지원이면 폰 내장 speechSynthesis 로 자동 폴백. ⑥ 저작권 고지: Supertone Supertonic 2(OpenRAIL-M) · ONNX Runtime Web(MIT). ⑦ 뒤로가기 바닥 가드(v1.82)와 2단계 홈/종료 확인은 그대로. ⑧ v1.83 / sw v184 -->
+<!-- v1.94 : 🍽🏞 11 투어(tour.html) 명품 4곳(영등포·포천·화천·경산) 주변 맛집 14~15곳·명소 10~13곳 확장.
+     지도·길찾기 링크를 구장 좌표(카카오맵 link/map·link/to)와 https 장소 ID로 정리했습니다. v1.94 / sw v195 -->
 <!-- v1.93 : ⭐ 11 투어(tour.html) — 맛집·명소 카드를 누르면 상세 시트가 열립니다(별표 ★ 선호 등급·분류·영업시간·대표 메뉴·주차·팁·주소 복사·전화·카카오맵·길찾기).
      카드는 별표 내림차순 → 거리 오름차순 정렬, 6곳 이상이면 상위 5곳 + [전체 N곳 더보기]로 접고, 시트를 열면 history 1칸을 쌓아 닫기·뒤로가기 모두 구장 상세로 돌아옵니다.
      tour_db.json 명품 11선 66곳(맛집 33·명소 33)에 카카오맵 장소 정보로 확인한 상세를 붙였습니다. 본체·탭 구조·뒤로가기 가드는 v1.91 그대로입니다. v1.93 / sw v194 -->
@@ -3698,7 +3700,7 @@
   <div class="header-top">
     <img class="brand-logo" src="icons/icon-pro-header.png?v=182" alt="파크골프 AI 프로 — 골드 월계관 마스터스 메달리언" width="40" height="40" decoding="async">
     <div class="title" id="headerTitle">파크골프 경기위원장 조편성</div>
-    <span class="badge-ver">v1.93</span>
+    <span class="badge-ver">v1.94</span>
   </div>
   <div class="sub-status" id="headerStatus">참석 0명 · 선택 홀 0개 · 직전 이력 없음</div>
 </div>
@@ -4405,7 +4407,7 @@
     <div class="card sch-head">
       <div class="card-title">
         <span>🎓 파크골프 AI 학교</span>
-        <span class="sch-ver">v1.93</span>
+        <span class="sch-ver">v1.94</span>
       </div>
       <p class="sch-lead">예습 → 실전 → 성적표 처방까지 한 줄로 이어집니다. 라운드 전 3분만 투자하세요.</p>
       <div class="sch-flow">
@@ -4795,7 +4797,7 @@
     <iframe id="pgHubFrame" class="pg-hub-frame" title="전국 파크골프 예약 허브 — 전국 623개 구장 이용 방식 6분류(온라인·전화·현장 선착순·기타·예약 불가·민간)"></iframe>
   </div>
 
-  <!-- TAB 11: 📘 전국 파크골프 투어 전자책 (v1.93 · tour.html 623곳 + 명품 11선 맛집·명소 상세 시트·별표 등급 · 뒤로가기 가드) -->
+  <!-- TAB 11: 📘 전국 파크골프 투어 전자책 (v1.94 · tour.html 623곳 + 명품 11선 맛집·명소 상세 시트·별표 등급 · 뒤로가기 가드) -->
   <div id="tab-tour" class="panel">
     <div class="pg-tour-bar" id="pgTourBar">
       <div class="ptb-txt">
