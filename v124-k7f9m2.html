@@ -5,6 +5,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#d4af37">
+<!-- v1.88 : ⚡ 읽기 속도 두 갈래 — ① 사용자 말씀 "배속선택에서 원 배속 1.0이 없어졌네... 기준은 있어야 되는데"에 따라 눈금 한가운데 1.0×(원배속)을 되살리고, 구장공략 기본값을 1.0×로 되돌렸습니다(저장 pg_strategy_speed_v1·1.0× 칸에 [원배속] 꼬리표·값 옆 [원배속·기본]·리셋 [원배속 1.0]) ② 팟캐스트는 남·녀 두 성우가 주고받는 대화라 1.01×를 기본으로 두고, 눈금에 원배속 1.0 기준과 1.01× 기본을 함께 넣었습니다(11칸·리셋 [기본 1.01]·저장 pg_podcast_speed_v1) ③ 두 배속은 서로 독립 — 8 공략 성우 바·AI 캐디 샷·성우 샘플·홀별 낭독 MP3 는 구장공략 배속(1.0 기본), 8 공략 팟캐스트·AI 캐디 구장 팟캐스트는 팟캐스트 배속(1.01 기본)을 씁니다 ④ "샘플 듣기에는 속도 적용이 안 되는 것 같다"는 말씀대로 샘플 AI 읽기(speedMul)·샘플 MP3(playbackRate)·홀별 낭독 MP3(playbackRate)에 배속을 실제로 걸고, 재생 도중 배속을 바꾸면 지금 나는 소리에도 즉시 반영합니다 ⑤ pg-tts.js DEFAULT_SPEED_MUL 1.0 복원(원배속 기준, style.speed×배속) · pg-tts.js?v=188 · 추가 MP3 0개 · v1.88 / sw v189 -->
 <!-- v1.87 : ⚡ 성우 읽기 배속을 0.1 단위로 쪼개고 기본을 1.01×로 — ① 성우마다 "배속이 조금 거슬린다"는 말에 맞춰 눈금을 0.7·0.8·0.9·1.01·1.1·1.2·1.3·1.4·1.5·1.6 열 칸으로 세분화하고, 기본값을 1.2×→1.01×로 낮췄습니다 ② AI 캐디·[⛳ 8 공략] 성우 바·팟캐스트 플레이어 세 곳 모두 [− 0.1] [1.01×] [+ 0.1] [기본 1.01] 스테퍼 + 5열 두 줄 눈금 칩으로 통일했고, 한 곳에서 바꾸면 세 화면이 함께 따라오며 1.01×에서는 값 옆에 [기본] 뱃지와 '지금 1.01× (기본)'이 보입니다 ③ 1.01×에서 [+ 0.1]은 1.1×, [− 0.1]은 0.9×로 눈금을 한 칸씩 오르내리고 양끝(0.7·1.6)에서는 버튼이 잠깁니다 ④ 저장 키를 pg_voice_speed_v2 로 올려 옛 다섯 칸 저장값을 쓰지 않고 첫 접속에 바로 1.01×가 적용됩니다 ⑤ pg-tts.js DEFAULT_SPEED_MUL 1.01(🤖 AI 성우 style.speed×배속)과 📱 폰 성우 rate(성우 기본×배속)에 똑같이 반영, pg-tts.js?v=187 · 추가 MP3 0개 · v1.87 / sw v188 -->
 <!-- v1.85 : 🎙️ 구장 팟캐스트 서머리 — [⛳ 8 공략] 구장 카드 맨 위에 [📋 코스 전체] [🎙️ 팟캐스트] 보기 전환 탭을 붙였습니다. ① 무작위로 뽑힌 남·녀 성우 2명(pg-tts.js 남 3명 v1·v3·v4 / 여 3명 v2·v5·v8)이 그 구장을 6~8턴 대화로 1분 안에 요약하고, [🎲 성우 다시 섞기]로 언제든 새 조합을 뽑습니다 ② 대본은 그 구장의 실제 데이터(name·city·holeCount·parTotal·length·overview·verdict·charm·safety·field·top3·terrain·cautions·holeNote)와 지금 고른 바람·잔디·특수 컨디션만 조합해 만들고, 확인되지 않은 사실은 지어내지 않습니다 ③ 재생/일시정지/정지, 진행 표시(예: 2 / 7), 지금 말하는 성우 말풍선 하이라이트, 현재 턴을 읽는 동안 다음 턴 오디오를 미리 합성(pre-synth)해 턴 사이 공백을 줄입니다 ④ AI 성우 모델(약 277MB) 준비 전이거나 [📱 폰 기본 성우]를 고르면 기기 내장 음성으로 남/여 톤을 갈라 즉시 읽고, 화면에 지금 엔진(🤖 AI 성우 / 📱 폰 음성)을 표시합니다 ⑤ 뒤로가기·탭 이동·목록 다시 그리기에서 재생 중인 오디오/TTS를 즉시 멈춥니다 ⑥ 추가 MP3 0개(저장소 용량 그대로) · 기존 Supertonic 2(OpenRAIL-M)·ONNX Runtime Web(MIT) 외 새 에셋 없음 ⑦ v1.85 / sw v186 -->
 <!-- v1.86 : 🎙️ AI 캐디 팟캐스트 + ⚡ 성우 읽기 속도 — ① AI 캐디(#aiCaddyModal) 위에 [🎯 샷·상황 묻기] [🎙️ 구장 팟캐스트] 전환 탭을 넣어, AI 캐디 안에서 지금 고른 구장(없으면 첫 구장)의 남·녀 랜덤 성우 팟캐스트를 그대로 듣습니다(🎲 성우 다시 섞기 · ▶/⏸/⏹ · 0/8 진행 · 말풍선 하이라이트 · 엔진 표시, 구장을 바꾸면 대본도 갱신) ② 모드 전환이 AI_CADDY_HIST 뒤로가기 스택에 쌓여, 팟캐스트를 보다 뒤로가기를 누르면 AI 캐디가 꺼지지 않고 이전 화면으로 돌아가며 재생 중인 오디오/TTS는 즉시 멈춥니다 ③ 성우 읽기 기본 속도를 1.0×→1.2×로 올리고 0.8×·1.0×·1.2×·1.4×·1.6× 배속 칩을 AI 캐디·8 공략 성우 바·팟캐스트 세 곳에 넣어 한 곳에서 바꾸면 전 화면이 함께 바뀝니다(localStorage pg_voice_speed_v1) ④ pg-tts.js speak/synth 가 opts.speedMul 을 받아 style.speed × speedMul(0.6~1.9배)로 합성하고, 📱 폰 기본 성우는 utterance.rate = 기본 속도 × 배속(0.6~2.0)으로 읽습니다 ⑤ 추가 MP3 0개 · v1.86 / sw v187 -->
@@ -3501,7 +3502,8 @@
   .s3d-head p{ display:none; }
 }
 
-/* ===== v1.87 : ⚡ 성우 읽기 속도(0.1 단위 스테퍼) + AI 캐디 안 구장 팟캐스트 ===== */
+/* ===== v1.88 : ⚡ 읽기 속도 두 갈래(구장공략 원배속 1.0 · 팟캐스트 1.01) =====
+   v1.87 : ⚡ 성우 읽기 속도(0.1 단위 스테퍼) + AI 캐디 안 구장 팟캐스트 */
 .pg-speed{display:flex;flex-direction:column;gap:6px;margin:8px 0 6px;padding:8px 9px;border-radius:12px;background:linear-gradient(135deg,#ecfdf5,#f0fdf4);border:1px solid #a7f3d0;}
 .pg-speed-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;min-width:0;width:100%;max-width:372px;margin:0 auto;}
 .pg-speed-t{font-size:12px;font-weight:900;color:#166534;letter-spacing:-.3px;white-space:nowrap;}
@@ -3518,6 +3520,12 @@
 .pg-speed-chips{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;width:100%;max-width:372px;margin:0 auto;}
 .pg-speed-btn{min-height:31px;padding:0 1px;border:1.5px solid #bbf7d0;border-radius:9px;background:#fff;color:#14532d;font-family:inherit;font-size:11.5px;font-weight:900;letter-spacing:-.4px;cursor:pointer;font-variant-numeric:tabular-nums;}
 .pg-speed-btn.on{background:linear-gradient(135deg,#176036,#0a2e18);border-color:#0a2e18;color:#fffdf3;box-shadow:0 2px 8px rgba(15,71,37,.3);}
+/* v1.88 : 갈래 꼬리표(구장공략·팟캐스트) · 칸 안 [원배속]·[기본] 배지 · 팟캐스트는 11칸이라 6열 */
+.pg-speed-tag{font-style:normal;font-size:9.5px;font-weight:900;letter-spacing:-.3px;padding:1px 5px;margin-left:2px;border-radius:99px;background:#d1fae5;color:#065f46;vertical-align:1px;}
+.pg-speed-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;line-height:1.1;}
+.pg-speed-btn em{font-style:normal;font-size:8px;font-weight:900;letter-spacing:-.3px;color:#0f766e;margin-top:1px;}
+.pg-speed-btn.on em{color:#fde68a;}
+.pg-speed-chips[data-pgspeed-tier="pod"]{grid-template-columns:repeat(6,1fr);}
 .ai-modes{display:flex;gap:5px;flex:0 0 auto;padding:8px 12px 9px;background:linear-gradient(135deg,#0b3a1f,#14532d);border-bottom:2px solid #d4af37;}
 .ai-mode{flex:1;min-height:40px;border:0;border-radius:11px;background:rgba(255,255,255,.13);color:#e9f7ee;font-family:inherit;font-size:13px;font-weight:900;letter-spacing:-.3px;cursor:pointer;}
 .ai-mode.on{background:linear-gradient(135deg,#fffdf3,#fde68a);color:#0a2e18;box-shadow:0 2px 9px rgba(0,0,0,.26);}
@@ -3531,6 +3539,7 @@
   .pg-speed-nudge,.pg-speed-val,.pg-speed-reset{min-height:34px;}
   .pg-speed-val{font-size:15px;}
   .pg-speed-btn{min-height:28px;font-size:11px;}
+  .pg-speed-btn em{font-size:7.5px;}
   .ai-modes{padding:6px 10px 7px;}
   .ai-mode{min-height:36px;font-size:12.5px;}
   .ai-pod-course{margin-bottom:6px;}
@@ -3613,7 +3622,7 @@
   <div class="header-top">
     <img class="brand-logo" src="icons/icon-pro-header.png?v=182" alt="파크골프 AI 프로 — 골드 월계관 마스터스 메달리언" width="40" height="40" decoding="async">
     <div class="title" id="headerTitle">파크골프 경기위원장 조편성</div>
-    <span class="badge-ver">v1.87</span>
+    <span class="badge-ver">v1.88</span>
   </div>
   <div class="sub-status" id="headerStatus">참석 0명 · 선택 홀 0개 · 직전 이력 없음</div>
 </div>
@@ -4319,7 +4328,7 @@
     <div class="card sch-head">
       <div class="card-title">
         <span>🎓 파크골프 AI 학교</span>
-        <span class="sch-ver">v1.87</span>
+        <span class="sch-ver">v1.88</span>
       </div>
       <p class="sch-lead">예습 → 실전 → 성적표 처방까지 한 줄로 이어집니다. 라운드 전 3분만 투자하세요.</p>
       <div class="sch-flow">
@@ -5129,7 +5138,7 @@
 </div>
 
 <!-- v1.83 : 🤖 실시간 AI 성우 엔진 (Supertone Supertonic 2 + ONNX Runtime Web) — 메인 스크립트보다 먼저 읽습니다 -->
-<script src="pg-tts.js?v=187"></script>
+<script src="pg-tts.js?v=188"></script>
 <script>
 const STORAGE_KEY = "parkgolf_draw_v1_state";
 const COURSES = ["A", "B", "C", "D"];
@@ -13840,52 +13849,98 @@ try {
 const STRATEGY_CORE_VOICES = ["v1", "v2"];
 let strategyVoice = "v1";
 
-/* ================= v1.87 : ⚡ 성우 읽기 속도(배속) — 0.1 단위 스테퍼 =================
-   ① 기본 1.01× — 0.1 눈금의 한가운데(1.0)에서 아주 살짝만 넘긴 값입니다. 성우마다
-      "배속이 조금 거슬린다"는 날에는 그 자리에서 0.1씩 낮추거나 올려 맞춥니다.
-   ② 눈금은 0.7·0.8·0.9·1.01·1.1·1.2·1.3·1.4·1.5·1.6 — 기본값 1.01 만 0.1 격자에서
-      벗어난 중심값이고, [− 0.1]·[+ 0.1] 은 이 눈금을 한 칸씩 오르내립니다
-      (1.01× 에서 + 를 누르면 1.1×, − 를 누르면 0.9×).
-   ③ 고르면 localStorage(pg_voice_speed_v2)에 남겨 다음에 앱을 열어도 그 속도로 읽습니다.
-      키를 v2 로 올려, 옛 다섯 칸(pg_voice_speed_v1) 저장값은 쓰지 않고
-      처음 여는 화면에서 바로 1.01× 가 됩니다.
-   ④ 스테퍼는 AI 캐디 성우 영역 · 8 공략 성우 바 · 팟캐스트 플레이어 세 곳에 있고,
-      한 곳에서 바꾸면 세 화면이 즉시 함께 바뀝니다.
-   ⑤ 🤖 AI 성우에는 PG_TTS.speak/synth 의 speedMul 로, 📱 폰 기본 성우에는
-      utterance.rate = 성우 기본 속도 × 배속(0.6~2.0)으로 전달합니다. */
-const PG_VOICE_SPEED_KEY = "pg_voice_speed_v2";
-const PG_VOICE_SPEED_STEPS = [0.7, 0.8, 0.9, 1.01, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6];
-const PG_VOICE_SPEED_DEFAULT = 1.01;
-let pgVoiceSpeedMul = PG_VOICE_SPEED_DEFAULT;
-/* 눈금 위의 위치 — 1.01 처럼 0.1 격자가 아닌 값도 같은 자리로 찾는다 */
-function pgSpeedIndex(m) {
-  const v = Number(m);
+/* ================= v1.88 : ⚡ 읽기 속도 두 갈래 — 구장공략 원배속 1.0(기본) · 팟캐스트 1.01(기본) =================
+   ① 사용자 말씀(#19568) "배속선택에서 원 배속 1.0이 없어졌네... 기준은 있어야 되는데" —
+      눈금 한가운데에 1.0×(원배속)을 다시 세우고, 구장공략 기본값을 1.0×로 되돌렸습니다.
+      팟캐스트는 남·녀 두 성우가 주고받는 대화라 아주 살짝 빠른 1.01×를 기본으로 둡니다.
+   ② 구장공략 배속 — [⛳ 8 공략] 성우 바 · AI 캐디 [🎯 샷·상황 묻기] · 성우 샘플 듣기 · 홀별 낭독 MP3.
+      눈금 0.7·0.8·0.9·1.0·1.1·1.2·1.3·1.4·1.5·1.6(10칸), 1.0× 칸에 [원배속] 꼬리표,
+      기본값에 [원배속·기본] 표시, 리셋 [원배속 1.0], 저장 키 pg_strategy_speed_v1.
+   ③ 팟캐스트 배속 — [⛳ 8 공략]의 [🎙️ 팟캐스트] · AI 캐디의 [🎙️ 구장 팟캐스트].
+      눈금 0.7·0.8·0.9·1.0·1.01·1.1·1.2·1.3·1.4·1.5·1.6(11칸)로 원배속 1.0 기준과 기본 1.01 을 함께 두고,
+      리셋 [기본 1.01], 저장 키 pg_podcast_speed_v1.
+   ④ 두 배속은 서로 독립 — 한쪽을 바꿔도 다른 쪽은 그대로입니다.
+   ⑤ 🤖 AI 성우에는 PG_TTS.speak/synth 의 speedMul, 📱 폰 기본 성우에는
+      utterance.rate = 성우 기본 속도 × 배속(0.6~2.0), 녹음 MP3 에는 audio.playbackRate 로 전달하며
+      재생 중에 바꾸면 지금 나는 소리에도 바로 걸립니다. */
+const PG_SPEED_TIERS = {
+  stg: {
+    key: "pg_strategy_speed_v1",
+    steps: [0.7, 0.8, 0.9, 1.0, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6],
+    def: 1.0,
+    tag: "구장공략",
+    defTag: "원배속·기본",
+    reset: "원배속 1.0"
+  },
+  pod: {
+    key: "pg_podcast_speed_v1",
+    steps: [0.7, 0.8, 0.9, 1.0, 1.01, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6],
+    def: 1.01,
+    tag: "팟캐스트",
+    defTag: "기본 1.01",
+    reset: "기본 1.01"
+  }
+};
+let pgStrategySpeedMul = PG_SPEED_TIERS.stg.def;
+let pgPodcastSpeedMul = PG_SPEED_TIERS.pod.def;
+function pgStrategySpeed() { return pgStrategySpeedMul; }
+function pgPodcastSpeed() { return pgPodcastSpeedMul; }
+/* where(속도 칸을 그린 자리) → 어느 배속인가 — 팟캐스트 플레이어만 pod, 나머지(AI 캐디·8 공략 성우 바)는 구장공략 */
+function pgSpeedTierOf(where) { return (where === "pod") ? "pod" : "stg"; }
+function pgSpeedDef(t) { return PG_SPEED_TIERS[t] || PG_SPEED_TIERS.stg; }
+function pgSpeedGet(t) { return t === "pod" ? pgPodcastSpeedMul : pgStrategySpeedMul; }
+function pgSpeedSetVar(t, m) { if (t === "pod") pgPodcastSpeedMul = m; else pgStrategySpeedMul = m; }
+/* 눈금 위의 위치 — 1.0 과 1.01 처럼 붙어 있는 값도 각자 제자리를 찾는다 */
+function pgSpeedIndexAt(t, m) {
+  const st = pgSpeedDef(t).steps, v = Number(m);
   if (!isFinite(v)) return -1;
-  for (let i = 0; i < PG_VOICE_SPEED_STEPS.length; i++) { if (Math.abs(PG_VOICE_SPEED_STEPS[i] - v) < 0.005) return i; }
+  for (let i = 0; i < st.length; i++) { if (Math.abs(st[i] - v) < 0.003) return i; }
   return -1;
 }
-try {
-  const __ix = pgSpeedIndex(parseFloat(localStorage.getItem(PG_VOICE_SPEED_KEY)));
-  if (__ix >= 0) pgVoiceSpeedMul = PG_VOICE_SPEED_STEPS[__ix];
-} catch (e) {}
-/* 1.01× · 1.1× · 0.9× — 0.1 격자는 한 자리, 기본값만 두 자리로 적는다 */
-function pgSpeedLabel(m) { return String(Math.round((Number(m) || 0) * 100) / 100) + "×"; }
-function pgSpeedIsDefault() { return Math.abs(pgVoiceSpeedMul - PG_VOICE_SPEED_DEFAULT) < 0.005; }
-function pgSpeedNowText() { return "지금 " + pgSpeedLabel(pgVoiceSpeedMul) + (pgSpeedIsDefault() ? " (기본)" : ""); }
+/* 저장값 불러오기 — 두 배속을 각자의 키에서 따로 읽는다(처음이면 구장공략 1.0 · 팟캐스트 1.01) */
+(function () {
+  ["stg", "pod"].forEach(function (t) {
+    const d = pgSpeedDef(t);
+    try {
+      const ix = pgSpeedIndexAt(t, parseFloat(localStorage.getItem(d.key)));
+      if (ix >= 0) pgSpeedSetVar(t, d.steps[ix]);
+    } catch (e) {}
+  });
+})();
+/* 1.0× · 1.01× · 1.1× — 0.1 격자는 한 자리, 1.01 만 두 자리로 적는다 */
+function pgSpeedLabel(m) {
+  const v = Math.round((Number(m) || 0) * 100) / 100;
+  return (Math.abs(v * 10 - Math.round(v * 10)) < 0.0001 ? v.toFixed(1) : v.toFixed(2)) + "×";
+}
+function pgSpeedIsDefault(t) { return Math.abs(pgSpeedGet(t) - pgSpeedDef(t).def) < 0.003; }
+function pgSpeedNowText(t) {
+  const d = pgSpeedDef(t);
+  return "지금 " + pgSpeedLabel(pgSpeedGet(t)) + (pgSpeedIsDefault(t) ? " (" + d.defTag + ")" : "");
+}
+/* 1.0× 칸에는 늘 [원배속] 꼬리표 — '기준'이 어디인지 눈금에서 바로 보이게 */
+function pgSpeedChipTag(t, m) {
+  if (Math.abs(m - 1.0) < 0.003) return "원배속";
+  if (Math.abs(m - pgSpeedDef(t).def) < 0.003) return "기본";
+  return "";
+}
+function pgSpeedValHtml(t) {
+  return pgSpeedLabel(pgSpeedGet(t)) + (pgSpeedIsDefault(t) ? "<em>" + pgSpeedDef(t).defTag + "</em>" : "");
+}
 function pgSpeedChipsHtml(where) {
-  const ix = pgSpeedIndex(pgVoiceSpeedMul), def = pgSpeedIsDefault();
-  return '<div class="pg-speed" data-pgspeed-where="' + where + '">' +
-    '<div class="pg-speed-head"><span class="pg-speed-t">⚡ 읽기 속도</span>' +
-      '<span class="pg-speed-note" data-pgspeed-note>' + pgSpeedNowText() + "</span></div>" +
+  const t = pgSpeedTierOf(where), d = pgSpeedDef(t), cur = pgSpeedGet(t);
+  const ix = pgSpeedIndexAt(t, cur);
+  return '<div class="pg-speed tier-' + t + '" data-pgspeed-where="' + where + '" data-pgspeed-tier="' + t + '">' +
+    '<div class="pg-speed-head"><span class="pg-speed-t">⚡ 읽기 속도 <em class="pg-speed-tag">' + d.tag + "</em></span>" +
+      '<span class="pg-speed-note" data-pgspeed-note data-pgspeed-tier="' + t + '">' + pgSpeedNowText(t) + "</span></div>" +
     '<div class="pg-speed-step">' +
-      '<button class="pg-speed-nudge" data-pgspeed-nudge="-1" onclick="nudgePgVoiceSpeed(-1)" aria-label="배속 0.1배 느리게"' + (ix <= 0 ? " disabled" : "") + ">− 0.1</button>" +
-      '<span class="pg-speed-val" data-pgspeed-val aria-live="polite">' + pgSpeedLabel(pgVoiceSpeedMul) + (def ? "<em>기본</em>" : "") + "</span>" +
-      '<button class="pg-speed-nudge" data-pgspeed-nudge="1" onclick="nudgePgVoiceSpeed(1)" aria-label="배속 0.1배 빠르게"' + (ix >= PG_VOICE_SPEED_STEPS.length - 1 ? " disabled" : "") + ">+ 0.1</button>" +
-      '<button class="pg-speed-reset" data-pgspeed-reset onclick="setPgVoiceSpeed(PG_VOICE_SPEED_DEFAULT)">기본 1.01</button>' +
+      '<button class="pg-speed-nudge" data-pgspeed-nudge="-1" data-pgspeed-tier="' + t + '" onclick="nudgePgSpeed(\'' + t + '\', -1)" aria-label="배속 0.1배 느리게"' + (ix <= 0 ? " disabled" : "") + ">− 0.1</button>" +
+      '<span class="pg-speed-val" data-pgspeed-val data-pgspeed-tier="' + t + '" aria-live="polite">' + pgSpeedValHtml(t) + "</span>" +
+      '<button class="pg-speed-nudge" data-pgspeed-nudge="1" data-pgspeed-tier="' + t + '" onclick="nudgePgSpeed(\'' + t + '\', 1)" aria-label="배속 0.1배 빠르게"' + (ix >= d.steps.length - 1 ? " disabled" : "") + ">+ 0.1</button>" +
+      '<button class="pg-speed-reset" data-pgspeed-reset data-pgspeed-tier="' + t + '" onclick="setPgSpeed(\'' + t + '\', ' + d.def + ')">' + d.reset + "</button>" +
     "</div>" +
-    '<div class="pg-speed-chips">' + PG_VOICE_SPEED_STEPS.map(function (m) {
-      const on = Math.abs(m - pgVoiceSpeedMul) < 0.005;
-      return '<button class="pg-speed-btn' + (on ? " on" : "") + '" data-pgspeed="' + m + '" onclick="setPgVoiceSpeed(' + m + ')" aria-pressed="' + (on ? "true" : "false") + '">' + pgSpeedLabel(m) + "</button>";
+    '<div class="pg-speed-chips" data-pgspeed-tier="' + t + '">' + d.steps.map(function (m) {
+      const on = Math.abs(m - cur) < 0.003, tag = pgSpeedChipTag(t, m);
+      return '<button class="pg-speed-btn' + (on ? " on" : "") + '" data-pgspeed="' + m + '" data-pgspeed-tier="' + t + '" onclick="setPgSpeed(\'' + t + '\', ' + m + ')" aria-pressed="' + (on ? "true" : "false") + '">' + pgSpeedLabel(m) + (tag ? "<em>" + tag + "</em>" : "") + "</button>";
     }).join("") + "</div>" +
     "</div>";
 }
@@ -13896,53 +13951,62 @@ function pgSpeedMount() {
   });
   pgSpeedPaint();
 }
-/* 한 곳에서 바꾸면 세 화면(스테퍼 값·눈금 칩·안내·버튼 잠금)이 함께 따라온다 */
+/* 같은 배속을 쓰는 칸(스테퍼 값·눈금 칩·안내·버튼 잠금)이 어느 화면에 있든 함께 따라온다 */
 function pgSpeedPaint() {
-  const ix = pgSpeedIndex(pgVoiceSpeedMul), def = pgSpeedIsDefault();
-  document.querySelectorAll("[data-pgspeed]").forEach(function (b) {
-    const m = parseFloat(b.getAttribute("data-pgspeed"));
-    const on = isFinite(m) && Math.abs(m - pgVoiceSpeedMul) < 0.005;
-    b.classList.toggle("on", on);
-    b.setAttribute("aria-pressed", on ? "true" : "false");
+  ["stg", "pod"].forEach(function (t) {
+    const d = pgSpeedDef(t), cur = pgSpeedGet(t), ix = pgSpeedIndexAt(t, cur), def = pgSpeedIsDefault(t);
+    const q = function (sel) { return document.querySelectorAll(sel + '[data-pgspeed-tier="' + t + '"]'); };
+    q("[data-pgspeed]").forEach(function (b) {
+      const m = parseFloat(b.getAttribute("data-pgspeed"));
+      const on = isFinite(m) && Math.abs(m - cur) < 0.003;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    q("[data-pgspeed-val]").forEach(function (n) { n.innerHTML = pgSpeedValHtml(t); });
+    q("[data-pgspeed-note]").forEach(function (n) { n.textContent = pgSpeedNowText(t); });
+    q("[data-pgspeed-nudge]").forEach(function (b) {
+      const dd = parseInt(b.getAttribute("data-pgspeed-nudge"), 10);
+      b.disabled = dd < 0 ? (ix <= 0) : (ix >= d.steps.length - 1);
+    });
+    q("[data-pgspeed-reset]").forEach(function (b) { b.setAttribute("aria-current", def ? "true" : "false"); });
   });
-  document.querySelectorAll("[data-pgspeed-val]").forEach(function (n) {
-    n.innerHTML = pgSpeedLabel(pgVoiceSpeedMul) + (def ? "<em>기본</em>" : "");
-  });
-  document.querySelectorAll("[data-pgspeed-note]").forEach(function (n) { n.textContent = pgSpeedNowText(); });
-  document.querySelectorAll("[data-pgspeed-nudge]").forEach(function (b) {
-    const d = parseInt(b.getAttribute("data-pgspeed-nudge"), 10);
-    b.disabled = d < 0 ? (ix <= 0) : (ix >= PG_VOICE_SPEED_STEPS.length - 1);
-  });
-  document.querySelectorAll("[data-pgspeed-reset]").forEach(function (b) { b.setAttribute("aria-current", def ? "true" : "false"); });
   /* 팟캐스트 엔진 표시는 '지금 배속'을 함께 적으므로 같이 고친다 */
   try {
     document.querySelectorAll("[data-pgpod-eng]").forEach(function (n) { n.textContent = pgPodEngineLabel(); });
   } catch (e) {}
 }
-/* [− 0.1]·[+ 0.1] — 눈금을 한 칸씩만 움직인다(0.7 아래·1.6 위는 더 가지 않는다) */
-function nudgePgVoiceSpeed(d) {
-  const ix = pgSpeedIndex(pgVoiceSpeedMul);
-  if (ix < 0) { setPgVoiceSpeed(PG_VOICE_SPEED_DEFAULT); return; }
+/* [− 0.1]·[+ 0.1] — 눈금을 한 칸씩만 움직인다(양끝에서는 더 가지 않는다) */
+function nudgePgSpeed(t, d) {
+  const def = pgSpeedDef(t), ix = pgSpeedIndexAt(t, pgSpeedGet(t));
+  if (ix < 0) { setPgSpeed(t, def.def); return; }
   const j = ix + (Number(d) < 0 ? -1 : 1);
-  if (j < 0 || j >= PG_VOICE_SPEED_STEPS.length) return;
-  setPgVoiceSpeed(PG_VOICE_SPEED_STEPS[j]);
+  if (j < 0 || j >= def.steps.length) return;
+  setPgSpeed(t, def.steps[j]);
 }
-function setPgVoiceSpeed(mul) {
-  const ix = pgSpeedIndex(mul);
+function setPgSpeed(t, mul) {
+  const def = pgSpeedDef(t), ix = pgSpeedIndexAt(t, mul);
   if (ix < 0) return;
-  const m = PG_VOICE_SPEED_STEPS[ix];
-  const same = Math.abs(m - pgVoiceSpeedMul) < 0.005;
-  pgVoiceSpeedMul = m;
-  try { localStorage.setItem(PG_VOICE_SPEED_KEY, String(m)); } catch (e) {}
-  /* 미리 합성해 둔 팟캐스트 조각은 옛 속도라 버린다 — 다음 턴부터 새 속도로 읽는다 */
-  try { PG_POD.pcm = {}; PG_POD.jobs = {}; PG_POD.chain = Promise.resolve(); } catch (e) {}
+  const m = def.steps[ix];
+  const same = Math.abs(m - pgSpeedGet(t)) < 0.003;
+  pgSpeedSetVar(t, m);
+  try { localStorage.setItem(def.key, String(m)); } catch (e) {}
+  /* 팟캐스트: 미리 합성해 둔 조각은 옛 속도라 버린다 — 다음 턴부터 새 속도로 읽는다 */
+  if (t === "pod") { try { PG_POD.pcm = {}; PG_POD.jobs = {}; PG_POD.chain = Promise.resolve(); } catch (e) {} }
+  pgSpeedApplyLive(t);
   pgSpeedPaint();
   try { pgPodState(); } catch (e) {}
-  if (!same) showToast("⚡ 읽기 속도를 " + pgSpeedLabel(m) + "로 바꿨습니다 — 다음 발화부터 바로 적용됩니다.");
+  if (!same) showToast("⚡ " + def.tag + " 속도를 " + pgSpeedLabel(m) + "로 바꿨습니다 — " + (t === "pod" ? "다음 턴부터 바로 적용됩니다." : "지금 나는 소리부터 바로 적용됩니다."));
 }
-/* 📱 폰 기본 성우 — 성우 기본 속도 × 배속 (0.6~2.0) */
-function pgPhoneRate(base) {
-  const r = (Number(base) || 1) * pgVoiceSpeedMul;
+/* 이미 재생 중인 녹음 MP3(성우 샘플·홀별 낭독)에는 그 자리에서 배속을 건다 */
+function pgSpeedApplyLive(t) {
+  if (t !== "stg") return;
+  try { if (window.__stgSample) window.__stgSample.playbackRate = pgStrategySpeedMul; } catch (e) {}
+  try { if (STG_HOLE && STG_HOLE.audio) STG_HOLE.audio.playbackRate = pgStrategySpeedMul; } catch (e) {}
+}
+/* 📱 폰 기본 성우 — 성우 기본 속도 × 그 갈래의 배속 (0.6~2.0) */
+function pgPhoneRate(base, tier) {
+  const mul = pgSpeedGet(tier === "pod" ? "pod" : "stg");
+  const r = (Number(base) || 1) * mul;
   return Math.max(0.6, Math.min(2.0, Math.round(r * 100) / 100));
 }
 
@@ -14117,7 +14181,7 @@ function pgTryAiSpeak(text, opts) {
     if (!pgEngineIsAI()) return false;
     const ok = PG_TTS.trySpeak(text, {
       voiceKey: strategyVoice,
-      speedMul: pgVoiceSpeedMul,          /* v1.86 : ⚡ 배속 */
+      speedMul: pgStrategySpeed(),        /* v1.88 : ⚡ 구장공략 배속(원배속 1.0 기본) */
       onstart: function () { try { if (opts.onstart) opts.onstart(); } catch (e) {} pgVoiceUi(); },
       onend: function () { try { if (opts.onend) opts.onend(); } catch (e) {} pgVoiceUi(); },
       onfallback: function (err) {
@@ -14138,7 +14202,7 @@ function playStrategySample(k) {
     const greet = "안녕하세요. " + strategyVoiceObj(k).n + " 성우입니다. 티샷, 어프로치, 퍼팅 공략을 지금 화면 그대로 읽어 드립니다.";
     try {
       if (window.speechSynthesis) window.speechSynthesis.cancel();
-      if (window.PG_TTS.trySpeak(greet, { voiceKey: k, onfallback: function () { playStrategySampleMp3(k); } })) {
+      if (window.PG_TTS.trySpeak(greet, { voiceKey: k, speedMul: pgStrategySpeed(), onfallback: function () { playStrategySampleMp3(k); } })) {
         showToast(v.emo + " " + v.n + " — 🤖 실시간 AI 성우로 읽습니다"); pgVoiceUi(); return;
       }
     } catch (e) {}
@@ -14150,6 +14214,9 @@ function playStrategySampleMp3(k) {
   try {
     if (window.__stgSample) { try { window.__stgSample.pause(); } catch (e) {} }
     const a = new Audio(STRATEGY_AUDIO_BASE + "sample-" + v.k + ".mp3");
+    /* v1.88 : 샘플 MP3 도 지금 구장공략 배속으로 — 폰 기본 음성 폴백(utterance.rate)과 같은 값 */
+    a.playbackRate = pgStrategySpeed();
+    try { a.preservesPitch = true; } catch (e) {}
     window.__stgSample = a;
     const p = a.play();
     if (p && p.catch) p.catch(function () { showToast(v.emo + " " + v.n + " 성우입니다. (" + v.d + ")"); });
@@ -27277,6 +27344,8 @@ function playStrategyHoles(slug, restart) {
   const url = strategyAudioUrl(slug);
   if (!url) { stgWalkTts(c, gen); const tag0 = (typeof pgVoiceTag === "function") ? pgVoiceTag() : "📱 폰 음성"; showToast(c.name + " — 이 구장은 녹음 MP3가 없어 " + (tag0.indexOf("AI 성우") >= 0 ? "🤖 실시간 AI 성우가 문장 단위로 읽습니다." : "폰 음성으로 읽습니다. (성우별 높낮이·속도로 구분)") + (aiCaddyToneNote() ? " · " + aiCaddyToneNote() : "")); return; }
   a.src = url;
+  /* v1.88 : 홀별 낭독 MP3 도 구장공략 배속 — 재생 중에 바꾸면 pgSpeedApplyLive 가 즉시 건다 */
+  try { a.playbackRate = pgStrategySpeed(); a.preservesPitch = true; } catch (e) {}
   STG_HOLE.onlyEnd = 0;
   try { a.currentTime = 0; } catch (e) {}
   a.ontimeupdate = function () {
@@ -27328,7 +27397,7 @@ function stgWalkTts(c, gen) {
   try {
     window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(strategyWalkText(c));
-    u.lang = "ko-KR"; u.rate = pgPhoneRate(aiVoiceRate()); u.pitch = aiVoicePitch(); u.volume = 1;
+    u.lang = "ko-KR"; u.rate = pgPhoneRate(aiVoiceRate(), "stg");   /* v1.88 : 구장공략·AI 캐디 배속 */ u.pitch = aiVoicePitch(); u.volume = 1;
     const v = aiCaddyPickVoice();
     if (v) u.voice = v;
     u.onend = function () { if (gen === STG_HOLE.gen) stopStrategyHoles(false); };
@@ -27793,8 +27862,8 @@ function pgPodEngineLabel() {
       }
     } catch (e) {}
   }
-  /* v1.86 : 지금 배속을 엔진 표시에 함께 적어 준다 */
-  return lab + " · ⚡ " + pgSpeedLabel(pgVoiceSpeedMul);
+  /* v1.88 : 팟캐스트는 팟캐스트 배속(기본 1.01)을 적는다 */
+  return lab + " · ⚡ " + pgSpeedLabel(pgPodcastSpeed());
 }
 function pgPodEngineNote() {
   if (PG_POD.playing && PG_POD.mode === "phone") return "📱 지금은 폰 기본 성우로 읽습니다 — 목소리가 끊기지 않게 이어서 읽고, 남/여는 음높이와 속도로 구분합니다.";
@@ -27980,7 +28049,7 @@ function pgPodSynthTurn(turn) {
   let chain = Promise.resolve();
   sents.forEach(function (s) {
     chain = chain.then(function () {
-      return PG_TTS.synthBase64(s, turn.key, { speedMul: pgVoiceSpeedMul }).then(function (r) {
+      return PG_TTS.synthBase64(s, turn.key, { speedMul: pgPodcastSpeed() }).then(function (r) {
         if (!r || !r.b64) return;
         rate = r.rate || rate;
         const f = pgPodB64ToFloat(r.b64);
@@ -27997,7 +28066,7 @@ function pgPodSynthTurn(turn) {
   return chain.then(function () { return all ? { pcm: all, rate: rate } : null; });
 }
 function pgPodTurnPcm(gen, i, turn) {
-  const k = turn.key + "#" + i + "@" + pgVoiceSpeedMul;   /* v1.86 : 속도가 바뀌면 옛 합성 조각을 쓰지 않는다 */
+  const k = turn.key + "#" + i + "@" + pgPodcastSpeed();   /* v1.88 : 팟캐스트 배속이 바뀌면 옛 합성 조각을 쓰지 않는다 */
   if (PG_POD.pcm[k]) return Promise.resolve(PG_POD.pcm[k]);
   if (PG_POD.jobs[k]) return PG_POD.jobs[k];
   const job = (PG_POD.chain || Promise.resolve()).then(function () {
@@ -28065,7 +28134,7 @@ function pgPodSayPhone(gen, i, turn) {
       const u = new SpeechSynthesisUtterance(pgPodSpeakText(turn.text));
       u.lang = "ko-KR";
       const prof = pgPodV(turn.key);
-      u.rate = pgPhoneRate(prof.rate || 1);
+      u.rate = pgPhoneRate(prof.rate || 1, "pod");   /* v1.88 : 팟캐스트 배속 */
       u.pitch = prof.pitch || 1;
       u.volume = 1;
       const v = pgPodPickDeviceVoice(turn.who);
@@ -28558,7 +28627,7 @@ function speakAiCaddyPhone(speakText) {
       if (!window.speechSynthesis || !aiCaddyTtsSupported()) return;
       const u = new SpeechSynthesisUtterance(speakText);
       u.lang = "ko-KR";
-      u.rate = pgPhoneRate(aiVoiceRate());
+      u.rate = pgPhoneRate(aiVoiceRate(), "stg");   /* v1.88 : 구장공략·AI 캐디 배속 */
       u.pitch = aiVoicePitch();
       u.volume = 1;
       aiCaddyVoiceObj = aiCaddyPickVoice() || aiCaddyVoiceObj;

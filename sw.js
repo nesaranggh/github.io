@@ -3,7 +3,7 @@
    전략: 네트워크 우선(network-first). 항상 최신 파일을 먼저 받고,
         인터넷이 없을 때만 캐시로 대신합니다. (오래된 버전이 눌러앉지 않음) */
 
-var PG_CACHE = "parkgolf-pro-2026-12-11-v188";
+var PG_CACHE = "parkgolf-pro-2026-12-11-v189";
 /* v188 : 비밀병기 v1.87 — ⚡ 성우 읽기 배속을 0.1 단위 열 칸(0.7~1.6, 중심 1.01)으로
    세분화하고 기본을 1.2×→1.01×로 낮췄습니다. AI 캐디·8 공략 성우 바·팟캐스트 플레이어
    세 곳 모두 [− 0.1] [1.01×] [+ 0.1] [기본 1.01] 스테퍼 + 5열 눈금 칩으로 같게 동기화,
@@ -33,7 +33,7 @@ var PG_CACHE = "parkgolf-pro-2026-12-11-v188";
    저장소 1GB 초과에 대응해 이 구장은 녹음 MP3를 만들지 않고, v1.83의 🤖 Supertonic 실시간 AI 성우·📱 폰 기본 성우가
    36홀 전체·티샷·어프로치·퍼팅·AI 캐디를 그 자리에서 읽습니다(STRATEGY_AUDIO_MAP 빈 목록 → 없는 MP3 요청 없음).
    현장감 일러스트 5장은 assets/uljin_wangpicheon/ 에서 같은 출처 GET 이라 자동 캐시됩니다. */
-var PG_PRECACHE = ["./icons/icon-pro-192.png", "./icons/icon-pro-header.png", "./icons/icon-draw-header.png", "./icons/icon-booking-header.png", "./notices/gathering_illust.webp", "./pg-tts.js?v=187"];
+var PG_PRECACHE = ["./icons/icon-pro-192.png", "./icons/icon-pro-header.png", "./icons/icon-draw-header.png", "./icons/icon-booking-header.png", "./notices/gathering_illust.webp", "./pg-tts.js?v=188"];
 
 self.addEventListener("install", function (event) {
   self.skipWaiting();

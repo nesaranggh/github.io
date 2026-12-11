@@ -61,9 +61,10 @@
   ];
   var TOTAL_MB = 277;   /* 음성 모델 262MB + 추론 엔진 15MB */
 
-  /* v1.87 : ⚡ 배속 — 호출할 때 넘긴 speedMul 을 성우 기본 속도에 곱한다.
-     기본 1.01배(0.1 눈금의 중심, 예전 1.2배), 허용 0.6~1.9배. */
-  var DEFAULT_SPEED_MUL = 1.01;
+  /* v1.88 : ⚡ 배속 — 호출할 때 넘긴 speedMul 을 성우 기본 속도에 곱한다.
+     기본 1.0배 = 원배속(녹음 그대로의 기준), 허용 0.6~1.9배.
+     구장공략·AI 캐디는 1.0(원배속), 팟캐스트는 1.01 을 앱이 명시적으로 넘긴다. */
+  var DEFAULT_SPEED_MUL = 1.0;
   function speedMulOf(opts) {
     var m = (opts && typeof opts.speedMul === "number") ? opts.speedMul : DEFAULT_SPEED_MUL;
     if (!isFinite(m) || m <= 0) m = DEFAULT_SPEED_MUL;
