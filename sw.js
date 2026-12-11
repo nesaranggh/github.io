@@ -1,9 +1,17 @@
-/* 파크골프 AI 프로 — Service Worker (v188 · 2026-12-11 비밀병기 v1.87 · 범용 v1.39b ⚡ 성우 읽기 배속 0.1 단위·기본 1.01× + AI 캐디 안 🎙️ 구장 팟캐스트 — 세 앱 공통)
+/* 파크골프 AI 프로 — Service Worker (v190 · 2026-12-11 비밀병기 v1.89 · 범용 v1.39b 🎧 성우→배속 순서 + AI 캐디 상단 3탭(구장 전체듣기·핵심요약·샷·상황별) — 세 앱 공통)
    홈 화면 아이콘을 정식 앱(WebAPK)으로 설치되게 하는 최소 구성.
    전략: 네트워크 우선(network-first). 항상 최신 파일을 먼저 받고,
         인터넷이 없을 때만 캐시로 대신합니다. (오래된 버전이 눌러앉지 않음) */
 
-var PG_CACHE = "parkgolf-pro-2026-12-11-v189";
+var PG_CACHE = "parkgolf-pro-2026-12-11-v190";
+/* v190 : 비밀병기 v1.89 — ① [⛳ 8 공략] 성우 바·AI 캐디 [🎯 샷·상황별 듣기] 모두 성우 선택(6명 + AI/폰 엔진)을
+   맨 위에 두고 그 바로 아래에 [⚡ 읽기 속도] 배속 칸을 붙였습니다(팟캐스트 1.01×·구장공략 1.0× 독립 유지).
+   ② AI 캐디 위 탭을 세 칸 — [🎧 구장 전체듣기] [🎙️ 핵심요약(팟캐스트)] [🎯 샷·상황별 듣기].
+   ③ [🎧 구장 전체듣기]는 지금 고른 구장의 1번 홀부터 마지막 홀까지 이어 듣는 칸으로, 구장 선택·코스/홀 바로가기·
+   ▶/⏸/⏹·⏮ 이전 홀·⏭ 다음 홀·지금 읽는 홀과 한 줄 요약을 담았습니다. 녹음 MP3가 있으면 그 성우 MP3
+   (playbackRate = 구장공략 배속), 홀 위치 표가 있으면 MP3 안에서 홀을 짚어 이동, 그 밖에는 🤖 Supertonic
+   실시간 합성(speedMul)·📱 폰 기본 성우(rate)가 홀마다 읽습니다. ④ 탭 전환은 뒤로가기 스택에 쌓이고
+   전환·정지·닫기에서 재생 중인 MP3·TTS는 즉시 멈춥니다. 추가 MP3 0개. pg-tts.js?v=189. */
 /* v188 : 비밀병기 v1.87 — ⚡ 성우 읽기 배속을 0.1 단위 열 칸(0.7~1.6, 중심 1.01)으로
    세분화하고 기본을 1.2×→1.01×로 낮췄습니다. AI 캐디·8 공략 성우 바·팟캐스트 플레이어
    세 곳 모두 [− 0.1] [1.01×] [+ 0.1] [기본 1.01] 스테퍼 + 5열 눈금 칩으로 같게 동기화,
@@ -33,7 +41,7 @@ var PG_CACHE = "parkgolf-pro-2026-12-11-v189";
    저장소 1GB 초과에 대응해 이 구장은 녹음 MP3를 만들지 않고, v1.83의 🤖 Supertonic 실시간 AI 성우·📱 폰 기본 성우가
    36홀 전체·티샷·어프로치·퍼팅·AI 캐디를 그 자리에서 읽습니다(STRATEGY_AUDIO_MAP 빈 목록 → 없는 MP3 요청 없음).
    현장감 일러스트 5장은 assets/uljin_wangpicheon/ 에서 같은 출처 GET 이라 자동 캐시됩니다. */
-var PG_PRECACHE = ["./icons/icon-pro-192.png", "./icons/icon-pro-header.png", "./icons/icon-draw-header.png", "./icons/icon-booking-header.png", "./notices/gathering_illust.webp", "./pg-tts.js?v=188"];
+var PG_PRECACHE = ["./icons/icon-pro-192.png", "./icons/icon-pro-header.png", "./icons/icon-draw-header.png", "./icons/icon-booking-header.png", "./notices/gathering_illust.webp", "./pg-tts.js?v=189"];
 
 self.addEventListener("install", function (event) {
   self.skipWaiting();
