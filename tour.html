@@ -8,6 +8,10 @@
 <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-booking-180.png?v=191">
 <link rel="manifest" href="manifest-tour.json?v=191">
 <title>전국 파크골프 투어 · 기차·버스타고 · 내차타고 · 배낭매고 (전자책 초안)</title>
+<!-- v1.93 : ⭐ 맛집·명소 카드를 누르면 상세 시트 — 별표(★★★) 선호 등급·분류·영업시간·대표 메뉴·주차·팁·주소 복사·전화·카카오맵·길찾기.
+     카드는 별표 내림차순 → 거리 오름차순으로 정렬하고, 6곳 이상이면 상위 5곳 + [전체 N곳 더보기]로 접어 둡니다(구장당 10~20곳 확장 대비).
+     상세 시트를 열면 사용자 터치 안에서 history 1칸을 쌓고, 닫기 버튼·바깥 터치·안드로이드 뒤로가기가 모두 history.go(-1) 같은 길로 구장 상세 화면에 정확히 돌아옵니다.
+     tour_db.json 명품 11선 66곳(맛집 33·명소 33)에 카카오맵 장소 정보로 확인한 상세를 붙였습니다. v1.93 / sw v194 -->
 <!-- v1.92 : 🍽🏞 명품 11선에 운영 상태·최근 확인일·주변 맛집·관광명소를 붙였습니다.
      tour_db.json 각 구장에 status(정상·안내·휴장)·statusNote·checkedAt·food·spots 를 넣고,
      상세 화면은 최근 확인 배지 → 상태 콜아웃 → 구장 정보 → 가는 길 → 주변 명소 → 주변 맛집 순서로 읽힙니다.
@@ -286,6 +290,76 @@
   .near .tip b{color:var(--green2)}
   .near .empty-in{padding:11px 12px; font-size:12.5px; color:var(--muted); line-height:1.65; font-weight:700}
 
+  /* ── v1.93 : 별표 선호도 · 카드 상세 열기 · 맛집/명소 상세 시트 ── */
+  .near li.pl{cursor:pointer; -webkit-user-select:none; user-select:none}
+  .near li.pl:active{background:#f4ead3}
+  .near li.pl:focus-visible{outline:2px solid var(--green3); outline-offset:-2px}
+  .near .nm{align-items:baseline; flex-wrap:wrap}
+  .st{font-size:11px; font-weight:900; letter-spacing:.4px; color:#c2a25e}
+  .st.s3{color:#b8860b}
+  .st.s2{color:#c99a2e}
+  .st.s1{color:#b3a68a}
+  .near .plcap{
+    margin-left:auto; flex:0 0 auto; font-size:9.5px; font-weight:900; color:#8a7a54;
+    border:1px solid var(--line2); border-radius:999px; padding:1px 6px; background:#fffdf6; white-space:nowrap;
+  }
+  .near li.hid{display:none}
+  .near .morebtn{
+    display:block; width:calc(100% - 24px); margin:9px 12px 11px; padding:9px 8px;
+    border:1px dashed var(--line2); border-radius:9px; background:#fffdf6; color:var(--green2);
+    font-size:11.5px; font-weight:900; letter-spacing:-.2px;
+  }
+  .near .morebtn:active{background:#f2e8d2}
+
+  /* 상세 시트 */
+  .pmask{
+    position:fixed; inset:0; z-index:100; background:rgba(12,28,18,.52);
+    display:flex; align-items:flex-end; justify-content:center;
+  }
+  .psheet{
+    width:100%; max-width:540px; max-height:88vh; overflow-y:auto; -webkit-overflow-scrolling:touch;
+    background:var(--card); border-radius:18px 18px 0 0; border-top:3px solid var(--gold2);
+    box-shadow:0 -14px 44px rgba(18,30,20,.4); padding-bottom:calc(14px + env(safe-area-inset-bottom));
+  }
+  .pstop{
+    position:sticky; top:0; z-index:2; display:flex; align-items:center; gap:8px;
+    padding:10px 14px 9px; background:linear-gradient(180deg,#fffdf6 70%,rgba(255,253,246,.92));
+    border-bottom:1px solid var(--line);
+  }
+  .pstop .pk{font-size:11px; font-weight:900; color:#6d4d06; background:#fbecd0; border:1px solid #e3c98f; border-radius:999px; padding:3px 9px}
+  .pstop .pk.sp{color:#1b5a3c; background:#e8f3ea; border-color:#bcd7c3}
+  .pstop .px{
+    margin-left:auto; width:32px; height:32px; border-radius:999px; border:1px solid var(--line2);
+    background:#fffdf6; color:var(--ink); font-size:14px; font-weight:900; line-height:1;
+  }
+  .pwrap{padding:12px 15px 4px}
+  .pwrap h3{margin:0 0 4px; font-family:var(--serif); font-size:21px; line-height:1.32; letter-spacing:-.7px; color:var(--green)}
+  .pstars{display:flex; align-items:center; gap:6px; margin:0 0 7px}
+  .pstars .big{font-size:16px; letter-spacing:1px; color:#c2a25e}
+  .pstars .big.s3{color:#b8860b}
+  .pstars .big.s2{color:#c99a2e}
+  .pstars .lb{font-size:10.5px; font-weight:900; color:#8a7a54; border:1px solid var(--line2); border-radius:999px; padding:2px 8px; background:#fffdf6}
+  .pcat{display:flex; flex-wrap:wrap; gap:5px; margin:0 0 10px}
+  .pcat span{font-size:11px; font-weight:900; color:#4b4433; background:#f3ecda; border:1px solid var(--line); border-radius:7px; padding:2px 7px}
+  .prow{display:flex; gap:9px; padding:9px 0; border-top:1px dotted var(--line)}
+  .prow:first-of-type{border-top:1px solid var(--line2)}
+  .plb{flex:0 0 62px; font-size:10.5px; font-weight:900; color:#8a7a54; letter-spacing:-.2px; padding-top:1px}
+  .pvl{flex:1; min-width:0; font-size:12.5px; line-height:1.68; color:var(--ink2); font-weight:700; letter-spacing:-.2px}
+  .pvl.warn2{color:#9a6a2a}
+  .pvl em{font-style:normal; color:var(--green2); font-weight:900}
+  .pmini{
+    display:inline-block; margin-top:4px; border:1px solid var(--line2); background:#fffdf6; color:var(--green2);
+    border-radius:7px; padding:3px 8px; font-size:10.5px; font-weight:900;
+  }
+  .pacts{display:flex; flex-wrap:wrap; gap:7px; margin:12px 0 4px; padding-top:11px; border-top:1px solid var(--line2)}
+  .pact{
+    flex:1 1 auto; min-width:104px; text-align:center; text-decoration:none;
+    border:1px solid var(--line2); border-radius:9px; background:#fffdf6; color:var(--green2);
+    padding:10px 8px; font-size:11.5px; font-weight:900; letter-spacing:-.2px;
+  }
+  .pact.k{background:var(--green); border-color:var(--green); color:#f8eed2}
+  .pfootn{margin:9px 0 2px; font-size:10px; line-height:1.7; color:#9a8f78; font-weight:700; text-align:center}
+
   .toast{
     position:fixed; left:50%; bottom:26px; transform:translateX(-50%) translateY(14px);
     background:rgba(20,45,30,.94); color:#f7efd8; font-size:12.5px; font-weight:800;
@@ -408,7 +482,7 @@
       명품 11선은 구장별 상세 자료로 코스·운영·가는 길을 보강했습니다.
       연락처와 주소는 원천에 있는 값만 실었고, 없는 곳은 비워 두었습니다.
       방문 전에는 꼭 구장·지자체 공지로 운영 시간과 예약 가능 여부를 확인하세요.
-      <br><b>2026-12-11 · 전자책 초안 v1.92</b>
+      <br><b>2026-12-11 · 전자책 초안 v1.93</b>
     </div>
   </main>
 
@@ -422,6 +496,17 @@
     </div>
     <article class="page" id="pageBody"></article>
   </section>
+
+  <!-- ── v1.93 : 맛집·명소 상세 시트 ── -->
+  <div class="pmask hidden" id="pAsk" role="dialog" aria-modal="true" aria-labelledby="pName">
+    <div class="psheet" id="pSheet">
+      <div class="pstop">
+        <span class="pk" id="pKind">🍽️ 맛집</span>
+        <button class="px" id="pClose" aria-label="상세 닫기">✕</button>
+      </div>
+      <div class="pwrap" id="pBody"></div>
+    </div>
+  </div>
 
   <div class="toast" id="toast"></div>
 
@@ -444,7 +529,7 @@
   var PAGE = 60;
   var K_FAV = "pg_tour_fav_v1", K_LAST = "pg_tour_last_v1";
   var S = { db:null, all:[], list:[], shown:0, region:"전체", quick:"", q:"", idx:-1,
-            favs:{}, last:null, embed:/[?&]embed=1/.test(location.search) };
+            favs:{}, last:null, pm:null, embed:/[?&]embed=1/.test(location.search) };
   var $ = function(id){ return document.getElementById(id); };
 
   if (S.embed) document.body.classList.add("embed");
@@ -470,11 +555,11 @@
     var pv = $("pageView");
     var isPage = !!(pv && !pv.classList.contains("hidden"));
     return { tt:1, v: isPage ? "page" : "list", q:S.q, region:S.region, quick:S.quick,
-             i:S.idx, n:S.shown,
+             i:S.idx, n:S.shown, pl:S.pm ? (S.pm.kind + ":" + S.pm.i) : "",
              y:Math.round(window.pageYOffset || window.scrollY || 0),
              py:Math.round((pv && pv.scrollTop) || 0) };
   }
-  function snapKey(s){ return [s.v, s.q, s.region, s.quick, s.i].join("|"); }
+  function snapKey(s){ return [s.v, s.q, s.region, s.quick, s.i, s.pl || ""].join("|"); }
   /* 바닥 가드를 채운다 — 사용자 터치 안에서만 실제로 쌓인다(목록 바닥에서만) */
   function tArm(){
     if (T.inPop || T.allowExit || T.applying) return 0;
@@ -765,24 +850,152 @@
     return '<div class="' + cls + '"><span class="sbt">' + t + "</span>" + esc(c.statusNote) +
       (c.statusSource ? '<span class="sbs">자료 · ' + esc(c.statusSource) + "</span>" : "") + "</div>";
   }
-  function nearBlock(title, items, tip, generic){
-    var list = items || [];
+  function nearBlock(title, items, tip, generic, kind){
+    var list = (items || []).slice().sort(function(a, b){
+      return (b.stars || 0) - (a.stars || 0) || (a.km || 99) - (b.km || 99) || (a.min || 99) - (b.min || 99);
+    });
     var body;
     if (list.length){
-      body = '<ul>' + list.map(function(p){
+      body = '<ul>' + list.map(function(p, i){
         var map = p.mapUrl ? '<a class="go" href="' + esc(p.mapUrl) + '" target="_blank" rel="noopener">📍 지도</a>' : "";
         var dist = [];
         if (p.km) dist.push(p.km + "km");
         if (p.min) dist.push("차 " + p.min + "분");
-        return '<li><span class="tx"><span class="nm">' + esc(p.name) + '</span>' +
-          (p.note ? '<span class="ds">' + esc(p.note) + "</span>" : "") +
+        var sub = [p.category, p.note].filter(Boolean).join(" · ");
+        return '<li class="pl' + (i >= 5 ? " hid" : "") + '" data-place="' + kind + ":" + i + '" data-i="' + i + '" role="button" tabindex="0" aria-label="' + esc(p.name) + ' 상세 보기">' +
+          '<span class="tx"><span class="nm">' + starBadge(p.stars) + " " + esc(p.name) +
+            '<span class="plcap">상세 ›</span></span>' +
+          (sub ? '<span class="ds">' + esc(sub) + "</span>" : "") +
           (dist.length ? '<span class="dist">' + dist.join(" · ") + "</span>" : "") +
           "</span>" + map + "</li>";
-      }).join("") + "</ul>" + (tip ? '<p class="tip">' + tip + "</p>" : "");
+      }).join("") + "</ul>" +
+      (list.length > 5 ? '<button class="morebtn" data-more="' + kind + '" data-total="' + list.length + '">➕ 전체 ' + list.length + "곳 더보기</button>" : "") +
+      (tip ? '<p class="tip">' + tip + "</p>" : "");
     } else {
       body = '<p class="empty-in">' + generic + "</p>";
     }
-    return '<div class="near"><h4>' + title + "</h4>" + body + "</div>";
+    return '<div class="near" data-kind="' + kind + '"><h4>' + title + "</h4>" + body + "</div>";
+  }
+
+  /* ── v1.93 : 별표 선호도 · 맛집/명소 상세 시트 ── */
+  var STARL = {3:"대표 추천", 2:"인기", 1:"후보"};
+  var KINDNAME = {food:"🍽️ 맛집", spots:"🏞️ 명소"};
+  function starTxt(n){
+    n = Math.max(1, Math.min(3, n || 1));
+    var s = "";
+    for (var i = 0; i < n; i++) s += "★";
+    return s;
+  }
+  function starBadge(n){
+    n = Math.max(1, Math.min(3, n || 1));
+    return '<span class="st s' + n + '" title="' + STARL[n] + '">' + starTxt(n) + "</span>";
+  }
+  function sortNear(c, kind){
+    return (c[kind] || []).slice().sort(function(a, b){
+      return (b.stars || 0) - (a.stars || 0) || (a.km || 99) - (b.km || 99) || (a.min || 99) - (b.min || 99);
+    });
+  }
+
+  function placeHTML(c, p, kind, total, i){
+    var tel = (p.phone || "").replace(/[^0-9]/g, "");
+    var dist = [];
+    if (p.km) dist.push("구장에서 " + p.km + "km");
+    if (p.min) dist.push("차로 " + p.min + "분");
+    var n = Math.max(1, Math.min(3, p.stars || 1));
+    var food = (kind === "food");
+    var rows = "";
+    function row(label, value, extra){
+      return '<div class="prow"><span class="plb">' + label + '</span><span class="pvl">' + value + (extra || "") + "</span></div>";
+    }
+    var addrVal = esc(p.address || "주소 미확인");
+    var addrExtra = p.address ? '<br><button class="pmini" data-copy2="' + esc(p.address) + '">📋 주소 복사</button>' : "";
+    rows += row("주소", addrVal, addrExtra);
+    var distVal = esc(dist.length ? dist.join(" · ") : "구장 인근");
+    rows += row("거리", distVal, '<br><span style="font-size:10.5px;color:#9a8f78;font-weight:800">' + fmtDay(c.checkedAt) + " 기준 길찾기 값</span>");
+    var hoursVal = p.hours ? esc(p.hours) : '<span class="warn2">확인된 시간이 없습니다 — 방문 전 확인 권장</span>';
+    rows += row(food ? "영업시간" : "운영시간", hoursVal);
+    if (p.signature) rows += row(food ? "대표 메뉴" : "볼거리", esc(p.signature));
+    if (p.parking) rows += row("주차", esc(p.parking));
+    if (p.tip) rows += row("파크골퍼 팁", esc(p.tip));
+
+    var btns = "";
+    if (tel) btns += '<a class="pact" href="tel:' + esc(tel) + '">📞 전화 걸기</a>';
+    var mapHref = p.mapUrl || ("https://map.kakao.com/?q=" + encodeURIComponent(p.name + " " + (p.address || "")));
+    btns += '<a class="pact" href="' + esc(mapHref) + '" target="_blank" rel="noopener">📍 카카오맵 보기</a>';
+    var dirHref = (p.lat && p.lon)
+      ? ("https://map.kakao.com/link/to/" + encodeURIComponent(p.name) + "," + p.lat + "," + p.lon)
+      : ("https://map.kakao.com/?q=" + encodeURIComponent(p.name + " " + (p.address || "")));
+    btns += '<a class="pact k" href="' + esc(dirHref) + '" target="_blank" rel="noopener">🧭 길찾기</a>';
+
+    var head = "";
+    head += '<h3 id="pName">' + esc(p.name) + "</h3>";
+    head += '<div class="pstars"><span class="big s' + n + '">' + starTxt(n) + '</span><span class="lb">' + STARL[n] + "</span>";
+    head += '<span class="lb" style="border:0;background:none;color:#9a8f78;padding:0">' + (i + 1) + " / " + total + "곳</span></div>";
+    head += '<div class="pcat"><span>' + esc(p.category || (food ? "맛집" : "명소")) + "</span>";
+    head += food ? "<span>🍽️ 맛집</span>" : "<span>🏞️ 명소</span>";
+    head += "</div>";
+
+    var foot = '<p class="pfootn">최근 확인 : ' + fmtDay(c.checkedAt) + " · 자료 · 카카오맵 장소 정보";
+    foot += food ? " · 방문 전 영업시간·휴무를 한 번 더 확인하세요." : " · 계절·날씨·정비로 쉬는 날이 있습니다.";
+    foot += "</p>";
+
+    return head + rows + '<div class="pacts">' + btns + "</div>" + foot;
+  }
+
+  function wirePlace(c, p){
+    var body = $("pBody");
+    body.querySelectorAll("[data-copy2]").forEach(function(b){
+      b.addEventListener("click", function(){
+        var v = b.getAttribute("data-copy2") || "";
+        var done = function(){ toast("주소를 복사했습니다"); };
+        if (navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(v).then(done, function(){ legacyCopy(v); done(); });
+        } else { legacyCopy(v); done(); }
+      });
+    });
+  }
+
+  function openPlaceRaw(kind, i){
+    var c = S.list[S.idx];
+    if (!c) return;
+    var arr = sortNear(c, kind);
+    var p = arr[i];
+    if (!p) return;
+    S.pm = { kind:kind, i:i };
+    $("pKind").textContent = KINDNAME[kind] || "상세";
+    $("pKind").className = "pk" + (kind === "spots" ? " sp" : "");
+    $("pBody").innerHTML = placeHTML(c, p, kind, arr.length, i);
+    $("pAsk").classList.remove("hidden");
+    document.body.style.overflow = "hidden";
+    try { $("pSheet").scrollTop = 0; } catch(e){}
+    wirePlace(c, p);
+  }
+  function closePlaceRaw(){
+    S.pm = null;
+    $("pAsk").classList.add("hidden");
+    $("pBody").innerHTML = "";
+    if ($("pageView").classList.contains("hidden")) document.body.style.overflow = "";
+  }
+  /* v1.93 : 카드를 누르면 뒤로가기 1칸을 쌓고 상세 시트를 연다(사용자 터치 안에서) */
+  function openPlace(kind, i){
+    if (T.inPop || T.allowExit || T.applying){ openPlaceRaw(kind, i); return; }
+    var before = snapNow();
+    openPlaceRaw(kind, i);
+    var after = snapNow();
+    if (snapKey(before) === snapKey(after)) return;
+    tPushPair(before, after);
+  }
+  /* v1.93 : 닫기는 뒤로가기와 같은 길(history.go(-1))로 — 구장 상세로 정확히 돌아온다 */
+  function closePlace(){
+    if (!S.pm) return;
+    var st = null;
+    try { st = history.state; } catch(e){}
+    if (st && st.tt === 1 && st.k === "s" && T.screens > 0){
+      try { history.go(-1); } catch(e){}
+      setTimeout(function(){ if (S.pm) closePlaceRaw(); }, 420);
+      return;
+    }
+    closePlaceRaw();
   }
 
   function pageHTML(c){
@@ -857,11 +1070,11 @@
       "주차·진입로 정보는 아직 정리 전입니다. 대부분 하천 둔치·공원 구장이라 구장 앞 주차장을 함께 쓰니, " +
       "대회·행사가 있는 날은 조금 일찍 도착하는 편이 좋습니다.");
     html += nearBlock("🏞️ 주변 가 볼만한 곳 (관광명소 추천)", c.spots,
-      "<b>운영시간·주차를 확인하고 가세요</b> — 명소는 계절·날씨·정비로 잠시 막힐 수 있습니다. 거리와 차량 시간은 " + fmtDay(c.checkedAt) + " 기준 길찾기 값입니다.",
-      "이 구장의 주변 관광명소는 아직 정리 전입니다. <b>매일 순환 업데이트 중</b>이라 차례가 오면 채워집니다. 그전에는 위 주소로 지도를 열어 주변 명소를 찾아보세요.");
+      "<b>운영시간·주차를 확인하고 가세요</b> — 명소는 계절·날씨·정비로 잠시 달힐 수 있습니다. 별표는 파크골퍼 기준 선호 등급이고, 거리와 차량 시간은 " + fmtDay(c.checkedAt) + " 기준 길찾기 값입니다.",
+      "이 구장의 주변 관광명소는 아직 정리 전입니다. <b>매일 순환 업데이트 중</b>이라 차례가 오면 채워집니다. 그전에는 위 주소로 지도를 열어 주변 명소를 찾아보세요.", "spots");
     html += nearBlock("🍽️ 주변 맛집 (먹거리 추천)", c.food,
-      "<b>방문 전 영업시간·휴무 확인 권장</b> — 지도 버튼은 카카오맵 검색으로 열립니다. 거리와 차량 시간은 " + fmtDay(c.checkedAt) + " 기준 길찾기 값입니다.",
-      "이 구장의 주변 맛집은 아직 정리 전입니다. <b>매일 순환 업데이트 중</b>이라 차례가 오면 채워집니다. 그전에는 위 지도 링크로 주변 식당을 찾아보세요.");
+      "<b>방문 전 영업시간·휴무 확인 권장</b> — 카드를 누르면 영업시간·대표 메뉴·주차·길찾기가 한창에 열립니다. 거리와 차량 시간은 " + fmtDay(c.checkedAt) + " 기준 길찾기 값입니다.",
+      "이 구장의 주변 맛집은 아직 정리 전입니다. <b>매일 순환 업데이트 중</b>이라 차례가 오면 채워집니다. 그전에는 위 지도 링크로 주변 식당을 찾아보세요.", "food");
     html += '<div class="acts">' +
       '<a class="act k" href="booking.html" target="_blank" rel="noopener">🌐 예약 페이지</a>' +
       '<a class="act g" href="https://map.kakao.com/?q=' + mapQ + '" target="_blank" rel="noopener">🗺️ 길찾기</a>' +
@@ -881,6 +1094,7 @@
 
   function openPageRaw(i){
     if (!S.list.length) return;
+    if (S.pm) closePlaceRaw();
     S.idx = Math.max(0, Math.min(S.list.length - 1, i));
     var c = S.list[S.idx];
     var body = $("pageBody");
@@ -937,8 +1151,13 @@
       if (s.v === "page" && S.list.length){
         openPageRaw(s.i || 0);
         try { $("pageView").scrollTop = s.py || 0; } catch(e){}
+        if (s.pl){
+          var pp = String(s.pl).split(":");
+          openPlaceRaw(pp[0], parseInt(pp[1], 10) || 0);
+        }
       } else {
         S.idx = -1;
+        if (S.pm) closePlaceRaw();
         showList();
         try { window.scrollTo(0, s.y || 0); } catch(e){}
       }
@@ -947,6 +1166,32 @@
 
   function wirePage(c){
     var body = $("pageBody");
+    /* v1.93 : 맛집·명소 카드 → 상세 시트 (지도 버튼은 따로 동작) */
+    body.querySelectorAll("[data-place]").forEach(function(li){
+      function go(e){
+        if (e.target && e.target.closest && e.target.closest("a")) return;
+        var v = (li.getAttribute("data-place") || "").split(":");
+        openPlace(v[0], parseInt(v[1], 10) || 0);
+      }
+      li.addEventListener("click", go);
+      li.addEventListener("keydown", function(e){
+        if (e.key === "Enter" || e.key === " "){ e.preventDefault(); go(e); }
+      });
+    });
+    /* v1.93 : 6곳 이상일 때 전체 보기 / 접기 */
+    body.querySelectorAll("[data-more]").forEach(function(b){
+      b.addEventListener("click", function(){
+        var box = b.closest(".near");
+        if (!box) return;
+        var open = box.getAttribute("data-open") === "1";
+        box.querySelectorAll("li.pl").forEach(function(li){
+          var i = parseInt(li.getAttribute("data-i"), 10) || 0;
+          li.classList.toggle("hid", open ? (i >= 5) : false);
+        });
+        box.setAttribute("data-open", open ? "0" : "1");
+        b.textContent = open ? ("➕ 전체 " + b.getAttribute("data-total") + "곳 더보기") : "접기";
+      });
+    });
     body.querySelectorAll("[data-copy]").forEach(function(b){
       b.addEventListener("click", function(){
         var v = b.getAttribute("data-copy") || "";
@@ -1076,9 +1321,14 @@
 
     document.addEventListener("keydown", function(e){
       if ($("pageView").classList.contains("hidden")) return;
+      if (e.key === "Escape"){
+        if (S.pm){ closePlace(); return; }
+        closePage();
+        return;
+      }
+      if (S.pm) return;
       if (e.key === "ArrowRight" && S.idx < S.list.length - 1) openPage(S.idx + 1);
       if (e.key === "ArrowLeft" && S.idx > 0) openPage(S.idx - 1);
-      if (e.key === "Escape") closePage();
     });
 
     /* 좌우 스와이프로 책장 넘기기 */
@@ -1123,6 +1373,10 @@
     $("exitStay").addEventListener("click", function(){ tCloseExit(); try { tArm(); } catch(e){} });
     $("exitGo").addEventListener("click", tLeave);
     $("exitVeil").addEventListener("click", function(e){ if (e.target === $("exitVeil")) tCloseExit(); });
+
+    /* v1.93 : 상세 시트 닫기 — 버튼과 바깥 터치 모두 뒤로가기와 같은 길 */
+    $("pClose").addEventListener("click", closePlace);
+    $("pAsk").addEventListener("click", function(e){ if (e.target === $("pAsk")) closePlace(); });
 
     /* 사진이 깨졌을 때 삽화로 */
     window.__artFallback = function(id){
