@@ -505,6 +505,7 @@
       }
       return true;
     });
+    if (S.quick === "featured") S.list.sort(function(a, b){ return (a.tourNo || 99) - (b.tourNo || 99); });
     S.shown = PAGE;
     renderCards(true);
   }
