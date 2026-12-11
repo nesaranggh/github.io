@@ -452,7 +452,7 @@
       <div class="badges">
         <span class="badge"><b id="cbTotal">623</b>곳 수록</span>
         <span class="badge">상세 투어 가이드 <b id="cbFeat">11</b>곳 완성</span>
-        <span class="badge">🍽🏞 주변 맛집·명소 <b>11</b>곳</span>
+        <span class="badge">🍽️🏞️ 주변 맛집·명소 <b>11</b>곳</span>
         <span class="badge stamp">전국 17개 시도</span>
       </div>
     </div>
@@ -813,7 +813,7 @@
       '<span class="seal">' + esc(regionOf(c).slice(0,2)) + '<small>' + (c.holes ? c.holes + "홀" : "—") + "</small></span>" +
       '<span><span class="cname">' + nm + '</span><span class="csub">' + esc(sub) +
         ' · <em>' + esc(holesTxt(c)) + '</em> · ' + esc(catText(c)) +
-        (c.food && c.food.length ? ' · <em>🍽 맛집 ' + c.food.length + "</em>" : "") + "</span></span>" +
+        (c.food && c.food.length ? ' · <em>🍽️ 맛집 ' + c.food.length + "</em>" : "") + "</span></span>" +
       mark + "</div>";
   }
 
@@ -1059,8 +1059,8 @@
     html += '<p class="pmeta">' + esc([rshort(c), c.sigungu, c.kind].filter(Boolean).join(" · ")) + "</p>";
     if (c.checkedAt){
       html += '<div class="chkrow"><span class="chk">🗓️ 최근 확인 <b>' + fmtDay(c.checkedAt) + "</b></span>";
-      if (c.food && c.food.length) html += '<span class="chk">🍽 주변 맛집 <b>' + c.food.length + "</b></span>";
-      if (c.spots && c.spots.length) html += '<span class="chk">🏞 주변 명소 <b>' + c.spots.length + "</b></span>";
+      if (c.food && c.food.length) html += '<span class="chk">🍽️ 주변 맛집 <b>' + c.food.length + "</b></span>";
+      if (c.spots && c.spots.length) html += '<span class="chk">🏞️ 주변 명소 <b>' + c.spots.length + "</b></span>";
       html += "</div>";
     }
     html += statusBlock(c);
