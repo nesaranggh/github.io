@@ -8,6 +8,11 @@
 <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-booking-180.png?v=191">
 <link rel="manifest" href="manifest-tour.json?v=191">
 <title>전국 파크골프 투어 · 기차·버스타고 · 내차타고 · 배낭매고 (전자책 초안)</title>
+<!-- v1.92 : 🍽🏞 명품 11선에 운영 상태·최근 확인일·주변 맛집·관광명소를 붙였습니다.
+     tour_db.json 각 구장에 status(정상·안내·휴장)·statusNote·checkedAt·food·spots 를 넣고,
+     상세 화면은 최근 확인 배지 → 상태 콜아웃 → 구장 정보 → 가는 길 → 주변 명소 → 주변 맛집 순서로 읽힙니다.
+     일반 구장은 "매일 순환 업데이트 중" 안내를 보여 주고, rotationCursor 로 하루 3곳씩 채워 갑니다.
+     v1.91 / sw v192 -->
 <!-- v1.91 : ⬅️ 뒤로가기 히스토리 + 바닥 가드 — 구장 상세를 보다가 안드로이드 뒤로가기를 누르면
      브라우저 탭이 그냥 닫히던 것을 고쳤습니다. v1.82 원칙 그대로 ① history.pushState 는 사용자 터치
      (pointerdown·click·touchend·keydown) 안에서만 부르고 popstate 콜백 안에서는 부르지 않는다
@@ -18,7 +23,7 @@
      뒤로가기와 같은 길로 돌아갑니다 ④ 더 돌아갈 화면이 없는 바닥에서는 탭이 곧바로 닫히지 않고
      [계속 보기][닫기] 확인창이 뜹니다(취소하면 현재 화면 유지 + 다음 터치에서 가드 재충전)
      ⑤ 비밀병기 11 투어 탭(iframe)에서는 바닥 뒤로가기를 부모 앱의 뒤로가기 흐름으로 넘깁니다(postMessage).
-     v1.91 / sw v192 -->
+     v1.92 / sw v193 -->
 <!-- v1.90 : 📘 전국 파크골프 투어 전자책 초안 — tour_db.json 623곳을 책처럼 읽는 독립 페이지.
      ① 표지 배너(아이보리 종이·딥그린·골드) + `623곳 수록 · 상세 투어 가이드 11곳 완성` 배지
      ② 목차(17개 시도 필터)·검색·⭐ 명품 11선·❤️ 찜한 구장 + 이어 읽기
@@ -240,6 +245,46 @@
   }
   .pfoot .pbtn{flex:1; padding:13px 8px; font-size:13px; text-align:center}
   .pnote{margin:14px 0 0; font-size:10.5px; color:#9a8f78; line-height:1.7; text-align:center}
+  /* ── v1.92 : 최근 확인일 · 운영 상태 · 주변 맛집/명소 ── */
+  .chkrow{display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:9px 0 0}
+  .chk{
+    display:inline-flex; align-items:center; gap:4px; font-size:10.5px; font-weight:900;
+    color:#5b5342; background:#fffdf4; border:1px solid var(--line2); border-radius:999px; padding:3px 9px;
+  }
+  .chk b{color:var(--green2)}
+  .statusbox{
+    margin:10px 0 0; border-radius:10px; padding:10px 12px; font-size:12.5px; line-height:1.65;
+    font-weight:700; letter-spacing:-.2px; border:1px solid #e3c98f; background:#fdf1cf; color:#6d4d06;
+  }
+  .statusbox.closed{border-color:#e3c0bc; background:#fbeceb; color:#8d2b2b}
+  .statusbox .sbt{display:block; font-size:11.5px; font-weight:900; margin-bottom:3px}
+  .statusbox .sbs{display:block; margin-top:5px; font-size:10.5px; font-weight:700; color:#9a8f78}
+  .near{
+    margin-top:10px; border:1px solid var(--line); border-radius:10px; overflow:hidden;
+    background:linear-gradient(180deg,#fffdf6,#faf4e4);
+  }
+  .near h4{
+    margin:0; font-size:12.5px; font-weight:900; letter-spacing:-.2px; color:var(--green);
+    padding:9px 12px; background:#f1ead7; border-bottom:1px solid var(--line);
+  }
+  .near ul{margin:0; padding:0; list-style:none}
+  .near li{display:flex; gap:8px; align-items:center; padding:9px 12px; border-bottom:1px dotted var(--line)}
+  .near li:last-child{border-bottom:0}
+  .near .tx{flex:1; min-width:0}
+  .near .nm{display:block; font-size:13.5px; font-weight:900; color:var(--ink); letter-spacing:-.3px}
+  .near .ds{display:block; margin-top:1px; font-size:11.5px; color:var(--muted); font-weight:700; line-height:1.5}
+  .near .dist{display:block; margin-top:2px; font-size:10.5px; color:#9a8f78; font-weight:800}
+  .near .go{
+    flex:0 0 auto; border:1px solid var(--line2); background:#fffdf6; color:var(--green2);
+    border-radius:8px; padding:7px 9px; font-size:10.5px; font-weight:900; text-decoration:none; white-space:nowrap;
+  }
+  .near .tip{
+    margin:0; padding:9px 12px 10px; font-size:10.5px; color:#8f8570; font-weight:700;
+    border-top:1px solid var(--line); background:#f6efdd; line-height:1.65;
+  }
+  .near .tip b{color:var(--green2)}
+  .near .empty-in{padding:11px 12px; font-size:12.5px; color:var(--muted); line-height:1.65; font-weight:700}
+
   .toast{
     position:fixed; left:50%; bottom:26px; transform:translateX(-50%) translateY(14px);
     background:rgba(20,45,30,.94); color:#f7efd8; font-size:12.5px; font-weight:800;
@@ -326,6 +371,7 @@
       <div class="badges">
         <span class="badge"><b id="cbTotal">623</b>곳 수록</span>
         <span class="badge">상세 투어 가이드 <b id="cbFeat">11</b>곳 완성</span>
+        <span class="badge">🍽🏞 주변 맛집·명소 <b>11</b>곳</span>
         <span class="badge stamp">전국 17개 시도</span>
       </div>
     </div>
@@ -361,7 +407,7 @@
       명품 11선은 구장별 상세 자료로 코스·운영·가는 길을 보강했습니다.
       연락처와 주소는 원천에 있는 값만 실었고, 없는 곳은 비워 두었습니다.
       방문 전에는 꼭 구장·지자체 공지로 운영 시간과 예약 가능 여부를 확인하세요.
-      <br><b>2026-12-11 · 전자책 초안 v1.91</b>
+      <br><b>2026-12-11 · 전자책 초안 v1.92</b>
     </div>
   </main>
 
@@ -674,7 +720,8 @@
     return '<div class="card" data-id="' + esc(c.id) + '">' +
       '<span class="seal">' + esc(regionOf(c).slice(0,2)) + '<small>' + (c.holes ? c.holes + "홀" : "—") + "</small></span>" +
       '<span><span class="cname">' + nm + '</span><span class="csub">' + esc(sub) +
-        ' · <em>' + esc(holesTxt(c)) + '</em> · ' + esc(catText(c)) + "</span></span>" +
+        ' · <em>' + esc(holesTxt(c)) + '</em> · ' + esc(catText(c)) +
+        (c.food && c.food.length ? ' · <em>🍽 맛집 ' + c.food.length + "</em>" : "") + "</span></span>" +
       mark + "</div>";
   }
 
@@ -698,6 +745,39 @@
       ? '<p>' + esc(tip) + "</p>" + (src ? '<span class="src">자료 · ' + esc(src) + "</span>" : "")
       : '<p class="muted">' + generic + "</p>";
     return '<div class="move"><h4>' + title + "</h4>" + body + "</div>";
+  }
+
+  /* ── v1.92 : 최근 확인일 · 운영 상태 · 주변 맛집/명소 ── */
+  function fmtDay(s){
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || "");
+    return m ? m[1] + "." + m[2] + "." + m[3] : (s || "");
+  }
+  var STATUSL = { normal:"", notice:"⚠️ 안내 · 공사", closed:"⛔ 휴장 중" };
+  function statusBlock(c){
+    if (!c.status || c.status === "normal") return "";
+    var cls = c.status === "closed" ? " statusbox closed" : " statusbox";
+    var t = c.status === "closed" ? "⛔ 지금은 휴장 중입니다" : "⚠️ 보수공사·안내";
+    return '<div class="' + cls.trim() + '"><span class="sbt">' + t + "</span>" + esc(c.statusNote || "") +
+      (c.statusSource ? '<span class="sbs">자료 · ' + esc(c.statusSource) + "</span>" : "") + "</div>";
+  }
+  function nearBlock(title, items, tip, generic){
+    var list = items || [];
+    var body;
+    if (list.length){
+      body = '<ul>' + list.map(function(p){
+        var map = p.mapUrl ? '<a class="go" href="' + esc(p.mapUrl) + '" target="_blank" rel="noopener">📍 지도</a>' : "";
+        var dist = [];
+        if (p.km) dist.push(p.km + "km");
+        if (p.min) dist.push("차 " + p.min + "분");
+        return '<li><span class="tx"><span class="nm">' + esc(p.name) + '</span>' +
+          (p.note ? '<span class="ds">' + esc(p.note) + "</span>" : "") +
+          (dist.length ? '<span class="dist">' + dist.join(" · ") + "</span>" : "") +
+          "</span>" + map + "</li>";
+      }).join("") + "</ul>" + (tip ? '<p class="tip">' + tip + "</p>" : "");
+    } else {
+      body = '<p class="empty-in">' + generic + "</p>";
+    }
+    return '<div class="near"><h4>' + title + "</h4>" + body + "</div>";
   }
 
   function pageHTML(c){
@@ -753,6 +833,13 @@
     html += '<div class="phead">' + tags.join("") + "</div>";
     html += '<h2 class="pname">' + esc(c.name) + "</h2>";
     html += '<p class="pmeta">' + esc([rshort(c), c.sigungu, c.kind].filter(Boolean).join(" · ")) + "</p>";
+    if (c.checkedAt){
+      html += '<div class="chkrow"><span class="chk">🗓️ 최근 확인 <b>' + fmtDay(c.checkedAt) + "</b></span>";
+      if (c.food && c.food.length) html += '<span class="chk">🍽 주변 맛집 <b>' + c.food.length + "</b></span>";
+      if (c.spots && c.spots.length) html += '<span class="chk">🏞 주변 명소 <b>' + c.spots.length + "</b></span>";
+      html += "</div>";
+    }
+    html += statusBlock(c);
     html += '<div class="art">' + art + '<span class="artcap">' + esc([rshort(c), c.sigungu, holesTxt(c)].filter(Boolean).join(" · ")) + "</span></div>";
     html += '<p class="lead">' + esc(c.courseSummary || "") + "</p>";
     if (feats) html += '<div class="rule"><i></i><span>특징</span><i></i></div><ul class="feats">' + feats + "</ul>";
@@ -764,6 +851,12 @@
     html += moveBlock("🚗 내차타고 · 주차", c.carTip, c.carSource,
       "주차·진입로 정보는 아직 정리 전입니다. 대부분 하천 둔치·공원 구장이라 구장 앞 주차장을 함께 쓰니, " +
       "대회·행사가 있는 날은 조금 일찍 도착하는 편이 좋습니다.");
+    html += nearBlock("🏞️ 주변 가 볼만한 곳 (관광명소 추천)", c.spots,
+      "<b>운영시간·주차를 확인하고 가세요</b> — 명소는 계절·날씨·정비로 잠시 막힐 수 있습니다. 거리와 차량 시간은 " + fmtDay(c.checkedAt) + " 기준 길찾기 값입니다.",
+      "이 구장의 주변 관광명소는 아직 정리 전입니다. <b>매일 순환 업데이트 중</b>이라 차례가 오면 채워집니다. 그전에는 위 주소로 지도를 열어 주변 명소를 찾아보세요.");
+    html += nearBlock("🍽️ 주변 맛집 (먹거리 추천)", c.food,
+      "<b>방문 전 영업시간·휴무 확인 권장</b> — 지도 버튼은 카카오맵 검색으로 열립니다. 거리와 차량 시간은 " + fmtDay(c.checkedAt) + " 기준 길찾기 값입니다.",
+      "이 구장의 주변 맛집은 아직 정리 전입니다. <b>매일 순환 업데이트 중</b>이라 차례가 오면 채워집니다. 그전에는 위 지도 링크로 주변 식당을 찾아보세요.");
     html += '<div class="acts">' +
       '<a class="act k" href="booking.html" target="_blank" rel="noopener">🌐 예약 페이지</a>' +
       '<a class="act g" href="https://map.kakao.com/?q=' + mapQ + '" target="_blank" rel="noopener">🗺️ 길찾기</a>' +
@@ -776,7 +869,8 @@
       '<button class="pbtn primary" id="btnNext">다음 구장 ▶</button>' +
       "</div>";
     html += '<p class="pnote">자료 · 전국 파크골프 예약 허브(booking.html) 623곳 기준 · 2026-12-11<br>' +
-      "방문 전 구장·지자체 공지로 운영 시간과 예약 가능 여부를 확인하세요.</p>";
+      "방문 전 구장·지자체 공지로 운영 시간과 예약 가능 여부를 확인하세요. " +
+      "주변 맛집·명소는 같은 날 지도와 공식 공지로 확인했습니다.</p>";
     return html;
   }
 
