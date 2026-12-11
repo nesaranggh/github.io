@@ -257,6 +257,7 @@
     font-weight:700; letter-spacing:-.2px; border:1px solid #e3c98f; background:#fdf1cf; color:#6d4d06;
   }
   .statusbox.closed{border-color:#e3c0bc; background:#fbeceb; color:#8d2b2b}
+  .statusbox.calm{border-color:var(--line2); background:#fffdf6; color:#4b4433}
   .statusbox .sbt{display:block; font-size:11.5px; font-weight:900; margin-bottom:3px}
   .statusbox .sbs{display:block; margin-top:5px; font-size:10.5px; font-weight:700; color:#9a8f78}
   .near{
@@ -754,10 +755,14 @@
   }
   var STATUSL = { normal:"", notice:"⚠️ 안내 · 공사", closed:"⛔ 휴장 중" };
   function statusBlock(c){
-    if (!c.status || c.status === "normal") return "";
-    var cls = c.status === "closed" ? " statusbox closed" : " statusbox";
+    if (!c.statusNote) return "";
+    if (!c.status || c.status === "normal"){
+      return '<div class="statusbox calm"><span class="sbt">운영 안내</span>' + esc(c.statusNote) +
+        (c.statusSource ? '<span class="sbs">자료 · ' + esc(c.statusSource) + "</span>" : "") + "</div>";
+    }
+    var cls = c.status === "closed" ? "statusbox closed" : "statusbox";
     var t = c.status === "closed" ? "⛔ 지금은 휴장 중입니다" : "⚠️ 보수공사·안내";
-    return '<div class="' + cls.trim() + '"><span class="sbt">' + t + "</span>" + esc(c.statusNote || "") +
+    return '<div class="' + cls + '"><span class="sbt">' + t + "</span>" + esc(c.statusNote) +
       (c.statusSource ? '<span class="sbs">자료 · ' + esc(c.statusSource) + "</span>" : "") + "</div>";
   }
   function nearBlock(title, items, tip, generic){
