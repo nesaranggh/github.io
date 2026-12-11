@@ -4,10 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f3d2a">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-booking-192.png?v=190">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/icon-booking-180.png?v=190">
-<link rel="manifest" href="manifest-tour.json?v=190">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-booking-192.png?v=191">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/icon-booking-180.png?v=191">
+<link rel="manifest" href="manifest-tour.json?v=191">
 <title>전국 파크골프 투어 · 기차·버스타고 · 내차타고 · 배낭매고 (전자책 초안)</title>
+<!-- v1.91 : ⬅️ 뒤로가기 히스토리 + 바닥 가드 — 구장 상세를 보다가 안드로이드 뒤로가기를 누르면
+     브라우저 탭이 그냥 닫히던 것을 고쳤습니다. v1.82 원칙 그대로 ① history.pushState 는 사용자 터치
+     (pointerdown·click·touchend·keydown) 안에서만 부르고 popstate 콜백 안에서는 부르지 않는다
+     (Chrome/Android 가 제스처 없는 pushState 를 뒤로가기에서 건너뛰기 때문) ② 목록 바닥에서 터치마다
+     가드 엔트리 2칸을 채워 두고(history.state) 화면 전환(목록→구장 상세→다음/이전 구장, 시도·검색어·
+     찜 필터 바꾸기)마다 1칸씩 쌓아, 뒤로가기 한 번에 직전 화면으로 검색어·시도·찜·스크롤 그대로 돌아옵니다
+     ③ 화면 상태는 각 히스토리 엔트리의 history.state 에 적어 두므로 목록으로 버튼도 history.go(-n) 로
+     뒤로가기와 같은 길로 돌아갑니다 ④ 더 돌아갈 화면이 없는 바닥에서는 탭이 곧바로 닫히지 않고
+     [계속 보기][닫기] 확인창이 뜹니다(취소하면 현재 화면 유지 + 다음 터치에서 가드 재충전)
+     ⑤ 비밀병기 11 투어 탭(iframe)에서는 바닥 뒤로가기를 부모 앱의 뒤로가기 흐름으로 넘깁니다(postMessage).
+     v1.91 / sw v192 -->
 <!-- v1.90 : 📘 전국 파크골프 투어 전자책 초안 — tour_db.json 623곳을 책처럼 읽는 독립 페이지.
      ① 표지 배너(아이보리 종이·딥그린·골드) + `623곳 수록 · 상세 투어 가이드 11곳 완성` 배지
      ② 목차(17개 시도 필터)·검색·⭐ 명품 11선·❤️ 찜한 구장 + 이어 읽기
@@ -236,6 +247,20 @@
   }
   .toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
 
+  /* ── v1.91 : 뒤로가기 바닥 확인창 — 탭이 곧바로 닫히지 않게 ── */
+  .exitveil{
+    position:fixed; inset:0; z-index:95; display:flex; align-items:center; justify-content:center;
+    padding:22px; background:rgba(14,30,20,.46);
+  }
+  .exitbox{
+    width:100%; max-width:336px; background:var(--card); border:1px solid var(--line2); border-radius:14px;
+    box-shadow:0 18px 44px rgba(24,34,22,.34); padding:20px 18px 16px; text-align:center;
+  }
+  .exitbox b{display:block; font-family:var(--serif); font-size:18px; color:var(--green); letter-spacing:-.6px}
+  .exitbox p{margin:8px 0 16px; font-size:12.5px; line-height:1.75; color:var(--muted); font-weight:700; letter-spacing:-.2px}
+  .exitbtns{display:flex; gap:8px}
+  .exitbtns .pbtn{flex:1; padding:12px 8px; text-align:center}
+
 
   /* ── 낮은 화면(폰 가로 844×390) — 표지를 접어 목록 자리를 살립니다 ── */
   @media (max-height:560px){
@@ -336,7 +361,7 @@
       명품 11선은 구장별 상세 자료로 코스·운영·가는 길을 보강했습니다.
       연락처와 주소는 원천에 있는 값만 실었고, 없는 곳은 비워 두었습니다.
       방문 전에는 꼭 구장·지자체 공지로 운영 시간과 예약 가능 여부를 확인하세요.
-      <br><b>2026-12-11 · 전자책 초안 v1.90</b>
+      <br><b>2026-12-11 · 전자책 초안 v1.91</b>
     </div>
   </main>
 
@@ -352,6 +377,18 @@
   </section>
 
   <div class="toast" id="toast"></div>
+
+  <!-- ── v1.91 : 뒤로가기 바닥 확인창 ── -->
+  <div class="exitveil hidden" id="exitVeil" role="dialog" aria-modal="true" aria-labelledby="exitTtl">
+    <div class="exitbox">
+      <b id="exitTtl">투어를 닫을까요?</b>
+      <p>뒤로가기로는 더 돌아갈 화면이 없습니다.<br>[계속 보기]를 누르면 이 화면에 그대로 머무릅니다.</p>
+      <div class="exitbtns">
+        <button class="pbtn primary" id="exitStay">계속 보기</button>
+        <button class="pbtn" id="exitGo">닫기</button>
+      </div>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -364,6 +401,97 @@
   var $ = function(id){ return document.getElementById(id); };
 
   if (S.embed) document.body.classList.add("embed");
+
+  /* ================= v1.91 : 뒤로가기 히스토리 스택 + 바닥 가드 =================
+     v1.82(비밀병기) 원칙을 그대로 따른다.
+     ① history.pushState 는 반드시 사용자 터치가 살아 있는 순간(pointerdown·click·touchend·keydown)에만
+        부른다. popstate 콜백 안에서는 어떤 pushState 도 부르지 않는다 — Chrome/Android 는 제스처 없이
+        부른 pushState 를 뒤로가기에서 건너뛰어, 그 엔트리가 없으면 뒤로가기 한 번에 탭이 닫혀 버린다.
+     ② 대신 목록 바닥에서 사용자 터치마다 T.g 를 보고 가드 엔트리 2칸(T_GUARD)을 채워 둔다.
+     ③ 화면을 바꾸기 전에 지금 화면의 상태(검색어·시도·찜·스크롤·읽던 구장)를 지금 엔트리의
+        history.state 에 적어 두고, 새 화면 상태를 담은 엔트리를 1칸 쌓는다. 뒤로가기는 그 state 로
+        복원하므로 검색어·필터·스크롤이 그대로 살아난다.
+     ④ 바닥(state 가 내 것이 아닌 엔트리)에서 뒤로가기가 오면 독립 페이지에서는 [계속 보기][닫기]
+        확인창을, 11 투어 탭(embed)에서는 부모 앱의 뒤로가기 흐름으로 postMessage 를 보낸다. */
+  var T_GUARD = 2;                       /* 목록 바닥에 항상 깔아 두는 가드 엔트리 수 */
+  var T = { screens:0, g:0, inPop:false, allowExit:false, exitOpen:false, applying:false, pre:null };
+  function tUrl(){ return location.pathname + location.search; }
+  function tHasGesture(){
+    try { if (!navigator.userActivation) return true; return !!navigator.userActivation.isActive; } catch(e){ return true; }
+  }
+  function snapNow(){
+    var pv = $("pageView");
+    var isPage = !!(pv && !pv.classList.contains("hidden"));
+    return { tt:1, v: isPage ? "page" : "list", q:S.q, region:S.region, quick:S.quick,
+             i:S.idx, n:S.shown,
+             y:Math.round(window.pageYOffset || window.scrollY || 0),
+             py:Math.round((pv && pv.scrollTop) || 0) };
+  }
+  function snapKey(s){ return [s.v, s.q, s.region, s.quick, s.i].join("|"); }
+  /* 바닥 가드를 채운다 — 사용자 터치 안에서만 실제로 쌓인다(목록 바닥에서만) */
+  function tArm(){
+    if (T.inPop || T.allowExit || T.applying) return 0;
+    if (T.screens > 0) return 0;
+    if (!tHasGesture()) return 0;
+    var fill = T_GUARD - T.g, n = 0;
+    while (fill-- > 0){
+      try { history.pushState({ tt:1, k:"g" }, "", tUrl()); T.g++; n++; } catch(e){ break; }
+    }
+    return n;
+  }
+  /* 지금 엔트리에 '지금 화면'을 적어 두고, 새 화면 엔트리를 1칸 쌓는다 */
+  function tPushPair(before, after){
+    if (T.allowExit) return false;
+    try {
+      history.replaceState({ tt:1, k:(T.screens === 0 ? "b" : "s"), d:T.screens, s:before }, "", tUrl());
+      T.screens += 1;
+      T.g = 0;
+      history.pushState({ tt:1, k:"s", d:T.screens, s:after }, "", tUrl());
+      return true;
+    } catch(e){ return false; }
+  }
+  /* 화면을 바꾸는 사용자 동작 — 바뀐 화면이 있으면 뒤로가기 1칸을 쌓는다 */
+  function tStep(mutate){
+    if (T.inPop || T.allowExit || T.applying){ mutate(); return; }
+    var before = snapNow();
+    mutate();
+    var after = snapNow();
+    if (snapKey(before) === snapKey(after)) return;
+    tPushPair(before, after);
+  }
+  function tExitOpen(){ var v = $("exitVeil"); return !!(v && !v.classList.contains("hidden")); }
+  function tCloseExit(){ var v = $("exitVeil"); if (v) v.classList.add("hidden"); T.exitOpen = false; }
+  function tOpenExit(){ var v = $("exitVeil"); if (!v) return; v.classList.remove("hidden"); T.exitOpen = true; }
+  function tFloorBack(){
+    /* 11 투어 탭(iframe) 안에서는 부모 앱이 자기 뒤로가기 흐름(PG_NAV_STACK)으로 넘겨받는다 */
+    if (S.embed){
+      try { parent.postMessage({ pg:"pgTourBack" }, "*"); } catch(e){}
+      return;
+    }
+    tOpenExit();
+  }
+  function tLeave(){
+    T.allowExit = true;
+    tCloseExit();
+    var left = false;
+    try { window.addEventListener("pagehide", function(){ left = true; }); } catch(e){}
+    try { window.close(); } catch(e){}
+    var step = 0;
+    (function goOut(){
+      if (left) return;
+      if (step >= 3){
+        toast("브라우저가 나가기를 막으면 탭을 직접 닫아 주세요.");
+        T.allowExit = false;
+        return;
+      }
+      step++;
+      try {
+        if (step === 1 && window.history.length > 1) window.history.go(-(window.history.length - 1));
+        else if (window.history && window.history.back) window.history.back();
+      } catch(e){}
+      setTimeout(goOut, 260);
+    })();
+  }
 
   /* ── 저장값 ── */
   function loadFav(){
@@ -510,12 +638,14 @@
     row.addEventListener("click", function(e){
       var b = e.target.closest("[data-region]"); if (!b) return;
       var v = b.getAttribute("data-region");
-      S.region = (v === S.region) ? "전체" : v;
-      Array.prototype.forEach.call(row.children, function(ch){
-        ch.classList.toggle("on", ch.getAttribute("data-region") === S.region);
+      tStep(function(){
+        S.region = (v === S.region) ? "전체" : v;
+        Array.prototype.forEach.call(row.children, function(ch){
+          ch.classList.toggle("on", ch.getAttribute("data-region") === S.region);
+        });
+        applyFilter();
+        window.scrollTo({ top:0, behavior:"smooth" });
       });
-      applyFilter();
-      window.scrollTo({ top:0, behavior:"smooth" });
     });
   }
 
@@ -650,7 +780,7 @@
     return html;
   }
 
-  function openPage(i, fromHash){
+  function openPageRaw(i){
     if (!S.list.length) return;
     S.idx = Math.max(0, Math.min(S.list.length - 1, i));
     var c = S.list[S.idx];
@@ -662,17 +792,58 @@
     $("pageView").classList.remove("hidden");
     document.body.style.overflow = "hidden";
     $("pageView").scrollTop = 0;
-    if (!fromHash){
-      try{ history.replaceState(null, "", "#c=" + encodeURIComponent(c.id)); }catch(e){}
-    }
     saveLast(c.id);
     wirePage(c);
   }
+  /* v1.91 : 사용자 터치 안에서 부른다 — 뒤로가기 1칸을 쌓고 상세 화면을 연다 */
+  function openPage(i){
+    if (!S.list.length) return;
+    var t = Math.max(0, Math.min(S.list.length - 1, i));
+    if (t === S.idx && !$("pageView").classList.contains("hidden")) return;
+    tStep(function(){ openPageRaw(t); });
+  }
 
-  function closePage(){
+  function showList(){
     $("pageView").classList.add("hidden");
     document.body.style.overflow = "";
-    try{ history.replaceState(null, "", location.pathname + location.search); }catch(e){}
+  }
+  /* v1.91 : 📖 목차로 — 쌓인 화면 칸을 뒤로가기와 같은 길로 한 번에 되돌린다 */
+  function closePage(){
+    if (T.screens > 0){
+      try { history.go(-T.screens); return; } catch(e){}
+    }
+    showList();
+  }
+
+  /* v1.91 : 히스토리 엔트리에 적어 둔 화면으로 되살린다 — 검색어·시도·찜·스크롤·읽던 구장 */
+  function applySnap(s){
+    if (!s || s.tt !== 1) return;
+    T.applying = true;
+    try {
+      S.q = s.q || "";
+      var qi = $("q");
+      if (qi) qi.value = S.q;
+      $("qClear").classList.toggle("hidden", !S.q);
+      S.region = s.region || "전체";
+      S.quick = s.quick || "";
+      Array.prototype.forEach.call($("regionRow").children, function(ch){
+        ch.classList.toggle("on", ch.getAttribute("data-region") === S.region);
+      });
+      Array.prototype.forEach.call($("quickRow").children, function(ch){
+        if (ch.getAttribute("data-quick") === "resume") return;
+        ch.classList.toggle("on", ch.getAttribute("data-quick") === S.quick);
+      });
+      applyFilter();
+      if (s.n && s.n > S.shown){ S.shown = s.n; renderCards(false); }
+      if (s.v === "page" && S.list.length){
+        openPageRaw(s.i || 0);
+        try { $("pageView").scrollTop = s.py || 0; } catch(e){}
+      } else {
+        S.idx = -1;
+        showList();
+        try { window.scrollTo(0, s.y || 0); } catch(e){}
+      }
+    } finally { T.applying = false; }
   }
 
   function wirePage(c){
@@ -741,13 +912,31 @@
     $("more").addEventListener("click", function(){ S.shown += PAGE; renderCards(false); });
 
     var qi = $("q"), qt = null;
+    function commitSearch(){
+      /* v1.91 : 검색어를 확정(Enter·포커스 아웃)했을 때 뒤로가기 1칸 — 치는 동안에는 쌓지 않는다 */
+      var pre = T.pre; T.pre = null;
+      if (!pre) return;
+      var after = snapNow();
+      if (snapKey(pre) === snapKey(after)) return;
+      tPushPair(pre, after);
+    }
+    qi.addEventListener("focus", function(){ if (!T.pre) T.pre = snapNow(); });
     qi.addEventListener("input", function(){
+      if (!T.pre) T.pre = snapNow();
       $("qClear").classList.toggle("hidden", !qi.value);
       clearTimeout(qt);
       qt = setTimeout(function(){ S.q = qi.value; S.shown = PAGE; applyFilter(); }, 160);
     });
+    qi.addEventListener("change", commitSearch);
+    qi.addEventListener("blur", commitSearch);
+    qi.addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); commitSearch(); qi.blur(); } });
     $("qClear").addEventListener("click", function(){
-      qi.value = ""; S.q = ""; $("qClear").classList.add("hidden"); applyFilter(); qi.focus();
+      tStep(function(){
+        qi.value = ""; S.q = ""; S.shown = PAGE;
+        $("qClear").classList.add("hidden");
+        applyFilter();
+      });
+      try { qi.focus(); } catch(e){}
     });
 
     $("quickRow").addEventListener("click", function(e){
@@ -757,22 +946,26 @@
         if (S.last && S.last.id){
           var i = S.all.findIndex(function(x){ return x.id === S.last.id; });
           if (i >= 0){
-            if (S.list.indexOf(S.all[i]) < 0){ S.region = "전체"; S.quick = ""; S.q = ""; qi.value = "";
-              Array.prototype.forEach.call($("regionRow").children, function(ch){ ch.classList.toggle("on", ch.getAttribute("data-region") === "전체"); });
-              Array.prototype.forEach.call($("quickRow").children, function(ch){ ch.classList.toggle("on", false); });
-              applyFilter(); }
-            var j = S.list.findIndex(function(x){ return x.id === S.last.id; });
-            openPage(j >= 0 ? j : i);
+            tStep(function(){
+              if (S.list.indexOf(S.all[i]) < 0){ S.region = "전체"; S.quick = ""; S.q = ""; qi.value = "";
+                Array.prototype.forEach.call($("regionRow").children, function(ch){ ch.classList.toggle("on", ch.getAttribute("data-region") === "전체"); });
+                Array.prototype.forEach.call($("quickRow").children, function(ch){ ch.classList.toggle("on", false); });
+                applyFilter(); }
+              var j = S.list.findIndex(function(x){ return x.id === S.last.id; });
+              openPageRaw(j >= 0 ? j : i);
+            });
           }
         }
         return;
       }
-      S.quick = (S.quick === k) ? "" : k;
-      Array.prototype.forEach.call($("quickRow").children, function(ch){
-        if (ch.getAttribute("data-quick") === "resume") return;
-        ch.classList.toggle("on", ch.getAttribute("data-quick") === S.quick);
+      tStep(function(){
+        S.quick = (S.quick === k) ? "" : k;
+        Array.prototype.forEach.call($("quickRow").children, function(ch){
+          if (ch.getAttribute("data-quick") === "resume") return;
+          ch.classList.toggle("on", ch.getAttribute("data-quick") === S.quick);
+        });
+        applyFilter();
       });
-      applyFilter();
     });
 
     $("btnList").addEventListener("click", closePage);
@@ -806,7 +999,31 @@
       else if (dx > 0 && S.idx > 0) openPage(S.idx - 1);
     }, { passive:true });
 
-    window.addEventListener("hashchange", routeFromHash);
+    window.addEventListener("hashchange", function(){ if (!T.inPop) routeFromHash(); });
+
+    /* v1.91 : 뒤로가기 — 사용자 터치에서 쌓은 엔트리를 state 로 되살리고, 바닥에서는 확인창 */
+    function rearm(){ try { tArm(); } catch(e){} }
+    document.addEventListener("pointerdown", rearm, { passive:true, capture:true });
+    document.addEventListener("click", rearm, true);
+    document.addEventListener("touchend", rearm, { passive:true, capture:true });
+    document.addEventListener("keydown", rearm, true);
+
+    window.addEventListener("popstate", function(e){
+      if (T.allowExit) return;
+      T.inPop = true;
+      try {
+        if (tExitOpen()){ tCloseExit(); return; }     /* 확인창이 떠 있으면 뒤로가기는 그 창만 닫는다 */
+        var st = e.state;
+        if (st && st.tt === 1 && st.k === "s"){ T.screens = st.d || 0; T.g = 0; applySnap(st.s); return; }
+        if (st && st.tt === 1 && st.k === "b"){ T.screens = 0; T.g = 0; applySnap(st.s); return; }
+        T.screens = 0; T.g = 0;
+        tFloorBack();
+      } finally { T.inPop = false; }
+    });
+
+    $("exitStay").addEventListener("click", function(){ tCloseExit(); try { tArm(); } catch(e){} });
+    $("exitGo").addEventListener("click", tLeave);
+    $("exitVeil").addEventListener("click", function(e){ if (e.target === $("exitVeil")) tCloseExit(); });
 
     /* 사진이 깨졌을 때 삽화로 */
     window.__artFallback = function(id){
@@ -817,14 +1034,18 @@
 
   function routeFromHash(){
     var m = /#c=([^&]+)/.exec(location.hash || "");
-    if (!m){ if (!$("pageView").classList.contains("hidden")) closePage(); return; }
+    if (!m){ return; }
     var id = decodeURIComponent(m[1]);
     var j = S.list.findIndex(function(x){ return x.id === id; });
-    if (j < 0){
-      var k = S.all.findIndex(function(x){ return x.id === id; });
-      if (k < 0) return;
-      openPage(k, true);
-    } else openPage(j, true);
+    if (j >= 0){ openPageRaw(j); return; }
+    var k = S.all.findIndex(function(x){ return x.id === id; });
+    if (k >= 0){
+      /* 목록에 없는 구장(필터 밖)이면 필터를 풀어 목록에 올린 뒤 연다 */
+      S.region = "전체"; S.quick = ""; S.q = "";
+      applyFilter();
+      var j2 = S.list.findIndex(function(x){ return x.id === id; });
+      openPageRaw(j2 >= 0 ? j2 : k);
+    }
   }
 
   /* ── 시작 ── */
@@ -841,6 +1062,13 @@
         buildRegions();
         applyFilter();
         if (S.last && S.last.id) $("resumeChip").classList.remove("hidden");
+        /* v1.91 : 새로고침·복귀했을 때 히스토리에 적힌 화면(읽던 구장)부터 이어서 */
+        var st0 = null;
+        try { st0 = history.state; } catch(e){}
+        if (st0 && st0.tt === 1){
+          T.screens = (st0.k === "s") ? (st0.d || 0) : 0;
+          if (st0.s && st0.s.v === "page"){ applySnap(st0.s); return; }
+        }
         routeFromHash();
       })
       .catch(function(err){
