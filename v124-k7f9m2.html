@@ -12,6 +12,10 @@
 <!-- v1.86 : 🎙️ AI 캐디 팟캐스트 + ⚡ 성우 읽기 속도 — ① AI 캐디(#aiCaddyModal) 위에 [🎯 샷·상황 묻기] [🎙️ 구장 팟캐스트] 전환 탭을 넣어, AI 캐디 안에서 지금 고른 구장(없으면 첫 구장)의 남·녀 랜덤 성우 팟캐스트를 그대로 듣습니다(🎲 성우 다시 섞기 · ▶/⏸/⏹ · 0/8 진행 · 말풍선 하이라이트 · 엔진 표시, 구장을 바꾸면 대본도 갱신) ② 모드 전환이 AI_CADDY_HIST 뒤로가기 스택에 쌓여, 팟캐스트를 보다 뒤로가기를 누르면 AI 캐디가 꺼지지 않고 이전 화면으로 돌아가며 재생 중인 오디오/TTS는 즉시 멈춥니다 ③ 성우 읽기 기본 속도를 1.0×→1.2×로 올리고 0.8×·1.0×·1.2×·1.4×·1.6× 배속 칩을 AI 캐디·8 공략 성우 바·팟캐스트 세 곳에 넣어 한 곳에서 바꾸면 전 화면이 함께 바뀝니다(localStorage pg_voice_speed_v1) ④ pg-tts.js speak/synth 가 opts.speedMul 을 받아 style.speed × speedMul(0.6~1.9배)로 합성하고, 📱 폰 기본 성우는 utterance.rate = 기본 속도 × 배속(0.6~2.0)으로 읽습니다 ⑤ 추가 MP3 0개 · v1.86 / sw v187 -->
 <!-- v1.84 : 🏅 11호 명품 모범 구장 = 경북 울진 파크골프장(왕피천) — ① 왕피천 하구 둔치 A·B·C·D 각 9홀 파132 2,597m(공인 제45호·무료)를 홀별 8요소 공략·야디지·현장감으로 구축, A~D 36홀 전부 수치 공략(상투어 0건) ② 자체 제작 현장감 일러스트 5장(assets/uljin_wangpicheon, 1280×720 JPG 240KB대) ③ 유튜브 12편 oembed 확인(낙동TV A·B·C·D 코스분석, SBS Golf 장관기, 뉴스·답사) ④ 울진 맞춤 컨디션 6종(동해 해풍·왕피천 강바람·문체부장관기 핀·하절기/동절기 잔디·초행 36홀 페이스) ⑤ 참신 디테일 '문체부장관기 36홀 에너지·바람 카드' — 홀을 열면 전체 36홀 중 지금 위치·남은 홀·권장 스윙 상한이 바뀌고 컨디션 스위치에 반응 ⑥ 저장소 1GB 초과 대응 — MP3 8개를 만들지 않고 v1.83의 🤖 Supertonic 실시간 AI 성우·📱 폰 기본 성우가 36홀 전체·티샷·어프로치·퍼팅·AI 캐디를 즉시 낭독(빈 STRATEGY_AUDIO_MAP 으로 404 없음) ⑦ 검색 별칭 '울진·왕피천' ⑧ v1.84 / sw v185 -->
 <!-- v1.83 : 🤖 실시간 AI 성우(Supertone Supertonic 2 · ONNX Runtime Web) — ① [⛳ 8 공략] 성우 탭에 엔진 선택 두 개를 붙였다: [🤖 AI 성우 6명 = Supertonic 실시간 합성] · [📱 폰 기본 성우 = 기기 내장 음성, 내려받기 없이 즉시]. 고른 쪽이 모든 [🔊] 버튼 라벨과 상태줄에 그대로 보인다. ② AI 성우를 고르면 티샷·어프로치·퍼팅 개별 듣기, 조건 변경 공략, AI 캐디 답변, 코스 전체 낭독까지 지금 화면의 글을 그 자리에서 문장 단위로 합성해 읽는다(미리 녹음한 MP3 아님). ③ 성우 6명은 Supertonic 화자 프리셋과 1:1 — v1 차분한 아나운서 M1 · v2 다정한 여 코치 F1 · v3 묵직한 베테랑 M2 · v4 활기찬 필드 캐디 M3 · v5 밝은 안내 성우 F2 · v8 빠른 핵심 요약 F3. ④ 모델 262MB + 엔진 15MB는 저장소에 넣지 않고 처음 한 번만 허깅페이스 CDN에서 받아 CacheStorage 에 보관한다(진행률 바 표시, 이후 오프라인 합성). ⑤ 모델 준비 전·실패·미지원이면 폰 내장 speechSynthesis 로 자동 폴백. ⑥ 저작권 고지: Supertone Supertonic 2(OpenRAIL-M) · ONNX Runtime Web(MIT). ⑦ 뒤로가기 바닥 가드(v1.82)와 2단계 홈/종료 확인은 그대로. ⑧ v1.83 / sw v184 -->
+<!-- v1.90 : 📘 11 투어 탭 — 「전국 파크골프 투어 · 기차·버스타고 · 내차타고 · 배낭매고」 전자책(tour.html)을
+     iframe(src="tour.html?embed=1")으로 가볍게 품었습니다. 본체 용량은 늘리지 않고, 탭 위 얇은 바로
+     [📖 독립 투어 앱으로 크게 보기] 링크를 두었습니다. tour_db.json 623곳·명품 11선 상세, 탭 이동은
+     PG_NAV_STACK 뒤로가기 스택에 그대로 쌓입니다. v1.90 / sw v191 (프리캐시에 tour.html·tour_db.json 추가). -->
 <!-- v1.82 : ⬅️ 안드로이드 뒤로가기 가드·성우 경로 최종 점검 — ① history.pushState 를 사용자 터치(pointerdown·click·touchend·keydown) 안에서만 부른다. popstate 콜백(handleBackPressed) 안에서는 절대 부르지 않고, 대신 터치마다 history.state.pgG 를 보고 바닥 가드 엔트리 2칸을 채워 둔다(Android Chrome 이 제스처 없는 pushState 를 건너뛰어 뒤로가기 한 번에 탭이 닫히던 버그) ② 8 공략 홀 상세의 [전체][티샷][어프로치][퍼팅] 탭 전환(stgShotPick)과 9 학교 입문·중급·고수 수준 탭(schSetLevel)도 PG_NAV_STACK 에 쌓여 단계별 뒤로가기가 된다 ③ AI 캐디를 열 때 뒤로가기 1칸을 터치 안에서 쌓고, 모달 안 뒤로가기는 pushState 없이 직전 샷 단계·답변으로 ④ 스택이 비면 미리 깔아 둔 바닥 가드 위에서 [홈 화면(1 명단)으로 이동] 확인 → 첫 화면에서는 [앱 종료] 확인이 확실히 뜬다 ⑤ 🔊 버튼마다 '🎙️ 실제 성우 MP3' 와 '📱 폰 음성' 을 라벨·안내 문구로 분명히 구분([이 홀 전체 듣기]·[이 구장 전체 듣기] = 실제 성우 MP3 / [티샷만·어프로치만·퍼팅만]·[AI 캐디 바로 듣기] = 폰 음성) ⑥ strategyAudioUrl·ypnTimingFor·stgHoleSpeak·stgPlayHoleSegment·playStrategyHoles 가 모두 strategyAudioVoiceKey 하나로 같은 MP3 성우 키를 쓰고, 고른 성우 MP3가 없는 구장은 대신 트는 성우 MP3(=남성 폴백) 타이밍을 쓴다 ⑦ v1.82 / sw v183 -->
 <!-- v1.81 : 🔊 샷 바로 듣기·성우 6명 목소리 확실히·AI 캐디 뒤로가기·2단계 종료 4가지 — ① 8 공략 홀 상세의 [전체][🎯 티샷][↗️ 세컨샷·어프로치][⛳ 퍼팅] 탭 '바로 아래'에 재생 버튼(이 홀 전체 듣기 / 티샷만 / 어프로치만 / 퍼팅만 — 고른 단계 문구·재생 대상이 즉시 바뀌고 한 번 누르면 재생, 다시 누르면 정지) ② AI 캐디 모달의 샷 단계 칩 바로 아래에 [🔊 선택한 샷 바로 듣기] — 카드 맨 아래 [다시 듣기]까지 스크롤하지 않아도 됨 ③ 성우 6명 폰 TTS 차이 확대(v1 .68/.95 · v3 .55/.85 · v4 .74/1.04 · 여 1.12~1.36/0.97~1.10) + aiCaddyPickVoice 한국어 음성 여러 개·성별 매칭 개선 + cancel() 뒤 40ms 지연 + 남자 성우를 골랐는데 기기에 남성 음성이 없으면 저음 톤 안내, 고른 성우 MP3가 없는 구장은 남자 성우 MP3로 대신 재생(옛 여성 목소리로 재생되던 문제) ④ AI 캐디 모달 안 뒤로가기 = 닫지 않고 직전 샷 단계·답변으로 되돌아가기(AI_CADDY_HIST 최대 30칸) ⑤ 앱 뒤로가기 2단계 — 스택이 비면 [홈 화면(1 명단)으로 이동] 확인 → 첫 화면에서만 [앱 종료] 확인 ⑥ v1.81 / sw v182 -->
 <!-- v1.80 : ⬅️ 뒤로가기·나가기·성우·AI 캐디 4가지 수정 — ① 뒤로가기 = 직전 탭·공략 구장·홀로 되돌아가기(PG_NAV_STACK 히스토리 스택, 모달 먼저 닫기, 스택이 빈 뒤에만 나가기 확인, [나가기]는 window.close()+히스토리 이탈) ② 좌측 하단 AI 캐디의 구장·코스·홀·샷 단계 칩을 바꾸면 [다음 샷 공략 받기]를 누르기 전에도 답변 카드가 즉시 갱신(aiSitAsk(true) 미리보기), 처음 열 때도 지금 고른 홀 공략이 바로 보임 ③ 8 공략 성우 6명 실전 적용 — 재생 전 오디오 소스 완전 초기화(removeAttribute+load), [🔊 홀 음성]이 성우 MP3 홀 구간을 우선 재생, 성우 교체 시 폰 음성 즉시 cancel ④ v1.80 / sw v181 -->
@@ -3290,6 +3294,36 @@
   body.pg-hub-on { padding-bottom: 0 !important; }
   body.pg-hub-on .ai-fab { display: none; }
 
+  /* ================= v1.90 : 📘 11 투어 — 전자책 tour.html 을 iframe 으로 격리 ================= */
+  .tabs { grid-template-columns: repeat(11, minmax(0, 1fr)); }
+  .tab-btn { font-size: 10px; padding: 5px 0 6px; letter-spacing: -1px; line-height: 1.12; }
+  .tab-btn i { font-size: 8.2px; margin-bottom: 1px; }
+  #tab-tour { padding: 0; margin: 0; }
+  .pg-tour-bar {
+    position: fixed; left: 0; right: 0; top: 0; z-index: 21;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 6px 10px; background: linear-gradient(90deg, #0b3020, #15573a 60%, #1e6b48);
+    border-bottom: 2px solid #c9a227;
+    color: #f6e7c1; font-size: 11.5px; font-weight: 800; letter-spacing: -.4px;
+  }
+  .pg-tour-bar .ptb-txt { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .pg-tour-bar .ptb-txt b { font-size: 11.5px; font-weight: 900; color: #f8ecc8; letter-spacing: -.3px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pg-tour-bar .ptb-txt span { font-size: 9.5px; font-weight: 700; color: #cbb681; letter-spacing: -.2px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pg-tour-bar a {
+    flex: 0 0 auto; color: #17351f; text-decoration: none; white-space: nowrap; align-self: center;
+    background: linear-gradient(180deg, #fdf7dd, #f0d894 55%, #dfb84c);
+    border: 1px solid #b8952f; border-radius: 999px; padding: 5px 10px;
+    font-size: 11px; font-weight: 900; box-shadow: inset 0 1px 0 rgba(255,255,255,.8);
+  }
+  .pg-tour-frame {
+    position: fixed; left: 0; right: 0; width: 100%; display: block; border: 0;
+    background: #faf5e8; z-index: 20;
+  }
+  body.pg-tour-on { padding-bottom: 0 !important; }
+  body.pg-tour-on .ai-fab { display: none; }
+
   /* ================= v1.71 : 📱 가로 회전 · 반응형 — 세로 화면은 그대로, 가로/펼침에서는 화면을 시원하게 ================= */
   /* 폰 가로(845×390)·폴더블 펼침·태블릿(640px 이상) */
   @media (min-width: 640px) {
@@ -3653,7 +3687,7 @@
   <div class="header-top">
     <img class="brand-logo" src="icons/icon-pro-header.png?v=182" alt="파크골프 AI 프로 — 골드 월계관 마스터스 메달리언" width="40" height="40" decoding="async">
     <div class="title" id="headerTitle">파크골프 경기위원장 조편성</div>
-    <span class="badge-ver">v1.89</span>
+    <span class="badge-ver">v1.90</span>
   </div>
   <div class="sub-status" id="headerStatus">참석 0명 · 선택 홀 0개 · 직전 이력 없음</div>
 </div>
@@ -3672,6 +3706,7 @@
   <button class="tab-btn" data-tab="strategy" onclick="switchTab('strategy')"><i>8</i>공략</button>
   <button class="tab-btn" data-tab="school" onclick="switchTab('school')"><i>9</i>학교</button>
   <button class="tab-btn" data-tab="hub" onclick="switchTab('hub')"><i>10</i>예약</button>
+  <button class="tab-btn" data-tab="tour" onclick="switchTab('tour')"><i>11</i>투어</button>
 </div>
 
 <div class="container">
@@ -4359,7 +4394,7 @@
     <div class="card sch-head">
       <div class="card-title">
         <span>🎓 파크골프 AI 학교</span>
-        <span class="sch-ver">v1.89</span>
+        <span class="sch-ver">v1.90</span>
       </div>
       <p class="sch-lead">예습 → 실전 → 성적표 처방까지 한 줄로 이어집니다. 라운드 전 3분만 투자하세요.</p>
       <div class="sch-flow">
@@ -4747,6 +4782,18 @@
   <!-- TAB 10: 📅 전국 파크골프 예약 허브 (v1.52 · 전국 623곳 · 6분류 + 참고용(3자) 105곳) -->
   <div id="tab-hub" class="panel">
     <iframe id="pgHubFrame" class="pg-hub-frame" title="전국 파크골프 예약 허브 — 전국 623개 구장 이용 방식 6분류(온라인·전화·현장 선착순·기타·예약 불가·민간)"></iframe>
+  </div>
+
+  <!-- TAB 11: 📘 전국 파크골프 투어 전자책 (v1.90 · tour.html 623곳 + 명품 11선) -->
+  <div id="tab-tour" class="panel">
+    <div class="pg-tour-bar" id="pgTourBar">
+      <div class="ptb-txt">
+        <b>📘 전국 파크골프 투어</b>
+        <span>기차·버스타고 · 내차타고 · 배낭매고</span>
+      </div>
+      <a href="tour.html" target="_blank" rel="noopener">📖 크게 보기</a>
+    </div>
+    <iframe id="pgTourFrame" class="pg-tour-frame" title="전국 파크골프 투어 전자책 — 623곳 수록 · 명품 11선 상세 가이드"></iframe>
   </div>
 </div>
 
@@ -5446,6 +5493,8 @@ function switchTab(name) {
   /* v1.41 : 📅 예약 허브 — 탭을 열 때 처음 한 번 허브를 심고, 화면 높이에 맞춘다 */
   document.body.classList.toggle("pg-hub-on", name === "hub");
   if (name === "hub") { try { pgHubOpen(); } catch (e) {} }
+  document.body.classList.toggle("pg-tour-on", name === "tour");
+  if (name === "tour") { try { pgTourOpen(); } catch (e) {} }
   if (name === "draw") renderDraw();
   if (name === "notices") { try { noticePrepareArt(); } catch (e) {} renderNoticePreview(); }
   if (name === "facts") renderFacts();
@@ -39432,6 +39481,31 @@ function pgHubOpen() {
   setTimeout(pgHubFit, 150);
   setTimeout(pgHubFit, 500);
 }
+/* v1.90 : 📘 11 투어 — tour.html(전자책)을 탭 줄 바로 아래부터 화면 끝까지 */
+function pgTourFit() {
+  var f = document.getElementById("pgTourFrame");
+  var bar = document.getElementById("pgTourBar");
+  var tabs = document.querySelector(".tabs");
+  if (!f || !tabs) return;
+  var top = Math.max(0, Math.round(tabs.getBoundingClientRect().bottom));
+  var bh = 0;
+  if (bar) { bar.style.top = top + "px"; bh = bar.offsetHeight || 34; }
+  var vh = window.innerHeight || document.documentElement.clientHeight;
+  f.style.top = (top + bh) + "px";
+  f.style.height = Math.max(200, vh - (top + bh)) + "px";
+}
+function pgTourOpen() {
+  var f = document.getElementById("pgTourFrame");
+  if (!f) return;
+  if (!f.getAttribute("src")) f.setAttribute("src", "tour.html?embed=1");
+  pgTourFit();
+  requestAnimationFrame(pgTourFit);
+  setTimeout(pgTourFit, 150);
+  setTimeout(pgTourFit, 500);
+}
+window.addEventListener("resize", function () { setTimeout(pgTourFit, 80); });
+window.addEventListener("orientationchange", function () { setTimeout(pgTourFit, 250); });
+if (window.visualViewport) { window.visualViewport.addEventListener("resize", function () { setTimeout(pgTourFit, 80); }); }
 window.addEventListener("resize", function () { setTimeout(pgHubFit, 80); });
 window.addEventListener("orientationchange", function () { setTimeout(pgHubFit, 250); });
 if (window.visualViewport) { window.visualViewport.addEventListener("resize", function () { setTimeout(pgHubFit, 80); }); }

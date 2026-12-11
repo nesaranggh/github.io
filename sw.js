@@ -1,9 +1,14 @@
+/* v191 : 비밀병기 v1.90 — 📘 상단 탭에 [11 투어]를 넣었습니다. 본체 용량은 그대로 두고
+   「전국 파크골프 투어 · 기차·버스타고 · 내차타고 · 배낭매고」 전자책(tour.html)을
+   iframe(src="tour.html?embed=1")으로 불러오며, 탭 위 얇은 바에 [📖 독립 투어 앱으로 크게 보기]
+   링크를 두었습니다. 프리캐시에 tour.html·tour_db.json(623곳)을 넣어 인터넷이 끊겨도 책장이 열립니다.
+   탭 이동은 PG_NAV_STACK 뒤로가기 스택에 그대로 쌓입니다. v1.90 / sw v191 */
 /* 파크골프 AI 프로 — Service Worker (v190 · 2026-12-11 비밀병기 v1.89 · 범용 v1.39b 🎧 성우→배속 순서 + AI 캐디 상단 3탭(구장 전체듣기·핵심요약·샷·상황별) — 세 앱 공통)
    홈 화면 아이콘을 정식 앱(WebAPK)으로 설치되게 하는 최소 구성.
    전략: 네트워크 우선(network-first). 항상 최신 파일을 먼저 받고,
         인터넷이 없을 때만 캐시로 대신합니다. (오래된 버전이 눌러앉지 않음) */
 
-var PG_CACHE = "parkgolf-pro-2026-12-11-v190";
+var PG_CACHE = "parkgolf-pro-2026-12-11-v191";
 /* v190 : 비밀병기 v1.89 — ① [⛳ 8 공략] 성우 바·AI 캐디 [🎯 샷·상황별 듣기] 모두 성우 선택(6명 + AI/폰 엔진)을
    맨 위에 두고 그 바로 아래에 [⚡ 읽기 속도] 배속 칸을 붙였습니다(팟캐스트 1.01×·구장공략 1.0× 독립 유지).
    ② AI 캐디 위 탭을 세 칸 — [🎧 구장 전체듣기] [🎙️ 핵심요약(팟캐스트)] [🎯 샷·상황별 듣기].
@@ -41,7 +46,7 @@ var PG_CACHE = "parkgolf-pro-2026-12-11-v190";
    저장소 1GB 초과에 대응해 이 구장은 녹음 MP3를 만들지 않고, v1.83의 🤖 Supertonic 실시간 AI 성우·📱 폰 기본 성우가
    36홀 전체·티샷·어프로치·퍼팅·AI 캐디를 그 자리에서 읽습니다(STRATEGY_AUDIO_MAP 빈 목록 → 없는 MP3 요청 없음).
    현장감 일러스트 5장은 assets/uljin_wangpicheon/ 에서 같은 출처 GET 이라 자동 캐시됩니다. */
-var PG_PRECACHE = ["./icons/icon-pro-192.png", "./icons/icon-pro-header.png", "./icons/icon-draw-header.png", "./icons/icon-booking-header.png", "./notices/gathering_illust.webp", "./pg-tts.js?v=189"];
+var PG_PRECACHE = ["./icons/icon-pro-192.png", "./icons/icon-pro-header.png", "./icons/icon-draw-header.png", "./icons/icon-booking-header.png", "./notices/gathering_illust.webp", "./pg-tts.js?v=189", "./tour.html", "./tour_db.json", "./manifest-tour.json"];
 
 self.addEventListener("install", function (event) {
   self.skipWaiting();
