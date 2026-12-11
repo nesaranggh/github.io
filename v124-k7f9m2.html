@@ -29425,14 +29425,23 @@ function aiListenPaint() {
   }
   const row = (AI_LISTEN.idx >= 0 && rows[AI_LISTEN.idx]) ? rows[AI_LISTEN.idx] : null;
   const h = aiListenHole(slug, row);
+  /* v1.89 : {d1} 같은 야디지 자리표는 지금 바람·잔디 조건 값으로 채운 뒤 보여 준다 */
+  let aimTxt = "", titleTxt = "";
+  if (h) {
+    try {
+      aimTxt = ypnIs(c) ? ypnFill(h.aim || h.title || "", ypnAdj(h)) : (h.aim || h.title || "");
+      titleTxt = h.title || "";
+    } catch (e) { aimTxt = h.aim || h.title || ""; titleTxt = h.title || ""; }
+  }
+  const pmTxt = h ? (ypnHasPar(h) || ypnHasM(h) ? ypnPM(h, " · ") : "파·거리 미확인 · 티 표지판 확인") : "";
   if (AI_LISTEN.kind === "mp3" && a) {
     const t = a.currentTime || 0;
     const all = (a.duration && isFinite(a.duration)) ? a.duration : (tm ? tm.t : 0);
     if (tm) {
       const cur = rows[AI_LISTEN.idx] || null;
       if (nT) nT.textContent = "🎧 지금 낭독 중 · " + aiListenRowName(slug, cur);
-      if (nB) nB.textContent = h ? aiLsCut(h.title || h.aim || "", 70) : (cur && cur.c === "intro" ? aiLsCut(c.verdict || c.overview || "", 110) : "현장에서 꼭 확인하실 점을 읽고 있습니다.");
-      if (nS) nS.textContent = h ? (ypnHasPar(h) || ypnHasM(h) ? ypnPM(h, " · ") + " · " : "") + (h.aim || "").slice(0, 60) : "";
+      if (nB) nB.textContent = h ? aiLsCut(titleTxt || aimTxt, 70) : (cur && cur.c === "intro" ? aiLsCut(c.verdict || c.overview || "", 110) : "현장에서 꼭 확인하실 점을 읽고 있습니다.");
+      if (nS) nS.textContent = h ? (pmTxt + (aimTxt ? " · " : "") + aiLsCut(aimTxt, 60)) : "";
     } else {
       if (nT) nT.textContent = "🎧 코스 전체 낭독 중";
       if (nB) nB.textContent = c.name + " 1번 홀부터 마지막 홀까지 성우 낭독을 듣는 중입니다.";
@@ -29444,8 +29453,8 @@ function aiListenPaint() {
   } else {
     const n = rows.length || 1;
     if (nT) nT.textContent = (AI_LISTEN.paused ? "⏸ 멈춤 · " : "🎙️ 지금 읽는 곳 · ") + aiListenRowName(slug, row);
-    if (nB) nB.textContent = h ? aiLsCut(h.aim || h.title || "", 80) : (row && row.c === "intro" ? aiLsCut(c.verdict || c.overview || "", 110) : "현장에서 꼭 확인하실 점을 읽고 있습니다.");
-    if (nS) nS.textContent = h ? (ypnSpeakPM(h) === "파와 거리는 아직 공개되지 않아 티 표지판에서 확인합니다." ? "파·거리 미확인 · 티 표지판 확인" : (ypnHasPar(h) ? "파" + h.par : "") + (ypnHasPar(h) && ypnHasM(h) ? " · " : "") + (ypnHasM(h) ? h.m + "m" : "")) : "";
+    if (nB) nB.textContent = h ? aiLsCut(aimTxt || titleTxt, 80) : (row && row.c === "intro" ? aiLsCut(c.verdict || c.overview || "", 110) : "현장에서 꼭 확인하실 점을 읽고 있습니다.");
+    if (nS) nS.textContent = h ? pmTxt : "";
     if (clk) clk.textContent = String(Math.max(0, AI_LISTEN.idx) + 1) + " / " + n;
     if (clkAll) clkAll.textContent = "⚡ " + pgSpeedLabel(pgStrategySpeed());
     if (prog) prog.style.width = (((Math.max(0, AI_LISTEN.idx) + 1) / n) * 100).toFixed(1) + "%";
