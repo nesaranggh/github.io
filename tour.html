@@ -351,7 +351,11 @@
     display:inline-block; margin-top:4px; border:1px solid var(--line2); background:#fffdf6; color:var(--green2);
     border-radius:7px; padding:3px 8px; font-size:10.5px; font-weight:900;
   }
-  .pacts{display:flex; flex-wrap:wrap; gap:7px; margin:12px 0 4px; padding-top:11px; border-top:1px solid var(--line2)}
+  .pacts{
+    position:sticky; bottom:0; display:flex; flex-wrap:wrap; gap:7px;
+    margin:12px 0 0; padding:11px 0 8px; border-top:1px solid var(--line2);
+    background:linear-gradient(180deg,rgba(255,253,246,.86),var(--card) 32%);
+  }
   .pact{
     flex:1 1 auto; min-width:104px; text-align:center; text-decoration:none;
     border:1px solid var(--line2); border-radius:9px; background:#fffdf6; color:var(--green2);
@@ -424,6 +428,8 @@
   body.embed .badge{font-size:11px; padding:4px 9px}
   body.embed .badge b{font-size:12.5px}
   body.embed .kicker{font-size:9.5px; letter-spacing:1.6px}
+  body.embed .prow{padding:8px 0}
+  body.embed .pwrap h3{font-size:19px}
 </style>
 </head>
 <body>
@@ -939,7 +945,7 @@
     foot += food ? " · 방문 전 영업시간·휴무를 한 번 더 확인하세요." : " · 계절·날씨·정비로 쉬는 날이 있습니다.";
     foot += "</p>";
 
-    return head + rows + '<div class="pacts">' + btns + "</div>" + foot;
+    return head + rows + foot + '<div class="pacts">' + btns + "</div>";
   }
 
   function wirePlace(c, p){
