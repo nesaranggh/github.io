@@ -1,10 +1,13 @@
 /* ============================================================================
-   pg-tts.js — 파크골프 경기위원장 비밀병기 v1.86
+   pg-tts.js — 파크골프 경기위원장 비밀병기 v1.87
    🤖 실시간 AI 성우 (Supertone Supertonic 2 · ONNX Runtime Web)
 
-   v1.86 : ⚡ 읽기 배속 — speak·synth 가 opts.speedMul 을 받아
-     style.speed * speedMul 로 합성 속도를 계산한다(기본 1.2배, 허용 0.6~1.9배).
+   v1.87 : ⚡ 읽기 배속 — 기본 1.01배(예전 1.2배)로 낮추고, 앱은 0.1 단위 눈금
+     (0.7·0.8·0.9·1.01·1.1·1.2·1.3·1.4·1.5·1.6)의 speedMul 을 넘긴다.
+     speak·synth 는 style.speed * speedMul 로 합성 속도를 계산한다(허용 0.6~1.9배).
      속도는 매 호출마다 새로 계산해 styleCache 를 덮어쓰지 않는다.
+
+   v1.86 : ⚡ 읽기 배속 — speak·synth 가 opts.speedMul 을 받는다.
 
    · 완전 무료·온디바이스: 모델을 허깅페이스 CDN에서 한 번만 받아 브라우저
      CacheStorage 에 보관하고, 그 뒤로는 인터넷 없이도 합성한다.
@@ -58,9 +61,9 @@
   ];
   var TOTAL_MB = 277;   /* 음성 모델 262MB + 추론 엔진 15MB */
 
-  /* v1.86 : ⚡ 배속 — 호출할 때 넘긴 speedMul 을 성우 기본 속도에 곱한다.
-     기본 1.2배(예전 1.0배보다 또렷하고 경쾌하게), 허용 0.6~1.9배. */
-  var DEFAULT_SPEED_MUL = 1.2;
+  /* v1.87 : ⚡ 배속 — 호출할 때 넘긴 speedMul 을 성우 기본 속도에 곱한다.
+     기본 1.01배(0.1 눈금의 중심, 예전 1.2배), 허용 0.6~1.9배. */
+  var DEFAULT_SPEED_MUL = 1.01;
   function speedMulOf(opts) {
     var m = (opts && typeof opts.speedMul === "number") ? opts.speedMul : DEFAULT_SPEED_MUL;
     if (!isFinite(m) || m <= 0) m = DEFAULT_SPEED_MUL;

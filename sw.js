@@ -1,9 +1,14 @@
-/* 파크골프 AI 프로 — Service Worker (v187 · 2026-12-11 비밀병기 v1.86 · 범용 v1.39b ⚡ 성우 읽기 배속(기본 1.2×·0.8~1.6×) + AI 캐디 안 🎙️ 구장 팟캐스트 — 세 앱 공통)
+/* 파크골프 AI 프로 — Service Worker (v188 · 2026-12-11 비밀병기 v1.87 · 범용 v1.39b ⚡ 성우 읽기 배속 0.1 단위·기본 1.01× + AI 캐디 안 🎙️ 구장 팟캐스트 — 세 앱 공통)
    홈 화면 아이콘을 정식 앱(WebAPK)으로 설치되게 하는 최소 구성.
    전략: 네트워크 우선(network-first). 항상 최신 파일을 먼저 받고,
         인터넷이 없을 때만 캐시로 대신합니다. (오래된 버전이 눌러앉지 않음) */
 
-var PG_CACHE = "parkgolf-pro-2026-12-11-v187";
+var PG_CACHE = "parkgolf-pro-2026-12-11-v188";
+/* v188 : 비밀병기 v1.87 — ⚡ 성우 읽기 배속을 0.1 단위 열 칸(0.7~1.6, 중심 1.01)으로
+   세분화하고 기본을 1.2×→1.01×로 낮췄습니다. AI 캐디·8 공략 성우 바·팟캐스트 플레이어
+   세 곳 모두 [− 0.1] [1.01×] [+ 0.1] [기본 1.01] 스테퍼 + 5열 눈금 칩으로 같게 동기화,
+   localStorage 키는 pg_voice_speed_v2(첫 접속에 바로 1.01×). pg-tts.js?v=187 의
+   DEFAULT_SPEED_MUL = 1.01 · 📱 폰 성우 rate 도 같은 배속. 추가 MP3 0개. */
 /* v187 : 비밀병기 v1.86 — ① AI 캐디 안에 [🎯 샷·상황 묻기] [🎙️ 구장 팟캐스트] 전환 탭,
    지금 고른 구장의 팟캐스트 플레이어를 그대로(구장을 바꾸면 대본도 갱신) ② 모드 전환도
    AI_CADDY_HIST 뒤로가기 스택에 쌓임 ③ 성우 읽기 기본 1.2× + 0.8~1.6× 배속 칩을
@@ -28,7 +33,7 @@ var PG_CACHE = "parkgolf-pro-2026-12-11-v187";
    저장소 1GB 초과에 대응해 이 구장은 녹음 MP3를 만들지 않고, v1.83의 🤖 Supertonic 실시간 AI 성우·📱 폰 기본 성우가
    36홀 전체·티샷·어프로치·퍼팅·AI 캐디를 그 자리에서 읽습니다(STRATEGY_AUDIO_MAP 빈 목록 → 없는 MP3 요청 없음).
    현장감 일러스트 5장은 assets/uljin_wangpicheon/ 에서 같은 출처 GET 이라 자동 캐시됩니다. */
-var PG_PRECACHE = ["./icons/icon-pro-192.png", "./icons/icon-pro-header.png", "./icons/icon-draw-header.png", "./icons/icon-booking-header.png", "./notices/gathering_illust.webp", "./pg-tts.js?v=186"];
+var PG_PRECACHE = ["./icons/icon-pro-192.png", "./icons/icon-pro-header.png", "./icons/icon-draw-header.png", "./icons/icon-booking-header.png", "./notices/gathering_illust.webp", "./pg-tts.js?v=187"];
 
 self.addEventListener("install", function (event) {
   self.skipWaiting();
