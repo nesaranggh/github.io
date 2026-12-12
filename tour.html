@@ -8,6 +8,18 @@
 <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-booking-180.png?v=191">
 <link rel="manifest" href="manifest-tour.json?v=191">
 <title>전국 파크골프 투어 · 기차·버스타고 · 내차타고 · 배낭매고 (전자책 초안)</title>
+<!-- v1.96 : 🎨 '퐁당 퐁당' 명암 리듬 — 구장 한 곳 한 곳이 확실히 갈라져 보이게 했습니다.
+     ① 목록 카드: 홀수 번째 구장은 눈부시지 않은 밝은 한지 크림(#fffdf6~#fbf6e8) + 짙은 먹색 구장명 + 짙은 금빛 도장,
+        짝수 번째 구장은 저채도로 조금 더 깊은 자연색 세 가지(솔숲 세이지 #e4eee0 → 포근한 웜 샌드 #f0e5d0 →
+        잔잔한 물빛 #e1ecf0)를 번갈아 놓아 '퐁당 퐁당' 리듬을 만듭니다. 색은 확실히 갈리는데 채도는 낮춰
+        눈의 피로가 오히려 줄었습니다.
+     ② 짝수(유색) 카드 안의 도장은 밝은 크림(#fffdf6) 바탕으로 띄워 시원하게, 왼쪽 띠는 그 구장의 자연색으로.
+     ③ 글자: 구장명 15~15.5px·800·#182416, 부제 #50483a — 야외·모바일에서도 읽기 편하게 대비를 올렸습니다.
+     ④ 명품 11선: 금테·금빛 별표는 그대로 두되 퐁당 퐁당 바탕 위에서도 도드라지게 금빛 안쪽 선을 더했습니다.
+     ⑤ 구장 상세: 같은 순서의 톤이 배경 틴트·상단 바·제목·구분선·도장·버튼·주변 목록에 이어지고,
+        주변 맛집/명소 목록도 밝은 줄 ↔ 차분한 줄로 또렷이 교차시켜 줄줄이 읽어도 시선이 섞이지 않습니다.
+     ⑥ v1.91 뒤로가기 가드 · v1.93 상세 시트/별표/더보기 · v1.94 카카오맵 링크 로직은 그대로 둡니다.
+     v1.96 / sw v197 -->
 <!-- v1.95 : 🎨 색감·농도 리듬 — 623곳을 한 줄씩 죽 읽어도 눈이 덜 지치도록 목록과 구장 상세를 손봤습니다.
      ① 목록 카드: 점선 구분선 대신 14px 라운딩·카드 사이 여백·은은한 테두리/그림자, 왼쪽에 책등 같은 5px 색 띠.
      ② 자연 팔레트 6종(연한 세이지 → 숲빛 → 크림 베이지 → 웜 샌드/황토 → 물빛 블루 → 올리브/이끼)을
@@ -55,46 +67,47 @@
     --green:#0f3d2a; --green2:#1c5c3d; --green3:#2b7a52; --gold:#b8860b; --gold2:#e3bd63;
     --seal:#9c2b1e;
     --shadow:0 1px 2px rgba(60,45,20,.08), 0 8px 22px rgba(60,45,20,.07);
-    /* v1.95 : 색감·농도 리듬 팔레트 — [data-tone="1~6"] 이 아래 값을 덮어씁니다. */
-    --t-surf:#f7f0de; --t-surf2:#fffdf6; --t-line:#e2d6bb;
-    --t-accent:#8f7434; --t-accent2:#c4a765; --t-deep:#33512f; --t-bar:#cdb887;
-    --t-wash:rgba(143,116,52,.05); --t-wash2:rgba(143,116,52,.095); --t-cap:rgba(34,48,31,.62);
+    /* v1.96 : 퐁당 퐁당 팔레트 — [data-tone="cream|sage|sand|water"] 가 아래 값을 덮어씁니다. */
+    --t-surf:#fbf6e8; --t-surf2:#fffdf6; --t-line:#e4d8bb;
+    --t-accent:#7a6229; --t-accent2:#b8944e; --t-deep:#1a2618; --t-bar:#c9ad6b; --t-bar2:#8f7434;
+    --t-card1:#fffefb; --t-card2:#fbf5e6; --t-sealbg:#fffdf6; --t-sealbd:#8f7434;
+    --t-row1:#fffdf6; --t-row2:#eef1e7;
+    --t-wash:rgba(122,98,41,.04); --t-wash2:rgba(122,98,41,.085); --t-cap:rgba(26,38,24,.66);
     --serif:"Nanum Myeongjo","Noto Serif KR","Noto Serif CJK KR","Batang",Georgia,serif;
     --sans:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
   }
-  /* ── v1.95 : 색감·농도 리듬 팔레트 6종 ──
-     한지(#faf5e8) 위에 놀면 자연스러운 저채도 색만 골랐습니다.
-     순서가 곧 "연하게 → 조금 진하게 → 연하게 → 따뜻하게 → 연하게(물빛) → 차분하게"로 물결을 만들고,
-     카드·상세 화면 모두 같은 순번 함수(1~6 순환)를 써서 목록과 상세의 색이 같은 구장에서 이어집니다. */
-  [data-tone="1"]{  /* 연한 세이지 그린 */
-    --t-surf:#f1f4e7; --t-surf2:#fcfdf6; --t-line:#d6e0c7;
-    --t-accent:#4a6b45; --t-accent2:#89a77b; --t-deep:#33512f; --t-bar:#a9c093;
-    --t-wash:rgba(74,107,69,.055); --t-wash2:rgba(74,107,69,.10); --t-cap:rgba(51,81,47,.62);
+  /* ── v1.96 : 퐁당 퐁당 4톤 ──
+     홀수 번째 구장은 눈부시지 않은 밝은 한지 크림, 짝수 번째 구장은 저채도로 조금 더 깊은 자연색
+     셋(솔숲 세이지 → 포근한 웜 샌드 → 잔잔한 물빛)을 번갈아 놓습니다. 색이 확실히 갈리므로
+     한 구장 한 구장 경계가 '퐁당 퐁당' 또렷해지고, 채도를 낮게 잡아 눈의 피로는 오히려 줄어듭니다.
+     목록 카드와 구장 상세가 같은 순번 함수를 써서 같은 구장은 같은 톤으로 이어집니다. */
+  [data-tone="cream"]{ /* 홀수 — 밝은 한지 크림 */
+    --t-surf:#fbf6e8; --t-surf2:#fffdf6; --t-line:#e2d5b6;
+    --t-accent:#7a6229; --t-accent2:#b8944e; --t-deep:#1a2618; --t-bar:#c9ad6b; --t-bar2:#8f7434;
+    --t-card1:#fffefb; --t-card2:#fbf5e6; --t-sealbg:#fffdf6; --t-sealbd:#8f7434;
+    --t-row1:#fffdf6; --t-row2:#eef1e7;
+    --t-wash:rgba(122,98,41,.04); --t-wash2:rgba(122,98,41,.085); --t-cap:rgba(26,38,24,.66);
   }
-  [data-tone="2"]{  /* 차분한 숲빛 그린 */
-    --t-surf:#e7f0e4; --t-surf2:#f6faf3; --t-line:#bdd4ba;
-    --t-accent:#2f6344; --t-accent2:#6d9a7c; --t-deep:#1f4a33; --t-bar:#4d8a66;
-    --t-wash:rgba(47,99,68,.06); --t-wash2:rgba(47,99,68,.115); --t-cap:rgba(31,74,51,.64);
+  [data-tone="sage"]{ /* 짝수 ① — 차분한 솔숲 세이지 */
+    --t-surf:#e4eee0; --t-surf2:#f4f9f1; --t-line:#bfd4b8;
+    --t-accent:#3d6e4c; --t-accent2:#7ba184; --t-deep:#1e3d2a; --t-bar:#3d6e4c; --t-bar2:#5c8f6d;
+    --t-card1:#f1f8ed; --t-card2:#dceadc; --t-sealbg:#fffdf6; --t-sealbd:#3d6e4c;
+    --t-row1:#f7fbf4; --t-row2:#e4eee0;
+    --t-wash:rgba(61,110,76,.05); --t-wash2:rgba(61,110,76,.10); --t-cap:rgba(30,61,42,.66);
   }
-  [data-tone="3"]{  /* 포근한 크림 베이지 */
-    --t-surf:#faf2dc; --t-surf2:#fffdf3; --t-line:#e8d8ae;
-    --t-accent:#8f7434; --t-accent2:#c6a968; --t-deep:#6b5316; --t-bar:#dcc48a;
-    --t-wash:rgba(143,116,52,.055); --t-wash2:rgba(143,116,52,.10); --t-cap:rgba(107,83,22,.62);
+  [data-tone="sand"]{ /* 짝수 ② — 포근한 웜 샌드 · 모래 */
+    --t-surf:#f0e5d0; --t-surf2:#fbf5ea; --t-line:#dcc6a1;
+    --t-accent:#946b35; --t-accent2:#c39a63; --t-deep:#5b3f1c; --t-bar:#946b35; --t-bar2:#b98a54;
+    --t-card1:#f9f0e1; --t-card2:#ecdfc7; --t-sealbg:#fffdf6; --t-sealbd:#946b35;
+    --t-row1:#fdf8f0; --t-row2:#f0e5d0;
+    --t-wash:rgba(148,107,53,.05); --t-wash2:rgba(148,107,53,.10); --t-cap:rgba(91,63,28,.66);
   }
-  [data-tone="4"]{  /* 은은한 웜 샌드 · 황토 */
-    --t-surf:#f8ecdc; --t-surf2:#fffcf5; --t-line:#ebd3b4;
-    --t-accent:#a1653c; --t-accent2:#cf9c73; --t-deep:#7a4526; --t-bar:#dda87d;
-    --t-wash:rgba(161,101,60,.055); --t-wash2:rgba(161,101,60,.10); --t-cap:rgba(122,69,38,.62);
-  }
-  [data-tone="5"]{  /* 잔잔한 물빛 블루 */
-    --t-surf:#eaf2f4; --t-surf2:#f8fcfd; --t-line:#c2d8de;
-    --t-accent:#3d6f80; --t-accent2:#7aa6b4; --t-deep:#28525f; --t-bar:#93bdc9;
-    --t-wash:rgba(61,111,128,.055); --t-wash2:rgba(61,111,128,.10); --t-cap:rgba(40,82,95,.62);
-  }
-  [data-tone="6"]{  /* 부드러운 올리브 · 이끼 */
-    --t-surf:#eef0df; --t-surf2:#fafbf1; --t-line:#d3d8bb;
-    --t-accent:#6a7137; --t-accent2:#a3aa6a; --t-deep:#454b1f; --t-bar:#b6bd82;
-    --t-wash:rgba(106,113,55,.055); --t-wash2:rgba(106,113,55,.10); --t-cap:rgba(69,75,31,.62);
+  [data-tone="water"]{ /* 짝수 ③ — 잔잔한 물빛 슬레이트 */
+    --t-surf:#e1ecf0; --t-surf2:#f2f9fb; --t-line:#b9d3dc;
+    --t-accent:#366b7d; --t-accent2:#78a4b4; --t-deep:#22485a; --t-bar:#366b7d; --t-bar2:#54879a;
+    --t-card1:#edf5f7; --t-card2:#d8e7ec; --t-sealbg:#fffdf6; --t-sealbd:#366b7d;
+    --t-row1:#f5fafb; --t-row2:#e1ecf0;
+    --t-wash:rgba(54,107,125,.05); --t-wash2:rgba(54,107,125,.10); --t-cap:rgba(34,72,90,.66);
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0}
@@ -180,40 +193,44 @@
 
   /* ── 목록 ── */
   main{padding:0 0 40px}
-  /* v1.95 : 카드 사이로 한지 결이 비치도록 목록 바탕은 투명하게 둡니다. */
-  .cards{background:transparent; display:flex; flex-direction:column; gap:9px; padding:12px 12px 8px}
+  /* v1.96 : 카드 사이로 한지 결이 비치도록 목록 바탕은 투명하게 두고, 카드 사이를 조금 더 띄웠습니다. */
+  .cards{background:transparent; display:flex; flex-direction:column; gap:10px; padding:12px 12px 8px}
   .card{
     position:relative; overflow:hidden;
     display:grid; grid-template-columns:44px 1fr 40px; gap:11px; align-items:center;
     width:100%; text-align:left; cursor:pointer; color:inherit;
     border:1px solid var(--t-line); border-radius:14px;
-    background:linear-gradient(180deg, var(--t-surf2) 0%, var(--t-surf) 100%);
+    /* v1.96 : 홀수는 밝은 한지 크림, 짝수는 조금 더 깊은 자연색 — 카드 자체가 톤을 갖습니다. */
+    background:linear-gradient(180deg, var(--t-card1) 0%, var(--t-card2) 100%);
     padding:11px 13px 11px 17px;
     box-shadow:0 1px 1px rgba(90,72,38,.045), 0 4px 12px rgba(90,72,38,.055);
     transition:box-shadow .16s ease, transform .16s ease;
   }
   .card::before{                       /* 책등처럼 왼쪽에 서는 색 띠 */
     content:""; position:absolute; left:0; top:0; bottom:0; width:5px;
-    background:linear-gradient(180deg, var(--t-bar), var(--t-accent2));
+    background:linear-gradient(180deg, var(--t-bar), var(--t-bar2));
   }
-  .card.feat{border-color:#dcc07a; box-shadow:0 1px 1px rgba(184,134,11,.12), 0 5px 15px rgba(184,134,11,.13)}
+  /* v1.96 : 명품 11선 — 금테에 얇은 금빛 안쪽 선을 더해 유색 카드 위에서도 금빛이 도드라집니다. */
+  .card.feat{border-color:#d8bc79; box-shadow:inset 0 0 0 1px rgba(227,189,99,.36), 0 1px 2px rgba(184,134,11,.14), 0 5px 15px rgba(184,134,11,.13)}
   .card.feat::after{                   /* 명품 11선 — 오른쪽 위 은은한 금빛 결 */
     content:""; position:absolute; inset:0; pointer-events:none;
     background:radial-gradient(110% 78% at 100% 0%, rgba(227,189,99,.20), rgba(227,189,99,0) 62%);
   }
   .card:active{transform:translateY(1px); box-shadow:0 1px 2px rgba(90,72,38,.10)}
+  /* v1.96 : 도장은 어느 카드에서든 밝은 크림 바탕(#fffdf6)으로 띄워 시원하게 — 테두리·글자만 그 구장 색. */
   .seal{
     width:44px; height:44px; border-radius:50%; display:flex; flex-direction:column;
     align-items:center; justify-content:center; gap:0;
-    border:1.5px solid var(--t-accent2); color:var(--t-deep);
-    background:radial-gradient(circle at 30% 25%, #fffdf4, var(--t-surf2) 68%, var(--t-surf));
+    border:1.5px solid var(--t-sealbd); color:var(--t-deep);
+    background:radial-gradient(circle at 32% 24%, #ffffff 0%, var(--t-sealbg) 62%, #f6efdf 100%);
     font-size:11px; font-weight:900; letter-spacing:-.4px; line-height:1.05;
-    box-shadow:inset 0 0 0 2px rgba(255,255,255,.55);
+    box-shadow:inset 0 0 0 2px rgba(255,255,255,.72), 0 1px 2px rgba(60,45,20,.12);
   }
   .card.feat .seal{border-color:var(--gold2); box-shadow:inset 0 0 0 2px rgba(255,255,255,.6), 0 0 0 1px rgba(227,189,99,.34)}
   .seal small{font-size:8.5px; color:var(--t-accent); font-weight:900; letter-spacing:0}
-  .cname{display:block;font-size:14.5px; font-weight:800; letter-spacing:-.35px; line-height:1.35; color:var(--ink)}
-  .csub{display:block;margin-top:2px; font-size:11.5px; color:#6e6450; font-weight:600; letter-spacing:-.2px; word-break:keep-all}
+  /* v1.96 : 야외·모바일에서 읽히도록 구장명은 짙은 먹색 #182416 15~15.5px 800, 부제는 #50483a 로 대비를 올렸습니다. */
+  .cname{display:block;font-size:15px; font-weight:800; letter-spacing:-.45px; line-height:1.34; color:#182416}
+  .csub{display:block;margin-top:2px; font-size:12px; color:#50483a; font-weight:700; letter-spacing:-.25px; word-break:keep-all}
   .csub .csline{white-space:nowrap}
   .csub em{font-style:normal; color:var(--t-deep); font-weight:800}
   .star{justify-self:end; text-align:center; font-size:15px; line-height:1}
@@ -358,9 +375,9 @@
     padding:9px 12px; background:var(--t-surf); border-bottom:1px solid var(--t-line);
   }
   .near ul{margin:0; padding:0; list-style:none}
-  /* v1.95 : 여러 곳을 훑어볼 때 줄이 서로 달라 보이도록 은은한 교차 톤 */
-  .near li{display:flex; gap:8px; align-items:center; padding:9px 12px; border-bottom:1px dotted var(--t-line); background:var(--t-wash)}
-  .near li:nth-child(even){background:var(--t-wash2)}
+  /* v1.96 : 주변 목록도 밝은 줄 ↔ 차분한 줄로 또렷이 교차 — 줄줄이 읽어도 시선이 섞이지 않게 */
+  .near li{display:flex; gap:8px; align-items:center; padding:9px 12px; border-bottom:1px dotted var(--t-line); background:var(--t-row1)}
+  .near li:nth-child(even){background:var(--t-row2)}
   .near li:last-child{border-bottom:0}
   .near .tx{flex:1; min-width:0}
   .near .nm{display:block; font-size:13.5px; font-weight:900; color:var(--ink); letter-spacing:-.3px}
@@ -506,6 +523,7 @@
   /* v1.95 : 2열 그리드 — 카드 사이 여백을 gap 으로 주어 색이 서로 섞이지 않게 */
   @media (min-width:680px){
     .cards{display:grid; grid-template-columns:1fr 1fr; gap:10px 11px; padding:12px 12px 8px}
+    .cname{font-size:15.5px}
   }
   /* ── iframe(비밀병기 11 투어)용 ── */
   body.embed .cover{padding:16px 16px 18px}
@@ -577,7 +595,7 @@
       명품 11선은 구장별 상세 자료로 코스·운영·가는 길을 보강했습니다.
       연락처와 주소는 원천에 있는 값만 실었고, 없는 곳은 비워 두었습니다.
       방문 전에는 꼭 구장·지자체 공지로 운영 시간과 예약 가능 여부를 확인하세요.
-      <br><b>2026-12-12 · 전자책 초안 v1.95</b>
+      <br><b>2026-12-12 · 전자책 초안 v1.96</b>
     </div>
   </main>
 
@@ -893,8 +911,14 @@
     renderCards(true);
   }
 
-  /* ── v1.95 : 색감·농도 리듬 — 순번(0부터)을 6으로 나눈 나머지로 팔레트를 고릅니다 ── */
-  function toneOf(i){ return ((i % 6) + 6) % 6 + 1; }
+  /* ── v1.96 : 퐁당 퐁당 — 홀수 번째(0·2·4…)는 밝은 한지 크림, 짝수 번째(1·3·5…)는 세이지→웜샌드→물빛 순환 ── */
+  var EVEN_TONES = ["sage", "sand", "water"];
+  function toneOf(i){
+    if (((i % 2) + 2) % 2 === 0) return "cream";
+    var k = Math.floor(i / 2) % 3;
+    if (k < 0) k += 3;
+    return EVEN_TONES[k];
+  }
 
   function cardHTML(c, i){
     var fav = !!S.favs[c.id];
