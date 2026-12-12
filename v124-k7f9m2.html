@@ -5,6 +5,20 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#d4af37">
+<!-- v2.10 : ⚖️ 2 규칙 탭 — '레프리 심판실 × 인터랙티브 라운드 규칙 보드 & 홀·조편성 컨트롤 데크' (아홉 번째 독립 앱 변신).
+     사용자 지시 "2 규칙 탭을 레프리 심판실 규칙 보드 · 홀·조편성 컨트롤 데크로(v2.10, sw v211)"에 따라 다시 지었습니다.
+     ① body.pg-rules-on — 크림슨 버건디(규격 인주)·다크 플럼(심판석)·클린 오프화이트(규격판 종이)로
+        앱 머리와 활성 탭까지 갈아입고, 다른 탭으로 가면 깔끔히 원복합니다(1 명단 테라코타·3 조편성 인디고·
+        4 성적 차콜·5 공지 잉크네이비·7 잡학 에스프레소·8 공략 터프그린·9 학교 로열블루·10 예약 미드나잇과 다른 결).
+     ② 레프리 심판실 규격 마스트헤드 — REFEREE 스탬프 + 출발 홀·예상 조·조당 인원·부부·지난 조 다섯 칸 스탤,
+        참석 인원 기준 조 구성을 점으로 그리는 실시간 시뮬레이션 프리뷰(출발 홀 부족·신입 과다 등 경고 줄 포함).
+     ③ 3D 입체 원탭 프리셋 키캡 6개 — 친선 18홀·월례회 36홀·반나절 27홀·신입 적응·부부 분리·부부 동반,
+        지금 상태와 같은 프리셋에 '적용됨' 도장.
+     ④ 규칙 컨트롤 데크 — 조당 인원·부부 배치 세그먼트 키캡과 🌱 신입 흩기·🔁 지난 조 피하기 입체 토글
+        (눌림 4px·7ms 진동) + [🎲 이 규칙으로 조편성 바로 가기](3 조편성 탭으로 넘기고 [조 편성하기]를 짚어 줌).
+     ⑤ 출발 홀 규격판(9홀 3×3 번호판·46px) + 수동 고정 조 — 기존 홀 선택·규칙·고정 조 기능은 그대로.
+     ⑥ 3 조편성 규칙 키캡(dhqSet)과 state 하나를 함께 읽어 양방향 동기. 다른 10개 탭은 한 글자도 건드리지 않았습니다.
+     v2.10 / sw v211 -->
 <!-- v2.09 : 🧾 1 명단 탭 — '클럽하우스 로스터 × 원탭 출석부 & 회원 카드 데크' (여덟 번째 독립 앱 변신).
      사용자 지시 "1 명단 탭을 클럽하우스 로스터 × 원탭 출석부로"에 따라, 1 명단을 클럽하우스 게시판의 결로 다시 지었습니다.
      ① body.pg-members-on — 테라코타 점염(클레이 레드)·황동(브론즈)·오트밀 아이보리 장부로 앱 머리와 활성 탭까지 갈아입고,
@@ -52,7 +66,7 @@
 <!-- v1.77 : 📸 9 학교 「AI 3초 스윙 진단」을 스크린 프로버전으로 전면 교체 — ① 어두운 단색 무대를 버리고 맑은 하늘·해·구름·먼 산·나무 숲·원근 페어웨이(깎은 잔디 줄무늬)·벙커·그린, 티박스 매트와 홀컵·붉은 깃발이 있는 실사풍 타석으로 다시 그렸습니다. ② 60mm 딤플 없는 파크골프공이 임팩트 뒤 실제로 날아가며 빛나는 탄도 트레이서·착지 링·바운스·먼지·거리 표시(48m/18m/6m)를 보여 주고, 드라이버는 힘찬 포물선+런, 어프로치는 부드러운 로브+스톱, 퍼팅은 잔디 위 매끈한 직선 롤링으로 샘플마다 다르게 날아갑니다. ③ 스틱맨을 폐기하고 모자(바이저)·얼굴·카라티·베스트·장갑 낀 손·바지·골프화에 그라데이션 음영과 지면 그림자를 갖춘 입체 스포츠 마네킹 골퍼로 다시 그렸고, 클럽도 원목 말렛 헤드+수직 카본 페이스+바닥 황동 솔+무광 카본 샤프트가 스윙 각도에 맞춰 회전합니다. ④ 반투명 에메랄드·골드 스윙 플레인 밴드와 선명한 클럽 헤드 잔상 라인(스윙 궤적선), 어드레스 50:50 → 백스윙 35:65 → 임팩트 70:30 → 피니시 85:15로 실시간 움직이는 체중이동 발판 게이지(모션플레이트)를 넣었습니다. ⑤ 상단에 반투명 다크글래스 키오스크 HUD(템포 2.8:1 · 진자 안정도 94% · 페이스 각 · 예상 비거리)를 띄우고, ▶재생·0.5배속·4단계 점프에 🐌 0.25배속 초슬로우 버튼을 더했습니다. ⑥ 내 영상·사진을 올렸을 때 척추각·어깨 수평선·스윙 아크 기준선을 겹쳐 보는 ‘📐 나스모 기준선’ 토글(기본 ON)을 넣었고, 교실 TV 수업 모드 6단계(swgBigCanvas)도 같은 렌더러를 써서 TV에서 0.25배속까지 됩니다. 기존 촬영·샘플·나란히/겹쳐·교정 포인트 음성·1·4주차 기록·저장 데이터·주소는 그대로이고, 공용 SW 캐시 v178·아이콘/manifest 쿼리 ?v=178로 올렸습니다. -->
 <!-- v1.76 : 🗑️ 5 공지 '인물 감사 엽서형'에서 초록 지도자 테마를 완전히 걷어냈습니다 — 캐릭터 선택 버튼과 기본값, 이미지를 모두 지우고 남 임원진(네이비 점퍼)·여 임원진(핑크 점퍼) 2종만 남겼습니다. 예전에 초록을 골라 저장해 둔 설정은 앱을 열 때 자동으로 남 임원진으로 바뀌고, 3 조편성의 [💌 감사 카드 만들기]에서도 두 종만 씁니다. 프리셋 이름은 '마무리 감사(2종)', 안내 문구도 2종 기준으로 다듬었습니다. 함께 🌅 집결 안내 일러스트형 모양을 새로 넣었습니다 — 회원님들께 인사하는 일러스트(notices/gathering_illust.webp, 1000px WebP) 위에 날짜는 가운데 달력, 시간·장소는 큰 배너, 내용은 오른쪽 점선 말풍선, 인사·서명은 아래 띠에 얹고, [원본 이미지 그대로 저장]도 됩니다. 🌅 아침 리마인드 프리셋과 3 조편성 [🌅 집결 안내 카드]가 이 모양으로 바로 이어집니다. 기능·저장 데이터·주소는 그대로, 공용 SW 캐시 v177. -->
 <!-- v1.75 : 📢 범용·비밀병기 공지 탭 대폭 강화 — ① 5 공지 프리셋 4종→14종(규칙·경기 / 날씨·안전 / 모임·행사 / 회원·운영 4묶음: 로컬룰·에티켓10가지·협회대회요강·우천휴장·폭염한파·아침리마인드·회식·월례회·번개라운딩·홀인원축하·정기총회·신입환영·회비결산·마무리감사)을 누르면 제목·본문·날짜·장소·시간·회비와 어울리는 모양까지 한 번에 세팅 ② 공지 모양 3종→8종 — 🦸 에티켓 10컷형(원본 인포그래픽 10컷 그대로 + 아래 날짜·모임명·서명 띠) · 💌 인물 감사 엽서형(네이비 남 임원진/핑크 여 임원진 2종, 오른쪽 메모지에 제목·본문, 아래 종이 쪽지에 인사말, 나무 팻말에 서명, '원본 이미지 그대로' 토글) · 📰 스포츠 신문 특보형(제호·속보 배지·헤드라인·리드·정보표·2단 기사) · 🎫 D-Day 티켓형(날짜로 D-Day 자동 계산, 절취선 스텁·체크리스트·바코드) · 🚨 긴급 기상·결산 영수증형(지그재그 영수증·품목/금액·합계) ③ 3 조편성 공지 — 공지란 위 원클릭 칩 6종(📍집결·주차 📜로컬룰 ☔우천·안전 🍻식사·뒷풀이 💌마무리감사 ✅핵심에티켓), [🎨 에티켓 10가지 저장]·[💌 감사 카드 만들기] 빠른 연결, 대진표 PNG 하단을 구분선·📢 공지사항 뱃지·넉넉한 여백의 카드형 푸터로 개편(글자별 글꼴·색·공지 바탕색 유지), 카톡 복사에 공지사항+핵심 에티켓 한 줄 추가 ④ 새 이미지 4장을 notices/ 에 1000px WebP(약 220KB)로 최적화해 저장소 용량 절약. 공용 SW 캐시 v176. -->
-<title>파크골프 경기위원장 · 조편성·공지·코스공략·3D드론뷰·AI학교·3D입체스윙스튜디오·교실TV수업모드·4주전후기록·기관보고서·기록원스코어카드·전국예약컨시어지·XR파크룸수업OS·파크핏4주성과리포트·구장팟캐스트서머리·AI캐디팟캐스트·성우배속0.1단위·프로캐디야디지북·오디오스튜디오데크·홀퀵점프·필드메모·라이브리더보드·원탭스텝퍼·포디움시상·드래프트본부·팀컬러조카드·규칙키캡·지식도감·플립퀴즈·암기장·매거진공지포스터스튜디오·테마스킨3종·낙관스탬프·아카데미캠퍼스·코치보드·4주커리큘럼·3D강의키캡·코치노트·클럽하우스로스터·원탭출석부·회원카드데크 v2.09</title>
+<title>파크골프 경기위원장 · 조편성·공지·코스공략·3D드론뷰·AI학교·3D입체스윙스튜디오·교실TV수업모드·4주전후기록·기관보고서·기록원스코어카드·전국예약컨시어지·XR파크룸수업OS·파크핏4주성과리포트·구장팟캐스트서머리·AI캐디팟캐스트·성우배속0.1단위·프로캐디야디지북·오디오스튜디오데크·홀퀵점프·필드메모·라이브리더보드·원탭스텝퍼·포디움시상·드래프트본부·팀컬러조카드·규칙키캡·지식도감·플립퀴즈·암기장·매거진공지포스터스튜디오·테마스킨3종·낙관스탬프·아카데미캠퍼스·코치보드·4주커리큘럼·3D강의키캡·코치노트·클럽하우스로스터·원탭출석부·회원카드데크·레프리심판실·규칙보드·컨트롤데크·시뮬레이션프리뷰·프리셋키캡6종 v2.10</title>
 <!-- v1.74 : 🎨 비밀병기 앱 아이콘 교체(사용자 선택 2번 · 새 원본 pro_pg5_02) — 금빛 이중 원 안에 원목 파크골프 헤드와 에메랄드 공, 좌우 월계관을 담은 '마스터스 메달리언 v2'로 홈 화면 아이콘을 바꿨습니다. 180·192·512 풀블리드(여백 0%) + maskable 192·512(피사체 79%·원형 마스크 안에 월계 인장·그립 끝·하단 헤드가 들어오게, 바깥은 아이보리 톤) + 앱 안 헤더 로고(icon-pro-header.png)까지 모두 새 그림으로 교체했고, 캐시가 남지 않도록 아이콘·manifest 쿼리를 ?v=175, 공용 SW 캐시를 v175로 올렸습니다. 핀치 줌(v1.73에서 해제)은 그대로 두었고, 앱 이름·주소·기능·JS·저장 데이터는 그대로입니다. -->
 <!-- v1.73 : 📊 파크핏(ParkFit) 4주 성과 리포트 — 9 학교 탭, 🏛️ XR·스크린 파크룸 수업 OS 카드 아래. ① 수강생 이름·반 구분(시니어 기본반·인지케어 집중반·3세대 짝꿍반) ② 1주차(사전)와 4주차(사후)의 4대 지표(하체 균형 안정성·보행·스윙 리듬·인지·규칙 반응·스윙 자세 정확도, 0~100점)를 큰 −·＋ 버튼과 슬라이더로 입력(초기값 62/58/65/60 → 81/79/84/82, '초기값은 예시 수치' 안내) ③ 1주차 연한 회색 vs 4주차 에메랄드 그린 가로 비교 바·변화량(+19점)과 종합 평균·향상률(+33%) 배지 실시간 자동 계산 ④ 🖼️ 성과 리포트 이미지 저장(Canvas 1080×1440 PNG, 한국어 폰트) · 📋 기관 보고용 요약 복사(토스트). 저장 키는 parkgolf_parkfit_v173 하나만 새로 쓰고, 범용·심판·기록원·예약 허브·로고·회전 설정은 건드리지 않았습니다. 공용 SW 캐시는 v174, 아이콘·manifest 쿼리는 ?v=173으로 올렸습니다. 함께, 어르신·강사가 두 손가락으로 화면을 확대·축소(핀치 줌)할 수 있게 viewport의 maximum-scale=1.0·user-scalable=no 제한을 풀어 width=device-width, initial-scale=1.0, viewport-fit=cover로 바꿨습니다(서명판 .rec-sign의 touch-action:none은 그리기용으로만 남김). -->
 <!-- v1.72 : 🎨 앱 아이콘 교체(사용자 선택 1번) — 골드 월계관 인장에 원목 파크골프체와 에메랄드 공을 담은 '마스터스 메달리언'으로 홈 화면 아이콘을 바꿨습니다. 180·192·512 풀블리드(여백 0%)에 더해 maskable 192·512는 피사체를 79%로 줄여 원형 마스크에서도 월계 인장·그립 끝·하단 헤드가 잘리지 않게 하고 바깥은 아이보리 바탕색으로 자연스럽게 이어 붙었습니다. 앱 안 헤더 로고도 새 그림(icon-pro-header.png)으로 교체했고, 캐시가 남지 않도록 아이콘·manifest 쿼리를 ?v=172, 공용 SW 캐시를 v173으로 올렸습니다. 앱 이름·주소·기능·JS·저장 데이터는 그대로입니다. -->
@@ -8029,6 +8043,470 @@ body.pg-members-on .ai-fab {
   .mbr-key, .mbr-tick, .mbr-row, .mbr-bar i { transition: none !important; }
 }
 </style>
+<style id="pgRulesV210">
+/* =====================================================================
+   v2.10 : ⚖️ 2 규칙 탭 — '레프리 심판실 × 인터랙티브 라운드 규칙 보드 & 홀·조편성 컨트롤 데크'
+   아홉 번째 독립 앱 변신. 심판실의 결 — 크림슨 버건디(규격 인주) · 다크 플럼(심판석) ·
+   클린 오프화이트(규격판 종이) + 얇은 황동 금빛 눈금.
+   ① 이 탭에 들어오면 앱 머리·활성 탭까지 크림슨 버건디/다크 플럼으로 갈아입습니다
+      (body.pg-rules-on — 1 명단 테라코타·3 조편성 인디고·4 성적 차콜·5 공지 잉크네이비·
+       7 잡학 에스프레소·8 공략 터프그린·9 학교 로열블루·10 예약 미드나잇과 확연히 다른 결).
+   ② 레프리 심판실 규격 마스트헤드 — REFEREE 스탬프 + 출발 홀·예상 조·조당 인원·부부·지난 조
+      다섯 칸 실시간 스탯 + 참석 인원 기준 조 구성을 그려 주는 시뮬레이션 프리뷰(경고 줄 포함).
+   ③ 3D 입체 원탭 프리셋 키캡 6개(친선 18홀·월례회 36홀·반나절 27홀·신입 적응·부부 분리·부부 동반)
+      — 지금 상태와 같은 프리셋에는 '적용됨' 도장.
+   ④ 규칙 컨트롤 데크 — 조당 인원·부부 배치 세그먼트와 🌱 신입 흩기·🔁 지난 조 피하기
+      입체 토글 키캡(눌림 4px·7ms 진동) + [🎲 이 규칙으로 조편성 바로 가기].
+   ⑤ 출발 홀 규격판(9홀 3×3 번호판·46px) + 수동 고정 조. 기존 홀 선택·규칙·고정 조 기능은 그대로.
+   ⑥ 3 조편성 규칙 키캡(dhqSet)과 state 하나를 함께 읽어 양방향으로 맞춥니다. 다른 10개 탭 무손상.
+   ===================================================================== */
+
+/* ---------- 이 탭만의 색 그릇 ---------- */
+body.pg-rules-on { background: #f5f0e8 !important; }
+body.pg-rules-on .header {
+  background:
+    repeating-linear-gradient(90deg, rgba(255,226,196,.05) 0 2px, rgba(255,226,196,0) 2px 9px),
+    radial-gradient(120% 150% at 3% -42%, rgba(160,33,56,.42) 0%, rgba(160,33,56,0) 58%),
+    radial-gradient(95% 140% at 104% 138%, rgba(201,164,90,.22) 0%, rgba(201,164,90,0) 62%),
+    linear-gradient(100deg, #24060f 0%, #490c1b 34%, #771527 70%, #9e2038 100%);
+  color: #fff3ea;
+  border-bottom: 2px solid #c9a45a;
+  box-shadow: 0 7px 22px rgba(36,6,15,.44);
+}
+body.pg-rules-on .header::before {
+  border: 1px solid rgba(201,164,90,.55);
+  box-shadow: inset 0 0 0 1.5px rgba(255,243,234,.15), inset 0 0 0 3px rgba(201,164,90,.22);
+}
+body.pg-rules-on .header::after { display: none; }
+body.pg-rules-on .header-bg-svg { opacity: .13; filter: sepia(.5) saturate(1.25) hue-rotate(312deg) brightness(1.18); }
+body.pg-rules-on .title { color: #fff6ef; text-shadow: 0 1px 3px rgba(0,0,0,.55); }
+body.pg-rules-on .sub-status { color: #efc4b7; text-shadow: none; }
+body.pg-rules-on .badge-ver {
+  color: #2b0f24; background: linear-gradient(180deg,#fff7e2 0%,#efd59c 46%,#c9a45a 100%);
+  border-color: #fff2d4; box-shadow: inset 0 1px 0 rgba(255,255,255,.72), 0 2px 6px rgba(0,0,0,.34);
+  text-shadow: 0 1px 0 rgba(255,255,255,.42);
+}
+body.pg-rules-on .brand-logo {
+  box-shadow: 0 0 0 2px #24060f, 0 0 0 4px #c9a45a, 0 0 0 5px rgba(255,243,234,.2), 0 3px 10px rgba(0,0,0,.42);
+}
+body.pg-rules-on .tabs {
+  background: linear-gradient(180deg, #4a1428 0%, #330d1d 46%, #1d0612 100%);
+  border-bottom-color: #c9a45a;
+  box-shadow: 0 3px 12px rgba(36,6,15,.32);
+}
+body.pg-rules-on .tab-btn { color: #d8adb0; }
+body.pg-rules-on .tab-btn.active {
+  color: #2b0f24; border-bottom-color: #fff6ef;
+  background: linear-gradient(180deg,#fffaf2 0%,#f6e3c6 44%,#dfc08a 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.9), inset 0 -6px 10px rgba(122,22,44,.22);
+}
+body.pg-rules-on .tab-btn.active::after {
+  background: linear-gradient(90deg, rgba(246,227,198,0) 0%, #fff6ef 50%, rgba(246,227,198,0) 100%);
+}
+body.pg-rules-on .ai-fab {
+  background: radial-gradient(circle at 32% 26%, #c33a52 0%, #7a162c 58%, #3b0a16 100%);
+  box-shadow: 0 10px 22px rgba(59,10,22,.44), 0 0 0 3px #f6e3c6, 0 0 0 5px rgba(255,253,244,.5);
+}
+
+/* ---------- 탭 공통 뼈대 ---------- */
+#tab-holes {
+  --rf-wine: #7a162c;
+  --rf-wine-d: #3b0a16;
+  --rf-wine-l: #a02138;
+  --rf-plum: #2b0f24;
+  --rf-gold: #c9a45a;
+  --rf-gold-l: #e7cf9a;
+  --rf-paper: #fffdf8;
+  --rf-board: #f5f0e8;
+  --rf-ink: #2c1017;
+  --rf-mut: #7d5c54;
+  --rf-line: #e6d9c8;
+  --rf-cream: #fff6ef;
+  overflow-x: hidden;
+  padding: 0 12px 8px;
+}
+#tab-holes .rfr-lab {
+  display: flex; align-items: center; gap: 7px; flex-wrap: wrap; row-gap: 4px;
+  margin: 16px 0 9px; font-size: 12.5px; font-weight: 900;
+  letter-spacing: .1px; color: #7a162c;
+}
+#tab-holes .rfr-lab > b {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 21px; height: 21px; border-radius: 50%; font-size: 11.5px; font-weight: 900;
+  color: #fff6ef; background: linear-gradient(180deg,#a02138 0%,#7a162c 60%,#5e0f22 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 2px 5px rgba(59,10,22,.28);
+}
+#tab-holes .rfr-lab-note {
+  margin-left: auto; font-size: 11px; font-weight: 800; color: #96756a; letter-spacing: 0;
+}
+
+/* ---------- ① 레프리 심판실 규격 마스트헤드 ---------- */
+.rfr-mast {
+  position: relative; overflow: hidden; border-radius: 20px; margin: 10px 0 4px;
+  border: 2px solid #3b0a16; background: var(--rf-paper);
+  box-shadow: 0 10px 26px rgba(59,10,22,.18), inset 0 0 0 4px #fffdf8, inset 0 0 0 5px rgba(201,164,90,.34);
+}
+.rfr-board {
+  position: relative; padding: 12px 14px 13px; color: #fff3ea;
+  background:
+    repeating-linear-gradient(0deg, rgba(255,226,196,.045) 0 1px, rgba(255,226,196,0) 1px 6px),
+    radial-gradient(95% 130% at 103% -8%, rgba(201,164,90,.30) 0%, rgba(201,164,90,0) 64%),
+    linear-gradient(160deg, #3b0a16 0%, #5e0f22 50%, #8a1c33 100%);
+  border-bottom: 2px solid #c9a45a;
+}
+.rfr-board::after {
+  content: ""; position: absolute; inset: 5px; border-radius: 14px;
+  border: 1px solid rgba(201,164,90,.30); pointer-events: none;
+}
+.rfr-board-top { display: flex; align-items: flex-start; gap: 8px; }
+.rfr-board-tx { flex: 1; min-width: 0; }
+.rfr-board-hd { display: flex; align-items: center; gap: 7px; margin-bottom: 5px; }
+.rfr-kick {
+  font-size: 9px; font-weight: 900; letter-spacing: 1.2px;
+  color: #f0d0a4; text-transform: uppercase; white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis;
+}
+.rfr-vol {
+  margin-left: auto; flex: 0 0 auto; font-size: 9.5px; font-weight: 900; letter-spacing: .3px;
+  color: #3b0a16; background: linear-gradient(180deg,#fff2d6,#e7cf9a);
+  padding: 2px 7px; border-radius: 999px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.7), 0 1px 3px rgba(0,0,0,.3);
+}
+.rfr-h1 {
+  margin: 0 0 4px; font-size: 23px; font-weight: 900; letter-spacing: -.8px;
+  color: #fff8f2; text-shadow: 0 2px 4px rgba(36,6,15,.5);
+}
+.rfr-h1 em {
+  font-style: normal; color: #ffd9a5;
+  text-shadow: 0 2px 4px rgba(36,6,15,.5), 0 0 12px rgba(255,196,120,.3);
+}
+.rfr-board-sub { margin: 0 0 8px; font-size: 12.5px; line-height: 1.55; color: #f6dccd; word-break: keep-all; }
+.rfr-stamp {
+  flex: 0 0 auto; width: 62px; height: 62px; border-radius: 50%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  color: #f7e2b8; border: 1.6px solid rgba(201,164,90,.7);
+  box-shadow: inset 0 0 0 3px rgba(201,164,90,.14), inset 0 0 0 4.5px rgba(201,164,90,.42);
+  transform: rotate(-9deg); opacity: .96; pointer-events: none; margin-top: 2px;
+}
+.rfr-stamp b { font-size: 9.5px; font-weight: 900; letter-spacing: 1px; }
+.rfr-stamp i { font-style: normal; font-size: 6.4px; font-weight: 800; letter-spacing: .6px; color: #d9b98a; }
+.rfr-path { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+.rfr-path i {
+  font-style: normal; display: inline-flex; align-items: center; gap: 4px;
+  font-size: 11px; font-weight: 800; color: #fff2e6;
+  padding: 4px 9px 4px 5px; border-radius: 999px;
+  background: rgba(255,244,230,.13); border: 1px solid rgba(255,222,186,.32);
+}
+.rfr-path i b {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 15px; height: 15px; border-radius: 50%; font-size: 9.5px;
+  color: #5e0f22; background: #ffd9a5;
+}
+.rfr-today {
+  display: block; font-size: 12.5px; font-weight: 800; line-height: 1.55; color: #ffe6d7;
+  padding: 7px 10px; border-radius: 11px; word-break: keep-all; position: relative;
+  background: rgba(27,5,12,.3); border: 1px dashed rgba(255,222,186,.38);
+}
+.rfr-today b { color: #ffd9a5; }
+
+/* ---------- ② 규격판 스탯 + 시뮬레이션 프리뷰 ---------- */
+.rfr-spec { position: relative; padding: 10px 12px 12px; background: linear-gradient(180deg,#fffaf1 0%,#f7efe1 100%); }
+.rfr-spec::before {
+  content: ""; display: block; height: 8px; margin: -10px -12px 9px;
+  background: repeating-linear-gradient(90deg,#cdbb9e 0 1px, rgba(205,187,158,0) 1px 10px);
+  opacity: .55;
+}
+.rfr-speclab {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  font-size: 11.5px; font-weight: 900; color: #7a162c; margin-bottom: 7px;
+}
+.rfr-speclab em {
+  font-style: normal; font-size: 9.5px; font-weight: 800; color: #a3836a;
+  padding: 2px 7px; border-radius: 999px; background: #f0e5d4; border: 1px solid #e0d2bb;
+}
+.rfr-stats {
+  display: grid; grid-template-columns: repeat(5, minmax(0,1fr));
+  border: 1.5px solid #e2d3bb; border-radius: 12px; overflow: hidden; background: #fffef9;
+  box-shadow: inset 0 1px 0 #fff, 0 1px 3px rgba(122,22,44,.06);
+}
+.rfr-stat { padding: 7px 2px 6px; text-align: center; border-left: 1px solid #ece0cd; }
+.rfr-stat:first-child { border-left: 0; }
+.rfr-stat b {
+  display: block; font-size: 16.5px; font-weight: 900; line-height: 1.12; color: #7a162c;
+  letter-spacing: -.5px; white-space: nowrap;
+}
+.rfr-stat span { display: block; font-size: 9.5px; font-weight: 800; color: #8a6a58; margin-top: 1px; white-space: nowrap; }
+.rfr-stat.sm b { font-size: 13.5px; letter-spacing: -.4px; }
+.rfr-sim { margin-top: 9px; }
+.rfr-simlab {
+  display: flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 900; color: #7a162c;
+  margin-bottom: 6px;
+}
+.rfr-simlab em { font-style: normal; font-weight: 800; color: #a3836a; font-size: 10px; margin-left: auto; }
+.rfr-simdot {
+  width: 7px; height: 7px; border-radius: 50%; background: #a02138;
+  box-shadow: 0 0 0 2px rgba(160,33,56,.16); animation: rfrBlink 2.4s ease-in-out infinite;
+}
+@keyframes rfrBlink { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+.rfr-groups { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+.rfr-gchip {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 5px 7px 5px 7px; border-radius: 9px; background: #fffdf8;
+  border: 1.5px solid #e6d9c8; box-shadow: inset 0 1px 0 #fff;
+}
+.rfr-gchip b { font-size: 10.5px; font-weight: 900; color: #7a162c; letter-spacing: -.2px; }
+.rfr-gchip .dots { display: inline-flex; gap: 2.5px; }
+.rfr-gchip .dots i {
+  width: 6.5px; height: 6.5px; border-radius: 50%;
+  background: linear-gradient(180deg,#a02138,#5e0f22);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.35);
+}
+.rfr-gchip em { font-style: normal; font-size: 9.5px; font-weight: 900; color: #a3836a; }
+.rfr-gchip.lock { background: #fff6e6; border-color: #dcc08a; }
+.rfr-gchip.lock .dots i { background: linear-gradient(180deg,#d8a563,#a9743a); }
+.rfr-gsum {
+  display: inline-flex; align-items: center; gap: 3px; padding: 5px 8px; border-radius: 9px;
+  font-size: 10.5px; font-weight: 900; color: #fff6ef;
+  background: linear-gradient(180deg,#8a1c33,#5e0f22);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 1px 3px rgba(59,10,22,.24);
+}
+.rfr-gempty {
+  width: 100%; font-size: 12px; font-weight: 700; line-height: 1.5; color: #8a6a58;
+  padding: 9px 10px; border-radius: 10px; border: 1.5px dashed #ddcdb6; background: #fffdf8;
+}
+.rfr-warn {
+  margin-top: 7px; padding: 7px 9px; border-radius: 10px;
+  font-size: 11.5px; font-weight: 800; line-height: 1.5; color: #8a2f0f; word-break: keep-all;
+  background: #fff4e8; border: 1.5px solid #f0c69a;
+}
+.rfr-warn > div + div { margin-top: 3px; }
+.rfr-warn b { color: #a02138; }
+.rfr-pills { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.rfr-pill {
+  display: inline-flex; align-items: center; gap: 3px; padding: 3.5px 8px; border-radius: 999px;
+  font-size: 10.5px; font-weight: 900; color: #7a162c;
+  background: #fff0f3; border: 1px solid #f2c3cd;
+}
+.rfr-pill.on { background: #eefaf1; border-color: #a9dcbc; color: #14603a; }
+.rfr-pill.off { background: #f2efe9; border-color: #ddd3c4; color: #8a7767; }
+.rfr-pill.same { background: #fff6e6; border-color: #e2c795; color: #8a4b12; }
+.rfr-pill.lock { background: #f4eefc; border-color: #d3c1ee; color: #5b2d92; }
+
+/* ---------- ③ 3D 입체 원탭 프리셋 키캡 ---------- */
+#tab-holes .rfr-pre {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+}
+#tab-holes .rfr-pkey {
+  position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: center;
+  gap: 2px; min-height: 62px; padding: 8px 9px 9px; border-radius: 13px; text-align: left;
+  cursor: pointer; font-family: inherit; color: #5e0f22;
+  border: 2px solid #dcc7a4; background: linear-gradient(180deg,#fffdf7 0%,#f9eddb 52%,#f1dfc3 100%);
+  box-shadow: 0 4px 0 #c9a97a, 0 6px 12px rgba(59,10,22,.14), inset 0 1px 0 rgba(255,255,255,.9);
+  transition: transform .07s ease, box-shadow .07s ease, background .12s;
+}
+#tab-holes .rfr-pkey:active {
+  transform: translateY(4px);
+  box-shadow: 0 0 0 #c9a97a, 0 1px 3px rgba(59,10,22,.18), inset 0 1px 0 rgba(255,255,255,.7);
+}
+#tab-holes .rfr-pkey .hd { display: flex; align-items: center; gap: 4px; min-width: 0; }
+#tab-holes .rfr-pkey .ic { font-size: 14px; line-height: 1; }
+#tab-holes .rfr-pkey .t {
+  font-size: 14px; font-weight: 900; letter-spacing: -.4px; line-height: 1.2;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+#tab-holes .rfr-pkey .s { font-size: 10px; font-weight: 800; color: #8d6a58; line-height: 1.32; word-break: keep-all; }
+#tab-holes .rfr-pkey .tag {
+  position: absolute; right: 6px; top: 6px; font-size: 8.5px; font-weight: 900; letter-spacing: .2px;
+  color: #fff6ef; background: #a02138; padding: 2px 5px; border-radius: 999px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.22);
+}
+#tab-holes .rfr-pkey.on {
+  background: linear-gradient(180deg,#fff3e4 0%,#f6d9b8 54%,#e9c08d 100%);
+  border-color: #b98a4e;
+  box-shadow: 0 4px 0 #a87a44, 0 7px 15px rgba(122,22,44,.2), inset 0 1px 0 rgba(255,255,255,.9);
+}
+#tab-holes .rfr-pkey.on:active { box-shadow: 0 0 0 #a87a44, 0 1px 3px rgba(122,22,44,.2), inset 0 1px 0 rgba(255,255,255,.7); }
+
+/* ---------- ④ 규칙 컨트롤 데크 ---------- */
+#tab-holes .rfr-deck {
+  border: 2px solid #e0d0b8; border-radius: 16px; padding: 11px 11px 12px;
+  background: linear-gradient(180deg,#fffdf8 0%,#fbf5eb 100%);
+  box-shadow: 0 4px 14px rgba(59,10,22,.08), inset 0 1px 0 #fff;
+}
+#tab-holes .rfr-row + .rfr-row { margin-top: 11px; padding-top: 11px; border-top: 1px dashed #e3d6c3; }
+#tab-holes .rfr-rowhd {
+  display: flex; align-items: baseline; gap: 6px; margin-bottom: 7px;
+  font-size: 12.5px; font-weight: 900; color: #6d2415;
+}
+#tab-holes .rfr-rowhd > span { flex: 1; min-width: 0; }
+#tab-holes .rfr-rowhd > i { font-style: normal; font-size: 10.5px; font-weight: 800; color: #a3836a; text-align: right; }
+#tab-holes .rfr-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+#tab-holes .rfr-key {
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1px;
+  min-height: 48px; padding: 6px 10px 7px; border-radius: 12px; cursor: pointer;
+  font-family: inherit; text-align: left; color: #5e0f22;
+  border: 2px solid #e0d0b8; background: linear-gradient(180deg,#fffdf9 0%,#f8eddb 58%,#efdfc6 100%);
+  box-shadow: 0 3px 0 #cdb894, 0 4px 9px rgba(59,10,22,.1), inset 0 1px 0 rgba(255,255,255,.9);
+  transition: transform .07s ease, box-shadow .07s ease, background .12s, border-color .12s;
+}
+#tab-holes .rfr-key:active {
+  transform: translateY(4px);
+  box-shadow: 0 0 0 #cdb894, 0 1px 3px rgba(59,10,22,.16), inset 0 1px 0 rgba(255,255,255,.7);
+}
+#tab-holes .rfr-key b { font-size: 13.5px; font-weight: 900; letter-spacing: -.3px; line-height: 1.2; }
+#tab-holes .rfr-key span { font-size: 10px; font-weight: 800; color: #96756a; line-height: 1.3; }
+#tab-holes .rfr-key.on {
+  color: #fff6ef; border-color: #5e0f22;
+  background: linear-gradient(180deg,#a02138 0%,#7a162c 58%,#5e0f22 100%);
+  box-shadow: 0 3px 0 #3b0a16, 0 5px 12px rgba(59,10,22,.3), inset 0 1px 0 rgba(255,255,255,.24);
+}
+#tab-holes .rfr-key.on span { color: #f2cdba; }
+#tab-holes .rfr-key.on:active { box-shadow: 0 0 0 #3b0a16, 0 1px 3px rgba(59,10,22,.3), inset 0 1px 0 rgba(255,255,255,.2); }
+#tab-holes .rfr-tg {
+  display: flex; align-items: center; gap: 9px; width: 100%; min-height: 58px;
+  margin-top: 9px; padding: 8px 10px; border-radius: 13px; cursor: pointer;
+  font-family: inherit; text-align: left; color: #3b1d12;
+  border: 2px solid #e2d2ba; background: linear-gradient(180deg,#fffdf9 0%,#f9efdd 60%,#f2e2c8 100%);
+  box-shadow: 0 3px 0 #d0bb96, 0 4px 10px rgba(59,10,22,.1), inset 0 1px 0 rgba(255,255,255,.9);
+  transition: transform .07s ease, box-shadow .07s ease, background .12s, border-color .12s;
+}
+#tab-holes .rfr-tg:active {
+  transform: translateY(4px);
+  box-shadow: 0 0 0 #d0bb96, 0 1px 3px rgba(59,10,22,.16), inset 0 1px 0 rgba(255,255,255,.7);
+}
+#tab-holes .rfr-tg .ico {
+  flex: 0 0 auto; width: 34px; height: 34px; border-radius: 10px; font-size: 16px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: #f4e9d6; border: 1.5px solid #e0d0b8; box-shadow: inset 0 1px 0 #fff;
+}
+#tab-holes .rfr-tg .tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+#tab-holes .rfr-tg .tx b { font-size: 14px; font-weight: 900; letter-spacing: -.3px; }
+#tab-holes .rfr-tg .tx i { font-style: normal; font-size: 10.5px; font-weight: 800; color: #8d6a58; line-height: 1.36; word-break: keep-all; }
+#tab-holes .rfr-tg .st {
+  flex: 0 0 auto; min-width: 44px; text-align: center; font-size: 11px; font-weight: 900;
+  padding: 5px 7px; border-radius: 999px; color: #8a7767;
+  background: #efe9e0; border: 1.5px solid #ddd2c3;
+}
+#tab-holes .rfr-tg.on { border-color: #b98a4e; background: linear-gradient(180deg,#fff6e6 0%,#fbe6c6 60%,#f0d3a6 100%); }
+#tab-holes .rfr-tg.on .ico { background: #fff0d2; border-color: #dcc08a; }
+#tab-holes .rfr-tg.on .st {
+  color: #fff6ef; background: linear-gradient(180deg,#a02138,#5e0f22); border-color: #5e0f22;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.24);
+}
+#tab-holes .rfr-go {
+  display: flex; align-items: center; gap: 8px; width: 100%; min-height: 56px;
+  margin-top: 11px; padding: 9px 12px; border-radius: 14px; cursor: pointer;
+  font-family: inherit; text-align: left; color: #fff6ef; position: relative;
+  border: 2px solid #ffd9a5;
+  background: linear-gradient(180deg,#a02138 0%,#7a162c 56%,#5e0f22 100%);
+  box-shadow: 0 5px 0 #3b0a16, 0 8px 18px rgba(59,10,22,.32), inset 0 1px 0 rgba(255,255,255,.22);
+  transition: transform .07s ease, box-shadow .07s ease;
+}
+#tab-holes .rfr-go:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 #3b0a16, 0 2px 6px rgba(59,10,22,.3), inset 0 1px 0 rgba(255,255,255,.2);
+}
+#tab-holes .rfr-go b { font-size: 14.5px; font-weight: 900; letter-spacing: -.3px; line-height: 1.24; }
+#tab-holes .rfr-go .gt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+#tab-holes .rfr-go i {
+  font-style: normal; font-size: 10.5px; font-weight: 800; color: #ffd9a5;
+  line-height: 1.32; word-break: keep-all;
+}
+#tab-holes .rfr-go .arrow { font-size: 15px; font-weight: 900; color: #ffd9a5; }
+#tab-holes .rfr-ghost {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0;
+  clip-path: inset(50%); pointer-events: none;
+}
+
+/* ---------- ⑤ 출발 홀 규격판 · 수동 고정 조 ---------- */
+#tab-holes .rfr-card {
+  position: relative; border: 1.6px solid #e0d0b8; border-radius: 15px; overflow: hidden;
+  background: linear-gradient(180deg,#fffdf8 0%,#fdf9f2 100%);
+  box-shadow: 0 3px 12px rgba(59,10,22,.07);
+}
+#tab-holes .rfr-card::before {
+  content: ""; display: block; height: 7px; margin: -15px -15px 11px;
+  background: repeating-linear-gradient(90deg,#d3c0a0 0 1px, rgba(211,192,160,0) 1px 11px), #f8f1e4;
+  border-bottom: 1px solid #e6d9c8; opacity: .9;
+}
+#tab-holes .rfr-card .card-title { color: #6d2415; font-size: 14.5px; align-items: center; gap: 6px; flex-wrap: wrap; row-gap: 6px; }
+#tab-holes .rfr-card .card-title > span:first-child { flex: 1 1 auto; min-width: 0; white-space: normal; word-break: keep-all; line-height: 1.3; }
+#tab-holes .rfr-card .hint { color: #8a6a58; }
+#tab-holes .rfr-card .hint b { color: #7a162c; }
+#tab-holes .rfr-holes { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin: 4px 0 12px; }
+#tab-holes .rfr-hkey {
+  min-height: 46px; padding: 6px 8px; border-radius: 11px; cursor: pointer;
+  font-family: inherit; font-size: 12.5px; font-weight: 900; color: #5e0f22; letter-spacing: -.2px;
+  border: 2px solid #e2d0b4; background: linear-gradient(180deg,#fffdf8 0%,#f9eedb 58%,#f1e0c5 100%);
+  box-shadow: 0 3px 0 #cdb894, 0 3px 7px rgba(59,10,22,.09), inset 0 1px 0 rgba(255,255,255,.9);
+  transition: transform .07s ease, box-shadow .07s ease, background .12s;
+}
+#tab-holes .rfr-hkey:active {
+  transform: translateY(4px);
+  box-shadow: 0 0 0 #cdb894, 0 1px 3px rgba(59,10,22,.16), inset 0 1px 0 rgba(255,255,255,.7);
+}
+#tab-holes .rfr-hkey.ghost {
+  grid-column: 1 / -1; color: #7d5c54; background: #f6f1e8; border-style: dashed; box-shadow: none;
+}
+#tab-holes .rfr-hkey.ghost:active { transform: translateY(2px); }
+#tab-holes .rfr-hkey.on {
+  color: #fff6ef; border-color: #5e0f22; border-style: solid;
+  background: linear-gradient(180deg,#a02138 0%,#7a162c 58%,#5e0f22 100%);
+  box-shadow: 0 3px 0 #3b0a16, 0 4px 10px rgba(59,10,22,.24), inset 0 1px 0 rgba(255,255,255,.22);
+}
+#tab-holes .rfr-hkey.on:active { box-shadow: 0 1px 0 #3b0a16, inset 0 1px 0 rgba(255,255,255,.2); }
+#tab-holes .course-block { margin-bottom: 10px; }
+#tab-holes .course-block:last-child { margin-bottom: 2px; }
+#tab-holes .course-head { color: #7a162c; font-size: 12.5px; margin-bottom: 5px; align-items: center; }
+#tab-holes .course-head .btn {
+  min-height: 44px; font-size: 12px; font-weight: 900; color: #7a162c;
+  background: linear-gradient(180deg,#fffaf0 0%,#f9eeda 100%); border: 1.6px solid #e2d0b4;
+  box-shadow: 0 2px 0 #e0d2bb, inset 0 1px 0 #fff; white-space: nowrap;
+}
+#tab-holes .hole-grid { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 6px; }
+#tab-holes .hole-btn {
+  min-height: 46px; padding: 0; border-radius: 11px; font-size: 14px; font-weight: 900;
+  color: #7d5c54; border: 1.6px solid #e2d0b4; letter-spacing: -.3px;
+  background: linear-gradient(180deg,#fffdf8 0%,#f8f2e7 100%);
+  box-shadow: 0 2px 0 #e0d2bb, inset 0 1px 0 #fff;
+  transition: transform .07s ease, box-shadow .07s ease, background .12s, color .12s, border-color .12s;
+}
+#tab-holes .hole-btn:active { transform: translateY(2px); box-shadow: inset 0 1px 0 #fff; }
+#tab-holes .hole-btn.on {
+  color: #fff6ef; border-color: #5e0f22; background: linear-gradient(180deg,#a02138 0%,#7a162c 58%,#5e0f22 100%);
+  box-shadow: 0 2px 0 #3b0a16, inset 0 1px 0 rgba(255,255,255,.24);
+}
+#tab-holes .chips { gap: 6px; }
+#tab-holes .pick-chip { min-height: 44px; border-color: #e2d0b4; color: #5e0f22; font-weight: 900; background: #fffdf8; }
+#tab-holes .pick-chip.on {
+  color: #fff6ef; border-color: #5e0f22; background: linear-gradient(180deg,#a02138,#5e0f22);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.24);
+}
+#tab-holes .btn { min-height: 44px; }
+#tab-holes .btn-sm { min-height: 44px; }
+#tab-holes .lock-row { min-height: 44px; }
+@keyframes rfrGoPulse {
+  0%, 100% { box-shadow: 0 6px 0 #3730a3, 0 10px 22px rgba(49,46,129,.3); }
+  50% { box-shadow: 0 6px 0 #3730a3, 0 0 0 6px rgba(201,164,90,.42), 0 10px 22px rgba(49,46,129,.34); }
+}
+.dhq-go.rfr-flash { animation: rfrGoPulse .8s ease 2; }
+
+@media (max-width: 360px) {
+  .rfr-h1 { font-size: 20px; }
+  .rfr-board-sub { font-size: 12px; }
+  .rfr-stamp { width: 54px; height: 54px; }
+  .rfr-stat b { font-size: 15px; }
+  .rfr-stat.sm b { font-size: 12px; }
+  .rfr-stat span { font-size: 9px; }
+  #tab-holes .rfr-pkey .t { font-size: 13px; }
+  #tab-holes .rfr-pkey .s { font-size: 9.5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #tab-holes .rfr-pkey, #tab-holes .rfr-key, #tab-holes .rfr-tg, #tab-holes .rfr-go,
+  #tab-holes .hole-btn, #tab-holes .rfr-hkey { transition: none !important; }
+  .rfr-simdot, .dhq-go.rfr-flash { animation: none !important; }
+}
+</style>
 </head>
 <body>
 <!-- ===== v1.33 : 🎓 수강생 전용 디지털 복습 교재 (?qr=1 로 진입) ===== -->
@@ -8059,7 +8537,7 @@ body.pg-members-on .ai-fab {
   <div class="header-top">
     <img class="brand-logo" src="icons/icon-pro-header.png?v=182" alt="파크골프 AI 프로 — 골드 월계관 마스터스 메달리언" width="40" height="40" decoding="async">
     <div class="title" id="headerTitle">파크골프 경기위원장 조편성</div>
-    <span class="badge-ver">v2.09</span>
+    <span class="badge-ver">v2.10</span>
   </div>
   <div class="sub-status" id="headerStatus">참석 0명 · 선택 홀 0개 · 직전 이력 없음</div>
 </div>
@@ -8215,73 +8693,107 @@ body.pg-members-on .ai-fab {
     </div>
   </div>
 
-  <!-- TAB 2: 36홀 지정 & 규칙 -->
+  <!-- TAB 2: 출발 홀 & 라운드 규칙 — v2.10 ⚖️ 레프리 심판실 × 인터랙티브 라운드 규칙 보드 -->
   <div id="tab-holes" class="panel">
-    <div class="card">
+    <!-- v2.10 : ⚖️ 레프리 심판실 규격 마스트헤드 -->
+    <section class="rfr-mast" id="rfrMast" aria-label="레프리 심판실 규칙 보드">
+      <div class="rfr-board">
+        <div class="rfr-board-top">
+          <div class="rfr-board-tx">
+            <div class="rfr-board-hd">
+              <span class="rfr-kick">Park Golf · Referee Room</span>
+              <span class="rfr-vol">v2.10</span>
+            </div>
+            <h2 class="rfr-h1">라운드 <em>규칙 보드</em></h2>
+            <p class="rfr-board-sub">홀 수, 조당 인원, 신입·부부·지난 조까지 — 오늘 라운드의 규칙을 여기서 한 번에 정하고, 그대로 조편성으로 넘깁니다.</p>
+          </div>
+          <div class="rfr-stamp" aria-hidden="true"><b>REFEREE</b><i>RULE · DECK</i></div>
+        </div>
+        <div class="rfr-path"><i><b>①</b>홀 정하기</i><i><b>②</b>규칙 키캡</i><i><b>③</b>조편성</i></div>
+        <div class="rfr-today" id="rfrToday">오늘의 규칙을 읽는 중입니다.</div>
+      </div>
+      <div class="rfr-spec">
+        <div class="rfr-speclab">오늘의 라운드 규격 <em>이 폰에만 저장</em></div>
+        <div class="rfr-stats" id="rfrStats"></div>
+        <div class="rfr-sim">
+          <div class="rfr-simlab"><span class="rfr-simdot"></span>실시간 시뮬레이션 <em id="rfrSimNote">참석자 없음</em></div>
+          <div class="rfr-groups" id="rfrPreview"></div>
+          <div class="rfr-warn" id="rfrWarn" style="display:none;"></div>
+          <div class="rfr-pills" id="rfrStatus"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="rfr-lab"><b>1</b>원탭 프리셋 — 오늘 라운드 한 번에<span class="rfr-lab-note">규칙 조합 6가지</span></div>
+    <nav class="rfr-pre" id="rfrPresets" aria-label="원탭 규칙 프리셋"></nav>
+
+    <div class="rfr-lab"><b>2</b>규칙 컨트롤 데크<span class="rfr-lab-note">누르면 4px 눌림 · 7ms 진동</span></div>
+    <div class="rfr-deck" id="rfrDeck">
+      <div class="rfr-row">
+        <div class="rfr-rowhd"><span>👥 조당 인원</span><i id="rfrSizeHint">4명 우선 · 남으면 3명</i></div>
+        <div class="rfr-seg">
+          <button type="button" class="rfr-key" data-rule="size" data-v="4" aria-pressed="true" onclick="dhqSet('size','4')"><b>4명씩</b><span>넉넉하게 · 기본</span></button>
+          <button type="button" class="rfr-key" data-rule="size" data-v="3" aria-pressed="false" onclick="dhqSet('size','3')"><b>3명씩</b><span>조를 더 많이</span></button>
+        </div>
+      </div>
+      <div class="rfr-row">
+        <div class="rfr-rowhd"><span>💑 부부 배치</span><i id="rfrCoupleHint">부부는 서로 다른 조</i></div>
+        <div class="rfr-seg">
+          <button type="button" class="rfr-key" data-rule="couple" data-v="avoid" aria-pressed="true" onclick="dhqSet('couple','avoid')"><b>부부 분리</b><span>각자 다른 조</span></button>
+          <button type="button" class="rfr-key" data-rule="couple" data-v="same" aria-pressed="false" onclick="dhqSet('couple','same')"><b>부부 동반</b><span>한 조에 함께 (포섬)</span></button>
+        </div>
+      </div>
+      <button type="button" class="rfr-tg" id="rfrTgNewbie" aria-pressed="true" onclick="dhqSet('newbie')">
+        <b class="ico">🌱</b>
+        <span class="tx"><b>신입 회원 흩기</b><i id="rfrNewbieSub">신입을 각 조에 한 명씩 · 선배와 섞기</i></span>
+        <span class="st" id="rfrNewbieSt">ON</span>
+      </button>
+      <button type="button" class="rfr-tg" id="rfrTgPrev" aria-pressed="true" onclick="dhqSet('prev')">
+        <b class="ico">🔁</b>
+        <span class="tx"><b>지난 조 피하기</b><i id="rfrPrevSub">직전 확정 조편성의 동반자와 겹치지 않게</i></span>
+        <span class="st" id="rfrPrevSt">ON</span>
+      </button>
+      <button type="button" class="rfr-go" id="rfrGo" onclick="rfrGoDraw()">
+        <span class="gt"><b>🎲 이 규칙으로 조편성 바로 가기</b><i id="rfrGoSub">참석자를 먼저 켜 주세요</i></span>
+        <span class="arrow">▸</span>
+      </button>
+      <div class="rfr-ghost" aria-hidden="true">
+        <select id="groupPref" onchange="saveState()">
+          <option value="4">4명 우선 (남으면 3명)</option>
+          <option value="3">3명 우선 (남으면 4명)</option>
+        </select>
+        <select id="optCoupleMode" onchange="saveState(); renderLockPickChips();">
+          <option value="avoid">부부 다른 조 (기본)</option>
+          <option value="same">💑 부부 같은 조 (포섬)</option>
+        </select>
+        <label class="switch"><input type="checkbox" id="optAvoidPrev" checked onchange="saveState()"><span class="slider"></span></label>
+        <label class="switch"><input type="checkbox" id="optNewbieSpread" checked onchange="saveState(); renderDraw();"><span class="slider"></span></label>
+      </div>
+    </div>
+
+    <div class="rfr-lab"><b>3</b>출발 홀 규격판<span class="rfr-lab-note" id="rfrHoleNote">0홀 선택</span></div>
+    <div class="card rfr-card" id="rfrHoleCard">
       <div class="card-title">
         <span id="holeCountLabel">⛳ 36홀 출발 홀 지정 (0홀)</span>
       </div>
-      <p class="hint">오늘 경기에서 사용할 홀만 눌러서 켜 주세요. (인원보다 홀이 많으면 앞쪽/선택 홀에 균등 배치)</p>
-      <div class="btn-row" style="margin-bottom:12px;">
-        <button class="btn btn-soft btn-sm" onclick="selectHolesPreset('all')">전체 36홀</button>
-        <button class="btn btn-soft btn-sm" onclick="selectHolesPreset('AB')">A·B코스 (18홀)</button>
-        <button class="btn btn-soft btn-sm" onclick="selectHolesPreset('ABC')">A·B·C (27홀)</button>
-        <button class="btn btn-soft btn-sm" onclick="selectHolesPreset('CD')">C·D코스 (18홀)</button>
-        <button class="btn btn-outline btn-sm" onclick="selectHolesPreset('none')">모두 해제</button>
+      <p class="hint">오늘 경기에서 사용할 홀만 눌러서 켜 주세요. 인원보다 홀이 많으면 앞쪽·선택 홀에 균등 배치합니다.</p>
+      <div class="rfr-holes" role="group" aria-label="출발 홀 빠른 선택">
+        <button type="button" class="rfr-hkey" data-holes="all" onclick="rfrHolePreset('all')">36홀 전체</button>
+        <button type="button" class="rfr-hkey" data-holes="AB" onclick="rfrHolePreset('AB')">A·B 18홀</button>
+        <button type="button" class="rfr-hkey" data-holes="ABC" onclick="rfrHolePreset('ABC')">A·B·C 27홀</button>
+        <button type="button" class="rfr-hkey" data-holes="CD" onclick="rfrHolePreset('CD')">C·D 18홀</button>
+        <button type="button" class="rfr-hkey ghost" data-holes="none" onclick="rfrHolePreset('none')">모두 해제</button>
       </div>
       <div id="holeGridContainer"></div>
     </div>
 
-    <div class="card">
-      <div class="card-title"><span>⚙️ 조편성 규칙 설정</span></div>
-      <div class="toggle-row">
-        <div>
-          <div class="toggle-label">조당 기본 인원</div>
-          <div class="toggle-desc">1~2명 외톨이 조가 생기지 않게 3~4명으로 자동 배분</div>
-        </div>
-        <select id="groupPref" style="width:auto; min-width:130px;" onchange="saveState()">
-          <option value="4">4명 우선 (남으면 3명)</option>
-          <option value="3">3명 우선 (남으면 4명)</option>
-        </select>
-      </div>
-      <div class="toggle-row">
-        <div>
-          <div class="toggle-label">지난번 같은 조 피하기</div>
-          <div class="toggle-desc">직전 확정 조편성의 동반자와 겹치지 않게 자동 회피</div>
-        </div>
-        <label class="switch">
-          <input type="checkbox" id="optAvoidPrev" checked onchange="saveState()">
-          <span class="slider"></span>
-        </label>
-      </div>
-      <div class="toggle-row">
-        <div>
-          <div class="toggle-label">🌱 신입 회원 자동 분산</div>
-          <div class="toggle-desc">신입끼리 같은 조 금지 · 선배와 섞어서 각 조에 고르게 배치</div>
-        </div>
-        <label class="switch">
-          <input type="checkbox" id="optNewbieSpread" checked onchange="saveState(); renderDraw();">
-          <span class="slider"></span>
-        </label>
-      </div>
-      <div class="toggle-row">
-        <div>
-          <div class="toggle-label">💑 부부 배치 방법</div>
-          <div class="toggle-desc">포섬 연습 등 부부끼리 같은 조로 라운딩할 때는 '같은 조'를 고르세요</div>
-        </div>
-        <select id="optCoupleMode" style="width:auto; min-width:148px;" onchange="saveState(); renderLockPickChips();">
-          <option value="avoid">부부 다른 조 (기본)</option>
-          <option value="same">💑 부부 같은 조 (포섬)</option>
-        </select>
-      </div>
-    </div>
-
-    <div class="card">
+    <div class="rfr-lab"><b>4</b>수동 고정 조 — 꼭 함께 라운딩<span class="rfr-lab-note" id="rfrLockNote">0개</span></div>
+    <div class="card rfr-card">
       <div class="card-title">
         <span>📌 같은 조로 꼭 묶기 (수동 조편성)</span>
         <button class="btn btn-outline btn-sm" onclick="clearLockedGroups()">모두 해제</button>
       </div>
-      <p class="hint">같은 조로 꼭 함께 라운딩할 분을 <b>2~4명까지 차례로 눌러 고른 뒤</b> 아래 초록 버튼을 누르세요. 여러 팀도 만들 수 있습니다.</p>
+      <p class="hint">같은 조로 꼭 함께 라운딩할 분을 <b>2~4명까지 차례로 눌러 고른 뒤</b> 아래 버튼을 누르세요. 여러 팀도 만들 수 있습니다.</p>
       <div class="chips" id="lockPickChips"></div>
       <div class="hint" id="lockPickCount" style="margin:8px 0 0;">아직 아무도 고르지 않았습니다</div>
       <div class="btn-row">
@@ -10068,6 +10580,8 @@ function saveState() {
   const course = getCurrentCourse();
   if (course && course.bodyBg) document.body.style.background = course.bodyBg;
   updateHeaderStatus();
+  /* v2.10 : ⚖️ 2 규칙 데크는 state 하나를 함께 읽는다(3 조편성 규칙 키캡과 양방향 동기) */
+  try { if (typeof rfrPaint === "function") rfrPaint(); } catch (e) {}
 }
 
 
@@ -10178,6 +10692,13 @@ function switchTab(name) {
   if (name === "notices") { try { updateNoticeStudioStats(); } catch (e) {} }
   document.body.classList.toggle("pg-tour-on", name === "tour");
   if (name === "tour") { try { pgTourOpen(); } catch (e) {} }
+  /* v2.10 : 2 규칙이면 앱 머리·활성 탭까지 크림슨 버건디/다크 플럼으로 — 레프리 심판실 */
+  document.body.classList.toggle("pg-rules-on", name === "holes");
+  if (name === "holes") {
+    try { renderHoles(); } catch (e) {}
+    try { if (typeof rfrPaintPresets === "function") rfrPaintPresets(); } catch (e) {}
+    try { if (typeof rfrPaint === "function") rfrPaint(); } catch (e) {}
+  }
   if (name === "draw") renderDraw();
   if (name === "notices") { try { noticePrepareArt(); } catch (e) {} renderNoticePreview(); try { updateNoticeMagUI(); updateNoticeStudioStats(); } catch (e) {} }
   if (name === "facts") renderFacts();
@@ -10727,18 +11248,20 @@ function toggleCourse(c) {
 
 function renderHoles() {
   document.getElementById("holeCountLabel").textContent = `⛳ 36홀 출발 홀 지정 (${state.holes.length}홀 선택)`;
+  /* v2.10 : ⚖️ 2 규칙 — 번호판·스탯·프리뷰를 같은 state로 다시 그린다 */
+  try { if (typeof rfrPaint === "function") rfrPaint(); } catch (e) {}
   const container = document.getElementById("holeGridContainer");
   container.innerHTML = COURSES.map(c => {
     const btns = Array.from({length: 9}, (_, i) => {
       const h = c + (i + 1);
       const on = state.holes.includes(h);
-      return `<button class="hole-btn ${on ? "on" : ""}" onclick="toggleHole('${h}')">${h}</button>`;
+      return `<button class="hole-btn ${on ? "on" : ""}" aria-pressed="${on ? "true" : "false"}" onclick="rfrHole('${h}')">${h}</button>`;
     }).join("");
     return `
       <div class="course-block">
         <div class="course-head">
           <span>${c}코스 (1~9홀)</span>
-          <button class="btn btn-outline btn-sm" onclick="toggleCourse('${c}')">${c}코스 전체</button>
+          <button class="btn btn-outline btn-sm" onclick="rfrCourse('${c}')">${c}코스 전체</button>
         </div>
         <div class="hole-grid">${btns}</div>
       </div>
@@ -14004,6 +14527,7 @@ function renderLockedGroups() {
       <span>📌 ${i + 1}번째 수동 조 · ${g.map(escapeHtml).join(" · ")}</span>
       <button class="btn btn-rose btn-sm" onclick="deleteLockedGroup(${i})">풀기</button>
     </div>`).join("");
+  try { if (typeof rfrPaint === "function") rfrPaint(); } catch (e) {}
 }
 
 /* ---------- 이름 터치 빠른 메뉴 ---------- */
@@ -44457,8 +44981,11 @@ var DHQ_TEAMS = [
 var DHQ_FRESH_UNTIL = 0;
 
 function dhqTeam(i) {
-  var n = DHQ_TEAMS.length;
-  return DHQ_TEAMS[((i % n) + n) % n];
+  /* v2.10 : 첫 화면(renderAll)이 이 블록보다 먼저 돌 때도 조 카드 색을 잃지 않도록 방어 */
+  var list = (typeof DHQ_TEAMS !== "undefined" && DHQ_TEAMS) ? DHQ_TEAMS : [];
+  if (!list.length) return { c: "#4f46e5", d: "#3730a3", l: "#eef0ff", i: "#312e81" };
+  var n = list.length;
+  return list[((i % n) + n) % n];
 }
 function dhqHaptic(ms) {
   try { if (navigator.vibrate) navigator.vibrate(ms || 7); } catch (e) {}
@@ -44748,6 +45275,9 @@ renderDraw = function () {
 };
 
 try { dhqPaint(); } catch (e) {}
+/* v2.10 : 새로고침으로 되살아난 조편성도 이 블록이 준비된 뒤 한 번 더 그려 준다
+   (전에는 첫 renderAll 이 이 블록보다 먼저 돌아, 저장된 대진이 있을 때 페이지 에러가 났습니다) */
+try { if (state.currentDraw && state.currentDraw.groups && state.currentDraw.groups.length) renderDraw(); } catch (e) {}
 
 </script>
 
@@ -54708,10 +55238,326 @@ function mbrAskDelete() {
 /* ---------- 시작 ---------- */
 try {
   mbrNorm();
-  if (!/\bpg-(score|stg|hub|draw|trivia|notice|tour|school)-on\b/.test(document.body.className)) {
+  if (!/\bpg-(score|stg|hub|draw|trivia|notice|tour|school|rules)-on\b/.test(document.body.className)) {
     document.body.classList.add("pg-members-on");
   }
   mbrRender();
+  try { if (typeof rfrPaintPresets === "function") rfrPaintPresets(); } catch (e) {}
+  try { if (typeof rfrPaint === "function") rfrPaint(); } catch (e) {}
+} catch (e) {}
+</script>
+<script id="pgRulesV210js">
+/* =====================================================================
+   v2.10 : ⚖️ 2 규칙 — '레프리 심판실 × 인터랙티브 라운드 규칙 보드 & 홀·조편성 컨트롤 데크' 동작부
+   · 겉옷(규격 마스트헤드·실시간 시뮬레이션 프리뷰·원탭 프리셋 키캡·규칙 컨트롤 데크)만 새로 그립니다.
+   · 홀 선택(selectHolesPreset·toggleHole·toggleCourse) · 조편성 규칙(state.groupPref·avoidPrev·
+     newbieSpread·coupleMode) · 고정 조(lockedGroups) · saveState 저장은 하나도 바꾸지 않고 그대로 씁니다.
+   · 3 조편성의 규칙 키캡(dhqSet)과는 같은 state를 함께 읽고 써서 양방향으로 맞춥니다.
+   ===================================================================== */
+var RFR_PRESETS = [
+  { k: "friendly18", ic: "🤝", t: "친선 18홀", s: "A·B 18홀 · 4명씩 · 부부 분리",
+    holes: "AB", size: "4", couple: "avoid", newbie: true, prev: true },
+  { k: "monthly36", ic: "🏆", t: "월례회 36홀", s: "36홀 전체 · 4명씩 · 지난 조 회피",
+    holes: "all", size: "4", couple: "avoid", newbie: true, prev: true },
+  { k: "half27", ic: "🌤️", t: "반나절 27홀", s: "A·B·C 27홀 · 4명씩 · 부부 분리",
+    holes: "ABC", size: "4", couple: "avoid", newbie: true, prev: true },
+  { k: "newbie", ic: "🌱", t: "신입 적응", s: "A·B 18홀 · 3명씩 · 신입 흩기",
+    holes: "AB", size: "3", couple: "avoid", newbie: true, prev: true },
+  { k: "coupleSplit", ic: "💑", t: "부부 분리", s: "지금 홀 그대로 · 4명씩 · 각자 다른 조",
+    holes: null, size: "4", couple: "avoid", newbie: null, prev: null },
+  { k: "coupleSame", ic: "💞", t: "부부 동반", s: "지금 홀 그대로 · 부부를 한 조에 (포섬)",
+    holes: null, size: "4", couple: "same", newbie: null, prev: null }
+];
+
+function rfrVibe(ms) { try { if (navigator.vibrate) navigator.vibrate(ms || 7); } catch (e) {} }
+function rfrEl(id) { return document.getElementById(id); }
+function rfrActive() {
+  return (state.members || []).filter(function (m) { return m.active; }).map(function (m) { return m.name; });
+}
+function rfrActiveCouples() {
+  var act = {};
+  rfrActive().forEach(function (n) { act[n] = 1; });
+  return (state.couples || []).filter(function (c) {
+    return act[String((c || [])[0] || "").trim()] && act[String((c || [])[1] || "").trim()];
+  });
+}
+function rfrNewbies() {
+  return (state.members || []).filter(function (m) { return m.active && m.newbie; }).map(function (m) { return m.name; });
+}
+function rfrSizes(n) {
+  if (!n) return [];
+  try { return computeGroupSizes(n, state.groupPref || "4"); } catch (e) { return []; }
+}
+function rfrHoleSetOf(mode) {
+  var all = initDefaultHoles();
+  if (mode === "all") return all;
+  if (mode === "none") return [];
+  return all.filter(function (h) { return mode.indexOf(h[0]) >= 0; });
+}
+
+/* ---------- 규칙 값 → 숨은 컨트롤(기존 저장·조편성 경로와 같은 그릇) ---------- */
+function rfrSyncControls() {
+  var pref = state.groupPref || "4";
+  var cmv = state.coupleMode === "same" ? "same" : "avoid";
+  var gp = rfrEl("groupPref"); if (gp) gp.value = pref;
+  var cm = rfrEl("optCoupleMode"); if (cm) cm.value = cmv;
+  var qm = rfrEl("drawCoupleModeQuick"); if (qm) qm.value = cmv;
+  var ap = rfrEl("optAvoidPrev"); if (ap) ap.checked = state.avoidPrev !== false;
+  var ns = rfrEl("optNewbieSpread"); if (ns) ns.checked = state.newbieSpread !== false;
+}
+
+/* ---------- ① 마스트헤드 · 스탯 · 시뮬레이션 프리뷰 ---------- */
+function rfrPaint() {
+  var names = rfrActive(), n = names.length;
+  var total = (state.members || []).length;
+  var holes = (state.holes || []).length;
+  var pref = state.groupPref || "4";
+  var sizes = rfrSizes(n), g = sizes.length;
+  var cpl = rfrActiveCouples().length;
+  var nbs = rfrNewbies().length;
+  var locks = (state.lockedGroups || []).length;
+  var avoidPrev = state.avoidPrev !== false;
+  var nbSpread = state.newbieSpread !== false;
+  var sameCouple = state.coupleMode === "same";
+  var hist = (state.history || []).length;
+
+  rfrSyncControls();
+
+  /* 스탯 5칸 */
+  var st = rfrEl("rfrStats");
+  if (st) {
+    var cells = [
+      { v: holes, l: "출발 홀" },
+      { v: g || "—", l: "예상 조" },
+      { v: pref + "명", l: "조당 인원" },
+      { v: cpl, l: "💑 부부" },
+      { v: avoidPrev ? "회피" : "무시", l: "지난 조", sm: true }
+    ];
+    st.innerHTML = cells.map(function (c) {
+      return '<div class="rfr-stat' + (c.sm ? " sm" : "") + '"><b>' + c.v + '</b><span>' + c.l + "</span></div>";
+    }).join("");
+  }
+
+  /* 오늘 한 줄 */
+  var today = rfrEl("rfrToday");
+  if (today) {
+    var d = "";
+    try { d = formatKoreanDate(state.eventDate) || ""; } catch (e) { d = ""; }
+    if (!total) {
+      today.innerHTML = '아직 명단이 비어 있습니다 — <b>1 명단</b>에서 오늘 참석자를 먼저 켜 주세요.';
+    } else {
+      today.innerHTML = "<span>" + (d || "오늘") + "</span> · 참석 <b>" + n + "</b>/" + total + "명 · <b>"
+        + holes + "</b>홀 · 예상 <b>" + g + "</b>조";
+    }
+  }
+
+  /* 실시간 시뮬레이션 프리뷰 */
+  var note = rfrEl("rfrSimNote");
+  if (note) note.textContent = n ? ("참석 " + n + "명 기준") : "참석자 없음";
+  var pv = rfrEl("rfrPreview");
+  if (pv) {
+    if (!n) {
+      pv.innerHTML = '<div class="rfr-gempty">참석자를 켜면 조가 몇 개·몇 명씩 나뉘는지 여기에 바로 그려 드립니다.</div>';
+    } else {
+      var html = "";
+      if (locks) {
+        html += '<div class="rfr-gchip lock"><b>📌</b><em>수동 ' + locks + "조</em></div>";
+      }
+      html += sizes.map(function (sz, i) {
+        var dots = "";
+        for (var k = 0; k < sz; k++) dots += "<i></i>";
+        return '<div class="rfr-gchip"><b>' + (i + 1) + '조</b><span class="dots">' + dots + "</span><em>" + sz + "</em></div>";
+      }).join("");
+      html += '<div class="rfr-gsum">' + g + "조 · " + n + "명</div>";
+      pv.innerHTML = html;
+    }
+  }
+
+  /* 경고 줄 */
+  var warns = [];
+  if (n && !holes) warns.push("출발 홀이 <b>0개</b> — 아래 <b>3 출발 홀 규격판</b>에서 홀을 골라야 조편성이 됩니다.");
+  if (n && holes && g > holes) warns.push("출발 홀 <b>" + holes + "개</b> < 예상 조 <b>" + g + "조</b> — 한 홀에 조가 겹칩니다. 홀을 더 켜 주세요.");
+  if (n && g && nbSpread && nbs > g) warns.push("🌱 신입 <b>" + nbs + "명</b> > 조 <b>" + g + "개</b> — 한 조에 두 명이 들어갑니다.");
+  if (n && n < 3) warns.push("참석 <b>" + n + "명</b> — 조편성은 3명부터 됩니다. 1 명단에서 한 분 더 켜 주세요.");
+  if (n && sameCouple && cpl && g && cpl > g) warns.push("💑 부부 <b>" + cpl + "쌍</b>을 한 조에 한 쌍씩 넣으면 조가 " + cpl + "개 필요합니다.");
+  var wbox = rfrEl("rfrWarn");
+  if (wbox) {
+    if (warns.length) {
+      wbox.style.display = "";
+      wbox.innerHTML = warns.map(function (w) { return "<div>" + w + "</div>"; }).join("");
+    } else {
+      wbox.style.display = "none";
+      wbox.innerHTML = "";
+    }
+  }
+
+  /* 배치 규칙 상태 알약 */
+  var pills = rfrEl("rfrStatus");
+  if (pills) {
+    var ps = [];
+    ps.push('<span class="rfr-pill ' + (nbSpread ? "on" : "off") + '">🌱 신입 흩기 '
+      + (nbSpread ? "ON" : "OFF") + (nbs ? " " + nbs + "명" : "") + "</span>");
+    ps.push('<span class="rfr-pill ' + (avoidPrev ? "on" : "off") + '">🔁 지난 조 '
+      + (avoidPrev ? "회피" : "무시") + (hist ? " " + hist + "건" : "") + "</span>");
+    ps.push('<span class="rfr-pill ' + (sameCouple ? "same" : "on") + '">💑 부부 '
+      + (sameCouple ? "동반" : "분리") + (cpl ? " " + cpl + "쌍" : "") + "</span>");
+    if (locks) ps.push('<span class="rfr-pill lock">📌 수동 조 ' + locks + "</span>");
+    pills.innerHTML = ps.join("");
+  }
+
+  /* ④ 컨트롤 데크 키캡 상태 */
+  [].forEach.call(document.querySelectorAll("#rfrDeck [data-rule]"), function (b) {
+    var r = b.getAttribute("data-rule"), v = b.getAttribute("data-v");
+    var on = (r === "size" && v === pref) || (r === "couple" && v === (sameCouple ? "same" : "avoid"));
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  var sh = rfrEl("rfrSizeHint");
+  if (sh) sh.textContent = pref === "3" ? "3명 우선 · 남으면 4명" : "4명 우선 · 남으면 3명";
+  var ch = rfrEl("rfrCoupleHint");
+  if (ch) ch.textContent = sameCouple ? "부부를 한 조에 함께 (포섬)" : "부부는 서로 다른 조";
+
+  var tgN = rfrEl("rfrTgNewbie");
+  if (tgN) {
+    tgN.classList.toggle("on", nbSpread);
+    tgN.setAttribute("aria-pressed", nbSpread ? "true" : "false");
+    var nst = rfrEl("rfrNewbieSt"); if (nst) nst.textContent = nbSpread ? "ON" : "OFF";
+    var nsub = rfrEl("rfrNewbieSub");
+    if (nsub) nsub.textContent = nbSpread
+      ? (nbs ? "신입 " + nbs + "명을 각 조에 한 명씩 · 선배와 섞기" : "신입을 각 조에 한 명씩 · 선배와 섞기")
+      : "신입도 다른 회원과 똑같이 무작위로 섞입니다";
+  }
+  var tgP = rfrEl("rfrTgPrev");
+  if (tgP) {
+    tgP.classList.toggle("on", avoidPrev);
+    tgP.setAttribute("aria-pressed", avoidPrev ? "true" : "false");
+    var pst = rfrEl("rfrPrevSt"); if (pst) pst.textContent = avoidPrev ? "ON" : "OFF";
+    var psub = rfrEl("rfrPrevSub");
+    if (psub) psub.textContent = avoidPrev
+      ? (hist ? "직전 확정 " + hist + "건과 겹치지 않게" : "직전 기록이 없어 지금은 그대로 편성")
+      : "지난 조와 겹쳐도 상관없이 편성";
+  }
+  var goSub = rfrEl("rfrGoSub");
+  if (goSub) goSub.textContent = n
+    ? ("참석 " + n + "명 · 예상 " + g + "조 · " + holes + "홀")
+    : "참석자를 먼저 켜 주세요";
+
+  var hnote = rfrEl("rfrHoleNote");
+  if (hnote) hnote.textContent = holes + "홀 선택";
+  [].forEach.call(document.querySelectorAll("#tab-holes .rfr-hkey"), function (b) {
+    var mode = b.getAttribute("data-holes") || "";
+    var on = mode && rfrHoleSetOf(mode).join(",") === (state.holes || []).slice().sort().join(",");
+    b.classList.toggle("on", !!on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  var lnote = rfrEl("rfrLockNote");
+  if (lnote) lnote.textContent = locks + "개";
+}
+
+/* ---------- ③ 원탭 프리셋 키캡 ---------- */
+function rfrPresetMatch(p) {
+  if (p.holes && rfrHoleSetOf(p.holes).join(",") !== (state.holes || []).slice().sort().join(",")) return false;
+  if (p.size && (state.groupPref || "4") !== p.size) return false;
+  if (p.couple && (state.coupleMode === "same" ? "same" : "avoid") !== p.couple) return false;
+  if (typeof p.newbie === "boolean" && (state.newbieSpread !== false) !== p.newbie) return false;
+  if (typeof p.prev === "boolean" && (state.avoidPrev !== false) !== p.prev) return false;
+  return true;
+}
+function rfrPaintPresets() {
+  var box = rfrEl("rfrPresets");
+  if (!box) return;
+  var first = -1;
+  RFR_PRESETS.forEach(function (p, i) { if (first < 0 && rfrPresetMatch(p)) first = i; });
+  box.innerHTML = RFR_PRESETS.map(function (p, i) {
+    var on = i === first;
+    return '<button type="button" class="rfr-pkey' + (on ? " on" : "") + '"'
+      + ' onclick="rfrPreset(\'' + p.k + '\')" aria-pressed="' + (on ? "true" : "false") + '">'
+      + (on ? '<span class="tag">적용됨</span>' : "")
+      + '<span class="hd"><span class="ic">' + p.ic + '</span><span class="t">' + p.t + "</span></span>"
+      + '<span class="s">' + p.s + "</span></button>";
+  }).join("");
+}
+function rfrPreset(k) {
+  var p = null;
+  RFR_PRESETS.forEach(function (x) { if (x.k === k) p = x; });
+  if (!p) return;
+  rfrVibe(9);
+  if (p.holes) { try { selectHolesPreset(p.holes); } catch (e) {} }
+  if (p.size) state.groupPref = p.size;
+  if (p.couple) { state.coupleMode = p.couple; state.avoidCouple = p.couple !== "same"; }
+  if (typeof p.newbie === "boolean") state.newbieSpread = p.newbie;
+  if (typeof p.prev === "boolean") state.avoidPrev = p.prev;
+  rfrSyncControls();
+  saveState();
+  try { renderHoles(); } catch (e) {}
+  try { renderLockPickChips(); } catch (e) {}
+  try { renderDraw(); } catch (e) {}
+  try { updateHeaderStatus(); } catch (e) {}
+  rfrPaintPresets();
+  rfrPaint();
+  showToast(p.ic + " " + p.t + " 프리셋 — " + p.s);
+}
+
+/* ---------- ⑤ 출발 홀 번호판 ---------- */
+function rfrHolePreset(mode) {
+  rfrVibe(7);
+  try { selectHolesPreset(mode); } catch (e) {}
+  var lbl = { all: "36홀 전체", AB: "A·B 18홀", ABC: "A·B·C 27홀", CD: "C·D 18홀", none: "출발 홀 모두 해제" }[mode] || "";
+  try { updateHeaderStatus(); } catch (e) {}
+  rfrPaintPresets();
+  rfrPaint();
+  showToast("⛳ " + lbl + " — 지금 " + (state.holes || []).length + "홀");
+}
+function rfrHole(h) {
+  rfrVibe(7);
+  try { toggleHole(h); } catch (e) {}
+  try { updateHeaderStatus(); } catch (e) {}
+  rfrPaintPresets();
+  rfrPaint();
+}
+function rfrCourse(c) {
+  rfrVibe(7);
+  try { toggleCourse(c); } catch (e) {}
+  try { updateHeaderStatus(); } catch (e) {}
+  rfrPaintPresets();
+  rfrPaint();
+}
+
+/* ---------- [🎲 이 규칙으로 조편성 바로 가기] ---------- */
+function rfrGoDraw() {
+  rfrVibe(9);
+  var n = rfrActive().length;
+  var holes = (state.holes || []).length;
+  if (n < 3) {
+    showToast("참석자가 3명 이상이어야 조편성이 됩니다 — 1 명단에서 먼저 켜 주세요.");
+    try { switchTab("members"); } catch (e) {}
+    return;
+  }
+  if (!holes) {
+    showToast("출발 홀을 1개 이상 골라 주세요 — 아래 3 출발 홀 규격판.");
+    var card = rfrEl("rfrHoleCard");
+    if (card) { try { card.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) {} }
+    return;
+  }
+  var sizes = rfrSizes(n);
+  try { if (typeof renderDraw === "function") renderDraw(); } catch (e) {}
+  try { switchTab("draw"); } catch (e) {}
+  showToast("🎲 참석 " + n + "명 · " + sizes.length + "조 · " + holes + "홀 규칙을 담았습니다 — [조 편성하기]를 누르세요.");
+  setTimeout(function () {
+    var b = document.querySelector("#dhqBoard .dhq-go");
+    if (!b) return;
+    b.classList.remove("rfr-flash");
+    void b.offsetWidth;
+    b.classList.add("rfr-flash");
+    try { b.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) {}
+    setTimeout(function () { b.classList.remove("rfr-flash"); }, 1700);
+  }, 300);
+}
+
+/* ---------- 시작 ---------- */
+try {
+  rfrPaintPresets();
+  rfrPaint();
 } catch (e) {}
 </script>
 </body>
