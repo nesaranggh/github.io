@@ -5645,7 +5645,7 @@ body.pg-draw-on #tab-draw #drawStyleBar #drawBarHint { color: #4338ca !important
 }
 #tab-draw .dhq-bit.ok { background: #ecfdf5; color: #047857; }
 #tab-draw .dhq-bit.warn { background: #fff1f2; color: #be123c; }
-#tab-draw .dhq-b-help { margin-top: 7px; font-size: 11.5px; font-weight: 800; color: #5b5f86; line-height: 1.45; }
+#tab-draw .dhq-b-help { margin-top: 7px; font-size: 11.5px; font-weight: 800; color: #5b5f86; line-height: 1.45; word-break: keep-all; }
 
 /* ---------- 보기 전환 · 안내 ---------- */
 body.pg-draw-on #tab-draw .view-switch {
@@ -5696,12 +5696,10 @@ body.pg-draw-on #tab-draw .name-plate {
     -1px -1px 0 rgba(255,255,255,.92), 1px -1px 0 rgba(255,255,255,.92),
     -1px 1px 0 rgba(255,255,255,.92), 1px 1px 0 rgba(255,255,255,.92),
     0 0 4px rgba(255,255,255,.9);
-  max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
   vertical-align: middle;
 }
+body.pg-draw-on #tab-draw .excel-cell-tap.selected .name-plate,
+body.pg-draw-on #tab-draw .excel-cell-tap.conflict .name-plate { padding-left: 2px; padding-right: 2px; }
 body.pg-draw-on #tab-draw .group-num-pill {
   font-size: 15.5px;
   padding: 3px 6px;
@@ -5926,7 +5924,7 @@ body.pg-draw-on #tab-draw .dhq-meta { padding: 0; }
   margin-bottom: 2px;
 }
 #tab-draw .dhq-wait b { font-size: 14px; font-weight: 900; color: #1e1b4b; letter-spacing: -.4px; }
-#tab-draw .dhq-wait span { font-size: 12px; font-weight: 800; color: #4b4f7a; line-height: 1.45; }
+#tab-draw .dhq-wait span { font-size: 12px; font-weight: 800; color: #4b4f7a; line-height: 1.45; word-break: keep-all; }
 #tab-draw .dhq-wait-sub { font-size: 11px !important; color: #757aa3 !important; }
 
 /* ---------- 새로 뽑은 직후 카드가 살짝 떠오름 ---------- */
@@ -9240,7 +9238,10 @@ function renderDraw() {
                       (quickTarget && quickTarget.gIdx === gIdx && quickTarget.mIdx === mIdx);
         const flags = memberFlags[`${gIdx}-${mIdx}`];
         const nbMark = isNewbieName(name) ? '<span class="nb-corner" title="신입">🌱</span>' : "";
-        const nStyle = imgNameTabStyle(name, 20.5, { maxPx: 20, ls: "-0.6px", chipPad: 3, chipV: 4, chipPull: true });
+        const nStyle0 = imgNameTabStyle(name, 20.5, { maxPx: 20, ls: "-0.6px", chipPad: 3, chipV: 4, chipPull: true });
+        /* v2.04 : 좁은 칸에서 이름이 옆 칸을 침범하지 않도록 길이에 맞춰 크기를 줄인다(직접 고른 서식이 있으면 그것을 우선) */
+        const nFitPx = name.length >= 4 ? 12.5 : (name.length === 3 ? 16 : 18);
+        const nStyle = nStyle0 ? nStyle0 + ";font-size:" + nFitPx + "px" : "font-size:" + nFitPx + "px";
         return `<td class="excel-cell-tap ${isSel ? "selected" : ""} ${flags ? "conflict" : ""}" onclick="onMemberTap(${gIdx}, ${mIdx})"><span class="name-plate"${nStyle ? ` style="${nStyle}"` : ""}>${escapeHtml(name)}</span>${nbMark}</td>`;
       }).join("");
       return `<tr><td class="idx-cell"><span class="group-num-pill" style="border-color:${dhqTeam(gIdx).c};background:${dhqTeam(gIdx).l};color:${dhqTeam(gIdx).i};">${gIdx + 1}조</span></td><td class="idx-cell idx-end"><span class="hole-pill-sm" style="background:${holeColor};">${holeText}</span></td>${cells}</tr>`;
