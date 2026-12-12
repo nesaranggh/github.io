@@ -8,6 +8,21 @@
 <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-booking-180.png?v=191">
 <link rel="manifest" href="manifest-tour.json?v=191">
 <title>전국 파크골프 투어 · 기차·버스타고 · 내차타고 · 배낭매고 (전자책 초안)</title>
+<!-- v1.98 : ✨ 명품·찜·이어 읽기 퀵 탭과 투어 전체 디자인 고도화 — v1.97 지역 메달 위에 얹었습니다.
+     ① 퀵 탭을 시도 칩과 확실히 갈랐습니다. ⭐ 명품 11선은 따뜻한 골드 크림 바탕 + 금테 + 금빛 숫자 메달(11),
+        누르면 딥골드→포레스트 그라데이션에 금빛 숫자가 확 돋보입니다. ❤️ 찜한 구장은 로즈 크림 바탕 + 코랄 테두리 +
+        찜 개수 뱃지, 누르면 로즈 버건디. 📖 이어 읽기는 아래로 살짝 흘러내리는 책갈피 리본(딥그린·에메랄드)입니다.
+     ② 명품 11선 목록 카드마다 오른쪽 위에 '제1호'~'제11호' 금빛 리본 배지 — 일반 구장과 한눈에 구분됩니다.
+     ③ 찜한 구장이 비었을 때는 책갈피·하트 일러스트와 [★ 명품 11선 둘러보기] 버튼이 있는 카드,
+        검색 결과가 없을 때는 돋보기 일러스트와 [검색어 지우기]/[전체 구장 모두 보기] 버튼으로 안내합니다.
+     ④ 표지의 네 정보 배지를 금빛 실선 2×2 격자로 정돈(숫자는 세리프 골드 20px), 시도 칩은 퀵 탭 뒤로 한 걸음 물러나게
+        금빛 실선을 얹고 메타 바 정리를 했습니다. [다음 구장 더 펼쳐보기] 버튼과 판권(Colophon) 박스도 새로 다듬었습니다.
+     ⑤ 구장 상세: 도판 액자(마트·금빛 실선·그림자·둥근 캡션 배지·도판 캡션), 상태 콜아웃(좌측 굵은 색 바 + 상단 뱃지),
+        가는 길 박스(라벨 띠 + 아이콘 칩 + 대중교통/주차 꼬리표 + 점선 자료줄), 액션 버튼(예약=딥그린, 길찾기=골드,
+        나머지=크림, 누를 때 1px 내려앉는 터치감), 주변 명소·맛집 머리 띠(색 포인트 바 + 개수 뱃지),
+        상세 시트(금빛 별표 배지 + 📍🧭🕒🍽🅿💡 정보 행 아이콘·점선 구분선)까지 정돈했습니다.
+     ⑥ v1.91 뒤로가기 가드 · v1.93 맛집·명소 상세 시트 · v1.94 카카오맵 링크 · v1.97 17개 시도 배지와 명암 대비 ·
+        ?embed=1 은 모두 그대로 둡니다. v1.98 / sw v199 -->
 <!-- v1.97 : 🎨 지역 배지 + '퐁당 퐁당' 대비 — 서울·부산·대구… 17개 시도마다 그 지역을 닮은 색과 작은 심볼을 붙였습니다.
      ① 지역 동그라미(.seal): 17개 시도 고유색(서울 한강 청록 #1c5c4b · 부산 마린 블루 #185a8a · 대구 사과 테라코타 #a3432c ·
         인천 서해 인디고 #2a5a7e · 광주 빛고을 앰버 #a6681e · 대전 과학 슬레이트 #365585 · 울산 태화강 딥틸 #1a6566 ·
@@ -195,6 +210,9 @@
     outline:none;
   }
   .sbox input:focus{border-color:var(--green3); box-shadow:0 0 0 3px rgba(43,122,82,.12)}
+  /* v1.98 : 브라우저 기본 ✕ 와 우리 ✕ 가 겹치지 않게 기본 버튼은 감춥니다 */
+  .sbox input[type=search]::-webkit-search-cancel-button,
+  .sbox input[type=search]::-webkit-search-decoration{-webkit-appearance:none; appearance:none; display:none}
   .sclear{
     position:absolute; right:5px; top:50%; transform:translateY(-50%);
     border:0; background:transparent; color:var(--muted); font-size:15px; padding:6px 8px; border-radius:8px;
@@ -407,7 +425,8 @@
   .chkrow{display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:9px 0 0}
   .chk{
     display:inline-flex; align-items:center; gap:4px; font-size:10.5px; font-weight:900;
-    color:#5b5342; background:var(--t-surf2); border:1px solid var(--t-line); border-radius:999px; padding:3px 9px;
+    color:#5b5342; background:linear-gradient(180deg,#fffdf7,var(--t-surf2)); border:1px solid var(--t-line);
+    border-radius:999px; padding:3px 9px; box-shadow:inset 0 1px 0 rgba(255,255,255,.9), 0 1px 2px rgba(90,72,38,.07);
   }
   .chk b{color:var(--t-deep)}
   .statusbox{
@@ -589,6 +608,374 @@
   body.embed .kicker{font-size:9.5px; letter-spacing:1.6px}
   body.embed .prow{padding:8px 0}
   body.embed .pwrap h3{font-size:19px}
+
+  /* ══════════════════════════════════════════════════════════════════════
+     v1.98 : ✨ 표지·퀵 탭·목록·상세 전면 다듬기
+     시도 칩과 똑같던 흰 알약 세 개를 저마다 다른 '책갈피 탭'으로 바꾸고,
+     표지는 금빛 격자, 목록은 제1~11호 금빛 리본, 상세는 액자·라벨 띠·
+     섹션 머리 띠와 금빛 별표 배지로 정돈했습니다. 기능 로직은 그대로입니다.
+     ══════════════════════════════════════════════════════════════════════ */
+
+  /* ── 표지 : 네 가지 정보를 금빛 실선 격자에 ── */
+  .badges{
+    display:grid; grid-template-columns:1fr 1fr; gap:0; margin-top:16px;
+    border:1px solid rgba(232,207,146,.34); border-radius:11px; overflow:hidden;
+    background:linear-gradient(180deg,rgba(255,248,225,.11),rgba(255,248,225,.04));
+    box-shadow:inset 0 1px 0 rgba(255,248,225,.12), 0 3px 12px rgba(0,0,0,.16);
+  }
+  .badge{
+    display:flex; align-items:baseline; gap:5px; flex-wrap:wrap;
+    padding:10px 12px 11px; border:0; border-radius:0; background:transparent;
+    color:#f6ecd4; font-size:11px; font-weight:800; letter-spacing:-.1px;
+    white-space:normal; line-height:1.3;
+  }
+  .badge b{
+    font-family:var(--serif); font-size:20px; line-height:1; letter-spacing:-.8px;
+    color:#ffe9a8; text-shadow:0 1px 0 rgba(0,0,0,.25);
+  }
+  .badge:nth-child(odd){border-right:1px solid rgba(232,207,146,.28)}
+  .badge:nth-child(n+3){border-top:1px solid rgba(232,207,146,.28)}
+  .badge.stamp{background:rgba(156,43,30,.22); color:#ffe6de}
+  .badge.stamp b{color:#ffd5c8}
+
+  /* ── 퀵 탭 : 흰 알약을 벗어나 저마다 다른 책갈피 ── */
+  .qrow{display:flex; gap:7px; overflow-x:auto; align-items:flex-start; padding:9px 0 3px; scrollbar-width:none}
+  .qrow::-webkit-scrollbar{display:none}
+  .qtab{
+    position:relative; flex:0 0 auto; display:inline-flex; align-items:center; gap:6px;
+    border-radius:11px; padding:8px 12px; font-family:inherit; cursor:pointer;
+    font-size:12.5px; font-weight:900; letter-spacing:-.3px; color:#5b4a2c;
+    border:1px solid #e2d3ae; background:linear-gradient(180deg,#fffdf6,#f7eeda);
+    box-shadow:0 1px 2px rgba(120,95,40,.10), inset 0 1px 0 rgba(255,255,255,.9);
+    transition:transform .13s ease, box-shadow .15s ease, background .15s ease, color .15s ease;
+  }
+  .qtab:active{transform:translateY(1px)}
+  .qtab .qico{font-size:12.5px; line-height:1; display:inline-block}
+  .qtab .qlab{display:inline-flex; align-items:center; gap:3px}
+  .qtab .qnum,.qtab .qcount{
+    display:inline-flex; align-items:center; justify-content:center; min-width:19px; height:19px;
+    padding:0 5px; border-radius:999px; font-size:10.5px; font-weight:900; letter-spacing:0;
+  }
+  /* ⭐ 명품 11선 — 골드 크림 바탕 + 골드 테두리 + 금빛 숫자 메달 */
+  .qtab.q-feat{
+    color:#6a4c07; border-color:#dcbf7f;
+    background:linear-gradient(180deg,#fffbf1 0%,#fbf1d6 58%,#f6e5bb 100%);
+    box-shadow:0 1px 2px rgba(150,115,30,.16), inset 0 1px 0 rgba(255,255,255,.92), inset 0 -2px 0 rgba(206,167,82,.30);
+  }
+  .qtab.q-feat .qico{color:#c1881a; text-shadow:0 1px 0 rgba(255,255,255,.9)}
+  .qtab.q-feat .qnum{
+    color:#5c3f04; border:1px solid #c99c3f;
+    background:radial-gradient(circle at 32% 24%, #fff8d9 0%, #f4d98c 46%, #d8aa46 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.85), 0 1px 2px rgba(140,100,20,.22);
+  }
+  .qtab.q-feat.on{
+    color:#fdf3d2; border-color:#7a5c14;
+    background:linear-gradient(163deg,#8a6414 0%,#5d4610 46%,#1b4029 100%);
+    box-shadow:0 4px 12px rgba(52,36,0,.30), inset 0 1px 0 rgba(255,241,196,.30), inset 0 -2px 0 rgba(0,0,0,.24);
+  }
+  .qtab.q-feat.on .qico{color:#ffe193; text-shadow:0 1px 2px rgba(0,0,0,.3)}
+  .qtab.q-feat.on .qnum{
+    color:#3f2c02; border-color:#f4dca4;
+    background:radial-gradient(circle at 32% 24%, #fffdf0 0%, #ffeaae 52%, #e8bd5a 100%);
+    box-shadow:0 0 0 2px rgba(255,236,175,.22), inset 0 1px 0 #fff;
+  }
+  /* ❤️ 찜한 구장 — 로즈 크림 바탕 + 코랄 테두리 + 찜 개수 뱃지 */
+  .qtab.q-fav{
+    color:#7c2b3a; border-color:#e8b8b2;
+    background:linear-gradient(180deg,#fff8f5 0%,#fdedec 58%,#f8dedd 100%);
+    box-shadow:0 1px 2px rgba(150,60,60,.12), inset 0 1px 0 rgba(255,255,255,.92), inset 0 -2px 0 rgba(216,150,148,.28);
+  }
+  .qtab.q-fav .qico{color:#c4465a}
+  .qtab.q-fav .qcount{
+    color:#8d2b3e; border:1px solid #e0a7a6;
+    background:radial-gradient(circle at 32% 24%, #fff 0%, #fde4e4 48%, #f3bfc2 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.9), 0 1px 2px rgba(150,60,60,.16);
+  }
+  .qtab.q-fav.on{
+    color:#fff2f1; border-color:#6d2031;
+    background:linear-gradient(163deg,#ad3f4f 0%,#8d2b3e 52%,#5f1a2a 100%);
+    box-shadow:0 4px 12px rgba(90,20,35,.28), inset 0 1px 0 rgba(255,214,216,.28), inset 0 -2px 0 rgba(0,0,0,.2);
+  }
+  .qtab.q-fav.on .qico{color:#ffd9dd}
+  .qtab.q-fav.on .qcount{
+    color:#6d1f30; border-color:#f6c9cb;
+    background:radial-gradient(circle at 32% 24%, #fff 0%, #ffe6e7 55%, #f7c2c6 100%);
+  }
+  /* 📖 이어 읽기 — 아래로 살짝 흘러내리는 책갈피 리본 */
+  .qtab.q-resume{
+    color:#f0fbf3; border-color:#1b6446; padding:8px 13px 15px;
+    background:linear-gradient(180deg,#358360 0%,#1d5f40 56%,#0f4630 100%);
+    border-radius:10px 10px 5px 5px;
+    clip-path:polygon(0 0,100% 0,100% 100%,50% 70%,0 100%);
+    filter:drop-shadow(0 2px 3px rgba(12,46,30,.30));
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.22);
+    font-size:12px;
+  }
+  .qtab.q-resume .qico{filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
+  /* 시도 칩 — 퀵 탭 뒤로 한 걸음 물러나게 */
+  #regionRow{position:relative; padding-top:9px}
+  #regionRow::before{
+    content:""; position:absolute; left:1px; right:1px; top:1px; height:1px;
+    background:linear-gradient(90deg,rgba(184,134,11,.26),rgba(184,134,11,.09) 62%,rgba(184,134,11,0));
+  }
+  #regionRow .chip{padding:6px 11px; font-size:12px; background:rgba(255,253,246,.74); border-color:var(--line)}
+  #regionRow .chip.on{background:var(--green); color:#f7ecd0; border-color:var(--green); box-shadow:0 2px 7px rgba(15,61,42,.22)}
+  .meta{margin-top:8px; align-items:flex-end}
+  .meta #count b{font-family:var(--serif); font-size:14px; letter-spacing:-.4px}
+  #hint{font-size:11px; opacity:.9}
+
+  /* ── 명품 카드 : 제1호~제11호 금빛 리본 ── */
+  .card.feat{padding-top:23px}
+  .card.feat .fribbon{
+    position:absolute; top:0; right:0; z-index:2;
+    display:inline-flex; align-items:center; gap:3px; white-space:nowrap;
+    padding:3px 10px 3px 8px; font-size:9.5px; font-weight:900; letter-spacing:.1px;
+    color:#4a3505;
+    background:linear-gradient(180deg,#f9e7b4 0%,#eccb78 52%,#d8ab48 100%);
+    border-left:1px solid #c79a3e; border-bottom:1px solid #bd8f31;
+    border-radius:0 13px 0 9px;
+    box-shadow:0 2px 5px rgba(140,100,20,.22), inset 0 1px 0 rgba(255,255,255,.7);
+  }
+  .card.feat .fribbon i{font-style:normal; font-size:9px; color:#8a6408}
+  .card.feat .cname{color:#3a2b06}
+
+  /* ── 더 보기 : 책장을 더 펼치는 버튼 ── */
+  .more{
+    display:flex; align-items:center; justify-content:center; gap:7px;
+    width:calc(100% - 28px); margin:16px auto 6px; padding:13px 12px;
+    border:1px solid var(--line2); border-radius:12px;
+    background:linear-gradient(180deg,#fffdf6 0%,#f9f2e0 100%);
+    color:var(--green2); font-size:13px; font-weight:900; letter-spacing:-.3px;
+    box-shadow:0 1px 2px rgba(120,95,40,.10), inset 0 1px 0 rgba(255,255,255,.9), inset 0 -3px 0 rgba(226,214,187,.55);
+    transition:transform .12s ease, box-shadow .12s ease;
+  }
+  .more:active{transform:translateY(1px); box-shadow:0 0 0 rgba(0,0,0,0), inset 0 1px 0 rgba(255,255,255,.9)}
+  .more em{
+    font-style:normal; font-weight:900; font-size:10.5px; color:var(--muted);
+    border:1px solid var(--line); border-radius:999px; padding:1px 7px; background:#fffdf6;
+  }
+
+  /* ── 판권(Colophon) ── */
+  .foot{
+    position:relative; margin:22px 14px 0; padding:16px 16px 14px;
+    border:1px solid var(--line); border-radius:12px;
+    background:linear-gradient(180deg,#fffdf6,#f8f1df);
+    box-shadow:0 1px 2px rgba(120,95,40,.08), inset 0 1px 0 rgba(255,255,255,.9);
+    font-size:11.5px; color:var(--muted); line-height:1.85;
+  }
+  .foot::before{
+    content:""; position:absolute; left:14px; right:14px; top:0; height:2px; border-radius:2px;
+    background:linear-gradient(90deg,rgba(184,134,11,0),rgba(184,134,11,.55),rgba(184,134,11,0));
+  }
+  .foot .fttl{
+    display:flex; align-items:center; gap:8px; margin:0 0 8px;
+    font-size:10px; font-weight:900; letter-spacing:1.6px; color:#8a7340;
+  }
+  .foot .fttl i{flex:1; height:1px; background:linear-gradient(90deg,rgba(184,134,11,.38),rgba(184,134,11,0))}
+  .foot .fttl i:first-child{background:linear-gradient(270deg,rgba(184,134,11,.38),rgba(184,134,11,0))}
+  .foot p{margin:0}
+  .foot .fver{
+    display:flex; align-items:center; gap:6px; flex-wrap:wrap;
+    margin-top:11px; padding-top:9px; border-top:1px dashed var(--line);
+    font-size:10.5px; font-weight:800; color:#9a8f78;
+  }
+  .foot .fver b{font-size:11px; color:var(--green2)}
+  .foot .fver .dot{width:3px; height:3px; border-radius:50%; background:var(--line2)}
+
+  /* ── 빈 화면 : 책갈피 일러스트 + 안내 버튼 ── */
+  .empty{padding:0 16px; text-align:center; color:var(--muted); font-size:13px; line-height:1.8}
+  .emptybox{
+    max-width:322px; margin:24px auto 6px; padding:26px 20px 22px; border-radius:14px;
+    border:1px dashed var(--line2); background:linear-gradient(180deg,#fffdf6,#f8f1de);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.9), 0 6px 18px rgba(90,72,38,.07);
+  }
+  .emptybox .eart{display:block; width:82px; height:82px; margin:0 auto 10px}
+  .emptybox .ettl{display:block; font-family:var(--serif); font-size:16.5px; color:var(--green); letter-spacing:-.6px}
+  .emptybox .etx{display:block; margin-top:7px; font-size:12px; font-weight:700; color:var(--muted); line-height:1.8; letter-spacing:-.2px}
+  .emptybox .etx b{color:var(--green2)}
+  .emptybtn{
+    display:inline-flex; align-items:center; gap:6px; margin-top:15px;
+    padding:10px 17px; border-radius:999px; border:1px solid #c9a44a;
+    color:#fdf3d2; font-size:12px; font-weight:900; letter-spacing:-.2px;
+    background:linear-gradient(160deg,#7d5c12 0%,#3c2f0c 55%,#173d2a 100%);
+    box-shadow:0 4px 12px rgba(60,40,0,.24), inset 0 1px 0 rgba(255,240,190,.26);
+    transition:transform .12s ease;
+  }
+  .emptybtn:active{transform:translateY(1px)}
+  .emptybtn.plain{
+    background:linear-gradient(180deg,#fffdf7,#f4ecd8); color:var(--green2);
+    border-color:var(--line2); box-shadow:0 1px 2px rgba(120,95,40,.10), inset 0 1px 0 rgba(255,255,255,.9);
+  }
+
+  /* ── 상세 : 도판 액자 ── */
+  figure.art{
+    margin:16px 0 6px; padding:7px 7px 5px; border-radius:13px;
+    background:linear-gradient(180deg,var(--t-surf2),var(--t-surf)); border:1px solid var(--t-line);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.9), 0 7px 20px rgba(60,45,20,.11);
+  }
+  .artin{
+    position:relative; display:block; border-radius:8px; overflow:hidden;
+    border:1px solid rgba(184,134,11,.32);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.45);
+  }
+  .art img,.art svg{display:block; width:100%; aspect-ratio:16/9; object-fit:cover}
+  .artcap{
+    position:absolute; left:0; bottom:0; left:8px; bottom:8px;
+    display:inline-flex; align-items:center; gap:4px;
+    font-size:10px; font-weight:900; letter-spacing:-.1px; color:#fbf3dd;
+    background:rgba(22,40,26,.62); border:1px solid rgba(232,207,146,.42);
+    padding:3px 9px; border-radius:999px; backdrop-filter:blur(3px);
+    box-shadow:0 1px 3px rgba(0,0,0,.25);
+  }
+  .artfoot{
+    display:flex; align-items:center; gap:8px; padding:5px 3px 2px;
+    font-size:9.5px; font-weight:800; color:#9a8f78; letter-spacing:.5px;
+  }
+  .artfoot i{flex:1; height:1px; background:linear-gradient(90deg,rgba(184,134,11,.30),rgba(184,134,11,0))}
+  .artfoot span:first-child{min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+
+  /* ── 상태 콜아웃 : 좌측 굵은 강조 바 + 상단 뱃지 ── */
+  .statusbox{
+    margin:12px 0 0; padding:11px 13px 11px 15px; border-radius:11px;
+    border:1px solid #e6cd93; border-left:5px solid #c79a2e;
+    background:linear-gradient(180deg,#fdf7e6 0%,#fbefd2 100%); color:#6a4b08;
+    font-size:12.5px; line-height:1.68; font-weight:700; letter-spacing:-.2px;
+    box-shadow:0 1px 2px rgba(150,115,30,.10), inset 0 1px 0 rgba(255,255,255,.7);
+  }
+  .statusbox .sbt{
+    display:flex; width:fit-content; align-items:center; gap:4px; margin:0 0 6px;
+    font-size:10px; font-weight:900; letter-spacing:.1px; padding:2px 8px; border-radius:999px;
+    color:#6a4b08; background:#fff8e2; border:1px solid #e6cd93;
+  }
+  .statusbox.closed{
+    border-color:#e8c5bf; border-left-color:#a83b32;
+    background:linear-gradient(180deg,#fdf1f0,#fbe7e5); color:#8a2a28;
+  }
+  .statusbox.closed .sbt{color:#8a2a28; background:#fdeceb; border-color:#e8c5bf}
+  .statusbox.calm{
+    border-color:var(--t-line); border-left-color:var(--t-accent2);
+    background:linear-gradient(180deg,var(--t-surf2),var(--t-surf)); color:var(--ink2);
+  }
+  .statusbox.calm .sbt{color:var(--t-accent); background:var(--t-surf2); border-color:var(--t-line)}
+  .statusbox .sbs{
+    display:block; margin-top:7px; padding-top:6px; font-size:10px; font-weight:700;
+    color:#9a8f78; border-top:1px dashed rgba(180,160,120,.45);
+  }
+  .statusbox.closed .sbs{color:#a9706b; border-top-color:rgba(180,120,115,.38)}
+
+  /* ── 가는 길 : 상단 라벨 띠 + 아이콘 포인트 ── */
+  .move{
+    margin-top:11px; border-radius:11px; overflow:hidden; border:1px solid var(--t-line);
+    background:linear-gradient(180deg,var(--t-surf2),var(--t-surf));
+    box-shadow:0 1px 2px rgba(90,72,38,.06), inset 0 1px 0 rgba(255,255,255,.55);
+  }
+  .move h4{
+    display:flex; align-items:center; gap:7px; margin:0; padding:8px 11px;
+    font-size:12px; font-weight:900; letter-spacing:-.3px; color:var(--t-deep);
+    background:linear-gradient(90deg,var(--t-surf) 0%,var(--t-surf2) 82%);
+    border-bottom:1px solid var(--t-line);
+  }
+  .move h4 .mico{
+    flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center;
+    width:21px; height:21px; border-radius:7px; font-size:11px;
+    background:#fffdf6; border:1px solid var(--t-line);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.9), 0 1px 2px rgba(90,72,38,.08);
+  }
+  .move h4 .mlab{flex:1; min-width:0}
+  .move h4 .mtag{
+    flex:0 0 auto; font-style:normal; font-size:9px; font-weight:900; letter-spacing:.3px;
+    color:var(--t-accent); background:var(--t-surf2); border:1px solid var(--t-line);
+    border-radius:999px; padding:1px 7px; white-space:nowrap;
+  }
+  .move p{margin:0; padding:10px 12px 11px; font-size:13.5px; line-height:1.7; color:#3d4634; letter-spacing:-.2px}
+  .move p.muted{color:var(--muted); font-size:12.5px}
+  .move .src{display:block; padding:0 12px 10px; font-size:10px; color:#9a8f78; font-weight:700}
+
+  /* ── 액션 버튼 : 계층·모서리·터치감 ── */
+  .acts{display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-top:18px}
+  .act{
+    display:flex; align-items:center; justify-content:center; gap:6px; padding:13px 10px;
+    border-radius:11px; font-size:12.5px; font-weight:900; text-decoration:none; letter-spacing:-.25px;
+    border:1px solid var(--t-line); background:linear-gradient(180deg,#fffdf7,var(--t-surf2)); color:var(--ink2);
+    box-shadow:0 1px 2px rgba(90,72,38,.08), inset 0 1px 0 rgba(255,255,255,.9);
+    transition:transform .12s ease, box-shadow .12s ease;
+  }
+  .act:active{transform:translateY(1px); box-shadow:0 0 0 rgba(0,0,0,0), inset 0 1px 0 rgba(255,255,255,.9)}
+  .act.k{
+    background:linear-gradient(180deg,#1f593c,#0f3d2a); color:#f8eed2; border-color:#0c3122;
+    box-shadow:0 3px 10px rgba(15,61,42,.26), inset 0 1px 0 rgba(255,255,255,.14);
+  }
+  .act.g{
+    background:linear-gradient(180deg,#fdf3d8,#f6e2b2); border-color:#dcc182; color:#6d4d06;
+    box-shadow:0 2px 8px rgba(184,134,11,.16), inset 0 1px 0 rgba(255,255,255,.75);
+  }
+  .mini{
+    border-radius:999px; padding:6px 11px; font-size:11px; font-weight:900;
+    border:1px solid var(--t-line); background:linear-gradient(180deg,#fffdf7,var(--t-surf2));
+    color:var(--t-deep); box-shadow:0 1px 2px rgba(90,72,38,.08), inset 0 1px 0 rgba(255,255,255,.9);
+  }
+  .mini:active{transform:translateY(1px)}
+
+  /* ── 주변 명소·맛집 머리 띠 ── */
+  .near{border-radius:11px; box-shadow:0 1px 2px rgba(90,72,38,.06), inset 0 1px 0 rgba(255,255,255,.5)}
+  .near h4{
+    display:flex; align-items:center; gap:7px; padding:8px 11px 8px 9px;
+    font-size:12px; letter-spacing:-.3px;
+    background:linear-gradient(90deg,var(--t-surf),var(--t-surf2) 82%);
+  }
+  .near h4 .hbar{flex:0 0 auto; width:4px; height:15px; border-radius:2px; background:linear-gradient(180deg,#2f7a52,#1c5c3d)}
+  .near[data-kind="food"] h4 .hbar{background:linear-gradient(180deg,#cf9134,#9e6722)}
+  .near h4 .hlab{flex:1; min-width:0; letter-spacing:-.3px}
+  .near h4 .ncount{
+    flex:0 0 auto; font-style:normal; font-size:9.5px; font-weight:900; letter-spacing:0;
+    color:var(--t-deep); background:var(--t-surf2); border:1px solid var(--t-line);
+    border-radius:999px; padding:1px 7px; white-space:nowrap;
+  }
+
+  /* ── 맛집·명소 상세 시트 : 금빛 별표 배지 · 정보 행 정돈 ── */
+  .pstars .big{
+    display:inline-flex; align-items:center; gap:1px; padding:2px 9px; border-radius:999px;
+    font-size:12.5px; letter-spacing:1.4px; color:#6d4d06;
+    background:linear-gradient(180deg,#fdf2cf,#f5dfa0); border:1px solid #dcbf7f;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.8), 0 1px 2px rgba(150,115,30,.16);
+  }
+  .pstars .big.s3{color:#5c3f04; border-color:#d3ac52; background:linear-gradient(180deg,#fdf0c4,#f2d68d)}
+  .pstars .big.s2{color:#6d4d06}
+  .prow{padding:10px 0; gap:9px}
+  .prow:first-of-type{border-top:1px solid var(--line2)}
+  .plb{flex:0 0 76px; letter-spacing:-.2px; color:#8a7a54}
+  .plb i{font-style:normal; margin-right:3px; opacity:.92}
+  .pvl{line-height:1.72}
+  .pmini{margin-top:5px; border-radius:999px; padding:4px 9px; box-shadow:0 1px 2px rgba(90,72,38,.08)}
+  .pfootn{
+    margin:12px 0 2px; padding-top:9px; font-size:10px; line-height:1.75; color:#9a8f78;
+    font-weight:700; text-align:center; border-top:1px dashed var(--line);
+  }
+  .pact{border-radius:10px; box-shadow:0 1px 2px rgba(90,72,38,.08), inset 0 1px 0 rgba(255,255,255,.9)}
+  .pact.k{background:linear-gradient(180deg,#1f593c,#0f3d2a); border-color:#0c3122; color:#f8eed2;
+    box-shadow:0 3px 9px rgba(15,61,42,.24), inset 0 1px 0 rgba(255,255,255,.14)}
+
+  /* 넓은 화면 : 표지 네 정보는 한 줄 네 칸 */
+  @media (min-width:560px){
+    .badges{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .badge{border-top:0 !important; border-right:1px solid rgba(232,207,146,.28)}
+    .badge:nth-child(4){border-right:0}
+  }
+
+  /* ── 낮은 화면·iframe 안에서의 v1.98 보정 ── */
+  @media (max-height:560px){
+    .badges{margin-top:9px}
+    .badge{padding:6px 9px 7px; font-size:10px}
+    .badge b{font-size:15px}
+    .qtab{padding:7px 10px; font-size:11.5px}
+    .qtab.q-resume{padding:7px 11px 13px}
+  }
+  body.embed .badges{margin-top:11px}
+  body.embed .badge{padding:8px 10px 9px; font-size:10.5px}
+  body.embed .badge b{font-size:17px}
+  body.embed .qtab{font-size:12px; padding:7px 11px}
+  body.embed .qtab.q-resume{padding:7px 12px 14px}
+  body.embed .foot{margin-top:16px; padding:13px 14px 11px}
 </style>
 </head>
 <body>
@@ -610,9 +997,9 @@
       <p class="cdesc">주소·연락처·홀·예약 방식에 가는 길까지 한 권에 담았습니다. 구장을 누르면 책장을 넘기듯 한 곳씩 읽습니다.</p>
       <div class="badges">
         <span class="badge"><b id="cbTotal">623</b>곳 수록</span>
-        <span class="badge">상세 투어 가이드 <b id="cbFeat">11</b>곳 완성</span>
-        <span class="badge">🍽️🏞️ 주변 맛집·명소 <b>11</b>곳</span>
-        <span class="badge stamp">전국 17개 시도</span>
+        <span class="badge"><b id="cbFeat">11</b>곳 상세 가이드</span>
+        <span class="badge"><b id="cbNear">66</b>곳 맛집·명소</span>
+        <span class="badge stamp"><b>17</b>개 시도</span>
       </div>
     </div>
   </header>
@@ -626,10 +1013,10 @@
         <button class="sclear hidden" id="qClear" aria-label="검색 지우기">✕</button>
       </div>
     </div>
-    <div class="rows" id="quickRow">
-      <button class="chip" data-quick="featured">⭐ 명품 11선</button>
-      <button class="chip fav" data-quick="fav">❤️ 찜한 구장 <b id="favN">0</b></button>
-      <button class="chip hidden" data-quick="resume" id="resumeChip">📖 이어 읽기</button>
+    <div class="rows qrow" id="quickRow">
+      <button class="qtab q-feat" data-quick="featured" aria-label="명품 11선 보기"><span class="qico" aria-hidden="true">★</span><span class="qlab">명품 <b class="qnum" id="featN">11</b>선</span></button>
+      <button class="qtab q-fav" data-quick="fav" aria-label="찜한 구장 보기"><span class="qico" aria-hidden="true">❤</span><span class="qlab">찜한 구장 <b class="qcount" id="favN">0</b></span></button>
+      <button class="qtab q-resume hidden" data-quick="resume" id="resumeChip"><span class="qico" aria-hidden="true">📖</span>이어 읽기</button>
     </div>
     <div class="rows" id="regionRow"></div>
     <div class="meta">
@@ -640,14 +1027,15 @@
 
   <main>
     <div class="cards" id="cards"></div>
-    <button class="more hidden" id="more">구장 더 보기</button>
-    <div class="empty hidden" id="empty">찾는 구장이 없습니다.<br>지역 이름이나 구장 이름 한 토막으로 다시 찾아보세요.</div>
+    <button class="more hidden" id="more"><span aria-hidden="true">📖</span> 다음 구장 더 펼쳐보기 <em id="moreN"></em></button>
+    <div class="empty hidden" id="empty">찾는 구장이 없습니다.</div>
     <div class="foot" id="foot">
-      <b>이 책의 자료</b> — 전국 파크골프 예약 허브(booking.html) 623곳을 그대로 옮기고,
+      <p class="fttl"><i></i>판권 · COLOPHON<i></i></p>
+      <p><b>이 책의 자료</b> — 전국 파크골프 예약 허브(booking.html) 623곳을 그대로 옮기고,
       명품 11선은 구장별 상세 자료로 코스·운영·가는 길을 보강했습니다.
       연락처와 주소는 원천에 있는 값만 실었고, 없는 곳은 비워 두었습니다.
-      방문 전에는 꼭 구장·지자체 공지로 운영 시간과 예약 가능 여부를 확인하세요.
-      <br><b>2026-12-12 · 전자책 초안 v1.97</b>
+      방문 전에는 꼭 구장·지자체 공지로 운영 시간과 예약 가능 여부를 확인하세요.</p>
+      <p class="fver"><b>2026-12-12</b><span class="dot"></span>전자책 초안 v1.98<span class="dot"></span>자료 원천 · booking.html 623곳</p>
     </div>
   </main>
 
@@ -1028,12 +1416,15 @@
   function cardHTML(c, i){
     var fav = !!S.favs[c.id];
     var mark = '<button class="heart' + (fav ? " on" : "") + '" data-fav="' + esc(c.id) + '" aria-label="찜하기">❤️</button>';
-    var nm = (c.featured ? '<span style="color:var(--gold)">★</span> ' : "") + esc(c.name);
+    var nm = esc(c.name);
+    /* v1.98 : 명품 카드는 오른쪽 위에 제1호~제11호 금빛 리본 — 일반 구장과 한눈에 구분 */
+    var ribbon = (c.featured && c.tourNo)
+      ? '<span class="fribbon" aria-hidden="true"><i>★</i>제' + esc(c.tourNo) + '호</span>' : "";
     /* v1.95 : 도장에 이미 시도가 서 있으니 시군구부터 — 카드 한 줄이 넘치지 않게 */
     var sub = c.sigungu || regionOf(c);
     /* v1.97 : 그 지역 고유색·심볼을 카드에 실어 배지가 지역마다 다르게 그려집니다. */
     var rt = rthemeOf(c);
-    return '<div class="card' + (c.featured ? " feat" : "") + '" data-tone="' + toneOf(i) + '" data-id="' + esc(c.id) + '" style="' + rvars(rt) + '">' +
+    return '<div class="card' + (c.featured ? " feat" : "") + '" data-tone="' + toneOf(i) + '" data-id="' + esc(c.id) + '" style="' + rvars(rt) + '">' + ribbon +
       '<span class="seal">' + rIco(rt.ico) + '<b>' + esc(regionOf(c).slice(0,2)) + '</b><small>' + (c.holes ? c.holes + "홀" : "—") + "</small></span>" +
       '<span><span class="cname">' + nm + '</span><span class="csub">' + esc(sub) +
         ' · <em>' + esc(holesTxt(c)) + '</em> · <span class="csline">' + esc(catText(c)) +
@@ -1041,12 +1432,49 @@
       mark + "</div>";
   }
 
+  /* ── v1.98 : 빈 화면 일러스트 — 찜은 책갈피, 검색은 돋보기 ── */
+  var SVG_BOOK = '<svg class="eart" viewBox="0 0 96 96" aria-hidden="true">' +
+    '<path d="M15 24h66v52a5 5 0 0 1-5 5H20a5 5 0 0 1-5-5z" fill="#fffdf6" stroke="#d9c59d" stroke-width="2"/>' +
+    '<path d="M15 24h66" stroke="#e2d6bb" stroke-width="2"/>' +
+    '<path d="M48 24v57" stroke="#e4d9c0" stroke-width="2"/>' +
+    '<path d="M25 38h14M25 48h12M25 58h14" stroke="#cfc1a1" stroke-width="2.4" stroke-linecap="round"/>' +
+    '<path d="M59 38h15M59 48h11M59 58h15" stroke="#cfc1a1" stroke-width="2.4" stroke-linecap="round"/>' +
+    '<path d="M58 14h18v34l-9-7.5-9 7.5z" fill="#20603f" stroke="#0f3d2a" stroke-width="1.2"/>' +
+    '<path d="M67 24.6c-1.7-1.9-4.9-2.2-6.2-.4-1.3 1.8-.2 4 1.4 5.6l4.8 4.6 4.8-4.6c1.6-1.6 2.7-3.8 1.4-5.6-1.3-1.8-4.5-1.5-6.2.4z" fill="#ffd9de"/>' +
+    "</svg>";
+  var SVG_LENS = '<svg class="eart" viewBox="0 0 96 96" aria-hidden="true">' +
+    '<circle cx="42" cy="40" r="23" fill="#fffdf6" stroke="#cdbb95" stroke-width="2.6"/>' +
+    '<circle cx="42" cy="40" r="15.5" fill="none" stroke="#e2d6bb" stroke-width="1.6" stroke-dasharray="3 3"/>' +
+    '<path d="M59 58l15 15" stroke="#a98b47" stroke-width="5.4" stroke-linecap="round"/>' +
+    '<path d="M33 40h18M42 31v18" stroke="#cdbf9f" stroke-width="2" stroke-linecap="round" opacity=".8"/>' +
+    "</svg>";
+  function emptyHTML(){
+    if (S.quick === "fav" && !Object.keys(S.favs).length){
+      return '<div class="emptybox">' + SVG_BOOK +
+        '<span class="ettl">아직 꽂아 둔 책갈피가 없습니다</span>' +
+        '<span class="etx">마음에 드는 구장의 <b>❤</b>를 누르면<br>이 책의 책갈피처럼 여기에 모입니다.</span>' +
+        '<button class="emptybtn" data-empty-go="featured"><span aria-hidden="true">★</span> 명품 11선 둘러보기</button>' +
+        "</div>";
+    }
+    var btn = S.q
+      ? '<button class="emptybtn plain" data-empty-go="reset">✕ 검색어 지우기</button>'
+      : (S.region !== "전체" || S.quick ? '<button class="emptybtn plain" data-empty-go="reset">전체 구장 모두 보기</button>' : "");
+    return '<div class="emptybox">' + SVG_LENS +
+      '<span class="ettl">찾는 구장이 없습니다</span>' +
+      '<span class="etx">지역 이름이나 구장 이름 한 토막으로<br>다시 찾아보세요.</span>' + btn +
+      "</div>";
+  }
+
   function renderCards(fresh){
     var cards = $("cards");
     var slice = S.list.slice(0, S.shown);
     cards.innerHTML = slice.map(cardHTML).join("");
+    var rest = Math.max(0, S.list.length - Math.min(S.shown, S.list.length));
     $("more").classList.toggle("hidden", S.list.length <= S.shown);
-    $("empty").classList.toggle("hidden", S.list.length !== 0);
+    $("moreN").textContent = rest ? rest + "곳 남음" : "";
+    var em = $("empty");
+    em.classList.toggle("hidden", S.list.length !== 0);
+    if (!S.list.length) em.innerHTML = emptyHTML();
     $("count").innerHTML = S.list.length
       ? "<b>" + S.list.length + "</b>곳 · " + (S.region === "전체" ? "전국" : rshort({region:S.region})) +
         (S.quick === "featured" ? " · 명품" : S.quick === "fav" ? " · 찜" : "")
@@ -1056,11 +1484,13 @@
   }
 
   /* ── 페이지 뷰 ── */
-  function moveBlock(title, tip, src, generic){
+  function moveBlock(icon, label, tag, tip, src, generic){
+    var band = '<h4><span class="mico" aria-hidden="true">' + icon + '</span><span class="mlab">' + label + "</span>" +
+      (tag ? '<em class="mtag">' + tag + "</em>" : "") + "</h4>";
     var body = tip
       ? '<p>' + esc(tip) + "</p>" + (src ? '<span class="src">자료 · ' + esc(src) + "</span>" : "")
       : '<p class="muted">' + generic + "</p>";
-    return '<div class="move"><h4>' + title + "</h4>" + body + "</div>";
+    return '<div class="move">' + band + body + "</div>";
   }
 
   /* ── v1.92 : 최근 확인일 · 운영 상태 · 주변 맛집/명소 ── */
@@ -1104,7 +1534,9 @@
     } else {
       body = '<p class="empty-in">' + generic + "</p>";
     }
-    return '<div class="near" data-kind="' + kind + '"><h4>' + title + "</h4>" + body + "</div>";
+    var cnt = list.length ? '<em class="ncount">' + list.length + "곳</em>" : "";
+    return '<div class="near" data-kind="' + kind + '"><h4><span class="hbar" aria-hidden="true"></span>' +
+      '<span class="hlab">' + title + "</span>" + cnt + "</h4>" + body + "</div>";
   }
 
   /* ── v1.93 : 별표 선호도 · 맛집/명소 상세 시트 ── */
@@ -1134,19 +1566,19 @@
     var n = Math.max(1, Math.min(3, p.stars || 1));
     var food = (kind === "food");
     var rows = "";
-    function row(label, value, extra){
-      return '<div class="prow"><span class="plb">' + label + '</span><span class="pvl">' + value + (extra || "") + "</span></div>";
+    function row(icon, label, value, extra){
+      return '<div class="prow"><span class="plb"><i aria-hidden="true">' + icon + '</i>' + label + '</span><span class="pvl">' + value + (extra || "") + "</span></div>";
     }
     var addrVal = esc(p.address || "주소 미확인");
     var addrExtra = p.address ? '<br><button class="pmini" data-copy2="' + esc(p.address) + '">📋 주소 복사</button>' : "";
-    rows += row("주소", addrVal, addrExtra);
+    rows += row("📍", "주소", addrVal, addrExtra);
     var distVal = esc(dist.length ? dist.join(" · ") : "구장 인근");
-    rows += row("거리", distVal, '<br><span style="font-size:10.5px;color:#9a8f78;font-weight:800">' + fmtDay(c.checkedAt) + " 도로 경로 기준</span>");
+    rows += row("🧭", "거리", distVal, '<br><span style="font-size:10.5px;color:#9a8f78;font-weight:800">' + fmtDay(c.checkedAt) + " 도로 경로 기준</span>");
     var hoursVal = p.hours ? esc(p.hours) : '<span class="warn2">확인된 시간이 없습니다 — 방문 전 확인 권장</span>';
-    rows += row(food ? "영업시간" : "운영시간", hoursVal);
-    if (p.signature) rows += row(food ? "대표 메뉴" : "볼거리", esc(p.signature));
-    if (p.parking) rows += row("주차", esc(p.parking));
-    if (p.tip) rows += row("파크골퍼 팁", esc(p.tip));
+    rows += row("🕒", food ? "영업시간" : "운영시간", hoursVal);
+    if (p.signature) rows += row(food ? "🍽" : "🏞", food ? "대표 메뉴" : "볼거리", esc(p.signature));
+    if (p.parking) rows += row("🅿", "주차", esc(p.parking));
+    if (p.tip) rows += row("💡", "파크골퍼 팁", esc(p.tip));
 
     var btns = "";
     if (tel) btns += '<a class="pact" href="tel:' + esc(tel) + '">📞 전화 걸기</a>';
@@ -1314,15 +1746,17 @@
       html += "</div>";
     }
     html += statusBlock(c);
-    html += '<div class="art">' + art + '<span class="artcap">' + esc([rshort(c), c.sigungu, holesTxt(c)].filter(Boolean).join(" · ")) + "</span></div>";
+    html += '<figure class="art"><span class="artin">' + art +
+      '<span class="artcap">🗺️ ' + esc([rshort(c), c.sigungu, holesTxt(c)].filter(Boolean).join(" · ")) + "</span></span>" +
+      '<figcaption class="artfoot"><span>도판 · 사진 또는 맞춤 삽화</span><i></i><span>PARK GOLF TOUR</span></figcaption></figure>';
     html += '<p class="lead">' + esc(c.courseSummary || "") + "</p>";
     if (feats) html += '<div class="rule"><i></i><span>특징</span><i></i></div><ul class="feats">' + feats + "</ul>";
     html += '<div class="rule"><i></i><span>구장 정보</span><i></i></div><dl class="info">' + rows + "</dl>";
     html += '<div class="rule"><i></i><span>가는 길</span><i></i></div>';
-    html += moveBlock("🚌 기차·버스타고", c.transitTip, c.transitSource,
+    html += moveBlock("🚌", "기차·버스타고", "대중교통", c.transitTip, c.transitSource,
       "이 구장의 기차·버스 접근 정보는 아직 정리 전입니다. 위 주소로 지도를 열어 가까운 역·터미널을 확인하고, " +
       (c.phone ? "구장(" + esc(c.phone) + ")에 문의하세요." : "지자체·시설관리공단에 문의하세요."));
-    html += moveBlock("🚗 내차타고 · 주차", c.carTip, c.carSource,
+    html += moveBlock("🚗", "내차타고 · 주차", "주차", c.carTip, c.carSource,
       "주차·진입로 정보는 아직 정리 전입니다. 대부분 하천 둔치·공원 구장이라 구장 앞 주차장을 함께 쓰니, " +
       "대회·행사가 있는 날은 조금 일찍 도착하는 편이 좋습니다.");
     html += nearBlock("🏞️ 주변 가 볼만한 곳 (관광명소 추천)", c.spots,
@@ -1577,6 +2011,26 @@
       });
     });
 
+    /* v1.98 : 빈 화면 안내 버튼 — [명품 11선 둘러보기] · [전체 구장 모두 보기] */
+    $("empty").addEventListener("click", function(e){
+      var b = e.target.closest("[data-empty-go]"); if (!b) return;
+      var k = b.getAttribute("data-empty-go");
+      if (k === "featured"){
+        var qb = $("quickRow").querySelector('[data-quick="featured"]');
+        if (qb) qb.click();
+        return;
+      }
+      if (S.q){ var cl = $("qClear"); if (cl){ cl.click(); return; } }
+      if (S.region !== "전체"){
+        var rb = $("regionRow").querySelector('[data-region="전체"]');
+        if (rb){ rb.click(); return; }
+      }
+      if (S.quick){
+        var qb2 = $("quickRow").querySelector('[data-quick="' + S.quick + '"]');
+        if (qb2) qb2.click();
+      }
+    });
+
     $("btnList").addEventListener("click", closePage);
     $("btnPrevTop").addEventListener("click", function(){ if (S.idx > 0) openPage(S.idx - 1); });
     $("btnNextTop").addEventListener("click", function(){
@@ -1676,7 +2130,12 @@
         S.db = db;
         S.all = db.courses || [];
         $("cbTotal").textContent = S.all.length;
-        $("cbFeat").textContent = S.all.filter(function(c){ return c.featured; }).length;
+        var featList = S.all.filter(function(c){ return c.featured; });
+        $("cbFeat").textContent = featList.length;
+        if ($("featN")) $("featN").textContent = featList.length;
+        var nearN = 0;
+        featList.forEach(function(c){ nearN += (c.food ? c.food.length : 0) + (c.spots ? c.spots.length : 0); });
+        if ($("cbNear")) $("cbNear").textContent = nearN;
         buildRegions();
         applyFilter();
         if (S.last && S.last.id) $("resumeChip").classList.remove("hidden");
