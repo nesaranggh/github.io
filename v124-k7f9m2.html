@@ -5,6 +5,19 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#d4af37">
+<!-- v2.11 : 🗂️ 6 기록 탭 — '시즌 아카이브 볼트 × 라운드 타임라인 & 클럽 통계 대시보드' (열 번째·마지막 독립 앱 변신, 11개 탭 완결).
+     사용자 지시 "6 기록 탭을 시즌 아카이브 볼트로(v2.11, sw v212)"에 따라 다시 지었습니다.
+     ① body.pg-history-on — 묵직한 피코크 틸(공작 청록)·슬레이트 브론즈(청동 명판)·따뜻한 크림 린넨(장부 종이)으로
+        앱 머리와 활성 탭까지 갈아입고, 다른 탭으로 가면 깔끔히 원복합니다(1 명단 테라코타·2 규칙 크림슨·3 조편성 인디고·
+        4 성적 차콜·5 공지 잉크네이비·7 잡학 에스프레소·8 공략 터프그린·9 학교 로열블루·10 예약 미드나잇과 확연히 다른 결).
+     ② 아카이브 마스트헤드 — 누적 라운드·누적 참여 연인원·최근 라운드일·데이터 백업 상태 4칸 스탯과 마지막 백업 한 줄.
+     ③ 3D 입체 필터 키캡(전체·조편성·성적 완료 — 칩마다 지금 건수)과 액션 키캡
+        [📦 전체 백업(JSON)][📥 복원][📊 CSV 내보내기] — 누르면 4px 들어가고 7ms 진동.
+     ④ 라운드 타임라인 — 왼쪽 연대기 씰(R01..), 카드마다 날짜·참가자·조·홀·구장 요약과 우승/최저타 시상대, 조별 명단,
+        [🏆 지금 성적 붙이기]·[🔄 다시 불러오기]·[💬 카톡 요약]·2단계 삭제, 위 [＋ 이번 라운드 저장]으로 오늘 라운드까지.
+     ⑤ 기존 기능(확정 저장된 조편성 목록·불러오기·기록 비우기·지난 조 피하기 기준·20건 보관)과 state.history 구조는 그대로,
+        새 기록에만 iso·title·place·holes·scores를 덧붙입니다. 다른 10개 탭은 한 글자도 건드리지 않았습니다.
+     v2.11 / sw v212 -->
 <!-- v2.10 : ⚖️ 2 규칙 탭 — '레프리 심판실 × 인터랙티브 라운드 규칙 보드 & 홀·조편성 컨트롤 데크' (아홉 번째 독립 앱 변신).
      사용자 지시 "2 규칙 탭을 레프리 심판실 규칙 보드 · 홀·조편성 컨트롤 데크로(v2.10, sw v211)"에 따라 다시 지었습니다.
      ① body.pg-rules-on — 크림슨 버건디(규격 인주)·다크 플럼(심판석)·클린 오프화이트(규격판 종이)로
@@ -66,7 +79,7 @@
 <!-- v1.77 : 📸 9 학교 「AI 3초 스윙 진단」을 스크린 프로버전으로 전면 교체 — ① 어두운 단색 무대를 버리고 맑은 하늘·해·구름·먼 산·나무 숲·원근 페어웨이(깎은 잔디 줄무늬)·벙커·그린, 티박스 매트와 홀컵·붉은 깃발이 있는 실사풍 타석으로 다시 그렸습니다. ② 60mm 딤플 없는 파크골프공이 임팩트 뒤 실제로 날아가며 빛나는 탄도 트레이서·착지 링·바운스·먼지·거리 표시(48m/18m/6m)를 보여 주고, 드라이버는 힘찬 포물선+런, 어프로치는 부드러운 로브+스톱, 퍼팅은 잔디 위 매끈한 직선 롤링으로 샘플마다 다르게 날아갑니다. ③ 스틱맨을 폐기하고 모자(바이저)·얼굴·카라티·베스트·장갑 낀 손·바지·골프화에 그라데이션 음영과 지면 그림자를 갖춘 입체 스포츠 마네킹 골퍼로 다시 그렸고, 클럽도 원목 말렛 헤드+수직 카본 페이스+바닥 황동 솔+무광 카본 샤프트가 스윙 각도에 맞춰 회전합니다. ④ 반투명 에메랄드·골드 스윙 플레인 밴드와 선명한 클럽 헤드 잔상 라인(스윙 궤적선), 어드레스 50:50 → 백스윙 35:65 → 임팩트 70:30 → 피니시 85:15로 실시간 움직이는 체중이동 발판 게이지(모션플레이트)를 넣었습니다. ⑤ 상단에 반투명 다크글래스 키오스크 HUD(템포 2.8:1 · 진자 안정도 94% · 페이스 각 · 예상 비거리)를 띄우고, ▶재생·0.5배속·4단계 점프에 🐌 0.25배속 초슬로우 버튼을 더했습니다. ⑥ 내 영상·사진을 올렸을 때 척추각·어깨 수평선·스윙 아크 기준선을 겹쳐 보는 ‘📐 나스모 기준선’ 토글(기본 ON)을 넣었고, 교실 TV 수업 모드 6단계(swgBigCanvas)도 같은 렌더러를 써서 TV에서 0.25배속까지 됩니다. 기존 촬영·샘플·나란히/겹쳐·교정 포인트 음성·1·4주차 기록·저장 데이터·주소는 그대로이고, 공용 SW 캐시 v178·아이콘/manifest 쿼리 ?v=178로 올렸습니다. -->
 <!-- v1.76 : 🗑️ 5 공지 '인물 감사 엽서형'에서 초록 지도자 테마를 완전히 걷어냈습니다 — 캐릭터 선택 버튼과 기본값, 이미지를 모두 지우고 남 임원진(네이비 점퍼)·여 임원진(핑크 점퍼) 2종만 남겼습니다. 예전에 초록을 골라 저장해 둔 설정은 앱을 열 때 자동으로 남 임원진으로 바뀌고, 3 조편성의 [💌 감사 카드 만들기]에서도 두 종만 씁니다. 프리셋 이름은 '마무리 감사(2종)', 안내 문구도 2종 기준으로 다듬었습니다. 함께 🌅 집결 안내 일러스트형 모양을 새로 넣었습니다 — 회원님들께 인사하는 일러스트(notices/gathering_illust.webp, 1000px WebP) 위에 날짜는 가운데 달력, 시간·장소는 큰 배너, 내용은 오른쪽 점선 말풍선, 인사·서명은 아래 띠에 얹고, [원본 이미지 그대로 저장]도 됩니다. 🌅 아침 리마인드 프리셋과 3 조편성 [🌅 집결 안내 카드]가 이 모양으로 바로 이어집니다. 기능·저장 데이터·주소는 그대로, 공용 SW 캐시 v177. -->
 <!-- v1.75 : 📢 범용·비밀병기 공지 탭 대폭 강화 — ① 5 공지 프리셋 4종→14종(규칙·경기 / 날씨·안전 / 모임·행사 / 회원·운영 4묶음: 로컬룰·에티켓10가지·협회대회요강·우천휴장·폭염한파·아침리마인드·회식·월례회·번개라운딩·홀인원축하·정기총회·신입환영·회비결산·마무리감사)을 누르면 제목·본문·날짜·장소·시간·회비와 어울리는 모양까지 한 번에 세팅 ② 공지 모양 3종→8종 — 🦸 에티켓 10컷형(원본 인포그래픽 10컷 그대로 + 아래 날짜·모임명·서명 띠) · 💌 인물 감사 엽서형(네이비 남 임원진/핑크 여 임원진 2종, 오른쪽 메모지에 제목·본문, 아래 종이 쪽지에 인사말, 나무 팻말에 서명, '원본 이미지 그대로' 토글) · 📰 스포츠 신문 특보형(제호·속보 배지·헤드라인·리드·정보표·2단 기사) · 🎫 D-Day 티켓형(날짜로 D-Day 자동 계산, 절취선 스텁·체크리스트·바코드) · 🚨 긴급 기상·결산 영수증형(지그재그 영수증·품목/금액·합계) ③ 3 조편성 공지 — 공지란 위 원클릭 칩 6종(📍집결·주차 📜로컬룰 ☔우천·안전 🍻식사·뒷풀이 💌마무리감사 ✅핵심에티켓), [🎨 에티켓 10가지 저장]·[💌 감사 카드 만들기] 빠른 연결, 대진표 PNG 하단을 구분선·📢 공지사항 뱃지·넉넉한 여백의 카드형 푸터로 개편(글자별 글꼴·색·공지 바탕색 유지), 카톡 복사에 공지사항+핵심 에티켓 한 줄 추가 ④ 새 이미지 4장을 notices/ 에 1000px WebP(약 220KB)로 최적화해 저장소 용량 절약. 공용 SW 캐시 v176. -->
-<title>파크골프 경기위원장 · 조편성·공지·코스공략·3D드론뷰·AI학교·3D입체스윙스튜디오·교실TV수업모드·4주전후기록·기관보고서·기록원스코어카드·전국예약컨시어지·XR파크룸수업OS·파크핏4주성과리포트·구장팟캐스트서머리·AI캐디팟캐스트·성우배속0.1단위·프로캐디야디지북·오디오스튜디오데크·홀퀵점프·필드메모·라이브리더보드·원탭스텝퍼·포디움시상·드래프트본부·팀컬러조카드·규칙키캡·지식도감·플립퀴즈·암기장·매거진공지포스터스튜디오·테마스킨3종·낙관스탬프·아카데미캠퍼스·코치보드·4주커리큘럼·3D강의키캡·코치노트·클럽하우스로스터·원탭출석부·회원카드데크·레프리심판실·규칙보드·컨트롤데크·시뮬레이션프리뷰·프리셋키캡6종 v2.10</title>
+<title>파크골프 경기위원장 · 조편성·공지·코스공략·3D드론뷰·AI학교·3D입체스윙스튜디오·교실TV수업모드·4주전후기록·기관보고서·기록원스코어카드·전국예약컨시어지·XR파크룸수업OS·파크핏4주성과리포트·구장팟캐스트서머리·AI캐디팟캐스트·성우배속0.1단위·프로캐디야디지북·오디오스튜디오데크·홀퀵점프·필드메모·라이브리더보드·원탭스텝퍼·포디움시상·드래프트본부·팀컬러조카드·규칙키캡·지식도감·플립퀴즈·암기장·매거진공지포스터스튜디오·테마스킨3종·낙관스탬프·아카데미캠퍼스·코치보드·4주커리큘럼·3D강의키캡·코치노트·클럽하우스로스터·원탭출석부·회원카드데크·레프리심판실·규칙보드·컨트롤데크·시뮬레이션프리뷰·프리셋키캡6종·시즌아카이브볼트·라운드타임라인·클럽통계대시보드 v2.11</title>
 <!-- v1.74 : 🎨 비밀병기 앱 아이콘 교체(사용자 선택 2번 · 새 원본 pro_pg5_02) — 금빛 이중 원 안에 원목 파크골프 헤드와 에메랄드 공, 좌우 월계관을 담은 '마스터스 메달리언 v2'로 홈 화면 아이콘을 바꿨습니다. 180·192·512 풀블리드(여백 0%) + maskable 192·512(피사체 79%·원형 마스크 안에 월계 인장·그립 끝·하단 헤드가 들어오게, 바깥은 아이보리 톤) + 앱 안 헤더 로고(icon-pro-header.png)까지 모두 새 그림으로 교체했고, 캐시가 남지 않도록 아이콘·manifest 쿼리를 ?v=175, 공용 SW 캐시를 v175로 올렸습니다. 핀치 줌(v1.73에서 해제)은 그대로 두었고, 앱 이름·주소·기능·JS·저장 데이터는 그대로입니다. -->
 <!-- v1.73 : 📊 파크핏(ParkFit) 4주 성과 리포트 — 9 학교 탭, 🏛️ XR·스크린 파크룸 수업 OS 카드 아래. ① 수강생 이름·반 구분(시니어 기본반·인지케어 집중반·3세대 짝꿍반) ② 1주차(사전)와 4주차(사후)의 4대 지표(하체 균형 안정성·보행·스윙 리듬·인지·규칙 반응·스윙 자세 정확도, 0~100점)를 큰 −·＋ 버튼과 슬라이더로 입력(초기값 62/58/65/60 → 81/79/84/82, '초기값은 예시 수치' 안내) ③ 1주차 연한 회색 vs 4주차 에메랄드 그린 가로 비교 바·변화량(+19점)과 종합 평균·향상률(+33%) 배지 실시간 자동 계산 ④ 🖼️ 성과 리포트 이미지 저장(Canvas 1080×1440 PNG, 한국어 폰트) · 📋 기관 보고용 요약 복사(토스트). 저장 키는 parkgolf_parkfit_v173 하나만 새로 쓰고, 범용·심판·기록원·예약 허브·로고·회전 설정은 건드리지 않았습니다. 공용 SW 캐시는 v174, 아이콘·manifest 쿼리는 ?v=173으로 올렸습니다. 함께, 어르신·강사가 두 손가락으로 화면을 확대·축소(핀치 줌)할 수 있게 viewport의 maximum-scale=1.0·user-scalable=no 제한을 풀어 width=device-width, initial-scale=1.0, viewport-fit=cover로 바꿨습니다(서명판 .rec-sign의 touch-action:none은 그리기용으로만 남김). -->
 <!-- v1.72 : 🎨 앱 아이콘 교체(사용자 선택 1번) — 골드 월계관 인장에 원목 파크골프체와 에메랄드 공을 담은 '마스터스 메달리언'으로 홈 화면 아이콘을 바꿨습니다. 180·192·512 풀블리드(여백 0%)에 더해 maskable 192·512는 피사체를 79%로 줄여 원형 마스크에서도 월계 인장·그립 끝·하단 헤드가 잘리지 않게 하고 바깥은 아이보리 바탕색으로 자연스럽게 이어 붙었습니다. 앱 안 헤더 로고도 새 그림(icon-pro-header.png)으로 교체했고, 캐시가 남지 않도록 아이콘·manifest 쿼리를 ?v=172, 공용 SW 캐시를 v173으로 올렸습니다. 앱 이름·주소·기능·JS·저장 데이터는 그대로입니다. -->
@@ -8507,6 +8520,424 @@ body.pg-rules-on .ai-fab {
   .rfr-simdot, .dhq-go.rfr-flash { animation: none !important; }
 }
 </style>
+<style id="pgHistoryV211">
+/* =====================================================================
+   v2.11 : 🗂️ 6 기록 탭 — '시즌 아카이브 볼트 × 라운드 타임라인 & 클럽 통계 대시보드'
+   열 번째(마지막) 독립 앱 변신. 오래된 기록장·금고의 결 —
+   묵직한 피콕 틸(공작 청록) · 슬레이트 브론즈(청동 명판) · 따뜻한 크림 린넨(장부 종이).
+   다른 10개 탭과 확연히 다른 색 — 1 명단 테라코타·2 규칙 크림슨·3 조편성 인디고·4 성적 차콜·
+   5 공지 잉크네이비·7 잡학 에스프레소·8 공략 터프그린·9 학교 로열블루·10 예약 미드나잇·11 투어.
+   ① 이 탭에 들어오면 앱 머리·활성 탭까지 피콕 틸/브론즈로 갈아입고, 다른 탭으로 가면 원복.
+   ② 아카이브 마스트헤드 — 누적 라운드 · 누적 참여 연인원 · 최근 라운드일 · 데이터 백업 상태
+      4칸 스탯 + 마지막 백업 한 줄.
+   ③ 3D 입체 필터 키캡(전체·조편성·성적 완료)과 액션 키캡
+      [📦 전체 백업(JSON)] [📥 복원] [📊 CSV 내보내기] — 눌림 4px·7ms 진동.
+   ④ 라운드 타임라인 — 왼쪽 연대기 씰(R01..)과 세로 실, 카드마다 참가자·조·홀·구장 요약과
+      우승/최저타 시상대, 조별 명단, [🔄 다시 불러오기]·[💬 카톡 요약]·안전한 2단계 삭제.
+   기존 기능(확정 저장된 조편성 목록·불러오기·기록 비우기·지난 조 피하기 기준)은 그대로 살아 있고,
+   state.history 구조도 예전 그대로 읽습니다(새 기록은 iso·title·place·holes·scores를 덧붙일 뿐).
+   ===================================================================== */
+
+/* ---------- 이 탭만의 색 그릇 ---------- */
+body.pg-history-on { background: #f4efe1 !important; }
+body.pg-history-on .header {
+  background:
+    repeating-linear-gradient(90deg, rgba(211,179,120,.06) 0 2px, rgba(211,179,120,0) 2px 9px),
+    radial-gradient(120% 150% at 2% -42%, rgba(42,138,138,.34) 0%, rgba(42,138,138,0) 58%),
+    radial-gradient(95% 140% at 104% 138%, rgba(211,179,120,.24) 0%, rgba(211,179,120,0) 62%),
+    linear-gradient(100deg, #06282a 0%, #0b3a3b 34%, #11595a 70%, #17706e 100%);
+  color: #f2f7f1;
+  border-bottom: 2px solid #c9a96a;
+  box-shadow: 0 7px 22px rgba(6,40,42,.42);
+}
+body.pg-history-on .header::before {
+  border: 1px solid rgba(201,169,106,.55);
+  box-shadow: inset 0 0 0 1.5px rgba(242,247,241,.14), inset 0 0 0 3px rgba(201,169,106,.22);
+}
+body.pg-history-on .header::after { display: none; }
+body.pg-history-on .header-bg-svg { opacity: .12; filter: sepia(.45) saturate(1.2) hue-rotate(120deg) brightness(1.2); }
+body.pg-history-on .title { color: #f8fbf5; text-shadow: 0 1px 3px rgba(0,0,0,.55); }
+body.pg-history-on .sub-status { color: #b9d6cd; text-shadow: none; }
+body.pg-history-on .badge-ver {
+  color: #06282a; background: linear-gradient(180deg,#fff8e2 0%,#e6cf95 46%,#c9a96a 100%);
+  border-color: #fff3d4; box-shadow: inset 0 1px 0 rgba(255,255,255,.72), 0 2px 6px rgba(0,0,0,.34);
+  text-shadow: 0 1px 0 rgba(255,255,255,.42);
+}
+body.pg-history-on .brand-logo {
+  box-shadow: 0 0 0 2px #06282a, 0 0 0 4px #c9a96a, 0 0 0 5px rgba(242,247,241,.2), 0 3px 10px rgba(0,0,0,.42);
+}
+body.pg-history-on .tabs {
+  background: linear-gradient(180deg, #11595a 0%, #0b3a3b 46%, #06282a 100%);
+  border-bottom-color: #c9a96a;
+  box-shadow: 0 3px 12px rgba(6,40,42,.32);
+}
+body.pg-history-on .tab-btn { color: #a9ccc2; }
+body.pg-history-on .tab-btn.active {
+  color: #06282a; border-bottom-color: #f8fbf5;
+  background: linear-gradient(180deg,#fffdf4 0%,#f4ead2 44%,#dcc79a 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.9), inset 0 -6px 10px rgba(17,89,90,.22);
+}
+body.pg-history-on .tab-btn.active::after {
+  background: linear-gradient(90deg, rgba(244,234,210,0) 0%, #f8fbf5 50%, rgba(244,234,210,0) 100%);
+}
+body.pg-history-on .ai-fab { display: none; }
+
+/* ---------- 탭 공통 뼈대 ---------- */
+#tab-history {
+  --hx-teal: #0d3f40;
+  --hx-teal-d: #06282a;
+  --hx-teal-l: #17706e;
+  --hx-peacock: #2a8a8a;
+  --hx-bronze: #a4844e;
+  --hx-bronze-l: #d3b378;
+  --hx-bronze-d: #6f5730;
+  --hx-linen: #f4efe1;
+  --hx-paper: #fffdf6;
+  --hx-ink: #173230;
+  --hx-mut: #5f7773;
+  --hx-line: #e2d6bd;
+  --hx-line2: #d3c3a3;
+  overflow-x: hidden;
+  padding: 0 12px 10px;
+}
+#tab-history .hst-lab {
+  display: flex; align-items: center; gap: 7px; flex-wrap: wrap; row-gap: 4px;
+  margin: 16px 0 9px; font-size: 12.5px; font-weight: 900;
+  letter-spacing: .1px; color: #0d3f40;
+}
+#tab-history .hst-lab > b {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 21px; height: 21px; border-radius: 50%; font-size: 11.5px; font-weight: 900;
+  color: #f8fbf5; background: linear-gradient(180deg,#17706e 0%,#0d3f40 60%,#06282a 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 2px 5px rgba(6,40,42,.28);
+}
+#tab-history .hst-lab-note {
+  margin-left: auto; font-size: 11px; font-weight: 800; color: #8a7a5c; letter-spacing: 0;
+}
+
+/* ---------- ① 아카이브 마스트헤드 ---------- */
+.hst-mast {
+  position: relative; overflow: hidden; border-radius: 20px; margin: 10px 0 12px;
+  border: 2px solid #06282a; background: var(--hx-paper);
+  box-shadow: 0 10px 26px rgba(6,40,42,.18), inset 0 0 0 4px #fffdf6, inset 0 0 0 5px rgba(164,132,78,.38);
+}
+.hst-board {
+  position: relative; padding: 13px 14px 13px; color: #f2f7f1;
+  background:
+    repeating-linear-gradient(0deg, rgba(211,179,120,.055) 0 1px, rgba(211,179,120,0) 1px 6px),
+    radial-gradient(90% 120% at 102% 0%, rgba(211,179,120,.26) 0%, rgba(211,179,120,0) 62%),
+    linear-gradient(160deg, #083234 0%, #0d4547 54%, #146160 100%);
+  border-bottom: 2px solid #c9a96a;
+}
+.hst-board::after {
+  content: ""; position: absolute; right: 12px; top: 12px;
+  width: 13px; height: 13px; border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #fff3d4 0%, #d3b378 46%, #8a6a38 100%);
+  box-shadow: inset 0 1px 1px rgba(255,255,255,.7), 0 1px 3px rgba(0,0,0,.42);
+}
+.hst-board-hd { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; padding-right: 20px; }
+.hst-kick {
+  font-size: 9.5px; font-weight: 900; letter-spacing: 1.1px;
+  color: #d9c79e; text-transform: uppercase;
+}
+.hst-vol {
+  margin-left: auto; font-size: 10px; font-weight: 900; letter-spacing: .3px;
+  color: #06282a; background: linear-gradient(180deg,#fff6dc,#dcc79a);
+  padding: 2px 8px; border-radius: 999px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.7), 0 1px 3px rgba(0,0,0,.3);
+}
+.hst-h1 {
+  margin: 0 0 4px; font-size: 24px; font-weight: 900; letter-spacing: -.7px;
+  color: #f9fdf7; text-shadow: 0 2px 4px rgba(2,20,21,.45);
+}
+.hst-h1 em {
+  font-style: normal; color: #ecd39a;
+  text-shadow: 0 2px 4px rgba(2,20,21,.5), 0 0 12px rgba(236,211,154,.28);
+}
+.hst-sub { margin: 0 0 9px; font-size: 13px; line-height: 1.55; color: #cfe3da; word-break: keep-all; }
+.hst-path { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 9px; }
+.hst-path i {
+  font-style: normal; display: inline-flex; align-items: center; gap: 4px;
+  font-size: 11.5px; font-weight: 800; color: #eef6ef;
+  padding: 4px 9px 4px 5px; border-radius: 999px;
+  background: rgba(242,247,241,.12); border: 1px solid rgba(211,179,120,.34);
+}
+.hst-path i b {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 15px; height: 15px; border-radius: 50%; font-size: 9.5px;
+  color: #083234; background: #ecd39a;
+}
+.hst-note {
+  display: block;
+  font-size: 12px; font-weight: 800; line-height: 1.55; color: #f0e3c6;
+  padding: 7px 10px; border-radius: 11px; word-break: keep-all;
+  background: rgba(2,20,21,.28); border: 1px dashed rgba(211,179,120,.4);
+}
+.hst-note b { color: #f6dfa6; }
+
+.hst-panel { padding: 11px 12px 12px; background: linear-gradient(180deg,#fffdf6 0%,#f5eedd 100%); }
+.hst-statlab {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  font-size: 11.5px; font-weight: 900; color: #0d3f40; margin-bottom: 7px;
+}
+.hst-statlab em {
+  font-style: normal; font-size: 9.5px; font-weight: 800; color: #8a7a5c;
+  padding: 2px 7px; border-radius: 999px; background: #eee4cf; border: 1px solid #ddcfb2;
+  white-space: nowrap;
+}
+.hst-stats { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 5px; }
+.hst-stat {
+  border-radius: 11px; padding: 7px 2px 6px; text-align: center; min-width: 0;
+  background: #fffef9; border: 1.5px solid #e4d8c0;
+  box-shadow: inset 0 1px 0 #fff, 0 1px 3px rgba(13,63,64,.06);
+}
+.hst-stat b {
+  display: block; font-size: 16px; font-weight: 900; line-height: 1.12; color: #0d3f40;
+  letter-spacing: -.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.hst-stat span { display: block; font-size: 9.5px; font-weight: 800; color: #7d8a7a; margin-top: 1px; }
+.hst-stat.hot { background: linear-gradient(180deg,#f2faf5,#dcefe6); border-color: #b6d8c6; }
+.hst-stat.hot b { color: #0b5c4e; }
+.hst-stat.warn { background: linear-gradient(180deg,#fff8e8,#f7e6c0); border-color: #dcc08a; }
+.hst-stat.warn b { color: #8a5b12; }
+.hst-stat.good { background: linear-gradient(180deg,#f0f8f7,#daeeeb); border-color: #b4d6d0; }
+.hst-stat.good b { color: #0b5c56; }
+.hst-bkline {
+  margin: 8px 0 0; font-size: 11.5px; font-weight: 800; line-height: 1.5; color: #6f7f74;
+  padding: 6px 9px; border-radius: 10px; background: #fbf7ec; border: 1px dashed #ddcfb2;
+  word-break: keep-all;
+}
+.hst-bkline b { color: #0d3f40; }
+.hst-bkline.warn { background: #fff7e6; border-color: #e3c894; color: #8a5b12; }
+.hst-bkline.warn b { color: #7a4a06; }
+
+/* ---------- ③ 3D 입체 키캡 ---------- */
+.hst-keywrap { padding: 0 12px 13px; background: #fdf8ed; border-top: 1.5px dashed #e0cbb0; }
+.hst-keylab {
+  display: flex; align-items: center; justify-content: space-between;
+  margin: 11px 0 6px; font-size: 11.5px; font-weight: 900; color: #0d3f40;
+}
+.hst-keylab em { font-style: normal; font-size: 10px; font-weight: 800; color: #8a7a5c; }
+.hst-keys { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 6px; }
+.hst-key {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 1px; min-height: 54px; padding: 6px 4px 7px; border-radius: 12px;
+  border: 2px solid #cfbfa0; background: linear-gradient(180deg,#fffdf7 0%,#f6ecd8 52%,#ebdfc7 100%);
+  color: #3f4f44; font-family: inherit; font-weight: 900; font-size: 12.5px; line-height: 1.2;
+  text-align: center; cursor: pointer;
+  box-shadow: 0 3px 0 #c3b191, 0 5px 10px rgba(13,63,64,.14), inset 0 1px 0 rgba(255,255,255,.9);
+  transition: transform .07s ease, box-shadow .07s ease, background .12s;
+}
+.hst-key:active { transform: translateY(4px); box-shadow: 0 0 0 #c3b191, inset 0 2px 4px rgba(13,63,64,.14); }
+.hst-key b { font-size: 10.5px; font-weight: 900; color: #0d3f40; }
+.hst-key .hst-kc {
+  font-size: 9.5px; font-weight: 900; padding: 0 5px; border-radius: 999px;
+  background: #e9dfc8; color: #6f5a34;
+}
+.hst-key.on {
+  background: linear-gradient(180deg,#17706e 0%,#0d4547 58%,#083234 100%);
+  border-color: #06282a; color: #f7fbf6;
+  box-shadow: 0 3px 0 #04201f, 0 5px 12px rgba(6,40,42,.3), inset 0 1px 0 rgba(236,211,154,.3);
+}
+.hst-key.on:active { box-shadow: 0 0 0 #04201f, inset 0 2px 6px rgba(0,0,0,.28); }
+.hst-key.on b { color: #ecd39a; }
+.hst-key.on .hst-kc { background: rgba(236,211,154,.22); color: #f6dfa6; }
+
+.hst-acts { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 6px; }
+.hst-act {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 2px; min-height: 68px; padding: 8px 4px 9px; border-radius: 13px;
+  border: 2px solid #c9a96a; background: linear-gradient(180deg,#fffdf7 0%,#f5ead3 52%,#e8dbc1 100%);
+  color: #0d3f40; font-family: inherit; font-weight: 900; font-size: 12px; line-height: 1.2;
+  text-align: center; cursor: pointer;
+  box-shadow: 0 4px 0 #b0915d, 0 6px 12px rgba(13,63,64,.16), inset 0 1px 0 rgba(255,255,255,.9);
+  transition: transform .07s ease, box-shadow .07s ease;
+}
+.hst-act:active { transform: translateY(4px); box-shadow: 0 0 0 #b0915d, inset 0 2px 5px rgba(13,63,64,.16); }
+.hst-act b { font-size: 18px; line-height: 1; }
+.hst-act small { font-size: 9.5px; font-weight: 800; color: #7d6a47; }
+
+/* ---------- ④ 이번 라운드 저장 · 복원 상자 ---------- */
+.hst-save {
+  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 62px;
+  margin: 0 0 10px; padding: 9px 12px; border-radius: 14px; text-align: left;
+  border: 2px solid #06282a; color: #f7fbf6; font-family: inherit; cursor: pointer;
+  background: linear-gradient(180deg,#17706e 0%,#0d4547 58%,#06282a 100%);
+  box-shadow: 0 4px 0 #04201f, 0 8px 18px rgba(6,40,42,.26), inset 0 1px 0 rgba(236,211,154,.3);
+  transition: transform .07s ease, box-shadow .07s ease;
+}
+.hst-save:active { transform: translateY(4px); box-shadow: 0 0 0 #04201f, inset 0 2px 6px rgba(0,0,0,.3); }
+.hst-save > i { flex: none; font-style: normal; font-size: 21px; line-height: 1; }
+.hst-save > span { min-width: 0; display: block; }
+.hst-save b { display: block; font-size: 14.5px; font-weight: 900; letter-spacing: -.2px; }
+.hst-save small { display: block; margin-top: 2px; font-size: 11px; font-weight: 800; color: #cbe3da; word-break: keep-all; }
+.hst-save.is-off { background: linear-gradient(180deg,#5c6a61 0%,#45524b 58%,#33403a 100%); border-color: #33403a; box-shadow: 0 4px 0 #28332e, 0 6px 12px rgba(6,40,42,.2); }
+
+.hst-rbox { margin: 0 0 10px; padding: 11px 12px; border-radius: 14px; background: #fffbf0; border: 2px dashed #d3b378; }
+.hst-rbox-hd { display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 900; color: #0d3f40; margin-bottom: 5px; }
+.hst-rbox-hd b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hst-rbox p { margin: 0 0 8px; font-size: 12px; line-height: 1.55; font-weight: 700; color: #5f6f5f; word-break: keep-all; }
+.hst-rbox p b { color: #0d3f40; }
+.hst-rbox p.warn { font-size: 11px; color: #8a6a2a; margin: 8px 0 0; }
+.hst-rbtns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.hst-rbtn {
+  min-height: 44px; border-radius: 11px; border: 1.5px solid #d3c3a3; background: #fffdf6;
+  color: #3f524e; font-family: inherit; font-size: 12.5px; font-weight: 900; cursor: pointer;
+  box-shadow: 0 2px 0 #e6d9c0, inset 0 1px 0 #fff;
+  transition: transform .07s ease, box-shadow .07s ease;
+}
+.hst-rbtn:active { transform: translateY(2px); box-shadow: 0 0 0 #e6d9c0; }
+.hst-rbtn.merge.on { background: linear-gradient(180deg,#17706e,#0d4547); border-color: #06282a; color: #f7fbf6; }
+.hst-rbtn.replace.on { background: linear-gradient(180deg,#b8402f,#8a2a1e); border-color: #6f1f15; color: #fff6f2; }
+.hst-rbtn.mini { grid-column: 1 / -1; min-height: 40px; font-size: 11.5px; color: #6f7f74; background: #f8f2e4; }
+
+/* ---------- ⑤ 기록 타임라인 ---------- */
+.hst-deckhd {
+  display: flex; align-items: center; gap: 8px; margin: 16px 0 8px;
+  font-size: 12.5px; font-weight: 900; color: #0d3f40;
+}
+.hst-deckhd > span:first-child { display: inline-flex; align-items: center; gap: 6px; }
+.hst-clear {
+  margin-left: auto; min-height: 44px; padding: 0 11px; border-radius: 10px;
+  border: 1.5px solid #e4c4c0; background: #fff7f5; color: #9a3a34;
+  font-family: inherit; font-size: 11.5px; font-weight: 900; cursor: pointer;
+  box-shadow: 0 2px 0 #efd9d5;
+  transition: transform .07s ease, box-shadow .07s ease, background .12s;
+}
+.hst-clear:active { transform: translateY(2px); box-shadow: 0 0 0 #efd9d5; }
+.hst-clear.armed { background: linear-gradient(180deg,#c0392b,#8e1f1a); border-color: #7a1a16; color: #fff6f2; box-shadow: 0 2px 0 #7a1a16; }
+.hst-clear.is-off { opacity: .45; }
+.hst-decknote { margin: 0 0 9px; font-size: 11.5px; font-weight: 800; color: #8a7a5c; line-height: 1.5; }
+
+.hst-timeline { display: flex; flex-direction: column; gap: 10px; }
+.hst-item { display: grid; grid-template-columns: 42px minmax(0,1fr); gap: 7px; align-items: stretch; }
+.hst-tl { position: relative; display: flex; flex-direction: column; align-items: center; }
+.hst-seal {
+  flex: none; width: 42px; height: 42px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 900; letter-spacing: -.4px; color: #f8fbf5;
+  background: radial-gradient(circle at 34% 28%, #2a8a8a 0%, #146160 56%, #06282a 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 0 0 2px #fffdf6, 0 0 0 3.5px #c9a96a, 0 3px 8px rgba(6,40,42,.26);
+}
+.hst-item.score .hst-seal {
+  background: radial-gradient(circle at 34% 28%, #d3b378 0%, #a4844e 52%, #6f5730 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 0 0 2px #fffdf6, 0 0 0 3.5px #0d3f40, 0 3px 8px rgba(6,40,42,.26);
+  color: #fffdf6;
+}
+.hst-tl::after {
+  content: ""; flex: 1; width: 2px; margin-top: 6px; border-radius: 2px;
+  background: linear-gradient(180deg,#c9a96a 0%,rgba(201,169,106,.18) 100%);
+}
+.hst-item:last-child .hst-tl::after { display: none; }
+
+.hst-card {
+  position: relative; min-width: 0; border-radius: 16px; border: 1.5px solid var(--hx-line);
+  background: #fffdf6; padding: 9px 10px 10px;
+  box-shadow: 0 2px 8px rgba(23,50,48,.07), inset 0 1px 0 #fff;
+}
+.hst-card::before {
+  content: ""; position: absolute; inset: 0; border-radius: 16px; pointer-events: none;
+  background: repeating-linear-gradient(180deg, rgba(13,63,64,.035) 0 1px, rgba(13,63,64,0) 1px 24px);
+}
+.hst-hd { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.hst-date { font-size: 12.5px; font-weight: 900; color: #0d3f40; letter-spacing: -.1px; }
+.hst-kind {
+  margin-left: auto; flex: none; font-size: 10px; font-weight: 900; padding: 2.5px 7px;
+  border-radius: 999px; letter-spacing: -.1px; white-space: nowrap;
+}
+.hst-kind.draw { background: #eef2ec; border: 1px solid #cfdccf; color: #37614a; }
+.hst-kind.score { background: #fbf1da; border: 1px solid #ddc08a; color: #7a4a06; }
+.hst-ev {
+  margin: 4px 0 5px; font-size: 16px; font-weight: 900; line-height: 1.3;
+  letter-spacing: -.4px; color: #173230; word-break: keep-all;
+}
+.hst-meta { display: flex; flex-wrap: wrap; gap: 4px; }
+.hst-meta span {
+  display: inline-flex; align-items: center; gap: 2px; font-size: 11.5px; font-weight: 800;
+  color: #5f6f5f; background: #f7f2e6; border: 1px solid #e6dbc4; border-radius: 999px;
+  padding: 2.5px 7px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.hst-meta span b { color: #0d3f40; }
+.hst-pod { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 4px; margin: 8px 0 2px; }
+.hst-pod > div {
+  min-width: 0; border-radius: 10px; padding: 5px 3px 4px; text-align: center;
+  border: 1.5px solid #e4d8c0; background: linear-gradient(180deg,#fffdf6,#f4eddd);
+  box-shadow: inset 0 1px 0 #fff;
+}
+.hst-pod em { display: block; font-style: normal; font-size: 12px; line-height: 1.15; }
+.hst-pod b {
+  display: block; font-size: 12.5px; font-weight: 900; color: #173230;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.hst-pod i { display: block; font-style: normal; font-size: 11.5px; font-weight: 900; color: #0b5c56; }
+.hst-pod .r1 { background: linear-gradient(180deg,#fff8df,#f4e2ab); border-color: #d9b96a; }
+.hst-pod .r1 i { color: #7a4a06; }
+.hst-podnote { margin: 5px 0 0; font-size: 10.5px; font-weight: 800; color: #8a7a5c; }
+.hst-noscore {
+  margin: 8px 0 2px; font-size: 11.5px; font-weight: 800; line-height: 1.5; color: #7d8a7a;
+  padding: 6px 8px; border-radius: 10px; background: #f8f5ec; border: 1px dashed #ded2b8;
+  word-break: keep-all;
+}
+.hst-groups { margin: 8px 0 0; display: flex; flex-direction: column; gap: 3px; }
+.hst-g {
+  display: flex; align-items: flex-start; gap: 5px; min-width: 0;
+  font-size: 12px; line-height: 1.5; color: #3f524e;
+}
+.hst-g b {
+  flex: none; font-size: 10.5px; font-weight: 900; color: #0d3f40; line-height: 1.6;
+  background: #e9f0ea; border: 1px solid #cfded4; border-radius: 999px; padding: 0 6px;
+}
+.hst-g em { flex: none; font-style: normal; font-size: 10.5px; font-weight: 900; color: #8a6a3a; line-height: 1.6; }
+.hst-g span { min-width: 0; font-weight: 700; word-break: keep-all; overflow-wrap: anywhere; }
+.hst-gx { display: none; }
+.hst-groups[data-open="1"] .hst-gx { display: flex; }
+.hst-more {
+  margin-top: 5px; min-height: 40px; width: 100%; border-radius: 10px;
+  border: 1.5px dashed #d3c3a3; background: #fbf7ec; color: #5f6f5f;
+  font-family: inherit; font-size: 11.5px; font-weight: 900; cursor: pointer;
+}
+.hst-btns { margin-top: 9px; display: flex; flex-direction: column; gap: 6px; }
+.hst-brow { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.hst-b {
+  min-height: 44px; padding: 0 8px; border-radius: 11px; border: 1.5px solid #d8c9ab;
+  background: #fffdf6; color: #3f524e; font-family: inherit; font-size: 12.5px; font-weight: 900;
+  cursor: pointer; box-shadow: 0 2px 0 #e6d9c0, inset 0 1px 0 #fff;
+  transition: transform .07s ease, box-shadow .07s ease, background .12s;
+  word-break: keep-all;
+}
+.hst-b:active { transform: translateY(2px); box-shadow: 0 0 0 #e6d9c0; }
+.hst-b.go {
+  background: linear-gradient(180deg,#146160 0%,#0d4547 58%,#0a3738 100%);
+  border-color: #06282a; color: #f7fbf6;
+  box-shadow: 0 3px 0 #04201f, 0 5px 10px rgba(6,40,42,.22), inset 0 1px 0 rgba(236,211,154,.22);
+}
+.hst-b.go.armed { background: linear-gradient(180deg,#b8402f,#8a2a1e); border-color: #6f1f15; box-shadow: 0 3px 0 #5e1a11; }
+.hst-b.danger { color: #9a3a34; border-color: #e8c9c5; background: #fff8f6; }
+.hst-b.danger.armed { background: linear-gradient(180deg,#c0392b,#8e1f1a); border-color: #7a1a16; color: #fff6f2; box-shadow: 0 2px 0 #7a1a16; }
+
+.hst-empty {
+  padding: 20px 14px; text-align: center; border-radius: 16px;
+  border: 1.5px dashed #d3c3a3; background: #fffdf6;
+  box-shadow: inset 0 1px 0 #fff;
+}
+.hst-empty .e-ic { font-size: 26px; line-height: 1; }
+.hst-empty b { display: block; margin: 7px 0 5px; font-size: 14px; font-weight: 900; color: #173230; }
+.hst-empty p { margin: 0; font-size: 12px; line-height: 1.6; font-weight: 700; color: #7d8a7a; word-break: keep-all; }
+.hst-empty p b { display: inline; font-size: inherit; color: #0d3f40; margin: 0; }
+.hst-foot { margin: 12px 0 0; font-size: 11px; font-weight: 700; color: #9a8f78; text-align: center; line-height: 1.6; word-break: keep-all; }
+
+@media (max-width: 358px) {
+  .hst-stat b { font-size: 14.5px; }
+  .hst-key { font-size: 11.5px; }
+  .hst-act { font-size: 11px; min-height: 64px; }
+  .hst-pod b { font-size: 11.5px; }
+  #tab-history .hst-lab-note { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hst-key, .hst-act, .hst-b, .hst-save, .hst-clear, .hst-rbtn { transition: none !important; }
+}
+</style>
+
 </head>
 <body>
 <!-- ===== v1.33 : 🎓 수강생 전용 디지털 복습 교재 (?qr=1 로 진입) ===== -->
@@ -8537,7 +8968,7 @@ body.pg-rules-on .ai-fab {
   <div class="header-top">
     <img class="brand-logo" src="icons/icon-pro-header.png?v=182" alt="파크골프 AI 프로 — 골드 월계관 마스터스 메달리언" width="40" height="40" decoding="async">
     <div class="title" id="headerTitle">파크골프 경기위원장 조편성</div>
-    <span class="badge-ver">v2.10</span>
+    <span class="badge-ver">v2.11</span>
   </div>
   <div class="sub-status" id="headerStatus">참석 0명 · 선택 홀 0개 · 직전 이력 없음</div>
 </div>
@@ -9345,16 +9776,60 @@ body.pg-rules-on .ai-fab {
   </div>
   </div>
 
-  <!-- TAB 6: 지난 기록 -->
+  <!-- TAB 6: 지난 기록 — v2.11 🗂️ 시즌 아카이브 볼트 × 라운드 타임라인 -->
   <div id="tab-history" class="panel">
-    <div class="card">
-      <div class="card-title">
-        <span>📜 지난 조편성 기록</span>
-        <button class="btn btn-outline btn-sm" onclick="clearHistory()">기록 비우기</button>
+    <!-- ① 아카이브 마스트헤드 -->
+    <section class="hst-mast" aria-label="시즌 아카이브 볼트">
+      <div class="hst-board">
+        <div class="hst-board-hd">
+          <span class="hst-kick">Park Golf · Season Archive</span>
+          <span class="hst-vol">v2.11</span>
+        </div>
+        <h2 class="hst-h1">시즌 아카이브 <em>볼트</em></h2>
+        <p class="hst-sub">확정한 조편성과 끝난 라운드의 성적을 한 권의 기록장에 모읍니다. 다시 불러오고, 파일로 백업하고, 한 시즌을 되돌아보세요.</p>
+        <div class="hst-path"><i><b>①</b>기록 보기</i><i><b>②</b>다시 불러오기</i><i><b>③</b>백업·복원</i></div>
+        <span class="hst-note">기록은 <b>이 폰(브라우저)에만</b> 저장됩니다. 폰을 바꾸거나 브라우저를 지우면 사라지니, 한 달에 한 번 <b>[📦 전체 백업]</b>으로 파일을 남겨 두세요.</span>
       </div>
-      <p class="hint">가장 최근 확정된 기록이 다음 편성 시 "지난번 같은 조 피하기" 기준으로 쓰입니다.</p>
-      <div id="historyList"></div>
+      <div class="hst-panel">
+        <div class="hst-statlab">아카이브 스탯 <em>최근 20건 보관</em></div>
+        <div class="hst-stats" id="hstStats"></div>
+        <p class="hst-bkline" id="hstBkLine">백업 상태를 읽는 중입니다.</p>
+      </div>
+      <div class="hst-keywrap">
+        <div class="hst-keylab">보기 갈래 <em>눌러서 걸러 보기</em></div>
+        <nav class="hst-keys" aria-label="아카이브 갈래">
+          <button type="button" class="hst-key on" data-kind="all" onclick="hstFilter('all')"><b>전체</b><span class="hst-kc" id="hstCntAll">0</span></button>
+          <button type="button" class="hst-key" data-kind="draw" onclick="hstFilter('draw')"><b>🗂️ 조편성</b><span class="hst-kc" id="hstCntDraw">0</span></button>
+          <button type="button" class="hst-key" data-kind="score" onclick="hstFilter('score')"><b>🏆 성적 완료</b><span class="hst-kc" id="hstCntScore">0</span></button>
+        </nav>
+        <div class="hst-keylab">아카이브 도구 <em>파일로 남기기</em></div>
+        <div class="hst-acts">
+          <button type="button" class="hst-act" onclick="hstBackupJson()"><b>📦</b>전체 백업<small>JSON</small></button>
+          <button type="button" class="hst-act" onclick="hstPickRestore()"><b>📥</b>복원<small>JSON</small></button>
+          <button type="button" class="hst-act" onclick="hstExportCsv()"><b>📊</b>CSV<small>전체 이력</small></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ② 이번 라운드 저장 · 복원 상자 -->
+    <button type="button" class="hst-save" id="hstSaveBtn" onclick="hstSaveRound()">
+      <i>＋</i>
+      <span>
+        <b>이번 라운드를 아카이브에 저장</b>
+        <small id="hstSaveNote">지금 조편성과 타수를 한 기록으로 남깁니다.</small>
+      </span>
+    </button>
+    <input type="file" id="hstRestoreFile" accept=".json,application/json" style="display:none" onchange="hstOnRestoreFile(event)">
+    <div id="hstRestoreBox" class="hst-rbox" style="display:none;"></div>
+
+    <!-- ③ 기록 타임라인 -->
+    <div class="hst-deckhd">
+      <span>📜 기록 타임라인</span>
+      <button type="button" class="hst-clear" id="hstClearBtn" onclick="hstClearAll()">기록 비우기</button>
     </div>
+    <p class="hst-decknote" id="hstDeckNote">최근 라운드가 맨 위에 옵니다.</p>
+    <div id="historyList" class="hst-timeline"></div>
+    <p class="hst-foot">가장 최근 확정 기록이 다음 조편성의 <b>“지난번 같은 조 피하기”</b> 기준으로 쓰입니다.</p>
   </div>
 
   <!-- TAB 7: 📚 파크골프 지식 도감 (v2.05) -->
@@ -10693,6 +11168,9 @@ function switchTab(name) {
   document.body.classList.toggle("pg-tour-on", name === "tour");
   if (name === "tour") { try { pgTourOpen(); } catch (e) {} }
   /* v2.10 : 2 규칙이면 앱 머리·활성 탭까지 크림슨 버건디/다크 플럼으로 — 레프리 심판실 */
+  /* v2.11 : 6 기록이면 앱 머리·활성 탭까지 피콕 틸/슬레이트 브론즈로 — 시즌 아카이브 볼트 */
+  document.body.classList.toggle("pg-history-on", name === "history");
+  if (name === "history") { if (typeof hstRender === "function") { try { hstRender(); } catch (e) {} } }
   document.body.classList.toggle("pg-rules-on", name === "holes");
   if (name === "holes") {
     try { renderHoles(); } catch (e) {}
@@ -55563,6 +56041,673 @@ try {
   rfrPaintPresets();
   rfrPaint();
 } catch (e) {}
+</script>
+<script id="pgHistoryV211js">
+/* =====================================================================
+   v2.11 : 🗂️ 6 기록 — '시즌 아카이브 볼트 × 라운드 타임라인 & 클럽 통계 대시보드' 동작부
+   · 겉옷(아카이브 마스트헤드·필터/액션 키캡·타임라인 카드·백업/복원/CSV)만 새로 그립니다.
+   · 저장 그릇은 예전 그대로 state.history (id·date·summary·groups)이고,
+     새 기록에만 iso·title·place·holes·scores·scoreMode를 덧붙입니다 — 옛 기록도 그대로 읽힙니다.
+   · 3 조편성의 [💾 이 조 확정](confirmAndSaveHistory) · 지난 조 피하기(state.history[0]) ·
+     loadHistoryAsCurrent · saveState 는 하나도 바꾸지 않습니다.
+   ===================================================================== */
+var HST_BK = "pg_history_backup_v1";
+var HST_FILTER = "all";
+var HST_DEL = null, HST_DEL_T = null;
+var HST_LOADW = null, HST_LOAD_T = null;
+var HST_CLEARW = false, HST_CLEAR_T = null;
+var HST_RPEND = null, HST_RDATA = null, HST_RT = null;
+var HST_DOW = ["일", "월", "화", "수", "목", "금", "토"];
+
+function hstEl(id) { return document.getElementById(id); }
+function hstVibe(ms) { try { if (navigator.vibrate) navigator.vibrate(ms || 7); } catch (e) {} }
+function hstEntries() { return Array.isArray(state.history) ? state.history : []; }
+function hstClone(v) { try { return JSON.parse(JSON.stringify(v)); } catch (e) { return null; } }
+function hstEsc(v) {
+  return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) {
+    return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
+  });
+}
+function hstNum(v) {
+  if (v === "" || v == null) return null;
+  var n = parseInt(v, 10);
+  return isNaN(n) ? null : n;
+}
+
+/* ---------- 기록 한 건 읽기 ---------- */
+function hstTotal(s) {
+  if (!s) return null;
+  var d = hstNum(s.totalDirect);
+  if (d != null) return d;
+  var parts = [s.a, s.b, s.c, s.d].map(hstNum).filter(function (v) { return v != null; });
+  if (!parts.length) return null;
+  return parts.reduce(function (a, b) { return a + b; }, 0);
+}
+function hstHasScore(h) {
+  return !!(h && Array.isArray(h.scores) && h.scores.some(function (s) { return hstTotal(s) != null; }));
+}
+function hstKind(h) { return hstHasScore(h) ? "score" : "draw"; }
+function hstRanked(h) {
+  var arr = (h && Array.isArray(h.scores) ? h.scores : []).map(function (s) {
+    return { name: (s && s.name) ? String(s.name) : "이름 없음", total: hstTotal(s) };
+  }).filter(function (x) { return x.total != null; });
+  arr.sort(function (x, y) { return x.total - y.total; });
+  var prev = null, rank = 0;
+  arr.forEach(function (x, i) {
+    if (prev === null || x.total !== prev) { rank = i + 1; prev = x.total; }
+    x.rank = rank;
+  });
+  return arr;
+}
+function hstMembers(h) {
+  return ((h && Array.isArray(h.groups)) ? h.groups : []).reduce(function (s, g) {
+    return s + ((g && Array.isArray(g.members)) ? g.members.filter(Boolean).length : 0);
+  }, 0);
+}
+function hstHoleCount(h) {
+  if (h && typeof h.holes === "number" && h.holes > 0) return h.holes;
+  var set = {};
+  ((h && Array.isArray(h.groups)) ? h.groups : []).forEach(function (g) { if (g && g.hole) set[g.hole] = 1; });
+  return Object.keys(set).length;
+}
+function hstTitle(h) {
+  if (h && h.title) return String(h.title);
+  var s = (h && h.summary) ? String(h.summary) : "";
+  var m = /^\[(.*?)\]/.exec(s);
+  return m ? m[1] : (s || "파크골프 라운드");
+}
+function hstDate(h) {
+  var iso = (h && typeof h.iso === "string") ? h.iso : "";
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso) || /(\d{4})년\s*(\d{1,2})월\s*(\d{1,2})일/.exec((h && h.date) || "");
+  if (m) {
+    var y = +m[1], mo = +m[2], d = +m[3], wd = "";
+    try { wd = HST_DOW[new Date(y, mo - 1, d).getDay()]; } catch (e) {}
+    return {
+      full: y + "." + ("0" + mo).slice(-2) + "." + ("0" + d).slice(-2) + (wd ? " (" + wd + ")" : ""),
+      short: mo + "." + d
+    };
+  }
+  return { full: (h && h.date) ? String(h.date) : "날짜 없음", short: "—" };
+}
+function hstRoundNo(idx) { return Math.max(1, hstEntries().length - idx); }
+function hstHole(g) {
+  try { return (g && g.hole) ? formatHoleLabel(g.hole, g.wave) : ""; } catch (e) { return (g && g.hole) ? String(g.hole) : ""; }
+}
+function hstCurrentScores() {
+  return (state.scores || []).filter(function (s) { return hstTotal(s) != null; }).map(function (s) {
+    return {
+      name: s.name,
+      groupLabel: s.groupLabel || "",
+      a: s.a == null ? "" : String(s.a),
+      b: s.b == null ? "" : String(s.b),
+      c: s.c == null ? "" : String(s.c),
+      d: s.d == null ? "" : String(s.d),
+      totalDirect: s.totalDirect == null ? "" : String(s.totalDirect)
+    };
+  });
+}
+function hstScoreOverlap(h) {
+  /* v2.11 : '지금 성적 붙이기'는 지금 조편성과 조 구성이 똑같은 기록에만 — 엉뚱한 옛 라운드에 오늘 타수가 붙지 않게 */
+  if (!state.currentDraw || !Array.isArray(state.currentDraw.groups) || !Array.isArray(h && h.groups)) return 0;
+  var a = JSON.stringify(state.currentDraw.groups.map(function (g) { return { h: g.hole, w: g.wave || 0, m: g.members || [] }; }));
+  var b = JSON.stringify(h.groups.map(function (g) { return { h: g.hole, w: g.wave || 0, m: g.members || [] }; }));
+  if (a !== b) return 0;
+  var names = {};
+  h.groups.forEach(function (g) { ((g && g.members) || []).forEach(function (n) { if (n) names[n] = 1; }); });
+  var sc = (state.scores || []).filter(function (s) { return hstTotal(s) != null; });
+  if (!sc.length) return 0;
+  return sc.filter(function (s) { return names[s.name]; }).length;
+}
+
+/* ---------- 카드 조각 ---------- */
+function hstPodiumHtml(h) {
+  var r = hstRanked(h);
+  if (!r.length) return "";
+  var top = r.slice(0, 3), medals = ["🥇", "🥈", "🥉"];
+  var tie = r.length > 1 && r[0].total === r[1].total;
+  var html = '<div class="hst-pod">' + top.map(function (x, i) {
+    var m = (tie && x.total === r[0].total) ? "🥇" : medals[i];
+    var first = (tie && x.total === r[0].total) || i === 0;
+    return '<div class="' + (first ? "r1" : "") + '"><em>' + m + '</em><b>' + hstEsc(x.name) + '</b><i>' + x.total + '타</i></div>';
+  }).join("") + '</div>';
+  html += '<p class="hst-podnote">' + (tie
+    ? "🎯 최저타 " + r[0].total + "타 공동 — 합계가 같으면 백카운트로 순위를 가립니다"
+    : "🎯 최저타 " + r[0].total + "타 · " + r.length + "명 집계") + '</p>';
+  return html;
+}
+function hstGroupsHtml(h) {
+  var gs = (h && Array.isArray(h.groups)) ? h.groups : [];
+  if (!gs.length) return "";
+  var rows = gs.map(function (g, i) {
+    var names = (g && Array.isArray(g.members)) ? g.members.filter(Boolean).join(" · ") : "";
+    return '<div class="hst-g' + (i >= 3 ? " hst-gx" : "") + '"><b>' + (i + 1) + '조</b>' +
+      (hstHole(g) ? '<em>' + hstEsc(hstHole(g)) + '</em>' : '') +
+      '<span>' + (names ? hstEsc(names) : "이름 없음") + '</span></div>';
+  }).join("");
+  return '<div class="hst-groups" data-open="0">' + rows + '</div>';
+}
+function hstCardHtml(h, idx) {
+  var kind = hstKind(h);
+  var d = hstDate(h);
+  var n = hstMembers(h), g = ((h && h.groups) || []).length, holes = hstHoleCount(h);
+  var armed = (HST_DEL === idx);
+  var loadArm = (HST_LOADW === idx);
+  var overlap = kind === "draw" ? hstScoreOverlap(h) : 0;
+  var extra = g > 3 ? '<button type="button" class="hst-more" onclick="hstMore(this)">＋' + (g - 3) + '조 더보기</button>' : "";
+  return '<article class="hst-item ' + kind + '" data-idx="' + idx + '">' +
+    '<div class="hst-tl"><span class="hst-seal">' + ("0" + hstRoundNo(idx)).slice(-2) + '</span></div>' +
+    '<div class="hst-card">' +
+      '<div class="hst-hd">' +
+        '<span class="hst-date">' + hstEsc(d.full) + '</span>' +
+        '<span class="hst-kind ' + kind + '">' + (kind === "score" ? "🏆 성적 완료" : "🗂️ 조편성") + '</span>' +
+      '</div>' +
+      '<h3 class="hst-ev">' + hstEsc(hstTitle(h)) + '</h3>' +
+      '<div class="hst-meta">' +
+        '<span>👥 <b>' + n + '</b>명</span>' +
+        '<span>🗂️ <b>' + g + '</b>조</span>' +
+        (holes ? '<span>⛳ <b>' + holes + '</b>홀</span>' : '') +
+        (h && h.place ? '<span>🏞️ ' + hstEsc(h.place) + '</span>' : '') +
+      '</div>' +
+      (kind === "score" ? hstPodiumHtml(h)
+        : (overlap ? '<p class="hst-noscore">🏆 4 성적에 오늘 타수 <b>' + overlap + '명</b>이 들어 있습니다 — 아래 <b>[지금 성적 붙이기]</b>를 누르면 이 기록에 우승·최저타가 함께 남습니다.</p>'
+          : '<p class="hst-noscore">🏌️ 타수 미입력 — 4 성적에서 타수를 넣고 <b>[＋ 이번 라운드 저장]</b>을 누르면 우승·최저타까지 남습니다.</p>')) +
+      hstGroupsHtml(h) + extra +
+      '<div class="hst-btns">' +
+        (overlap ? '<button type="button" class="hst-b" onclick="hstAttachScore(' + idx + ')">🏆 지금 성적 붙이기 (' + overlap + '명)</button>' : '') +
+        '<button type="button" class="hst-b go' + (loadArm ? ' armed' : '') + '" onclick="hstLoad(' + idx + ')">' +
+          (loadArm ? '한 번 더 — 지금 입력한 타수를 덮어씁니다' : '🔄 이 ' + (kind === "score" ? '성적' : '조편성') + ' 다시 불러오기') +
+        '</button>' +
+        '<div class="hst-brow">' +
+          '<button type="button" class="hst-b" onclick="hstCopy(' + idx + ')">💬 카톡 요약</button>' +
+          '<button type="button" class="hst-b danger' + (armed ? ' armed' : '') + '" onclick="hstDelete(' + idx + ')">' + (armed ? '정말 삭제?' : '🗑 삭제') + '</button>' +
+        '</div>' +
+      '</div>' +
+    '</div>' +
+  '</article>';
+}
+
+/* ---------- 그리기 ---------- */
+function hstBackupInfo() {
+  try {
+    var raw = localStorage.getItem(HST_BK);
+    if (!raw) return null;
+    var d = JSON.parse(raw);
+    if (!d || !d.at) return null;
+    return d;
+  } catch (e) { return null; }
+}
+function hstPaintBackup() {
+  var el = hstEl("hstBkLine");
+  if (!el) return;
+  var bk = hstBackupInfo();
+  if (!bk) {
+    el.className = "hst-bkline warn";
+    el.innerHTML = "⚠️ <b>아직 백업한 적이 없습니다.</b> 폰을 잃어버리거나 브라우저를 지우면 기록도 함께 사라집니다 — <b>[📦 전체 백업]</b>을 한 번 눌러 두세요.";
+    return;
+  }
+  var d = new Date(bk.at);
+  var when = (d.getMonth() + 1) + "." + d.getDate() + " " + ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2);
+  el.className = "hst-bkline";
+  el.innerHTML = "✅ 마지막 " + (bk.mode === "restore" ? "복원" : "백업") + " <b>" + when + "</b> · <b>" + (bk.count || 0) + "건</b> — 파일은 폰의 <b>다운로드</b> 폴더에 있습니다.";
+}
+function hstPaintSaveBtn() {
+  var btn = hstEl("hstSaveBtn"), note = hstEl("hstSaveNote");
+  if (!note) return;
+  var hasDraw = !!(state.currentDraw && Array.isArray(state.currentDraw.groups) && state.currentDraw.groups.length);
+  if (!hasDraw) {
+    note.textContent = "지금 조편성이 없습니다 — 3 조편성에서 [🎲 조 편성하기]를 먼저 눌러 주세요.";
+    if (btn) btn.classList.add("is-off");
+    return;
+  }
+  if (btn) btn.classList.remove("is-off");
+  var g = state.currentDraw.groups.length;
+  var scored = (state.scores || []).filter(function (s) { return hstTotal(s) != null; }).length;
+  note.textContent = "지금 조편성 " + g + "조" + (scored ? " · 타수 " + scored + "명" : " · 타수 미입력") + " — 한 기록으로 남깁니다.";
+}
+function hstEmptyHtml() {
+  var all = hstEntries();
+  if (all.length && HST_FILTER !== "all") {
+    return '<div class="hst-empty"><div class="e-ic">🗂️</div><b>' +
+      (HST_FILTER === "score" ? "성적까지 남은 라운드가 아직 없습니다" : "조편성만 저장된 기록이 아직 없습니다") +
+      '</b><p>[전체]를 누르면 <b>' + all.length + '건</b>이 모두 보입니다.</p></div>';
+  }
+  return '<div class="hst-empty"><div class="e-ic">📜</div><b>아직 아카이브가 비어 있습니다</b>' +
+    '<p>3 조편성에서 <b>[💾 이 조 확정]</b>을 누르거나, 위 <b>[＋ 이번 라운드 저장]</b>으로 오늘 라운드를 남겨 보세요. 타수까지 넣고 저장하면 우승·최저타도 함께 기록됩니다.</p></div>';
+}
+function hstRender() {
+  var all = hstEntries();
+  var counts = { all: all.length, draw: 0, score: 0 };
+  all.forEach(function (h) { counts[hstKind(h)]++; });
+
+  var cAll = hstEl("hstCntAll"), cDraw = hstEl("hstCntDraw"), cScore = hstEl("hstCntScore");
+  if (cAll) cAll.textContent = counts.all;
+  if (cDraw) cDraw.textContent = counts.draw;
+  if (cScore) cScore.textContent = counts.score;
+  document.querySelectorAll("#tab-history .hst-key").forEach(function (b) {
+    var k = b.getAttribute("data-kind");
+    b.classList.toggle("on", k === (HST_FILTER === "score" || HST_FILTER === "draw" ? HST_FILTER : "all"));
+  });
+
+  var persons = all.reduce(function (s, h) { return s + hstMembers(h); }, 0);
+  var recent = all.length ? hstDate(all[0]) : null;
+  var bk = hstBackupInfo();
+  var st = hstEl("hstStats");
+  if (st) {
+    var cells = [
+      { v: all.length ? all.length + "건" : "—", l: "누적 라운드", cls: "hot" },
+      { v: persons ? persons + "명" : "—", l: "참여 연인원" },
+      { v: recent ? recent.short : "—", l: "최근 라운드", cls: recent ? "good" : "" },
+      { v: bk ? (bk.mode === "restore" ? "복원됨" : "백업됨") : "미백업", l: "데이터 백업", cls: bk ? "" : "warn" }
+    ];
+    st.innerHTML = cells.map(function (c) {
+      return '<div class="hst-stat' + (c.cls ? " " + c.cls : "") + '"><b>' + c.v + '</b><span>' + c.l + '</span></div>';
+    }).join("");
+  }
+  hstPaintBackup();
+  hstPaintSaveBtn();
+  hstPaintClearBtn();
+
+  var box = hstEl("historyList");
+  if (!box) return;
+  var list = all.map(function (h, i) { return { h: h, i: i }; })
+    .filter(function (o) { return HST_FILTER === "all" || hstKind(o.h) === HST_FILTER; });
+  var note = hstEl("hstDeckNote");
+  if (note) {
+    note.textContent = all.length
+      ? "최근 라운드가 맨 위입니다 · 보기 " + list.length + "건 / 전체 " + all.length + "건"
+      : "저장한 기록이 쌓이면 여기에 연대기로 펼쳐집니다.";
+  }
+  box.innerHTML = list.length ? list.map(function (o) { return hstCardHtml(o.h, o.i); }).join("") : hstEmptyHtml();
+}
+function hstPaintClearBtn() {
+  var btn = hstEl("hstClearBtn");
+  if (!btn) return;
+  btn.classList.toggle("armed", !!HST_CLEARW);
+  btn.classList.toggle("is-off", !hstEntries().length);
+  btn.textContent = HST_CLEARW ? "정말 전부 지울까요?" : "기록 비우기";
+}
+
+/* ---------- 필터 · 더보기 ---------- */
+function hstFilter(kind) {
+  hstVibe(7);
+  HST_FILTER = (kind === "draw" || kind === "score") ? kind : "all";
+  hstRender();
+}
+function hstMore(btn) {
+  hstVibe(7);
+  if (!btn) return;
+  var card = btn.closest ? btn.closest(".hst-card") : null;
+  var wrap = card ? card.querySelector(".hst-groups") : null;
+  if (!wrap) return;
+  var open = wrap.getAttribute("data-open") === "1";
+  wrap.setAttribute("data-open", open ? "0" : "1");
+  btn.textContent = open ? ("＋" + wrap.querySelectorAll(".hst-gx").length + "조 더보기") : "접기";
+}
+
+/* ---------- 저장 ---------- */
+function hstSaveRound() {
+  hstVibe(9);
+  if (!state.currentDraw || !Array.isArray(state.currentDraw.groups) || !state.currentDraw.groups.length) {
+    showToast("먼저 3 조편성에서 [🎲 조 편성하기]로 조를 만들어 주세요.");
+    return;
+  }
+  var groups = hstClone(state.currentDraw.groups) || [];
+  var scores = hstCurrentScores();
+  var sigS = function (arr) {
+    return JSON.stringify((arr || []).map(function (s) { return [s.name, s.a, s.b, s.c, s.d, s.totalDirect]; }));
+  };
+  var all = hstEntries();
+  var last = all[0];
+
+  if (last && JSON.stringify(last.groups || []) === JSON.stringify(groups)) {
+    if (sigS(last.scores) === sigS(scores)) {
+      showToast("이미 아카이브 맨 위에 같은 라운드가 있습니다.");
+      return;
+    }
+    if (!hstHasScore(last) && scores.length) {
+      last.scores = scores;
+      last.scoreMode = state.scoreMode === "total" ? "total" : "course";
+      if (!last.title) last.title = (state.eventTitle || "").trim();
+      saveState(); hstRender();
+      try { updateHeaderStatus(); } catch (e) {}
+      showToast("🏆 맨 위 기록에 지금 성적을 붙였습니다 — 우승·최저타까지 남았습니다.");
+      return;
+    }
+  }
+
+  var total = groups.reduce(function (s, g) { return s + ((g && Array.isArray(g.members)) ? g.members.filter(Boolean).length : 0); }, 0);
+  var title = (state.eventTitle || "").trim() || "파크골프 라운드";
+  var place = "";
+  try {
+    if (String(state.bgKey || "").indexOf("course:") === 0) {
+      var c = getCurrentCourse();
+      place = (c && c.name) ? c.name : "";
+    }
+  } catch (e) {}
+  var now = new Date();
+  var entry = {
+    id: Date.now(),
+    iso: state.eventDate || getTodayIso(),
+    date: formatKoreanDate(state.eventDate) + " (" + now.toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" }) + ")",
+    title: title,
+    summary: "[" + title + "] 총 " + total + "명 · " + groups.length + "개 조",
+    place: place,
+    holes: (state.holes || []).length,
+    scoreMode: state.scoreMode === "total" ? "total" : "course",
+    groups: groups,
+    scores: scores
+  };
+  state.history.unshift(entry);
+  if (state.history.length > 20) state.history.pop();
+  saveState(); hstRender();
+  try { updateHeaderStatus(); } catch (e) {}
+  showToast(scores.length
+    ? "🏆 이번 라운드를 성적과 함께 저장했습니다 — 타임라인 맨 위."
+    : "🗂️ 이번 라운드를 저장했습니다 — 타임라인 맨 위.");
+}
+function hstAttachScore(idx) {
+  var h = hstEntries()[idx];
+  if (!h) return;
+  hstVibe(9);
+  var sc = hstCurrentScores();
+  if (!sc.length) { showToast("4 성적에 입력된 타수가 없습니다."); return; }
+  h.scores = sc;
+  h.scoreMode = state.scoreMode === "total" ? "total" : "course";
+  if (!h.title) h.title = (state.eventTitle || "").trim();
+  saveState(); hstRender();
+  showToast("🏆 이 기록에 지금 성적을 붙였습니다 — 우승·최저타가 함께 남습니다.");
+}
+
+/* ---------- 다시 불러오기 · 삭제 ---------- */
+function hstLoad(idx) {
+  var h = hstEntries()[idx];
+  if (!h) return;
+  hstVibe(7);
+  var kind = hstKind(h);
+  var dirty = (state.scores || []).some(function (s) { return hstTotal(s) != null; });
+  if (dirty && HST_LOADW !== idx) {
+    HST_LOADW = idx;
+    hstRender();
+    showToast("지금 4 성적에 입력된 타수를 덮어씁니다. 한 번 더 누르면 불러옵니다.");
+    clearTimeout(HST_LOAD_T);
+    HST_LOAD_T = setTimeout(function () { HST_LOADW = null; hstRender(); }, 4200);
+    return;
+  }
+  HST_LOADW = null; clearTimeout(HST_LOAD_T);
+  state.currentDraw = { createdAt: (h.date || ""), groups: hstClone(h.groups) || [] };
+  if (kind === "score" && Array.isArray(h.scores) && h.scores.length) {
+    state.scores = hstClone(h.scores) || [];
+    state.scoreMode = (h.scoreMode === "total") ? "total" : "course";
+    saveState();
+    try { renderDraw(); } catch (e) {}
+    try { renderScoreInputs(); } catch (e) {}
+    try { switchTab("score"); } catch (e) {}
+    showToast("🔄 " + hstDate(h).full + " 라운드의 조편성과 성적을 불러왔습니다.");
+  } else {
+    saveState();
+    try { renderDraw(); } catch (e) {}
+    try { switchTab("draw"); } catch (e) {}
+    showToast("🔄 " + hstDate(h).full + " 조편성을 불러왔습니다.");
+  }
+  hstRender();
+}
+function hstDelete(idx) {
+  var h = hstEntries()[idx];
+  if (!h) return;
+  hstVibe(7);
+  if (HST_DEL !== idx) {
+    HST_DEL = idx;
+    hstRender();
+    showToast("한 번 더 누르면 이 기록을 지웁니다. (" + hstDate(h).full + ")");
+    clearTimeout(HST_DEL_T);
+    HST_DEL_T = setTimeout(function () { HST_DEL = null; hstRender(); }, 4200);
+    return;
+  }
+  HST_DEL = null; clearTimeout(HST_DEL_T);
+  state.history.splice(idx, 1);
+  saveState(); hstRender();
+  try { updateHeaderStatus(); } catch (e) {}
+  showToast("기록 1건을 지웠습니다.");
+}
+function hstClearAll() {
+  hstVibe(7);
+  var all = hstEntries();
+  if (!all.length) { showToast("비울 기록이 없습니다."); return; }
+  if (!HST_CLEARW) {
+    HST_CLEARW = true;
+    hstPaintClearBtn();
+    showToast("한 번 더 누르면 아카이브 " + all.length + "건을 모두 지웁니다.");
+    clearTimeout(HST_CLEAR_T);
+    HST_CLEAR_T = setTimeout(function () { HST_CLEARW = false; hstPaintClearBtn(); }, 4600);
+    return;
+  }
+  HST_CLEARW = false; clearTimeout(HST_CLEAR_T);
+  state.history = [];
+  saveState(); hstPaintClearBtn(); hstRender();
+  try { updateHeaderStatus(); } catch (e) {}
+  showToast("지난 기록을 모두 비웠습니다.");
+}
+
+/* ---------- 카톡 요약 ---------- */
+function hstCopy(idx) {
+  var h = hstEntries()[idx];
+  if (!h) return;
+  hstVibe(7);
+  var d = hstDate(h);
+  var lines = ["📜 [" + d.full + " · R" + ("0" + hstRoundNo(idx)).slice(-2) + "] " + hstTitle(h)];
+  var meta = ["👥 " + hstMembers(h) + "명"];
+  if (((h && h.groups) || []).length) meta.push("🗂️ " + h.groups.length + "조");
+  if (hstHoleCount(h)) meta.push("⛳ " + hstHoleCount(h) + "홀");
+  if (h && h.place) meta.push("🏞️ " + h.place);
+  lines.push(meta.join(" · "));
+  var r = hstRanked(h);
+  if (r.length) {
+    lines.push("──────────────");
+    r.slice(0, 3).forEach(function (x, i) { lines.push(["🥇", "🥈", "🥉"][i] + " " + x.name + " " + x.total + "타"); });
+    if (r.length > 3) lines.push("… " + r.length + "명 집계 · 최저타 " + r[0].total + "타");
+  }
+  var gs = (h && h.groups) || [];
+  if (gs.length) {
+    lines.push("──────────────");
+    gs.forEach(function (g, i) {
+      lines.push((i + 1) + "조" + (hstHole(g) ? " (" + hstHole(g) + "홀)" : "") + " " + ((g.members || []).filter(Boolean).join(" · ") || "-"));
+    });
+  }
+  var greet = (state.eventGreeting || "").trim();
+  var dir = (state.eventDirector || "").trim();
+  if (greet) { lines.push("──────────────"); lines.push(dir ? greet + " (" + dir + ")" : greet); }
+  var text = lines.join("\n");
+  var done = function () { showToast("💬 기록 요약을 복사했습니다. 단톡방에 붙여 넣으세요."); };
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function () { fallbackCopyText(text); done(); });
+      return;
+    }
+  } catch (e) {}
+  fallbackCopyText(text);
+  done();
+}
+
+/* ---------- 백업 · 복원 · CSV ---------- */
+function hstBackupJson() {
+  hstVibe(9);
+  var all = hstEntries();
+  if (!all.length) { showToast("백업할 기록이 없습니다."); return; }
+  var payload = {
+    app: "parkgolf-pro",
+    kind: "history-archive",
+    version: "2.11",
+    exportedAt: new Date().toISOString(),
+    count: all.length,
+    history: all
+  };
+  var fname = "파크골프_기록아카이브_백업_" + (state.eventDate || getTodayIso()) + ".json";
+  var ok = false;
+  try { ok = triggerTextDownload(fname, JSON.stringify(payload, null, 2), "application/json"); } catch (e) { ok = false; }
+  if (!ok) { showToast("파일 저장이 막혔습니다 — 브라우저에서 다운로드를 허용해 주세요."); return; }
+  try { localStorage.setItem(HST_BK, JSON.stringify({ at: Date.now(), count: all.length, mode: "backup" })); } catch (e) {}
+  hstRender();
+  showToast("📦 기록 " + all.length + "건을 JSON 파일로 백업했습니다.");
+}
+function hstPickRestore() {
+  hstVibe(7);
+  var f = hstEl("hstRestoreFile");
+  if (!f) return;
+  try { f.value = ""; } catch (e) {}
+  f.click();
+}
+function hstClean(e) {
+  if (!e || typeof e !== "object") return null;
+  var groups = (Array.isArray(e.groups) ? e.groups : []).map(function (g) {
+    if (!g || typeof g !== "object") return null;
+    var out = hstClone(g) || {};
+    out.hole = g.hole ? String(g.hole) : "";
+    out.wave = (typeof g.wave === "number") ? g.wave : 0;
+    out.members = Array.isArray(g.members)
+      ? g.members.map(function (m) { return String(m == null ? "" : m); }).filter(function (m) { return m !== ""; })
+      : [];
+    return out;
+  }).filter(Boolean);
+  if (!groups.length) return null;
+  var scores = (Array.isArray(e.scores) ? e.scores : []).filter(function (s) {
+    return s && typeof s === "object" && s.name;
+  }).map(function (s) {
+    return {
+      name: String(s.name),
+      groupLabel: s.groupLabel ? String(s.groupLabel) : "",
+      a: s.a == null ? "" : String(s.a), b: s.b == null ? "" : String(s.b),
+      c: s.c == null ? "" : String(s.c), d: s.d == null ? "" : String(s.d),
+      totalDirect: s.totalDirect == null ? "" : String(s.totalDirect)
+    };
+  });
+  return {
+    id: (typeof e.id === "number") ? e.id : (Date.now() + Math.floor(Math.random() * 9999)),
+    iso: (typeof e.iso === "string") ? e.iso : "",
+    date: (typeof e.date === "string") ? e.date : "",
+    title: (typeof e.title === "string") ? e.title : "",
+    summary: (typeof e.summary === "string") ? e.summary : "",
+    place: (typeof e.place === "string") ? e.place : "",
+    holes: (typeof e.holes === "number") ? e.holes : 0,
+    scoreMode: (e.scoreMode === "total") ? "total" : "course",
+    groups: groups,
+    scores: scores
+  };
+}
+function hstOnRestoreFile(ev) {
+  var input = (ev && ev.target) ? ev.target : hstEl("hstRestoreFile");
+  var file = (input && input.files) ? input.files[0] : null;
+  if (!file) return;
+  var reader = new FileReader();
+  reader.onload = function () {
+    var data = null;
+    try { data = JSON.parse(String(reader.result || "")); } catch (e) { data = null; }
+    var list = null;
+    if (Array.isArray(data)) list = data;
+    else if (data && Array.isArray(data.history)) list = data.history;
+    if (!list) { showToast("이 파일에서는 기록을 찾지 못했습니다 — 이 앱의 [📦 전체 백업] JSON인지 확인해 주세요."); return; }
+    var clean = list.map(hstClean).filter(Boolean);
+    if (!clean.length) { showToast("백업 파일에 쓸 수 있는 기록이 없습니다."); return; }
+    HST_RDATA = { name: file.name || "백업 파일", entries: clean };
+    HST_RPEND = null;
+    hstPaintRestore();
+    var box = hstEl("hstRestoreBox");
+    if (box) { try { box.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) {} }
+    showToast("기록 " + clean.length + "건을 찾았습니다 — 합칠지 바꿀지 골라 주세요.");
+  };
+  reader.onerror = function () { showToast("파일을 읽지 못했습니다."); };
+  try { reader.readAsText(file); } catch (e) { showToast("파일을 읽지 못했습니다."); }
+}
+function hstPaintRestore() {
+  var box = hstEl("hstRestoreBox");
+  if (!box) return;
+  if (!HST_RDATA) { box.style.display = "none"; box.innerHTML = ""; return; }
+  var cur = hstEntries();
+  var ids = {};
+  cur.forEach(function (x) { ids[x.id] = 1; });
+  var add = HST_RDATA.entries.filter(function (e) { return !ids[e.id]; }).length;
+  box.style.display = "block";
+  box.innerHTML = '<div class="hst-rbox-hd">📥 <b>' + hstEsc(HST_RDATA.name) + '</b></div>' +
+    '<p>백업에서 <b>' + HST_RDATA.entries.length + '건</b>을 찾았습니다 · 지금 아카이브 <b>' + cur.length + '건</b></p>' +
+    '<div class="hst-rbtns">' +
+      '<button type="button" class="hst-rbtn merge' + (HST_RPEND === "merge" ? ' on' : '') + '" onclick="hstRestore(\'merge\')">' +
+        (HST_RPEND === "merge" ? '한 번 더 — 합치기' : '＋ 합치기 (' + add + '건)') + '</button>' +
+      '<button type="button" class="hst-rbtn replace' + (HST_RPEND === "replace" ? ' on' : '') + '" onclick="hstRestore(\'replace\')">' +
+        (HST_RPEND === "replace" ? '한 번 더 — 전부 바꾸기' : '↺ 전부 바꾸기') + '</button>' +
+      '<button type="button" class="hst-rbtn mini" onclick="hstRestoreCancel()">닫기</button>' +
+    '</div>' +
+    '<p class="warn">합치기는 같은 기록(id)을 빼고 더합니다. 전부 바꾸기는 지금 기록을 지우고 백업 파일의 기록으로 되돌립니다.</p>';
+}
+function hstRestoreCancel() {
+  HST_RDATA = null; HST_RPEND = null; clearTimeout(HST_RT);
+  hstPaintRestore();
+}
+function hstRestore(mode) {
+  if (!HST_RDATA) return;
+  hstVibe(7);
+  if (HST_RPEND !== mode) {
+    HST_RPEND = mode;
+    hstPaintRestore();
+    showToast(mode === "merge" ? "한 번 더 누르면 백업 기록을 더합니다." : "한 번 더 누르면 지금 기록을 지우고 백업으로 되돌립니다.");
+    clearTimeout(HST_RT);
+    HST_RT = setTimeout(function () { HST_RPEND = null; hstPaintRestore(); }, 4600);
+    return;
+  }
+  HST_RPEND = null; clearTimeout(HST_RT);
+  var incoming = HST_RDATA.entries.slice();
+  if (mode === "merge") {
+    var ids = {};
+    hstEntries().forEach(function (x) { ids[x.id] = 1; });
+    var added = incoming.filter(function (e) { return !ids[e.id]; });
+    state.history = added.concat(hstEntries()).sort(function (a, b) { return (b.id || 0) - (a.id || 0); });
+    if (state.history.length > 20) state.history = state.history.slice(0, 20);
+    showToast("📥 기록 " + added.length + "건을 더했습니다 — 모두 " + state.history.length + "건.");
+  } else {
+    state.history = incoming.slice(0, 20);
+    showToast("📥 백업으로 되돌렸습니다 — " + state.history.length + "건.");
+  }
+  saveState();
+  try { localStorage.setItem(HST_BK, JSON.stringify({ at: Date.now(), count: state.history.length, mode: "restore" })); } catch (e) {}
+  HST_RDATA = null;
+  hstPaintRestore(); hstRender();
+  try { updateHeaderStatus(); } catch (e) {}
+}
+function hstExportCsv() {
+  hstVibe(9);
+  var all = hstEntries();
+  if (!all.length) { showToast("내보낼 기록이 없습니다."); return; }
+  var rows = [["라운드", "날짜", "종류", "제목", "구장", "홀", "조", "출발홀", "이름", "A", "B", "C", "D", "합계", "순위"]];
+  var chrono = all.map(function (h, i) { return { h: h, i: i }; }).reverse();
+  chrono.forEach(function (o, n) {
+    var h = o.h, d = hstDate(h);
+    var kind = hstKind(h) === "score" ? "성적 완료" : "조편성";
+    var r = hstRanked(h), rankMap = {}, totalMap = {};
+    r.forEach(function (x) { rankMap[x.name] = x.rank; totalMap[x.name] = x.total; });
+    var gs = (h && h.groups) || [];
+    var base = [n + 1, d.full, kind, hstTitle(h), (h && h.place) || "", hstHoleCount(h) || ""];
+    if (!gs.length) { rows.push(base.concat(["", "", "", "", "", "", "", "", ""])); return; }
+    gs.forEach(function (g, gi) {
+      var members = (g && g.members ? g.members.filter(Boolean) : []);
+      if (!members.length) members = [""];
+      members.forEach(function (nm) {
+        var s = ((h && h.scores) || []).filter(function (x) { return x.name === nm; })[0] || {};
+        rows.push(base.concat([(gi + 1) + "조", hstHole(g), nm,
+          s.a == null ? "" : s.a, s.b == null ? "" : s.b, s.c == null ? "" : s.c, s.d == null ? "" : s.d,
+          totalMap[nm] != null ? totalMap[nm] : "",
+          rankMap[nm] ? rankMap[nm] + "위" : ""]));
+      });
+    });
+  });
+  var csv = "\uFEFF" + rows.map(function (r) {
+    return r.map(function (v) { return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"'; }).join(",");
+  }).join("\r\n");
+  var ok = false;
+  try { ok = triggerTextDownload("파크골프_기록아카이브_" + getTodayIso() + ".csv", csv, "text/csv"); } catch (e) { ok = false; }
+  showToast(ok ? "📊 기록 " + all.length + "건을 CSV로 내보냈습니다." : "CSV 저장이 막혔습니다 — 브라우저 다운로드 설정을 확인해 주세요.");
+}
+
+/* ---------- 예전 renderHistory 를 이 타임라인으로 바꿔 끼운다 ---------- */
+renderHistory = function () { try { hstRender(); } catch (e) {} };
+try { hstRender(); } catch (e) {}
 </script>
 </body>
 </html>
