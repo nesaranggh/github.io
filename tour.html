@@ -8,6 +8,15 @@
 <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-booking-180.png?v=191">
 <link rel="manifest" href="manifest-tour.json?v=191">
 <title>전국 파크골프 투어 · 기차·버스타고 · 내차타고 · 배낭매고 (전자책 초안)</title>
+<!-- v1.95 : 🎨 색감·농도 리듬 — 623곳을 한 줄씩 죽 읽어도 눈이 덜 지치도록 목록과 구장 상세를 손봤습니다.
+     ① 목록 카드: 점선 구분선 대신 14px 라운딩·카드 사이 여백·은은한 테두리/그림자, 왼쪽에 책등 같은 5px 색 띠.
+     ② 자연 팔레트 6종(연한 세이지 → 숲빛 → 크림 베이지 → 웜 샌드/황토 → 물빛 블루 → 올리브/이끼)을
+        구장 순번대로 순환시켜 '연하게 ↔ 조금 진하게' 리듬을 만듭니다(누를 때마다 색이 바뀌지 않게 순번 고정).
+     ③ 도장(.seal)·띠·별표 강조색도 그 카드 팔레트에서 가져오고, 글자색은 --ink/--t-deep 로 대비를 지킵니다.
+     ④ 구장 상세: 구장마다 팔레트가 배경 틴트·상단 바·제목·구분선·도장 배지·주변 맛집/명소 카드의
+        교차 톤(연하게/조금 진하게)에 이어져, [◀ 이전 구장][▶ 다음 구장]으로 넘길 때 색이 함께 흐릅니다.
+     ⑤ v1.91 뒤로가기 가드 · v1.93 상세 시트/별표/더보기 · v1.94 카카오맵 링크 로직은 그대로 둡니다.
+     v1.95 / sw v196 -->
 <!-- v1.94 : 🍽🏞 명품 4곳(영등포 양평누리·포천 한여울·화천 산천어·경산 하양 물빛)의 주변 맛집·명소를
      구장당 맛집 14~15곳·명소 10~13곳으로 넓혔습니다(카카오맵 장소 정보 2026-12-11 확인, 거리·차량 시간은 도로 경로로 계산).
      📍 지도에서 보기·🗺️ 길찾기는 구장명에서 괄호··~ 를 걷어낸 이름과 좌표로 카카오맵 장소/길찾기 링크를 열고,
@@ -46,8 +55,46 @@
     --green:#0f3d2a; --green2:#1c5c3d; --green3:#2b7a52; --gold:#b8860b; --gold2:#e3bd63;
     --seal:#9c2b1e;
     --shadow:0 1px 2px rgba(60,45,20,.08), 0 8px 22px rgba(60,45,20,.07);
+    /* v1.95 : 색감·농도 리듬 팔레트 — [data-tone="1~6"] 이 아래 값을 덮어씁니다. */
+    --t-surf:#f7f0de; --t-surf2:#fffdf6; --t-line:#e2d6bb;
+    --t-accent:#8f7434; --t-accent2:#c4a765; --t-deep:#33512f; --t-bar:#cdb887;
+    --t-wash:rgba(143,116,52,.05); --t-wash2:rgba(143,116,52,.095); --t-cap:rgba(34,48,31,.62);
     --serif:"Nanum Myeongjo","Noto Serif KR","Noto Serif CJK KR","Batang",Georgia,serif;
     --sans:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+  }
+  /* ── v1.95 : 색감·농도 리듬 팔레트 6종 ──
+     한지(#faf5e8) 위에 놀면 자연스러운 저채도 색만 골랐습니다.
+     순서가 곧 "연하게 → 조금 진하게 → 연하게 → 따뜻하게 → 연하게(물빛) → 차분하게"로 물결을 만들고,
+     카드·상세 화면 모두 같은 순번 함수(1~6 순환)를 써서 목록과 상세의 색이 같은 구장에서 이어집니다. */
+  [data-tone="1"]{  /* 연한 세이지 그린 */
+    --t-surf:#f1f4e7; --t-surf2:#fcfdf6; --t-line:#d6e0c7;
+    --t-accent:#4a6b45; --t-accent2:#89a77b; --t-deep:#33512f; --t-bar:#a9c093;
+    --t-wash:rgba(74,107,69,.055); --t-wash2:rgba(74,107,69,.10); --t-cap:rgba(51,81,47,.62);
+  }
+  [data-tone="2"]{  /* 차분한 숲빛 그린 */
+    --t-surf:#e7f0e4; --t-surf2:#f6faf3; --t-line:#bdd4ba;
+    --t-accent:#2f6344; --t-accent2:#6d9a7c; --t-deep:#1f4a33; --t-bar:#4d8a66;
+    --t-wash:rgba(47,99,68,.06); --t-wash2:rgba(47,99,68,.115); --t-cap:rgba(31,74,51,.64);
+  }
+  [data-tone="3"]{  /* 포근한 크림 베이지 */
+    --t-surf:#faf2dc; --t-surf2:#fffdf3; --t-line:#e8d8ae;
+    --t-accent:#8f7434; --t-accent2:#c6a968; --t-deep:#6b5316; --t-bar:#dcc48a;
+    --t-wash:rgba(143,116,52,.055); --t-wash2:rgba(143,116,52,.10); --t-cap:rgba(107,83,22,.62);
+  }
+  [data-tone="4"]{  /* 은은한 웜 샌드 · 황토 */
+    --t-surf:#f8ecdc; --t-surf2:#fffcf5; --t-line:#ebd3b4;
+    --t-accent:#a1653c; --t-accent2:#cf9c73; --t-deep:#7a4526; --t-bar:#dda87d;
+    --t-wash:rgba(161,101,60,.055); --t-wash2:rgba(161,101,60,.10); --t-cap:rgba(122,69,38,.62);
+  }
+  [data-tone="5"]{  /* 잔잔한 물빛 블루 */
+    --t-surf:#eaf2f4; --t-surf2:#f8fcfd; --t-line:#c2d8de;
+    --t-accent:#3d6f80; --t-accent2:#7aa6b4; --t-deep:#28525f; --t-bar:#93bdc9;
+    --t-wash:rgba(61,111,128,.055); --t-wash2:rgba(61,111,128,.10); --t-cap:rgba(40,82,95,.62);
+  }
+  [data-tone="6"]{  /* 부드러운 올리브 · 이끼 */
+    --t-surf:#eef0df; --t-surf2:#fafbf1; --t-line:#d3d8bb;
+    --t-accent:#6a7137; --t-accent2:#a3aa6a; --t-deep:#454b1f; --t-bar:#b6bd82;
+    --t-wash:rgba(106,113,55,.055); --t-wash2:rgba(106,113,55,.10); --t-cap:rgba(69,75,31,.62);
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0}
@@ -102,7 +149,7 @@
   /* ── 검색·필터 ── */
   .toolbar{
     position:sticky; top:0; z-index:30; padding:10px 14px 9px;
-    background:rgba(250,245,232,.97); border-bottom:1px solid var(--line);
+    background:var(--paper); border-bottom:1px solid var(--line);
     box-shadow:0 6px 14px rgba(74,60,32,.06);
   }
   .srow{display:flex; gap:7px; align-items:center}
@@ -133,24 +180,42 @@
 
   /* ── 목록 ── */
   main{padding:0 0 40px}
-  .cards{background:var(--paper)}
+  /* v1.95 : 카드 사이로 한지 결이 비치도록 목록 바탕은 투명하게 둡니다. */
+  .cards{background:transparent; display:flex; flex-direction:column; gap:9px; padding:12px 12px 8px}
   .card{
-    display:grid; grid-template-columns:44px 1fr 40px; gap:10px; align-items:center;
-    width:100%; text-align:left; border:0; border-bottom:1px dashed var(--line);
-    background:transparent; padding:12px 14px; color:inherit; cursor:pointer;
+    position:relative; overflow:hidden;
+    display:grid; grid-template-columns:44px 1fr 40px; gap:11px; align-items:center;
+    width:100%; text-align:left; cursor:pointer; color:inherit;
+    border:1px solid var(--t-line); border-radius:14px;
+    background:linear-gradient(180deg, var(--t-surf2) 0%, var(--t-surf) 100%);
+    padding:11px 13px 11px 17px;
+    box-shadow:0 1px 1px rgba(90,72,38,.045), 0 4px 12px rgba(90,72,38,.055);
+    transition:box-shadow .16s ease, transform .16s ease;
   }
-  .card:active{background:var(--paper2)}
+  .card::before{                       /* 책등처럼 왼쪽에 서는 색 띠 */
+    content:""; position:absolute; left:0; top:0; bottom:0; width:5px;
+    background:linear-gradient(180deg, var(--t-bar), var(--t-accent2));
+  }
+  .card.feat{border-color:#dcc07a; box-shadow:0 1px 1px rgba(184,134,11,.12), 0 5px 15px rgba(184,134,11,.13)}
+  .card.feat::after{                   /* 명품 11선 — 오른쪽 위 은은한 금빛 결 */
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:radial-gradient(110% 78% at 100% 0%, rgba(227,189,99,.20), rgba(227,189,99,0) 62%);
+  }
+  .card:active{transform:translateY(1px); box-shadow:0 1px 2px rgba(90,72,38,.10)}
   .seal{
     width:44px; height:44px; border-radius:50%; display:flex; flex-direction:column;
     align-items:center; justify-content:center; gap:0;
-    border:1.5px solid var(--gold); color:var(--green);
-    background:radial-gradient(circle at 30% 25%, #fffdf4, #f6eed6);
+    border:1.5px solid var(--t-accent2); color:var(--t-deep);
+    background:radial-gradient(circle at 30% 25%, #fffdf4, var(--t-surf2) 68%, var(--t-surf));
     font-size:11px; font-weight:900; letter-spacing:-.4px; line-height:1.05;
+    box-shadow:inset 0 0 0 2px rgba(255,255,255,.55);
   }
-  .seal small{font-size:8.5px; color:var(--gold); font-weight:900; letter-spacing:0}
+  .card.feat .seal{border-color:var(--gold2); box-shadow:inset 0 0 0 2px rgba(255,255,255,.6), 0 0 0 1px rgba(227,189,99,.34)}
+  .seal small{font-size:8.5px; color:var(--t-accent); font-weight:900; letter-spacing:0}
   .cname{display:block;font-size:14.5px; font-weight:800; letter-spacing:-.35px; line-height:1.35; color:var(--ink)}
-  .csub{display:block;margin-top:2px; font-size:11.5px; color:var(--muted); font-weight:600; letter-spacing:-.2px}
-  .csub em{font-style:normal; color:var(--green2); font-weight:800}
+  .csub{display:block;margin-top:2px; font-size:11.5px; color:#6e6450; font-weight:600; letter-spacing:-.2px; word-break:keep-all}
+  .csub .csline{white-space:nowrap}
+  .csub em{font-style:normal; color:var(--t-deep); font-weight:800}
   .star{justify-self:end; text-align:center; font-size:15px; line-height:1}
   .star span{display:block; font-size:9px; color:var(--gold); font-weight:900; margin-top:3px}
   .heart{
@@ -173,23 +238,37 @@
   /* ── 전자책 페이지 뷰 ── */
   .pageview{
     position:fixed; inset:0; z-index:60; overflow-y:auto; -webkit-overflow-scrolling:touch;
-    background:var(--paper);
-    background-image:repeating-linear-gradient(0deg,rgba(178,158,116,.05) 0 1px,transparent 1px 27px);
+    background-color:var(--paper);
+    /* v1.95 : 구장마다 팔레트 틴트가 위에서 은은하게 내려앉고 아래로는 한지로 잠깁니다. */
+    background-image:
+      radial-gradient(150% 66% at 50% -20%, var(--t-surf) 0%, rgba(250,245,232,0) 74%),
+      linear-gradient(180deg, var(--t-surf2) 0%, rgba(250,245,232,0) 30%),
+      repeating-linear-gradient(0deg,rgba(178,158,116,.05) 0 1px,transparent 1px 27px);
   }
   .pbar{
     position:sticky; top:0; z-index:5; display:flex; align-items:center; gap:6px;
-    padding:9px 10px; background:rgba(250,245,232,.97); border-bottom:1px solid var(--line2);
-    backdrop-filter:blur(6px);
+    padding:9px 10px; background:linear-gradient(180deg, var(--t-surf2), var(--t-surf));
+    border-bottom:1px solid var(--t-line); backdrop-filter:blur(6px);
   }
-  .pbar .idx{flex:1; text-align:center; font-size:11.5px; font-weight:800; color:var(--muted); letter-spacing:.2px}
+  .pbar .idx{flex:1; text-align:center; font-size:11.5px; font-weight:800; color:var(--t-accent); letter-spacing:.2px}
   .pbtn{
-    border:1px solid var(--line2); background:var(--card); color:var(--green);
+    border:1px solid var(--t-line); background:var(--t-surf2); color:var(--t-deep);
     border-radius:9px; padding:8px 10px; font-size:12.5px; font-weight:800; white-space:nowrap;
   }
   .pbtn:disabled{opacity:.38}
-  .pbtn.primary{background:var(--green); color:#f8eed2; border-color:var(--green)}
+  .pbtn.primary{background:var(--t-deep); color:#f8eed2; border-color:var(--t-deep)}
   .page{max-width:760px; margin:0 auto; padding:16px 18px 26px}
   .phead{display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:8px}
+  /* v1.95 : 목록 도장과 같은 자리의 도장 배지 — 어느 구장에서 색이 이어졌는지 바로 보입니다. */
+  .pseal{
+    margin-left:auto; flex:0 0 auto; width:44px; height:44px; border-radius:50%;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    border:1.5px solid var(--t-accent2); color:var(--t-deep);
+    background:radial-gradient(circle at 30% 25%, #fffdf4, var(--t-surf2) 68%, var(--t-surf));
+    font-size:11px; font-weight:900; letter-spacing:-.4px; line-height:1.05;
+    box-shadow:inset 0 0 0 2px rgba(255,255,255,.55);
+  }
+  .pseal small{font-size:8.5px; color:var(--t-accent); font-weight:900; letter-spacing:0}
   .tag{
     font-size:10.5px; font-weight:900; letter-spacing:-.1px; padding:4px 8px; border-radius:5px;
     border:1px solid var(--line2); background:#fffdf4; color:#5b5342;
@@ -198,28 +277,29 @@
   .tag.green{background:#e7f1e6; border-color:#bcd6bb; color:#215b34}
   .tag.warn{background:#fbeceb; border-color:#e3c0bc; color:#8d2b2b}
   .pname{
-    margin:0; font-family:var(--serif); font-size:25px; line-height:1.28; letter-spacing:-1.1px; color:var(--ink);
+    margin:0; font-family:var(--serif); font-size:25px; line-height:1.28; letter-spacing:-1.1px; color:var(--t-deep);
   }
   .pmeta{margin:5px 0 0; font-size:12.5px; color:var(--muted); font-weight:700; letter-spacing:-.2px}
   .art{
     margin:14px 0 4px; position:relative; border-radius:8px; overflow:hidden;
-    border:1px solid var(--line2); box-shadow:var(--shadow); background:#e9efdf;
+    border:1px solid var(--t-line); box-shadow:var(--shadow); background:#e9efdf;
   }
   .art img,.art svg{display:block; width:100%; aspect-ratio:16/9; object-fit:cover}
   .artcap{
     position:absolute; left:0; bottom:0; font-size:10.5px; font-weight:800; color:#f6ecd2;
-    background:rgba(15,61,42,.62); padding:4px 9px; border-radius:0 8px 0 0; letter-spacing:-.1px;
+    background:var(--t-cap); padding:4px 9px; border-radius:0 8px 0 0; letter-spacing:-.1px;
   }
   .lead{font-size:15px; line-height:1.85; color:#333d2c; margin:14px 0 0; letter-spacing:-.15px}
   .rule{display:flex; align-items:center; gap:8px; margin:20px 0 10px}
-  .rule i{flex:1; height:1px; background:var(--line2)}
-  .rule span{font-size:11px; font-weight:900; letter-spacing:1.6px; color:var(--gold)}
+  .rule i{flex:1; height:1px; background:linear-gradient(90deg,transparent,var(--t-accent2))}
+  .rule i:last-child{background:linear-gradient(270deg,transparent,var(--t-accent2))}
+  .rule span{font-size:11px; font-weight:900; letter-spacing:1.6px; color:var(--t-accent)}
   dl.info{margin:0; display:grid; grid-template-columns:78px 1fr; gap:9px 10px; font-size:13.5px}
   dl.info dt{font-size:11.5px; font-weight:900; color:var(--muted); letter-spacing:-.1px; padding-top:2px}
   dl.info dd{margin:0; font-weight:700; color:var(--ink2); letter-spacing:-.25px; line-height:1.55; word-break:keep-all}
   .addrline{display:flex; gap:6px; flex-wrap:wrap; margin-top:7px}
   .mini{
-    border:1px solid var(--line2); background:#fffdf6; color:var(--green2); border-radius:7px;
+    border:1px solid var(--t-line); background:var(--t-surf2); color:var(--t-deep); border-radius:7px;
     padding:5px 9px; font-size:11.5px; font-weight:900; text-decoration:none; display:inline-flex; gap:4px; align-items:center;
   }
   ul.feats{margin:2px 0 0; padding:0; list-style:none}
@@ -228,14 +308,14 @@
     border-bottom:1px dotted var(--line);
   }
   ul.feats li:last-child{border-bottom:0}
-  ul.feats li::before{content:"◆"; position:absolute; left:0; top:7px; font-size:8px; color:var(--gold)}
+  ul.feats li::before{content:"◆"; position:absolute; left:0; top:7px; font-size:8px; color:var(--t-accent)}
   .move{
-    margin-top:10px; border:1px solid var(--line); border-radius:10px; overflow:hidden;
-    background:linear-gradient(180deg,#fffdf6,#faf4e4);
+    margin-top:10px; border:1px solid var(--t-line); border-radius:10px; overflow:hidden;
+    background:linear-gradient(180deg,var(--t-surf2),var(--t-surf));
   }
   .move h4{
-    margin:0; font-size:12.5px; font-weight:900; letter-spacing:-.2px; color:var(--green);
-    padding:9px 12px; background:#f1ead7; border-bottom:1px solid var(--line); display:flex; gap:6px; align-items:center;
+    margin:0; font-size:12.5px; font-weight:900; letter-spacing:-.2px; color:var(--t-deep);
+    padding:9px 12px; background:var(--t-surf); border-bottom:1px solid var(--t-line); display:flex; gap:6px; align-items:center;
   }
   .move p{margin:0; padding:10px 12px 11px; font-size:13.5px; line-height:1.7; color:#3d4634; letter-spacing:-.2px}
   .move p.muted{color:var(--muted); font-size:12.5px}
@@ -244,59 +324,62 @@
   .act{
     display:flex; align-items:center; justify-content:center; gap:6px; padding:12px 10px;
     border-radius:10px; font-size:13px; font-weight:900; text-decoration:none;
-    border:1px solid var(--line2); background:#fffdf6; color:var(--ink2); letter-spacing:-.2px;
+    border:1px solid var(--t-line); background:var(--t-surf2); color:var(--ink2); letter-spacing:-.2px;
   }
-  .act.k{background:var(--green); color:#f8eed2; border-color:var(--green)}
+  .act.k{background:var(--t-deep); color:#f8eed2; border-color:var(--t-deep)}
   .act.g{background:#fbecd0; border-color:#e3c98f; color:#6d4d06}
   .pfoot{
     display:flex; gap:8px; margin-top:18px; padding-top:14px; border-top:1px solid var(--line2);
   }
   .pfoot .pbtn{flex:1; padding:13px 8px; font-size:13px; text-align:center}
   .pnote{margin:14px 0 0; font-size:10.5px; color:#9a8f78; line-height:1.7; text-align:center}
+  .page .pfoot{border-top-color:var(--t-line)}
   /* ── v1.92 : 최근 확인일 · 운영 상태 · 주변 맛집/명소 ── */
   .chkrow{display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:9px 0 0}
   .chk{
     display:inline-flex; align-items:center; gap:4px; font-size:10.5px; font-weight:900;
-    color:#5b5342; background:#fffdf4; border:1px solid var(--line2); border-radius:999px; padding:3px 9px;
+    color:#5b5342; background:var(--t-surf2); border:1px solid var(--t-line); border-radius:999px; padding:3px 9px;
   }
-  .chk b{color:var(--green2)}
+  .chk b{color:var(--t-deep)}
   .statusbox{
     margin:10px 0 0; border-radius:10px; padding:10px 12px; font-size:12.5px; line-height:1.65;
     font-weight:700; letter-spacing:-.2px; border:1px solid #e3c98f; background:#fdf1cf; color:#6d4d06;
   }
   .statusbox.closed{border-color:#e3c0bc; background:#fbeceb; color:#8d2b2b}
-  .statusbox.calm{border-color:var(--line2); background:#fffdf6; color:#4b4433}
+  .statusbox.calm{border-color:var(--t-line); background:var(--t-surf2); color:var(--ink2)}
   .statusbox .sbt{display:block; font-size:11.5px; font-weight:900; margin-bottom:3px}
   .statusbox .sbs{display:block; margin-top:5px; font-size:10.5px; font-weight:700; color:#9a8f78}
   .near{
-    margin-top:10px; border:1px solid var(--line); border-radius:10px; overflow:hidden;
-    background:linear-gradient(180deg,#fffdf6,#faf4e4);
+    margin-top:10px; border:1px solid var(--t-line); border-radius:10px; overflow:hidden;
+    background:linear-gradient(180deg,var(--t-surf2),var(--t-surf));
   }
   .near h4{
-    margin:0; font-size:12.5px; font-weight:900; letter-spacing:-.2px; color:var(--green);
-    padding:9px 12px; background:#f1ead7; border-bottom:1px solid var(--line);
+    margin:0; font-size:12.5px; font-weight:900; letter-spacing:-.2px; color:var(--t-deep);
+    padding:9px 12px; background:var(--t-surf); border-bottom:1px solid var(--t-line);
   }
   .near ul{margin:0; padding:0; list-style:none}
-  .near li{display:flex; gap:8px; align-items:center; padding:9px 12px; border-bottom:1px dotted var(--line)}
+  /* v1.95 : 여러 곳을 훑어볼 때 줄이 서로 달라 보이도록 은은한 교차 톤 */
+  .near li{display:flex; gap:8px; align-items:center; padding:9px 12px; border-bottom:1px dotted var(--t-line); background:var(--t-wash)}
+  .near li:nth-child(even){background:var(--t-wash2)}
   .near li:last-child{border-bottom:0}
   .near .tx{flex:1; min-width:0}
   .near .nm{display:block; font-size:13.5px; font-weight:900; color:var(--ink); letter-spacing:-.3px}
   .near .ds{display:block; margin-top:1px; font-size:11.5px; color:var(--muted); font-weight:700; line-height:1.5}
   .near .dist{display:block; margin-top:2px; font-size:10.5px; color:#9a8f78; font-weight:800}
   .near .go{
-    flex:0 0 auto; border:1px solid var(--line2); background:#fffdf6; color:var(--green2);
+    flex:0 0 auto; border:1px solid var(--t-line); background:var(--t-surf2); color:var(--t-deep);
     border-radius:8px; padding:7px 9px; font-size:10.5px; font-weight:900; text-decoration:none; white-space:nowrap;
   }
   .near .tip{
     margin:0; padding:9px 12px 10px; font-size:10.5px; color:#8f8570; font-weight:700;
-    border-top:1px solid var(--line); background:#f6efdd; line-height:1.65;
+    border-top:1px solid var(--t-line); background:var(--t-surf); line-height:1.65;
   }
-  .near .tip b{color:var(--green2)}
+  .near .tip b{color:var(--t-deep)}
   .near .empty-in{padding:11px 12px; font-size:12.5px; color:var(--muted); line-height:1.65; font-weight:700}
 
   /* ── v1.93 : 별표 선호도 · 카드 상세 열기 · 맛집/명소 상세 시트 ── */
   .near li.pl{cursor:pointer; -webkit-user-select:none; user-select:none}
-  .near li.pl:active{background:#f4ead3}
+  .near li.pl:active{background:var(--t-surf)}
   .near li.pl:focus-visible{outline:2px solid var(--green3); outline-offset:-2px}
   .near .nm{align-items:baseline; flex-wrap:wrap}
   .st{font-size:11px; font-weight:900; letter-spacing:.4px; color:#c2a25e}
@@ -304,16 +387,16 @@
   .st.s2{color:#c99a2e}
   .st.s1{color:#b3a68a}
   .near .plcap{
-    margin-left:auto; flex:0 0 auto; font-size:9.5px; font-weight:900; color:#8a7a54;
-    border:1px solid var(--line2); border-radius:999px; padding:1px 6px; background:#fffdf6; white-space:nowrap;
+    margin-left:auto; flex:0 0 auto; font-size:9.5px; font-weight:900; color:var(--t-accent);
+    border:1px solid var(--t-line); border-radius:999px; padding:1px 6px; background:var(--t-surf2); white-space:nowrap;
   }
   .near li.hid{display:none}
   .near .morebtn{
     display:block; width:calc(100% - 24px); margin:9px 12px 11px; padding:9px 8px;
-    border:1px dashed var(--line2); border-radius:9px; background:#fffdf6; color:var(--green2);
+    border:1px dashed var(--t-line); border-radius:9px; background:var(--t-surf2); color:var(--t-deep);
     font-size:11.5px; font-weight:900; letter-spacing:-.2px;
   }
-  .near .morebtn:active{background:#f2e8d2}
+  .near .morebtn:active{background:var(--t-surf)}
 
   /* 상세 시트 */
   .pmask{
@@ -417,10 +500,12 @@
 
   /* ── 넓은 화면 ── */
   @media (min-width:640px){
-    .cards{display:grid; grid-template-columns:1fr 1fr; gap:0 10px; padding:8px 10px}
-    .card{grid-template-columns:44px 1fr 40px; border-bottom:1px solid #eee2c9; border-radius:8px; margin-bottom:6px}
     .cover h1{font-size:36px}
     .page{padding:20px 26px 30px}
+  }
+  /* v1.95 : 2열 그리드 — 카드 사이 여백을 gap 으로 주어 색이 서로 섞이지 않게 */
+  @media (min-width:680px){
+    .cards{display:grid; grid-template-columns:1fr 1fr; gap:10px 11px; padding:12px 12px 8px}
   }
   /* ── iframe(비밀병기 11 투어)용 ── */
   body.embed .cover{padding:16px 16px 18px}
@@ -492,7 +577,7 @@
       명품 11선은 구장별 상세 자료로 코스·운영·가는 길을 보강했습니다.
       연락처와 주소는 원천에 있는 값만 실었고, 없는 곳은 비워 두었습니다.
       방문 전에는 꼭 구장·지자체 공지로 운영 시간과 예약 가능 여부를 확인하세요.
-      <br><b>2026-12-11 · 전자책 초안 v1.94</b>
+      <br><b>2026-12-12 · 전자책 초안 v1.95</b>
     </div>
   </main>
 
@@ -808,16 +893,20 @@
     renderCards(true);
   }
 
-  function cardHTML(c){
+  /* ── v1.95 : 색감·농도 리듬 — 순번(0부터)을 6으로 나눈 나머지로 팔레트를 고릅니다 ── */
+  function toneOf(i){ return ((i % 6) + 6) % 6 + 1; }
+
+  function cardHTML(c, i){
     var fav = !!S.favs[c.id];
     var mark = '<button class="heart' + (fav ? " on" : "") + '" data-fav="' + esc(c.id) + '" aria-label="찜하기">❤️</button>';
     var nm = (c.featured ? '<span style="color:var(--gold)">★</span> ' : "") + esc(c.name);
-    var sub = [regionOf(c), c.sigungu].filter(Boolean).join(" · ");
-    return '<div class="card" data-id="' + esc(c.id) + '">' +
+    /* v1.95 : 도장에 이미 시도가 서 있으니 시군구부터 — 카드 한 줄이 넘치지 않게 */
+    var sub = c.sigungu || regionOf(c);
+    return '<div class="card' + (c.featured ? " feat" : "") + '" data-tone="' + toneOf(i) + '" data-id="' + esc(c.id) + '">' +
       '<span class="seal">' + esc(regionOf(c).slice(0,2)) + '<small>' + (c.holes ? c.holes + "홀" : "—") + "</small></span>" +
       '<span><span class="cname">' + nm + '</span><span class="csub">' + esc(sub) +
-        ' · <em>' + esc(holesTxt(c)) + '</em> · ' + esc(catText(c)) +
-        (c.food && c.food.length ? ' · <em>🍽️ 맛집 ' + c.food.length + "</em>" : "") + "</span></span>" +
+        ' · <em>' + esc(holesTxt(c)) + '</em> · <span class="csline">' + esc(catText(c)) +
+        (c.food && c.food.length ? ' · <em>🍽️ 맛집 ' + c.food.length + "</em>" : "") + "</span></span></span>" +
       mark + "</div>";
   }
 
@@ -1080,7 +1169,9 @@
     }).join("");
 
     var html = "";
-    html += '<div class="phead">' + tags.join("") + "</div>";
+    html += '<div class="phead">' + tags.join("") +
+      '<span class="pseal" aria-hidden="true">' + esc(rshort(c).slice(0,2)) +
+      '<small>' + (c.holes ? c.holes + "홀" : "—") + "</small></span></div>";
     html += '<h2 class="pname">' + esc(c.name) + "</h2>";
     html += '<p class="pmeta">' + esc([rshort(c), c.sigungu, c.kind].filter(Boolean).join(" · ")) + "</p>";
     if (c.checkedAt){
@@ -1130,6 +1221,8 @@
     S.idx = Math.max(0, Math.min(S.list.length - 1, i));
     var c = S.list[S.idx];
     var body = $("pageBody");
+    /* v1.95 : 이 구장의 팔레트가 상단 바·배경 틴트·제목·구분선·도장·주변 목록까지 이어집니다. */
+    $("pageView").setAttribute("data-tone", toneOf(S.idx));
     body.innerHTML = pageHTML(c);
     $("pIdx").textContent = (S.idx + 1) + " / " + S.list.length;
     $("btnPrevTop").disabled = S.idx === 0;

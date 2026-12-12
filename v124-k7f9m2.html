@@ -39511,7 +39511,7 @@ function pgTourFit() {
 function pgTourOpen() {
   var f = document.getElementById("pgTourFrame");
   if (!f) return;
-  if (!f.getAttribute("src")) f.setAttribute("src", "tour.html?embed=1");
+  if (!f.getAttribute("src")) f.setAttribute("src", "tour.html?embed=1&v=195");   /* v1.95 Cache busting */
   pgTourFit();
   requestAnimationFrame(pgTourFit);
   setTimeout(pgTourFit, 150);
