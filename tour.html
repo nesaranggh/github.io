@@ -8,6 +8,26 @@
 <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-booking-180.png?v=191">
 <link rel="manifest" href="manifest-tour.json?v=191">
 <title>전국 파크골프 투어 · 기차·버스타고 · 내차타고 · 배낭매고 (전자책 초안)</title>
+<!-- v1.99 : 🎨 17개 시도 '선명한 17색' — 배지가 정말 17가지 색으로 갈립니다.
+     ① v1.97~v1.98 의 지역색이 서울(#1c5c4b)·경기(#276138)·강원(#14523a)·세종(#3c6e47)·울산(#1a6566)·충북(#2b6e68)
+        처럼 모두 어둡고 저채도인 녹색·청록에 몰려 있어, 작은 화면에서는 "짙은 초록 한 가지"로 뭉개졌습니다.
+        게다가 짝수 카드 배지가 전부 흰 바탕이라 결국 '어두운 초록 동그라미 ↔ 흰 동그라미' 2색처럼 보였습니다.
+     ② 17개 시도를 서로 확연히 갈리는 색으로 다시 세웠습니다 —
+        서울 한강 청록 #0e7c7b · 부산 해운대 오션블루 #1565c0 · 대구 사과 코랄레드 #d33f49 · 인천 서해 스카이블루 #0089a7 ·
+        광주 빛고을 앰버 #d97706 · 대전 과학 바이올렛 #5b46c6 · 울산 태화강 민트틸 #0d9488 · 세종 호수 그린 #43a047 ·
+        경기 들녘 올리브골드 #7c8c18 · 강원 설악 사파이어 #2451b8 · 충북 청자 에메랄드 #16805a · 충남 백제 테라코타 #b85a26 ·
+        전북 한옥 로즈플럼 #9b3675 · 전남 순천만 머스타드골드 #b58900 · 경북 단풍 크림슨 #a82838 · 경남 다도해 마린인디고 #1e5f74 ·
+        제주 감귤 브라이트오렌지 #e05a10.
+        지역마다 파스텔 틴트(--rp)와 진한 바탕(--rbg)을 함께 두어 짝수 배지·홀수 메달·상단 선·시도 점이 모두 같은 색 계열로 이어집니다.
+     ③ 짝수 카드 배지도 흰 바탕을 벗었습니다 — 그 지역 파스텔 틴트(--rp) 바탕 + 선명한 지역색 2.5px 테두리 + 진한 지역색(--rd) 글씨.
+        홀수 카드는 위가 밝고(--rl) 아래로 --rd→--rbg 로 잠기는 입체 메달(흰 글씨). 흰 글씨 대비는 메달 글자 자리에서 6.5:1 이상입니다.
+     ④ 구장 상세 머리 도장(.pseal)·상단 2px 선·시도 필터 점(.rdot 8px)도 같은 17색 스펙트럼을 받습니다.
+     ⑤ 📍 지도 버튼을 두 지도로 나눴습니다 — 주소 아래 [📍 네이버 지도](m.map.naver.com/search2/search.naver?query=구장명)와
+        하단 액션 [🗺️ 카카오맵 길찾기](map.kakao.com/link/to/구장명,위도,경도). 기존 📍 지도에서 보기는 안드로이드 크롬에서
+        카카오맵 link/map/ 이 구형 m.map.kakao.com/actions/detailMapView 로 넘어가며 앱 설치 배너에 가려 '먹통'이 되던 문제가 있어
+        네이버 지도로 옮겼고, 길찾기는 그대로 카카오맵이 맡습니다.
+     ⑥ v1.91 뒤로가기 가드 · v1.93 상세 시트 · v1.94 카카오맵 링크 · v1.97 17개 시도 배지 · v1.98 퀵 탭 · ?embed=1 은 그대로 둡니다.
+     v1.99 / sw v200 -->
 <!-- v1.98 : ✨ 명품·찜·이어 읽기 퀵 탭과 투어 전체 디자인 고도화 — v1.97 지역 메달 위에 얹었습니다.
      ① 퀵 탭을 시도 칩과 확실히 갈랐습니다. ⭐ 명품 11선은 따뜻한 골드 크림 바탕 + 금테 + 금빛 숫자 메달(11),
         누르면 딥골드→포레스트 그라데이션에 금빛 숫자가 확 돋보입니다. ❤️ 찜한 구장은 로즈 크림 바탕 + 코랄 테두리 +
@@ -63,6 +83,7 @@
 <!-- v1.94 : 🍽🏞 명품 4곳(영등포 양평누리·포천 한여울·화천 산천어·경산 하양 물빛)의 주변 맛집·명소를
      구장당 맛집 14~15곳·명소 10~13곳으로 넓혔습니다(카카오맵 장소 정보 2026-12-11 확인, 거리·차량 시간은 도로 경로로 계산).
      📍 지도에서 보기·🗺️ 길찾기는 구장명에서 괄호··~ 를 걷어낸 이름과 좌표로 카카오맵 장소/길찾기 링크를 열고,
+     (v1.99 부터 📍 지도에서 보기는 네이버 지도, 🗺️ 카카오맵 길찾기는 카카오맵으로 갈랐습니다.)
      맛집·명소 지도 링크는 place.map.kakao.com 장소 ID(https)로 통일했습니다. v1.94 / sw v195 -->
 <!-- v1.93 : ⭐ 맛집·명소 카드를 누르면 상세 시트 — 별표(★★★) 선호 등급·분류·영업시간·대표 메뉴·주차·팁·주소 복사·전화·카카오맵·길찾기.
      카드는 별표 내림차순 → 거리 오름차순으로 정렬하고, 6곳 이상이면 상위 5곳 + [전체 N곳 더보기]로 접어 둡니다(구장당 10~20곳 확장 대비).
@@ -228,8 +249,8 @@
   .chip.on b{color:#ffe9a8}
   .chip b{font-size:11px; font-weight:900; color:var(--muted)}
   /* v1.97 : 시도 칩에도 그 지역 고유색 점 — 목록을 열기 전에 17개 시도 색을 한눈에 */
-  .chip .rdot{width:7px; height:7px; border-radius:50%; background:var(--rc,#4f5b48); flex:0 0 auto;
-    box-shadow:0 0 0 1px rgba(255,255,255,.75)}
+  .chip .rdot{width:8px; height:8px; border-radius:50%; background:var(--rc,#4f5b48); flex:0 0 auto;
+    box-shadow:0 0 0 1.5px rgba(255,255,255,.82)}
   .chip.on .rdot{box-shadow:0 0 0 1.5px rgba(247,236,208,.75)}
   .chip.fav.on{background:#8d2b2b; border-color:#8d2b2b; color:#ffeaea}
   .meta{display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:7px; font-size:11.5px; color:var(--muted)}
@@ -261,14 +282,16 @@
     background:radial-gradient(110% 78% at 100% 0%, rgba(227,189,99,.22), rgba(227,189,99,0) 62%);
   }
   .card:active{transform:translateY(1px); box-shadow:0 1px 2px rgba(90,72,38,.10)}
-  /* ── v1.97 : 지역 메달 배지 ──
-     짝수 카드 = 밝은 크림 바탕 + 지역색 2.5px 링 + 안쪽 점선 + 지역색 글씨,
-     홀수 카드 = 지역색으로 꽉 채운 메달(흰 지역명 + 금빛 홀수 + 크림·금빛 이중 링).
-     색은 카드마다 인라인으로 심은 --r/--rl/--rd/--rt 에서 바로 받아, 배지마다 그 지역 색을 씁니다. */
+  /* ── v1.99 : 지역 메달 배지 — 17개 시도 선명한 17색 ──
+     짝수 카드 = 그 지역 파스텔 틴트(--rp) 바탕 + 선명한 지역색 2.5px 링 + 진한 지역색(--rd) 글씨,
+     홀수 카드 = 지역색으로 꽉 채운 메달(위는 밝은 --rl, 아래로 --rd→--rbg 로 잠기는 입체 메달).
+     색은 카드마다 인라인으로 심은 --r/--rl/--rd/--rp/--rbg 에서 바로 받아, 배지마다 그 지역 색을 씁니다. */
   .seal,.pseal{
     position:relative; width:48px; height:48px; border-radius:50%;
     display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0;
-    background:linear-gradient(178deg,#fffdf8 0%,#fffdf6 62%,#f7f2e4 100%);
+    background:
+      radial-gradient(circle at 34% 15%, rgba(255,255,255,.72) 0%, rgba(255,255,255,0) 62%),
+      var(--rp,#f4f2ea);
     color:var(--rd,#1e3d2a);
     border:2.5px solid var(--r,#3d6e4c);
     box-shadow:inset 0 0 0 1px rgba(255,255,255,.92), 0 1px 3px rgba(30,46,34,.18), 0 0 0 1px rgba(255,255,255,.62);
@@ -281,8 +304,8 @@
   .card[data-tone="cream"] .seal,
   .pageview[data-tone="cream"] .pseal{  /* 홀수 — 지역색 메달 */
     background:
-      radial-gradient(circle at 32% 20%, rgba(255,255,255,.22) 0%, rgba(255,255,255,0) 58%),
-      linear-gradient(158deg, var(--rl,#2f7350) 0%, var(--r,#1f593c) 58%, var(--rd,#123c28) 100%);
+      radial-gradient(circle at 32% 18%, rgba(255,255,255,.26) 0%, rgba(255,255,255,0) 58%),
+      linear-gradient(160deg, var(--rl,#2f7350) 0%, var(--r,#1f593c) 30%, var(--rd,#123c28) 62%, var(--rbg,#0e2c1d) 100%);
     color:#fffef9;
     border:1px solid var(--rd,#14402b);
     box-shadow:0 0 0 2px rgba(255,253,246,.92), 0 0 0 3.5px rgba(184,134,11,.42), 0 3px 8px rgba(28,44,30,.28), inset 0 1px 0 rgba(255,255,255,.22);
@@ -292,7 +315,7 @@
   .pageview[data-tone="cream"] .pseal::before{border:1px solid rgba(255,255,255,.26)}
   .seal .ico,.pseal .ico{width:13px; height:13px; display:block; margin-bottom:1px; opacity:.95}
   .seal b,.pseal b{font-size:11px; font-weight:900; letter-spacing:-.4px; line-height:1; display:block}
-  .seal small,.pseal small{font-size:8px; color:var(--r,var(--t-accent)); font-weight:900; letter-spacing:-.1px; display:block; margin-top:1.5px}
+  .seal small,.pseal small{font-size:8px; color:var(--rd,var(--t-accent)); font-weight:900; letter-spacing:-.1px; display:block; margin-top:1.5px}
   .card[data-tone="cream"] .seal small,
   .pageview[data-tone="cream"] .pseal small{color:#f0dca4}
   .card.feat[data-tone="cream"] .seal{
@@ -1044,7 +1067,7 @@
       명품 11선은 구장별 상세 자료로 코스·운영·가는 길을 보강했습니다.
       연락처와 주소는 원천에 있는 값만 실었고, 없는 곳은 비워 두었습니다.
       방문 전에는 꼭 구장·지자체 공지로 운영 시간과 예약 가능 여부를 확인하세요.</p>
-      <p class="fver"><b>2026-12-12</b><span class="dot"></span>전자책 초안 v1.98<span class="dot"></span>자료 원천 · booking.html 623곳</p>
+      <p class="fver"><b>2026-12-12</b><span class="dot"></span>전자책 초안 v1.99<span class="dot"></span>자료 원천 · booking.html 623곳</p>
     </div>
   </main>
 
@@ -1321,29 +1344,35 @@
   /* ── v1.97 : 17개 시도 지역 특색 — 저마다 다른 자연색과 미니 심볼 ──
      c = 지역 고유색, l/d = 그라데이션 밝은/어두운 끝, t = 지역색 반투명(링·상단 바 선),
      ico = 배지 위에 올리는 작은 심볼. 목록 지역 배지와 구장 상세 도장이 같은 값을 씁니다. */
+  /* ── v1.99 : 17개 시도 '선명한 17색' — 저마다 확연히 갈리는 풀 스펙트럼 ──
+     c = 지역 대표색(테두리·점·상단 선), l = 그라데이션 밝은 끝(아이콘 자리),
+     d = 진한 끝(짝수 배지 글씨·테두리와 홀수 메달 아래쪽, 흰 글씨 6.5:1 이상),
+     p = 파스텔 틴트(짝수 배지 바탕), bg = 가장 진한 바탕(홀수 메달 끝),
+     t = 상단 2px 선용 반투명. ico = 배지 위 작은 심볼. */
   var RTHEME = {
-    "서울":{c:"#1c5c4b",l:"#57867a",d:"#144034",t:"rgba(28,92,75,.55)",ico:"wave"},
-    "부산":{c:"#185a8a",l:"#5485a8",d:"#113f61",t:"rgba(24,90,138,.55)",ico:"gull"},
-    "대구":{c:"#a3432c",l:"#bb7463",d:"#722f1f",t:"rgba(163,67,44,.55)",ico:"apple"},
-    "인천":{c:"#2a5a7e",l:"#6185a0",d:"#1d3f58",t:"rgba(42,90,126,.55)",ico:"sail"},
-    "광주":{c:"#a6681e",l:"#bd8f58",d:"#744915",t:"rgba(166,104,30,.55)",ico:"sun"},
-    "대전":{c:"#365585",l:"#6a81a5",d:"#263b5d",t:"rgba(54,85,133,.55)",ico:"atom"},
-    "울산":{c:"#1a6566",l:"#568d8e",d:"#124747",t:"rgba(26,101,102,.55)",ico:"bamboo"},
-    "세종":{c:"#3c6e47",l:"#6f9477",d:"#2a4d32",t:"rgba(60,110,71,.55)",ico:"lake"},
-    "경기":{c:"#276138",l:"#5f8a6c",d:"#1b4427",t:"rgba(39,97,56,.55)",ico:"wheat"},
-    "강원":{c:"#14523a",l:"#517f6d",d:"#0e3929",t:"rgba(20,82,58,.55)",ico:"peak"},
-    "충북":{c:"#2b6e68",l:"#62948f",d:"#1e4d49",t:"rgba(43,110,104,.55)",ico:"jar"},
-    "충남":{c:"#8c5828",l:"#aa8360",d:"#623e1c",t:"rgba(140,88,40,.55)",ico:"pagoda"},
-    "전북":{c:"#6d3b5e",l:"#936e88",d:"#4c2942",t:"rgba(109,59,94,.55)",ico:"hanok"},
-    "전남":{c:"#7a6822",l:"#9d8f5b",d:"#554918",t:"rgba(122,104,34,.55)",ico:"reed"},
-    "경북":{c:"#8f3838",l:"#ac6c6c",d:"#642727",t:"rgba(143,56,56,.55)",ico:"maple"},
-    "경남":{c:"#1e6478",l:"#588c9b",d:"#154654",t:"rgba(30,100,120,.55)",ico:"isles"},
-    "제주":{c:"#b55d1c",l:"#c88757",d:"#7f4114",t:"rgba(181,93,28,.55)",ico:"tangerine"}
+    "서울":{c:"#0e7c7b",l:"#139391",d:"#043939",p:"#dcf7f6",bg:"#022c2b",t:"rgba(14,124,123,.62)",ico:"wave"},
+    "부산":{c:"#1565c0",l:"#2280e0",d:"#06437e",p:"#d7e6fa",bg:"#032a52",t:"rgba(21,101,192,.62)",ico:"gull"},
+    "대구":{c:"#d33f49",l:"#d65861",d:"#a31e27",p:"#f7dee0",bg:"#75131a",t:"rgba(211,63,73,.62)",ico:"apple"},
+    "인천":{c:"#0089a7",l:"#0099bd",d:"#004655",p:"#cfeaf6",bg:"#00262e",t:"rgba(0,137,167,.62)",ico:"sail"},
+    "광주":{c:"#d97706",l:"#e8830b",d:"#8d4c00",p:"#fbeedb",bg:"#552e00",t:"rgba(217,119,6,.62)",ico:"sun"},
+    "대전":{c:"#5b46c6",l:"#705eca",d:"#382694",p:"#e5e1f6",bg:"#261969",t:"rgba(91,70,198,.62)",ico:"atom"},
+    "울산":{c:"#0d9488",l:"#10a598",d:"#044c45",p:"#e3fbf6",bg:"#012d29",t:"rgba(13,148,136,.62)",ico:"bamboo"},
+    "세종":{c:"#43a047",l:"#4db152",d:"#276b2a",p:"#e6f4e3",bg:"#174219",t:"rgba(67,160,71,.62)",ico:"lake"},
+    "경기":{c:"#7c8c18",l:"#8c9e1c",d:"#404909",p:"#f2f5d2",bg:"#242905",t:"rgba(124,140,24,.62)",ico:"wheat"},
+    "강원":{c:"#2451b8",l:"#2447bc",d:"#0f2166",p:"#dde1f6",bg:"#070f38",t:"rgba(36,81,184,.62)",ico:"peak"},
+    "충북":{c:"#16805a",l:"#1d956a",d:"#083d2a",p:"#d8f4ea",bg:"#05291c",t:"rgba(22,128,90,.62)",ico:"jar"},
+    "충남":{c:"#b85a26",l:"#cc662e",d:"#793814",p:"#f8e3d6",bg:"#4a210b",t:"rgba(184,90,38,.62)",ico:"pagoda"},
+    "전북":{c:"#9b3675",l:"#ae4084",d:"#621d48",p:"#f6dcec",bg:"#381029",t:"rgba(155,54,117,.62)",ico:"hanok"},
+    "전남":{c:"#b58900",l:"#c99a00",d:"#634b00",p:"#faf0c9",bg:"#2e2300",t:"rgba(181,137,0,.62)",ico:"reed"},
+    "경북":{c:"#a82838",l:"#bc3042",d:"#6a141f",p:"#f9dcdf",bg:"#3c0a11",t:"rgba(168,40,56,.62)",ico:"maple"},
+    "경남":{c:"#1e5f74",l:"#267088",d:"#0b2b35",p:"#d6ecf3",bg:"#071f26",t:"rgba(30,95,116,.62)",ico:"isles"},
+    "제주":{c:"#e05a10",l:"#ef6517",d:"#993a05",p:"#fde0cd",bg:"#652501",t:"rgba(224,90,16,.62)",ico:"tangerine"}
   };
-  var RTHEME_ETC = {c:"#4f5b48",l:"#7d8873",d:"#3a4335",t:"rgba(79,91,72,.55)",ico:"peak"};
+  var RTHEME_ETC = {c:"#4f5b48",l:"#7d8873",d:"#3a4335",p:"#ecefe6",bg:"#242b1f",t:"rgba(79,91,72,.60)",ico:"peak"};
   function rthemeOf(c){ return RTHEME[regionOf(c)] || RTHEME_ETC; }
   function rvars(rt){
-    return "--r:" + rt.c + ";--rl:" + rt.l + ";--rd:" + rt.d + ";--rt:" + rt.t;
+    return "--r:" + rt.c + ";--rl:" + rt.l + ";--rd:" + rt.d + ";--rt:" + rt.t +
+      ";--rp:" + rt.p + ";--rbg:" + rt.bg;
   }
   /* 미니 심볼 — 24 격자에 2px 선으로 그린 작은 픽토그램(배지 안 13px) */
   var RICO = {
@@ -1679,11 +1708,21 @@
     if (sgCore && n.replace(/\s+/g, "").indexOf(sgCore) < 0) n = c.sigungu + " " + n;
     return n;
   }
-  function courseMapHref(c, mode){
+  /* ── v1.99 : 두 지도 버튼을 서로 다른 지도로 ──
+     📍 지도에서 보기 = 네이버 지도, 🗺️ 카카오맵 길찾기 = 카카오맵.
+     기존 📍 지도에서 보기는 카카오맵 link/map/ 이 안드로이드 크롬에서 구형 m.map.kakao.com/actions/detailMapView 로
+     넘어가며 앱 설치 배너에 가려 '먹통'이 되던 문제가 있어, 모바일 웹에서 바로 검색 결과가 뜨는 네이버 지도로 옮겼습니다. */
+  function courseNaverHref(c){
     var nm = cleanCourseName(c).replace(/[,\/]/g, " ").replace(/\s+/g, " ").trim();
+    if (c.naverUrl) return c.naverUrl;
+    /* m.map.naver.com/search2/search.naver 는 모바일 크롬에서 앱링크 안내 없이 바로 장소 검색 결과로 넘어갑니다. */
+    return "https://m.map.naver.com/search2/search.naver?query=" + encodeURIComponent(nm);
+  }
+  function courseMapHref(c){
+    var nm = cleanCourseName(c).replace(/[,\/]/g, " ").replace(/\s+/g, " ").trim();
+    /* 카카오맵 길찾기 — 좌표가 있으면 도착지로 바로, 없으면 이름 검색 */
     if (c.lat && c.lon){
-      return "https://map.kakao.com/link/" + (mode === "to" ? "to" : "map") + "/" +
-        encodeURIComponent(nm) + "," + c.lat + "," + c.lon;
+      return "https://map.kakao.com/link/to/" + encodeURIComponent(nm) + "," + c.lat + "," + c.lon;
     }
     return "https://map.kakao.com/?q=" + encodeURIComponent(nm);
   }
@@ -1694,7 +1733,6 @@
   function pageHTML(c){
     var telM = /(0\d{1,2}-\d{3,4}-\d{4}|1[5-9]\d{2}-\d{4}|\d{4}-\d{4})/.exec(c.phone || "");
     var tel = telM ? telM[0].replace(/[^0-9]/g, "") : (c.phone || "").replace(/[^0-9+]/g, "");
-    var mapQ = encodeURIComponent(cleanCourseName(c)); /* v1.94 : 예비용 */
     var tags = [];
     if (c.featured) tags.push('<span class="tag gold">⭐ ' + (c.tourNo ? "제" + c.tourNo + "호 명품 투어" : "명품 투어") + "</span>");
     tags.push('<span class="tag">' + esc(catText(c)) + "</span>");
@@ -1713,7 +1751,7 @@
     var rows = "";
     rows += '<dt>주소</dt><dd>' + esc(c.address || "주소 확인 중") +
       '<div class="addrline">' +
-      '<a class="mini" href="' + esc(courseMapHref(c, "map")) + '" target="_blank" rel="noopener">📍 지도에서 보기</a>' +
+      '<a class="mini" href="' + esc(courseNaverHref(c)) + '" target="_blank" rel="noopener">📍 네이버 지도</a>' +
       '<button class="mini" data-copy="' + esc(c.address || "") + '">📋 주소 복사</button>' +
       "</div></dd>";
     rows += '<dt>전화</dt><dd>' + (c.phone
@@ -1776,7 +1814,7 @@
       "이 구장의 주변 맛집은 아직 정리 전입니다. <b>매일 순환 업데이트 중</b>이라 차례가 오면 채워집니다. 그전에는 위 지도 링크로 주변 식당을 찾아보세요.", "food");
     html += '<div class="acts">' +
       '<a class="act k" href="booking.html" target="_blank" rel="noopener">🌐 예약 페이지</a>' +
-      '<a class="act g" href="' + esc(courseMapHref(c, "to")) + '" target="_blank" rel="noopener">🗺️ 길찾기</a>' +
+      '<a class="act g" href="' + esc(courseMapHref(c)) + '" target="_blank" rel="noopener">🗺️ 카카오맵 길찾기</a>' +
       '<a class="act" href="tel:' + esc(tel) + '">📞 전화 걸기</a>' +
       '<button class="act" data-fav2="' + esc(c.id) + '">' + (S.favs[c.id] ? "❤️ 찜 해제" : "🤍 찜하기") + "</button>" +
       "</div>";
@@ -1806,6 +1844,9 @@
     pv.style.setProperty("--rl", rt.l);
     pv.style.setProperty("--rd", rt.d);
     pv.style.setProperty("--rt", rt.t);
+    /* v1.99 : 짝수 상세의 머리 도장이 그 지역 파스텔 틴트(--rp)를 그대로 받도록 */
+    pv.style.setProperty("--rp", rt.p);
+    pv.style.setProperty("--rbg", rt.bg);
     body.innerHTML = pageHTML(c);
     $("pIdx").textContent = (S.idx + 1) + " / " + S.list.length;
     $("btnPrevTop").disabled = S.idx === 0;
