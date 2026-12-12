@@ -10290,6 +10290,8 @@ function saveRosterPreset() {
     savedAt: new Date().toLocaleDateString("ko-KR"),
     members: state.members.map(m => m.name),
     newbies: state.members.filter(m => m.newbie).map(m => m.name),
+    /* v2.09 : 조장·등급·성별도 함께 저장(예전 저장값에는 이 칸이 없어도 그대로 읽힘) */
+    extra: state.members.map(m => ({ n: m.name, lead: !!m.lead, grade: m.grade || "", gender: m.gender || "" })),
     forbidPairs: JSON.parse(JSON.stringify(state.forbidPairs || [])),
     couples: JSON.parse(JSON.stringify(state.couples))
   };
@@ -10304,7 +10306,14 @@ function saveRosterPreset() {
 function loadRosterPreset(idx) {
   const p = state.rosterPresets[idx];
   if (!p) return;
-  state.members = p.members.map(n => ({ name: n, active: true, newbie: (p.newbies || []).indexOf(n) >= 0 }));
+  /* v2.09 : 저장할 때함께 넣은 조장·등급·성별을 같이 되살린다(없는 예전 묶음은 빈 값) */
+  const ex = {};
+  (Array.isArray(p.extra) ? p.extra : []).forEach(x => { if (x && x.n) ex[x.n] = x; });
+  state.members = p.members.map(n => {
+    const e = ex[n] || {};
+    return { name: n, active: true, newbie: (p.newbies || []).indexOf(n) >= 0,
+             lead: !!e.lead, grade: e.grade || "", gender: e.gender || "" };
+  });
   state.couples = JSON.parse(JSON.stringify(p.couples || []));
   if (Array.isArray(p.forbidPairs)) state.forbidPairs = JSON.parse(JSON.stringify(p.forbidPairs));
   saveState();
@@ -10377,9 +10386,13 @@ function getSpouseOf(name) {
 
 function exportRosterFile() {
   if (state.members.length === 0) { showToast("내보낼 명단이 없습니다."); return; }
-  const rows = [["이름", "참석여부", "부부짝꿍"]];
+  /* v2.09 : 조장·등급·성별도 한 칸씩 더해 엑셀에서 함께 보이게(앞 세 칸은 예전 그대로) */
+  const gradeTxt = { c: "초급", i: "중급", a: "고급" };
+  const rows = [["이름", "참석여부", "부부짝꿍", "조장", "등급", "성별", "신입"]];
   state.members.forEach(m => {
-    rows.push([m.name, m.active ? "참석" : "불참", getSpouseOf(m.name)]);
+    rows.push([m.name, m.active ? "참석" : "불참", getSpouseOf(m.name),
+      m.lead ? "조장" : "", gradeTxt[m.grade] || "", m.gender === "m" ? "남" : (m.gender === "f" ? "여" : ""),
+      m.newbie ? "신입" : ""]);
   });
   const csv = "\uFEFF" + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\r\n");
   const filename = `파크골프_전체명단_${getTodayIso()}.csv`;
@@ -10427,8 +10440,15 @@ function importRosterFile(event) {
           if (!name) continue;
           const active = cols[1] ? (cols[1] !== "불참") : true;
           const spouse = cols[2] || "";
+          /* v2.09 : 뒤에 붙은 조장·등급·성별 칸(있으면)도 읽는다 */
+          const lead = (cols[3] || "").indexOf("조장") >= 0;
+          const gTxt = (cols[4] || "").trim();
+          const grade = gTxt === "초급" ? "c" : (gTxt === "중급" ? "i" : (gTxt === "고급" ? "a" : ""));
+          const sTxt = (cols[5] || "").trim();
+          const gender = sTxt === "남" ? "m" : (sTxt === "여" ? "f" : "");
+          const newbie = (cols[6] || "").indexOf("신입") >= 0;
           if (!loadedMembers.some(m => m.name === name)) {
-            loadedMembers.push({ name, active });
+            loadedMembers.push({ name, active, lead, grade, gender, newbie });
           }
           if (spouse && spouse !== name) {
             const k = pairKey(name, spouse);
