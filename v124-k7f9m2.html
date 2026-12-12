@@ -55268,6 +55268,7 @@ var RFR_PRESETS = [
   { k: "coupleSame", ic: "💞", t: "부부 동반", s: "지금 홀 그대로 · 부부를 한 조에 (포섬)",
     holes: null, size: "4", couple: "same", newbie: null, prev: null }
 ];
+var RFR_LAST = "";
 
 function rfrVibe(ms) { try { if (navigator.vibrate) navigator.vibrate(ms || 7); } catch (e) {} }
 function rfrEl(id) { return document.getElementById(id); }
@@ -55466,8 +55467,10 @@ function rfrPresetMatch(p) {
 function rfrPaintPresets() {
   var box = rfrEl("rfrPresets");
   if (!box) return;
+  /* 방금 누른 프리셋을 먼저 표시하고, 아니면 지금 상태와 맞는 첫 조합에 '적용됨' */
   var first = -1;
-  RFR_PRESETS.forEach(function (p, i) { if (first < 0 && rfrPresetMatch(p)) first = i; });
+  RFR_PRESETS.forEach(function (p, i) { if (first < 0 && p.k === RFR_LAST && rfrPresetMatch(p)) first = i; });
+  if (first < 0) RFR_PRESETS.forEach(function (p, i) { if (first < 0 && rfrPresetMatch(p)) first = i; });
   box.innerHTML = RFR_PRESETS.map(function (p, i) {
     var on = i === first;
     return '<button type="button" class="rfr-pkey' + (on ? " on" : "") + '"'
@@ -55481,6 +55484,7 @@ function rfrPreset(k) {
   var p = null;
   RFR_PRESETS.forEach(function (x) { if (x.k === k) p = x; });
   if (!p) return;
+  RFR_LAST = k;
   rfrVibe(9);
   if (p.holes) { try { selectHolesPreset(p.holes); } catch (e) {} }
   if (p.size) state.groupPref = p.size;
