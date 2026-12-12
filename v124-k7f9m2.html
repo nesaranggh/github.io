@@ -4532,7 +4532,7 @@ body.pg-stg-on .tab-btn.active::after {
    ===================================================================== */
 
 /* ---------- 이 탭만의 색 그릇 ---------- */
-body.pg-score-on { background: #f6f7f9; }
+body.pg-score-on { background: #f6f7f9 !important; }
 body.pg-score-on .header {
   background:
     repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 1px, rgba(255,255,255,0) 1px 8px),
@@ -10038,6 +10038,14 @@ function renderScoreInputs() {
   scbDeckBar();
   scbInputs();
   scbLiveRefresh();
+  /* v2.03 : 타수를 다 비우면 지난 AI 진단 카드는 숨긴다(묵은 결과가 남지 않게) */
+  var anyScored = (state.scores || []).some(function (x) {
+    return (x.a !== "" && x.a != null) || (x.b !== "" && x.b != null) ||
+      (x.c !== "" && x.c != null) || (x.d !== "" && x.d != null) ||
+      (x.totalDirect !== "" && x.totalDirect != null);
+  });
+  var airx = document.getElementById("aiRxCard");
+  if (airx && !anyScored) airx.style.display = "none";
 }
 
 function getComputedRankings() {
