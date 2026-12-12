@@ -667,7 +667,16 @@
     color:#5c3f04; border:1px solid #c99c3f;
     background:radial-gradient(circle at 32% 24%, #fff8d9 0%, #f4d98c 46%, #d8aa46 100%);
     box-shadow:inset 0 1px 0 rgba(255,255,255,.85), 0 1px 2px rgba(140,100,20,.22);
+    position:relative; overflow:hidden;
   }
+  /* v1.98 : 금빛 숫자 메달에 천천히 스치는 반짝임 — 4.6초에 한 번, 아주 짧게 */
+  .qtab.q-feat .qnum::after{
+    content:""; position:absolute; top:-45%; left:-80%; width:50%; height:190%;
+    background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.92),rgba(255,255,255,0));
+    transform:rotate(14deg); animation:qshine 4.6s ease-in-out infinite;
+  }
+  @keyframes qshine{0%,70%{left:-80%}84%,100%{left:135%}}
+  @media (prefers-reduced-motion:reduce){ .qtab.q-feat .qnum::after{animation:none; opacity:0} }
   .qtab.q-feat.on{
     color:#fdf3d2; border-color:#7a5c14;
     background:linear-gradient(163deg,#8a6414 0%,#5d4610 46%,#1b4029 100%);
