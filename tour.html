@@ -8,6 +8,22 @@
 <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-booking-180.png?v=191">
 <link rel="manifest" href="manifest-tour.json?v=191">
 <title>전국 파크골프 투어 · 기차·버스타고 · 내차타고 · 배낭매고 (전자책 초안)</title>
+<!-- v1.97 : 🎨 지역 배지 + '퐁당 퐁당' 대비 — 서울·부산·대구… 17개 시도마다 그 지역을 닮은 색과 작은 심볼을 붙였습니다.
+     ① 지역 동그라미(.seal): 17개 시도 고유색(서울 한강 청록 #1c5c4b · 부산 마린 블루 #185a8a · 대구 사과 테라코타 #a3432c ·
+        인천 서해 인디고 #2a5a7e · 광주 빛고을 앰버 #a6681e · 대전 과학 슬레이트 #365585 · 울산 태화강 딥틸 #1a6566 ·
+        세종 호수 세이지 #3c6e47 · 경기 들녘 포레스트 #276138 · 강원 설악 파인 #14523a · 충북 청자 비취 #2b6e68 ·
+        충남 백제 황토 #8c5828 · 전북 한옥 자주 #6d3b5e · 전남 순천만 골드올리브 #7a6822 · 경북 단풍 버건디 #8f3838 ·
+        경남 다도해 코발트틸 #1e6478 · 제주 감귤 오렌지 #b55d1c)으로 채색하고, 그 위에 한강 물결·갈매기·사과·돛단배·
+        빛살·원자·대나무·호수·벼이삭·설악 봉우리·청자 항아리·백제 탑·한옥 지붕·갈대·단풍잎·다도해 섬·감귤 미니 심볼을 얹었습니다.
+     ② 배지는 48px 메달 — 홀수 카드는 지역색으로 꽉 채운 메달(흰 지역명 + 연한 금빛 홀수 + 크림·금빛 이중 링),
+        짝수 카드는 밝은 크림 바탕 + 지역색 2.5px 굵은 링 + 안쪽 점선 링 + 지역색 글씨로, 배지 자체도 '퐁당 퐁당' 교차합니다.
+     ③ 명품 11선은 같은 배지에 금빛 이중 테를 둘러 메달처럼 도드라지게 했습니다.
+     ④ 카드 바탕 대비를 한 단계 더 또렷하게: 홀수 #fffefb~#fcf8ee(테두리 #e2d6b8, 왼쪽 띠 6px 딥그린) ↔ 짝수 솔숲 세이지
+        #dfece0~#cde1cf(띠 7px #2b6b45)·황토 샌드 #f4e4cb~#ebd3b0(띠 #9e6722)·물빛 슬레이트 #dcebf0~#c8dee7(띠 #2a687d).
+     ⑤ 구장 상세: 머리 도장도 같은 지역 메달(채움 ↔ 이중 링)로 바꾸고, 상단 바 아래에 지역색 2px 선을 깔아
+        [◀ 이전]/[▶ 다음]으로 넘길 때 지역색·톤 변화가 확실히 느껴집니다. 주변 맛집·명소 줄 교차도 한 톤 더 선명하게.
+     ⑥ v1.91 뒤로가기 가드 · v1.93 상세 시트/별표 · v1.94 카카오맵 링크 · ?embed=1 은 그대로 둡니다.
+     v1.97 / sw v198 -->
 <!-- v1.96 : 🎨 '퐁당 퐁당' 명암 리듬 — 구장 한 곳 한 곳이 확실히 갈라져 보이게 했습니다.
      ① 목록 카드: 홀수 번째 구장은 눈부시지 않은 밝은 한지 크림(#fffdf6~#fbf6e8) + 짙은 먹색 구장명 + 짙은 금빛 도장,
         짝수 번째 구장은 저채도로 조금 더 깊은 자연색 세 가지(솔숲 세이지 #e4eee0 → 포근한 웜 샌드 #f0e5d0 →
@@ -67,12 +83,14 @@
     --green:#0f3d2a; --green2:#1c5c3d; --green3:#2b7a52; --gold:#b8860b; --gold2:#e3bd63;
     --seal:#9c2b1e;
     --shadow:0 1px 2px rgba(60,45,20,.08), 0 8px 22px rgba(60,45,20,.07);
-    /* v1.96 : 퐁당 퐁당 팔레트 — [data-tone="cream|sage|sand|water"] 가 아래 값을 덮어씁니다. */
-    --t-surf:#fbf6e8; --t-surf2:#fffdf6; --t-line:#e4d8bb;
-    --t-accent:#7a6229; --t-accent2:#b8944e; --t-deep:#1a2618; --t-bar:#c9ad6b; --t-bar2:#8f7434;
-    --t-card1:#fffefb; --t-card2:#fbf5e6; --t-sealbg:#fffdf6; --t-sealbd:#8f7434;
-    --t-row1:#fffdf6; --t-row2:#eef1e7;
-    --t-wash:rgba(122,98,41,.04); --t-wash2:rgba(122,98,41,.085); --t-cap:rgba(26,38,24,.66);
+    /* v1.97 : 퐁당 퐁당 팔레트 — [data-tone="cream|sage|sand|water"] 가 아래 값을 덮어씁니다.
+       지역 배지(.seal/.pseal)는 카드마다 인라인으로 심는 --r/--rl/--rd/--rt 로 그 지역 색을 받습니다. */
+    --t-surf:#fcf8ee; --t-surf2:#fffefb; --t-line:#e2d6b8;
+    --t-accent:#6d5722; --t-accent2:#a98b47; --t-deep:#182416; --t-bar:#1f593c; --t-bar2:#2f7350;
+    --t-card1:#fffefb; --t-card2:#fcf8ee;
+    --t-row1:#fffefb; --t-row2:#eef2e6;
+    --t-wash:rgba(31,89,60,.05); --t-wash2:rgba(31,89,60,.11); --t-cap:rgba(24,36,22,.66);
+    --t-band:6px;
     --serif:"Nanum Myeongjo","Noto Serif KR","Noto Serif CJK KR","Batang",Georgia,serif;
     --sans:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
   }
@@ -81,33 +99,37 @@
      셋(솔숲 세이지 → 포근한 웜 샌드 → 잔잔한 물빛)을 번갈아 놓습니다. 색이 확실히 갈리므로
      한 구장 한 구장 경계가 '퐁당 퐁당' 또렷해지고, 채도를 낮게 잡아 눈의 피로는 오히려 줄어듭니다.
      목록 카드와 구장 상세가 같은 순번 함수를 써서 같은 구장은 같은 톤으로 이어집니다. */
-  [data-tone="cream"]{ /* 홀수 — 밝은 한지 크림 */
-    --t-surf:#fbf6e8; --t-surf2:#fffdf6; --t-line:#e2d5b6;
-    --t-accent:#7a6229; --t-accent2:#b8944e; --t-deep:#1a2618; --t-bar:#c9ad6b; --t-bar2:#8f7434;
-    --t-card1:#fffefb; --t-card2:#fbf5e6; --t-sealbg:#fffdf6; --t-sealbd:#8f7434;
-    --t-row1:#fffdf6; --t-row2:#eef1e7;
-    --t-wash:rgba(122,98,41,.04); --t-wash2:rgba(122,98,41,.085); --t-cap:rgba(26,38,24,.66);
+  [data-tone="cream"]{ /* 홀수 — 아주 맑은 밝은 한지 크림 + 딥그린 책등 */
+    --t-surf:#fcf8ee; --t-surf2:#fffefb; --t-line:#e2d6b8;
+    --t-accent:#6d5722; --t-accent2:#a98b47; --t-deep:#182416; --t-bar:#1f593c; --t-bar2:#2f7350;
+    --t-card1:#fffefb; --t-card2:#fcf8ee;
+    --t-row1:#fffefb; --t-row2:#eef2e6;
+    --t-wash:rgba(31,89,60,.05); --t-wash2:rgba(31,89,60,.11); --t-cap:rgba(24,36,22,.66);
   }
-  [data-tone="sage"]{ /* 짝수 ① — 차분한 솔숲 세이지 */
-    --t-surf:#e4eee0; --t-surf2:#f4f9f1; --t-line:#bfd4b8;
-    --t-accent:#3d6e4c; --t-accent2:#7ba184; --t-deep:#1e3d2a; --t-bar:#3d6e4c; --t-bar2:#5c8f6d;
-    --t-card1:#f1f8ed; --t-card2:#dceadc; --t-sealbg:#fffdf6; --t-sealbd:#3d6e4c;
-    --t-row1:#f7fbf4; --t-row2:#e4eee0;
-    --t-wash:rgba(61,110,76,.05); --t-wash2:rgba(61,110,76,.10); --t-cap:rgba(30,61,42,.66);
+  [data-tone="sage"]{ /* 짝수 ① — 솔숲 세이지 */
+    --t-surf:#dfece0; --t-surf2:#f3f9f1; --t-line:#b7d0b4;
+    --t-accent:#2b6b45; --t-accent2:#5c8f6d; --t-deep:#173f28; --t-bar:#2b6b45; --t-bar2:#4a8a5f;
+    --t-card1:#dfece0; --t-card2:#cde1cf;
+    --t-row1:#f6faf4; --t-row2:#dcebdc;
+    --t-wash:rgba(43,107,69,.06); --t-wash2:rgba(43,107,69,.13); --t-cap:rgba(23,63,40,.66);
   }
-  [data-tone="sand"]{ /* 짝수 ② — 포근한 웜 샌드 · 모래 */
-    --t-surf:#f0e5d0; --t-surf2:#fbf5ea; --t-line:#dcc6a1;
-    --t-accent:#946b35; --t-accent2:#c39a63; --t-deep:#5b3f1c; --t-bar:#946b35; --t-bar2:#b98a54;
-    --t-card1:#f9f0e1; --t-card2:#ecdfc7; --t-sealbg:#fffdf6; --t-sealbd:#946b35;
-    --t-row1:#fdf8f0; --t-row2:#f0e5d0;
-    --t-wash:rgba(148,107,53,.05); --t-wash2:rgba(148,107,53,.10); --t-cap:rgba(91,63,28,.66);
+  [data-tone="sand"]{ /* 짝수 ② — 따뜻한 황토·살구 샌드 */
+    --t-surf:#f4e4cb; --t-surf2:#fdf8ef; --t-line:#dcc09a;
+    --t-accent:#9e6722; --t-accent2:#c79a5e; --t-deep:#4f3718; --t-bar:#9e6722; --t-bar2:#bd8a4c;
+    --t-card1:#f4e4cb; --t-card2:#ebd3b0;
+    --t-row1:#fdf8f0; --t-row2:#f0dfc4;
+    --t-wash:rgba(158,103,34,.06); --t-wash2:rgba(158,103,34,.14); --t-cap:rgba(79,55,24,.66);
   }
-  [data-tone="water"]{ /* 짝수 ③ — 잔잔한 물빛 슬레이트 */
-    --t-surf:#e1ecf0; --t-surf2:#f2f9fb; --t-line:#b9d3dc;
-    --t-accent:#366b7d; --t-accent2:#78a4b4; --t-deep:#22485a; --t-bar:#366b7d; --t-bar2:#54879a;
-    --t-card1:#edf5f7; --t-card2:#d8e7ec; --t-sealbg:#fffdf6; --t-sealbd:#366b7d;
-    --t-row1:#f5fafb; --t-row2:#e1ecf0;
-    --t-wash:rgba(54,107,125,.05); --t-wash2:rgba(54,107,125,.10); --t-cap:rgba(34,72,90,.66);
+  [data-tone="water"]{ /* 짝수 ③ — 맑은 청자·물빛 슬레이트 */
+    --t-surf:#dcebf0; --t-surf2:#f3fafc; --t-line:#aecbd7;
+    --t-accent:#2a687d; --t-accent2:#5d94a8; --t-deep:#1c4150; --t-bar:#2a687d; --t-bar2:#4a8399;
+    --t-card1:#dcebf0; --t-card2:#c8dee7;
+    --t-row1:#f4fafc; --t-row2:#d7e8ee;
+    --t-wash:rgba(42,104,125,.06); --t-wash2:rgba(42,104,125,.14); --t-cap:rgba(28,65,80,.66);
+  }
+  /* v1.97 : 짝수 카드(유색 바탕)는 왼쪽 색 띠를 7px 로 조금 더 두껍게 — 홀수 6px 와 교차 */
+  [data-tone="sage"],[data-tone="sand"],[data-tone="water"]{
+    --t-band:7px;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0}
@@ -193,41 +215,70 @@
 
   /* ── 목록 ── */
   main{padding:0 0 40px}
-  /* v1.96 : 카드 사이로 한지 결이 비치도록 목록 바탕은 투명하게 두고, 카드 사이를 조금 더 띄웠습니다. */
+  /* v1.97 : 카드 사이로 한지 결이 비치도록 목록 바탕은 투명하게 두고, 카드 사이 간격은 그대로 10px. */
   .cards{background:transparent; display:flex; flex-direction:column; gap:10px; padding:12px 12px 8px}
   .card{
     position:relative; overflow:hidden;
-    display:grid; grid-template-columns:44px 1fr 40px; gap:11px; align-items:center;
+    display:grid; grid-template-columns:48px 1fr 40px; gap:11px; align-items:center;
     width:100%; text-align:left; cursor:pointer; color:inherit;
     border:1px solid var(--t-line); border-radius:14px;
-    /* v1.96 : 홀수는 밝은 한지 크림, 짝수는 조금 더 깊은 자연색 — 카드 자체가 톤을 갖습니다. */
+    /* v1.97 : 홀수는 맑은 미색, 짝수는 확실히 더 깊은 자연색 — 카드 자체가 톤을 갖습니다. */
     background:linear-gradient(180deg, var(--t-card1) 0%, var(--t-card2) 100%);
-    padding:11px 13px 11px 17px;
-    box-shadow:0 1px 1px rgba(90,72,38,.045), 0 4px 12px rgba(90,72,38,.055);
+    padding:11px 13px 11px 18px;
+    box-shadow:0 1px 2px rgba(90,72,38,.07), 0 4px 11px rgba(90,72,38,.08), inset 0 1px 0 rgba(255,255,255,.6);
     transition:box-shadow .16s ease, transform .16s ease;
   }
-  .card::before{                       /* 책등처럼 왼쪽에 서는 색 띠 */
-    content:""; position:absolute; left:0; top:0; bottom:0; width:5px;
+  .card::before{                       /* 책등처럼 왼쪽에 서는 색 띠 — 홀수 6px / 짝수 7px */
+    content:""; position:absolute; left:0; top:0; bottom:0; width:var(--t-band,6px);
     background:linear-gradient(180deg, var(--t-bar), var(--t-bar2));
   }
-  /* v1.96 : 명품 11선 — 금테에 얇은 금빛 안쪽 선을 더해 유색 카드 위에서도 금빛이 도드라집니다. */
-  .card.feat{border-color:#d8bc79; box-shadow:inset 0 0 0 1px rgba(227,189,99,.36), 0 1px 2px rgba(184,134,11,.14), 0 5px 15px rgba(184,134,11,.13)}
-  .card.feat::after{                   /* 명품 11선 — 오른쪽 위 은은한 금빛 결 */
+  /* v1.97 : 명품 11선 — 금테 + 얇은 금빛 안쪽 선 + 오른쪽 위 금빛 결 */
+  .card.feat{border-color:#d8bc79; box-shadow:inset 0 0 0 1px rgba(227,189,99,.40), 0 1px 2px rgba(184,134,11,.16), 0 5px 15px rgba(184,134,11,.14)}
+  .card.feat::after{
     content:""; position:absolute; inset:0; pointer-events:none;
-    background:radial-gradient(110% 78% at 100% 0%, rgba(227,189,99,.20), rgba(227,189,99,0) 62%);
+    background:radial-gradient(110% 78% at 100% 0%, rgba(227,189,99,.22), rgba(227,189,99,0) 62%);
   }
   .card:active{transform:translateY(1px); box-shadow:0 1px 2px rgba(90,72,38,.10)}
-  /* v1.96 : 도장은 어느 카드에서든 밝은 크림 바탕(#fffdf6)으로 띄워 시원하게 — 테두리·글자만 그 구장 색. */
-  .seal{
-    width:44px; height:44px; border-radius:50%; display:flex; flex-direction:column;
-    align-items:center; justify-content:center; gap:0;
-    border:1.5px solid var(--t-sealbd); color:var(--t-deep);
-    background:radial-gradient(circle at 32% 24%, #ffffff 0%, var(--t-sealbg) 62%, #f6efdf 100%);
-    font-size:11px; font-weight:900; letter-spacing:-.4px; line-height:1.05;
-    box-shadow:inset 0 0 0 2px rgba(255,255,255,.72), 0 1px 2px rgba(60,45,20,.12);
+  /* ── v1.97 : 지역 메달 배지 ──
+     짝수 카드 = 밝은 크림 바탕 + 지역색 2.5px 링 + 안쪽 점선 + 지역색 글씨,
+     홀수 카드 = 지역색으로 꽉 채운 메달(흰 지역명 + 금빛 홀수 + 크림·금빛 이중 링).
+     색은 카드마다 인라인으로 심은 --r/--rl/--rd/--rt 에서 바로 받아, 배지마다 그 지역 색을 씁니다. */
+  .seal,.pseal{
+    position:relative; width:48px; height:48px; border-radius:50%;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0;
+    background:linear-gradient(178deg,#fffdf8 0%,#fffdf6 62%,#f7f2e4 100%);
+    color:var(--rd,#1e3d2a);
+    border:2.5px solid var(--r,#3d6e4c);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.92), 0 1px 3px rgba(30,46,34,.18), 0 0 0 1px rgba(255,255,255,.62);
+    font-size:11px; font-weight:900; letter-spacing:-.4px; line-height:1;
   }
-  .card.feat .seal{border-color:var(--gold2); box-shadow:inset 0 0 0 2px rgba(255,255,255,.6), 0 0 0 1px rgba(227,189,99,.34)}
-  .seal small{font-size:8.5px; color:var(--t-accent); font-weight:900; letter-spacing:0}
+  .seal::before,.pseal::before{        /* 안쪽 이중 링 — 링 배지는 점선, 메달은 흰 실선 */
+    content:""; position:absolute; inset:3.5px; border-radius:50%;
+    border:1px dotted var(--rt,rgba(61,110,76,.55)); pointer-events:none;
+  }
+  .card[data-tone="cream"] .seal,
+  .pageview[data-tone="cream"] .pseal{  /* 홀수 — 지역색 메달 */
+    background:
+      radial-gradient(circle at 32% 20%, rgba(255,255,255,.22) 0%, rgba(255,255,255,0) 58%),
+      linear-gradient(158deg, var(--rl,#2f7350) 0%, var(--r,#1f593c) 58%, var(--rd,#123c28) 100%);
+    color:#fffef9;
+    border:1px solid var(--rd,#14402b);
+    box-shadow:0 0 0 2px rgba(255,253,246,.92), 0 0 0 3.5px rgba(184,134,11,.42), 0 3px 8px rgba(28,44,30,.28), inset 0 1px 0 rgba(255,255,255,.22);
+    text-shadow:0 1px 0 rgba(0,0,0,.14);
+  }
+  .card[data-tone="cream"] .seal::before,
+  .pageview[data-tone="cream"] .pseal::before{border:1px solid rgba(255,255,255,.26)}
+  .seal .ico,.pseal .ico{width:13px; height:13px; display:block; margin-bottom:1px; opacity:.95}
+  .seal b,.pseal b{font-size:11px; font-weight:900; letter-spacing:-.4px; line-height:1; display:block}
+  .seal small,.pseal small{font-size:8px; color:var(--r,var(--t-accent)); font-weight:900; letter-spacing:-.1px; display:block; margin-top:1.5px}
+  .card[data-tone="cream"] .seal small,
+  .pageview[data-tone="cream"] .pseal small{color:#f0dca4}
+  .card.feat[data-tone="cream"] .seal{
+    box-shadow:0 0 0 2px rgba(255,253,246,.94), 0 0 0 4px #d8bc79, 0 0 0 5.5px rgba(227,189,99,.32), 0 3px 9px rgba(28,44,30,.32), inset 0 1px 0 rgba(255,255,255,.24);
+  }
+  .card.feat[data-tone="sage"] .seal,.card.feat[data-tone="sand"] .seal,.card.feat[data-tone="water"] .seal{
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.92), 0 0 0 2px #e9d5a3, 0 0 0 3.5px rgba(184,134,11,.38), 0 1px 4px rgba(30,46,34,.20);
+  }
   /* v1.96 : 야외·모바일에서 읽히도록 구장명은 짙은 먹색 #182416 15~15.5px 800, 부제는 #50483a 로 대비를 올렸습니다. */
   .cname{display:block;font-size:15px; font-weight:800; letter-spacing:-.45px; line-height:1.34; color:#182416}
   .csub{display:block;margin-top:2px; font-size:12px; color:#50483a; font-weight:700; letter-spacing:-.25px; word-break:keep-all}
@@ -256,16 +307,19 @@
   .pageview{
     position:fixed; inset:0; z-index:60; overflow-y:auto; -webkit-overflow-scrolling:touch;
     background-color:var(--paper);
-    /* v1.95 : 구장마다 팔레트 틴트가 위에서 은은하게 내려앉고 아래로는 한지로 잠깁니다. */
+    /* v1.97 : 머리글 자리에 그 구장의 지역·톤 색이 180px 띠로 또렷이 깔리고 300px부터 한지로 잠깁니다.
+       본문 글자는 밝은 바탕 위 그대로라 읽기 대비는 유지됩니다. */
     background-image:
-      radial-gradient(150% 66% at 50% -20%, var(--t-surf) 0%, rgba(250,245,232,0) 74%),
-      linear-gradient(180deg, var(--t-surf2) 0%, rgba(250,245,232,0) 30%),
+      radial-gradient(150% 280px at 50% -90px, var(--t-surf) 0%, rgba(250,245,232,0) 82%),
+      linear-gradient(180deg, var(--t-surf2) 0, var(--t-surf) 92px, var(--t-surf) 182px, rgba(250,245,232,.32) 252px, rgba(250,245,232,0) 305px),
       repeating-linear-gradient(0deg,rgba(178,158,116,.05) 0 1px,transparent 1px 27px);
   }
   .pbar{
     position:sticky; top:0; z-index:5; display:flex; align-items:center; gap:6px;
-    padding:9px 10px; background:linear-gradient(180deg, var(--t-surf2), var(--t-surf));
+    padding:9px 10px; background:linear-gradient(180deg, rgba(255,255,255,.74), var(--t-surf));
     border-bottom:1px solid var(--t-line); backdrop-filter:blur(6px);
+    /* v1.97 : 상단 바 발치에 그 지역 고유색 2px 선 — 이전/다음으로 넘기면 지역색이 바뀝니다. */
+    box-shadow:inset 0 -2px 0 var(--rt,var(--t-wash2));
   }
   .pbar .idx{flex:1; text-align:center; font-size:11.5px; font-weight:800; color:var(--t-accent); letter-spacing:.2px}
   .pbtn{
@@ -276,16 +330,10 @@
   .pbtn.primary{background:var(--t-deep); color:#f8eed2; border-color:var(--t-deep)}
   .page{max-width:760px; margin:0 auto; padding:16px 18px 26px}
   .phead{display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:8px}
-  /* v1.95 : 목록 도장과 같은 자리의 도장 배지 — 어느 구장에서 색이 이어졌는지 바로 보입니다. */
-  .pseal{
-    margin-left:auto; flex:0 0 auto; width:44px; height:44px; border-radius:50%;
-    display:flex; flex-direction:column; align-items:center; justify-content:center;
-    border:1.5px solid var(--t-accent2); color:var(--t-deep);
-    background:radial-gradient(circle at 30% 25%, #fffdf4, var(--t-surf2) 68%, var(--t-surf));
-    font-size:11px; font-weight:900; letter-spacing:-.4px; line-height:1.05;
-    box-shadow:inset 0 0 0 2px rgba(255,255,255,.55);
-  }
-  .pseal small{font-size:8.5px; color:var(--t-accent); font-weight:900; letter-spacing:0}
+  /* v1.97 : 상세 머리 도장 — 목록의 지역 메달을 그대로 가져옵니다(호수 카드 = 채움, 짝수 = 크림+지역색 링). */
+  .pseal{margin-left:auto; flex:0 0 auto}
+  .pseal.feat{box-shadow:inset 0 0 0 1px rgba(255,255,255,.92), 0 0 0 2px #e9d5a3, 0 0 0 3.5px rgba(184,134,11,.42), 0 1px 4px rgba(30,46,34,.20)}
+  .pageview[data-tone="cream"] .pseal.feat{box-shadow:0 0 0 2px rgba(255,253,246,.94), 0 0 0 4px #d8bc79, 0 0 0 5.5px rgba(227,189,99,.32), 0 3px 9px rgba(28,44,30,.32), inset 0 1px 0 rgba(255,255,255,.24)}
   .tag{
     font-size:10.5px; font-weight:900; letter-spacing:-.1px; padding:4px 8px; border-radius:5px;
     border:1px solid var(--line2); background:#fffdf4; color:#5b5342;
@@ -595,7 +643,7 @@
       명품 11선은 구장별 상세 자료로 코스·운영·가는 길을 보강했습니다.
       연락처와 주소는 원천에 있는 값만 실었고, 없는 곳은 비워 두었습니다.
       방문 전에는 꼭 구장·지자체 공지로 운영 시간과 예약 가능 여부를 확인하세요.
-      <br><b>2026-12-12 · 전자책 초안 v1.96</b>
+      <br><b>2026-12-12 · 전자책 초안 v1.97</b>
     </div>
   </main>
 
@@ -868,6 +916,58 @@
     "전북특별자치도":"전북","전라남도":"전남","경상북도":"경북","경상남도":"경남","제주특별자치도":"제주"};
   function rshort(c){ return c.regionShort || SHORT[c.region] || c.region || "기타"; }
   function regionOf(c){ return rshort(c); }
+
+  /* ── v1.97 : 17개 시도 지역 특색 — 저마다 다른 자연색과 미니 심볼 ──
+     c = 지역 고유색, l/d = 그라데이션 밝은/어두운 끝, t = 지역색 반투명(링·상단 바 선),
+     ico = 배지 위에 올리는 작은 심볼. 목록 지역 배지와 구장 상세 도장이 같은 값을 씁니다. */
+  var RTHEME = {
+    "서울":{c:"#1c5c4b",l:"#57867a",d:"#144034",t:"rgba(28,92,75,.55)",ico:"wave"},
+    "부산":{c:"#185a8a",l:"#5485a8",d:"#113f61",t:"rgba(24,90,138,.55)",ico:"gull"},
+    "대구":{c:"#a3432c",l:"#bb7463",d:"#722f1f",t:"rgba(163,67,44,.55)",ico:"apple"},
+    "인천":{c:"#2a5a7e",l:"#6185a0",d:"#1d3f58",t:"rgba(42,90,126,.55)",ico:"sail"},
+    "광주":{c:"#a6681e",l:"#bd8f58",d:"#744915",t:"rgba(166,104,30,.55)",ico:"sun"},
+    "대전":{c:"#365585",l:"#6a81a5",d:"#263b5d",t:"rgba(54,85,133,.55)",ico:"atom"},
+    "울산":{c:"#1a6566",l:"#568d8e",d:"#124747",t:"rgba(26,101,102,.55)",ico:"bamboo"},
+    "세종":{c:"#3c6e47",l:"#6f9477",d:"#2a4d32",t:"rgba(60,110,71,.55)",ico:"lake"},
+    "경기":{c:"#276138",l:"#5f8a6c",d:"#1b4427",t:"rgba(39,97,56,.55)",ico:"wheat"},
+    "강원":{c:"#14523a",l:"#517f6d",d:"#0e3929",t:"rgba(20,82,58,.55)",ico:"peak"},
+    "충북":{c:"#2b6e68",l:"#62948f",d:"#1e4d49",t:"rgba(43,110,104,.55)",ico:"jar"},
+    "충남":{c:"#8c5828",l:"#aa8360",d:"#623e1c",t:"rgba(140,88,40,.55)",ico:"pagoda"},
+    "전북":{c:"#6d3b5e",l:"#936e88",d:"#4c2942",t:"rgba(109,59,94,.55)",ico:"hanok"},
+    "전남":{c:"#7a6822",l:"#9d8f5b",d:"#554918",t:"rgba(122,104,34,.55)",ico:"reed"},
+    "경북":{c:"#8f3838",l:"#ac6c6c",d:"#642727",t:"rgba(143,56,56,.55)",ico:"maple"},
+    "경남":{c:"#1e6478",l:"#588c9b",d:"#154654",t:"rgba(30,100,120,.55)",ico:"isles"},
+    "제주":{c:"#b55d1c",l:"#c88757",d:"#7f4114",t:"rgba(181,93,28,.55)",ico:"tangerine"}
+  };
+  var RTHEME_ETC = {c:"#4f5b48",l:"#7d8873",d:"#3a4335",t:"rgba(79,91,72,.55)",ico:"peak"};
+  function rthemeOf(c){ return RTHEME[regionOf(c)] || RTHEME_ETC; }
+  function rvars(rt){
+    return "--r:" + rt.c + ";--rl:" + rt.l + ";--rd:" + rt.d + ";--rt:" + rt.t;
+  }
+  /* 미니 심볼 — 24 격자에 2px 선으로 그린 작은 픽토그램(배지 안 13px) */
+  var RICO = {
+    wave:'<path d="M2 13c2.6 0 2.6-2.4 5.2-2.4S9.8 13 12.4 13s2.6-2.4 5.2-2.4S20.2 13 22 13"/><path d="M2 18c2.6 0 2.6-2.4 5.2-2.4S9.8 18 12.4 18s2.6-2.4 5.2-2.4S20.2 18 22 18"/>',
+    gull:'<path d="M3 8.5c1.8-2.2 3.6-2.2 5.4 0M12 6.5c1.8-2.2 3.6-2.2 5.4 0"/><path d="M2 17c2.6 0 2.6-2.2 5.2-2.2S9.8 17 12.4 17s2.6-2.2 5.2-2.2S20.2 17 22 17"/>',
+    apple:'<circle cx="12" cy="14.4" r="6.4"/><path d="M12 8c0-2.2 1.1-3.6 3.2-4"/><path d="M12 8c-2.2-.3-3.4-1.6-3.8-3.4 2.2 0 3.6 1.1 3.8 3.4z"/>',
+    sail:'<path d="M12 3.5v11"/><path d="M12 5.5 19 15h-7"/><path d="M4 15h16l-2.4 4.4H6.4z"/>',
+    sun:'<circle cx="12" cy="12" r="4"/><path d="M12 3.4v2M12 18.6v2M3.4 12h2M18.6 12h2M5.9 5.9l1.4 1.4M16.7 16.7l1.4 1.4M18.1 5.9l-1.4 1.4M7.3 16.7l-1.4 1.4"/>',
+    atom:'<path d="M9.4 3.2h5.2"/><path d="M10.6 3.2v5.6L5.9 18a1.7 1.7 0 0 0 1.5 2.5h9.2a1.7 1.7 0 0 0 1.5-2.5l-4.7-9.2V3.2"/><path d="M8.3 14.6h7.4"/>',
+    bamboo:'<path d="M8.6 21V3.6M15.4 21V3.6"/><path d="M8.6 8.2h6.8M8.6 13.2h6.8M8.6 18.2h6.8"/>',
+    lake:'<path d="M12 3.4l4.3 6.1H7.7z"/><path d="M12 9.5v4"/><path d="M2.5 18c3 2 6 2 9 0s6-2 9 0"/>',
+    wheat:'<path d="M12 21V9"/><path d="M12 9c-2.7-.8-4.2-2.9-4.2-5.5 2.7.5 4.2 2.5 4.2 5.5z"/><path d="M12 14c2.7-.8 4.2-2.9 4.2-5.5-2.7.5-4.2 2.5-4.2 5.5z"/>',
+    peak:'<path d="M2.5 19.5 8.8 8.5l3.9 6.4 2.6-4.2 6.2 8.8z"/>',
+    jar:'<path d="M9 4.6h6"/><path d="M10.2 4.6c0 2.2-3.2 3.2-3.2 8.2 0 3.2 2.2 5.3 5 5.3s5-2.1 5-5.3c0-5-3.2-6-3.2-8.2"/>',
+    pagoda:'<path d="M3 9.2 6.2 7h11.6L21 9.2z"/><path d="M6.4 14.6 8.6 12.4h6.8l2.2 2.2z"/><path d="M11 14.6v5.6M13 14.6v5.6"/>',
+    hanok:'<path d="M2.8 11.6 7 8.8h10l4.2 2.8"/><path d="M2.8 11.9c3.2 2.2 15.2 2.2 18.4 0"/><path d="M6 12v7M18 12v7"/>',
+    reed:'<path d="M7.5 21c0-7 1.4-11 3.6-14.5"/><path d="M16.5 21c0-5.2-1-8.4-2.8-11"/><path d="M2.5 20.5c3.2 1.6 6.3 1.6 9.5 0s6.3-1.6 9.5 0"/>',
+    maple:'<path d="M12 3.2l1.9 3.6 3.7-1.1-1.6 3.6 3.4 1.8-3.4 1.9 1.2 3.7-3.6-1.4L12 19l-1.6-3.7-3.6 1.4 1.2-3.7L4.6 11l3.4-1.8-1.6-3.6 3.7 1.1z"/>',
+    isles:'<path d="M2 18.5c3 2 6 2 9 0s6-2 9 0"/><path d="M6 13.5c1.7-2.4 4.3-2.4 6 0"/><path d="M14 10.6c1.2-1.8 3-1.8 4.2 0"/>',
+    tangerine:'<circle cx="12" cy="15" r="5.7"/><path d="M12 9.3c0-2 1-3.4 3-3.8"/><path d="M12 9.3c-2-.4-3-1.6-3.4-3.2 2 0 3.4.9 3.4 3.2z"/>'
+  };
+  function rIco(k){
+    return '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
+      (RICO[k] || RICO.peak) + "</svg>";
+  }
   function holesTxt(c){ return c.holes ? c.holes + "홀" : "홀 확인 중"; }
   var CATL = { online:"🌐 온라인 예약", phone:"📞 전화 예약", walkin:"🚶 현장 선착순",
     ref:"📌 참고용(3자)", other:"예약 방식 확인 중", unavailable:"🔒 예약 불가", private:"🏡 민간" };
@@ -926,8 +1026,10 @@
     var nm = (c.featured ? '<span style="color:var(--gold)">★</span> ' : "") + esc(c.name);
     /* v1.95 : 도장에 이미 시도가 서 있으니 시군구부터 — 카드 한 줄이 넘치지 않게 */
     var sub = c.sigungu || regionOf(c);
-    return '<div class="card' + (c.featured ? " feat" : "") + '" data-tone="' + toneOf(i) + '" data-id="' + esc(c.id) + '">' +
-      '<span class="seal">' + esc(regionOf(c).slice(0,2)) + '<small>' + (c.holes ? c.holes + "홀" : "—") + "</small></span>" +
+    /* v1.97 : 그 지역 고유색·심볼을 카드에 실어 배지가 지역마다 다르게 그려집니다. */
+    var rt = rthemeOf(c);
+    return '<div class="card' + (c.featured ? " feat" : "") + '" data-tone="' + toneOf(i) + '" data-id="' + esc(c.id) + '" style="' + rvars(rt) + '">' +
+      '<span class="seal">' + rIco(rt.ico) + '<b>' + esc(regionOf(c).slice(0,2)) + '</b><small>' + (c.holes ? c.holes + "홀" : "—") + "</small></span>" +
       '<span><span class="cname">' + nm + '</span><span class="csub">' + esc(sub) +
         ' · <em>' + esc(holesTxt(c)) + '</em> · <span class="csline">' + esc(catText(c)) +
         (c.food && c.food.length ? ' · <em>🍽️ 맛집 ' + c.food.length + "</em>" : "") + "</span></span></span>" +
@@ -1193,9 +1295,11 @@
     }).join("");
 
     var html = "";
+    /* v1.97 : 상세 머리 도장도 같은 지역 메달 — 채움(홀수) ↔ 크림·지역색 링(짝수), 명품은 금테 */
+    var rt = rthemeOf(c);
     html += '<div class="phead">' + tags.join("") +
-      '<span class="pseal" aria-hidden="true">' + esc(rshort(c).slice(0,2)) +
-      '<small>' + (c.holes ? c.holes + "홀" : "—") + "</small></span></div>";
+      '<span class="pseal' + (c.featured ? " feat" : "") + '" style="' + rvars(rt) + '" aria-hidden="true">' + rIco(rt.ico) +
+      '<b>' + esc(rshort(c).slice(0,2)) + '</b><small>' + (c.holes ? c.holes + "홀" : "—") + "</small></span></div>";
     html += '<h2 class="pname">' + esc(c.name) + "</h2>";
     html += '<p class="pmeta">' + esc([rshort(c), c.sigungu, c.kind].filter(Boolean).join(" · ")) + "</p>";
     if (c.checkedAt){
@@ -1245,8 +1349,15 @@
     S.idx = Math.max(0, Math.min(S.list.length - 1, i));
     var c = S.list[S.idx];
     var body = $("pageBody");
-    /* v1.95 : 이 구장의 팔레트가 상단 바·배경 틴트·제목·구분선·도장·주변 목록까지 이어집니다. */
-    $("pageView").setAttribute("data-tone", toneOf(S.idx));
+    /* v1.95 : 이 구장의 팔레트가 상단 바·배경 틴트·제목·구분선·도장·주변 목록까지 이어집니다.
+       v1.97 : 여기에 그 지역 고유색(--r/--rl/--rd/--rt)까지 실어 상단 바 발치 선과 배지가 지역색을 띱니다. */
+    var pv = $("pageView");
+    var rt = rthemeOf(c);
+    pv.setAttribute("data-tone", toneOf(S.idx));
+    pv.style.setProperty("--r", rt.c);
+    pv.style.setProperty("--rl", rt.l);
+    pv.style.setProperty("--rd", rt.d);
+    pv.style.setProperty("--rt", rt.t);
     body.innerHTML = pageHTML(c);
     $("pIdx").textContent = (S.idx + 1) + " / " + S.list.length;
     $("btnPrevTop").disabled = S.idx === 0;
