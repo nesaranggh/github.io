@@ -1,17 +1,17 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<!-- v2.14 : 🎓 12 자격증 탭 — '아너스 골드 × 국가·협회 자격 패스포트 & 실전 모의고사' (열두 번째 탭).
-     ① body.pg-cert-on — 딥 앰버(#3a2408→#613d0c→#8c5812→#b37418) + 샴페인 골드 테두리, 탭 바 딥 초콜릿,
-        활성 탭 샴페인, 바탕 아이보리 린넨. 다른 11개 탭과 다른 결, 다른 탭으로 가면 원복.
-     ② 패스포트 마스트헤드 — 국가 2급 60타 · 협회 1급 60타 · 심판 3급 4부문 · 필기 5과목.
-     ③ 국가(문체부·sqms·대한체육회) vs 협회(kpga7330.com) 두 갈래 요강·로드맵·링크 3개,
-        2026 확정 일정 10단계와 2027 미공고 배지, 시니어 필기 5과목 전략·난이도.
-     ④ 두문자 12(펼치기·🔊 낭독) · 탈락 함정 10 원탭 퀴즈(한 줄 구분) · AI 성우 3분 구술 모의면접
-        (시각 기준 타이머·30/10초 알림·추궁·자가점검·최근 5회) · 4컷 만화(HTML/SVG, 자동 넘김·함정 3문항) ·
-        10초 리듬송(Web Audio 128BPM·가사 하이라이트·배속) · 60타 계산기·시나리오·체크리스트 16.
-     ⑤ 기록은 이 폰에만(localStorage parkgolf_cert_v214). 실기 배점은 2022~2025 자료와 2026 요약을 연도 배지로 구분.
-     v2.14 / sw v215 -->
+<!-- v2.15 : 🎓 12 자격증 탭 — '아너스 골드 5서브탭 × 제1화 AI 웹툰' (열두 번째 탭).
+     ① 5서브탭 버리 — 요강·일정 / 필기 전략 / 두문자·퀴즈 / 구술·실기 / 만화·리듬송.
+        아너스 골드 바(단추 48px·가로 넘침 0), 스크롤해도 머리·탭줄 아래에 붙고(overflow-x:clip),
+        칸마다 스크롤 위치를 기억하고 처음 열 때는 바 바로 아래에서 시작. 좌우 화살표키로 이동.
+     ② 본문은 그대로·배치만 5칸으로 — 국가/협회 요강·2026 일정·필기 5과목·운동역학/생리학 6장·과목 키워드·
+        탈락 10·두문자 12·함정 퀴즈 10·3분 구술·60타 계산·체크 16·리듬송. 칸마다 리드 한 줄 + '다음 칸' 단추.
+     ③ 제1화 4컷 만화 = 실제 AI 일러스트(assets/cert_comic_ep1_c1~c4.webp, 640px WebP 합 154KB,
+        그림 안 글자 0) — 세로 웹툰 한 칸씩, 자동 넘김·누르면 깜짝 모션(팝/부들부들), 제2화 예고 티저.
+     ④ 패스포트 마스트헤드(국가 2급 60타·협회 1급 60타·심판 3급 4부문·필기 5과목), 출처·저장은 늘 보이는 바닥글.
+     ⑤ 기록은 이 폰에만(localStorage parkgolf_cert_v214). 다른 11개 탭 무손상.
+     v2.15 / sw v216 -->
 <meta charset="UTF-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -105,7 +105,7 @@
 <!-- v1.77 : 📸 9 학교 「AI 3초 스윙 진단」을 스크린 프로버전으로 전면 교체 — ① 어두운 단색 무대를 버리고 맑은 하늘·해·구름·먼 산·나무 숲·원근 페어웨이(깎은 잔디 줄무늬)·벙커·그린, 티박스 매트와 홀컵·붉은 깃발이 있는 실사풍 타석으로 다시 그렸습니다. ② 60mm 딤플 없는 파크골프공이 임팩트 뒤 실제로 날아가며 빛나는 탄도 트레이서·착지 링·바운스·먼지·거리 표시(48m/18m/6m)를 보여 주고, 드라이버는 힘찬 포물선+런, 어프로치는 부드러운 로브+스톱, 퍼팅은 잔디 위 매끈한 직선 롤링으로 샘플마다 다르게 날아갑니다. ③ 스틱맨을 폐기하고 모자(바이저)·얼굴·카라티·베스트·장갑 낀 손·바지·골프화에 그라데이션 음영과 지면 그림자를 갖춘 입체 스포츠 마네킹 골퍼로 다시 그렸고, 클럽도 원목 말렛 헤드+수직 카본 페이스+바닥 황동 솔+무광 카본 샤프트가 스윙 각도에 맞춰 회전합니다. ④ 반투명 에메랄드·골드 스윙 플레인 밴드와 선명한 클럽 헤드 잔상 라인(스윙 궤적선), 어드레스 50:50 → 백스윙 35:65 → 임팩트 70:30 → 피니시 85:15로 실시간 움직이는 체중이동 발판 게이지(모션플레이트)를 넣었습니다. ⑤ 상단에 반투명 다크글래스 키오스크 HUD(템포 2.8:1 · 진자 안정도 94% · 페이스 각 · 예상 비거리)를 띄우고, ▶재생·0.5배속·4단계 점프에 🐌 0.25배속 초슬로우 버튼을 더했습니다. ⑥ 내 영상·사진을 올렸을 때 척추각·어깨 수평선·스윙 아크 기준선을 겹쳐 보는 ‘📐 나스모 기준선’ 토글(기본 ON)을 넣었고, 교실 TV 수업 모드 6단계(swgBigCanvas)도 같은 렌더러를 써서 TV에서 0.25배속까지 됩니다. 기존 촬영·샘플·나란히/겹쳐·교정 포인트 음성·1·4주차 기록·저장 데이터·주소는 그대로이고, 공용 SW 캐시 v178·아이콘/manifest 쿼리 ?v=178로 올렸습니다. -->
 <!-- v1.76 : 🗑️ 5 공지 '인물 감사 엽서형'에서 초록 지도자 테마를 완전히 걷어냈습니다 — 캐릭터 선택 버튼과 기본값, 이미지를 모두 지우고 남 임원진(네이비 점퍼)·여 임원진(핑크 점퍼) 2종만 남겼습니다. 예전에 초록을 골라 저장해 둔 설정은 앱을 열 때 자동으로 남 임원진으로 바뀌고, 3 조편성의 [💌 감사 카드 만들기]에서도 두 종만 씁니다. 프리셋 이름은 '마무리 감사(2종)', 안내 문구도 2종 기준으로 다듬었습니다. 함께 🌅 집결 안내 일러스트형 모양을 새로 넣었습니다 — 회원님들께 인사하는 일러스트(notices/gathering_illust.webp, 1000px WebP) 위에 날짜는 가운데 달력, 시간·장소는 큰 배너, 내용은 오른쪽 점선 말풍선, 인사·서명은 아래 띠에 얹고, [원본 이미지 그대로 저장]도 됩니다. 🌅 아침 리마인드 프리셋과 3 조편성 [🌅 집결 안내 카드]가 이 모양으로 바로 이어집니다. 기능·저장 데이터·주소는 그대로, 공용 SW 캐시 v177. -->
 <!-- v1.75 : 📢 범용·비밀병기 공지 탭 대폭 강화 — ① 5 공지 프리셋 4종→14종(규칙·경기 / 날씨·안전 / 모임·행사 / 회원·운영 4묶음: 로컬룰·에티켓10가지·협회대회요강·우천휴장·폭염한파·아침리마인드·회식·월례회·번개라운딩·홀인원축하·정기총회·신입환영·회비결산·마무리감사)을 누르면 제목·본문·날짜·장소·시간·회비와 어울리는 모양까지 한 번에 세팅 ② 공지 모양 3종→8종 — 🦸 에티켓 10컷형(원본 인포그래픽 10컷 그대로 + 아래 날짜·모임명·서명 띠) · 💌 인물 감사 엽서형(네이비 남 임원진/핑크 여 임원진 2종, 오른쪽 메모지에 제목·본문, 아래 종이 쪽지에 인사말, 나무 팻말에 서명, '원본 이미지 그대로' 토글) · 📰 스포츠 신문 특보형(제호·속보 배지·헤드라인·리드·정보표·2단 기사) · 🎫 D-Day 티켓형(날짜로 D-Day 자동 계산, 절취선 스텁·체크리스트·바코드) · 🚨 긴급 기상·결산 영수증형(지그재그 영수증·품목/금액·합계) ③ 3 조편성 공지 — 공지란 위 원클릭 칩 6종(📍집결·주차 📜로컬룰 ☔우천·안전 🍻식사·뒷풀이 💌마무리감사 ✅핵심에티켓), [🎨 에티켓 10가지 저장]·[💌 감사 카드 만들기] 빠른 연결, 대진표 PNG 하단을 구분선·📢 공지사항 뱃지·넉넉한 여백의 카드형 푸터로 개편(글자별 글꼴·색·공지 바탕색 유지), 카톡 복사에 공지사항+핵심 에티켓 한 줄 추가 ④ 새 이미지 4장을 notices/ 에 1000px WebP(약 220KB)로 최적화해 저장소 용량 절약. 공용 SW 캐시 v176. -->
-<title>파크골프 경기위원장 · 조편성·공지·코스공략·3D드론뷰·AI학교·3D입체스윙스튜디오·교실TV수업모드·4주전후기록·기관보고서·기록원스코어카드·전국예약컨시어지·XR파크룸수업OS·파크핏4주성과리포트·구장팟캐스트서머리·AI캐디팟캐스트·성우배속0.1단위·프로캐디야디지북·오디오스튜디오데크·홀퀵점프·필드메모·라이브리더보드·원탭스텝퍼·포디움시상·드래프트본부·팀컬러조카드·규칙키캡·지식도감·플립퀴즈·암기장·매거진공지포스터스튜디오·테마스킨3종·낙관스탬프·아카데미캠퍼스·코치보드·4주커리큘럼·3D강의키캡·코치노트·클럽하우스로스터·원탭출석부·회원카드데크·레프리심판실·규칙보드·컨트롤데크·시뮬레이션프리뷰·프리셋키캡6종·시즌아카이브볼트·라운드타임라인·클럽통계대시보드·공지자유편집·백지재창작·내공지프리셋·신작프리셋4종·자격패스포트·국가협회자격·두문자암기·3분구술모의면접·함정퀴즈·60타채점 v2.14</title>
+<title>파크골프 경기위원장 · 조편성·공지·코스공략·3D드론뷰·AI학교·3D입체스윙스튜디오·교실TV수업모드·4주전후기록·기관보고서·기록원스코어카드·전국예약컨시어지·XR파크룸수업OS·파크핏4주성과리포트·구장팟캐스트서머리·AI캐디팟캐스트·성우배속0.1단위·프로캐디야디지북·오디오스튜디오데크·홀퀵점프·필드메모·라이브리더보드·원탭스텝퍼·포디움시상·드래프트본부·팀컬러조카드·규칙키캡·지식도감·플립퀴즈·암기장·매거진공지포스터스튜디오·테마스킨3종·낙관스탬프·아카데미캠퍼스·코치보드·4주커리큘럼·3D강의키캡·코치노트·클럽하우스로스터·원탭출석부·회원카드데크·레프리심판실·규칙보드·컨트롤데크·시뮬레이션프리뷰·프리셋키캡6종·시즌아카이브볼트·라운드타임라인·클럽통계대시보드·공지자유편집·백지재창작·내공지프리셋·신작프리셋4종·자격패스포트·국가협회자격·두문자암기·3분구술모의면접·함정퀴즈·60타채점 v2.15</title>
 <!-- v1.74 : 🎨 비밀병기 앱 아이콘 교체(사용자 선택 2번 · 새 원본 pro_pg5_02) — 금빛 이중 원 안에 원목 파크골프 헤드와 에메랄드 공, 좌우 월계관을 담은 '마스터스 메달리언 v2'로 홈 화면 아이콘을 바꿨습니다. 180·192·512 풀블리드(여백 0%) + maskable 192·512(피사체 79%·원형 마스크 안에 월계 인장·그립 끝·하단 헤드가 들어오게, 바깥은 아이보리 톤) + 앱 안 헤더 로고(icon-pro-header.png)까지 모두 새 그림으로 교체했고, 캐시가 남지 않도록 아이콘·manifest 쿼리를 ?v=175, 공용 SW 캐시를 v175로 올렸습니다. 핀치 줌(v1.73에서 해제)은 그대로 두었고, 앱 이름·주소·기능·JS·저장 데이터는 그대로입니다. -->
 <!-- v1.73 : 📊 파크핏(ParkFit) 4주 성과 리포트 — 9 학교 탭, 🏛️ XR·스크린 파크룸 수업 OS 카드 아래. ① 수강생 이름·반 구분(시니어 기본반·인지케어 집중반·3세대 짝꿍반) ② 1주차(사전)와 4주차(사후)의 4대 지표(하체 균형 안정성·보행·스윙 리듬·인지·규칙 반응·스윙 자세 정확도, 0~100점)를 큰 −·＋ 버튼과 슬라이더로 입력(초기값 62/58/65/60 → 81/79/84/82, '초기값은 예시 수치' 안내) ③ 1주차 연한 회색 vs 4주차 에메랄드 그린 가로 비교 바·변화량(+19점)과 종합 평균·향상률(+33%) 배지 실시간 자동 계산 ④ 🖼️ 성과 리포트 이미지 저장(Canvas 1080×1440 PNG, 한국어 폰트) · 📋 기관 보고용 요약 복사(토스트). 저장 키는 parkgolf_parkfit_v173 하나만 새로 쓰고, 범용·심판·기록원·예약 허브·로고·회전 설정은 건드리지 않았습니다. 공용 SW 캐시는 v174, 아이콘·manifest 쿼리는 ?v=173으로 올렸습니다. 함께, 어르신·강사가 두 손가락으로 화면을 확대·축소(핀치 줌)할 수 있게 viewport의 maximum-scale=1.0·user-scalable=no 제한을 풀어 width=device-width, initial-scale=1.0, viewport-fit=cover로 바꿨습니다(서명판 .rec-sign의 touch-action:none은 그리기용으로만 남김). -->
 <!-- v1.72 : 🎨 앱 아이콘 교체(사용자 선택 1번) — 골드 월계관 인장에 원목 파크골프체와 에메랄드 공을 담은 '마스터스 메달리언'으로 홈 화면 아이콘을 바꿨습니다. 180·192·512 풀블리드(여백 0%)에 더해 maskable 192·512는 피사체를 79%로 줄여 원형 마스크에서도 월계 인장·그립 끝·하단 헤드가 잘리지 않게 하고 바깥은 아이보리 바탕색으로 자연스럽게 이어 붙었습니다. 앱 안 헤더 로고도 새 그림(icon-pro-header.png)으로 교체했고, 캐시가 남지 않도록 아이콘·manifest 쿼리를 ?v=172, 공용 SW 캐시를 v173으로 올렸습니다. 앱 이름·주소·기능·JS·저장 데이터는 그대로입니다. -->
@@ -9060,6 +9060,9 @@ body.pg-history-on .ai-fab { display: none; }
    ② 패스포트 마스트헤드 — 국가 2급 60타 · 협회 1급 60타 · 심판 3급 4부문 · 필기 5과목.
    ③ 공식 요강·로드맵 · 2026 확정 일정 / 2027 미공고 · 시니어 필기 전략.
    ④ 두문자 12 · 함정 퀴즈 10 · AI 성우 3분 구술 · 4컷 만화 · 10초 리듬송 · 60타 채점표.
+   v2.15 : 위 ③④를 5개 서브탭(요강·일정 / 필기 전략 / 두문자·퀴즈 / 구술·실기 / 만화·리듬송)으로 나눠
+   한 번에 한 칸만 보이게 묶었다. 금빛 바(48px 단추), 스크롤해도 머리·탭줄 아래에 붙고,
+   칸마다 스크롤을 기억한다. 만화는 AI 일러스트(assets/cert_comic_ep1_c1~c4.webp)로 교체.
    시니어 가독성(본문 14~15px) · 이 탭 단추 44px 이상 · 가로 넘침 0.
    ===================================================================== */
 
@@ -9136,11 +9139,13 @@ body.pg-cert-on .ai-fab { display: none; }
   --ct-laurel: #556b2f;
   --ct-laurel-l: #7b9147;
   --ct-red: #9d2c22;
+  /* v2.15 : sticky 서브탭 바가 화면에 붙도록 — hidden 은 스크롤 컨테이너를 만들어 sticky 를 가둔다. clip 은 가두지 않는다. */
   overflow-x: hidden;
+  overflow-x: clip;
   padding: 0 12px 14px;
 }
 #tab-cert * { box-sizing: border-box; }
-#tab-cert .crt-mast, #tab-cert .crt-card, #tab-cert .crt-mn, #tab-cert .crt-lab { scroll-margin-top: 142px; }
+#tab-cert .crt-mast, #tab-cert .crt-card, #tab-cert .crt-mn, #tab-cert .crt-lab, #tab-cert .crt-subpane { scroll-margin-top: 206px; }
 #tab-cert .crt-lab {
   display: flex; align-items: center; gap: 7px; flex-wrap: wrap; row-gap: 4px;
   margin: 18px 0 9px; font-size: 13px; font-weight: 900; letter-spacing: -.2px; color: #4a2c0a;
@@ -9154,6 +9159,113 @@ body.pg-cert-on .ai-fab { display: none; }
 #tab-cert .crt-lab-note {
   margin-left: auto; font-size: 10.5px; font-weight: 800; color: #8a7550; letter-spacing: -.1px;
 }
+
+/* ---------- v2.15 : 5개 서브탭 바 (아너스 골드) ---------- */
+.crt-barspot { display: block; width: 1px; height: 0; margin: 0; padding: 0; pointer-events: none; }
+.crt-subtabs {
+  position: sticky; z-index: 13;
+  top: calc(var(--header-h, 76px) + var(--tabs-h, 44px));
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px;
+  margin: 12px 0 10px; padding: 4px;
+  border-radius: 15px; border: 1.5px solid #d8b45a;
+  background: linear-gradient(180deg,#fffaf0 0%,#f6ecd6 100%);
+  box-shadow: 0 4px 12px rgba(58,36,8,.14), inset 0 1px 0 #fff;
+}
+.crt-subtab {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  min-height: 48px; padding: 5px 2px 4px; cursor: pointer;
+  border: 1px solid transparent; border-radius: 11px; background: transparent;
+  color: #6b5a3c; font-family: inherit; -webkit-tap-highlight-color: transparent;
+  transition: background .16s, color .16s, border-color .16s, box-shadow .16s, transform .1s;
+}
+.crt-subtab > i { font-style: normal; font-size: 15px; line-height: 1.05; filter: saturate(.82); }
+.crt-subtab > span { font-size: 10.5px; font-weight: 900; letter-spacing: -.4px; white-space: nowrap; }
+.crt-subtab > em { font-style: normal; font-size: 8px; font-weight: 800; letter-spacing: -.2px; color: #9a8763; white-space: nowrap; }
+.crt-subtab:active { transform: translateY(1px); }
+.crt-subtab.on {
+  color: #fff8e2; border-color: #8c5812;
+  background: linear-gradient(180deg,#8c5812 0%,#6b430e 58%,#4a2c0a 100%);
+  box-shadow: inset 0 1px 0 rgba(255,235,180,.34), 0 3px 8px rgba(58,36,8,.3);
+}
+.crt-subtab.on > i { filter: none; }
+.crt-subtab.on > em { color: #f0d79c; }
+.crt-subtab.on > span { text-shadow: 0 1px 2px rgba(24,13,2,.45); }
+@media (max-width: 345px) {
+  .crt-subtab > em { display: none; }
+  .crt-subtab > span { font-size: 9.5px; letter-spacing: -.5px; }
+}
+
+/* ---------- v2.15 : 서브탭 패널 · 리드 · 다음 칸 ---------- */
+.crt-subpane { display: block; animation: crtSubIn .18s ease both; }
+.crt-subpane[hidden] { display: none !important; }
+.crt-subpane:focus { outline: none; }
+@keyframes crtSubIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .crt-subpane { animation: none; } }
+.crt-lead {
+  margin: 0 0 2px; padding: 10px 11px 9px; border-radius: 13px;
+  border: 1px solid #e6d5b0;
+  background: linear-gradient(150deg,#fffdf6 0%,#fdf6e6 56%,#f8eed8 100%);
+  box-shadow: inset 0 1px 0 #fff;
+}
+.crt-lead-hd { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; margin-bottom: 4px; }
+.crt-lead-hd > b { font-size: 14px; font-weight: 900; color: #4a2c0a; letter-spacing: -.5px; }
+.crt-lead-hd > em { font-style: normal; font-size: 10.5px; font-weight: 800; color: #8a7550; letter-spacing: -.2px; }
+.crt-lead > p { margin: 0 0 7px; font-size: 12px; line-height: 1.6; color: #6f5f47; word-break: keep-all; }
+.crt-lead > p b { color: #8c5812; }
+.crt-lead-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.crt-lead-chips > span {
+  font-size: 9.5px; font-weight: 900; letter-spacing: -.2px; color: #7a531a;
+  padding: 3px 7px; border-radius: 999px; background: #fff8e6; border: 1px solid #e3c78e;
+}
+.crt-next { margin: 14px 0 4px; }
+.crt-next > button {
+  display: flex; align-items: center; gap: 8px; width: 100%; min-height: 46px; padding: 0 12px;
+  border-radius: 13px; border: 1.5px solid #d8b45a; cursor: pointer; font-family: inherit;
+  background: linear-gradient(180deg,#fffaf0,#f7ecd6); color: #4a2c0a;
+  box-shadow: 0 2px 0 #e2cfa8;
+}
+.crt-next > button > b {
+  font-size: 9.5px; font-weight: 900; color: #8c5812; letter-spacing: .2px;
+  border: 1px solid #e3c78e; border-radius: 999px; padding: 2px 6px; flex: 0 0 auto;
+}
+.crt-next > button > span { flex: 1 1 auto; min-width: 0; text-align: left; font-size: 12.5px; font-weight: 900; letter-spacing: -.4px; }
+.crt-next > button > i { font-style: normal; font-size: 15px; font-weight: 900; color: #b37418; flex: 0 0 auto; }
+.crt-next > button:active { transform: translateY(1px); box-shadow: none; }
+.crt-footwrap { margin: 16px 0 2px; padding: 10px 11px; border-radius: 12px; background: #fffaf0; border: 1px dashed #e0cba0; }
+.crt-footwrap .crt-foot { margin: 0; padding-top: 0; border-top: none; }
+
+/* ---------- v2.15 : 제2화 예고 티저 — 1화 끝에서 다음 화를 기다리게 ---------- */
+.crt-teaser {
+  position: relative; overflow: hidden; margin: 13px 0 2px; padding: 11px 12px 11px;
+  border-radius: 14px; border: 1.5px dashed #d8b45a; color: #f6e6c4;
+  background:
+    repeating-linear-gradient(45deg, rgba(255,226,160,.05) 0 1px, rgba(255,226,160,0) 1px 7px),
+    linear-gradient(150deg,#2b1906 0%,#4a2c0a 60%,#6b430e 100%);
+  box-shadow: 0 6px 16px rgba(43,25,6,.22);
+}
+.crt-teaser::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(115deg, rgba(255,236,180,0) 38%, rgba(255,236,180,.15) 50%, rgba(255,236,180,0) 62%);
+  background-size: 260% 100%; animation: crtShine 5s ease-in-out infinite;
+}
+@keyframes crtShine { 0%,100% { background-position: 125% 0; } 50% { background-position: -25% 0; } }
+.crt-teaser-lab {
+  position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 4px;
+  font-size: 9.5px; font-weight: 900; letter-spacing: .8px; color: #3a2408;
+  background: linear-gradient(180deg,#fff8e0,#dfbe70); padding: 2px 8px; border-radius: 999px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.8);
+}
+.crt-teaser > b { position: relative; z-index: 1; display: block; margin: 7px 0 4px; font-size: 14.5px; font-weight: 900; color: #fff8e6; letter-spacing: -.55px; line-height: 1.38; }
+.crt-teaser > p { position: relative; z-index: 1; margin: 0; font-size: 11.5px; line-height: 1.6; color: #e6d3ad; word-break: keep-all; }
+.crt-teaser > p b { color: #f7e7bd; }
+.crt-teaser > button {
+  position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; gap: 6px;
+  width: 100%; min-height: 44px; margin-top: 10px; cursor: pointer; font-family: inherit;
+  border-radius: 11px; border: 1px solid rgba(216,180,90,.55);
+  background: rgba(255,244,214,.1); color: #fdf6e4; font-size: 12px; font-weight: 900; letter-spacing: -.3px;
+}
+.crt-teaser > button:active { transform: translateY(1px); background: rgba(255,244,214,.18); }
+@media (prefers-reduced-motion: reduce) { .crt-teaser::after { animation: none; } }
 
 /* ---------- ① 패스포트 마스트헤드 ---------- */
 .crt-mast {
@@ -9672,19 +9784,42 @@ body.pg-cert-on .ai-fab { display: none; }
 .crt-hist-row > em { margin-left: auto; flex: 0 0 auto; font-style: normal; color: #8a7550; }
 .crt-hist-empty { font-size: 11.5px; color: #8a7550; font-weight: 700; padding: 6px 2px; }
 
-/* ---------- ⑧ 4컷 만화 ---------- */
-.crt-comic { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+/* ---------- ⑧ 4컷 만화 (v2.15 : AI 웹툰 일러스트) ---------- */
+.crt-comic { display: grid; grid-template-columns: repeat(auto-fit, minmax(232px, 1fr)); gap: 7px; }
 .crt-cut {
   position: relative; border-radius: 11px; overflow: hidden; background: #eef1e2;
   border: 2px solid #2b2114; box-shadow: 0 2px 0 #cdb98f;
   transition: box-shadow .18s ease, transform .18s ease;
 }
-.crt-cut svg { display: block; width: 100%; height: auto; }
+.crt-cut svg, .crt-cut img.crt-ill { display: block; width: 100%; height: auto; }
+.crt-cut img.crt-ill { background: linear-gradient(160deg,#eef4e4,#e4eccf); }
 .crt-cut.playing { box-shadow: 0 0 0 3px rgba(216,180,90,.65), 0 2px 0 #cdb98f; transform: translateY(-1px); }
+/* v2.15 : 만화인데 캐릭터가 깜짝 움직인다 — 컷이 차례가 되면 팝, 3컷(김 반장 놀람)은 살짝 부들부들 */
+.crt-cut img.crt-ill { transform-origin: 50% 60%; }
+.crt-cut.playing img.crt-ill { animation: crtIllPop .52s cubic-bezier(.2,1.25,.42,1) both; }
+.crt-cut.crt-cut-zap.playing img.crt-ill { animation: crtIllShake .58s ease-in-out both; }
+.crt-cut.zap img.crt-ill { animation: crtIllShake .58s ease-in-out both; }
+.crt-cut.pop img.crt-ill { animation: crtIllPop .52s cubic-bezier(.2,1.25,.42,1) both; }
+@keyframes crtIllPop {
+  0% { transform: scale(.962); filter: brightness(1.06); }
+  55% { transform: scale(1.022); }
+  100% { transform: scale(1); filter: brightness(1); }
+}
+@keyframes crtIllShake {
+  0%,100% { transform: translateX(0) rotate(0); }
+  14% { transform: translateX(-4px) rotate(-.55deg); }
+  28% { transform: translateX(4px) rotate(.55deg); }
+  42% { transform: translateX(-3px) rotate(-.35deg); }
+  58% { transform: translateX(3px) rotate(.3deg); }
+  76% { transform: translateX(-1.5px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .crt-cut.playing img.crt-ill, .crt-cut.crt-cut-zap.playing img.crt-ill, .crt-cut.zap img.crt-ill, .crt-cut.pop img.crt-ill { animation: none; }
+}
 .crt-cap {
   background: rgba(255,250,240,.94); border-top: 1.5px solid #2b2114; padding: 4px 6px 5px;
 }
-.crt-cap p { margin: 0; font-size: 11px; line-height: 1.42; font-weight: 800; color: #2b2114; word-break: keep-all; }
+.crt-cap p { margin: 0; font-size: 11.5px; line-height: 1.45; font-weight: 800; color: #2b2114; word-break: keep-all; }
 .crt-cap p > b { color: #8c5812; font-weight: 900; }
 .crt-cap p.narr { font-size: 10px; color: #5a4c38; font-weight: 700; }
 .crt-cut-no {
@@ -9921,7 +10056,7 @@ body.pg-cert-on .ai-fab { display: none; }
   <div class="header-top">
     <img class="brand-logo" src="icons/icon-pro-header.png?v=182" alt="파크골프 AI 프로 — 골드 월계관 마스터스 메달리언" width="40" height="40" decoding="async">
     <div class="title" id="headerTitle">파크골프 경기위원장 조편성</div>
-    <span class="badge-ver">v2.14</span>
+    <span class="badge-ver">v2.15</span>
   </div>
   <div class="sub-status" id="headerStatus">참석 0명 · 선택 홀 0개 · 직전 이력 없음</div>
 </div>
@@ -11439,6 +11574,8 @@ body.pg-cert-on .ai-fab { display: none; }
 
 <!-- =====================================================================
      v2.14 : 🎓 12 자격증 — '아너스 골드 × 국가·협회 자격 패스포트 & 실전 모의고사'
+     v2.15 : 자격증 탭 5서브탭(요강·일정 / 필기 전략 / 두문자·퀴즈 / 구술·실기 / 만화·리듬송)
+             + 제1화 4컷 AI 웹툰 일러스트(assets/cert_comic_ep1_c1~c4.webp)
      ===================================================================== -->
   <div id="tab-cert" class="panel">
     <!-- ① 패스포트 마스트헤드 -->
@@ -11457,16 +11594,10 @@ body.pg-cert-on .ai-fab { display: none; }
           <path d="M30 33.4c-3.2 0-5.4 1.6-6.6 4.2h13.2c-1.2-2.6-3.4-4.2-6.6-4.2Z" fill="#f4d99a" opacity=".9"/>
         </svg>
           <span class="crt-kick">Honors Gold · Certification Passport</span>
-          <span class="crt-vol">v2.14</span>
+          <span class="crt-vol">v2.15</span>
         </div>
         <h2 class="crt-h1">아너스 골드 <em>자격 패스포트</em></h2>
-        <p class="crt-sub">국가 <b>생활스포츠지도사(파크골프)</b>와 협회 <b>지도자·심판</b> — 두 갈래 요강을 한 장에 모으고, <b>3분 구술</b>과 <b>60타 실기</b>를 이 자리에서 연습합니다.</p>
-        <div class="crt-path">
-          <i><b>①</b>요강·일정</i>
-          <i><b>②</b>두문자·함정</i>
-          <i><b>③</b>3분 구술</i>
-          <i><b>④</b>60타 실기</i>
-        </div>
+        <p class="crt-sub">국가 <b>생활스포츠지도사(파크골프)</b>와 협회 <b>지도자·심판</b> — 두 갈래 요강부터 <b>3분 구술</b>·<b>60타 실기</b>까지, <b>다섯 서브탭</b>에 하나씩 담았습니다. 지금 필요한 한 칸만 펼쳐 보세요.</p>
         <span class="crt-note">공식 요강·보도·수험 후기 <b>43건</b>을 2026-12-13에 확인해 정리했습니다. 값마다 <b>연도 배지</b>(2026 확정 / 2025 자료 / 2차 자료)를 붙였고, <b>2027년 국가시험 일정은 아직 미공고</b>입니다. 이 탭의 모의문제·모범답변은 공개 규정을 근거로 새로 쓴 학습자료입니다.</span>
       </div>
       <div class="crt-stats" id="crtStats">
@@ -11477,8 +11608,35 @@ body.pg-cert-on .ai-fab { display: none; }
       </div>
     </section>
 
-    <!-- ② 공식 요강 & 로드맵 -->
-    <div class="crt-lab"><b>2</b>공식 요강 &amp; 로드맵<span class="crt-lab-note">국가 ↔ 협회, 먼저 갈래를 정하세요</span></div>
+    
+    <!-- ①-b v2.15 : 5개 서브탭 바 — 아너스 골드 -->
+    <span class="crt-barspot" id="crtBarSpot" aria-hidden="true"></span>
+    <nav class="crt-subtabs" id="crtSubtabs" role="tablist" aria-label="자격증 서브탭" onkeydown="crtSubKey(event)">
+      <button type="button" class="crt-subtab on" role="tab" id="crtSubTabGuide" data-sub="guide" aria-controls="crtSubGuide" aria-selected="true" tabindex="0" onclick="crtSub('guide')">
+        <i>📋</i><span>요강·일정</span><em>국가·협회</em>
+      </button>
+      <button type="button" class="crt-subtab" role="tab" id="crtSubTabPaper" data-sub="paper" aria-controls="crtSubPaper" aria-selected="false" tabindex="-1" onclick="crtSub('paper')">
+        <i>📘</i><span>필기 전략</span><em>5과목·키워드</em>
+      </button>
+      <button type="button" class="crt-subtab" role="tab" id="crtSubTabDrill" data-sub="drill" aria-controls="crtSubDrill" aria-selected="false" tabindex="-1" onclick="crtSub('drill')">
+        <i>🧠</i><span>두문자·퀴즈</span><em>12 + 10</em>
+      </button>
+      <button type="button" class="crt-subtab" role="tab" id="crtSubTabExam" data-sub="exam" aria-controls="crtSubExam" aria-selected="false" tabindex="-1" onclick="crtSub('exam')">
+        <i>🎤</i><span>구술·실기</span><em>3분·60타</em>
+      </button>
+      <button type="button" class="crt-subtab" role="tab" id="crtSubTabFun" data-sub="fun" aria-controls="crtSubFun" aria-selected="false" tabindex="-1" onclick="crtSub('fun')">
+        <i>😂</i><span>만화·리듬송</span><em>웹툰 4컷</em>
+      </button>
+    </nav>
+
+    <!-- v2.15 서브탭 · 📋 요강·일정 -->
+    <section class="crt-subpane on" id="crtSubGuide" role="tabpanel" aria-labelledby="crtSubTabGuide" tabindex="0">
+      <div class="crt-lead">
+        <div class="crt-lead-hd"><b>📋 요강·일정</b><em>국가 ↔ 협회 두 갈래</em></div>
+        <p>발급기관이 다르면 다른 자격입니다. <b>문화체육관광부장관 명의(국가)</b>와 <b>(사)대한파크골프협회 등록민간자격</b>을 나란히 놓고, 2026 확정 일정과 2027 미공고를 함께 봅니다.</p>
+        <div class="crt-lead-chips"><span>2갈래</span><span>2026 확정</span><span>2027 미공고</span></div>
+      </div>
+    <div class="crt-lab"><b>1</b>공식 요강 &amp; 로드맵<span class="crt-lab-note">국가 ↔ 협회, 먼저 갈래를 정하세요</span></div>
     <section class="crt-card">
       <div class="crt-card-hd">
         <b>두 갈래 자격</b>
@@ -11546,8 +11704,7 @@ body.pg-cert-on .ai-fab { display: none; }
       </div>
     </section>
 
-    <!-- ③ 2026 확정 일정 · 2027 미공고 -->
-    <div class="crt-lab"><b>3</b>2026 확정 일정 &amp; 2027<span class="crt-lab-note">참고용 · 접수 전 공고 재확인</span></div>
+        <div class="crt-lab"><b>2</b>2026 확정 일정 &amp; 2027<span class="crt-lab-note">참고용 · 접수 전 공고 재확인</span></div>
     <section class="crt-card">
       <div class="crt-card-hd">
         <b>국가자격 시행계획</b>
@@ -11569,8 +11726,19 @@ body.pg-cert-on .ai-fab { display: none; }
       <div class="crt-tip"><b>📅</b><div><b>2027년 계획은 2026-12-13 현재 미공고</b>입니다. 2026년 계획도 <b>1월 16일</b>에 공지됐으니, 1월 전후로 <b>sqms 공지</b>를 확인하고 날짜가 나오면 이 탭 기준을 그해 공고로 바꾸세요. 실기와 구술은 <b>다른 날·다른 장소</b>일 수 있어 각각 입실 시간을 확인해야 합니다.</div></div>
     </section>
 
-    <!-- ④ 시니어 필기 전략 & 5과목 추천 -->
-    <div class="crt-lab"><b>4</b>시니어 필기 전략 &amp; 5과목<span class="crt-lab-note">7중 5의 부담을 ‘문’으로</span></div>
+      <div class="crt-next">
+        <button type="button" onclick="crtSub('paper')"><b>다음</b><span>📘 필기 전략 — 5과목·키워드</span><i>→</i></button>
+      </div>
+      </section>
+
+    <!-- v2.15 서브탭 · 📘 필기 전략 -->
+    <section class="crt-subpane" id="crtSubPaper" role="tabpanel" aria-labelledby="crtSubTabPaper" hidden tabindex="0">
+      <div class="crt-lead">
+        <div class="crt-lead-hd"><b>📘 필기 전략</b><em>7중 5의 부담을 ‘문’으로</em></div>
+        <p>암기·상식 비중이 높은 <b>5과목</b>으로 합격을 잡고, 운동역학·운동생리학은 <b>현장 지도</b>의 근거로 최소 핵심만. 아래 과목별 키워드와 탈락 패턴 10으로 마무리합니다.</p>
+        <div class="crt-lead-chips"><span>5과목 추천</span><span>역학·생리 6장</span><span>탈락 10</span></div>
+      </div>
+    <div class="crt-lab"><b>1</b>시니어 필기 전략 &amp; 5과목<span class="crt-lab-note">7중 5의 부담을 ‘문’으로</span></div>
     <section class="crt-card">
       <div class="crt-card-hd">
         <b>과목 선택 지도</b>
@@ -11639,8 +11807,64 @@ body.pg-cert-on .ai-fab { display: none; }
       <div class="crt-tip"><b>🎯</b><div><b>시니어 추천 경로</b> — ① <b>노인스포츠지도사 먼저</b>(필수 1과목이 가장 쉬워 선택 부담이 4과목) → ② 생활 2급은 <b>추가취득</b>(실기+구술+스포츠윤리교육)으로. ③ 기출 3개년 3회독 + 오답노트, ④ <b>필기 합격 다음 해 1회 면제</b>를 활용하세요.</div></div>
     </section>
 
-    <!-- ⑤ 두문자 암기 카드 12선 -->
-    <div class="crt-lab"><b>5</b>핵심 두문자 암기 12선<span class="crt-lab-note">탭하면 해설 · 🔊 귀로도</span></div>
+        <div class="crt-lab"><b>2</b>필기 요약 &amp; 실전 인텔<span class="crt-lab-note">후기에서 반복된 탈락 10</span></div>
+    <section class="crt-card">
+      <div class="crt-card-hd"><b>과목별 키워드</b><span class="crt-badge y26">필기</span></div>
+      <div class="crt-acc">
+        <details><summary><b>1</b>파크골프 일반<em>6키워드</em></summary><div class="crt-acc-body">
+          <p><b>2000년대 초 일본에서 시작</b>된 뉴스포츠 · 고령자도 쉽게 즐기는 생활체육 · 클럽 1개·공 1개로 18홀 · 걷기·균형·유연성·심폐 향상 · 세대 통합·사회적 교류 · 9홀 33타·18홀 66타.</p>
+          <p>예상: 파크골프의 유래와 운동 효과를 3가지 이상 설명하시오.</p></div></details>
+        <details><summary><b>2</b>용구·공인기준<em>6키워드</em></summary><div class="crt-acc-body">
+          <p>클럽 <b>86cm 이하</b>·<b>600g 이하</b>·헤드 목재·샤프트 카본/유리섬유 · 공 지름 <b>6cm</b>·무게 <b>80~95g</b>·플라스틱 · 티 높이 2.3cm 이하·고무 · 볼마커·예비공 · 협회 공인인증품목 확인.</p>
+          <p>예상: 파크골프 클럽과 공의 규격을 쓰시오.</p></div></details>
+        <details><summary><b>3</b>코스·시설<em>6키워드</em></summary><div class="crt-acc-body">
+          <p>9홀 = <b>PAR3 4개(40~60m) + PAR4 4개(60~100m) + PAR5 1개(100~150m)</b> · 9홀 33타, 1코스 500~790m · 티잉그라운드·페어웨이·러프·벙커·그린·OB · 홀컵 내경 200mm, 그린 지름 5m 이상, 깃대 2m 이상 · OB 말뚝 흰색 40cm · 코스 색 A적·B청·C황·D백.</p>
+          <p>예상: PAR3·PAR4·PAR5 홀의 길이와 9홀 기준타수를 쓰시오.</p></div></details>
+        <details><summary><b>4</b>경기규칙·벌타<em>7키워드</em></summary><div class="crt-acc-body">
+          <p><b>모든 벌타 2타</b> · OB·분실·언플레이어블·워터해저드 · 2클럽 이내·홀컵에 가깝지 않게 · 티샷은 티 위에서 · 그린에서 깃대는 뽑지 않음 · 적게 기록하면 실격·많게 기록하면 그대로 · 경기 당일 코스 연습은 실격.</p>
+          <p>예상: OB·분실구·언플레이어블의 처리 차이를 설명하시오.</p></div></details>
+        <details><summary><b>5</b>안전·에티켓<em>7키워드</em></summary><div class="crt-acc-body">
+          <p>스윙 전 안전거리 확인 · 동반자 전원 샷 완료 전 앞으로 나가지 않음 · 공이 사람 쪽으로 갈 때 큰 소리로 경고 · 다른 홀 진입 시 양해 · 정숙·퍼팅라인·그림자 금지 · 잔디 보호·금연·음식물 금지 · 폭염·일사병 대비, 스트레칭.</p>
+          <p>예상: 지도자로서 안전사고를 예방하는 방법을 설명하시오.</p></div></details>
+        <details><summary><b>6</b>국가 필기 5과목<em>7과목 풀</em></summary><div class="crt-acc-body">
+          <p>스포츠교육학: 교수법·수업설계·평가 · 스포츠사회학: 사회화·계층·여가 · 스포츠심리학: 동기·각성·자신감·집중 · 스포츠윤리: 인권·공정성·스포츠윤리센터 · 운동생리학: 에너지 시스템·심폐·근수축 · 운동역학: 힘·회전·지레 · 한국체육사: 근대 체육·국가 체육 정책.</p>
+          <p>예상: 7과목 중 5과목을 골라 과목당 40점·총 60점 이상.</p></div></details>
+      </div>
+      <div class="crt-card-hd" style="margin:13px 0 7px;"><b>후기에서 반복된 탈락 패턴 10</b><span class="crt-hdsub">실전 인텔</span></div>
+      <div class="crt-pat">
+        <div class="crt-pat-row"><b>1</b><div><strong>실기에서 가장 많이 떨어진다</strong><span>체감 난도는 ‘실기 &gt; 필기 &gt; 구술’. 2024 충북 2급은 307명 중 64% 합격.</span></div></div>
+        <div class="crt-pat-row"><b>2</b><div><strong>구술 70점 컷에서 2~3점 차 탈락</strong><span>67.3·67.5·69.3점 사례가 반복됩니다.</span></div></div>
+        <div class="crt-pat-row"><b>3</b><div><strong>첫 홀·첫 샷에서 무너진다</strong><span>합격자도 시험날 OB 2회. 첫 홀 트리플로 컷 탈락한 사례.</span></div></div>
+        <div class="crt-pat-row"><b>4</b><div><strong>낯선 그린에 어프로치가 짧아진다</strong><span>그린까지 잔디라 비거리가 약 20% 덜 나옵니다.</span></div></div>
+        <div class="crt-pat-row"><b>5</b><div><strong>대기·지연으로 리듬이 끊긴다</strong><span>3~4명 조 라운드, 앞 조가 밀리면 10~20분 대기.</span></div></div>
+        <div class="crt-pat-row"><b>6</b><div><strong>OB 1회가 합격선을 지운다</strong><span>2벌타 = 파3 버디 2개. OB 1회 + 3퍼트 2회면 여유가 사라집니다.</span></div></div>
+        <div class="crt-pat-row"><b>7</b><div><strong>스코어카드에서 실격</strong><span>벌타를 빼먹고 적는 실수가 가장 흔합니다.</span></div></div>
+        <div class="crt-pat-row"><b>8</b><div><strong>신분증·수험표 미지참</strong><span>2026 광주 1급에서 실제 응시 불가 사례가 보도됐습니다.</span></div></div>
+        <div class="crt-pat-row"><b>9</b><div><strong>심판은 심판역할평가·외발서기에서 갈린다</strong><span>부산 2025 3급 심판 최종 합격률 18.5%(27명→5명).</span></div></div>
+        <div class="crt-pat-row"><b>10</b><div><strong>3퍼트가 실기 타수를 만든다</strong><span>5홀만 3퍼트여도 5타 추가 — 60타 기준이 무너집니다.</span></div></div>
+      </div>
+      <div class="crt-card-hd" style="margin:13px 0 7px;"><b>민간자격 합격률</b><span class="crt-badge y25">2024~2025 · pqi 등록 통계</span></div>
+      <div class="crt-rate">
+        <div class="crt-rate-row"><b>2025 2급</b><div><i style="width:83%"></i></div><em>83.4%</em></div>
+        <div class="crt-rate-row"><b>2025 1급</b><div><i style="width:58.5%"></i></div><em>58.5%</em></div>
+        <div class="crt-rate-row"><b>2024 2급</b><div><i style="width:86.9%"></i></div><em>86.9%</em></div>
+        <div class="crt-rate-row"><b>2024 1급</b><div><i style="width:57.4%"></i></div><em>57.4%</em></div>
+        <div class="crt-rate-row"><b>2023 강사</b><div><i style="width:35.1%"></i></div><em>35.1%</em></div>
+      </div></section>
+
+      <div class="crt-next">
+        <button type="button" onclick="crtSub('drill')"><b>다음</b><span>🧠 두문자·퀴즈 — 12 + 10</span><i>→</i></button>
+      </div>
+      </section>
+
+    <!-- v2.15 서브탭 · 🧠 두문자·퀴즈 -->
+    <section class="crt-subpane" id="crtSubDrill" role="tabpanel" aria-labelledby="crtSubTabDrill" hidden tabindex="0">
+      <div class="crt-lead">
+        <div class="crt-lead-hd"><b>🧠 두문자·퀴즈</b><em>외우고, 골라 보고</em></div>
+        <p>문구 먼저, 해설은 펼쳐서. 핵심 <b>두문자 12선</b>과 <b>탈락 함정 10선</b>을 원탭 채점으로 확인합니다. 막히면 두문자 카드로 바로 날아갑니다.</p>
+        <div class="crt-lead-chips"><span>12 두문자</span><span>10 함정</span><span>🔊 낭독</span></div>
+      </div>
+    <div class="crt-lab"><b>1</b>핵심 두문자 암기 12선<span class="crt-lab-note">탭하면 해설 · 🔊 귀로도</span></div>
     <p class="crt-card-sub" style="margin:-2px 2px 8px;">문구를 먼저 외우고, 펼쳐서 4줄로 확인하세요. 카드마다 <b>🔊 소리로 듣기</b>가 있어 눈이 아닌 귀로도 익힙니다.</p>
     <div class="crt-mn-grid" id="crtMnGrid">
       <article class="crt-mn" id="crtMnM1" data-id="M1">
@@ -11805,8 +12029,7 @@ body.pg-cert-on .ai-fab { display: none; }
       </article>
     </div>
 
-    <!-- ⑥ 탈락 함정 10선 퀴즈 -->
-    <div class="crt-lab"><b>6</b>탈락 함정 10선 퀴즈<span class="crt-lab-note">같은 2벌타, 다른 기준점</span></div>
+        <div class="crt-lab"><b>2</b>탈락 함정 10선 퀴즈<span class="crt-lab-note">같은 2벌타, 다른 기준점</span></div>
     <section class="crt-card">
       <div class="crt-card-hd"><b>한 줄 구분 퀴즈</b><span class="crt-badge ok">원탭 채점</span></div>
       <div class="crt-qz-top">
@@ -11950,8 +12173,19 @@ body.pg-cert-on .ai-fab { display: none; }
       <div class="crt-qz-sum" id="crtQzSum"></div>
     </section>
 
-    <!-- ⑦ AI 성우 3분 구술 모의면접 -->
-    <div class="crt-lab"><b>7</b>AI 성우 3분 구술 모의면접<span class="crt-lab-note">면접관이 묻고, 시간이 흐릅니다</span></div>
+      <div class="crt-next">
+        <button type="button" onclick="crtSub('exam')"><b>다음</b><span>🎤 구술·실기 — 3분·60타</span><i>→</i></button>
+      </div>
+      </section>
+
+    <!-- v2.15 서브탭 · 🎤 구술·실기 -->
+    <section class="crt-subpane" id="crtSubExam" role="tabpanel" aria-labelledby="crtSubTabExam" hidden tabindex="0">
+      <div class="crt-lead">
+        <div class="crt-lead-hd"><b>🎤 구술·실기</b><em>말해 보고, 쳐 보고</em></div>
+        <p><b>3분 구술</b>은 면접관이 묻고 타이머가 흐릅니다. <b>60타 실기</b>는 최근 타수로 남은 타수를 계산하고, 체크리스트 16으로 당일을 점검합니다.</p>
+        <div class="crt-lead-chips"><span>3분 타이머</span><span>60타 계산</span><span>체크 16</span></div>
+      </div>
+    <div class="crt-lab"><b>1</b>AI 성우 3분 구술 모의면접<span class="crt-lab-note">면접관이 묻고, 시간이 흐릅니다</span></div>
     <section class="crt-card crt-oral">
       <div class="crt-oral-top">
         <b>🎙️</b>
@@ -12003,278 +12237,7 @@ body.pg-cert-on .ai-fab { display: none; }
       <div class="crt-hist" id="crtHist"></div>
     </section>
 
-    <!-- ⑧ 웃으며 외우는 4컷 만화 -->
-    <div class="crt-lab"><b>8</b>😂 웃으며 외우는 4컷 만화<span class="crt-lab-note">제1화 · OB 2벌타 대참사</span></div>
-    <section class="crt-card">
-      <div class="crt-card-hd"><b>파크골프 반장님의 3분</b><span class="crt-hdsub">제1화 · OB vs 언플레이어블</span><span class="crt-badge y26">HTML/SVG</span></div>
-      <p class="crt-card-sub">그림에는 글자를 넣지 않고, 대사는 아래 자막 바로 또렷하게 — 폰에서도 한글이 깨지지 않습니다. <b>마·양·이·홀</b>과 <b>‘있던 자리’</b>의 차이만 가져가세요.</p>
-      <div class="crt-comic" id="crtComic">
-        <div class="crt-cut" id="crtCut1">
-          <span class="crt-cut-no">1</span><span class="crt-sfx">휙— 탁!</span>
-          <svg viewBox="0 0 320 210" role="img" aria-label="김 반장이 티샷한 공이 OB 말뚝을 넘어 숲으로 날아가고, 파크공 마스코트가 놀라는 장면">
-            <defs>
-              <linearGradient id="crtSky1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcece2"/><stop offset="1" stop-color="#f2f4e2"/></linearGradient>
-              <linearGradient id="crtGrass1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fae5f"/><stop offset="1" stop-color="#68873f"/></linearGradient>
-            </defs>
-            <rect width="320" height="210" fill="url(#crtSky1)"/>
-            <circle cx="268" cy="38" r="16" fill="#f7e2a8" opacity=".85"/>
-            <ellipse cx="46" cy="150" rx="150" ry="54" fill="url(#crtGrass1)"/>
-            <path d="M0 150 Q90 132 180 150 T320 146 L320 210 L0 210 Z" fill="#7d9c4d"/>
-            <g fill="#4f6b34" opacity=".9">
-              <ellipse cx="300" cy="120" rx="24" ry="34"/><ellipse cx="318" cy="128" rx="20" ry="28"/><ellipse cx="282" cy="132" rx="18" ry="24"/>
-            </g>
-            <g fill="#5c7a3c" opacity=".8"><ellipse cx="18" cy="128" rx="22" ry="26"/><ellipse cx="38" cy="134" rx="16" ry="20"/></g>
-            <g stroke="#33291c" stroke-width="3" stroke-linecap="round" fill="none">
-              <path d="M232 168 L232 86" stroke="#f7f4ea"/>
-              <path d="M232 86 L232 168" stroke="#33291c" stroke-opacity=".18"/>
-            </g>
-            <rect x="226" y="84" width="12" height="86" rx="2" fill="#fffdf6" stroke="#33291c" stroke-width="2.4"/>
-            <path d="M78 150 Q150 74 236 76" fill="none" stroke="#fffdf6" stroke-width="3.4" stroke-dasharray="1 9" stroke-linecap="round"/>
-            <circle cx="238" cy="74" r="6.4" fill="#fffdf6" stroke="#33291c" stroke-width="2.2"/>
-            <g stroke="#33291c" stroke-width="3" stroke-linejoin="round">
-              <path d="M44 176 L44 148 L58 148 L58 176 Z" fill="#4a5b78"/>
-              <path d="M64 176 L64 148 L78 148 L78 176 Z" fill="#3f4e68"/>
-              <rect x="42" y="112" width="38" height="40" rx="9" fill="#26364f"/>
-              <path d="M43 121 L36 143" stroke="#26364f" stroke-width="9" stroke-linecap="round"/>
-              <path d="M79 121 L84 96" stroke="#26364f" stroke-width="9" stroke-linecap="round"/>
-              <circle cx="60" cy="96" r="16" fill="#f2cba4"/>
-              <path d="M46 88 Q60 72 74 88 Q68 78 60 78 Q52 78 46 88 Z" fill="#d8d2c6"/>
-              <path d="M42 84 Q60 70 78 84 L74 74 Q60 64 46 74 Z" fill="#fbf7ec"/>
-              <path d="M53 100 Q60 105 67 100" stroke="#a9764f" stroke-width="2" fill="none"/>
-              <circle cx="55" cy="92" r="1.7" fill="#33291c" stroke="none"/>
-              <circle cx="66" cy="92" r="1.7" fill="#33291c" stroke="none"/>
-              <path d="M84 96 L84 62" stroke="#8c5812" stroke-width="4" stroke-linecap="round"/>
-              <path d="M84 62 L92 60" stroke="#33291c" stroke-width="6" stroke-linecap="round"/>
-            </g>
-            <g stroke="#33291c" stroke-width="2.6">
-              <circle cx="110" cy="172" r="16" fill="#fffdf6"/>
-              <circle cx="105" cy="168" r="1.8" fill="#33291c" stroke="none"/>
-              <circle cx="115" cy="168" r="1.8" fill="#33291c" stroke="none"/>
-              <path d="M104 178 Q110 182 116 177" stroke="#c8452f" stroke-width="2.2" fill="none"/>
-            </g>
-            <path d="M126 158 q6 -8 12 -2 M126 166 q7 -5 12 1" stroke="#b8b09c" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-            <g stroke="#33291c" stroke-width="2" fill="none" opacity=".55">
-              <path d="M104 140 q14 -6 26 2"/><path d="M108 132 q12 -8 24 -2"/>
-            </g>
-          </svg>
-          <div class="crt-cap">
-            <p><b>김 반장</b> “이 정도면 그냥 쳐도 되지 뭐.”</p>
-            <p><b>파크공</b> “형님, 확인부터! OB는 동반자랑 같이 봐야 해요.”</p>
-            <p class="narr">OB는 ‘공이 멈춘 곳’이 아니라 ‘마지막으로 나간 곳’부터</p>
-          </div>
-        </div>
-        <div class="crt-cut" id="crtCut2">
-          <span class="crt-cut-no">2</span><span class="crt-sfx">뚜벅 뚜벅</span>
-          <svg viewBox="0 0 320 210" role="img" aria-label="김 반장이 숲 밖 공 옆에서 두 클럽을 재고, 체크무늬 셔츠의 박 심판이 손바닥을 들어 제지하는 장면">
-            <defs>
-              <linearGradient id="crtGrass2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#95b263"/><stop offset="1" stop-color="#6b8a42"/></linearGradient>
-              <pattern id="crtPlaid2" width="9" height="9" patternUnits="userSpaceOnUse">
-                <rect width="9" height="9" fill="#f6ecd4"/><rect width="9" height="3.2" y="0" fill="#c08a44" opacity=".5"/><rect width="3.2" height="9" x="0" fill="#c08a44" opacity=".5"/>
-              </pattern>
-            </defs>
-            <rect width="320" height="210" fill="#eef3e4"/>
-            <path d="M0 96 L0 210 L320 210 L320 96 Q250 76 180 92 T0 96 Z" fill="url(#crtGrass2)"/>
-            <g fill="#4c6731"><ellipse cx="44" cy="60" rx="30" ry="40"/><ellipse cx="70" cy="70" rx="22" ry="30"/><ellipse cx="20" cy="76" rx="20" ry="26"/></g>
-            <g stroke="#5c4526" stroke-width="7" stroke-linecap="round"><path d="M18 108 L18 78"/><path d="M46 110 L46 74"/></g>
-            <circle cx="120" cy="176" r="6" fill="#fffdf6" stroke="#33291c" stroke-width="2.2"/>
-            <path d="M120 176 L120 160" stroke="#33291c" stroke-width="1.4" stroke-dasharray="3 3"/>
-            <path d="M120 160 L160 160" stroke="#8c5812" stroke-width="4" stroke-linecap="round"/>
-            <path d="M160 160 L198 160" stroke="#8c5812" stroke-width="4" stroke-linecap="round"/>
-            <path d="M120 160 L198 160" stroke="#b37418" stroke-width="1.4" stroke-dasharray="4 4"/>
-            <g stroke="#33291c" stroke-width="3" stroke-linejoin="round">
-              <path d="M92 196 L88 168 L104 168 L106 196 Z" fill="#4a5b78"/>
-              <path d="M112 196 L114 168 L128 168 L126 196 Z" fill="#3f4e68"/>
-              <path d="M88 168 Q108 148 128 166 L124 176 Q108 162 94 178 Z" fill="#26364f"/>
-              <circle cx="112" cy="142" r="14" fill="#f2cba4"/>
-              <path d="M99 136 Q112 122 125 135 Q118 126 111 126 Q104 126 99 136 Z" fill="#d8d2c6"/>
-              <path d="M96 132 Q112 120 128 132 L124 123 Q112 114 100 123 Z" fill="#fbf7ec"/>
-              <path d="M106 148 Q112 152 118 148" stroke="#a9764f" stroke-width="2" fill="none"/>
-              <circle cx="107" cy="140" r="1.6" fill="#33291c" stroke="none"/>
-              <circle cx="117" cy="140" r="1.6" fill="#33291c" stroke="none"/>
-              <path d="M128 168 L156 156" stroke="#26364f" stroke-width="8" stroke-linecap="round"/>
-              <circle cx="158" cy="155" r="5" fill="#f2cba4"/>
-            </g>
-            <g stroke="#33291c" stroke-width="3" stroke-linejoin="round">
-              <path d="M214 196 L212 152 L226 152 L228 196 Z" fill="#3b3f45"/>
-              <path d="M232 196 L234 152 L248 152 L246 196 Z" fill="#33373c"/>
-              <path d="M210 128 L197 138 L203 148 L214 138 Z" fill="url(#crtPlaid2)"/>
-              <path d="M250 128 L263 111 L270 117 L257 135 Z" fill="url(#crtPlaid2)"/>
-              <path d="M208 154 L206 126 Q206 114 217 114 L243 114 Q254 114 254 126 L252 154 Z" fill="url(#crtPlaid2)"/>
-              <path d="M221 114 L230 128 L239 114" fill="#fffdf6" stroke-width="2"/>
-              <circle cx="230" cy="92" r="13" fill="#f2cba4"/>
-              <path d="M219 88 Q230 78 241 88 Q234 82 230 82 Q226 82 219 88 Z" fill="#c9c2b4"/>
-              <path d="M216 84 Q230 72 244 84 L240 76 Q230 68 220 76 Z" fill="#f7f4ea"/>
-              <circle cx="225" cy="90" r="1.5" fill="#33291c" stroke="none"/>
-              <circle cx="235" cy="90" r="1.5" fill="#33291c" stroke="none"/>
-              <path d="M252 130 L264 112" fill="none" stroke="#f2cba4" stroke-width="7" stroke-linecap="round"/>
-              <g fill="#f2cba4" stroke-width="2">
-                <ellipse cx="268" cy="104" rx="8" ry="9"/>
-                <circle cx="262" cy="95" r="3"/><circle cx="268" cy="93" r="3"/><circle cx="274" cy="95" r="3"/>
-              </g>
-            </g>
-            <circle cx="240" cy="120" r="3.6" fill="#d8b45a" stroke="#33291c" stroke-width="1.4"/>
-            <g stroke="#33291c" stroke-width="2.4"><circle cx="168" cy="188" r="14" fill="#fffdf6"/>
-              <circle cx="163" cy="184" r="1.7" fill="#33291c" stroke="none"/><circle cx="173" cy="184" r="1.7" fill="#33291c" stroke="none"/>
-              <path d="M162 194 Q168 191 174 194" stroke="#c8452f" stroke-width="2" fill="none"/></g>
-          </svg>
-          <div class="crt-cap">
-            <p><b>김 반장</b> “공이 여기 있으니까 여기서 두 클럽!”</p>
-            <p><b>박 심판</b> “반장님, 거기서 재면 안 됩니다.”</p>
-            <p class="narr">공이 멈춘 자리에서 재면 ‘처치 위반’ 2벌타가 더 붙어요</p>
-          </div>
-        </div>
-        <div class="crt-cut" id="crtCut3">
-          <span class="crt-cut-no">3</span><span class="crt-sfx">두구두구</span>
-          <svg viewBox="0 0 320 210" role="img" aria-label="박 심판이 OB 말뚝 쪽을 가리키고, 김 반장이 식은땀을 흘리며 놀라고, 파크공이 뒤쪽 화살표 팻말을 드는 장면">
-            <defs>
-              <linearGradient id="crtGrass3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9cb86b"/><stop offset="1" stop-color="#6f8e46"/></linearGradient>
-              <pattern id="crtPlaid3" width="9" height="9" patternUnits="userSpaceOnUse">
-                <rect width="9" height="9" fill="#f6ecd4"/><rect width="9" height="3.2" y="0" fill="#c08a44" opacity=".5"/><rect width="3.2" height="9" x="0" fill="#c08a44" opacity=".5"/>
-              </pattern>
-            </defs>
-            <rect width="320" height="210" fill="#eaf1e0"/>
-            <path d="M0 104 Q90 88 180 100 T320 96 L320 210 L0 210 Z" fill="url(#crtGrass3)"/>
-            <g fill="#4c6731"><ellipse cx="280" cy="80" rx="26" ry="36"/><ellipse cx="302" cy="86" rx="18" ry="26"/></g>
-            <rect x="52" y="72" width="11" height="76" rx="2" fill="#fffdf6" stroke="#33291c" stroke-width="2.4"/>
-            <g stroke="#33291c" stroke-width="3" stroke-linejoin="round">
-              <path d="M150 192 L148 154 L162 154 L164 192 Z" fill="#3b3f45"/>
-              <path d="M168 192 L170 154 L184 154 L182 192 Z" fill="#33373c"/>
-              <path d="M146 129 L133 136 L138 146 L150 140 Z" fill="url(#crtPlaid3)"/>
-              <path d="M186 129 L178 146 L184 150 L192 133 Z" fill="url(#crtPlaid3)"/>
-              <path d="M145 155 L143 128 Q143 116 154 116 L180 116 Q191 116 191 128 L189 155 Z" fill="url(#crtPlaid3)"/>
-              <path d="M158 116 L167 130 L176 116" fill="#fffdf6" stroke-width="2"/>
-              <circle cx="167" cy="94" r="13" fill="#f2cba4"/>
-              <path d="M156 90 Q167 80 178 90 Q171 84 167 84 Q163 84 156 90 Z" fill="#c9c2b4"/>
-              <path d="M153 86 Q167 74 181 86 L177 78 Q167 70 157 78 Z" fill="#f7f4ea"/>
-              <circle cx="162" cy="92" r="1.5" fill="#33291c" stroke="none"/><circle cx="172" cy="92" r="1.5" fill="#33291c" stroke="none"/>
-              <path d="M167 102 q-3 4 0 6" stroke="#a9764f" stroke-width="1.8" fill="none"/>
-              <path d="M146 132 L116 124 L92 116" fill="none" stroke="#f2cba4" stroke-width="7" stroke-linecap="round"/>
-              <path d="M92 116 L78 111" stroke="#f2cba4" stroke-width="5" stroke-linecap="round"/>
-              <circle cx="89" cy="115" r="5" fill="#f2cba4" stroke-width="2"/>
-            </g>
-            <g stroke="#33291c" stroke-width="3" stroke-linejoin="round">
-              <path d="M212 196 L210 164 L226 164 L228 196 Z" fill="#4a5b78"/>
-              <path d="M232 196 L234 164 L250 164 L248 196 Z" fill="#3f4e68"/>
-              <rect x="208" y="128" width="42" height="40" rx="9" fill="#26364f"/>
-              <path d="M249 134 L262 120" stroke="#26364f" stroke-width="8" stroke-linecap="round"/>
-              <path d="M209 134 L196 120" stroke="#26364f" stroke-width="8" stroke-linecap="round"/>
-              <circle cx="230" cy="112" r="17" fill="#f2cba4"/>
-              <path d="M214 104 Q230 88 246 104 Q238 94 230 94 Q222 94 214 104 Z" fill="#d8d2c6"/>
-              <path d="M210 100 Q230 86 250 100 L246 90 Q230 80 214 90 Z" fill="#fbf7ec"/>
-              <circle cx="224" cy="108" r="2.4" fill="#33291c" stroke="none"/><circle cx="236" cy="108" r="2.4" fill="#33291c" stroke="none"/>
-              <ellipse cx="230" cy="120" rx="6" ry="4" fill="#7c4a3a" stroke="none"/>
-              <path d="M252 92 q6 8 0 16 q-6 -8 0 -16 Z" fill="#7fb6d8" stroke="#4e7f9c" stroke-width="1.6"/>
-            </g>
-            <g stroke="#33291c" stroke-width="2.4"><circle cx="118" cy="160" r="15" fill="#fffdf6"/>
-              <circle cx="113" cy="156" r="1.7" fill="#33291c" stroke="none"/><circle cx="123" cy="156" r="1.7" fill="#33291c" stroke="none"/>
-              <path d="M112 166 Q118 162 124 166" stroke="#c8452f" stroke-width="2" fill="none"/></g>
-            <g stroke="#33291c" stroke-width="2.6">
-              <rect x="100" y="180" width="40" height="16" rx="3" fill="#f7e7bd"/>
-              <path d="M120 180 L120 170" stroke-width="1.8"/>
-              <path d="M128 188 L112 188 M118 182 L110 188 L118 194" fill="none" stroke="#8c5812" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M136 188 L128 188 M132 184 L132 192" stroke="#8c5812" stroke-width="2.4" opacity="0"/>
-            </g>
-            <g stroke="#b83a2c" stroke-width="2.6" stroke-linecap="round" fill="none">
-              <path d="M268 40 q10 -10 20 0"/><path d="M272 48 q8 -6 14 0"/>
-            </g>
-          </svg>
-          <div class="crt-cap">
-            <p><b>박 심판</b> “나간 자리에서 재야죠. 벌타 2타, 여기서 또 어기면 2타 더!”</p>
-            <p><b>김 반장</b> “그럼… 네 타?”</p>
-            <p class="narr">OB 2벌타 = 다음 샷은 4타째</p>
-          </div>
-        </div>
-        <div class="crt-cut" id="crtCut4">
-          <span class="crt-cut-no">4</span><span class="crt-sfx">짠—</span>
-          <svg viewBox="0 0 320 210" role="img" aria-label="김 반장이 양팔을 벌려 반원을 그리고, 파크공이 응원하고, 박 심판이 엄지척하는 장면">
-            <defs>
-              <linearGradient id="crtGrass4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a3bf72"/><stop offset="1" stop-color="#74924a"/></linearGradient>
-              <pattern id="crtPlaid4" width="9" height="9" patternUnits="userSpaceOnUse">
-                <rect width="9" height="9" fill="#f6ecd4"/><rect width="9" height="3.2" y="0" fill="#c08a44" opacity=".5"/><rect width="3.2" height="9" x="0" fill="#c08a44" opacity=".5"/>
-              </pattern>
-            </defs>
-            <rect width="320" height="210" fill="#f0f5e6"/>
-            <path d="M0 96 Q100 82 200 94 T320 92 L320 210 L0 210 Z" fill="url(#crtGrass4)"/>
-            <path d="M74 176 Q120 132 170 176" fill="none" stroke="#f7e7bd" stroke-width="3" stroke-dasharray="5 6"/>
-            <path d="M170 176 Q220 132 266 176" fill="none" stroke="#f7e7bd" stroke-width="3" stroke-dasharray="5 6"/>
-            <g fill="#4c6731" opacity=".9"><ellipse cx="296" cy="70" rx="24" ry="32"/><ellipse cx="24" cy="76" rx="20" ry="26"/></g>
-            <g stroke="#33291c" stroke-width="3" stroke-linejoin="round">
-              <path d="M140 198 L138 166 L154 166 L156 198 Z" fill="#4a5b78"/>
-              <path d="M160 198 L162 166 L178 166 L176 198 Z" fill="#3f4e68"/>
-              <rect x="136" y="126" width="44" height="42" rx="9" fill="#26364f"/>
-              <path d="M137 132 L104 116" stroke="#26364f" stroke-width="9" stroke-linecap="round"/>
-              <path d="M179 132 L212 116" stroke="#26364f" stroke-width="9" stroke-linecap="round"/>
-              <circle cx="102" cy="114" r="6" fill="#f2cba4"/>
-              <circle cx="214" cy="114" r="6" fill="#f2cba4"/>
-              <circle cx="158" cy="108" r="17" fill="#f2cba4"/>
-              <path d="M142 102 Q158 84 174 102 Q166 92 158 92 Q150 92 142 102 Z" fill="#d8d2c6"/>
-              <path d="M138 98 Q158 82 178 98 L174 88 Q158 78 142 88 Z" fill="#fbf7ec"/>
-              <circle cx="152" cy="104" r="2" fill="#33291c" stroke="none"/><circle cx="164" cy="104" r="2" fill="#33291c" stroke="none"/>
-              <path d="M150 116 Q158 124 166 116" stroke="#7c4a3a" stroke-width="2.4" fill="none"/>
-            </g>
-            <g stroke="#33291c" stroke-width="2.4"><circle cx="240" cy="168" r="15" fill="#fffdf6"/>
-              <circle cx="235" cy="164" r="1.8" fill="#33291c" stroke="none"/><circle cx="245" cy="164" r="1.8" fill="#33291c" stroke="none"/>
-              <path d="M234 174 Q240 178 246 173" stroke="#c8452f" stroke-width="2" fill="none"/></g>
-            <g stroke="#d8b45a" stroke-width="2" fill="none"><path d="M222 132 l3 7 7 1 -5 5 1 7 -6 -4 -6 4 1 -7 -5 -5 7 -1 Z" fill="#f7e7bd"/><path d="M262 142 l2 5 5 1 -4 4 1 5 -4 -3 -4 3 1 -5 -4 -4 5 -1 Z" fill="#f7e7bd"/></g>
-            <g stroke="#33291c" stroke-width="3" stroke-linejoin="round">
-              <path d="M28 198 L26 172 L40 172 L42 198 Z" fill="#3b3f45"/><path d="M46 198 L48 172 L62 172 L60 198 Z" fill="#33373c"/>
-              <path d="M24 173 L22 148 Q22 138 32 138 L56 138 Q66 138 66 148 L64 173 Z" fill="url(#crtPlaid4)"/>
-              <path d="M34 138 L44 151 L54 138" fill="#fffdf6" stroke-width="2"/>
-              <circle cx="44" cy="122" r="12" fill="#f2cba4"/>
-              <path d="M34 118 Q44 108 54 118 Q48 112 44 112 Q40 112 34 118 Z" fill="#c9c2b4"/>
-              <path d="M31 114 Q44 104 57 114 L53 106 Q44 100 35 106 Z" fill="#f7f4ea"/>
-              <circle cx="40" cy="119" r="1.5" fill="#33291c" stroke="none"/><circle cx="49" cy="119" r="1.5" fill="#33291c" stroke="none"/>
-              <path d="M40 128 Q44 131 49 128" stroke="#a9764f" stroke-width="1.8" fill="none"/>
-              <path d="M64 150 L76 144" stroke="#f2cba4" stroke-width="7" stroke-linecap="round"/>
-              <g fill="#f2cba4" stroke-width="2"><ellipse cx="81" cy="140" rx="7" ry="8"/><circle cx="82" cy="130" r="4"/></g>
-            </g>
-          </svg>
-          <div class="crt-cap">
-            <p><b>파크공</b> “마지막 나간 지점, 양팔 벌려, 두 클럽, 홀컵 반대!”</p>
-            <p><b>김 반장</b> “마·양·이·홀! 이제 안 틀려!”</p>
-            <p class="narr">마(지막) · 양(팔) · 이(2클럽) · 홀(컵 반대)</p>
-          </div>
-        </div>
-      </div>
-      <div class="crt-comic-ctl">
-        <button type="button" class="crt-btn primary" id="crtComicAuto" onclick="crtComicAuto()">▶ 자동으로 4컷 보기</button>
-        <button type="button" class="crt-btn" onclick="crtComicStep()">◀ 한 컷씩 ▶</button>
-      </div>
-      <p class="crt-comic-note" id="crtComicNote">2.5초마다 한 컷 — 다시 보려면 [자동으로 4컷 보기]를 누르세요.</p>
-      <div class="crt-card-hd" style="margin:11px 0 7px;"><b>이 만화의 함정 3문항</b><span class="crt-hdsub">답을 눌러 확인</span></div>
-      <div class="crt-cmini">
-        <div class="crt-cq"><b>① OB의 처치 기준점은?</b><button type="button" onclick="crtCq(this)">정답 보기</button><p>마지막으로 경계를 벗어난 지점 — 공이 멈춘 곳이 아닙니다.</p></div>
-        <div class="crt-cq"><b>② 공이 멈춘 자리에서 재면 몇 타?</b><button type="button" onclick="crtCq(this)">정답 보기</button><p>처치 위반 2벌타가 더 붙습니다(OB 2벌타와 별도).</p></div>
-        <div class="crt-cq"><b>③ 티샷이 OB면 다음 샷은 몇 타째?</b><button type="button" onclick="crtCq(this)">정답 보기</button><p>4타째 — 1타 + 2벌타 + 다음 1타.</p></div>
-      </div>
-    </section>
-
-    <!-- ⑨ 10초 리듬 암기송 -->
-    <div class="crt-lab"><b>9</b>🎵 10초 리듬 암기송<span class="crt-lab-note">와이? 와이? 왜 두 타야!</span></div>
-    <section class="crt-card">
-      <div class="crt-card-hd"><b>OB 2벌타 송</b><span class="crt-hdsub">7080 고고 · 128 BPM</span><span class="crt-badge y26">10초 훅</span></div>
-      <div class="crt-song">
-        <div class="crt-song-hd"><b>「와이? 와이? 왜 두 타야!」</b><em>OB 2벌타 송</em></div>
-        <p class="crt-song-sub">비트에 맞춰 가사가 따라옵니다 · 소리는 이 폰에서 바로 합성합니다(파일 없음).</p>
-        <div class="crt-lyr" id="crtLyr">
-          <div data-start="0" data-end="2.4">와이? 와이? 왜 두 타야!<small> · 2벌타</small></div>
-          <div data-start="2.4" data-end="4.8">OB도, 잃어버려도, 못 치겠어도</div>
-          <div data-start="4.8" data-end="7.2">와이? 와이? 다 두 타야!</div>
-          <div data-start="7.2" data-end="10">마·양·이·홀! 마·양·이·홀!</div>
-        </div>
-        <div class="crt-song-bar"><i id="crtSongBar"></i></div>
-        <div class="crt-beats" id="crtBeats"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <div class="crt-song-ctl">
-          <button type="button" class="crt-btn" id="crtSongPlay" onclick="crtSongToggle()">▶ 10초 재생</button>
-          <button type="button" class="crt-btn ghost" onclick="crtSongSpeak()">🎤 가사 낭독</button>
-        </div>
-        <div class="crt-song-tempo"><span>속도</span><b id="crtTempoVal">128 BPM</b><button type="button" onclick="crtSongTempo(-1)">−</button><button type="button" onclick="crtSongTempo(1)">＋</button><button type="button" onclick="crtSongTempo(0)">기본</button></div>
-        <p class="crt-song-note"><b>2벌타 = 규칙 위반</b> / 1타 = 스트로크 인정 — 노래가 ‘두 타’를 외쳐도 어드레스 접촉처럼 <b>1타만 늘어나는 경우</b>와 헷갈리지 마세요.</p>
-      </div>
-    </section>
-
-    <!-- ⑩ 실기 평가 셀프 채점표 -->
-    <div class="crt-lab"><b>10</b>실기 평가 셀프 채점표<span class="crt-lab-note">18홀 60타 · 항목 40 + 라운드 60</span></div>
+        <div class="crt-lab"><b>2</b>실기 평가 셀프 채점표<span class="crt-lab-note">18홀 60타 · 항목 40 + 라운드 60</span></div>
     <section class="crt-card">
       <div class="crt-card-hd"><b>60타 계산기</b><span class="crt-badge y25">2022~2025 자료</span></div>
       <p class="crt-card-sub">18홀 기준타수는 <b>66타</b>(파3 8홀 24 + 파4 8홀 32 + 파5 2홀 10). 60타는 <b>6언더파</b>입니다. 최근 5회 18홀 타수를 넣으면 목표까지 남은 타수를 계산합니다.</p>
@@ -12333,53 +12296,112 @@ body.pg-cert-on .ai-fab { display: none; }
       <div class="crt-chk-prog"><span id="crtChkPct">0 / 16</span><div><i id="crtChkBar"></i></div></div>
     </section>
 
-    <!-- ⑪ 필기 요약·실전 인텔 -->
-    <div class="crt-lab"><b>11</b>필기 요약 &amp; 실전 인텔<span class="crt-lab-note">후기에서 반복된 탈락 10</span></div>
+      <div class="crt-next">
+        <button type="button" onclick="crtSub('fun')"><b>다음</b><span>😂 만화·리듬송 — 웹툰 4컷</span><i>→</i></button>
+      </div>
+      </section>
+
+    <!-- v2.15 서브탭 · 😂 만화·리듬송 -->
+    <section class="crt-subpane" id="crtSubFun" role="tabpanel" aria-labelledby="crtSubTabFun" hidden tabindex="0">
+      <div class="crt-lead">
+        <div class="crt-lead-hd"><b>😂 만화·리듬송</b><em>웃으며 외우는 마지막 한 칸</em></div>
+        <p>AI로 그린 <b>제1화 4컷 웹툰</b>과 <b>10초 리듬 암기송</b>. OB와 언플레이어블의 기준점 차이만 가져가면 됩니다.</p>
+        <div class="crt-lead-chips"><span>4컷 웹툰</span><span>10초 훅</span><span>7080 고고</span></div>
+      </div>
+    <div class="crt-lab"><b>1</b>😂 웃으며 외우는 4컷 만화<span class="crt-lab-note">제1화 · OB 2벌타 대참사</span></div>
     <section class="crt-card">
-      <div class="crt-card-hd"><b>과목별 키워드</b><span class="crt-badge y26">필기</span></div>
-      <div class="crt-acc">
-        <details><summary><b>1</b>파크골프 일반<em>6키워드</em></summary><div class="crt-acc-body">
-          <p><b>2000년대 초 일본에서 시작</b>된 뉴스포츠 · 고령자도 쉽게 즐기는 생활체육 · 클럽 1개·공 1개로 18홀 · 걷기·균형·유연성·심폐 향상 · 세대 통합·사회적 교류 · 9홀 33타·18홀 66타.</p>
-          <p>예상: 파크골프의 유래와 운동 효과를 3가지 이상 설명하시오.</p></div></details>
-        <details><summary><b>2</b>용구·공인기준<em>6키워드</em></summary><div class="crt-acc-body">
-          <p>클럽 <b>86cm 이하</b>·<b>600g 이하</b>·헤드 목재·샤프트 카본/유리섬유 · 공 지름 <b>6cm</b>·무게 <b>80~95g</b>·플라스틱 · 티 높이 2.3cm 이하·고무 · 볼마커·예비공 · 협회 공인인증품목 확인.</p>
-          <p>예상: 파크골프 클럽과 공의 규격을 쓰시오.</p></div></details>
-        <details><summary><b>3</b>코스·시설<em>6키워드</em></summary><div class="crt-acc-body">
-          <p>9홀 = <b>PAR3 4개(40~60m) + PAR4 4개(60~100m) + PAR5 1개(100~150m)</b> · 9홀 33타, 1코스 500~790m · 티잉그라운드·페어웨이·러프·벙커·그린·OB · 홀컵 내경 200mm, 그린 지름 5m 이상, 깃대 2m 이상 · OB 말뚝 흰색 40cm · 코스 색 A적·B청·C황·D백.</p>
-          <p>예상: PAR3·PAR4·PAR5 홀의 길이와 9홀 기준타수를 쓰시오.</p></div></details>
-        <details><summary><b>4</b>경기규칙·벌타<em>7키워드</em></summary><div class="crt-acc-body">
-          <p><b>모든 벌타 2타</b> · OB·분실·언플레이어블·워터해저드 · 2클럽 이내·홀컵에 가깝지 않게 · 티샷은 티 위에서 · 그린에서 깃대는 뽑지 않음 · 적게 기록하면 실격·많게 기록하면 그대로 · 경기 당일 코스 연습은 실격.</p>
-          <p>예상: OB·분실구·언플레이어블의 처리 차이를 설명하시오.</p></div></details>
-        <details><summary><b>5</b>안전·에티켓<em>7키워드</em></summary><div class="crt-acc-body">
-          <p>스윙 전 안전거리 확인 · 동반자 전원 샷 완료 전 앞으로 나가지 않음 · 공이 사람 쪽으로 갈 때 큰 소리로 경고 · 다른 홀 진입 시 양해 · 정숙·퍼팅라인·그림자 금지 · 잔디 보호·금연·음식물 금지 · 폭염·일사병 대비, 스트레칭.</p>
-          <p>예상: 지도자로서 안전사고를 예방하는 방법을 설명하시오.</p></div></details>
-        <details><summary><b>6</b>국가 필기 5과목<em>7과목 풀</em></summary><div class="crt-acc-body">
-          <p>스포츠교육학: 교수법·수업설계·평가 · 스포츠사회학: 사회화·계층·여가 · 스포츠심리학: 동기·각성·자신감·집중 · 스포츠윤리: 인권·공정성·스포츠윤리센터 · 운동생리학: 에너지 시스템·심폐·근수축 · 운동역학: 힘·회전·지레 · 한국체육사: 근대 체육·국가 체육 정책.</p>
-          <p>예상: 7과목 중 5과목을 골라 과목당 40점·총 60점 이상.</p></div></details>
+      <div class="crt-card-hd"><b>파크골프 반장님의 3분</b><span class="crt-hdsub">제1화 · OB vs 언플레이어블</span><span class="crt-badge y26">AI 웹툰</span></div>
+      <p class="crt-card-sub">AI로 그린 <b>제1화 4컷</b> — 그림에는 글자를 넣지 않고, 대사는 아래 자막 바로 또렷하게. 그림을 톡 누르면 캐릭터가 한 번 더 깜짝 움직입니다. <b>마·양·이·홀</b>과 <b>‘있던 자리’</b>의 차이만 가져가세요.</p>
+      <div class="crt-comic" id="crtComic">
+        <div class="crt-cut" id="crtCut1" onclick="crtCutTap(this)">
+          <span class="crt-cut-no">1</span><span class="crt-sfx">휙— 탁!</span>
+          <img class="crt-ill" src="assets/cert_comic_ep1_c1.webp" width="640" height="356" decoding="async" alt="제1컷 — 김 반장이 티샷한 공이 흰 OB 말뚝을 넘어 숲으로 날아가고, 파크공이 놀라는 장면">
+          <div class="crt-cap">
+            <p><b>김 반장</b> “이 정도면 그냥 쳐도 되지 뭐.”</p>
+            <p><b>파크공</b> “형님, 확인부터! OB는 동반자랑 같이 봐야 해요.”</p>
+            <p class="narr">OB는 ‘공이 멈춘 곳’이 아니라 ‘마지막으로 나간 곳’부터</p>
+          </div>
+        </div>
+        <div class="crt-cut" id="crtCut2" onclick="crtCutTap(this)">
+          <span class="crt-cut-no">2</span><span class="crt-sfx">뚜벅 뚜벅</span>
+          <img class="crt-ill" src="assets/cert_comic_ep1_c2.webp" width="640" height="356" loading="lazy" decoding="async" alt="제2컷 — 공이 멈춘 자리에서 김 반장이 클럽 두 개를 재고, 박 심판이 손바닥을 들어 제지하는 장면">
+          <div class="crt-cap">
+            <p><b>김 반장</b> “공이 여기 있으니까 여기서 두 클럽!”</p>
+            <p><b>박 심판</b> “반장님, 거기서 재면 안 됩니다.”</p>
+            <p class="narr">공이 멈춘 자리에서 재면 ‘처치 위반’ 2벌타가 더 붙어요</p>
+          </div>
+        </div>
+        <div class="crt-cut crt-cut-zap" id="crtCut3" onclick="crtCutTap(this)">
+          <span class="crt-cut-no">3</span><span class="crt-sfx">두구두구</span>
+          <img class="crt-ill" src="assets/cert_comic_ep1_c3.webp" width="640" height="356" loading="lazy" decoding="async" alt="제3컷 — 박 심판이 OB 말뚝을 가리키며 호통 치고, 김 반장이 식은땀을 흘리며 놀라는 장면">
+          <div class="crt-cap">
+            <p><b>박 심판</b> “나간 자리에서 재야죠. 벌타 2타, 여기서 또 어기면 2타 더!”</p>
+            <p><b>김 반장</b> “그럼… 네 타?”</p>
+            <p class="narr">OB 2벌타 = 다음 샷은 4타째</p>
+          </div>
+        </div>
+        <div class="crt-cut" id="crtCut4" onclick="crtCutTap(this)">
+          <span class="crt-cut-no">4</span><span class="crt-sfx">짠—</span>
+          <img class="crt-ill" src="assets/cert_comic_ep1_c4.webp" width="640" height="356" loading="lazy" decoding="async" alt="제4컷 — 김 반장이 양팔을 벌려 두 클럽 폭을 보여 주고, 박 심판이 엄지척하는 장면">
+          <div class="crt-cap">
+            <p><b>파크공</b> “마지막 나간 지점, 양팔 벌려, 두 클럽, 홀컵 반대!”</p>
+            <p><b>김 반장</b> “마·양·이·홀! 이제 안 틀려!”</p>
+            <p class="narr">마(지막) · 양(팔) · 이(2클럽) · 홀(컵 반대)</p>
+          </div>
+        </div>
       </div>
-      <div class="crt-card-hd" style="margin:13px 0 7px;"><b>후기에서 반복된 탈락 패턴 10</b><span class="crt-hdsub">실전 인텔</span></div>
-      <div class="crt-pat">
-        <div class="crt-pat-row"><b>1</b><div><strong>실기에서 가장 많이 떨어진다</strong><span>체감 난도는 ‘실기 &gt; 필기 &gt; 구술’. 2024 충북 2급은 307명 중 64% 합격.</span></div></div>
-        <div class="crt-pat-row"><b>2</b><div><strong>구술 70점 컷에서 2~3점 차 탈락</strong><span>67.3·67.5·69.3점 사례가 반복됩니다.</span></div></div>
-        <div class="crt-pat-row"><b>3</b><div><strong>첫 홀·첫 샷에서 무너진다</strong><span>합격자도 시험날 OB 2회. 첫 홀 트리플로 컷 탈락한 사례.</span></div></div>
-        <div class="crt-pat-row"><b>4</b><div><strong>낯선 그린에 어프로치가 짧아진다</strong><span>그린까지 잔디라 비거리가 약 20% 덜 나옵니다.</span></div></div>
-        <div class="crt-pat-row"><b>5</b><div><strong>대기·지연으로 리듬이 끊긴다</strong><span>3~4명 조 라운드, 앞 조가 밀리면 10~20분 대기.</span></div></div>
-        <div class="crt-pat-row"><b>6</b><div><strong>OB 1회가 합격선을 지운다</strong><span>2벌타 = 파3 버디 2개. OB 1회 + 3퍼트 2회면 여유가 사라집니다.</span></div></div>
-        <div class="crt-pat-row"><b>7</b><div><strong>스코어카드에서 실격</strong><span>벌타를 빼먹고 적는 실수가 가장 흔합니다.</span></div></div>
-        <div class="crt-pat-row"><b>8</b><div><strong>신분증·수험표 미지참</strong><span>2026 광주 1급에서 실제 응시 불가 사례가 보도됐습니다.</span></div></div>
-        <div class="crt-pat-row"><b>9</b><div><strong>심판은 심판역할평가·외발서기에서 갈린다</strong><span>부산 2025 3급 심판 최종 합격률 18.5%(27명→5명).</span></div></div>
-        <div class="crt-pat-row"><b>10</b><div><strong>3퍼트가 실기 타수를 만든다</strong><span>5홀만 3퍼트여도 5타 추가 — 60타 기준이 무너집니다.</span></div></div>
+      <div class="crt-comic-ctl">
+        <button type="button" class="crt-btn primary" id="crtComicAuto" onclick="crtComicAuto()">▶ 자동으로 4컷 보기</button>
+        <button type="button" class="crt-btn" onclick="crtComicStep()">◀ 한 컷씩 ▶</button>
       </div>
-      <div class="crt-card-hd" style="margin:13px 0 7px;"><b>민간자격 합격률</b><span class="crt-badge y25">2024~2025 · pqi 등록 통계</span></div>
-      <div class="crt-rate">
-        <div class="crt-rate-row"><b>2025 2급</b><div><i style="width:83%"></i></div><em>83.4%</em></div>
-        <div class="crt-rate-row"><b>2025 1급</b><div><i style="width:58.5%"></i></div><em>58.5%</em></div>
-        <div class="crt-rate-row"><b>2024 2급</b><div><i style="width:86.9%"></i></div><em>86.9%</em></div>
-        <div class="crt-rate-row"><b>2024 1급</b><div><i style="width:57.4%"></i></div><em>57.4%</em></div>
-        <div class="crt-rate-row"><b>2023 강사</b><div><i style="width:35.1%"></i></div><em>35.1%</em></div>
+      <p class="crt-comic-note" id="crtComicNote">2.5초마다 한 컷 — 다시 보려면 [자동으로 4컷 보기]를 누르세요.</p>
+      <div class="crt-card-hd" style="margin:11px 0 7px;"><b>이 만화의 함정 3문항</b><span class="crt-hdsub">답을 눌러 확인</span></div>
+      <div class="crt-cmini">
+        <div class="crt-cq"><b>① OB의 처치 기준점은?</b><button type="button" onclick="crtCq(this)">정답 보기</button><p>마지막으로 경계를 벗어난 지점 — 공이 멈춘 곳이 아닙니다.</p></div>
+        <div class="crt-cq"><b>② 공이 멈춘 자리에서 재면 몇 타?</b><button type="button" onclick="crtCq(this)">정답 보기</button><p>처치 위반 2벌타가 더 붙습니다(OB 2벌타와 별도).</p></div>
+        <div class="crt-cq"><b>③ 티샷이 OB면 다음 샷은 몇 타째?</b><button type="button" onclick="crtCq(this)">정답 보기</button><p>4타째 — 1타 + 2벌타 + 다음 1타.</p></div>
       </div>
-      <p class="crt-foot"><b>출처</b> 국민체육진흥공단 체육지도자(sqms.kspo.or.kr) · 대한체육회 2026 실기·구술 공고 · (사)대한파크골프협회 안내(kpga7330.com) · 민간자격정보서비스(pqi.or.kr) · 파크골프투데이·수험 후기 등 2차 자료. 민간자격 수치는 <b>발급기관별로 다릅니다</b>. 응시 전 <b>대한체육회 정가맹 (사)대한파크골프협회(kpga7330.com) 공식 자격인지</b>와 등록번호를 확인하고, 일반 프로골프 단체(KPGA)·<b>KPPGA</b> 등 인가되지 않은 유사단체 자격증과 혼동하지 마세요. 수치·일정은 <b>2026-12-13 확인</b> 기준이며, 접수 전 그해 공고의 최신 수정본을 확인하세요. 모의문제·모범답변은 공개 규정을 근거로 새로 쓴 <b>학습자료</b>입니다.<br>이 탭의 기록·체크·타수는 <b>이 폰(브라우저)에만</b> 저장됩니다.</p>
+      <div class="crt-teaser" id="crtTeaser">
+        <span class="crt-teaser-lab">🎬 제2화 예고</span>
+        <b>김 반장, 구술 면접관 앞에서 얼어붙다?!</b>
+        <p>‘<b>정·처·벌</b>’ 세 글자만 말하면 붙는 비법 — <b>제2화에서 계속!</b></p>
+        <button type="button" onclick="crtSub('exam')">🎤 구술 3분, 미리 가서 말해 보기 →</button>
+      </div>
     </section>
+
+        <div class="crt-lab"><b>2</b>🎵 10초 리듬 암기송<span class="crt-lab-note">와이? 와이? 왜 두 타야!</span></div>
+    <section class="crt-card">
+      <div class="crt-card-hd"><b>OB 2벌타 송</b><span class="crt-hdsub">7080 고고 · 128 BPM</span><span class="crt-badge y26">10초 훅</span></div>
+      <div class="crt-song">
+        <div class="crt-song-hd"><b>「와이? 와이? 왜 두 타야!」</b><em>OB 2벌타 송</em></div>
+        <p class="crt-song-sub">비트에 맞춰 가사가 따라옵니다 · 소리는 이 폰에서 바로 합성합니다(파일 없음).</p>
+        <div class="crt-lyr" id="crtLyr">
+          <div data-start="0" data-end="2.4">와이? 와이? 왜 두 타야!<small> · 2벌타</small></div>
+          <div data-start="2.4" data-end="4.8">OB도, 잃어버려도, 못 치겠어도</div>
+          <div data-start="4.8" data-end="7.2">와이? 와이? 다 두 타야!</div>
+          <div data-start="7.2" data-end="10">마·양·이·홀! 마·양·이·홀!</div>
+        </div>
+        <div class="crt-song-bar"><i id="crtSongBar"></i></div>
+        <div class="crt-beats" id="crtBeats"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="crt-song-ctl">
+          <button type="button" class="crt-btn" id="crtSongPlay" onclick="crtSongToggle()">▶ 10초 재생</button>
+          <button type="button" class="crt-btn ghost" onclick="crtSongSpeak()">🎤 가사 낭독</button>
+        </div>
+        <div class="crt-song-tempo"><span>속도</span><b id="crtTempoVal">128 BPM</b><button type="button" onclick="crtSongTempo(-1)">−</button><button type="button" onclick="crtSongTempo(1)">＋</button><button type="button" onclick="crtSongTempo(0)">기본</button></div>
+        <p class="crt-song-note"><b>2벌타 = 규칙 위반</b> / 1타 = 스트로크 인정 — 노래가 ‘두 타’를 외쳐도 어드레스 접촉처럼 <b>1타만 늘어나는 경우</b>와 헷갈리지 마세요.</p>
+      </div>
+    </section>
+
+      <div class="crt-next">
+        <button type="button" onclick="crtSub('guide')"><b>다음</b><span>📋 요강·일정으로 돌아가기</span><i>→</i></button>
+      </div>
+      </section>
+
+    <!-- v2.15 : 출처·저장 안내 — 서브탭과 무관하게 늘 보이는 바닥글 -->
+    <div class="crt-footwrap">
+      <p class="crt-foot"><b>출처</b> 국민체육진흥공단 체육지도자(sqms.kspo.or.kr) · 대한체육회 2026 실기·구술 공고 · (사)대한파크골프협회 안내(kpga7330.com) · 민간자격정보서비스(pqi.or.kr) · 파크골프투데이·수험 후기 등 2차 자료. 민간자격 수치는 <b>발급기관별로 다릅니다</b>. 응시 전 <b>대한체육회 정가맹 (사)대한파크골프협회(kpga7330.com) 공식 자격인지</b>와 등록번호를 확인하고, 일반 프로골프 단체(KPGA)·<b>KPPGA</b> 등 인가되지 않은 유사단체 자격증과 혼동하지 마세요. 수치·일정은 <b>2026-12-13 확인</b> 기준이며, 접수 전 그해 공고의 최신 수정본을 확인하세요. 모의문제·모범답변은 공개 규정을 근거로 새로 쓴 <b>학습자료</b>입니다.<br>이 탭의 기록·체크·타수는 <b>이 폰(브라우저)에만</b> 저장됩니다.</p>
+    </div>
+
   </div>
 
 
@@ -59152,6 +59174,7 @@ try { hstRender(); } catch (e) {}
 <script id="pgCertV214Js">
 /* =====================================================================
    v2.14 : 🎓 12 자격증 탭 — 아너스 골드 패스포트 & 실전 모의고사
+   v2.15 : 5서브탭(crtSub·crtSubKey) + 만화 깜짝 모션(crtCutTap) + 자동 넘김 시 컷 따라가기
    ① 두문자 12 카드(펼치기·낭독) ② 함정 퀴즈 10(원탭 채점·한 줄 구분)
    ③ AI 성우 3분 구술 면접(시각 기준 타이머·자가점검·최근 5회) ④ 4컷 만화(자동 넘김·미니퀴즈)
    ⑤ 10초 리듬송(Web Audio 합성·가사 하이라이트) ⑥ 60타 계산기·체크리스트
@@ -59267,6 +59290,85 @@ try { hstRender(); } catch (e) {}
     if (pp) pp.hidden = mech;
     if (bm) { bm.classList.toggle("on", mech); bm.setAttribute("aria-selected", mech ? "true" : "false"); }
     if (bp) { bp.classList.toggle("on", !mech); bp.setAttribute("aria-selected", mech ? "false" : "true"); }
+  };
+
+  /* ---------------------------------------------------------------- ⓪ v2.15 : 5개 서브탭
+     한 번에 한 칸만 보인다. 칸을 옮길 때 그 칸의 스크롤 위치를 기억하고,
+     처음 여는 칸은 서브탭 바 바로 아래에서 시작해 머리글·탭줄에 가리지 않는다. */
+  var SUB_ID = { guide: "crtSubGuide", paper: "crtSubPaper", drill: "crtSubDrill", exam: "crtSubExam", fun: "crtSubFun" };
+  var SUB_ORDER = ["guide", "paper", "drill", "exam", "fun"];
+  var subNow = "guide", subY = { guide: 0, paper: 0, drill: 0, exam: 0, fun: 0 }, subSeen = { guide: true };
+
+  function scrollY() { return window.pageYOffset || document.documentElement.scrollTop || 0; }
+  function subStickyTop() {
+    try {
+      var hd = document.querySelector(".header"), tb = document.querySelector(".tabs");
+      var h = hd ? hd.getBoundingClientRect().height : 0;
+      var t = tb ? tb.getBoundingClientRect().height : 0;
+      return Math.round(h + t);
+    } catch (e) { return 120; }
+  }
+  function subTabsVar() {
+    try {
+      var tb = document.querySelector(".tabs");
+      if (!tb) return;
+      var t = Math.round(tb.getBoundingClientRect().height);
+      if (t > 0) document.documentElement.style.setProperty("--tabs-h", t + "px");
+    } catch (e) {}
+  }
+  function subPaint(key) {
+    var bar = $("crtSubtabs");
+    SUB_ORDER.forEach(function (k) {
+      var on = k === key;
+      var pane = $(SUB_ID[k]);
+      if (pane) pane.hidden = !on;
+      var btn = bar ? bar.querySelector('.crt-subtab[data-sub="' + k + '"]') : null;
+      if (btn) {
+        btn.classList.toggle("on", on);
+        btn.setAttribute("aria-selected", on ? "true" : "false");
+        btn.setAttribute("tabindex", on ? "0" : "-1");
+      }
+    });
+  }
+  window.crtSub = function (key, skipScroll) {
+    if (!SUB_ID[key]) key = "guide";
+    if (key !== subNow) {
+      subY[subNow] = scrollY();
+      /* 다른 칸으로 옮기면 그 칸에서 나던 소리·자동 넘김은 멈춘다(타이머는 시각 기준이라 계속 잰다). */
+      try { if (subNow === "fun") { clearInterval(CM.timer); var ab = $("crtComicAuto"); if (ab) ab.innerHTML = "▶ 자동으로 4컷 보기"; if (SONG.playing) songStop(false); } } catch (e) {}
+      try { stopSpeech(); } catch (e) {}
+    }
+    var first = !subSeen[key];
+    subSeen[key] = true;
+    subNow = key;
+    subPaint(key);
+    subTabsVar();
+    if (skipScroll) return;
+    var bar = $("crtSubtabs");
+    if (!bar) return;
+    /* 바가 이미 붙어 있으면 getBoundingClientRect 는 '붙은 자리'를 준다 —
+       흐름 속 표식(#crtBarSpot)으로 바의 원래 문서 위치를 잰다. */
+    var spot = $("crtBarSpot");
+    var barDoc = (spot ? spot.getBoundingClientRect().top : bar.getBoundingClientRect().top) + scrollY();
+    var minY = Math.max(0, Math.round(barDoc - subStickyTop() - 2));
+    var maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    var want = (!first && subY[key] > 0) ? subY[key] : minY;
+    var target = Math.min(maxY, Math.max(minY, want));
+    try { window.scrollTo({ top: target, behavior: "auto" }); }
+    catch (e) { try { window.scrollTo(0, target); } catch (e2) {} }
+    try { bar.focus({ preventScroll: true }); } catch (e) {}
+  };
+  window.crtSubKey = function (e) {
+    var bar = $("crtSubtabs");
+    if (!bar || !e) return;
+    var idx = SUB_ORDER.indexOf(subNow);
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+      var next = e.key === "ArrowRight" ? (idx + 1) % 5 : (idx + 4) % 5;
+      e.preventDefault();
+      window.crtSub(SUB_ORDER[next]);
+      var nb = bar.querySelector('.crt-subtab[data-sub="' + SUB_ORDER[next] + '"]');
+      if (nb) { try { nb.focus({ preventScroll: true }); } catch (e2) {} }
+    }
   };
 
   /* ---------------------------------------------------------------- ② 두문자 */
@@ -59683,7 +59785,7 @@ try { hstRender(); } catch (e) {}
   };
 
   /* ---------------------------------------------------------------- ⑤ 4컷 만화 */
-  var CM = { timer: 0, idx: -1 };
+  var CM = { timer: 0, idx: -1, smooth: false };
   function comicShow(i) {
     CM.idx = i;
     for (var k = 1; k <= 4; k++) {
@@ -59692,9 +59794,16 @@ try { hstRender(); } catch (e) {}
     }
     var note = $("crtComicNote");
     if (note && i >= 0) note.textContent = "제" + (i + 1) + "컷 / 4 — " + ["티샷이 OB로", "공 멈춘 자리에서 재는 반장", "나간 자리에서 재야죠", "마·양·이·홀"][i];
+    /* v2.15 : 한 칸씩 세로로 읽는 웹툰 — 지금 컷이 화면 가운데로 따라온다 */
+    var cur = $("crtCut" + (i + 1));
+    if (cur && i >= 0) {
+      try { cur.scrollIntoView({ block: "center", behavior: CM.smooth ? "smooth" : "auto" }); }
+      catch (e) { try { cur.scrollIntoView(); } catch (e2) {} }
+    }
   }
   window.crtComicAuto = function () {
     clearInterval(CM.timer);
+    CM.smooth = true;
     CM.idx = -1;
     var btn = $("crtComicAuto");
     if (btn) btn.innerHTML = "⏸ 멈춤";
@@ -59716,13 +59825,22 @@ try { hstRender(); } catch (e) {}
   };
   window.crtComicStep = function () {
     clearInterval(CM.timer);
+    CM.smooth = true;
     var btn = $("crtComicAuto");
     if (btn) btn.innerHTML = "▶ 자동으로 4컷 보기";
     var next = (CM.idx + 1) % 4;
     comicShow(next);
   };
-  window.crtCq = function (btn) {
-    var box = btn && btn.closest ? btn.closest(".crt-cq") : null;
+  /* v2.15 : 그림을 톡 누르면 그 컷의 캐릭터가 한 번 더 움직인다(놀람 컷은 부들부들). */
+  window.crtCutTap = function (el) {
+    if (!el) return;
+    var cls = el.classList.contains("crt-cut-zap") ? "zap" : "pop";
+    el.classList.remove("pop", "zap");
+    void el.offsetWidth;
+    el.classList.add(cls);
+    setTimeout(function () { el.classList.remove("pop", "zap"); }, 720);
+  };
+  window.crtCq = function (btn) {    var box = btn && btn.closest ? btn.closest(".crt-cq") : null;
     if (!box) return;
     box.classList.toggle("show");
     btn.textContent = box.classList.contains("show") ? "정답 접기" : "정답 보기";
@@ -59917,6 +60035,8 @@ try { hstRender(); } catch (e) {}
 
   /* ---------------------------------------------------------------- 열 때/닫을 때 */
   window.crtOnOpen = function () {
+    subTabsVar();
+    subPaint(subNow);
     qzPaint();
     chkPaint();
     calcVals();
@@ -59938,8 +60058,13 @@ try { hstRender(); } catch (e) {}
     stopSpeech();
   };
 
+  window.addEventListener("resize", function () { subTabsVar(); });
+  window.addEventListener("orientationchange", function () { setTimeout(subTabsVar, 250); });
+
   function boot() {
     load();
+    subTabsVar();
+    subPaint(subNow);
     oralBuild();
     qzPaint();
     chkButtons().forEach(function (b, i) { if (CERT.chk[i]) b.classList.add("on"); });
