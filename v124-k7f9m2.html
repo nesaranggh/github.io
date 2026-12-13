@@ -1,6 +1,17 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+<!-- v2.14 : 🎓 12 자격증 탭 — '아너스 골드 × 국가·협회 자격 패스포트 & 실전 모의고사' (열두 번째 탭).
+     ① body.pg-cert-on — 딥 앰버(#3a2408→#613d0c→#8c5812→#b37418) + 샴페인 골드 테두리, 탭 바 딥 초콜릿,
+        활성 탭 샴페인, 바탕 아이보리 린넨. 다른 11개 탭과 다른 결, 다른 탭으로 가면 원복.
+     ② 패스포트 마스트헤드 — 국가 2급 60타 · 협회 1급 60타 · 심판 3급 4부문 · 필기 5과목.
+     ③ 국가(문체부·sqms·대한체육회) vs 협회(kpga7330.com) 두 갈래 요강·로드맵·링크 3개,
+        2026 확정 일정 10단계와 2027 미공고 배지, 시니어 필기 5과목 전략·난이도.
+     ④ 두문자 12(펼치기·🔊 낭독) · 탈락 함정 10 원탭 퀴즈(한 줄 구분) · AI 성우 3분 구술 모의면접
+        (시각 기준 타이머·30/10초 알림·추궁·자가점검·최근 5회) · 4컷 만화(HTML/SVG, 자동 넘김·함정 3문항) ·
+        10초 리듬송(Web Audio 128BPM·가사 하이라이트·배속) · 60타 계산기·시나리오·체크리스트 16.
+     ⑤ 기록은 이 폰에만(localStorage parkgolf_cert_v214). 실기 배점은 2022~2025 자료와 2026 요약을 연도 배지로 구분.
+     v2.14 / sw v215 -->
 <meta charset="UTF-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -94,7 +105,7 @@
 <!-- v1.77 : 📸 9 학교 「AI 3초 스윙 진단」을 스크린 프로버전으로 전면 교체 — ① 어두운 단색 무대를 버리고 맑은 하늘·해·구름·먼 산·나무 숲·원근 페어웨이(깎은 잔디 줄무늬)·벙커·그린, 티박스 매트와 홀컵·붉은 깃발이 있는 실사풍 타석으로 다시 그렸습니다. ② 60mm 딤플 없는 파크골프공이 임팩트 뒤 실제로 날아가며 빛나는 탄도 트레이서·착지 링·바운스·먼지·거리 표시(48m/18m/6m)를 보여 주고, 드라이버는 힘찬 포물선+런, 어프로치는 부드러운 로브+스톱, 퍼팅은 잔디 위 매끈한 직선 롤링으로 샘플마다 다르게 날아갑니다. ③ 스틱맨을 폐기하고 모자(바이저)·얼굴·카라티·베스트·장갑 낀 손·바지·골프화에 그라데이션 음영과 지면 그림자를 갖춘 입체 스포츠 마네킹 골퍼로 다시 그렸고, 클럽도 원목 말렛 헤드+수직 카본 페이스+바닥 황동 솔+무광 카본 샤프트가 스윙 각도에 맞춰 회전합니다. ④ 반투명 에메랄드·골드 스윙 플레인 밴드와 선명한 클럽 헤드 잔상 라인(스윙 궤적선), 어드레스 50:50 → 백스윙 35:65 → 임팩트 70:30 → 피니시 85:15로 실시간 움직이는 체중이동 발판 게이지(모션플레이트)를 넣었습니다. ⑤ 상단에 반투명 다크글래스 키오스크 HUD(템포 2.8:1 · 진자 안정도 94% · 페이스 각 · 예상 비거리)를 띄우고, ▶재생·0.5배속·4단계 점프에 🐌 0.25배속 초슬로우 버튼을 더했습니다. ⑥ 내 영상·사진을 올렸을 때 척추각·어깨 수평선·스윙 아크 기준선을 겹쳐 보는 ‘📐 나스모 기준선’ 토글(기본 ON)을 넣었고, 교실 TV 수업 모드 6단계(swgBigCanvas)도 같은 렌더러를 써서 TV에서 0.25배속까지 됩니다. 기존 촬영·샘플·나란히/겹쳐·교정 포인트 음성·1·4주차 기록·저장 데이터·주소는 그대로이고, 공용 SW 캐시 v178·아이콘/manifest 쿼리 ?v=178로 올렸습니다. -->
 <!-- v1.76 : 🗑️ 5 공지 '인물 감사 엽서형'에서 초록 지도자 테마를 완전히 걷어냈습니다 — 캐릭터 선택 버튼과 기본값, 이미지를 모두 지우고 남 임원진(네이비 점퍼)·여 임원진(핑크 점퍼) 2종만 남겼습니다. 예전에 초록을 골라 저장해 둔 설정은 앱을 열 때 자동으로 남 임원진으로 바뀌고, 3 조편성의 [💌 감사 카드 만들기]에서도 두 종만 씁니다. 프리셋 이름은 '마무리 감사(2종)', 안내 문구도 2종 기준으로 다듬었습니다. 함께 🌅 집결 안내 일러스트형 모양을 새로 넣었습니다 — 회원님들께 인사하는 일러스트(notices/gathering_illust.webp, 1000px WebP) 위에 날짜는 가운데 달력, 시간·장소는 큰 배너, 내용은 오른쪽 점선 말풍선, 인사·서명은 아래 띠에 얹고, [원본 이미지 그대로 저장]도 됩니다. 🌅 아침 리마인드 프리셋과 3 조편성 [🌅 집결 안내 카드]가 이 모양으로 바로 이어집니다. 기능·저장 데이터·주소는 그대로, 공용 SW 캐시 v177. -->
 <!-- v1.75 : 📢 범용·비밀병기 공지 탭 대폭 강화 — ① 5 공지 프리셋 4종→14종(규칙·경기 / 날씨·안전 / 모임·행사 / 회원·운영 4묶음: 로컬룰·에티켓10가지·협회대회요강·우천휴장·폭염한파·아침리마인드·회식·월례회·번개라운딩·홀인원축하·정기총회·신입환영·회비결산·마무리감사)을 누르면 제목·본문·날짜·장소·시간·회비와 어울리는 모양까지 한 번에 세팅 ② 공지 모양 3종→8종 — 🦸 에티켓 10컷형(원본 인포그래픽 10컷 그대로 + 아래 날짜·모임명·서명 띠) · 💌 인물 감사 엽서형(네이비 남 임원진/핑크 여 임원진 2종, 오른쪽 메모지에 제목·본문, 아래 종이 쪽지에 인사말, 나무 팻말에 서명, '원본 이미지 그대로' 토글) · 📰 스포츠 신문 특보형(제호·속보 배지·헤드라인·리드·정보표·2단 기사) · 🎫 D-Day 티켓형(날짜로 D-Day 자동 계산, 절취선 스텁·체크리스트·바코드) · 🚨 긴급 기상·결산 영수증형(지그재그 영수증·품목/금액·합계) ③ 3 조편성 공지 — 공지란 위 원클릭 칩 6종(📍집결·주차 📜로컬룰 ☔우천·안전 🍻식사·뒷풀이 💌마무리감사 ✅핵심에티켓), [🎨 에티켓 10가지 저장]·[💌 감사 카드 만들기] 빠른 연결, 대진표 PNG 하단을 구분선·📢 공지사항 뱃지·넉넉한 여백의 카드형 푸터로 개편(글자별 글꼴·색·공지 바탕색 유지), 카톡 복사에 공지사항+핵심 에티켓 한 줄 추가 ④ 새 이미지 4장을 notices/ 에 1000px WebP(약 220KB)로 최적화해 저장소 용량 절약. 공용 SW 캐시 v176. -->
-<title>파크골프 경기위원장 · 조편성·공지·코스공략·3D드론뷰·AI학교·3D입체스윙스튜디오·교실TV수업모드·4주전후기록·기관보고서·기록원스코어카드·전국예약컨시어지·XR파크룸수업OS·파크핏4주성과리포트·구장팟캐스트서머리·AI캐디팟캐스트·성우배속0.1단위·프로캐디야디지북·오디오스튜디오데크·홀퀵점프·필드메모·라이브리더보드·원탭스텝퍼·포디움시상·드래프트본부·팀컬러조카드·규칙키캡·지식도감·플립퀴즈·암기장·매거진공지포스터스튜디오·테마스킨3종·낙관스탬프·아카데미캠퍼스·코치보드·4주커리큘럼·3D강의키캡·코치노트·클럽하우스로스터·원탭출석부·회원카드데크·레프리심판실·규칙보드·컨트롤데크·시뮬레이션프리뷰·프리셋키캡6종·시즌아카이브볼트·라운드타임라인·클럽통계대시보드·공지자유편집·백지재창작·내공지프리셋·신작프리셋4종 v2.13</title>
+<title>파크골프 경기위원장 · 조편성·공지·코스공략·3D드론뷰·AI학교·3D입체스윙스튜디오·교실TV수업모드·4주전후기록·기관보고서·기록원스코어카드·전국예약컨시어지·XR파크룸수업OS·파크핏4주성과리포트·구장팟캐스트서머리·AI캐디팟캐스트·성우배속0.1단위·프로캐디야디지북·오디오스튜디오데크·홀퀵점프·필드메모·라이브리더보드·원탭스텝퍼·포디움시상·드래프트본부·팀컬러조카드·규칙키캡·지식도감·플립퀴즈·암기장·매거진공지포스터스튜디오·테마스킨3종·낙관스탬프·아카데미캠퍼스·코치보드·4주커리큘럼·3D강의키캡·코치노트·클럽하우스로스터·원탭출석부·회원카드데크·레프리심판실·규칙보드·컨트롤데크·시뮬레이션프리뷰·프리셋키캡6종·시즌아카이브볼트·라운드타임라인·클럽통계대시보드·공지자유편집·백지재창작·내공지프리셋·신작프리셋4종·자격패스포트·국가협회자격·두문자암기·3분구술모의면접·함정퀴즈·60타채점 v2.14</title>
 <!-- v1.74 : 🎨 비밀병기 앱 아이콘 교체(사용자 선택 2번 · 새 원본 pro_pg5_02) — 금빛 이중 원 안에 원목 파크골프 헤드와 에메랄드 공, 좌우 월계관을 담은 '마스터스 메달리언 v2'로 홈 화면 아이콘을 바꿨습니다. 180·192·512 풀블리드(여백 0%) + maskable 192·512(피사체 79%·원형 마스크 안에 월계 인장·그립 끝·하단 헤드가 들어오게, 바깥은 아이보리 톤) + 앱 안 헤더 로고(icon-pro-header.png)까지 모두 새 그림으로 교체했고, 캐시가 남지 않도록 아이콘·manifest 쿼리를 ?v=175, 공용 SW 캐시를 v175로 올렸습니다. 핀치 줌(v1.73에서 해제)은 그대로 두었고, 앱 이름·주소·기능·JS·저장 데이터는 그대로입니다. -->
 <!-- v1.73 : 📊 파크핏(ParkFit) 4주 성과 리포트 — 9 학교 탭, 🏛️ XR·스크린 파크룸 수업 OS 카드 아래. ① 수강생 이름·반 구분(시니어 기본반·인지케어 집중반·3세대 짝꿍반) ② 1주차(사전)와 4주차(사후)의 4대 지표(하체 균형 안정성·보행·스윙 리듬·인지·규칙 반응·스윙 자세 정확도, 0~100점)를 큰 −·＋ 버튼과 슬라이더로 입력(초기값 62/58/65/60 → 81/79/84/82, '초기값은 예시 수치' 안내) ③ 1주차 연한 회색 vs 4주차 에메랄드 그린 가로 비교 바·변화량(+19점)과 종합 평균·향상률(+33%) 배지 실시간 자동 계산 ④ 🖼️ 성과 리포트 이미지 저장(Canvas 1080×1440 PNG, 한국어 폰트) · 📋 기관 보고용 요약 복사(토스트). 저장 키는 parkgolf_parkfit_v173 하나만 새로 쓰고, 범용·심판·기록원·예약 허브·로고·회전 설정은 건드리지 않았습니다. 공용 SW 캐시는 v174, 아이콘·manifest 쿼리는 ?v=173으로 올렸습니다. 함께, 어르신·강사가 두 손가락으로 화면을 확대·축소(핀치 줌)할 수 있게 viewport의 maximum-scale=1.0·user-scalable=no 제한을 풀어 width=device-width, initial-scale=1.0, viewport-fit=cover로 바꿨습니다(서명판 .rec-sign의 touch-action:none은 그리기용으로만 남김). -->
 <!-- v1.72 : 🎨 앱 아이콘 교체(사용자 선택 1번) — 골드 월계관 인장에 원목 파크골프체와 에메랄드 공을 담은 '마스터스 메달리언'으로 홈 화면 아이콘을 바꿨습니다. 180·192·512 풀블리드(여백 0%)에 더해 maskable 192·512는 피사체를 79%로 줄여 원형 마스크에서도 월계 인장·그립 끝·하단 헤드가 잘리지 않게 하고 바깥은 아이보리 바탕색으로 자연스럽게 이어 붙었습니다. 앱 안 헤더 로고도 새 그림(icon-pro-header.png)으로 교체했고, 캐시가 남지 않도록 아이콘·manifest 쿼리를 ?v=172, 공용 SW 캐시를 v173으로 올렸습니다. 앱 이름·주소·기능·JS·저장 데이터는 그대로입니다. -->
@@ -9036,6 +9047,843 @@ body.pg-history-on .ai-fab { display: none; }
   .hst-key, .hst-act, .hst-b, .hst-save, .hst-clear, .hst-rbtn { transition: none !important; }
 }
 </style>
+<style id="pgCertV214">
+/* =====================================================================
+   v2.14 : 🎓 12 자격증 탭 — '아너스 골드 × 국가·협회 자격 패스포트 &
+   실전 모의고사'. 열두 번째 독립 앱 변신.
+   결 — 상장·여권의 아너스 골드: 딥 앰버(호박) · 딥 초콜릿(가죽 표지) ·
+   샴페인 골드(금박) · 온화한 아이보리 린넨(양피지) · 로렐 그린(월계).
+   다른 11개 탭과 확연히 다른 색 — 1 명단 테라코타·2 규칙 크림슨·3 조편성 인디고·
+   4 성적 차콜·5 공지 잉크네이비·6 기록 피콕틸·7 잡학 에스프레소·
+   8 공략 터프그린·9 학교 로열블루·10 예약 미드나잇·11 투어 한지.
+   ① 이 탭에 들어오면 앱 머리·활성 탭까지 딥 앰버/샴페인으로 갈아입고, 다른 탭에서 원복.
+   ② 패스포트 마스트헤드 — 국가 2급 60타 · 협회 1급 60타 · 심판 3급 4부문 · 필기 5과목.
+   ③ 공식 요강·로드맵 · 2026 확정 일정 / 2027 미공고 · 시니어 필기 전략.
+   ④ 두문자 12 · 함정 퀴즈 10 · AI 성우 3분 구술 · 4컷 만화 · 10초 리듬송 · 60타 채점표.
+   시니어 가독성(본문 14~15px) · 이 탭 단추 44px 이상 · 가로 넘침 0.
+   ===================================================================== */
+
+/* ---------- 이 탭만의 색 그릇 ---------- */
+body.pg-cert-on { background: #f6efe0 !important; }
+body.pg-cert-on .header {
+  background:
+    repeating-linear-gradient(90deg, rgba(255,226,160,.045) 0 1px, rgba(255,226,160,0) 1px 7px),
+    radial-gradient(120% 150% at 0% -40%, rgba(216,180,90,.34) 0%, rgba(216,180,90,0) 58%),
+    radial-gradient(90% 140% at 104% 140%, rgba(140,88,18,.34) 0%, rgba(140,88,18,0) 62%),
+    linear-gradient(100deg, #3a2408 0%, #613d0c 34%, #8c5812 70%, #b37418 100%);
+  color: #fdf6e4;
+  border-bottom: 2px solid #e6c274;
+  box-shadow: 0 7px 22px rgba(58,36,8,.44);
+}
+body.pg-cert-on .header::before {
+  border: 1px solid rgba(255,224,150,.62);
+  box-shadow: inset 0 0 0 1.5px rgba(253,246,228,.16), inset 0 0 0 3px rgba(216,180,90,.3);
+}
+body.pg-cert-on .header::after { display: none; }
+body.pg-cert-on .header-bg-svg { opacity: .13; filter: sepia(.5) saturate(1.3) brightness(1.35); }
+body.pg-cert-on .title { color: #fffaf0; text-shadow: 0 1px 3px rgba(38,22,4,.6); }
+body.pg-cert-on .sub-status { color: #ecd7ac; text-shadow: none; }
+body.pg-cert-on .badge-ver {
+  color: #3a2408; background: linear-gradient(180deg,#fff8e0 0%,#f0d795 44%,#d8b45a 100%);
+  border-color: #fff3d4; box-shadow: inset 0 1px 0 rgba(255,255,255,.78), 0 2px 6px rgba(0,0,0,.36);
+  text-shadow: 0 1px 0 rgba(255,255,255,.45);
+}
+body.pg-cert-on .brand-logo {
+  box-shadow: 0 0 0 2px #3a2408, 0 0 0 4px #d8b45a, 0 0 0 5px rgba(255,248,224,.24), 0 3px 10px rgba(0,0,0,.42);
+}
+body.pg-cert-on .tabs {
+  background: linear-gradient(180deg, #6b430e 0%, #4a2c0a 46%, #2b1906 100%);
+  border-bottom-color: #d8b45a;
+  box-shadow: 0 3px 12px rgba(43,25,6,.34);
+}
+body.pg-cert-on .tab-btn { color: #d9c39a; }
+body.pg-cert-on .tab-btn.active {
+  color: #2e1c05; border-bottom-color: #fff8e0;
+  background: linear-gradient(180deg,#fffdf4 0%,#f7e7bd 44%,#dfbe70 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.92), inset 0 -6px 10px rgba(140,88,18,.26);
+}
+body.pg-cert-on .tab-btn.active::after {
+  background: linear-gradient(90deg, rgba(247,231,189,0) 0%, #fff8e0 50%, rgba(247,231,189,0) 100%);
+}
+body.pg-cert-on .ai-fab { display: none; }
+/* 12번 탭이 한 줄에 들어가도록 — 12칸을 같은 폭으로 */
+.tabs { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 0; }
+.tab-btn { font-size: 9.4px; padding: 5px 0 6px; letter-spacing: -1.35px; line-height: 1.12; }
+.tab-btn i { font-size: 7.6px; margin-bottom: 1px; letter-spacing: -.2px; }
+/* 마지막 탭의 샴페인 알약이 화면 끝에 딱 붙어 잘려 보이지 않게 3px 들인다 */
+.tab-btn[data-tab="cert"] { margin-right: 3px; }
+@media (max-width: 382px) {
+  .tabs { grid-template-columns: repeat(12, 34px); overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-right: 4px; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab-btn[data-tab="cert"] { margin-right: 0; }
+}
+
+/* ---------- 탭 뼈대 ---------- */
+#tab-cert {
+  --ct-choc: #2b1906;
+  --ct-brown: #3a2408;
+  --ct-amber: #8c5812;
+  --ct-amber-l: #b37418;
+  --ct-gold: #d8b45a;
+  --ct-gold-d: #a9852f;
+  --ct-champ: #f7e7bd;
+  --ct-linen: #f6efe0;
+  --ct-paper: #fffaf0;
+  --ct-ink: #2b2114;
+  --ct-mut: #7a6a52;
+  --ct-line: #e6d5b0;
+  --ct-line2: #d6bf90;
+  --ct-laurel: #556b2f;
+  --ct-laurel-l: #7b9147;
+  --ct-red: #9d2c22;
+  overflow-x: hidden;
+  padding: 0 12px 14px;
+}
+#tab-cert * { box-sizing: border-box; }
+#tab-cert .crt-mast, #tab-cert .crt-card, #tab-cert .crt-mn, #tab-cert .crt-lab { scroll-margin-top: 142px; }
+#tab-cert .crt-lab {
+  display: flex; align-items: center; gap: 7px; flex-wrap: wrap; row-gap: 4px;
+  margin: 18px 0 9px; font-size: 13px; font-weight: 900; letter-spacing: -.2px; color: #4a2c0a;
+}
+#tab-cert .crt-lab > b {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 22px; height: 22px; border-radius: 50%; font-size: 11.5px; font-weight: 900;
+  color: #fff8e0; background: linear-gradient(180deg,#b37418 0%,#8c5812 58%,#613d0c 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.34), 0 2px 5px rgba(58,36,8,.28);
+}
+#tab-cert .crt-lab-note {
+  margin-left: auto; font-size: 10.5px; font-weight: 800; color: #8a7550; letter-spacing: -.1px;
+}
+
+/* ---------- ① 패스포트 마스트헤드 ---------- */
+.crt-mast {
+  position: relative; overflow: hidden; border-radius: 20px; margin: 10px 0 12px;
+  border: 2px solid #2b1906; background: var(--ct-paper);
+  box-shadow: 0 10px 26px rgba(43,25,6,.2), inset 0 0 0 4px #fffaf0, inset 0 0 0 5px rgba(169,133,47,.42);
+}
+.crt-cover {
+  position: relative; overflow: hidden; padding: 14px 15px 14px;
+  color: #fdf6e4;
+  background:
+    repeating-linear-gradient(45deg, rgba(255,226,160,.045) 0 1px, rgba(255,226,160,0) 1px 8px),
+    repeating-linear-gradient(-45deg, rgba(255,226,160,.035) 0 1px, rgba(255,226,160,0) 1px 8px),
+    radial-gradient(90% 120% at 102% 0%, rgba(216,180,90,.3) 0%, rgba(216,180,90,0) 62%),
+    linear-gradient(155deg, #2b1906 0%, #4a2c0a 48%, #7a4a0e 100%);
+  border-bottom: 2px solid #d8b45a;
+}
+.crt-cover::after {
+  content: ""; position: absolute; right: -34px; bottom: -46px; width: 132px; height: 132px;
+  border-radius: 50%; border: 2px solid rgba(216,180,90,.3);
+  box-shadow: 0 0 0 8px rgba(216,180,90,.08), 0 0 0 20px rgba(216,180,90,.05);
+  pointer-events: none;
+}
+.crt-cover-hd { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; }
+.crt-kick {
+  font-size: 9px; font-weight: 900; letter-spacing: 1.15px; color: #e2c98e; text-transform: uppercase;
+}
+.crt-vol {
+  margin-left: auto; font-size: 10px; font-weight: 900; letter-spacing: .3px;
+  color: #3a2408; background: linear-gradient(180deg,#fff8e0,#dfbe70);
+  padding: 2px 8px; border-radius: 999px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.8), 0 1px 3px rgba(0,0,0,.32);
+}
+.crt-h1 {
+  clear: both; margin: 0 0 5px; font-size: 25px; font-weight: 900; letter-spacing: -1px; line-height: 1.14;
+  color: #fffaf0; text-shadow: 0 2px 4px rgba(24,13,2,.5);
+}
+.crt-h1 em {
+  font-style: normal; color: #f4d99a;
+  text-shadow: 0 2px 4px rgba(24,13,2,.55), 0 0 14px rgba(244,217,154,.32);
+}
+.crt-sub {
+  margin: 0 0 10px; font-size: 13px; line-height: 1.55; color: #e8d6b4; word-break: keep-all;
+}
+.crt-sub b { color: #fff3d6; }
+.crt-path { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
+.crt-path i {
+  font-style: normal; display: inline-flex; align-items: center; gap: 4px;
+  font-size: 11px; font-weight: 800; color: #fdf6e4;
+  padding: 4px 8px 4px 5px; border-radius: 999px;
+  background: rgba(255,244,214,.1); border: 1px solid rgba(216,180,90,.42);
+}
+.crt-path i b {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 15px; height: 15px; border-radius: 50%; font-size: 9px; color: #3a2408;
+  background: linear-gradient(180deg,#fff8e0,#d8b45a);
+}
+.crt-note {
+  display: block; font-size: 11px; line-height: 1.6; color: #dcc9a4;
+  border-top: 1px dashed rgba(216,180,90,.38); padding-top: 8px; word-break: keep-all;
+}
+.crt-note b { color: #f7e7bd; }
+.crt-seal {
+  flex: 0 0 auto; width: 21px; height: 21px; pointer-events: none;
+  opacity: .95; filter: drop-shadow(0 1px 2px rgba(24,13,2,.4));
+}
+.crt-stats {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px;
+  background: #e6d5b0; padding: 1px;
+}
+.crt-stat {
+  background: linear-gradient(180deg,#fffdf6 0%,#fbf3e2 100%);
+  padding: 9px 4px 8px; text-align: center; position: relative;
+}
+.crt-stat b {
+  display: block; font-size: 16px; font-weight: 900; letter-spacing: -.6px; color: #6b430e;
+  line-height: 1.1;
+}
+.crt-stat b small { font-size: 9.5px; font-weight: 800; letter-spacing: 0; }
+.crt-stat span { display: block; margin-top: 3px; font-size: 9.5px; font-weight: 800; color: #8a7550; letter-spacing: -.2px; }
+
+/* ---------- 카드 공통 ---------- */
+.crt-card {
+  position: relative; border-radius: 16px; background: var(--ct-paper);
+  border: 1.5px solid var(--ct-line2);
+  box-shadow: 0 3px 0 #e6d5b0, 0 7px 16px rgba(58,36,8,.07);
+  padding: 12px 12px 12px; margin-bottom: 10px;
+}
+.crt-card-hd {
+  display: flex; align-items: center; gap: 7px; flex-wrap: wrap; row-gap: 4px;
+  margin: -2px 0 9px; padding-bottom: 8px; border-bottom: 1.5px solid #efe2c6;
+}
+.crt-card-hd > b { font-size: 14.5px; font-weight: 900; color: #3a2408; letter-spacing: -.45px; }
+.crt-card-hd > span.crt-hdsub { font-size: 11px; font-weight: 800; color: #8a7550; }
+.crt-card-hd > .crt-badge { margin-left: auto; }
+.crt-card-sub { margin: -3px 0 9px; font-size: 12px; line-height: 1.55; color: #6f5f47; word-break: keep-all; }
+
+/* 연도·성격 배지 */
+.crt-badge {
+  display: inline-flex; align-items: center; gap: 3px; white-space: nowrap;
+  font-size: 9.5px; font-weight: 900; letter-spacing: -.1px;
+  padding: 2.5px 7px; border-radius: 999px; border: 1px solid transparent;
+}
+.crt-badge.y26 { color: #4a2c0a; background: linear-gradient(180deg,#fdf1cf,#efd79a); border-color: #d8b45a; }
+.crt-badge.y25 { color: #5f5a4e; background: #f1eee4; border-color: #cfc8b4; }
+.crt-badge.y27 { color: #8a6a2a; background: #fffaf0; border-color: #d8b45a; border-style: dashed; }
+.crt-badge.sec { color: #6b5d45; background: #f7f1e2; border-color: #ddcfae; }
+.crt-badge.ok { color: #3d4f1c; background: #eef3de; border-color: #b9c99a; }
+.crt-badge.no { color: #8a1f18; background: #fdeeea; border-color: #e8b3ab; }
+
+/* 두 갈래 전환 */
+.crt-seg {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-bottom: 10px;
+  padding: 4px; border-radius: 13px; background: #f1e7d2; border: 1px solid #e2d0a9;
+}
+.crt-seg button {
+  min-height: 44px; border: 1.5px solid transparent; border-radius: 10px;
+  background: transparent; font-family: inherit; font-size: 13px; font-weight: 900;
+  color: #7a6a52; letter-spacing: -.4px; cursor: pointer;
+  transition: transform .07s ease, background .14s, color .14s, border-color .14s, box-shadow .14s;
+}
+.crt-seg button.on {
+  color: #3a2408; border-color: #d8b45a;
+  background: linear-gradient(180deg,#fffdf4 0%,#f8ecc9 52%,#eed9a0 100%);
+  box-shadow: 0 2px 0 #c9a75a, inset 0 1px 0 #fff;
+}
+.crt-seg button:active { transform: translateY(1px); }
+.crt-pane[hidden] { display: none !important; }
+
+/* 행 표 */
+.crt-rows { border-radius: 11px; overflow: hidden; border: 1px solid #e9dabb; }
+.crt-row {
+  display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 8px;
+  padding: 8px 9px; background: #fffdf8; border-bottom: 1px solid #f0e6cf;
+  font-size: 12.5px; line-height: 1.5;
+}
+.crt-row:nth-child(even) { background: #fbf5e7; }
+.crt-row:last-child { border-bottom: none; }
+.crt-row > dt, .crt-row > .k { font-weight: 900; color: #6b430e; font-size: 11.5px; letter-spacing: -.2px; }
+.crt-row > dd, .crt-row > .v { margin: 0; color: #3e3324; font-weight: 700; word-break: keep-all; }
+.crt-row > dd b { color: #8c5812; }
+.crt-row.tall { align-items: start; }
+
+.crt-mini { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
+.crt-mini .crt-mini-cell {
+  border: 1px solid #e9dabb; border-radius: 10px; background: #fffdf8; padding: 7px 8px;
+  font-size: 11.5px; line-height: 1.45; color: #5a4c38; font-weight: 700;
+}
+.crt-mini .crt-mini-cell > b { display: block; font-size: 10.5px; font-weight: 900; color: #8c5812; margin-bottom: 2px; letter-spacing: -.1px; }
+
+/* 안내·경고 */
+.crt-warn {
+  display: flex; gap: 8px; align-items: flex-start;
+  margin-top: 9px; padding: 9px 10px; border-radius: 11px;
+  background: #fdf0ec; border: 1px solid #eec4bb; border-left: 4px solid #b83a2c;
+  font-size: 11.5px; line-height: 1.55; color: #7c2a22; font-weight: 700; word-break: keep-all;
+}
+.crt-warn > b { flex: 0 0 auto; font-size: 15px; line-height: 1.2; }
+.crt-warn b em { font-style: normal; background: #f9dcd5; padding: 0 3px; border-radius: 3px; }
+.crt-tip {
+  display: flex; gap: 8px; align-items: flex-start;
+  margin-top: 9px; padding: 9px 10px; border-radius: 11px;
+  background: #f2f5e6; border: 1px solid #cdd8b0; border-left: 4px solid #6b7f36;
+  font-size: 11.5px; line-height: 1.55; color: #46531f; font-weight: 700; word-break: keep-all;
+}
+.crt-tip > b { flex: 0 0 auto; font-size: 15px; line-height: 1.2; }
+
+/* 공식 링크 */
+.crt-links { display: grid; grid-template-columns: 1fr; gap: 6px; margin-top: 9px; }
+.crt-links a {
+  display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 10px;
+  border-radius: 11px; text-decoration: none;
+  background: linear-gradient(180deg,#fffdf6 0%,#fbf2dc 100%);
+  border: 1.5px solid #ddc99c; color: #4a2c0a;
+  box-shadow: 0 2px 0 #e2d0a9;
+}
+.crt-links a:active { transform: translateY(2px); box-shadow: none; }
+.crt-links a > b { font-size: 15px; }
+.crt-links a > span { display: block; min-width: 0; }
+.crt-links a strong { display: block; font-size: 12px; font-weight: 900; letter-spacing: -.3px; }
+.crt-links a em {
+  display: block; font-style: normal; font-size: 10px; font-weight: 700; color: #8a7550;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.crt-links a > i { margin-left: auto; font-style: normal; font-size: 13px; color: #a9852f; }
+
+/* ---------- ③ 일정 타임라인 ---------- */
+.crt-tl { position: relative; padding-left: 20px; }
+.crt-tl::before {
+  content: ""; position: absolute; left: 7px; top: 6px; bottom: 6px; width: 2px;
+  background: linear-gradient(180deg,#d8b45a,#e6d5b0 70%,#eee2c8);
+}
+.crt-tl-item { position: relative; padding: 0 0 9px; }
+.crt-tl-item::before {
+  content: ""; position: absolute; left: -17px; top: 4px; width: 9px; height: 9px; border-radius: 50%;
+  background: #fffaf0; border: 2px solid #b37418;
+  box-shadow: 0 0 0 2px #fffaf0;
+}
+.crt-tl-item.hot::before { background: linear-gradient(180deg,#f6d98f,#b37418); border-color: #6b430e; }
+.crt-tl-item > b { display: block; font-size: 12px; font-weight: 900; color: #3a2408; letter-spacing: -.3px; }
+.crt-tl-item > span { display: block; font-size: 11.5px; font-weight: 800; color: #8c5812; margin-top: 1px; }
+.crt-tl-item > em { display: block; font-style: normal; font-size: 10.5px; font-weight: 700; color: #7a6a52; margin-top: 1px; line-height: 1.45; }
+.crt-tl-item:last-child { padding-bottom: 0; }
+
+/* ---------- ④ 필기 전략 ---------- */
+.crt-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.crt-chip {
+  display: inline-flex; align-items: center; gap: 3px;
+  font-size: 11.5px; font-weight: 900; letter-spacing: -.3px;
+  padding: 5px 9px; border-radius: 999px; color: #4a2c0a;
+  background: linear-gradient(180deg,#fffdf6,#f7eccd); border: 1px solid #ddc99c;
+}
+.crt-chip.soft { color: #5a4c38; background: #f8f3e6; border-color: #e6d5b0; font-weight: 800; }
+.crt-chip.gold { color: #3a2408; background: linear-gradient(180deg,#fdf1cf,#eed79b); border-color: #d8b45a; }
+.crt-chip.laurel { color: #3d4f1c; background: #eef3de; border-color: #b9c99a; }
+.crt-diff { display: grid; gap: 5px; margin-top: 8px; }
+.crt-diff-row { display: grid; grid-template-columns: 82px minmax(0,1fr) 26px; gap: 7px; align-items: center; }
+.crt-diff-row > b { font-size: 11px; font-weight: 900; color: #4a3a26; letter-spacing: -.3px; }
+.crt-diff-bar { display: flex; gap: 2px; }
+.crt-diff-bar i { flex: 1; height: 8px; border-radius: 3px; background: #efe4cb; }
+.crt-diff-bar i.on { background: linear-gradient(180deg,#c99a3e,#8c5812); }
+.crt-diff-row > em { font-style: normal; font-size: 10.5px; font-weight: 900; color: #8c5812; text-align: right; }
+.crt-diff-note { margin: 6px 0 0; font-size: 10.5px; line-height: 1.5; color: #7a6a52; font-weight: 700; }
+
+/* ---------- ④-2 운동역학·운동생리학 핵심 카드 ---------- */
+.crt-kx { display: grid; gap: 6px; }
+.crt-kx-row {
+  display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 7px;
+  padding: 8px 9px; border-radius: 10px; background: #fffdf8; border: 1px solid #eadec5;
+}
+.crt-kx-row > b {
+  display: inline-flex; align-items: center; justify-content: center; width: 21px; height: 21px;
+  border-radius: 50%; font-size: 10px; font-weight: 900; color: #6b430e; background: #f3e8ce;
+}
+.crt-kx-row > div { min-width: 0; }
+.crt-kx-row strong { display: block; font-size: 13px; font-weight: 900; color: #2b2114; letter-spacing: -.3px; line-height: 1.4; }
+.crt-kx-row span { display: block; margin-top: 3px; font-size: 12px; line-height: 1.65; color: #5a4c38; font-weight: 600; word-break: keep-all; }
+.crt-kx-row span b { color: #8c5812; }
+.crt-kx-row em {
+  display: block; margin-top: 6px; font-style: normal; font-size: 11px; line-height: 1.5; font-weight: 900;
+  color: #3d4f1c; background: #f2f6e6; border: 1px solid #dbe4c4; border-radius: 6px; padding: 3px 6px; word-break: keep-all;
+}
+.crt-seg.crt-seg2 { margin-top: 2px; }
+.crt-seg.crt-seg2 button { font-size: 12px; }
+
+/* ---------- ⑤ 두문자 카드 ---------- */
+.crt-mn-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.crt-mn {
+  position: relative; overflow: hidden; border-radius: 13px;
+  border: 1.5px solid #ddc99c; background: linear-gradient(180deg,#fffdf6 0%,#fdf6e6 100%);
+  box-shadow: 0 2px 0 #e6d5b0;
+}
+.crt-mn-hd {
+  display: flex; align-items: center; gap: 7px; width: 100%; min-height: 56px;
+  padding: 8px 10px; border: none; background: none; font-family: inherit; text-align: left; cursor: pointer;
+}
+.crt-mn-id {
+  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+  width: 30px; height: 30px; border-radius: 9px; font-size: 10.5px; font-weight: 900; letter-spacing: -.3px;
+  color: #fff8e0; background: linear-gradient(180deg,#b37418,#6b430e);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 2px 4px rgba(58,36,8,.24);
+}
+.crt-mn-txt { min-width: 0; flex: 1; }
+.crt-mn-txt > em { display: block; font-style: normal; font-size: 9.5px; font-weight: 900; color: #a9852f; letter-spacing: .2px; }
+.crt-mn-txt > b { display: block; font-size: 15.5px; font-weight: 900; color: #3a2408; letter-spacing: -.6px; line-height: 1.25; word-break: keep-all; }
+.crt-mn-arrow { flex: 0 0 auto; font-size: 11px; color: #a9852f; transition: transform .18s ease; }
+.crt-mn.open .crt-mn-arrow { transform: rotate(180deg); }
+.crt-mn-body { display: none; padding: 0 11px 11px; }
+.crt-mn.open .crt-mn-body { display: block; animation: crtFade .18s ease; }
+@keyframes crtFade { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: none; } }
+.crt-mn-body ul { margin: 2px 0 8px; padding: 0; list-style: none; }
+.crt-mn-body li {
+  position: relative; padding-left: 13px; margin: 3px 0;
+  font-size: 13px; line-height: 1.55; font-weight: 700; color: #3e3324; word-break: keep-all;
+}
+.crt-mn-body li::before { content: "·"; position: absolute; left: 2px; color: #b37418; font-weight: 900; }
+.crt-mn-caution {
+  display: block; font-size: 11px; line-height: 1.5; font-weight: 800; color: #8a1f18;
+  background: #fdf0ec; border: 1px solid #f0cfc7; border-radius: 8px; padding: 6px 8px; word-break: keep-all;
+}
+.crt-mn-caution b { color: #b83a2c; }
+.crt-mn-foot { display: flex; gap: 6px; margin-top: 8px; }
+.crt-mn-foot button {
+  flex: 1; min-height: 44px; border-radius: 10px; font-family: inherit; cursor: pointer;
+  font-size: 12px; font-weight: 900; letter-spacing: -.3px;
+  color: #4a2c0a; background: linear-gradient(180deg,#fffdf6,#f7eccd); border: 1.5px solid #ddc99c;
+  box-shadow: 0 2px 0 #e6d5b0;
+}
+.crt-mn-foot button:active { transform: translateY(2px); box-shadow: none; }
+.crt-mn.flash { animation: crtFlash .9s ease 2; }
+@keyframes crtFlash {
+  0%,100% { box-shadow: 0 2px 0 #e6d5b0; border-color: #ddc99c; }
+  50% { box-shadow: 0 0 0 4px rgba(216,180,90,.5), 0 2px 0 #e6d5b0; border-color: #b37418; }
+}
+
+/* ---------- ⑥ 함정 퀴즈 ---------- */
+.crt-qz-top {
+  display: flex; align-items: center; gap: 8px; margin-bottom: 9px;
+  padding: 8px 10px; border-radius: 11px; background: #f5ecd8; border: 1px solid #e6d5b0;
+}
+.crt-qz-top > b { font-size: 12px; font-weight: 900; color: #6b430e; }
+.crt-qz-top > span { font-size: 11px; font-weight: 800; color: #8a7550; }
+.crt-qz-top > button {
+  margin-left: auto; min-height: 44px; padding: 0 11px; border-radius: 9px; cursor: pointer;
+  font-family: inherit; font-size: 11px; font-weight: 900; color: #7a2a20;
+  background: #fdf3ef; border: 1px solid #e8c4bb;
+}
+.crt-qz-prog { height: 6px; border-radius: 3px; background: #eadfc6; overflow: hidden; margin-bottom: 10px; }
+.crt-qz-prog i { display: block; height: 100%; width: 0; border-radius: 3px; background: linear-gradient(90deg,#b37418,#d8b45a); transition: width .3s ease; }
+.crt-qz-list { display: grid; gap: 9px; }
+.crt-qz-item { border: 1.5px solid #e2d0a9; border-radius: 13px; background: #fffdf8; padding: 10px; }
+.crt-qz-item.done { border-color: #cbbd94; background: #fdf9ef; }
+.crt-qz-hd { display: flex; align-items: center; gap: 6px; margin-bottom: 5px; }
+.crt-qz-no {
+  display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 7px;
+  font-size: 10.5px; font-weight: 900; color: #fff8e0; background: linear-gradient(180deg,#a9852f,#6b430e);
+}
+.crt-qz-pair { display: flex; gap: 4px; flex-wrap: wrap; }
+.crt-qz-pair span {
+  font-size: 10px; font-weight: 900; color: #5a4c38; padding: 2px 6px; border-radius: 999px;
+  background: #f4ecda; border: 1px solid #e2d0a9;
+}
+.crt-qz-st { margin-left: auto; font-size: 10.5px; font-weight: 900; color: #8a7550; }
+.crt-qz-item.ok .crt-qz-st { color: #3d4f1c; }
+.crt-qz-item.no .crt-qz-st { color: #9d2c22; }
+.crt-qz-q { margin: 0 0 8px; font-size: 13.5px; line-height: 1.55; font-weight: 800; color: #2b2114; word-break: keep-all; }
+.crt-opts { display: grid; gap: 6px; }
+.crt-opt {
+  display: flex; align-items: center; gap: 8px; min-height: 46px; padding: 8px 10px;
+  border-radius: 10px; cursor: pointer; text-align: left; font-family: inherit;
+  font-size: 12.5px; font-weight: 800; line-height: 1.45; color: #3e3324; word-break: keep-all;
+  background: linear-gradient(180deg,#fffdf6,#fbf4e4); border: 1.5px solid #e2d0a9;
+  box-shadow: 0 2px 0 #eadfc6;
+  transition: transform .07s ease, border-color .14s, background .14s, box-shadow .14s;
+}
+.crt-opt > b {
+  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+  width: 24px; height: 24px; border-radius: 50%; font-size: 11px; font-weight: 900;
+  color: #6b430e; background: #f3e8ce; border: 1px solid #ddc99c;
+}
+.crt-opt:active { transform: translateY(2px); box-shadow: none; }
+.crt-opt.pick { border-color: #b37418; background: linear-gradient(180deg,#fff8e6,#f8e8bf); }
+.crt-opt.correct { border-color: #6b7f36; background: #f1f6e3; box-shadow: 0 2px 0 #d3ddb8; }
+.crt-opt.correct > b { color: #fff; background: #6b7f36; border-color: #586a2c; }
+.crt-opt.wrong { border-color: #c0554a; background: #fdefec; box-shadow: 0 2px 0 #f0d3cd; }
+.crt-opt.wrong > b { color: #fff; background: #b83a2c; border-color: #9d2c22; }
+.crt-opt[disabled] { cursor: default; }
+.crt-qz-res { display: none; margin-top: 9px; }
+.crt-qz-item.done .crt-qz-res { display: block; animation: crtFade .2s ease; }
+.crt-qz-line {
+  display: flex; gap: 6px; align-items: flex-start;
+  padding: 8px 9px; border-radius: 9px; font-size: 13px; font-weight: 900; line-height: 1.45;
+  color: #3d4f1c; background: #f1f6e3; border: 1px solid #cdd8b0; word-break: keep-all;
+}
+.crt-qz-item.no .crt-qz-line { color: #7c2a22; background: #fdf0ec; border-color: #eec4bb; }
+.crt-qz-line > b { flex: 0 0 auto; }
+.crt-qz-why { margin-top: 7px; }
+.crt-qz-why summary {
+  cursor: pointer; list-style: none; font-size: 11.5px; font-weight: 900; color: #8c5812;
+  min-height: 32px; display: flex; align-items: center; gap: 4px;
+}
+.crt-qz-why summary::-webkit-details-marker { display: none; }
+.crt-qz-why summary::before { content: "▸"; font-size: 10px; transition: transform .15s ease; }
+.crt-qz-why[open] summary::before { transform: rotate(90deg); }
+.crt-qz-why p { margin: 2px 0 0; font-size: 11.5px; line-height: 1.55; color: #5a4c38; font-weight: 700; word-break: keep-all; }
+.crt-qz-mn {
+  display: inline-flex; align-items: center; gap: 3px; margin-top: 7px; min-height: 34px;
+  font-size: 11px; font-weight: 900; color: #4a2c0a; text-decoration: none;
+  padding: 0 9px; border-radius: 999px; background: #f7eccd; border: 1px solid #ddc99c;
+}
+.crt-qz-sum {
+  display: none; margin-top: 10px; padding: 10px; border-radius: 12px;
+  background: linear-gradient(180deg,#fdf6e6,#f5ecd8); border: 1.5px solid #ddc99c;
+  font-size: 12.5px; font-weight: 800; color: #4a2c0a; line-height: 1.55; text-align: center;
+}
+.crt-qz-sum.show { display: block; }
+.crt-qz-sum b { font-size: 16px; color: #8c5812; }
+
+/* ---------- ⑦ AI 구술 면접 ---------- */
+.crt-oral { position: relative; overflow: hidden; }
+.crt-oral-top {
+  display: flex; align-items: center; gap: 8px; padding: 9px 10px; border-radius: 12px;
+  background: linear-gradient(160deg,#3a2408,#6b430e); color: #fdf6e4;
+  border: 1px solid #8c5812; margin-bottom: 10px;
+}
+.crt-oral-top > b { font-size: 15px; }
+.crt-oral-top > span { min-width: 0; font-size: 11px; font-weight: 700; color: #e2c98e; line-height: 1.4; }
+.crt-oral-top > em {
+  margin-left: auto; flex: 0 0 auto; font-style: normal; font-size: 9.5px; font-weight: 900;
+  color: #3a2408; background: linear-gradient(180deg,#fff8e0,#d8b45a); padding: 3px 7px; border-radius: 999px;
+}
+.crt-timer-wrap {
+  display: grid; grid-template-columns: 118px minmax(0, 1fr); gap: 10px; align-items: center;
+  padding: 9px; border-radius: 13px; background: #fbf3e2; border: 1px solid #e6d5b0;
+}
+.crt-timer {
+  position: relative; width: 112px; height: 112px; border-radius: 50%;
+  background: conic-gradient(#b37418 0deg, #eadfc6 0deg);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: inset 0 0 0 2px #fffaf0, 0 3px 10px rgba(58,36,8,.14);
+}
+.crt-timer::before {
+  content: ""; position: absolute; inset: 8px; border-radius: 50%;
+  background: radial-gradient(circle at 50% 34%, #fffdf6, #f8efdb);
+  box-shadow: inset 0 2px 5px rgba(58,36,8,.12);
+}
+.crt-timer > div { position: relative; text-align: center; }
+.crt-timer-time { display: block; font-size: 26px; font-weight: 900; letter-spacing: -1.4px; color: #4a2c0a; line-height: 1; font-variant-numeric: tabular-nums; }
+.crt-timer-lab { display: block; margin-top: 3px; font-size: 9.5px; font-weight: 900; color: #a9852f; letter-spacing: .2px; }
+.crt-timer.run .crt-timer-time { color: #9d2c22; }
+.crt-timer.done .crt-timer-time { color: #8a1f18; }
+.crt-timer-side { min-width: 0; }
+.crt-cue {
+  display: flex; gap: 6px; align-items: baseline; margin: 0 0 5px;
+  font-size: 12px; line-height: 1.4; color: #5a4c38; font-weight: 800;
+}
+.crt-cue > b {
+  flex: 0 0 auto; font-size: 9.5px; color: #fff8e0; background: #8c5812;
+  padding: 2px 6px; border-radius: 999px; letter-spacing: -.1px;
+}
+.crt-cue > span { min-width: 0; }
+.crt-cueseg { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.crt-cueseg i {
+  font-style: normal; font-size: 9.5px; font-weight: 900; color: #8a7550;
+  padding: 3px 6px; border-radius: 999px; background: #f2e8d3; border: 1px solid transparent;
+}
+.crt-cueseg i.on { color: #3a2408; background: linear-gradient(180deg,#fdf1cf,#eed79b); border-color: #d8b45a; }
+.crt-cueseg i.past { color: #9c8a6a; background: #f6efdf; }
+.crt-oral-btns { display: grid; grid-template-columns: 1.25fr 1fr; gap: 6px; margin-top: 10px; }
+.crt-btn {
+  display: flex; align-items: center; justify-content: center; gap: 5px;
+  min-height: 46px; padding: 8px 10px; border-radius: 11px; cursor: pointer;
+  font-family: inherit; font-size: 12.5px; font-weight: 900; letter-spacing: -.4px;
+  border: 1.5px solid #ddc99c; color: #4a2c0a;
+  background: linear-gradient(180deg,#fffdf6 0%,#f7eccd 100%);
+  box-shadow: 0 2px 0 #e2d0a9;
+  transition: transform .07s ease, box-shadow .07s ease;
+}
+.crt-btn:active { transform: translateY(2px); box-shadow: none; }
+.crt-btn.primary {
+  color: #fffaf0; border-color: #6b430e;
+  background: linear-gradient(180deg,#b37418 0%,#8c5812 58%,#613d0c 100%);
+  box-shadow: 0 3px 0 #3a2408, inset 0 1px 0 rgba(255,255,255,.24);
+}
+.crt-btn.primary:active { box-shadow: none; }
+.crt-btn.ghost { background: #fffdf6; color: #7a6a52; }
+.crt-btn.wide { grid-column: 1 / -1; }
+.crt-btn:disabled { opacity: .45; cursor: default; box-shadow: none; }
+.crt-timer-note { margin: 7px 0 0; font-size: 10.5px; line-height: 1.5; color: #8a7550; font-weight: 700; }
+.crt-ai-row { display: flex; align-items: center; gap: 7px; margin-top: 8px; padding: 6px 8px; border-radius: 9px; background: #fbf5e7; border: 1px dashed #ddc99c; }
+.crt-ai-row > button {
+  flex: 0 0 auto; min-height: 44px; padding: 0 9px; border-radius: 7px; cursor: pointer; font-family: inherit;
+  font-size: 10.5px; font-weight: 900; color: #6b430e; background: #fffdf6; border: 1px solid #ddc99c;
+}
+.crt-ai-row > span { min-width: 0; font-size: 10px; font-weight: 800; color: #8a7550; line-height: 1.4; }
+.crt-ai-row > span.ai { color: #3d4f1c; }
+.crt-mini-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+  min-height: 44px; padding: 0 11px; border-radius: 999px; cursor: pointer; font-family: inherit;
+  font-size: 11px; font-weight: 900; letter-spacing: -.2px; white-space: nowrap;
+  color: #6b430e; background: #fffdf6; border: 1.5px solid #ddc99c;
+  box-shadow: 0 2px 0 #e6d5b0;
+}
+.crt-mini-btn:active { transform: translateY(2px); box-shadow: none; }
+.crt-mini-btn.no { color: #7a2a20; background: #fdf3ef; border-color: #e8c4bb; box-shadow: 0 2px 0 #f0d3cd; }
+.crt-qlist { display: grid; gap: 6px; margin-top: 4px; }
+.crt-qrow {
+  display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 7px 9px;
+  border-radius: 10px; cursor: pointer; font-family: inherit; text-align: left;
+  background: #fffdf8; border: 1.5px solid #e6d5b0;
+}
+.crt-qrow > b {
+  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+  width: 24px; height: 24px; border-radius: 7px; font-size: 10px; font-weight: 900;
+  color: #fff8e0; background: #a9852f;
+}
+.crt-qrow > span { min-width: 0; font-size: 12px; font-weight: 800; color: #3e3324; line-height: 1.4; }
+.crt-qrow > em { margin-left: auto; flex: 0 0 auto; font-style: normal; font-size: 9.5px; font-weight: 900; color: #8a7550; }
+.crt-qrow.pick { border-color: #b37418; background: #fdf6e6; box-shadow: 0 0 0 2px rgba(216,180,90,.28); }
+.crt-model { display: grid; gap: 6px; margin-top: 9px; }
+.crt-model-box { border: 1px solid #e6d5b0; border-radius: 10px; background: #fffdf8; padding: 9px; }
+.crt-model-box > b { display: block; font-size: 11px; font-weight: 900; color: #8c5812; margin-bottom: 4px; }
+.crt-model-box p { margin: 0; font-size: 12.5px; line-height: 1.7; color: #3e3324; font-weight: 600; word-break: keep-all; }
+.crt-model-kp { display: flex; flex-wrap: wrap; gap: 4px; }
+.crt-model-kp span { font-size: 10.5px; font-weight: 900; color: #3d4f1c; background: #eef3de; border: 1px solid #cdd8b0; padding: 3px 7px; border-radius: 999px; }
+.crt-model-pf { display: grid; gap: 4px; }
+.crt-model-pf div { font-size: 11.5px; line-height: 1.5; color: #7c2a22; font-weight: 800; }
+.crt-self { display: grid; gap: 5px; margin-top: 2px; }
+.crt-self button {
+  display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 7px 9px;
+  border-radius: 10px; cursor: pointer; font-family: inherit; text-align: left;
+  font-size: 12px; font-weight: 800; color: #4a3a26;
+  background: #fffdf8; border: 1.5px solid #e6d5b0;
+}
+.crt-self button > i {
+  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+  width: 22px; height: 22px; border-radius: 6px; font-style: normal; font-size: 12px;
+  color: #b0a184; background: #f4ecda; border: 1px solid #e2d0a9;
+}
+.crt-self button.on { border-color: #9caf6a; background: #f2f6e6; color: #3d4f1c; }
+.crt-self button.on > i { color: #fff; background: #6b7f36; border-color: #586a2c; }
+.crt-score {
+  display: flex; align-items: center; gap: 8px; margin-top: 8px; padding: 9px 10px; border-radius: 11px;
+  background: #f5ecd8; border: 1px dashed #d8b45a;
+}
+.crt-score > b { font-size: 20px; font-weight: 900; color: #8c5812; letter-spacing: -1px; }
+.crt-score > span { font-size: 11px; font-weight: 800; color: #7a6a52; line-height: 1.4; }
+.crt-score > button { margin-left: auto; }
+.crt-hist { display: grid; gap: 5px; }
+.crt-hist-row {
+  display: flex; align-items: center; gap: 7px; padding: 6px 8px; border-radius: 8px;
+  background: #fbf5e7; border: 1px solid #ece0c8; font-size: 11px; font-weight: 800; color: #5a4c38;
+}
+.crt-hist-row > b { color: #8c5812; }
+.crt-hist-row > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.crt-hist-row > em { margin-left: auto; flex: 0 0 auto; font-style: normal; color: #8a7550; }
+.crt-hist-empty { font-size: 11.5px; color: #8a7550; font-weight: 700; padding: 6px 2px; }
+
+/* ---------- ⑧ 4컷 만화 ---------- */
+.crt-comic { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.crt-cut {
+  position: relative; border-radius: 11px; overflow: hidden; background: #eef1e2;
+  border: 2px solid #2b2114; box-shadow: 0 2px 0 #cdb98f;
+  transition: box-shadow .18s ease, transform .18s ease;
+}
+.crt-cut svg { display: block; width: 100%; height: auto; }
+.crt-cut.playing { box-shadow: 0 0 0 3px rgba(216,180,90,.65), 0 2px 0 #cdb98f; transform: translateY(-1px); }
+.crt-cap {
+  background: rgba(255,250,240,.94); border-top: 1.5px solid #2b2114; padding: 4px 6px 5px;
+}
+.crt-cap p { margin: 0; font-size: 10.5px; line-height: 1.42; font-weight: 800; color: #2b2114; word-break: keep-all; }
+.crt-cap p > b { color: #8c5812; font-weight: 900; }
+.crt-cap p.narr { font-size: 10px; color: #5a4c38; font-weight: 700; }
+.crt-cut-no {
+  position: absolute; left: 4px; top: 4px; z-index: 2;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 19px; height: 19px; border-radius: 50%; font-size: 9.5px; font-weight: 900;
+  color: #2b2114; background: rgba(255,248,224,.94); border: 1.5px solid #2b2114;
+}
+.crt-sfx {
+  position: absolute; right: 5px; top: 5px; z-index: 2;
+  font-size: 9.5px; font-weight: 900; color: #fff; letter-spacing: -.4px;
+  padding: 1.5px 5px; border-radius: 6px; background: rgba(184,58,44,.92);
+  transform: rotate(-5deg); box-shadow: 0 1px 2px rgba(0,0,0,.24);
+}
+.crt-comic-ctl { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 9px; }
+.crt-comic-ctl .crt-btn { min-height: 44px; font-size: 12px; }
+.crt-comic-note { margin: 7px 0 0; font-size: 10.5px; line-height: 1.5; color: #8a7550; font-weight: 700; }
+.crt-cmini { display: grid; gap: 6px; margin-top: 4px; }
+.crt-cmini .crt-cq {
+  border: 1px solid #e6d5b0; border-radius: 10px; background: #fffdf8; padding: 8px 9px;
+}
+.crt-cmini .crt-cq > b { display: block; font-size: 12px; font-weight: 900; color: #2b2114; line-height: 1.45; margin-bottom: 5px; }
+.crt-cmini .crt-cq > button {
+  min-height: 34px; padding: 0 10px; border-radius: 8px; cursor: pointer; font-family: inherit;
+  font-size: 11px; font-weight: 900; color: #6b430e; background: #f7eccd; border: 1px solid #ddc99c;
+}
+.crt-cmini .crt-cq > p { display: none; margin: 6px 0 0; font-size: 11.5px; line-height: 1.55; font-weight: 800; color: #3d4f1c; word-break: keep-all; }
+.crt-cmini .crt-cq.show > p { display: block; animation: crtFade .18s ease; }
+
+/* ---------- ⑨ 리듬 암기송 ---------- */
+.crt-song {
+  position: relative; overflow: hidden; border-radius: 14px; padding: 11px;
+  background: linear-gradient(160deg,#2b1906 0%,#4a2c0a 52%,#6b430e 100%);
+  border: 1.5px solid #d8b45a; box-shadow: inset 0 1px 0 rgba(255,248,224,.16);
+}
+.crt-song::after {
+  content: ""; position: absolute; right: -30px; top: -30px; width: 110px; height: 110px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(216,180,90,.24), rgba(216,180,90,0) 70%);
+}
+.crt-song-hd { display: flex; align-items: center; gap: 6px; margin-bottom: 3px; }
+.crt-song-hd > b { font-size: 13.5px; font-weight: 900; color: #fff8e0; letter-spacing: -.4px; }
+.crt-song-hd > em { margin-left: auto; font-style: normal; font-size: 9.5px; font-weight: 900; color: #3a2408; background: linear-gradient(180deg,#fff8e0,#d8b45a); padding: 2px 7px; border-radius: 999px; }
+.crt-song-sub { margin: 0 0 9px; font-size: 10.5px; font-weight: 700; color: #dcc9a4; }
+.crt-lyr { display: grid; gap: 2px; margin-bottom: 9px; position: relative; }
+.crt-lyr > div {
+  font-size: 14px; font-weight: 900; letter-spacing: -.5px; line-height: 1.45;
+  color: #e3d0ac; padding: 3px 8px; border-radius: 7px; transition: color .12s, background .12s, transform .12s;
+}
+.crt-lyr > div.on { color: #2b1906; background: linear-gradient(90deg,#fdf1cf,#efd79b); transform: translateX(2px); }
+.crt-lyr > div small { font-size: 10px; font-weight: 800; color: inherit; opacity: .75; }
+.crt-song-bar { height: 7px; border-radius: 4px; background: rgba(255,244,214,.16); overflow: hidden; }
+.crt-song-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg,#b37418,#f2d79a); }
+.crt-beats { display: flex; gap: 4px; margin: 7px 0 9px; }
+.crt-beats i { flex: 1; height: 5px; border-radius: 3px; background: rgba(255,244,214,.18); }
+.crt-beats i.on { background: #f2d79a; }
+.crt-song-ctl { display: grid; grid-template-columns: 1.1fr 1fr; gap: 6px; }
+.crt-song-ctl .crt-btn {
+  min-height: 44px; font-size: 12px; color: #3a2408; border-color: #d8b45a;
+  background: linear-gradient(180deg,#fffdf4 0%,#f7e7bd 60%,#e6cb8a 100%); box-shadow: 0 2px 0 #a9852f;
+}
+.crt-song-ctl .crt-btn.ghost { color: #f7e7bd; background: rgba(255,244,214,.1); border-color: rgba(216,180,90,.5); box-shadow: none; }
+.crt-song-note {
+  margin: 8px 0 0; font-size: 10px; line-height: 1.5; color: #d6c3a0; font-weight: 700;
+}
+.crt-song-note b { color: #f7e7bd; }
+.crt-song-tempo { display: flex; align-items: center; gap: 6px; margin-top: 8px; }
+.crt-song-tempo > span { font-size: 10px; font-weight: 800; color: #dcc9a4; }
+.crt-song-tempo > b { font-size: 11px; font-weight: 900; color: #fff8e0; }
+.crt-song-tempo { flex-wrap: wrap; }
+.crt-song-tempo > button {
+  min-height: 44px; min-width: 44px; padding: 0 9px; border-radius: 9px; cursor: pointer; font-family: inherit;
+  font-size: 11px; font-weight: 900; color: #f7e7bd; background: rgba(255,244,214,.12);
+  border: 1px solid rgba(216,180,90,.45);
+}
+
+/* ---------- ⑩ 실기 채점표 ---------- */
+.crt-band { display: grid; gap: 4px; }
+.crt-band-row {
+  display: grid; grid-template-columns: 84px minmax(0,1fr) 52px; gap: 6px; align-items: center;
+  padding: 6px 8px; border-radius: 8px; background: #fffdf8; border: 1px solid #eadec5;
+  font-size: 11.5px; font-weight: 800; color: #3e3324;
+}
+.crt-band-row > b { font-size: 11.5px; font-weight: 900; color: #6b430e; }
+.crt-band-row > em { font-style: normal; text-align: right; font-weight: 900; color: #8c5812; }
+.crt-band-row.hot { background: #fdf6e6; border-color: #d8b45a; }
+.crt-band-row.bad { background: #fdf0ec; border-color: #eec4bb; color: #7c2a22; }
+.crt-band-row.bad > em { color: #9d2c22; }
+.crt-calc-lab { margin: 8px 1px 4px; font-size: 11px; font-weight: 900; color: #8c5812; letter-spacing: -.2px; }
+.crt-calc { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; margin-top: 2px; }
+.crt-calc input {
+  width: 100%; min-height: 46px; padding: 8px 3px; border-radius: 10px;
+  border: 1.5px solid #ddc99c; background: #fffdf8; font-family: inherit;
+  font-size: 15px; font-weight: 900; color: #3a2408; text-align: center;
+}
+.crt-calc input::placeholder { font-size: 10px; font-weight: 700; color: #a3947a; }
+.crt-calc-out {
+  grid-column: 1 / -1; padding: 8px 10px; border-radius: 10px; font-size: 12px; line-height: 1.5;
+  font-weight: 800; color: #3e3324; background: #f7f1e2; border: 1px dashed #d8b45a; word-break: keep-all;
+}
+.crt-calc-out b { color: #8c5812; font-weight: 900; }
+.crt-calc-out.warn { background: #fdf0ec; border-color: #eec4bb; color: #7c2a22; }
+.crt-calc-out.warn b { color: #9d2c22; }
+.crt-chk { display: grid; gap: 5px; }
+.crt-chk button {
+  display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 7px 9px;
+  border-radius: 9px; cursor: pointer; font-family: inherit; text-align: left;
+  font-size: 11.5px; font-weight: 800; line-height: 1.45; color: #4a3a26; word-break: keep-all;
+  background: #fffdf8; border: 1.5px solid #eadec5;
+}
+.crt-chk button > i {
+  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+  width: 21px; height: 21px; border-radius: 5px; font-style: normal; font-size: 11px;
+  color: #b0a184; background: #f4ecda; border: 1px solid #e2d0a9;
+}
+.crt-chk button.on { border-color: #9caf6a; background: #f2f6e6; color: #3d4f1c; }
+.crt-chk button.on > i { color: #fff; background: #6b7f36; border-color: #586a2c; }
+.crt-chk-lab { font-size: 11px; font-weight: 900; color: #8c5812; margin: 8px 1px 4px; letter-spacing: -.2px; }
+.crt-chk-lab:first-child { margin-top: 0; }
+.crt-chk-prog { display: flex; align-items: center; gap: 7px; margin-top: 9px; }
+.crt-chk-prog > span { font-size: 11px; font-weight: 900; color: #6b430e; white-space: nowrap; }
+.crt-chk-prog > div { flex: 1; height: 7px; border-radius: 4px; background: #efe4cb; overflow: hidden; }
+.crt-chk-prog > div i { display: block; height: 100%; width: 0; background: linear-gradient(90deg,#8c5812,#d8b45a); }
+
+/* ---------- ⑪ 필기 요약 ---------- */
+.crt-acc { display: grid; gap: 6px; }
+.crt-acc details {
+  border: 1.5px solid #e6d5b0; border-radius: 11px; background: #fffdf8; overflow: hidden;
+}
+.crt-acc summary {
+  display: flex; align-items: center; gap: 7px; min-height: 46px; padding: 8px 10px;
+  cursor: pointer; list-style: none; font-size: 12.5px; font-weight: 900; color: #3a2408;
+}
+.crt-acc summary::-webkit-details-marker { display: none; }
+.crt-acc summary > b {
+  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+  width: 22px; height: 22px; border-radius: 6px; font-size: 10px; color: #fff8e0;
+  background: linear-gradient(180deg,#a9852f,#6b430e);
+}
+.crt-acc summary > em { margin-left: auto; font-style: normal; font-size: 10px; font-weight: 800; color: #a9852f; }
+.crt-acc details[open] summary { border-bottom: 1px solid #f0e6cf; }
+.crt-acc .crt-acc-body { padding: 8px 10px 10px; }
+.crt-acc .crt-acc-body p { margin: 0 0 6px; font-size: 11.5px; line-height: 1.6; color: #5a4c38; font-weight: 700; word-break: keep-all; }
+.crt-acc .crt-acc-body p > b { color: #8c5812; }
+.crt-pat { display: grid; gap: 5px; }
+.crt-pat-row {
+  display: grid; grid-template-columns: 20px minmax(0,1fr); gap: 7px;
+  padding: 7px 8px; border-radius: 8px; background: #fffdf8; border: 1px solid #eadec5;
+}
+.crt-pat-row > b {
+  display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px;
+  border-radius: 50%; font-size: 9.5px; font-weight: 900; color: #6b430e; background: #f3e8ce;
+}
+.crt-pat-row > div { min-width: 0; }
+.crt-pat-row strong { display: block; font-size: 11.5px; font-weight: 900; color: #2b2114; letter-spacing: -.3px; }
+.crt-pat-row span { display: block; margin-top: 1px; font-size: 10.5px; line-height: 1.5; color: #7a6a52; font-weight: 700; word-break: keep-all; }
+.crt-rate { display: grid; gap: 4px; }
+.crt-rate-row {
+  display: grid; grid-template-columns: 46px 1fr 58px; gap: 6px; align-items: center;
+  font-size: 11px; font-weight: 800; color: #4a3a26;
+}
+.crt-rate-row > b { font-weight: 900; color: #6b430e; }
+.crt-rate-row > div { height: 9px; border-radius: 5px; background: #efe4cb; overflow: hidden; }
+.crt-rate-row > div i { display: block; height: 100%; background: linear-gradient(90deg,#b37418,#e2c37e); }
+.crt-rate-row > em { font-style: normal; text-align: right; font-weight: 900; color: #8c5812; }
+.crt-foot {
+  margin: 14px 2px 0; padding-top: 10px; border-top: 1px dashed #d8c9a6;
+  font-size: 10.5px; line-height: 1.65; color: #8a7550; font-weight: 700; word-break: keep-all;
+}
+.crt-foot b { color: #6b430e; }
+
+/* 넓은 화면에서는 탭 글자를 조금 키운다 */
+@media (min-width: 430px) {
+  .tab-btn { font-size: 11px; letter-spacing: -.7px; }
+  .tab-btn i { font-size: 8.8px; }
+}
+
+/* ---------- 좁은 폰 ---------- */
+@media (max-width: 360px) {
+  #tab-cert { padding: 0 10px 12px; }
+  .crt-h1 { font-size: 22px; }
+  .crt-seal { width: 48px; height: 48px; top: 40px; }
+  .crt-stat b { font-size: 14px; }
+  .crt-stat span { font-size: 8.5px; }
+  .crt-timer-wrap { grid-template-columns: 104px minmax(0,1fr); gap: 8px; }
+  .crt-timer { width: 98px; height: 98px; }
+  .crt-timer-time { font-size: 23px; }
+  .crt-mn-txt > b { font-size: 14px; }
+  .crt-lyr > div { font-size: 13px; }
+  .crt-row { grid-template-columns: 68px minmax(0,1fr); font-size: 12px; }
+  .crt-cap p { font-size: 10px; }
+  .crt-song-hd > b { font-size: 12.5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #tab-cert *, #tab-cert *::before, #tab-cert *::after {
+    animation: none !important; transition: none !important;
+  }
+}
+
+</style>
 
 </head>
 <body>
@@ -9067,7 +9915,7 @@ body.pg-history-on .ai-fab { display: none; }
   <div class="header-top">
     <img class="brand-logo" src="icons/icon-pro-header.png?v=182" alt="파크골프 AI 프로 — 골드 월계관 마스터스 메달리언" width="40" height="40" decoding="async">
     <div class="title" id="headerTitle">파크골프 경기위원장 조편성</div>
-    <span class="badge-ver">v2.13</span>
+    <span class="badge-ver">v2.14</span>
   </div>
   <div class="sub-status" id="headerStatus">참석 0명 · 선택 홀 0개 · 직전 이력 없음</div>
 </div>
@@ -9087,6 +9935,7 @@ body.pg-history-on .ai-fab { display: none; }
   <button class="tab-btn" data-tab="school" onclick="switchTab('school')"><i>9</i>학교</button>
   <button class="tab-btn" data-tab="hub" onclick="switchTab('hub')"><i>10</i>예약</button>
   <button class="tab-btn" data-tab="tour" onclick="switchTab('tour')"><i>11</i>투어</button>
+  <button class="tab-btn" data-tab="cert" onclick="switchTab('cert')"><i>🎓 12</i>자격증</button>
 </div>
 
 <div class="container">
@@ -10582,6 +11431,952 @@ body.pg-history-on .ai-fab { display: none; }
   </div>
 </div>
 
+<!-- =====================================================================
+     v2.14 : 🎓 12 자격증 — '아너스 골드 × 국가·협회 자격 패스포트 & 실전 모의고사'
+     ===================================================================== -->
+  <div id="tab-cert" class="panel">
+    <!-- ① 패스포트 마스트헤드 -->
+    <section class="crt-mast" aria-label="아너스 골드 자격 패스포트">
+      <div class="crt-cover">
+        <div class="crt-cover-hd">
+          <svg class="crt-seal" viewBox="0 0 60 60" aria-hidden="true">
+          <circle cx="30" cy="30" r="27" fill="none" stroke="#e6c274" stroke-width="1.4"/>
+          <circle cx="30" cy="30" r="22.5" fill="none" stroke="#d8b45a" stroke-width=".8" stroke-dasharray="2 2"/>
+          <circle cx="30" cy="30" r="19" fill="#3a2408" opacity=".5"/>
+          <path d="M14 33c2-7 8-11 16-11s14 4 16 11" fill="none" stroke="#f4d99a" stroke-width="1.3"/>
+          <path d="M13.5 34.5c-1.6 3.2-1 6.4 1.4 8.4M46.5 34.5c1.6 3.2 1 6.4-1.4 8.4" fill="none" stroke="#d8b45a" stroke-width="1.1"/>
+          <path d="M19 45h22" stroke="#d8b45a" stroke-width="1.1"/>
+          <circle cx="30" cy="27" r="6.4" fill="none" stroke="#f4d99a" stroke-width="1.2"/>
+          <path d="M30 20.6v2.2M36.4 27h-2.2M25.8 27h-2.2" stroke="#f4d99a" stroke-width="1.1"/>
+          <path d="M30 33.4c-3.2 0-5.4 1.6-6.6 4.2h13.2c-1.2-2.6-3.4-4.2-6.6-4.2Z" fill="#f4d99a" opacity=".9"/>
+        </svg>
+          <span class="crt-kick">Honors Gold · Certification Passport</span>
+          <span class="crt-vol">v2.14</span>
+        </div>
+        <h2 class="crt-h1">아너스 골드 <em>자격 패스포트</em></h2>
+        <p class="crt-sub">국가 <b>생활스포츠지도사(파크골프)</b>와 협회 <b>지도자·심판</b> — 두 갈래 요강을 한 장에 모으고, <b>3분 구술</b>과 <b>60타 실기</b>를 이 자리에서 연습합니다.</p>
+        <div class="crt-path">
+          <i><b>①</b>요강·일정</i>
+          <i><b>②</b>두문자·함정</i>
+          <i><b>③</b>3분 구술</i>
+          <i><b>④</b>60타 실기</i>
+        </div>
+        <span class="crt-note">공식 요강·보도·수험 후기 <b>43건</b>을 2026-12-13에 확인해 정리했습니다. 값마다 <b>연도 배지</b>(2026 확정 / 2025 자료 / 2차 자료)를 붙였고, <b>2027년 국가시험 일정은 아직 미공고</b>입니다. 이 탭의 모의문제·모범답변은 공개 규정을 근거로 새로 쓴 학습자료입니다.</span>
+      </div>
+      <div class="crt-stats" id="crtStats">
+        <div class="crt-stat"><b>60<small>타</small></b><span>국가 2급</span></div>
+        <div class="crt-stat"><b>60<small>타</small></b><span>협회 1급</span></div>
+        <div class="crt-stat"><b>4<small>부문</small></b><span>심판 3급</span></div>
+        <div class="crt-stat"><b>5<small>과목</small></b><span>필기 5과목</span></div>
+      </div>
+    </section>
+
+    <!-- ② 공식 요강 & 로드맵 -->
+    <div class="crt-lab"><b>2</b>공식 요강 &amp; 로드맵<span class="crt-lab-note">국가 ↔ 협회, 먼저 갈래를 정하세요</span></div>
+    <section class="crt-card">
+      <div class="crt-card-hd">
+        <b>두 갈래 자격</b>
+        <span class="crt-badge y26">2026 확정</span>
+      </div>
+      <p class="crt-card-sub">‘지도자 2급’이 두 개라 가장 많이 헷갈립니다. <b>국가</b>는 문화체육관광부장관 명의, <b>협회</b>는 등록민간자격(국가공인 아님)입니다. 발급기관이 다르면 다른 자격입니다.</p>
+      <div class="crt-seg" role="tablist" aria-label="자격 갈래">
+        <button type="button" class="on" id="crtSegNat" role="tab" aria-selected="true" onclick="crtSeg('nat')">🏛️ 국가자격</button>
+        <button type="button" id="crtSegAssoc" role="tab" aria-selected="false" onclick="crtSeg('assoc')">🤝 협회자격</button>
+      </div>
+
+      <div class="crt-pane" id="crtPaneNat">
+        <div class="crt-rows">
+          <div class="crt-row"><span class="k">발급</span><span class="v">문화체육관광부장관</span></div>
+          <div class="crt-row"><span class="k">필기</span><span class="v">국민체육진흥공단 · <b>sqms.kspo.or.kr</b></span></div>
+          <div class="crt-row"><span class="k">실기·구술</span><span class="v">대한체육회 (파크골프 종목 주관: 대한파크골프협회)</span></div>
+          <div class="crt-row"><span class="k">2급 응시</span><span class="v">접수 마감일 기준 <b>만 18세 이상</b> — 학력·전공·경력 제한 없음</span></div>
+        </div>
+        <div class="crt-mini">
+          <div class="crt-mini-cell"><b>필기</b>7과목 중 <b>5과목</b> · 과목당 40% + 총점 60%</div>
+          <div class="crt-mini-cell"><b>실기</b>18홀 스트로크 · <b>60타 이하</b></div>
+          <div class="crt-mini-cell"><b>구술</b>규정 2 + 지도방법 2 · <b>70점 이상</b></div>
+          <div class="crt-mini-cell"><b>연수</b>2급 90시간 · 1급 120시간</div>
+        </div>
+        <div class="crt-rows" style="margin-top:8px;">
+          <div class="crt-row tall"><span class="k">1급 응시</span><span class="v">같은 종목 <b>2급 취득 후 3년 이상 지도경력</b> (교사 3년·국가대표·프로 3년 등 특별과정)</span></div>
+          <div class="crt-row"><span class="k">1급 필기</span><span class="v">건강교육론 · 운동상해 · 체육측정평가론 · 트레이닝론 <b>4과목 필수</b></span></div>
+          <div class="crt-row"><span class="k">1급 실기</span><span class="v">18홀 <b>57타 이하</b> <span class="crt-badge sec">2차 자료</span></span></div>
+          <div class="crt-row"><span class="k">노인·유소년</span><span class="v">파크골프가 두 자격의 <b>종목</b>에 포함 — 노인은 <b>노인체육론 필수</b></span></div>
+          <div class="crt-row"><span class="k">응시료</span><span class="v">필기 25,000 + 실기·구술 45,000 + 연수 200,000 = <b>270,000원</b> (일반 2급)</span></div>
+        </div>
+        <div class="crt-warn"><b>⚠️</b><div>“60타만 치면 합격”은 <em>절반만 맞는 말</em>입니다. 2022~2025 공개자료는 <em>항목평가 40점 + 18홀 라운드 60점</em> 합산 <em>100점 중 70점</em>으로, 60타(40점)면 항목에서 30점 이상이 필요합니다. 2026년 공고 요약은 ‘60타 이하’만 표시하므로 <em>올해 공고의 배점표</em>를 꼭 확인하세요. <span class="crt-badge y25">2025 자료</span></div></div>
+        <div class="crt-tip"><b>💡</b><div>같은 종목은 <b>한 해에 한 등급만</b> 실기·구술 응시 가능(2026년 신규). 접수 후 종목 변경 불가, <b>실기·구술 불합격자는 다음 해 필기 1회 면제</b>입니다.</div></div>
+      </div>
+
+      <div class="crt-pane" id="crtPaneAssoc" hidden>
+        <div class="crt-warn" style="margin:0 0 9px;"><b>⚠️</b><div><em>대한체육회 정가맹 (사)대한파크골프협회(kpga7330.com) 공식 자격인지 반드시 확인하세요.</em> 일반 프로골프 단체(<b>KPGA</b>)와 무관하며, <b>KPPGA</b> 등 인가되지 않은 프로파크골프 유사단체 자격증과 혼동하지 않도록 주의하세요. <span style="font-weight:800;">(유사명칭 비공인 단체 주의 — 발급기관·등록번호를 공고와 대조)</span></div></div>
+        <div class="crt-rows">
+          <div class="crt-row"><span class="k">단체</span><span class="v">(사)대한파크골프협회 — 문화체육관광부 등록 사단법인</span></div>
+          <div class="crt-row"><span class="k">안내 사이트</span><span class="v"><b>kpga7330.com</b> — 지도자·심판 요강·공지(정가맹·발급기관 확인)</span></div>
+          <div class="crt-row"><span class="k">자격 성격</span><span class="v"><b>등록민간자격</b> — 국가공인 자격이 아닙니다</span></div>
+          <div class="crt-row"><span class="k">공통 응시</span><span class="v">당해연도 회원 + <b>회원등록 이력 1년 이상</b> (지도자·심판 공통)</span></div>
+        </div>
+        <div class="crt-rows" style="margin-top:8px;">
+          <div class="crt-row tall"><span class="k">지도자 2급</span><span class="v">필기 60점 + 실기 <b>18홀 66타</b> · 응시료 시·도별(2026 경북 5만원, 발급비 포함) <span class="crt-badge sec">시·도별</span></span></div>
+          <div class="crt-row tall"><span class="k">지도자 1급</span><span class="v">2급 취득 후 1년 등 · 필기 <b>30문항 60점</b> + 실기 <b>60타</b> — <b>둘 다 합격해야</b>(이월·재시험 없음) · 8/1~10/31, 연 1회 · 7만원 + 연수 5만원</span></div>
+          <div class="crt-row tall"><span class="k">심판 3급</span><span class="v">1급 지도자 후 2년(보수교육 이수) 또는 국가 지도사 후 2년 · <b>4부문 전부 합격</b>: 체력(외발서기 양발 20초·15kg 덤벨 남20/여15) · 실기 60타 · 이론 35문항 60점 · <b>심판역할 서술형 20문항 60점</b> · 10만원 + 연수 5만원</span></div>
+          <div class="crt-row tall"><span class="k">심판 2급</span><span class="v">3급 후 3년 + 심판활동 4회 이상 · 이론·구술 각 70점 <span class="crt-badge sec">2차 자료</span></span></div>
+          <div class="crt-row tall"><span class="k">강사</span><span class="v">일반: 1급 후 2년 · 필기 80점·60타·서류·구술 / 전문: 일반 후 3년 · <b>58타</b> <span class="crt-badge sec">2차 자료</span></span></div>
+        </div>
+        <div class="crt-mini">
+          <div class="crt-mini-cell"><b>지도자 등록번호</b>2018-004718</div>
+          <div class="crt-mini-cell"><b>강사 등록번호</b>2019-006791</div>
+          <div class="crt-mini-cell"><b>심판 등록번호</b>pqi에서 기관명 검색</div>
+          <div class="crt-mini-cell"><b>민간자격 통계</b>2급 83.4% · 1급 58.5% (2025 · 발급기관별 차이)</div>
+        </div>
+        <div class="crt-warn"><b>⚠️</b><div>옛 주소·유사 도메인은 접속되지 않거나 공식이 아닐 수 있습니다. 대한파크골프<b>연합회</b>·한국파크골프협회중앙회 등 <em>이름이 비슷한 다른 단체</em>가 별도 자격을 발급합니다. 응시 전 <em>정가맹 여부·발급기관·등록번호</em>를 확인하세요.</div></div>
+        <div class="crt-tip"><b>📚</b><div>협회 표준교재는 <b>개정판 준비로 기존 판매 중단</b>(2026-07-23 공지). 기출 암기보다 <b>최신 규정집</b>과 그해 공고를 기준으로 준비하세요.</div></div>
+      </div>
+
+      <div class="crt-links">
+        <a href="https://sqms.kspo.or.kr/info/licenseInfoLsc2.kspo" target="_blank" rel="noopener"><b>🏛️</b><span><strong>국민체육진흥공단 체육지도자</strong><em>sqms.kspo.or.kr — 2급 요강·일정·접수</em></span><i>↗</i></a>
+        <a href="https://www.kpga7330.com/park-golf/certification" target="_blank" rel="noopener"><b>🤝</b><span><strong>협회 자격 안내 (kpga7330.com)</strong><em>지도자·심판 요강 — 정가맹·발급기관 확인</em></span><i>↗</i></a>
+        <a href="https://www.pqi.or.kr" target="_blank" rel="noopener"><b>🗂️</b><span><strong>민간자격정보서비스</strong><em>pqi.or.kr — 등록번호·발급기관 확인</em></span><i>↗</i></a>
+      </div>
+    </section>
+
+    <!-- ③ 2026 확정 일정 · 2027 미공고 -->
+    <div class="crt-lab"><b>3</b>2026 확정 일정 &amp; 2027<span class="crt-lab-note">참고용 · 접수 전 공고 재확인</span></div>
+    <section class="crt-card">
+      <div class="crt-card-hd">
+        <b>국가자격 시행계획</b>
+        <span class="crt-badge y26">2026 확정</span>
+        <span class="crt-badge y27">2027 미공고</span>
+      </div>
+      <div class="crt-tl">
+        <div class="crt-tl-item"><b>필기 원서접수</b><span>2026-04-02(목) 10:00~18:00</span><em>일반과정 · 하루 접수</em></div>
+        <div class="crt-tl-item"><b>필기시험</b><span>2026-04-18(토)</span></div>
+        <div class="crt-tl-item"><b>필기 합격자 발표</b><span>2026-05-08(금) 16:00</span></div>
+        <div class="crt-tl-item"><b>실기·구술 원서접수</b><span>2026-05-18(월)~05-21(목)</span></div>
+        <div class="crt-tl-item hot"><b>실기(파크골프)</b><span>2026-06-08~06-14</span><em>예천 한천파크골프장(보도) · 예비일 6/15~16</em></div>
+        <div class="crt-tl-item hot"><b>구술(파크골프)</b><span>2026-06-22~06-26</span><em>3분 타이머 · 규정 2 + 지도방법 2</em></div>
+        <div class="crt-tl-item"><b>실기·구술 합격자 발표</b><span>2026-07-15(수) 16:00</span></div>
+        <div class="crt-tl-item"><b>연수 등록</b><span>2026-07-27(월)~07-28(화)</span></div>
+        <div class="crt-tl-item"><b>연수(일반수업·현장실습)</b><span>2026-08-01~10-18</span></div>
+        <div class="crt-tl-item"><b>최종 합격자 발표</b><span>2026-12-04(금) 14:00</span></div>
+      </div>
+      <div class="crt-tip"><b>📅</b><div><b>2027년 계획은 2026-12-13 현재 미공고</b>입니다. 2026년 계획도 <b>1월 16일</b>에 공지됐으니, 1월 전후로 <b>sqms 공지</b>를 확인하고 날짜가 나오면 이 탭 기준을 그해 공고로 바꾸세요. 실기와 구술은 <b>다른 날·다른 장소</b>일 수 있어 각각 입실 시간을 확인해야 합니다.</div></div>
+    </section>
+
+    <!-- ④ 시니어 필기 전략 & 5과목 추천 -->
+    <div class="crt-lab"><b>4</b>시니어 필기 전략 &amp; 5과목<span class="crt-lab-note">7중 5의 부담을 ‘문’으로</span></div>
+    <section class="crt-card">
+      <div class="crt-card-hd">
+        <b>과목 선택 지도</b>
+        <span class="crt-badge y26">2026 확정</span>
+      </div>
+      <div class="crt-rows">
+        <div class="crt-row"><span class="k">2급 생활</span><span class="v">7과목 중 <b>5과목 선택</b> · 과목당 40% + 총점 60%</span></div>
+        <div class="crt-row"><span class="k">노인</span><span class="v"><b>노인체육론 필수</b> + 7과목 중 4과목 선택</span></div>
+        <div class="crt-row"><span class="k">유소년</span><span class="v"><b>유아체육론 필수</b> + 7과목 중 4과목 선택</span></div>
+        <div class="crt-row"><span class="k">1급 생활</span><span class="v">건강교육론·운동상해·체육측정평가론·트레이닝론 <b>4과목 필수</b></span></div>
+      </div>
+      <div class="crt-card-sub" style="margin:10px 0 6px;"><b>최다 선택 조합</b> — 암기·상식 비중이 높고 이과(생리학·역학)를 피하는 ‘무난형’</div>
+      <div class="crt-chips">
+        <span class="crt-chip gold">한국체육사</span>
+        <span class="crt-chip gold">스포츠윤리</span>
+        <span class="crt-chip gold">스포츠사회학</span>
+        <span class="crt-chip gold">스포츠교육학</span>
+        <span class="crt-chip gold">스포츠심리학</span>
+      </div>
+      <div class="crt-card-sub" style="margin:11px 0 4px;"><b>난이도</b> — 1(쉬움)~5(어려움), 시니어 체감</div>
+      <div class="crt-diff">
+        <div class="crt-diff-row"><b>노인체육론</b><div class="crt-diff-bar"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div><em>2</em></div>
+        <div class="crt-diff-row"><b>한국체육사</b><div class="crt-diff-bar"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div><em>3</em></div>
+        <div class="crt-diff-row"><b>스포츠윤리</b><div class="crt-diff-bar"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div><em>3</em></div>
+        <div class="crt-diff-row"><b>스포츠사회학</b><div class="crt-diff-bar"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div><em>3</em></div>
+        <div class="crt-diff-row"><b>스포츠교육학</b><div class="crt-diff-bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div><em>4</em></div>
+        <div class="crt-diff-row"><b>스포츠심리학</b><div class="crt-diff-bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div><em>4</em></div>
+        <div class="crt-diff-row"><b>운동역학</b><div class="crt-diff-bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div><em>4.5</em></div>
+        <div class="crt-diff-row"><b>운동생리학</b><div class="crt-diff-bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div><em>5</em></div>
+      </div>
+      <p class="crt-diff-note">※ 난이도는 수험 후기·강사 평점을 옮긴 <b>참고값</b>이며 공식 배점이 아닙니다.</p>
+      <div class="crt-warn"><b>🌀</b><div>합격 전략만 보면 운동생리학·운동역학은 <em>뒤로 미루는 과목</em>이 맞습니다. 다만 이 둘은 <em>지도자 현장의 절반</em>을 설명하는 과목 — 시험 뒤에도 계속 쓰니, 아래 카드로 <em>최소 핵심</em>은 잡아 두세요. <em>과락(40%)</em>이 먼저입니다.</div></div>
+
+      <div class="crt-card-sub" style="margin:12px 0 6px;"><b>현장 실무의 두 기둥</b> — 운동역학 · 운동생리학 <span class="crt-badge y26">파크골프 연결</span></div>
+      <p class="crt-diff-note" style="margin:0 0 7px;">선호도 높은 <b>5과목 조합(체육사·윤리·사회학·교육학·심리학)</b>으로 합격을 잡고, <b>운동역학·운동생리학</b>은 스윙 교정과 안전 지도의 근거로 따로 익혀 둡니다. 두 카드는 <b>탭해서</b> 번갈아 보세요.</p>
+      <div class="crt-seg crt-seg2" role="tablist" aria-label="운동역학·운동생리학">
+        <button type="button" class="on" id="crtSegMech" role="tab" aria-selected="true" onclick="crtSeg2('mech')">⚙️ 운동역학</button>
+        <button type="button" id="crtSegPhys" role="tab" aria-selected="false" onclick="crtSeg2('phys')">❤️ 운동생리학</button>
+      </div>
+
+      <div class="crt-pane" id="crtPaneMech">
+        <div class="crt-kx">
+          <div class="crt-kx-row"><b>1</b><div><strong>진자 스윙 — 축이 흔들리면 헤드도 흔들린다</strong><span>클럽은 어깨를 축으로 늘어뜨린 <b>진자</b>입니다. 축(어깨·머리)이 좌우로 움직이면 헤드가 흔들려 임팩트가 흩어집니다. 진자는 <b>길수록 주기가 길고</b>, 축을 고정할수록 같은 힘으로도 일정한 궤적이 나옵니다.</span><em>현장: 머리·어깨 고정, 손목 힘 빼기 — ‘치지 말고 흔들기’</em></div></div>
+          <div class="crt-kx-row"><b>2</b><div><strong>지레 원리 — 클럽 길이와 헤드 속도</strong><span>지레는 <b>받침점·힘점·작용점</b>의 위치로 1·2·3종으로 나뉩니다. 스윙은 손목을 받침점 삼아 클럽 헤드를 멀리 보내는 <b>3종 지레</b>에 가깝고, 축에서 헤드까지의 거리가 길수록 <b>헤드 속도</b>가 커집니다. 규정이 클럽 길이를 <b>86cm 이하</b>로 두는 이유도 여기에 있습니다.</span><em>현장: 짧은 클럽은 정확, 긴 클럽은 비거리 — 홀 길이에 맞춰 선택</em></div></div>
+          <div class="crt-kx-row"><b>3</b><div><strong>지면반력 — 땅을 밀어야 공이 간다</strong><span>발로 지면을 누르면 <b>같은 크기의 반작용</b>이 몸으로 올라옵니다. 이 힘이 다리→골반→몸통→클럽으로 이어져야 헤드가 빨라집니다. 발끝으로만 서면 힘이 새고, 뒤꿈치가 들리면 중심이 무너집니다.</span><em>현장: 양발 체중 가운데, 백스윙은 오른발(오른손잡이) → 다운스윙은 왼발</em></div></div>
+          <div class="crt-kx-row"><b>4</b><div><strong>중심이동 — 좌우로 흔들지 말고 돌린다</strong><span>스윙은 <b>무게중심</b>을 좌우로 옮기는 운동이 아니라, <b>몸통 회전</b>으로 중심을 지키는 운동입니다. 중심이 목표선 밖으로 나가면 페이스가 열리거나 닫혀 공이 휩니다.</span><em>현장: ‘머리 위에 책 한 권’ — 걸음은 작게, 회전은 크게</em></div></div>
+          <div class="crt-kx-row"><b>5</b><div><strong>임팩트 각도 — 페이스가 목표를 본다</strong><span>임팩트 순간 클럽페이스가 목표에 <b>직각</b>이어야 공이 똑바로 갑니다. 공을 <b>올려 치면</b> 백스핀이 걸려 짧게 뜨고, <b>내려 찍으면</b> 굴러가기만 합니다. 퍼팅은 손목을 쓰지 않고 <b>어깨로만</b>.</span><em>현장: 어프로치는 ‘굴려 보내기’, 퍼팅은 ‘어깨 진자’</em></div></div>
+          <div class="crt-kx-row"><b>6</b><div><strong>부상 예방 — 허리·손목·무릎</strong><span>반복 회전은 <b>허리</b>에, 임팩트 충격은 <b>손목·팔꿈치</b>에, 잦은 웅크림은 <b>무릎</b>에 부담이 갑니다. 그립을 세게 쥐면 손목이 굳고, 과도한 백스윙은 허리를 비틉니다.</span><em>현장: 그립 압력은 ‘악수 정도’, 백스윙은 9시 방향까지</em></div></div>
+        </div>
+        <div class="crt-chips" style="margin-top:8px;"><span class="crt-chip soft">시험 포인트</span><span class="crt-chip soft">힘·회전·지레</span><span class="crt-chip soft">지면반력</span><span class="crt-chip soft">무게중심</span><span class="crt-chip soft">임팩트</span></div>
+        <p class="crt-diff-note">※ 계산 1~2문항은 물리·수학에 강하면 유리합니다. 숫자보다 <b>‘왜 그런가’</b>를 파크골프 장면으로 기억하세요.</p>
+      </div>
+
+      <div class="crt-pane" id="crtPanePhys" hidden>
+        <div class="crt-kx">
+          <div class="crt-kx-row"><b>1</b><div><strong>에너지 시스템 — 18홀은 유산소, 스윙은 무산소</strong><span>몸은 <b>ATP-PCr(수 초)</b> → <b>무산소성 해당(수십 초~1분)</b> → <b>유산소(산소+지방·탄수화물)</b> 순으로 에너지를 씁니다. 티샷·퍼팅 같은 한 번의 스윙은 <b>무산소</b>, 18홀을 2~3시간 걷는 라운드는 <b>유산소</b>가 바탕입니다.</span><em>현장: 지치면 스윙 템포가 먼저 무너진다 — 물·간식으로 혈당 유지</em></div></div>
+          <div class="crt-kx-row"><b>2</b><div><strong>시니어 심박수 — ‘말할 수 있는 강도’</strong><span>최대심박수는 흔히 <b>220 − 나이</b>로 추정합니다(70세 ≈ 150회/분). 중강도는 최대심박의 <b>50~70%</b> — 70세라면 약 <b>75~105회/분</b>입니다. 옆 사람과 <b>대화가 되는 정도</b>가 안전선입니다.</span><em>현장: 숨이 차 말이 끊기면 쉬기, 복약 중이면 의사와 상의</em></div></div>
+          <div class="crt-kx-row"><b>3</b><div><strong>혈압 — 숫자보다 증상</strong><span>운동 중 수축기 혈압이 오르는 것은 정상 반응입니다. 다만 <b>어지럼·가슴 통증·두통·식은땀</b>이 나오면 즉시 멈추고 앉혀야 합니다. 아침 약 복용자·고혈압·심장질환자는 <b>공복 운동과 갑작스런 강도 상승</b>을 피합니다.</span><em>현장: 시작 전 컨디션 한마디, 이상 신호는 ‘사람 먼저’</em></div></div>
+          <div class="crt-kx-row"><b>4</b><div><strong>한파·폭염 — 준비운동과 정리운동</strong><span>추운 날은 근육 온도가 낮아 <b>허리·어깨 부상</b>이 늘고, 더운 날은 <b>체온·수분</b>이 먼저 무너집니다. <b>동적 스트레칭 10분 → 라운드 → 정리운동 5~10분</b>이 기본입니다.</span><em>현장: 한파엔 겹겹이·긴 웜업, 폭염엔 그늘·모자·물·이온음료</em></div></div>
+          <div class="crt-kx-row"><b>5</b><div><strong>근피로 회복 — 18홀 뒤가 진짜 시작</strong><span>18홀을 걸으면 다리 근육의 <b>글리코겐</b>이 줄고 미세 손상이 생깁니다. 회복은 <b>탄수화물+단백질</b>, 수면, 다음 날 <b>가벼운 걷기</b>가 돕습니다. 피로가 쌓이면 자세가 무너져 다음 라운드 부상으로 이어집니다.</span><em>현장: 라운드 뒤 스트레칭·수분, 이틀 연속 36홀은 피하기</em></div></div>
+          <div class="crt-kx-row"><b>6</b><div><strong>현장 지도 — 강도는 ‘대상’이 정한다</strong><span>같은 18홀도 70대와 80대, 투석·당뇨·심장질환 유무에 따라 강도가 달라야 합니다. 지도자는 <b>사전 질문(지병·복약·최근 수술)</b>과 <b>중간 점검</b>으로 강도를 조절합니다.</span><em>현장: ‘오늘 몸이 어떤지’ 먼저 묻고, 무리한 장타보다 정확성·리듬</em></div></div>
+        </div>
+        <div class="crt-chips" style="margin-top:8px;"><span class="crt-chip soft">시험 포인트</span><span class="crt-chip soft">유산소·무산소</span><span class="crt-chip soft">에너지원</span><span class="crt-chip soft">심폐 기능</span><span class="crt-chip soft">피로·회복</span><span class="crt-chip soft">환경(한파·폭염)</span></div>
+        <p class="crt-diff-note">※ 심박수 공식(220−나이)은 <b>평균적 추정</b>입니다. 개인차·복약·질환이 있으므로 현장에서는 <b>증상과 대화 가능 여부</b>를 우선하세요.</p>
+      </div>
+      <div class="crt-tip"><b>🎯</b><div><b>시니어 추천 경로</b> — ① <b>노인스포츠지도사 먼저</b>(필수 1과목이 가장 쉬워 선택 부담이 4과목) → ② 생활 2급은 <b>추가취득</b>(실기+구술+스포츠윤리교육)으로. ③ 기출 3개년 3회독 + 오답노트, ④ <b>필기 합격 다음 해 1회 면제</b>를 활용하세요.</div></div>
+    </section>
+
+    <!-- ⑤ 두문자 암기 카드 12선 -->
+    <div class="crt-lab"><b>5</b>핵심 두문자 암기 12선<span class="crt-lab-note">탭하면 해설 · 🔊 귀로도</span></div>
+    <p class="crt-card-sub" style="margin:-2px 2px 8px;">문구를 먼저 외우고, 펼쳐서 4줄로 확인하세요. 카드마다 <b>🔊 소리로 듣기</b>가 있어 눈이 아닌 귀로도 익힙니다.</p>
+    <div class="crt-mn-grid" id="crtMnGrid">
+      <article class="crt-mn" id="crtMnM1" data-id="M1">
+        <button type="button" class="crt-mn-hd" onclick="crtMnToggle(this)" aria-expanded="false">
+          <span class="crt-mn-id">M1</span>
+          <span class="crt-mn-txt"><em>벌타 기본</em><b>파크골프 벌타는 ‘둘’</b></span>
+          <span class="crt-mn-arrow">▼</span>
+        </button>
+        <div class="crt-mn-body">
+          <ul>
+            <li>OB·분실·언플레이어블·워터해저드·벙커·마크 위반 모두 <b>2타</b></li>
+            <li>1타가 늘어나는 경우는 벌타가 아니라 <b>‘스트로크로 인정’</b>된 경우(어드레스 접촉, 티에서 살짝 맞음)</li>
+          </ul>
+          <span class="crt-mn-caution"><b>주의</b> 에티켓 위반은 벌타가 아니라 퇴장·실격 사유입니다.</span>
+          <div class="crt-mn-foot"><button type="button" onclick="crtMnSpeak('M1')">🔊 소리로 듣기</button><button type="button" onclick="crtMnClose(this)">접기</button></div>
+        </div>
+      </article>
+      <article class="crt-mn" id="crtMnM2" data-id="M2">
+        <button type="button" class="crt-mn-hd" onclick="crtMnToggle(this)" aria-expanded="false">
+          <span class="crt-mn-id">M2</span>
+          <span class="crt-mn-txt"><em>실격 7</em><b>적·컵·예·연·클·합·요</b></span>
+          <span class="crt-mn-arrow">▼</span>
+        </button>
+        <div class="crt-mn-body">
+          <ul>
+            <li><b>적</b>게 적기(스코어카드)</li>
+            <li><b>컵</b>인 없이 다음 홀</li>
+            <li><b>예</b>비공 없음</li>
+            <li><b>연</b>습 — 당일 코스 연습</li>
+            <li><b>클</b>럽 교체·부속물</li>
+            <li><b>합</b>의 — 벌타 면제 합의</li>
+            <li><b>요</b>강 위반(지각·판정 불복)</li>
+          </ul>
+          <span class="crt-mn-caution"><b>주의</b> 많게 적은 것은 실격이 아니라 그대로 기록됩니다.</span>
+          <div class="crt-mn-foot"><button type="button" onclick="crtMnSpeak('M2')">🔊 리듬으로 듣기</button><button type="button" onclick="crtMnClose(this)">접기</button></div>
+        </div>
+      </article>
+      <article class="crt-mn" id="crtMnM3" data-id="M3">
+        <button type="button" class="crt-mn-hd" onclick="crtMnToggle(this)" aria-expanded="false">
+          <span class="crt-mn-id">M3</span>
+          <span class="crt-mn-txt"><em>OB 처리</em><b>마·양·이·홀</b></span>
+          <span class="crt-mn-arrow">▼</span>
+        </button>
+        <div class="crt-mn-body">
+          <ul>
+            <li><b>마</b>지막으로 경계를 벗어난 지점</li>
+            <li><b>양</b>팔을 벌려 좌우 2클럽</li>
+            <li><b>이</b>내 — 홀컵에 가깝지 않게</li>
+            <li><b>홀</b>컵 반대 방향</li>
+          </ul>
+          <span class="crt-mn-caution"><b>주의</b> 공이 멈춘 곳이 기준이 아닙니다.</span>
+          <div class="crt-mn-foot"><button type="button" onclick="crtMnSpeak('M3')">🔊 소리로 듣기</button><button type="button" onclick="crtMnClose(this)">접기</button></div>
+        </div>
+      </article>
+      <article class="crt-mn" id="crtMnM4" data-id="M4">
+        <button type="button" class="crt-mn-hd" onclick="crtMnToggle(this)" aria-expanded="false">
+          <span class="crt-mn-id">M4</span>
+          <span class="crt-mn-txt"><em>분실구</em><b>3·2·2</b></span>
+          <span class="crt-mn-arrow">▼</span>
+        </button>
+        <div class="crt-mn-body">
+          <ul><li><b>3</b>분 찾기</li><li><b>2</b>벌타</li><li>추정 지점에서 <b>2</b>클럽 이내</li></ul>
+          <span class="crt-mn-caution"><b>주의</b> 예비공이 없으면 실격입니다.</span>
+          <div class="crt-mn-foot"><button type="button" onclick="crtMnSpeak('M4')">🔊 소리로 듣기</button><button type="button" onclick="crtMnClose(this)">접기</button></div>
+        </div>
+      </article>
+      <article class="crt-mn" id="crtMnM5" data-id="M5">
+        <button type="button" class="crt-mn-hd" onclick="crtMnToggle(this)" aria-expanded="false">
+          <span class="crt-mn-id">M5</span>
+          <span class="crt-mn-txt"><em>언플레이어블</em><b>‘있던 자리’가 기준</b></span>
+          <span class="crt-mn-arrow">▼</span>
+        </button>
+        <div class="crt-mn-body">
+          <ul><li>공이 <b>정지해 있던 지점</b></li><li>깃대 보고 선 자세로 좌우 2클럽</li><li>샷 가능한 곳이 없을 때만 추가 벌타 없이 후방으로</li></ul>
+          <span class="crt-mn-caution"><b>주의</b> 나무 뿌리 바깥부터 재지 않습니다.</span>
+          <div class="crt-mn-foot"><button type="button" onclick="crtMnSpeak('M5')">🔊 소리로 듣기</button><button type="button" onclick="crtMnClose(this)">접기</button></div>
+        </div>
+      </article>
+      <article class="crt-mn" id="crtMnM6" data-id="M6">
+        <button type="button" class="crt-mn-hd" onclick="crtMnToggle(this)" aria-expanded="false">
+          <span class="crt-mn-id">M6</span>
+          <span class="crt-mn-txt"><em>물 구분</em><b>원래 물은 벌, 비 온 물은 공짜</b></span>
+          <span class="crt-mn-arrow">▼</span>
+        </button>
+        <div class="crt-mn-body">
+          <ul><li>워터해저드(연못·수로) = 구제 없음, 칠 수 없으면 <b>2벌타</b></li><li>캐주얼 워터·수리지·배수구 = <b>무벌타 구제</b></li></ul>
+          <span class="crt-mn-caution"><b>주의</b> 구역이 OB로 지정됐는지 먼저 확인하세요.</span>
+          <div class="crt-mn-foot"><button type="button" onclick="crtMnSpeak('M6')">🔊 소리로 듣기</button><button type="button" onclick="crtMnClose(this)">접기</button></div>
+        </div>
+      </article>
+      <article class="crt-mn" id="crtMnM7" data-id="M7">
+        <button type="button" class="crt-mn-hd" onclick="crtMnToggle(this)" aria-expanded="false">
+          <span class="crt-mn-id">M7</span>
+          <span class="crt-mn-txt"><em>코스 구성</em><b>4·4·1 = 33, 두 코스 66</b></span>
+          <span class="crt-mn-arrow">▼</span>
+        </button>
+        <div class="crt-mn-body">
+          <ul><li>PAR3 4개 · PAR4 4개 · PAR5 1개</li><li>9홀 33타, 18홀 66타</li><li>파3에서 벌고, 파5에서 지킨다</li></ul>
+          <span class="crt-mn-caution"><b>주의</b> 파5 2개를 보기로 넘기면 파3 버디 2개가 필요합니다.</span>
+          <div class="crt-mn-foot"><button type="button" onclick="crtMnSpeak('M7')">🔊 소리로 듣기</button><button type="button" onclick="crtMnClose(this)">접기</button></div>
+        </div>
+      </article>
+      <article class="crt-mn" id="crtMnM8" data-id="M8">
+        <button type="button" class="crt-mn-hd" onclick="crtMnToggle(this)" aria-expanded="false">
+          <span class="crt-mn-id">M8</span>
+          <span class="crt-mn-txt"><em>용구 규격</em><b>86·600·6·80</b></span>
+          <span class="crt-mn-arrow">▼</span>
+        </button>
+        <div class="crt-mn-body">
+          <ul><li>클럽 <b>86cm 이하</b></li><li>클럽 <b>600g 이하</b></li><li>공 지름 <b>6cm</b></li><li>공 무게 <b>80~95g</b></li></ul>
+          <span class="crt-mn-caution"><b>주의</b> 대회는 협회 공인인증품목인지 별도 확인하세요.</span>
+          <div class="crt-mn-foot"><button type="button" onclick="crtMnSpeak('M8')">🔊 소리로 듣기</button><button type="button" onclick="crtMnClose(this)">접기</button></div>
+        </div>
+      </article>
+      <article class="crt-mn" id="crtMnM9" data-id="M9">
+        <button type="button" class="crt-mn-hd" onclick="crtMnToggle(this)" aria-expanded="false">
+          <span class="crt-mn-id">M9</span>
+          <span class="crt-mn-txt"><em>스윙 6단계</em><b>테·백·다·임·팔·피</b></span>
+          <span class="crt-mn-arrow">▼</span>
+        </button>
+        <div class="crt-mn-body">
+          <ul><li>테이크백 → 백스윙 정점 → 다운스윙 → 임팩트 → 팔로우스루 → 피니시</li></ul>
+          <span class="crt-mn-caution"><b>주의</b> 1회 스트로크 중 클럽에 공이 2회 이상 닿으면 2벌타입니다.</span>
+          <div class="crt-mn-foot"><button type="button" onclick="crtMnSpeak('M9')">🔊 소리로 듣기</button><button type="button" onclick="crtMnClose(this)">접기</button></div>
+        </div>
+      </article>
+      <article class="crt-mn" id="crtMnM10" data-id="M10">
+        <button type="button" class="crt-mn-hd" onclick="crtMnToggle(this)" aria-expanded="false">
+          <span class="crt-mn-id">M10</span>
+          <span class="crt-mn-txt"><em>그립·스탠스</em><b>인·오·베 / 스·위·스 / 스·오·클</b></span>
+          <span class="crt-mn-arrow">▼</span>
+        </button>
+        <div class="crt-mn-body">
+          <ul><li>그립: <b>인</b>터로킹 · <b>오</b>버래핑 · <b>베</b>이스볼</li><li>왼손: <b>스</b>퀘어 · <b>위</b>크 · <b>스</b>트롱</li><li>스탠스: <b>스</b>퀘어 · <b>오</b>픈 · <b>클</b>로즈</li></ul>
+          <span class="crt-mn-caution"><b>주의</b> 퍼팅은 리버스 오버래핑이 권고됩니다.</span>
+          <div class="crt-mn-foot"><button type="button" onclick="crtMnSpeak('M10')">🔊 소리로 듣기</button><button type="button" onclick="crtMnClose(this)">접기</button></div>
+        </div>
+      </article>
+      <article class="crt-mn" id="crtMnM11" data-id="M11">
+        <button type="button" class="crt-mn-hd" onclick="crtMnToggle(this)" aria-expanded="false">
+          <span class="crt-mn-id">M11</span>
+          <span class="crt-mn-txt"><em>구술 답변 구조</em><b>정·처·벌</b></span>
+          <span class="crt-mn-arrow">▼</span>
+        </button>
+        <div class="crt-mn-body">
+          <ul><li><b>정</b>의 — 무엇인가</li><li><b>처</b>리 — 어디에 어떻게 놓는가</li><li><b>벌</b>타·주의 — 2벌타, 예외</li></ul>
+          <span class="crt-mn-caution"><b>주의</b> 사례 질문이면 ‘판정→근거 조항→후속 조치’로 바꿉니다.</span>
+          <div class="crt-mn-foot"><button type="button" onclick="crtMnSpeak('M11')">🔊 소리로 듣기</button><button type="button" onclick="crtMnClose(this)">접기</button></div>
+        </div>
+      </article>
+      <article class="crt-mn" id="crtMnM12" data-id="M12">
+        <button type="button" class="crt-mn-hd" onclick="crtMnToggle(this)" aria-expanded="false">
+          <span class="crt-mn-id">M12</span>
+          <span class="crt-mn-txt"><em>실기 운영</em><b>첫 세 홀은 안전, 3퍼트 금지</b></span>
+          <span class="crt-mn-arrow">▼</span>
+        </button>
+        <div class="crt-mn-body">
+          <ul><li>1~3홀은 그린 속도·몸 상태 확인</li><li>OB 말뚝 가까운 홀은 반대쪽 목표</li><li>긴 퍼트는 1m 안에 세우기</li></ul>
+          <span class="crt-mn-caution"><b>주의</b> 경기 당일 코스 연습은 실격입니다.</span>
+          <div class="crt-mn-foot"><button type="button" onclick="crtMnSpeak('M12')">🔊 소리로 듣기</button><button type="button" onclick="crtMnClose(this)">접기</button></div>
+        </div>
+      </article>
+    </div>
+
+    <!-- ⑥ 탈락 함정 10선 퀴즈 -->
+    <div class="crt-lab"><b>6</b>탈락 함정 10선 퀴즈<span class="crt-lab-note">같은 2벌타, 다른 기준점</span></div>
+    <section class="crt-card">
+      <div class="crt-card-hd"><b>한 줄 구분 퀴즈</b><span class="crt-badge ok">원탭 채점</span></div>
+      <div class="crt-qz-top">
+        <b id="crtQzScore">0 / 10</b>
+        <span id="crtQzNote">두 규정을 나란히 놓고 골라 보세요</span>
+        <button type="button" onclick="crtQzReset()">↺ 처음부터</button>
+      </div>
+      <div class="crt-qz-prog"><i id="crtQzBar"></i></div>
+      <div class="crt-qz-list" id="crtQzList">
+        <div class="crt-qz-item" data-no="1" data-ans="0">
+          <div class="crt-qz-hd"><span class="crt-qz-no">1</span><div class="crt-qz-pair"><span>OB</span><span>로스트볼</span></div><span class="crt-qz-st">대기</span></div>
+          <p class="crt-qz-q">공이 경계 밖으로 나갔는데 찾지 못했습니다. 벌타는 2타입니까, 4타입니까?</p>
+          <div class="crt-opts">
+            <button type="button" class="crt-opt" onclick="crtQzPick(this,0)"><b>A</b><span>2타 — 한 번만</span></button>
+            <button type="button" class="crt-opt" onclick="crtQzPick(this,1)"><b>B</b><span>4타 — 2+2로 더한다</span></button>
+          </div>
+          <div class="crt-qz-res">
+            <div class="crt-qz-line"><b>✅</b><span>같은 공의 OB+분실은 2벌타 한 번</span></div>
+            <details class="crt-qz-why"><summary>왜 헷갈리나</summary><p>두 규정이 모두 2벌타라 ‘겹쳐서 4벌타’로 오해하기 쉽습니다.</p></details>
+            <a class="crt-qz-mn" href="#crtMnM3" onclick="crtMnFlash('M3'); return false;">📌 두문자 M3</a>
+          </div>
+        </div>
+        <div class="crt-qz-item" data-no="2" data-ans="1">
+          <div class="crt-qz-hd"><span class="crt-qz-no">2</span><div class="crt-qz-pair"><span>OB</span><span>언플레이어블</span></div><span class="crt-qz-st">대기</span></div>
+          <p class="crt-qz-q">OB와 언플레이어블은 둘 다 2벌타입니다. 무엇이 다릅니까?</p>
+          <div class="crt-opts">
+            <button type="button" class="crt-opt" onclick="crtQzPick(this,0)"><b>A</b><span>벌타 수가 다르다</span></button>
+            <button type="button" class="crt-opt" onclick="crtQzPick(this,1)"><b>B</b><span>기준점이 다르다</span></button>
+          </div>
+          <div class="crt-qz-res">
+            <div class="crt-qz-line"><b>✅</b><span>OB=나간 곳, 언플=있던 곳</span></div>
+            <details class="crt-qz-why"><summary>왜 헷갈리나</summary><p>‘2클럽’이라는 말만 같아서 시작점까지 같다고 착각합니다.</p></details>
+            <a class="crt-qz-mn" href="#crtMnM5" onclick="crtMnFlash('M5'); return false;">📌 두문자 M5</a>
+          </div>
+        </div>
+        <div class="crt-qz-item" data-no="3" data-ans="0">
+          <div class="crt-qz-hd"><span class="crt-qz-no">3</span><div class="crt-qz-pair"><span>워터해저드</span><span>캐주얼 워터</span></div><span class="crt-qz-st">대기</span></div>
+          <p class="crt-qz-q">연못에 빠진 공과 비 온 물웅덩이에 걸린 공, 어느 쪽이 무벌타입니까?</p>
+          <div class="crt-opts">
+            <button type="button" class="crt-opt" onclick="crtQzPick(this,0)"><b>A</b><span>비 온 물웅덩이(캐주얼 워터)</span></button>
+            <button type="button" class="crt-opt" onclick="crtQzPick(this,1)"><b>B</b><span>연못·수로(워터해저드)</span></button>
+          </div>
+          <div class="crt-qz-res">
+            <div class="crt-qz-line"><b>✅</b><span>원래 물은 벌, 비 온 물은 공짜</span></div>
+            <details class="crt-qz-why"><summary>왜 헷갈리나</summary><p>둘 다 ‘물’이라 같은 규칙으로 묶기 쉽습니다.</p></details>
+            <a class="crt-qz-mn" href="#crtMnM6" onclick="crtMnFlash('M6'); return false;">📌 두문자 M6</a>
+          </div>
+        </div>
+        <div class="crt-qz-item" data-no="4" data-ans="1">
+          <div class="crt-qz-hd"><span class="crt-qz-no">4</span><div class="crt-qz-pair"><span>1타 가산</span><span>2벌타</span></div><span class="crt-qz-st">대기</span></div>
+          <p class="crt-qz-q">어드레스 중 클럽헤드가 공에 닿아 공이 움직이면 몇 타입니까?</p>
+          <div class="crt-opts">
+            <button type="button" class="crt-opt" onclick="crtQzPick(this,0)"><b>A</b><span>2벌타</span></button>
+            <button type="button" class="crt-opt" onclick="crtQzPick(this,1)"><b>B</b><span>1타 가산(스트로크 인정)</span></button>
+          </div>
+          <div class="crt-qz-res">
+            <div class="crt-qz-line"><b>✅</b><span>닿아 움직이면 1타, 규칙 위반이면 2벌타</span></div>
+            <details class="crt-qz-why"><summary>왜 헷갈리나</summary><p>‘공을 건드리면 벌타’라는 기억이 2벌타로 연결됩니다.</p></details>
+            <a class="crt-qz-mn" href="#crtMnM1" onclick="crtMnFlash('M1'); return false;">📌 두문자 M1</a>
+          </div>
+        </div>
+        <div class="crt-qz-item" data-no="5" data-ans="0">
+          <div class="crt-qz-hd"><span class="crt-qz-no">5</span><div class="crt-qz-pair"><span>티 무의식 접촉</span><span>티 스윙 접촉</span></div><span class="crt-qz-st">대기</span></div>
+          <p class="crt-qz-q">티샷 전 연습스윙에서 클럽이 공에 살짝 맞아 티에서 떨어졌습니다. 몇 타입니까?</p>
+          <div class="crt-opts">
+            <button type="button" class="crt-opt" onclick="crtQzPick(this,0)"><b>A</b><span>1타 가산</span></button>
+            <button type="button" class="crt-opt" onclick="crtQzPick(this,1)"><b>B</b><span>벌타 없이 다시 치기</span></button>
+          </div>
+          <div class="crt-qz-res">
+            <div class="crt-qz-line"><b>✅</b><span>무의식=0타, 스윙=1타</span></div>
+            <details class="crt-qz-why"><summary>왜 헷갈리나</summary><p>‘티에서 떨어지면 그냥 다시’라는 기억이 스윙 접촉까지 덮습니다.</p></details>
+            <a class="crt-qz-mn" href="#crtMnM1" onclick="crtMnFlash('M1'); return false;">📌 두문자 M1</a>
+          </div>
+        </div>
+        <div class="crt-qz-item" data-no="6" data-ans="1">
+          <div class="crt-qz-hd"><span class="crt-qz-no">6</span><div class="crt-qz-pair"><span>2클럽</span><span>클럽헤드 2개</span></div><span class="crt-qz-st">대기</span></div>
+          <p class="crt-qz-q">볼마커를 옮길 수 있는 거리와 공을 처치하는 거리, 무엇이 다릅니까?</p>
+          <div class="crt-opts">
+            <button type="button" class="crt-opt" onclick="crtQzPick(this,0)"><b>A</b><span>둘 다 2클럽</span></button>
+            <button type="button" class="crt-opt" onclick="crtQzPick(this,1)"><b>B</b><span>볼마커·예비 홀컵=헤드 2개, 공 처치=2클럽</span></button>
+          </div>
+          <div class="crt-qz-res">
+            <div class="crt-qz-line"><b>✅</b><span>사람·마커는 헤드 2개, 공 처치는 클럽 2개</span></div>
+            <details class="crt-qz-why"><summary>왜 헷갈리나</summary><p>‘2개’라는 숫자만 같습니다.</p></details>
+            <a class="crt-qz-mn" href="#crtMnM3" onclick="crtMnFlash('M3'); return false;">📌 두문자 M3</a>
+          </div>
+        </div>
+        <div class="crt-qz-item" data-no="7" data-ans="0">
+          <div class="crt-qz-hd"><span class="crt-qz-no">7</span><div class="crt-qz-pair"><span>벙커 헛스윙</span><span>벙커 모래 고르기</span></div><span class="crt-qz-st">대기</span></div>
+          <p class="crt-qz-q">벙커에서 공을 못 맞히고 모래만 쳤습니다. 2벌타입니까?</p>
+          <div class="crt-opts">
+            <button type="button" class="crt-opt" onclick="crtQzPick(this,0)"><b>A</b><span>무벌타 — 스트로크가 아니다</span></button>
+            <button type="button" class="crt-opt" onclick="crtQzPick(this,1)"><b>B</b><span>2벌타</span></button>
+          </div>
+          <div class="crt-qz-res">
+            <div class="crt-qz-line"><b>✅</b><span>모래만 치면 무벌, 모래를 만지면 2벌</span></div>
+            <details class="crt-qz-why"><summary>왜 헷갈리나</summary><p>‘벙커=2벌타’ 공식이 헛스윙까지 적용됩니다.</p></details>
+            <a class="crt-qz-mn" href="#crtMnM1" onclick="crtMnFlash('M1'); return false;">📌 두문자 M1</a>
+          </div>
+        </div>
+        <div class="crt-qz-item" data-no="8" data-ans="1">
+          <div class="crt-qz-hd"><span class="crt-qz-no">8</span><div class="crt-qz-pair"><span>컵인</span><span>다음 홀 이동</span></div><span class="crt-qz-st">대기</span></div>
+          <p class="crt-qz-q">홀컵 2클럽 이내 공을 ‘들어간 셈’으로 집어 들고 다음 홀에서 티샷했습니다. 어떻게 됩니까?</p>
+          <div class="crt-opts">
+            <button type="button" class="crt-opt" onclick="crtQzPick(this,0)"><b>A</b><span>2벌타</span></button>
+            <button type="button" class="crt-opt" onclick="crtQzPick(this,1)"><b>B</b><span>실격</span></button>
+          </div>
+          <div class="crt-qz-res">
+            <div class="crt-qz-line"><b>✅</b><span>집으면 2벌, 넘어가면 실격</span></div>
+            <details class="crt-qz-why"><summary>왜 헷갈리나</summary><p>벌타에서 끝날 일이 홀을 넘어가면 실격으로 바뀝니다.</p></details>
+            <a class="crt-qz-mn" href="#crtMnM2" onclick="crtMnFlash('M2'); return false;">📌 두문자 M2</a>
+          </div>
+        </div>
+        <div class="crt-qz-item" data-no="9" data-ans="0">
+          <div class="crt-qz-hd"><span class="crt-qz-no">9</span><div class="crt-qz-pair"><span>개인전 조언</span><span>포섬 조언</span></div><span class="crt-qz-st">대기</span></div>
+          <p class="crt-qz-q">동반자에게 ‘이 홀은 짧게 치라’고 조언했습니다. 개인전과 포섬에서 각각 어떻게 됩니까?</p>
+          <div class="crt-opts">
+            <button type="button" class="crt-opt" onclick="crtQzPick(this,0)"><b>A</b><span>개인전 금지·포섬 허용</span></button>
+            <button type="button" class="crt-opt" onclick="crtQzPick(this,1)"><b>B</b><span>둘 다 금지</span></button>
+          </div>
+          <div class="crt-qz-res">
+            <div class="crt-qz-line"><b>✅</b><span>개인전 조언 금지, 포섬은 팀 작전 허용</span></div>
+            <details class="crt-qz-why"><summary>왜 헷갈리나</summary><p>‘조언 금지’를 모든 경기에 적용합니다.</p></details>
+            <a class="crt-qz-mn" href="#crtMnM2" onclick="crtMnFlash('M2'); return false;">📌 두문자 M2</a>
+          </div>
+        </div>
+        <div class="crt-qz-item" data-no="10" data-ans="1">
+          <div class="crt-qz-hd"><span class="crt-qz-no">10</span><div class="crt-qz-pair"><span>적게 기록</span><span>많게 기록</span></div><span class="crt-qz-st">대기</span></div>
+          <p class="crt-qz-q">스코어를 실제보다 1타 적게, 또는 1타 많게 적었습니다. 각각 어떻게 됩니까?</p>
+          <div class="crt-opts">
+            <button type="button" class="crt-opt" onclick="crtQzPick(this,0)"><b>A</b><span>둘 다 실격</span></button>
+            <button type="button" class="crt-opt" onclick="crtQzPick(this,1)"><b>B</b><span>적으면 실격, 많으면 그대로</span></button>
+          </div>
+          <div class="crt-qz-res">
+            <div class="crt-qz-line"><b>✅</b><span>적으면 실격, 많으면 손해</span></div>
+            <details class="crt-qz-why"><summary>왜 헷갈리나</summary><p>둘 다 ‘카드 오류’로 같이 처리된다고 생각합니다.</p></details>
+            <a class="crt-qz-mn" href="#crtMnM2" onclick="crtMnFlash('M2'); return false;">📌 두문자 M2</a>
+          </div>
+        </div>
+      </div>
+      <div class="crt-qz-sum" id="crtQzSum"></div>
+    </section>
+
+    <!-- ⑦ AI 성우 3분 구술 모의면접 -->
+    <div class="crt-lab"><b>7</b>AI 성우 3분 구술 모의면접<span class="crt-lab-note">면접관이 묻고, 시간이 흐릅니다</span></div>
+    <section class="crt-card crt-oral">
+      <div class="crt-oral-top">
+        <b>🎙️</b>
+        <span>규정 2 + 지도방법 2 · <b>3분</b> 타이머<br>질문을 고르면 면접관이 읽어 줍니다</span>
+        <em>2026 · 3분</em>
+      </div>
+      <div class="crt-timer-wrap">
+        <div class="crt-timer" id="crtTimer">
+          <div>
+            <span class="crt-timer-time" id="crtTimerTime">3:00</span>
+            <span class="crt-timer-lab" id="crtTimerLab">READY</span>
+          </div>
+        </div>
+        <div class="crt-timer-side">
+          <p class="crt-cue"><b id="crtCueTag">번호</b><span id="crtCueText">질문을 고르고 [면접 시작]을 누르세요.</span></p>
+          <div class="crt-cueseg" id="crtCueseg">
+            <i data-at="0">정의</i><i data-at="20">처리</i><i data-at="100">벌타·주의</i><i data-at="140">사례</i><i data-at="160">마무리</i>
+          </div>
+        </div>
+      </div>
+      <div class="crt-oral-btns">
+        <button type="button" class="crt-btn primary" id="crtOralStartBtn" onclick="crtOralStart()">▶ 면접 시작</button>
+        <button type="button" class="crt-btn ghost" id="crtOralStopBtn" onclick="crtOralStop(true)" disabled>■ 정지</button>
+      </div>
+      <p class="crt-timer-note">면접관 인사 → 문제 뽑기 안내 → 질문 낭독 → <b>3분 시작</b> → 30초·10초 알림 → 종료. 화면이 꺼지거나 전화를 받아도 <b>시각 기준</b>으로 시간을 계산합니다.</p>
+      <div class="crt-ai-row">
+        <button type="button" id="crtAiBtn" onclick="crtAiPrep()">🤖 AI 성우 준비</button>
+        <span id="crtAiSt">지금은 📱 폰 성우로 읽습니다</span>
+      </div>
+
+      <div class="crt-card-hd" style="margin:12px 0 7px;"><b>단골 기출 10문항</b><span class="crt-hdsub">누르면 면접관 톤으로 낭독</span></div>
+      <div class="crt-qlist" id="crtQList"></div>
+
+      <div class="crt-card-hd" style="margin:12px 0 7px;"><b>자가점검</b><span class="crt-hdsub">말해 보고 5개만 눌러 보세요</span></div>
+      <div class="crt-self" id="crtSelf">
+        <button type="button" onclick="crtSelfToggle(this)"><i>✓</i>정의로 시작했는가</button>
+        <button type="button" onclick="crtSelfToggle(this)"><i>✓</i>기준점과 거리를 말했는가</button>
+        <button type="button" onclick="crtSelfToggle(this)"><i>✓</i>2벌타(또는 예외)를 말했는가</button>
+        <button type="button" onclick="crtSelfToggle(this)"><i>✓</i>3분을 넘기지 않았는가</button>
+        <button type="button" onclick="crtSelfToggle(this)"><i>✓</i>마지막에 지도자 관점 한 문장을 넣었는가</button>
+      </div>
+      <div class="crt-score">
+        <b id="crtSelfScore">0/5</b>
+        <span>말하기 점수 — 저장하면 최근 5회를 남깁니다</span>
+        <button type="button" class="crt-btn" style="min-height:40px;padding:0 10px;font-size:11.5px;" onclick="crtOralSave()">💾 기록 저장</button>
+      </div>
+      <div id="crtModelBox" class="crt-model"></div>
+      <div class="crt-card-hd" style="margin:12px 0 7px;"><b>최근 면접 기록</b><span class="crt-hdsub">최대 5회 · 이 폰에만</span><button type="button" class="crt-mini-btn" onclick="crtHistFilter()">⏱ 3분 초과만</button></div>
+      <div class="crt-hist" id="crtHist"></div>
+    </section>
+
+    <!-- ⑧ 웃으며 외우는 4컷 만화 -->
+    <div class="crt-lab"><b>8</b>😂 웃으며 외우는 4컷 만화<span class="crt-lab-note">제1화 · OB 2벌타 대참사</span></div>
+    <section class="crt-card">
+      <div class="crt-card-hd"><b>파크골프 반장님의 3분</b><span class="crt-hdsub">제1화 · OB vs 언플레이어블</span><span class="crt-badge y26">HTML/SVG</span></div>
+      <p class="crt-card-sub">그림에는 글자를 넣지 않고, 대사는 아래 자막 바로 또렷하게 — 폰에서도 한글이 깨지지 않습니다. <b>마·양·이·홀</b>과 <b>‘있던 자리’</b>의 차이만 가져가세요.</p>
+      <div class="crt-comic" id="crtComic">
+        <div class="crt-cut" id="crtCut1">
+          <span class="crt-cut-no">1</span><span class="crt-sfx">휙— 탁!</span>
+          <svg viewBox="0 0 320 210" role="img" aria-label="김 반장이 티샷한 공이 OB 말뚝을 넘어 숲으로 날아가고, 파크공 마스코트가 놀라는 장면">
+            <defs>
+              <linearGradient id="crtSky1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcece2"/><stop offset="1" stop-color="#f2f4e2"/></linearGradient>
+              <linearGradient id="crtGrass1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fae5f"/><stop offset="1" stop-color="#68873f"/></linearGradient>
+            </defs>
+            <rect width="320" height="210" fill="url(#crtSky1)"/>
+            <circle cx="268" cy="38" r="16" fill="#f7e2a8" opacity=".85"/>
+            <ellipse cx="46" cy="150" rx="150" ry="54" fill="url(#crtGrass1)"/>
+            <path d="M0 150 Q90 132 180 150 T320 146 L320 210 L0 210 Z" fill="#7d9c4d"/>
+            <g fill="#4f6b34" opacity=".9">
+              <ellipse cx="300" cy="120" rx="24" ry="34"/><ellipse cx="318" cy="128" rx="20" ry="28"/><ellipse cx="282" cy="132" rx="18" ry="24"/>
+            </g>
+            <g fill="#5c7a3c" opacity=".8"><ellipse cx="18" cy="128" rx="22" ry="26"/><ellipse cx="38" cy="134" rx="16" ry="20"/></g>
+            <g stroke="#33291c" stroke-width="3" stroke-linecap="round" fill="none">
+              <path d="M232 168 L232 86" stroke="#f7f4ea"/>
+              <path d="M232 86 L232 168" stroke="#33291c" stroke-opacity=".18"/>
+            </g>
+            <rect x="226" y="84" width="12" height="86" rx="2" fill="#fffdf6" stroke="#33291c" stroke-width="2.4"/>
+            <path d="M78 150 Q150 74 236 76" fill="none" stroke="#fffdf6" stroke-width="3.4" stroke-dasharray="1 9" stroke-linecap="round"/>
+            <circle cx="238" cy="74" r="6.4" fill="#fffdf6" stroke="#33291c" stroke-width="2.2"/>
+            <g stroke="#33291c" stroke-width="3" stroke-linejoin="round">
+              <path d="M44 176 L44 148 L58 148 L58 176 Z" fill="#4a5b78"/>
+              <path d="M64 176 L64 148 L78 148 L78 176 Z" fill="#3f4e68"/>
+              <rect x="42" y="112" width="38" height="40" rx="9" fill="#26364f"/>
+              <path d="M43 121 L36 143" stroke="#26364f" stroke-width="9" stroke-linecap="round"/>
+              <path d="M79 121 L84 96" stroke="#26364f" stroke-width="9" stroke-linecap="round"/>
+              <circle cx="60" cy="96" r="16" fill="#f2cba4"/>
+              <path d="M46 88 Q60 72 74 88 Q68 78 60 78 Q52 78 46 88 Z" fill="#d8d2c6"/>
+              <path d="M42 84 Q60 70 78 84 L74 74 Q60 64 46 74 Z" fill="#fbf7ec"/>
+              <path d="M53 100 Q60 105 67 100" stroke="#a9764f" stroke-width="2" fill="none"/>
+              <circle cx="55" cy="92" r="1.7" fill="#33291c" stroke="none"/>
+              <circle cx="66" cy="92" r="1.7" fill="#33291c" stroke="none"/>
+              <path d="M84 96 L84 62" stroke="#8c5812" stroke-width="4" stroke-linecap="round"/>
+              <path d="M84 62 L92 60" stroke="#33291c" stroke-width="6" stroke-linecap="round"/>
+            </g>
+            <g stroke="#33291c" stroke-width="2.6">
+              <circle cx="110" cy="172" r="16" fill="#fffdf6"/>
+              <circle cx="105" cy="168" r="1.8" fill="#33291c" stroke="none"/>
+              <circle cx="115" cy="168" r="1.8" fill="#33291c" stroke="none"/>
+              <path d="M104 178 Q110 182 116 177" stroke="#c8452f" stroke-width="2.2" fill="none"/>
+            </g>
+            <path d="M126 158 q6 -8 12 -2 M126 166 q7 -5 12 1" stroke="#b8b09c" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+            <g stroke="#33291c" stroke-width="2" fill="none" opacity=".55">
+              <path d="M104 140 q14 -6 26 2"/><path d="M108 132 q12 -8 24 -2"/>
+            </g>
+          </svg>
+          <div class="crt-cap">
+            <p><b>김 반장</b> “이 정도면 그냥 쳐도 되지 뭐.”</p>
+            <p><b>파크공</b> “형님, 확인부터! OB는 동반자랑 같이 봐야 해요.”</p>
+            <p class="narr">OB는 ‘공이 멈춘 곳’이 아니라 ‘마지막으로 나간 곳’부터</p>
+          </div>
+        </div>
+        <div class="crt-cut" id="crtCut2">
+          <span class="crt-cut-no">2</span><span class="crt-sfx">뚜벅 뚜벅</span>
+          <svg viewBox="0 0 320 210" role="img" aria-label="김 반장이 숲 밖 공 옆에서 두 클럽을 재고, 체크무늬 셔츠의 박 심판이 손바닥을 들어 제지하는 장면">
+            <defs>
+              <linearGradient id="crtGrass2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#95b263"/><stop offset="1" stop-color="#6b8a42"/></linearGradient>
+              <pattern id="crtPlaid2" width="9" height="9" patternUnits="userSpaceOnUse">
+                <rect width="9" height="9" fill="#f6ecd4"/><rect width="9" height="3.2" y="0" fill="#c08a44" opacity=".5"/><rect width="3.2" height="9" x="0" fill="#c08a44" opacity=".5"/>
+              </pattern>
+            </defs>
+            <rect width="320" height="210" fill="#eef3e4"/>
+            <path d="M0 96 L0 210 L320 210 L320 96 Q250 76 180 92 T0 96 Z" fill="url(#crtGrass2)"/>
+            <g fill="#4c6731"><ellipse cx="44" cy="60" rx="30" ry="40"/><ellipse cx="70" cy="70" rx="22" ry="30"/><ellipse cx="20" cy="76" rx="20" ry="26"/></g>
+            <g stroke="#5c4526" stroke-width="7" stroke-linecap="round"><path d="M18 108 L18 78"/><path d="M46 110 L46 74"/></g>
+            <circle cx="120" cy="176" r="6" fill="#fffdf6" stroke="#33291c" stroke-width="2.2"/>
+            <path d="M120 176 L120 160" stroke="#33291c" stroke-width="1.4" stroke-dasharray="3 3"/>
+            <path d="M120 160 L160 160" stroke="#8c5812" stroke-width="4" stroke-linecap="round"/>
+            <path d="M160 160 L198 160" stroke="#8c5812" stroke-width="4" stroke-linecap="round"/>
+            <path d="M120 160 L198 160" stroke="#b37418" stroke-width="1.4" stroke-dasharray="4 4"/>
+            <g stroke="#33291c" stroke-width="3" stroke-linejoin="round">
+              <path d="M92 196 L88 168 L104 168 L106 196 Z" fill="#4a5b78"/>
+              <path d="M112 196 L114 168 L128 168 L126 196 Z" fill="#3f4e68"/>
+              <path d="M88 168 Q108 148 128 166 L124 176 Q108 162 94 178 Z" fill="#26364f"/>
+              <circle cx="112" cy="142" r="14" fill="#f2cba4"/>
+              <path d="M99 136 Q112 122 125 135 Q118 126 111 126 Q104 126 99 136 Z" fill="#d8d2c6"/>
+              <path d="M96 132 Q112 120 128 132 L124 123 Q112 114 100 123 Z" fill="#fbf7ec"/>
+              <path d="M106 148 Q112 152 118 148" stroke="#a9764f" stroke-width="2" fill="none"/>
+              <circle cx="107" cy="140" r="1.6" fill="#33291c" stroke="none"/>
+              <circle cx="117" cy="140" r="1.6" fill="#33291c" stroke="none"/>
+              <path d="M128 168 L156 156" stroke="#26364f" stroke-width="8" stroke-linecap="round"/>
+              <circle cx="158" cy="155" r="5" fill="#f2cba4"/>
+            </g>
+            <g stroke="#33291c" stroke-width="3" stroke-linejoin="round">
+              <path d="M214 196 L212 152 L226 152 L228 196 Z" fill="#3b3f45"/>
+              <path d="M232 196 L234 152 L248 152 L246 196 Z" fill="#33373c"/>
+              <path d="M210 128 L197 138 L203 148 L214 138 Z" fill="url(#crtPlaid2)"/>
+              <path d="M250 128 L263 111 L270 117 L257 135 Z" fill="url(#crtPlaid2)"/>
+              <path d="M208 154 L206 126 Q206 114 217 114 L243 114 Q254 114 254 126 L252 154 Z" fill="url(#crtPlaid2)"/>
+              <path d="M221 114 L230 128 L239 114" fill="#fffdf6" stroke-width="2"/>
+              <circle cx="230" cy="92" r="13" fill="#f2cba4"/>
+              <path d="M219 88 Q230 78 241 88 Q234 82 230 82 Q226 82 219 88 Z" fill="#c9c2b4"/>
+              <path d="M216 84 Q230 72 244 84 L240 76 Q230 68 220 76 Z" fill="#f7f4ea"/>
+              <circle cx="225" cy="90" r="1.5" fill="#33291c" stroke="none"/>
+              <circle cx="235" cy="90" r="1.5" fill="#33291c" stroke="none"/>
+              <path d="M252 130 L264 112" fill="none" stroke="#f2cba4" stroke-width="7" stroke-linecap="round"/>
+              <g fill="#f2cba4" stroke-width="2">
+                <ellipse cx="268" cy="104" rx="8" ry="9"/>
+                <circle cx="262" cy="95" r="3"/><circle cx="268" cy="93" r="3"/><circle cx="274" cy="95" r="3"/>
+              </g>
+            </g>
+            <circle cx="240" cy="120" r="3.6" fill="#d8b45a" stroke="#33291c" stroke-width="1.4"/>
+            <g stroke="#33291c" stroke-width="2.4"><circle cx="168" cy="188" r="14" fill="#fffdf6"/>
+              <circle cx="163" cy="184" r="1.7" fill="#33291c" stroke="none"/><circle cx="173" cy="184" r="1.7" fill="#33291c" stroke="none"/>
+              <path d="M162 194 Q168 191 174 194" stroke="#c8452f" stroke-width="2" fill="none"/></g>
+          </svg>
+          <div class="crt-cap">
+            <p><b>김 반장</b> “공이 여기 있으니까 여기서 두 클럽!”</p>
+            <p><b>박 심판</b> “반장님, 거기서 재면 안 됩니다.”</p>
+            <p class="narr">공이 멈춘 자리에서 재면 ‘처치 위반’ 2벌타가 더 붙어요</p>
+          </div>
+        </div>
+        <div class="crt-cut" id="crtCut3">
+          <span class="crt-cut-no">3</span><span class="crt-sfx">두구두구</span>
+          <svg viewBox="0 0 320 210" role="img" aria-label="박 심판이 OB 말뚝 쪽을 가리키고, 김 반장이 식은땀을 흘리며 놀라고, 파크공이 뒤쪽 화살표 팻말을 드는 장면">
+            <defs>
+              <linearGradient id="crtGrass3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9cb86b"/><stop offset="1" stop-color="#6f8e46"/></linearGradient>
+              <pattern id="crtPlaid3" width="9" height="9" patternUnits="userSpaceOnUse">
+                <rect width="9" height="9" fill="#f6ecd4"/><rect width="9" height="3.2" y="0" fill="#c08a44" opacity=".5"/><rect width="3.2" height="9" x="0" fill="#c08a44" opacity=".5"/>
+              </pattern>
+            </defs>
+            <rect width="320" height="210" fill="#eaf1e0"/>
+            <path d="M0 104 Q90 88 180 100 T320 96 L320 210 L0 210 Z" fill="url(#crtGrass3)"/>
+            <g fill="#4c6731"><ellipse cx="280" cy="80" rx="26" ry="36"/><ellipse cx="302" cy="86" rx="18" ry="26"/></g>
+            <rect x="52" y="72" width="11" height="76" rx="2" fill="#fffdf6" stroke="#33291c" stroke-width="2.4"/>
+            <g stroke="#33291c" stroke-width="3" stroke-linejoin="round">
+              <path d="M150 192 L148 154 L162 154 L164 192 Z" fill="#3b3f45"/>
+              <path d="M168 192 L170 154 L184 154 L182 192 Z" fill="#33373c"/>
+              <path d="M146 129 L133 136 L138 146 L150 140 Z" fill="url(#crtPlaid3)"/>
+              <path d="M186 129 L178 146 L184 150 L192 133 Z" fill="url(#crtPlaid3)"/>
+              <path d="M145 155 L143 128 Q143 116 154 116 L180 116 Q191 116 191 128 L189 155 Z" fill="url(#crtPlaid3)"/>
+              <path d="M158 116 L167 130 L176 116" fill="#fffdf6" stroke-width="2"/>
+              <circle cx="167" cy="94" r="13" fill="#f2cba4"/>
+              <path d="M156 90 Q167 80 178 90 Q171 84 167 84 Q163 84 156 90 Z" fill="#c9c2b4"/>
+              <path d="M153 86 Q167 74 181 86 L177 78 Q167 70 157 78 Z" fill="#f7f4ea"/>
+              <circle cx="162" cy="92" r="1.5" fill="#33291c" stroke="none"/><circle cx="172" cy="92" r="1.5" fill="#33291c" stroke="none"/>
+              <path d="M167 102 q-3 4 0 6" stroke="#a9764f" stroke-width="1.8" fill="none"/>
+              <path d="M146 132 L116 124 L92 116" fill="none" stroke="#f2cba4" stroke-width="7" stroke-linecap="round"/>
+              <path d="M92 116 L78 111" stroke="#f2cba4" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="89" cy="115" r="5" fill="#f2cba4" stroke-width="2"/>
+            </g>
+            <g stroke="#33291c" stroke-width="3" stroke-linejoin="round">
+              <path d="M212 196 L210 164 L226 164 L228 196 Z" fill="#4a5b78"/>
+              <path d="M232 196 L234 164 L250 164 L248 196 Z" fill="#3f4e68"/>
+              <rect x="208" y="128" width="42" height="40" rx="9" fill="#26364f"/>
+              <path d="M249 134 L262 120" stroke="#26364f" stroke-width="8" stroke-linecap="round"/>
+              <path d="M209 134 L196 120" stroke="#26364f" stroke-width="8" stroke-linecap="round"/>
+              <circle cx="230" cy="112" r="17" fill="#f2cba4"/>
+              <path d="M214 104 Q230 88 246 104 Q238 94 230 94 Q222 94 214 104 Z" fill="#d8d2c6"/>
+              <path d="M210 100 Q230 86 250 100 L246 90 Q230 80 214 90 Z" fill="#fbf7ec"/>
+              <circle cx="224" cy="108" r="2.4" fill="#33291c" stroke="none"/><circle cx="236" cy="108" r="2.4" fill="#33291c" stroke="none"/>
+              <ellipse cx="230" cy="120" rx="6" ry="4" fill="#7c4a3a" stroke="none"/>
+              <path d="M252 92 q6 8 0 16 q-6 -8 0 -16 Z" fill="#7fb6d8" stroke="#4e7f9c" stroke-width="1.6"/>
+            </g>
+            <g stroke="#33291c" stroke-width="2.4"><circle cx="118" cy="160" r="15" fill="#fffdf6"/>
+              <circle cx="113" cy="156" r="1.7" fill="#33291c" stroke="none"/><circle cx="123" cy="156" r="1.7" fill="#33291c" stroke="none"/>
+              <path d="M112 166 Q118 162 124 166" stroke="#c8452f" stroke-width="2" fill="none"/></g>
+            <g stroke="#33291c" stroke-width="2.6">
+              <rect x="100" y="180" width="40" height="16" rx="3" fill="#f7e7bd"/>
+              <path d="M120 180 L120 170" stroke-width="1.8"/>
+              <path d="M128 188 L112 188 M118 182 L110 188 L118 194" fill="none" stroke="#8c5812" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M136 188 L128 188 M132 184 L132 192" stroke="#8c5812" stroke-width="2.4" opacity="0"/>
+            </g>
+            <g stroke="#b83a2c" stroke-width="2.6" stroke-linecap="round" fill="none">
+              <path d="M268 40 q10 -10 20 0"/><path d="M272 48 q8 -6 14 0"/>
+            </g>
+          </svg>
+          <div class="crt-cap">
+            <p><b>박 심판</b> “나간 자리에서 재야죠. 벌타 2타, 여기서 또 어기면 2타 더!”</p>
+            <p><b>김 반장</b> “그럼… 네 타?”</p>
+            <p class="narr">OB 2벌타 = 다음 샷은 4타째</p>
+          </div>
+        </div>
+        <div class="crt-cut" id="crtCut4">
+          <span class="crt-cut-no">4</span><span class="crt-sfx">짠—</span>
+          <svg viewBox="0 0 320 210" role="img" aria-label="김 반장이 양팔을 벌려 반원을 그리고, 파크공이 응원하고, 박 심판이 엄지척하는 장면">
+            <defs>
+              <linearGradient id="crtGrass4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a3bf72"/><stop offset="1" stop-color="#74924a"/></linearGradient>
+              <pattern id="crtPlaid4" width="9" height="9" patternUnits="userSpaceOnUse">
+                <rect width="9" height="9" fill="#f6ecd4"/><rect width="9" height="3.2" y="0" fill="#c08a44" opacity=".5"/><rect width="3.2" height="9" x="0" fill="#c08a44" opacity=".5"/>
+              </pattern>
+            </defs>
+            <rect width="320" height="210" fill="#f0f5e6"/>
+            <path d="M0 96 Q100 82 200 94 T320 92 L320 210 L0 210 Z" fill="url(#crtGrass4)"/>
+            <path d="M74 176 Q120 132 170 176" fill="none" stroke="#f7e7bd" stroke-width="3" stroke-dasharray="5 6"/>
+            <path d="M170 176 Q220 132 266 176" fill="none" stroke="#f7e7bd" stroke-width="3" stroke-dasharray="5 6"/>
+            <g fill="#4c6731" opacity=".9"><ellipse cx="296" cy="70" rx="24" ry="32"/><ellipse cx="24" cy="76" rx="20" ry="26"/></g>
+            <g stroke="#33291c" stroke-width="3" stroke-linejoin="round">
+              <path d="M140 198 L138 166 L154 166 L156 198 Z" fill="#4a5b78"/>
+              <path d="M160 198 L162 166 L178 166 L176 198 Z" fill="#3f4e68"/>
+              <rect x="136" y="126" width="44" height="42" rx="9" fill="#26364f"/>
+              <path d="M137 132 L104 116" stroke="#26364f" stroke-width="9" stroke-linecap="round"/>
+              <path d="M179 132 L212 116" stroke="#26364f" stroke-width="9" stroke-linecap="round"/>
+              <circle cx="102" cy="114" r="6" fill="#f2cba4"/>
+              <circle cx="214" cy="114" r="6" fill="#f2cba4"/>
+              <circle cx="158" cy="108" r="17" fill="#f2cba4"/>
+              <path d="M142 102 Q158 84 174 102 Q166 92 158 92 Q150 92 142 102 Z" fill="#d8d2c6"/>
+              <path d="M138 98 Q158 82 178 98 L174 88 Q158 78 142 88 Z" fill="#fbf7ec"/>
+              <circle cx="152" cy="104" r="2" fill="#33291c" stroke="none"/><circle cx="164" cy="104" r="2" fill="#33291c" stroke="none"/>
+              <path d="M150 116 Q158 124 166 116" stroke="#7c4a3a" stroke-width="2.4" fill="none"/>
+            </g>
+            <g stroke="#33291c" stroke-width="2.4"><circle cx="240" cy="168" r="15" fill="#fffdf6"/>
+              <circle cx="235" cy="164" r="1.8" fill="#33291c" stroke="none"/><circle cx="245" cy="164" r="1.8" fill="#33291c" stroke="none"/>
+              <path d="M234 174 Q240 178 246 173" stroke="#c8452f" stroke-width="2" fill="none"/></g>
+            <g stroke="#d8b45a" stroke-width="2" fill="none"><path d="M222 132 l3 7 7 1 -5 5 1 7 -6 -4 -6 4 1 -7 -5 -5 7 -1 Z" fill="#f7e7bd"/><path d="M262 142 l2 5 5 1 -4 4 1 5 -4 -3 -4 3 1 -5 -4 -4 5 -1 Z" fill="#f7e7bd"/></g>
+            <g stroke="#33291c" stroke-width="3" stroke-linejoin="round">
+              <path d="M28 198 L26 172 L40 172 L42 198 Z" fill="#3b3f45"/><path d="M46 198 L48 172 L62 172 L60 198 Z" fill="#33373c"/>
+              <path d="M24 173 L22 148 Q22 138 32 138 L56 138 Q66 138 66 148 L64 173 Z" fill="url(#crtPlaid4)"/>
+              <path d="M34 138 L44 151 L54 138" fill="#fffdf6" stroke-width="2"/>
+              <circle cx="44" cy="122" r="12" fill="#f2cba4"/>
+              <path d="M34 118 Q44 108 54 118 Q48 112 44 112 Q40 112 34 118 Z" fill="#c9c2b4"/>
+              <path d="M31 114 Q44 104 57 114 L53 106 Q44 100 35 106 Z" fill="#f7f4ea"/>
+              <circle cx="40" cy="119" r="1.5" fill="#33291c" stroke="none"/><circle cx="49" cy="119" r="1.5" fill="#33291c" stroke="none"/>
+              <path d="M40 128 Q44 131 49 128" stroke="#a9764f" stroke-width="1.8" fill="none"/>
+              <path d="M64 150 L76 144" stroke="#f2cba4" stroke-width="7" stroke-linecap="round"/>
+              <g fill="#f2cba4" stroke-width="2"><ellipse cx="81" cy="140" rx="7" ry="8"/><circle cx="82" cy="130" r="4"/></g>
+            </g>
+          </svg>
+          <div class="crt-cap">
+            <p><b>파크공</b> “마지막 나간 지점, 양팔 벌려, 두 클럽, 홀컵 반대!”</p>
+            <p><b>김 반장</b> “마·양·이·홀! 이제 안 틀려!”</p>
+            <p class="narr">마(지막) · 양(팔) · 이(2클럽) · 홀(컵 반대)</p>
+          </div>
+        </div>
+      </div>
+      <div class="crt-comic-ctl">
+        <button type="button" class="crt-btn primary" id="crtComicAuto" onclick="crtComicAuto()">▶ 자동으로 4컷 보기</button>
+        <button type="button" class="crt-btn" onclick="crtComicStep()">◀ 한 컷씩 ▶</button>
+      </div>
+      <p class="crt-comic-note" id="crtComicNote">2.5초마다 한 컷 — 다시 보려면 [자동으로 4컷 보기]를 누르세요.</p>
+      <div class="crt-card-hd" style="margin:11px 0 7px;"><b>이 만화의 함정 3문항</b><span class="crt-hdsub">답을 눌러 확인</span></div>
+      <div class="crt-cmini">
+        <div class="crt-cq"><b>① OB의 처치 기준점은?</b><button type="button" onclick="crtCq(this)">정답 보기</button><p>마지막으로 경계를 벗어난 지점 — 공이 멈춘 곳이 아닙니다.</p></div>
+        <div class="crt-cq"><b>② 공이 멈춘 자리에서 재면 몇 타?</b><button type="button" onclick="crtCq(this)">정답 보기</button><p>처치 위반 2벌타가 더 붙습니다(OB 2벌타와 별도).</p></div>
+        <div class="crt-cq"><b>③ 티샷이 OB면 다음 샷은 몇 타째?</b><button type="button" onclick="crtCq(this)">정답 보기</button><p>4타째 — 1타 + 2벌타 + 다음 1타.</p></div>
+      </div>
+    </section>
+
+    <!-- ⑨ 10초 리듬 암기송 -->
+    <div class="crt-lab"><b>9</b>🎵 10초 리듬 암기송<span class="crt-lab-note">와이? 와이? 왜 두 타야!</span></div>
+    <section class="crt-card">
+      <div class="crt-card-hd"><b>OB 2벌타 송</b><span class="crt-hdsub">7080 고고 · 128 BPM</span><span class="crt-badge y26">10초 훅</span></div>
+      <div class="crt-song">
+        <div class="crt-song-hd"><b>「와이? 와이? 왜 두 타야!」</b><em>OB 2벌타 송</em></div>
+        <p class="crt-song-sub">비트에 맞춰 가사가 따라옵니다 · 소리는 이 폰에서 바로 합성합니다(파일 없음).</p>
+        <div class="crt-lyr" id="crtLyr">
+          <div data-start="0" data-end="2.4">와이? 와이? 왜 두 타야!<small> · 2벌타</small></div>
+          <div data-start="2.4" data-end="4.8">OB도, 잃어버려도, 못 치겠어도</div>
+          <div data-start="4.8" data-end="7.2">와이? 와이? 다 두 타야!</div>
+          <div data-start="7.2" data-end="10">마·양·이·홀! 마·양·이·홀!</div>
+        </div>
+        <div class="crt-song-bar"><i id="crtSongBar"></i></div>
+        <div class="crt-beats" id="crtBeats"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="crt-song-ctl">
+          <button type="button" class="crt-btn" id="crtSongPlay" onclick="crtSongToggle()">▶ 10초 재생</button>
+          <button type="button" class="crt-btn ghost" onclick="crtSongSpeak()">🎤 가사 낭독</button>
+        </div>
+        <div class="crt-song-tempo"><span>속도</span><b id="crtTempoVal">128 BPM</b><button type="button" onclick="crtSongTempo(-1)">−</button><button type="button" onclick="crtSongTempo(1)">＋</button><button type="button" onclick="crtSongTempo(0)">기본</button></div>
+        <p class="crt-song-note"><b>2벌타 = 규칙 위반</b> / 1타 = 스트로크 인정 — 노래가 ‘두 타’를 외쳐도 어드레스 접촉처럼 <b>1타만 늘어나는 경우</b>와 헷갈리지 마세요.</p>
+      </div>
+    </section>
+
+    <!-- ⑩ 실기 평가 셀프 채점표 -->
+    <div class="crt-lab"><b>10</b>실기 평가 셀프 채점표<span class="crt-lab-note">18홀 60타 · 항목 40 + 라운드 60</span></div>
+    <section class="crt-card">
+      <div class="crt-card-hd"><b>60타 계산기</b><span class="crt-badge y25">2022~2025 자료</span></div>
+      <p class="crt-card-sub">18홀 기준타수는 <b>66타</b>(파3 8홀 24 + 파4 8홀 32 + 파5 2홀 10). 60타는 <b>6언더파</b>입니다. 최근 5회 18홀 타수를 넣으면 목표까지 남은 타수를 계산합니다.</p>
+      <div class="crt-calc-lab">최근 5회 18홀 타수</div>
+      <div class="crt-calc">
+        <input type="number" inputmode="numeric" id="crtCalc1" placeholder="1회" min="40" max="120" aria-label="최근 1회 18홀 타수" oninput="crtCalcRun()">
+        <input type="number" inputmode="numeric" id="crtCalc2" placeholder="2회" min="40" max="120" aria-label="최근 2회 18홀 타수" oninput="crtCalcRun()">
+        <input type="number" inputmode="numeric" id="crtCalc3" placeholder="3회" min="40" max="120" aria-label="최근 3회 18홀 타수" oninput="crtCalcRun()">
+        <input type="number" inputmode="numeric" id="crtCalc4" placeholder="4회" min="40" max="120" aria-label="최근 4회 18홀 타수" oninput="crtCalcRun()">
+        <input type="number" inputmode="numeric" id="crtCalc5" placeholder="5회" min="40" max="120" aria-label="최근 5회 18홀 타수" oninput="crtCalcRun()">
+        <div class="crt-calc-out" id="crtCalcOut">타수를 넣으면 평균과 목표 차이를 계산합니다. (이 폰에만 저장)</div>
+        <button type="button" class="crt-btn wide" onclick="crtCalcClear()">지우기</button>
+      </div>
+      <div class="crt-card-sub" style="margin:11px 0 5px;"><b>라운드 점수(60점)</b> — 1타마다 5점 감점, 63타 이상 0점</div>
+      <div class="crt-band">
+        <div class="crt-band-row"><b>56타 이내</b><span>만점 구간</span><em>60점</em></div>
+        <div class="crt-band-row"><b>57~59타</b><span>1타마다 −5점</span><em>55~45점</em></div>
+        <div class="crt-band-row hot"><b>60타</b><span>합격선 · 항목에서 30점 이상 필요</span><em>40점</em></div>
+        <div class="crt-band-row"><b>61~62타</b><span>항목 만점(40)이어도 70점 미만</span><em>35~30점</em></div>
+        <div class="crt-band-row bad"><b>63타 이상</b><span>라운드 0점</span><em>0점</em></div>
+      </div>
+      <div class="crt-card-sub" style="margin:11px 0 4px;"><b>60타 시나리오</b> — 66타에서 6타를 줄이는 두 가지 길</div>
+      <div class="crt-mini">
+        <div class="crt-mini-cell"><b>버디형</b>파3 버디 3(−3) + 파4 버디 2(−2) + 파5 버디 1(−1) = <b>60타</b></div>
+        <div class="crt-mini-cell"><b>만회형</b>파3 버디 2(−2) + 파4 버디 2(−2) + 파5 2홀 보기 만회(−2) = <b>60타</b></div>
+      </div>
+      <div class="crt-mini" style="margin-top:8px;">
+        <div class="crt-mini-cell"><b>티샷 (10점)</b>남 60m·여 40m 페어웨이 안착 · 5회×2점</div>
+        <div class="crt-mini-cell"><b>어프로치 (10점)</b>25m → 3m 원 · 5회×2점</div>
+        <div class="crt-mini-cell"><b>벙커 (10점)</b>5m → 2m 원 · 5회×2점</div>
+        <div class="crt-mini-cell"><b>퍼팅 (10점)</b>2m 컵인 · 5회×2점</div>
+      </div>
+      <div class="crt-tip"><b>✅</b><div>2026년 공고 요약은 ‘18홀 <b>60타 이하</b>’만 표시합니다. 항목평가를 병행하는지, 배점이 어떻게 바뀌었는지는 <b>그해 공고</b>로 확인하세요.</div></div>
+      <div class="crt-card-hd" style="margin:13px 0 7px;"><b>자세·매너 체크리스트</b><button type="button" class="crt-mini-btn no" onclick="crtChkReset()">전체 해제</button></div>
+      <div class="crt-chk" id="crtChk">
+        <div class="crt-chk-lab">① 자세 — 기본 5</div>
+        <button type="button" onclick="crtChkToggle(this)"><i>✓</i>그립: 왼손 엄지 샤프트 위, 압력 일정</button>
+        <button type="button" onclick="crtChkToggle(this)"><i>✓</i>스탠스: 어깨너비, 공은 왼발 뒤꿈치 라인</button>
+        <button type="button" onclick="crtChkToggle(this)"><i>✓</i>어드레스: 엉덩이 경첩, 등 각도 유지</button>
+        <button type="button" onclick="crtChkToggle(this)"><i>✓</i>정렬: 어깨·무릎·발끝이 목표로</button>
+        <button type="button" onclick="crtChkToggle(this)"><i>✓</i>클럽헤드는 어드레스 때만 지면 접촉</button>
+        <div class="crt-chk-lab">② 경기 중 규칙·매너 7</div>
+        <button type="button" onclick="crtChkToggle(this)"><i>✓</i>티 위에 공, 발이 티잉그라운드 밖으로 나가지 않기</button>
+        <button type="button" onclick="crtChkToggle(this)"><i>✓</i>연습스윙은 필요할 때 1회</button>
+        <button type="button" onclick="crtChkToggle(this)"><i>✓</i>샷 전 ‘이름과 타수’ 말하기, 홀아웃 후 확인·서명</button>
+        <button type="button" onclick="crtChkToggle(this)"><i>✓</i>OB 경계 근처는 동반자 확인 먼저</button>
+        <button type="button" onclick="crtChkToggle(this)"><i>✓</i>홀컵 2클럽 이내는 마크·컵인, 깃대 유지</button>
+        <button type="button" onclick="crtChkToggle(this)"><i>✓</i>스코어카드에 벌타 누락 없이 적기</button>
+        <button type="button" onclick="crtChkToggle(this)"><i>✓</i>3퍼트 금지 — 긴 퍼트는 1m 안에</button>
+        <div class="crt-chk-lab">③ 시험 당일 4</div>
+        <button type="button" onclick="crtChkToggle(this)"><i>✓</i>수험표·신분증(모바일 신분증은 실시간 표시)</button>
+        <button type="button" onclick="crtChkToggle(this)"><i>✓</i>공인 규격 클럽·공·<b>예비공 2개</b>·볼마커</button>
+        <button type="button" onclick="crtChkToggle(this)"><i>✓</i>금지물품(거리측정기·야디지북·마스크·선글라스·공집게) 두고 가기</button>
+        <button type="button" onclick="crtChkToggle(this)"><i>✓</i>당일 코스 연습 금지(스트로크하면 실격)</button>
+      </div>
+      <div class="crt-chk-prog"><span id="crtChkPct">0 / 16</span><div><i id="crtChkBar"></i></div></div>
+    </section>
+
+    <!-- ⑪ 필기 요약·실전 인텔 -->
+    <div class="crt-lab"><b>11</b>필기 요약 &amp; 실전 인텔<span class="crt-lab-note">후기에서 반복된 탈락 10</span></div>
+    <section class="crt-card">
+      <div class="crt-card-hd"><b>과목별 키워드</b><span class="crt-badge y26">필기</span></div>
+      <div class="crt-acc">
+        <details><summary><b>1</b>파크골프 일반<em>6키워드</em></summary><div class="crt-acc-body">
+          <p><b>2000년대 초 일본에서 시작</b>된 뉴스포츠 · 고령자도 쉽게 즐기는 생활체육 · 클럽 1개·공 1개로 18홀 · 걷기·균형·유연성·심폐 향상 · 세대 통합·사회적 교류 · 9홀 33타·18홀 66타.</p>
+          <p>예상: 파크골프의 유래와 운동 효과를 3가지 이상 설명하시오.</p></div></details>
+        <details><summary><b>2</b>용구·공인기준<em>6키워드</em></summary><div class="crt-acc-body">
+          <p>클럽 <b>86cm 이하</b>·<b>600g 이하</b>·헤드 목재·샤프트 카본/유리섬유 · 공 지름 <b>6cm</b>·무게 <b>80~95g</b>·플라스틱 · 티 높이 2.3cm 이하·고무 · 볼마커·예비공 · 협회 공인인증품목 확인.</p>
+          <p>예상: 파크골프 클럽과 공의 규격을 쓰시오.</p></div></details>
+        <details><summary><b>3</b>코스·시설<em>6키워드</em></summary><div class="crt-acc-body">
+          <p>9홀 = <b>PAR3 4개(40~60m) + PAR4 4개(60~100m) + PAR5 1개(100~150m)</b> · 9홀 33타, 1코스 500~790m · 티잉그라운드·페어웨이·러프·벙커·그린·OB · 홀컵 내경 200mm, 그린 지름 5m 이상, 깃대 2m 이상 · OB 말뚝 흰색 40cm · 코스 색 A적·B청·C황·D백.</p>
+          <p>예상: PAR3·PAR4·PAR5 홀의 길이와 9홀 기준타수를 쓰시오.</p></div></details>
+        <details><summary><b>4</b>경기규칙·벌타<em>7키워드</em></summary><div class="crt-acc-body">
+          <p><b>모든 벌타 2타</b> · OB·분실·언플레이어블·워터해저드 · 2클럽 이내·홀컵에 가깝지 않게 · 티샷은 티 위에서 · 그린에서 깃대는 뽑지 않음 · 적게 기록하면 실격·많게 기록하면 그대로 · 경기 당일 코스 연습은 실격.</p>
+          <p>예상: OB·분실구·언플레이어블의 처리 차이를 설명하시오.</p></div></details>
+        <details><summary><b>5</b>안전·에티켓<em>7키워드</em></summary><div class="crt-acc-body">
+          <p>스윙 전 안전거리 확인 · 동반자 전원 샷 완료 전 앞으로 나가지 않음 · 공이 사람 쪽으로 갈 때 큰 소리로 경고 · 다른 홀 진입 시 양해 · 정숙·퍼팅라인·그림자 금지 · 잔디 보호·금연·음식물 금지 · 폭염·일사병 대비, 스트레칭.</p>
+          <p>예상: 지도자로서 안전사고를 예방하는 방법을 설명하시오.</p></div></details>
+        <details><summary><b>6</b>국가 필기 5과목<em>7과목 풀</em></summary><div class="crt-acc-body">
+          <p>스포츠교육학: 교수법·수업설계·평가 · 스포츠사회학: 사회화·계층·여가 · 스포츠심리학: 동기·각성·자신감·집중 · 스포츠윤리: 인권·공정성·스포츠윤리센터 · 운동생리학: 에너지 시스템·심폐·근수축 · 운동역학: 힘·회전·지레 · 한국체육사: 근대 체육·국가 체육 정책.</p>
+          <p>예상: 7과목 중 5과목을 골라 과목당 40점·총 60점 이상.</p></div></details>
+      </div>
+      <div class="crt-card-hd" style="margin:13px 0 7px;"><b>후기에서 반복된 탈락 패턴 10</b><span class="crt-hdsub">실전 인텔</span></div>
+      <div class="crt-pat">
+        <div class="crt-pat-row"><b>1</b><div><strong>실기에서 가장 많이 떨어진다</strong><span>체감 난도는 ‘실기 &gt; 필기 &gt; 구술’. 2024 충북 2급은 307명 중 64% 합격.</span></div></div>
+        <div class="crt-pat-row"><b>2</b><div><strong>구술 70점 컷에서 2~3점 차 탈락</strong><span>67.3·67.5·69.3점 사례가 반복됩니다.</span></div></div>
+        <div class="crt-pat-row"><b>3</b><div><strong>첫 홀·첫 샷에서 무너진다</strong><span>합격자도 시험날 OB 2회. 첫 홀 트리플로 컷 탈락한 사례.</span></div></div>
+        <div class="crt-pat-row"><b>4</b><div><strong>낯선 그린에 어프로치가 짧아진다</strong><span>그린까지 잔디라 비거리가 약 20% 덜 나옵니다.</span></div></div>
+        <div class="crt-pat-row"><b>5</b><div><strong>대기·지연으로 리듬이 끊긴다</strong><span>3~4명 조 라운드, 앞 조가 밀리면 10~20분 대기.</span></div></div>
+        <div class="crt-pat-row"><b>6</b><div><strong>OB 1회가 합격선을 지운다</strong><span>2벌타 = 파3 버디 2개. OB 1회 + 3퍼트 2회면 여유가 사라집니다.</span></div></div>
+        <div class="crt-pat-row"><b>7</b><div><strong>스코어카드에서 실격</strong><span>벌타를 빼먹고 적는 실수가 가장 흔합니다.</span></div></div>
+        <div class="crt-pat-row"><b>8</b><div><strong>신분증·수험표 미지참</strong><span>2026 광주 1급에서 실제 응시 불가 사례가 보도됐습니다.</span></div></div>
+        <div class="crt-pat-row"><b>9</b><div><strong>심판은 심판역할평가·외발서기에서 갈린다</strong><span>부산 2025 3급 심판 최종 합격률 18.5%(27명→5명).</span></div></div>
+        <div class="crt-pat-row"><b>10</b><div><strong>3퍼트가 실기 타수를 만든다</strong><span>5홀만 3퍼트여도 5타 추가 — 60타 기준이 무너집니다.</span></div></div>
+      </div>
+      <div class="crt-card-hd" style="margin:13px 0 7px;"><b>민간자격 합격률</b><span class="crt-badge y25">2024~2025 · pqi 등록 통계</span></div>
+      <div class="crt-rate">
+        <div class="crt-rate-row"><b>2025 2급</b><div><i style="width:83%"></i></div><em>83.4%</em></div>
+        <div class="crt-rate-row"><b>2025 1급</b><div><i style="width:58.5%"></i></div><em>58.5%</em></div>
+        <div class="crt-rate-row"><b>2024 2급</b><div><i style="width:86.9%"></i></div><em>86.9%</em></div>
+        <div class="crt-rate-row"><b>2024 1급</b><div><i style="width:57.4%"></i></div><em>57.4%</em></div>
+        <div class="crt-rate-row"><b>2023 강사</b><div><i style="width:35.1%"></i></div><em>35.1%</em></div>
+      </div>
+      <p class="crt-foot"><b>출처</b> 국민체육진흥공단 체육지도자(sqms.kspo.or.kr) · 대한체육회 2026 실기·구술 공고 · (사)대한파크골프협회 안내(kpga7330.com) · 민간자격정보서비스(pqi.or.kr) · 파크골프투데이·수험 후기 등 2차 자료. 민간자격 수치는 <b>발급기관별로 다릅니다</b>. 응시 전 <b>대한체육회 정가맹 (사)대한파크골프협회(kpga7330.com) 공식 자격인지</b>와 등록번호를 확인하고, 일반 프로골프 단체(KPGA)·<b>KPPGA</b> 등 인가되지 않은 유사단체 자격증과 혼동하지 마세요. 수치·일정은 <b>2026-12-13 확인</b> 기준이며, 접수 전 그해 공고의 최신 수정본을 확인하세요. 모의문제·모범답변은 공개 규정을 근거로 새로 쓴 <b>학습자료</b>입니다.<br>이 탭의 기록·체크·타수는 <b>이 폰(브라우저)에만</b> 저장됩니다.</p>
+    </section>
+  </div>
+
+
 <!-- 카톡 복사 미리보기 모달 -->
 <div class="modal-backdrop" id="kakaoModal">
   <div class="modal-box">
@@ -11326,6 +13121,19 @@ function switchTab(name) {
   if (name === "notices") { try { updateNoticeStudioStats(); } catch (e) {} }
   document.body.classList.toggle("pg-tour-on", name === "tour");
   if (name === "tour") { try { pgTourOpen(); } catch (e) {} }
+  /* v2.14 : 12 자격증이면 앱 머리·활성 탭까지 딥 앰버/샴페인으로 — 아너스 골드 패스포트 */
+  document.body.classList.toggle("pg-cert-on", name === "cert");
+  if (name === "cert") {
+    try { crtOnOpen(); } catch (e) {}
+    /* 좁은 폰에서 탭 줄이 가로로 넘칠 때 12번 탭이 보이게 */
+    try {
+      const tb = document.querySelector('.tab-btn[data-tab="cert"]');
+      if (tb && tb.parentElement && tb.parentElement.scrollWidth > tb.parentElement.clientWidth) {
+        tb.parentElement.scrollLeft = Math.max(0, tb.offsetLeft - 70);
+      }
+    } catch (e) {}
+  }
+  else { try { if (typeof crtStopAll === "function") crtStopAll(); } catch (e) {} }
   /* v2.10 : 2 규칙이면 앱 머리·활성 탭까지 크림슨 버건디/다크 플럼으로 — 레프리 심판실 */
   /* v2.11 : 6 기록이면 앱 머리·활성 탭까지 피콕 틸/슬레이트 브론즈로 — 시즌 아카이브 볼트 */
   document.body.classList.toggle("pg-history-on", name === "history");
@@ -57334,6 +59142,818 @@ function hstExportCsv() {
 /* ---------- 예전 renderHistory 를 이 타임라인으로 바꿔 끼운다 ---------- */
 renderHistory = function () { try { hstRender(); } catch (e) {} };
 try { hstRender(); } catch (e) {}
+</script>
+<script id="pgCertV214Js">
+/* =====================================================================
+   v2.14 : 🎓 12 자격증 탭 — 아너스 골드 패스포트 & 실전 모의고사
+   ① 두문자 12 카드(펼치기·낭독) ② 함정 퀴즈 10(원탭 채점·한 줄 구분)
+   ③ AI 성우 3분 구술 면접(시각 기준 타이머·자가점검·최근 5회) ④ 4컷 만화(자동 넘김·미니퀴즈)
+   ⑤ 10초 리듬송(Web Audio 합성·가사 하이라이트) ⑥ 60타 계산기·체크리스트
+   저장은 이 폰(브라우저)에만 — localStorage parkgolf_cert_v214
+   ===================================================================== */
+(function () {
+  "use strict";
+
+  var KEY = "parkgolf_cert_v214";
+  var CERT = { quiz: {}, oral: [], comicSeen: 0, calc: ["", "", "", "", ""], chk: [], tempo: 128 };
+
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return;
+      var o = JSON.parse(raw);
+      if (!o || typeof o !== "object") return;
+      if (o.quiz && typeof o.quiz === "object") CERT.quiz = o.quiz;
+      if (Array.isArray(o.oral)) CERT.oral = o.oral.slice(0, 12);
+      if (typeof o.comicSeen === "number") CERT.comicSeen = o.comicSeen;
+      if (Array.isArray(o.calc)) CERT.calc = o.calc.slice(0, 5);
+      if (Array.isArray(o.chk)) CERT.chk = o.chk;
+      if (typeof o.tempo === "number") CERT.tempo = Math.max(100, Math.min(160, o.tempo));
+    } catch (e) {}
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(CERT)); } catch (e) {}
+  }
+  function toast(msg) {
+    try { if (typeof showToast === "function") { showToast(msg); return; } } catch (e) {}
+    try { console.log("[cert] " + msg); } catch (e) {}
+  }
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]; }); }
+
+  /* ---------------------------------------------------------------- 음성
+     AI 성우가 이미 준비돼 있으면 PG_TTS의 면접관 톤으로, 아니면 폰 성우로 즉시.
+     준비(약 277MB)는 사용자가 [🤖 AI 성우 준비]를 눌렀을 때만 시작한다. */
+  function aiReady() {
+    try { return !!(window.PG_TTS && PG_TTS.ready && PG_TTS.ready() && PG_TTS.engine() === "ai"); } catch (e) { return false; }
+  }
+  function deviceSpeak(text, key, mul) {
+    try {
+      if (!window.speechSynthesis) return;
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(String(text || ""));
+      var p = { v1: [0.92, 0.98], v2: [1.22, 1.0], v3: [0.74, 0.9], v4: [1.06, 1.06] }[key] || [1, 1];
+      u.lang = "ko-KR";
+      u.pitch = p[0];
+      u.rate = Math.max(0.6, Math.min(2, p[1] * (typeof mul === "number" ? mul : 1)));
+      var vs = window.speechSynthesis.getVoices() || [];
+      for (var i = 0; i < vs.length; i++) { if (/ko/i.test(vs[i].lang || "")) { u.voice = vs[i]; break; } }
+      window.speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+  function crtSay(text, key, mul) {
+    key = key || "v4"; mul = (typeof mul === "number") ? mul : 0.95;
+    if (aiReady()) {
+      var ok = false;
+      try {
+        ok = window.PG_TTS.trySpeak(text, {
+          voiceKey: key, speedMul: mul,
+          onfallback: function () { deviceSpeak(text, key, mul); }
+        });
+      } catch (e) { ok = false; }
+      if (ok) return;
+    }
+    deviceSpeak(text, key, mul);
+  }
+  function stopSpeech() {
+    try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+    try { if (window.PG_TTS && PG_TTS.stop) PG_TTS.stop(); } catch (e) {}
+  }
+  window.crtAiPrep = function () {
+    var btn = $("crtAiBtn"), st = $("crtAiSt");
+    if (!window.PG_TTS) { toast("AI 성우 엔진을 열지 못했습니다 — 폰 성우로 읽습니다."); return; }
+    if (aiReady()) { if (st) { st.textContent = "🤖 AI 성우 준비됨 — 면접관 톤으로 읽습니다"; st.className = "ai"; } if (btn) btn.textContent = "🤖 준비됨"; return; }
+    if (btn) btn.disabled = true;
+    if (st) st.textContent = "🤖 AI 성우 준비 중 — 처음 1회 약 277MB를 받아 둡니다…";
+    try {
+      PG_TTS.prepare().then(function (ok) {
+        if (btn) btn.disabled = false;
+        if (ok && aiReady()) {
+          if (st) { st.textContent = "🤖 AI 성우 준비됨 — 면접관 톤으로 읽습니다"; st.className = "ai"; }
+          if (btn) btn.textContent = "🤖 준비됨";
+          toast("🤖 AI 성우 준비 완료 — 이제 면접관 톤으로 읽습니다.");
+        } else {
+          if (st) { st.textContent = "AI 성우를 준비하지 못했습니다 — 폰 성우로 읽습니다"; st.className = ""; }
+          toast("AI 성우를 준비하지 못했습니다 — 폰 성우로 읽습니다.");
+        }
+      });
+    } catch (e) {
+      if (btn) btn.disabled = false;
+      if (st) st.textContent = "AI 성우를 준비하지 못했습니다 — 폰 성우로 읽습니다";
+    }
+  };
+
+  /* ---------------------------------------------------------------- ① 두 갈래 */
+  window.crtSeg = function (which) {
+    var nat = which === "nat";
+    var pn = $("crtPaneNat"), pk = $("crtPaneAssoc"), bn = $("crtSegNat"), bk = $("crtSegAssoc");
+    if (pn) pn.hidden = !nat;
+    if (pk) pk.hidden = nat;
+    if (bn) { bn.classList.toggle("on", nat); bn.setAttribute("aria-selected", nat ? "true" : "false"); }
+    if (bk) { bk.classList.toggle("on", !nat); bk.setAttribute("aria-selected", nat ? "false" : "true"); }
+  };
+
+  /* ---------------------------------------------------------------- ①-2 운동역학/운동생리학 */
+  window.crtSeg2 = function (which) {
+    var mech = which === "mech";
+    var pm = $("crtPaneMech"), pp = $("crtPanePhys"), bm = $("crtSegMech"), bp = $("crtSegPhys");
+    if (pm) pm.hidden = !mech;
+    if (pp) pp.hidden = mech;
+    if (bm) { bm.classList.toggle("on", mech); bm.setAttribute("aria-selected", mech ? "true" : "false"); }
+    if (bp) { bp.classList.toggle("on", !mech); bp.setAttribute("aria-selected", mech ? "false" : "true"); }
+  };
+
+  /* ---------------------------------------------------------------- ② 두문자 */
+  window.crtMnToggle = function (btn) {
+    var art = btn && btn.closest ? btn.closest(".crt-mn") : null;
+    if (!art) return;
+    var open = art.classList.contains("open");
+    var grid = $("crtMnGrid");
+    if (grid) { grid.querySelectorAll(".crt-mn.open").forEach(function (a) { a.classList.remove("open"); var h = a.querySelector(".crt-mn-hd"); if (h) h.setAttribute("aria-expanded", "false"); }); }
+    if (!open) {
+      art.classList.add("open");
+      btn.setAttribute("aria-expanded", "true");
+    }
+  };
+  window.crtMnClose = function (btn) {
+    var art = btn && btn.closest ? btn.closest(".crt-mn") : null;
+    if (!art) return;
+    art.classList.remove("open");
+    var h = art.querySelector(".crt-mn-hd");
+    if (h) h.setAttribute("aria-expanded", "false");
+  };
+  window.crtMnSpeak = function (id) {
+    var art = $("crtMn" + id);
+    if (!art) return;
+    var phrase = (art.querySelector(".crt-mn-txt b") || {}).textContent || "";
+    var lis = [].slice.call(art.querySelectorAll(".crt-mn-body li")).map(function (li) {
+      return li.textContent.replace(/\s+/g, " ").trim();
+    });
+    var text = phrase + ". " + lis.join(". ");
+    if (id === "M2") text = "적! 컵! 예! 연! 클! 합! 요! " + lis.join(". ");
+    crtSay(text, "v4", 0.9);
+    toast("🔊 " + phrase);
+  };
+  window.crtMnFlash = function (id) {
+    var art = $("crtMn" + id);
+    if (!art) return;
+    var h = art.querySelector(".crt-mn-hd");
+    if (h) window.crtMnToggle(h);
+    try { art.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) { try { art.scrollIntoView(); } catch (e2) {} }
+    art.classList.remove("flash");
+    void art.offsetWidth;
+    art.classList.add("flash");
+    setTimeout(function () { art.classList.remove("flash"); }, 2000);
+  };
+
+  /* ---------------------------------------------------------------- ③ 함정 퀴즈 */
+  function qzItems() { return [].slice.call(document.querySelectorAll("#crtQzList .crt-qz-item")); }
+
+  function qzPaint() {
+    var items = qzItems();
+    var done = 0, ok = 0;
+    items.forEach(function (it) {
+      if (it.classList.contains("done")) {
+        done++;
+        if (it.classList.contains("ok")) ok++;
+      }
+      var no = it.getAttribute("data-no");
+      var picked = CERT.quiz[no];
+      if (typeof picked === "number" && !it.classList.contains("done")) qzApply(it, picked, true);
+    });
+    var score = $("crtQzScore"), note = $("crtQzNote"), bar = $("crtQzBar"), sum = $("crtQzSum");
+    if (score) score.textContent = "정답 " + ok + " / 10";
+    if (note) note.textContent = done >= 10 ? (ok === 10 ? "전부 통과! 실전에서도 같은 기준으로" : "틀린 문항은 한 줄 구분을 다시 읽어 보세요") : (done + "/10 문항 · " + (10 - done) + "문항 남음");
+    if (bar) bar.style.width = (done * 10) + "%";
+    if (sum) {
+      if (done >= 10) {
+        sum.classList.add("show");
+        var msg = ok >= 9 ? "🏅 <b>" + ok + "/10</b> — 함정을 거의 다 피했습니다. 이제 3분 구술로 넘어가세요."
+          : ok >= 7 ? "👍 <b>" + ok + "/10</b> — 합격권입니다. 틀린 두어 문항의 ‘기준점’만 다시 확인하세요."
+            : "📚 <b>" + ok + "/10</b> — 2벌타와 기준점이 아직 섞여 있습니다. 위 두문자 카드부터 다시.";
+        sum.innerHTML = msg;
+      } else sum.classList.remove("show");
+    }
+  }
+  function qzApply(item, idx, silent) {
+    var ans = parseInt(item.getAttribute("data-ans"), 10) || 0;
+    var opts = [].slice.call(item.querySelectorAll(".crt-opt"));
+    var st = item.querySelector(".crt-qz-st");
+    opts.forEach(function (o, i) {
+      o.disabled = true;
+      o.classList.remove("pick", "wrong");
+      if (i === ans) o.classList.add("correct");
+      if (i === idx && i !== ans) o.classList.add("wrong");
+      else if (i === idx) o.classList.add("pick");
+    });
+    item.classList.add("done");
+    if (idx === ans) { item.classList.add("ok"); item.classList.remove("no"); if (st) st.textContent = "정답"; }
+    else { item.classList.add("no"); item.classList.remove("ok"); if (st) st.textContent = "오답"; }
+  }
+  window.crtQzPick = function (btn, idx) {
+    var item = btn && btn.closest ? btn.closest(".crt-qz-item") : null;
+    if (!item || item.classList.contains("done")) return;
+    var ans = parseInt(item.getAttribute("data-ans"), 10) || 0;
+    var no = item.getAttribute("data-no");
+    CERT.quiz[no] = idx;
+    save();
+    qzApply(item, idx, false);
+    qzPaint();
+    if (idx !== ans) {
+      try { if (navigator.vibrate) navigator.vibrate(7); } catch (e) {}
+    }
+  };
+  window.crtQzReset = function () {
+    CERT.quiz = {};
+    save();
+    qzItems().forEach(function (it) {
+      it.classList.remove("done", "ok", "no");
+      var st = it.querySelector(".crt-qz-st"); if (st) st.textContent = "대기";
+      [].slice.call(it.querySelectorAll(".crt-opt")).forEach(function (o) {
+        o.disabled = false; o.classList.remove("pick", "correct", "wrong");
+      });
+      [].slice.call(it.querySelectorAll("details")).forEach(function (d) { d.open = false; });
+    });
+    qzPaint();
+    toast("함정 퀴즈를 처음부터 다시 시작합니다.");
+  };
+
+  /* ---------------------------------------------------------------- ④ 3분 구술 면접 */
+  var ORAL = [
+    {
+      no: 1, cat: "규정", voice: "v3",
+      q: "오비의 판정 방법과 처치 방법을 설명해 주십시오.",
+      probe: "처치 기준점은 공이 멈춘 곳입니까, 경계를 벗어난 곳입니까?",
+      segs: ["정의", "판정(수직 상방)", "처치(마·양·이·홀)", "벌타(2타→4타째)"],
+      red: ["공이 멈춘 곳 기준", "1벌타", "항상 OB 티"],
+      model: "OB는 공이 멈춘 지점의 바로 위에서 내려다보아 OB선이나 두 OB 말뚝을 이은 선의 바깥으로 벗어났는지로 판정합니다. 경계 근처에서는 경기자가 먼저 판단하고 동반자 모두의 확인을 받아야 하고, 의견이 다르면 심판의 판정을 따릅니다. 확인 없이 임의로 치면 OB로 간주하고 처치 위반 2벌타가 추가될 수 있습니다. 처치는 마지막으로 OB 경계를 벗어난 지점에서 깃대를 바라보고 서서 양팔을 벌려 좌우 2클럽 이내, 홀컵에 가깝지 않은 곳에 공을 놓고 이어갑니다. 놓을 자리가 없으면 공지된 OB 티에서 칩니다. 벌타는 2타이므로 티샷이 OB면 다음 샷은 4타째입니다.",
+      keys: ["수직 상방 판정", "동반자 확인", "마지막 벗어난 지점", "2클럽·홀컵 반대", "2벌타→4타째"],
+      pit: ["공이 멈춘 곳부터 재는 것으로 답하기", "1벌타로 답하기", "항상 OB 티로 간다고 답하기"]
+    },
+    {
+      no: 2, cat: "규정", voice: "v3",
+      q: "분실구와 오비의 차이를 설명해 주십시오.",
+      probe: "오비 난 공을 잃어버리면 벌타가 사 타가 됩니까?",
+      segs: ["공통 2벌타", "3분", "기준점 차이", "합산하지 않음"],
+      red: ["5분", "벌타 합산"],
+      model: "둘 다 2벌타지만 기준점이 다릅니다. 분실구는 공을 찾는 시간이 3분 이내이고, 찾지 못하면 분실했다고 추정되는 지점에서 깃대를 보고 양팔을 벌려 홀컵에 가깝지 않게 2클럽 이내에 예비공을 놓습니다. 예비공이 없으면 경기를 이어갈 수 없어 실격입니다. OB는 공이 있는데 경계 밖으로 나간 경우로, 공이 멈춘 지점이 아니라 마지막으로 경계를 벗어난 지점이 기준입니다. OB 난 공을 잃어버렸더라도 OB와 분실을 각각 세어 4벌타로 하지 않고 2벌타입니다. 두 경우 모두 홀컵에 가까워지지 않게 놓는 것이 핵심입니다.",
+      keys: ["3분", "2벌타 공통", "기준점 차이", "예비공 없으면 실격", "OB+분실 4벌타 아님"],
+      pit: ["분실구를 5분으로 답하기", "OB와 분실 벌타를 합산하기"]
+    },
+    {
+      no: 3, cat: "규정", voice: "v3",
+      q: "언플레이어블이 무엇이며 어떻게 처리하는지 설명해 주십시오.",
+      probe: "공을 먼저 집어 올렸다면 어떻게 됩니까?",
+      segs: ["정의", "공 있던 지점", "2클럽", "범위 없을 때 후방"],
+      red: ["뿌리 바깥 기준", "1벌타"],
+      model: "코스 안 어디에 있든 자신의 공을 칠 수 없을 때 선언하는 것이 언플레이어블입니다. 2벌타를 받고, 공이 정지해 있던 지점에서 깃대를 바라보고 서서 양팔을 벌려 좌우 2클럽 이내, 홀컵에 가깝지 않고 샷이 가능한 지점에 공을 놓고 이어갑니다. 그 범위에 샷 가능한 곳이 없을 때만 추가 벌타 없이 이전 샷을 한 방향으로 이동해 샷이 가능한 지점에서 칩니다. 공을 집어 올린 뒤에 알았다 해도 이미 선언한 것으로 보므로 2벌타가 적용되고, 허용 범위를 벗어나거나 홀컵에 가깝게 놓으면 별도 2벌타가 붙습니다. 지도자로서는 응시자에게 공을 건드리기 전에 먼저 알리도록 가르칩니다.",
+      keys: ["칠 수 없을 때 선언", "2벌타", "공 있던 지점 기준", "2클럽 이내", "범위 없으면 추가 벌타 없이 후방"],
+      pit: ["나무 뿌리 바깥부터 재기", "1벌타로 답하기"]
+    },
+    {
+      no: 4, cat: "규정", voice: "v3",
+      q: "워터해저드와 캐주얼 워터의 차이와 처리 방법을 설명해 주십시오.",
+      probe: "워터해저드의 공을 손으로 들어 올리면 어떻게 됩니까?",
+      segs: ["원래 물=구제 없음", "비 온 물=무벌타", "공을 들면 언플레이어블", "OB 티"],
+      red: ["워터해저드 무벌타", "캐주얼 워터 2벌타"],
+      model: "워터해저드는 코스에 원래 있는 연못이나 수로로, 공이 들어가면 구제를 받을 수 없고 있는 그대로 쳐야 합니다. 칠 수 없으면 언플레이어블을 선언해 2벌타를 받고, 공이 떠 있던 위치에서 좌우 가까운 쪽 2클럽 이내(홀컵에 가깝지 않게) 또는 공지된 OB 티에서 이어갑니다. 공을 들어 올렸다면 언플레이어블을 선언한 것으로 봅니다. 반면 비가 와서 생긴 일시적 물웅덩이나 수리지·배수구는 캐주얼 워터로 무벌타 구제가 되고, 홀컵에 가깝지 않게 2클럽 이내에 놓고 칩니다. 같은 물이라도 구역 지정이 OB인지 먼저 확인해야 합니다.",
+      keys: ["워터해저드=구제 없음·2벌타", "캐주얼 워터=무벌타", "OB 지정 여부 먼저 확인", "공을 들면 언플레이어블 간주"],
+      pit: ["워터해저드를 무벌타로 답하기", "캐주얼 워터에 벌타를 붙이기"]
+    },
+    {
+      no: 5, cat: "규정", voice: "v3",
+      q: "파크골프 벌타가 몇 타인지와 대표적인 벌타 상황을 설명해 주십시오.",
+      probe: "벌타와 별개로 일 타가 더해지는 경우는 무엇입니까?",
+      segs: ["모든 벌타 2타", "OB·분실·언플", "벙커·마크·티", "1타 가산과 구분"],
+      red: ["에티켓 위반에 벌타", "1벌타 나열"],
+      model: "협회 경기규칙 제8조는 모든 벌타를 2타로 통일해 판정의 혼선을 줄입니다. 대표적으로 OB·분실구·언플레이어블·워터해저드, 벙커에서 모래를 누르거나 고르는 행위, 마크 없이 공을 집어 올리는 행위, 티잉그라운드 밖에서 티샷하기, 깃대를 뽑고 퍼팅하기, 볼마커를 좌우로 옮기고 원위치하지 않기 등이 2벌타입니다. 벌타와 별개로 1타가 가산되는 경우도 있습니다. 어드레스 중 클럽헤드가 공에 닿아 움직이면 스트로크로 보아 1타, 티샷할 때 클럽에 살짝 맞아 티에서 떨어져도 1타입니다. 샤프트나 그립 끝으로 치거나 밀어내기·퍼올리기 샷은 1타 가산에 2벌타까지 붙습니다.",
+      keys: ["제8조 모든 벌타 2타", "OB·분실·언플", "벙커·마크·티 규정", "1타 가산과 별개"],
+      pit: ["1벌타 상황을 많이 나열하기", "에티켓 위반에 벌타를 붙인다고 답하기"]
+    },
+    {
+      no: 6, cat: "규정", voice: "v3",
+      q: "티잉그라운드에서 지켜야 할 규칙을 설명해 주십시오.",
+      probe: "티샷할 때 클럽에 살짝 맞아 공이 티에서 떨어지면 몇 타입니까?",
+      segs: ["티 위에 공", "발·표시물", "연습스윙 1회", "1타 가산"],
+      red: ["무의식 접촉과 스윙 접촉 혼동"],
+      model: "홀마다 티샷은 티 위에 공을 올려놓고 해야 하며, 지정된 티잉그라운드 밖에서 치면 2벌타입니다. 발이 일부라도 티잉그라운드 밖으로 나가면 2벌타이고, 방향을 정하는 표시물을 공 앞에 놓고 쳐도 2벌타입니다. 연습스윙은 필요할 때 1회만 허용되며 2회 이상이면 매너 위반입니다. 클럽이 무의식적으로 공에 닿아 티에서 떨어지면 타수를 세지 않고 다시 치지만, 스윙해서 살짝 맞거나 바람에 떨어지면 1타가 가산됩니다. 티샷이 장애물을 맞고 티잉그라운드 뒤로 정지하면 OB로 보고 2벌타 후 처치합니다.",
+      keys: ["티 위에 공", "발이 나가면 2벌타", "표시물 금지", "연습스윙 1회", "무의식 접촉 0타"],
+      pit: ["티 없이 쳐도 된다고 답하기", "무의식 접촉과 스윙 접촉을 혼동하기"]
+    },
+    {
+      no: 7, cat: "규정", voice: "v3",
+      q: "그린에서의 규칙과 매너를 설명해 주십시오.",
+      probe: "홀컵에 걸친 공은 몇 초까지 기다립니까?",
+      segs: ["깃대 유지", "2클럽 마크", "10초", "컵인 없이 이동은 실격"],
+      red: ["깃대 뽑기", "5초"],
+      model: "깃대는 뽑지 않고 경기하며, 뽑고 퍼팅하면 벌타입니다. 홀컵에서 2클럽 이내 공은 동반자에게 알리고 마크하거나 컵인하며, 마크 요구를 받으면 홀컵을 보고 볼마커를 공 뒤에 놓습니다. 볼마커가 방해되면 클럽헤드 두 개 길이까지 좌우로 옮길 수 있습니다. 공이 홀컵에 걸쳐 있으면 그때부터 10초 안에 들어가야 컵인입니다. 컵인하지 않고 다음 홀로 가면 실격입니다. 매너로는 동반자의 퍼팅라인을 밟지 않고, 그림자를 만들지 않으며, 조원 모두가 홀아웃할 때까지 그린 주변에서 기다립니다. 초보자에게는 ‘짧은 퍼팅 먼저 넣기, 3퍼트 줄이기’를 강조합니다.",
+      keys: ["깃대 유지", "2클럽 이내 마크·컵인", "10초", "컵인 없이 이동은 실격", "퍼팅라인·그림자"],
+      pit: ["깃대를 뽑는다고 답하기", "10초를 5초로 답하기"]
+    },
+    {
+      no: 8, cat: "시설", voice: "v1",
+      q: "파크골프장의 구성 요소와 규격을 설명해 주십시오.",
+      probe: "구 홀 기준타수와 홀 구성은 어떻게 됩니까?",
+      segs: ["구성 요소", "4·4·1", "9홀 33타·18홀 66타", "그린·홀컵·깃대"],
+      red: ["18홀 72타"],
+      model: "파크골프장은 티잉그라운드, 페어웨이, 러프, 벙커, 그린, OB 구역으로 이루어집니다. 9홀 한 코스는 파3 4개, 파4 4개, 파5 1개로 기준타수 33타이며, 길이는 파3 40~60m, 파4 60~100m, 파5 100~150m입니다. 18홀은 두 코스로 66타입니다. 그린은 지름 5m 이상, 홀컵 내경 200mm, 깃대는 2m 이상이며, OB 말뚝은 흰색 40cm입니다. 코스는 A적색, B청색, C황색, D백색 깃발로 구분합니다. 지도할 때는 홀 표지판의 기준타수와 거리를 먼저 확인하게 하고, OB 경계와 벙커 위치를 라운드 전에 익히게 합니다.",
+      keys: ["9홀 33타 구성", "홀별 거리", "그린·홀컵·깃대 규격", "OB 말뚝", "코스 색 구분"],
+      pit: ["18홀 기준타수를 72타로 답하기", "파3를 5개로 답하기"]
+    },
+    {
+      no: 9, cat: "안전", voice: "v1",
+      q: "지도자로서 안전사고를 예방하는 방법을 설명해 주십시오.",
+      probe: "폭염에 어지럼증을 호소하는 참가자에게 어떻게 하시겠습니까?",
+      segs: ["스윙 전 확인", "앞 조 대기", "경고", "홀 진입 양해", "폭염·수분"],
+      red: ["공 회수 우선", "벌타 설명만"],
+      model: "첫째, 스윙 전 반경 안에 사람이 있는지 확인하고 안전거리를 확보하게 합니다. 둘째, 동반자 전원이 샷을 마칠 때까지 앞으로 나가지 않게 하고, 공이 사람 쪽으로 갈 위험이 있으면 큰 소리로 즉시 경고합니다. 셋째, 다른 홀에서 공이 넘어오거나 넘어갈 때는 그 홀 진행을 확인하고 양해를 받습니다. 넷째, 경기 전 스트레칭과 준비운동을 하고, 폭염에는 그늘 휴식·수분 섭취·모자 착용을 지도하며 어지럼증·두통 등 일사병 증상이 있으면 즉시 중단합니다. 다섯째, 잔디 패인 자리 보수와 금연·음식물 금지 등 코스 보호 규칙을 함께 가르칩니다. 사고가 나면 무리하게 공을 건지지 말고 사람 안전을 먼저 챙깁니다.",
+      keys: ["스윙 전 확인", "앞 조 대기", "경고", "홀 진입 양해", "스트레칭·폭염 대비", "사람 안전 우선"],
+      pit: ["벌타 위주로만 답하기", "물에 빠진 공을 직접 건지라고 지도하기"]
+    },
+    {
+      no: 10, cat: "지도방법", voice: "v1",
+      q: "지도자의 태도와 초보자 지도 방법을 설명해 주십시오.",
+      probe: "한 번에 여러 가지를 고치라고 하면 왜 안 됩니까?",
+      segs: ["안전·규칙 모범", "한 번에 하나", "성공 경험", "구체적 칭찬", "스스로 기록"],
+      red: ["기술 이론만", "꾸짖기"],
+      model: "지도자는 먼저 안전과 규칙을 지키는 모습을 보여야 하고, 참여자의 눈높이에서 말하며 감정적으로 꾸짖지 않아야 합니다. 초보자에게는 한 번에 한 가지만 가르칩니다. 그립과 스탠스, 공 위치를 먼저 잡아 주고, 그다음 짧은 퍼팅과 가까운 어프로치로 성공 경험을 만들게 합니다. 칭찬은 구체적으로 ‘공이 홀컵 1m 안에 멈춰서 좋았다’처럼 행동을 짚어 줍니다. 실수는 원인을 함께 찾아 다음 샷에서 하나만 고치게 하고, 자기 공을 스스로 세고 기록하게 해 규칙을 몸에 익히게 합니다. 어르신에게는 무리한 장타보다 정확성과 리듬을, 청소년에게는 규칙과 매너를 강조하며, 마지막에는 오늘 배운 것을 한 문장으로 정리하게 합니다.",
+      keys: ["안전·규칙의 모범", "한 번에 하나", "성공 경험", "구체적 칭찬", "스스로 기록", "대상별 조정"],
+      pit: ["기술 이론만 길게 말하기", "벌타·교정만 강조하기"]
+    }
+  ];
+
+  var OT = { t0: 0, timer: 0, running: false, idx: 0, announced: {}, over: false, elapsed: 0, started: false };
+
+  function oralSelect(i, speak) {
+    OT.idx = i;
+    var rows = [].slice.call(document.querySelectorAll("#crtQList .crt-qrow"));
+    rows.forEach(function (r, k) { r.classList.toggle("pick", k === i); });
+    var q = ORAL[i];
+    if (!q) return;
+    var tag = $("crtCueTag"), txt = $("crtCueText");
+    if (tag) tag.textContent = "Q" + q.no;
+    if (txt && !OT.running) txt.textContent = q.q;
+    var seg = $("crtCueseg");
+    if (seg) {
+      seg.innerHTML = q.segs.map(function (s) { return "<i class=\"past\">" + esc(s) + "</i>"; }).join("");
+    }
+    renderModel(i);
+    if (speak) crtSay(q.q, q.voice, 0.95);
+  }
+  function renderModel(i) {
+    var q = ORAL[i], box = $("crtModelBox");
+    if (!q || !box) return;
+    box.innerHTML =
+      '<div class="crt-model-box">' +
+      '<b>💬 면접관 추궁 — 답변 뒤에 한 번 더</b>' +
+      '<p>' + esc(q.probe) + '</p>' +
+      '</div>' +
+      '<div class="crt-model-box">' +
+      '<b>핵심 키포인트</b><div class="crt-model-kp">' + q.keys.map(function (k) { return "<span>" + esc(k) + "</span>"; }).join("") + '</div>' +
+      '</div>' +
+      '<details class="crt-model-box">' +
+      '<summary style="cursor:pointer;list-style:none;font-size:12px;font-weight:900;color:#8c5812;min-height:32px;display:flex;align-items:center;gap:5px;">📖 모범 답변 펼치기 <span style="font-size:10px;color:#8a7550;">(3분 분량)</span></summary>' +
+      '<p style="margin-top:6px;">' + esc(q.model) + '</p>' +
+      '<div class="crt-mn-foot" style="margin-top:8px;"><button type="button" onclick="crtOralReadModel()">🔊 모범 답변 듣기</button><button type="button" onclick="crtOralProbe()">🗣️ 추궁 질문 듣기</button></div>' +
+      '</details>' +
+      '<div class="crt-model-box">' +
+      '<b>이렇게 답하면 감점</b><div class="crt-model-pf">' + q.pit.map(function (p) { return "<div>✕ " + esc(p) + "</div>"; }).join("") + '</div>' +
+      '</div>';
+  }
+  window.crtOralReadModel = function () {
+    var q = ORAL[OT.idx]; if (!q) return;
+    crtSay(q.model, "v4", 0.95);
+    toast("🔊 모범 답변을 읽습니다 — 따라 말해 보세요.");
+  };
+  window.crtOralProbe = function () {
+    var q = ORAL[OT.idx]; if (!q) return;
+    crtSay(q.probe, q.voice, 1.0);
+  };
+
+  function timerPaint() {
+    var left = Math.max(0, 180 - OT.elapsed);
+    var mm = Math.floor(left / 60), ss = Math.floor(left % 60);
+    var t = $("crtTimerTime"), ring = $("crtTimer"), lab = $("crtTimerLab");
+    if (t) t.textContent = mm + ":" + (ss < 10 ? "0" : "") + ss;
+    if (ring) {
+      var deg = Math.min(360, (OT.elapsed / 180) * 360);
+      var col = left <= 10 ? "#b83a2c" : (left <= 30 ? "#b37418" : "#8c5812");
+      ring.style.background = "conic-gradient(" + col + " " + deg + "deg, #eadfc6 " + deg + "deg)";
+      ring.classList.toggle("run", OT.running);
+      ring.classList.toggle("done", !OT.running && OT.started && left <= 0);
+    }
+    if (lab) lab.textContent = OT.running ? "REC · 3분" : (OT.started ? (left <= 0 ? "TIME UP" : "PAUSED") : "READY");
+    var seg = $("crtCueseg");
+    if (seg) {
+      var q = ORAL[OT.idx];
+      var ats = [0, 20, 100, 140, 160];
+      var active = -1;
+      for (var i = 0; i < ats.length; i++) if (OT.elapsed >= ats[i]) active = i;
+      [].slice.call(seg.children).forEach(function (el, k) {
+        el.className = k === active ? "on" : (k < active ? "past" : "");
+      });
+      var txt = $("crtCueText"), tag = $("crtCueTag");
+      if (q && OT.running) {
+        var cueIdx = active < 0 ? 0 : active;
+        if (tag) tag.textContent = ["정의", "처리", "벌타·주의", "사례", "마무리"][cueIdx];
+        if (txt) txt.textContent = ["무엇인지 한 문장으로", "기준점·거리·방향", "2벌타, 예외, 위반 시", "현장에서 겪은 예", "지도자로서 한 문장"][cueIdx];
+      }
+    }
+  }
+  function tick() {
+    if (!OT.running) return;
+    OT.elapsed = (Date.now() - OT.t0) / 1000;
+    if (OT.elapsed >= 180) {
+      OT.elapsed = 180;
+      OT.over = true;
+      timerPaint();
+      crtOralStop(false);
+      return;
+    }
+    if (OT.elapsed >= 170 && !OT.announced.a10) { OT.announced.a10 = 1; crtSay("십 초 남았습니다.", "v2", 1.0); }
+    else if (OT.elapsed >= 150 && !OT.announced.a30) { OT.announced.a30 = 1; crtSay("삼십 초 남았습니다.", "v2", 1.0); }
+    timerPaint();
+    OT.timer = setTimeout(tick, 200);
+  }
+  window.crtOralStart = function () {
+    var q = ORAL[OT.idx];
+    if (!q) return;
+    clearTimeout(OT.timer);
+    OT.running = false;
+    OT.running = true; OT.started = true; OT.over = false;
+    OT.t0 = Date.now(); OT.elapsed = 0; OT.announced = {};
+    [].slice.call(document.querySelectorAll("#crtSelf button")).forEach(function (b) { b.classList.remove("on"); });
+    var ss = $("crtSelfScore"); if (ss) ss.textContent = "0/5";
+    var btn = $("crtOralStartBtn");
+    if (btn) btn.innerHTML = "▶ 다시 시작";
+    var sbtn = $("crtOralStopBtn");
+    if (sbtn) sbtn.disabled = false;
+    var greeting = "안녕하십니까. 파크골프 실기·구술 검정 구술시험을 시작하겠습니다. 문제지는 두 통입니다. 규정에서 두 문제, 지도방법에서 두 문제를 뽑아 주십시오. 준비되면 시작하십시오. 시간은 삼 분입니다. " + q.q;
+    crtSay(greeting, q.voice, 0.95);
+    var tag = $("crtCueTag"), txt = $("crtCueText");
+    if (tag) tag.textContent = "Q" + q.no;
+    if (txt) txt.textContent = q.q;
+    timerPaint();
+    clearTimeout(OT.timer);
+    OT.timer = setTimeout(tick, 200);
+    try { if (navigator.vibrate) navigator.vibrate(12); } catch (e) {}
+  };
+  window.crtOralStop = function (byUser) {
+    if (!OT.running && !byUser) return;
+    var was = OT.running;
+    OT.running = false;
+    clearTimeout(OT.timer);
+    stopSpeech();
+    var btn = $("crtOralStartBtn");
+    if (btn) btn.innerHTML = "▶ 면접 시작";
+    var sbtn = $("crtOralStopBtn");
+    if (sbtn) sbtn.disabled = true;
+    if (was && !byUser) {
+      crtSay("시간이 되었습니다. 수고하셨습니다.", "v2", 1.0);
+      toast("⏱ 3분 종료 — 자가점검을 눌러 점수를 남기세요.");
+      try { if (navigator.vibrate) navigator.vibrate([20, 40, 20]); } catch (e) {}
+    } else if (byUser) {
+      toast("면접을 정지했습니다. 남은 시간은 " + Math.max(0, Math.round(180 - OT.elapsed)) + "초입니다.");
+    }
+    timerPaint();
+  };
+
+  function selfScore() {
+    return [].slice.call(document.querySelectorAll("#crtSelf button.on")).length;
+  }
+  window.crtSelfToggle = function (btn) {
+    if (!btn) return;
+    btn.classList.toggle("on");
+    var s = $("crtSelfScore");
+    if (s) s.textContent = selfScore() + "/5";
+  };
+  window.crtOralSave = function () {
+    var q = ORAL[OT.idx]; if (!q) return;
+    var sec = Math.min(180, Math.max(0, Math.round(OT.elapsed)));
+    var rec = {
+      no: q.no, cat: q.cat, sec: sec, score: selfScore(), over: !!OT.over,
+      at: new Date().toISOString().slice(5, 16).replace("T", " ")
+    };
+    CERT.oral.unshift(rec);
+    CERT.oral = CERT.oral.slice(0, 5);
+    save();
+    histRender();
+    toast("💾 면접 기록을 저장했습니다 — " + q.cat + " · " + fmtSec(sec) + " · " + rec.score + "/5");
+  };
+  function fmtSec(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ":" + (s % 60 < 10 ? "0" : "") + (s % 60); }
+  var histOverOnly = false;
+  window.crtHistFilter = function () {
+    histOverOnly = !histOverOnly;
+    histRender();
+    toast(histOverOnly ? "3분을 넘긴 기록만 봅니다." : "전체 기록을 봅니다.");
+  };
+  function histRender() {
+    var box = $("crtHist"); if (!box) return;
+    var list = CERT.oral || [];
+    if (histOverOnly) list = list.filter(function (r) { return r.over; });
+    if (!list.length) {
+      box.innerHTML = '<div class="crt-hist-empty">' + (histOverOnly ? "3분을 넘긴 기록이 없습니다." : "아직 저장한 면접 기록이 없습니다. [▶ 면접 시작]으로 말해 보고 [기록 저장]을 눌러 보세요.") + '</div>';
+      return;
+    }
+    box.innerHTML = list.map(function (r) {
+      return '<div class="crt-hist-row"><b>#' + esc(r.no) + '</b><span>' + esc(r.cat) + ' · ' + fmtSec(r.sec) + ' · ' + esc(r.score) + '/5</span><em>' + esc(r.at) + (r.over ? ' · ⏱' : '') + '</em></div>';
+    }).join("");
+  }
+
+  function oralBuild() {
+    var box = $("crtQList"); if (!box) return;
+    box.innerHTML = ORAL.map(function (q, i) {
+      return '<button type="button" class="crt-qrow" data-i="' + i + '" onclick="crtOralPick(' + i + ')">' +
+        '<b>Q' + q.no + '</b><span>' + esc(q.q) + '</span><em>' + esc(q.cat) + '</em></button>';
+    }).join("");
+    oralSelect(0, false);
+  }
+  window.crtOralPick = function (i) {
+    oralSelect(i, true);
+    if (!OT.running && OT.started) {
+      var btn = $("crtOralStartBtn");
+      if (btn) btn.innerHTML = "▶ 이 질문으로 다시";
+    }
+  };
+
+  /* ---------------------------------------------------------------- ⑤ 4컷 만화 */
+  var CM = { timer: 0, idx: -1 };
+  function comicShow(i) {
+    CM.idx = i;
+    for (var k = 1; k <= 4; k++) {
+      var el = $("crtCut" + k);
+      if (el) el.classList.toggle("playing", k === i + 1);
+    }
+    var note = $("crtComicNote");
+    if (note && i >= 0) note.textContent = "제" + (i + 1) + "컷 / 4 — " + ["티샷이 OB로", "공 멈춘 자리에서 재는 반장", "나간 자리에서 재야죠", "마·양·이·홀"][i];
+  }
+  window.crtComicAuto = function () {
+    clearInterval(CM.timer);
+    CM.idx = -1;
+    var btn = $("crtComicAuto");
+    if (btn) btn.innerHTML = "⏸ 멈춤";
+    var step = function () {
+      if (CM.idx >= 3) {
+        clearInterval(CM.timer);
+        if (btn) btn.innerHTML = "▶ 자동으로 4컷 보기";
+        var note = $("crtComicNote");
+        if (note) note.textContent = "4컷 끝 — 아래 함정 3문항으로 확인하세요.";
+        CERT.comicSeen = (CERT.comicSeen || 0) + 1;
+        save();
+        return;
+      }
+      CM.idx++;
+      comicShow(CM.idx);
+    };
+    step();
+    CM.timer = setInterval(step, 2500);
+  };
+  window.crtComicStep = function () {
+    clearInterval(CM.timer);
+    var btn = $("crtComicAuto");
+    if (btn) btn.innerHTML = "▶ 자동으로 4컷 보기";
+    var next = (CM.idx + 1) % 4;
+    comicShow(next);
+  };
+  window.crtCq = function (btn) {
+    var box = btn && btn.closest ? btn.closest(".crt-cq") : null;
+    if (!box) return;
+    box.classList.toggle("show");
+    btn.textContent = box.classList.contains("show") ? "정답 접기" : "정답 보기";
+  };
+
+  /* ---------------------------------------------------------------- ⑥ 10초 리듬송 */
+  var SONG = { ctx: null, master: null, playing: false, startMs: 0, raf: 0, bpm: 128, nodes: [] };
+  var DUR = 10;
+  function tone(ctx, type, freq, t, dur, vol, dest) {
+    var o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type; o.frequency.setValueAtTime(freq, t);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(dest);
+    o.start(t); o.stop(t + dur + 0.03);
+  }
+  function noise(ctx, t, dur, vol, hp) {
+    var n = Math.floor(ctx.sampleRate * dur);
+    var buf = ctx.createBuffer(1, n, ctx.sampleRate), d = buf.getChannelData(0);
+    for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
+    var src = ctx.createBufferSource(); src.buffer = buf;
+    var f = ctx.createBiquadFilter(); f.type = "highpass"; f.frequency.value = hp || 3000;
+    var g = ctx.createGain(); g.gain.value = vol;
+    src.connect(f); f.connect(g); g.connect(SONG.master);
+    src.start(t); src.stop(t + dur + 0.02);
+  }
+  function songStopSound() {
+    try { if (SONG.master) { SONG.master.gain.cancelScheduledValues(0); SONG.master.gain.value = 0; } } catch (e) {}
+    try { if (SONG.ctx && SONG.master) SONG.master.disconnect(); } catch (e) {}
+    SONG.master = null;
+  }
+  function songPaint(elapsed) {
+    var bar = $("crtSongBar");
+    if (bar) bar.style.width = Math.max(0, Math.min(100, (elapsed / DUR) * 100)) + "%";
+    var lines = [].slice.call(document.querySelectorAll("#crtLyr > div"));
+    lines.forEach(function (ln) {
+      var s = parseFloat(ln.getAttribute("data-start")) || 0;
+      var e = parseFloat(ln.getAttribute("data-end")) || 0;
+      ln.classList.toggle("on", elapsed >= s && elapsed < e);
+    });
+    var dots = [].slice.call(document.querySelectorAll("#crtBeats i"));
+    var n = dots.length;
+    var beat = Math.floor((elapsed / DUR) * n);
+    dots.forEach(function (d, i) { d.classList.toggle("on", i === Math.max(0, Math.min(n - 1, beat))); });
+  }
+  function songTick() {
+    if (!SONG.playing) return;
+    var el = (Date.now() - SONG.startMs) / 1000;
+    if (el >= DUR + 0.35) { songStop(true); return; }
+    songPaint(el);
+    SONG.raf = requestAnimationFrame(songTick);
+  }
+  function songStop(done) {
+    SONG.playing = false;
+    cancelAnimationFrame(SONG.raf);
+    songStopSound();
+    var b = $("crtSongPlay");
+    if (b) b.innerHTML = "▶ 10초 재생";
+    if (done) {
+      songPaint(0);
+      try { if (navigator.vibrate) navigator.vibrate(10); } catch (e) {}
+      toast("🎵 마·양·이·홀! — 두문자 M3 카드로 이어서 외워 보세요.");
+    }
+  }
+  window.crtSongToggle = function () {
+    if (SONG.playing) { songStop(false); return; }
+    try {
+      if (!SONG.ctx) SONG.ctx = new (window.AudioContext || window.webkitAudioContext)();
+      if (SONG.ctx.state === "suspended") SONG.ctx.resume();
+    } catch (e) { toast("이 브라우저에서는 소리를 낼 수 없습니다."); return; }
+    var ctx = SONG.ctx;
+    var spb = 60 / SONG.bpm;
+    var t0 = ctx.currentTime + 0.12;
+    SONG.master = ctx.createGain();
+    SONG.master.gain.value = 0.42;
+    SONG.master.connect(ctx.destination);
+    var beats = Math.ceil(DUR / spb);
+    var bass = [130.81, 174.61, 196.0, 130.81];
+    for (var b = 0; b < beats; b++) {
+      var t = t0 + b * spb;
+      if (t > t0 + DUR) break;
+      try {
+        var o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = "sine"; o.frequency.setValueAtTime(130, t);
+        o.frequency.exponentialRampToValueAtTime(44, t + 0.1);
+        g.gain.setValueAtTime(0.9, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.14);
+        o.connect(g); g.connect(SONG.master); o.start(t); o.stop(t + 0.16);
+      } catch (e) {}
+      if (b % 4 === 1 || b % 4 === 3) noise(ctx, t, 0.11, 0.16, 1600);
+      noise(ctx, t + spb * 0.5, 0.035, 0.07, 7000);
+      if (b % 4 === 0) {
+        var bar = Math.floor(b / 4) % 4;
+        tone(ctx, "triangle", bass[bar], t, spb * 0.8, 0.18, SONG.master);
+        tone(ctx, "triangle", bass[bar] * 1.5, t, spb * 0.55, 0.08, SONG.master);
+        tone(ctx, "sawtooth", 392, t + spb * 0.5, 0.16, 0.05, SONG.master);
+        tone(ctx, "sawtooth", 523.25, t + spb * 0.5, 0.16, 0.045, SONG.master);
+      }
+    }
+    /* 후렴 멜로디 — 고고 리듬의 짧은 훅 */
+    var mel = [392, 440, 523, 587, 523, 440, 392, 330,
+      392, 440, 523, 587, 659, 587, 523, 440,
+      523, 587, 659, 587, 523, 440, 392, 349,
+      392, 523, 392, 523, 587, 523, 392, 0];
+    var step = 0.15625;
+    for (var i = 0; i < mel.length; i++) {
+      var mt = t0 + i * step;
+      if (mt > t0 + DUR - 0.1) break;
+      if (mel[i]) tone(ctx, "square", mel[i], mt, 0.12, 0.055, SONG.master);
+    }
+    SONG.playing = true;
+    SONG.startMs = Date.now();
+    var btn = $("crtSongPlay");
+    if (btn) btn.innerHTML = "⏹ 정지";
+    songPaint(0);
+    cancelAnimationFrame(SONG.raf);
+    SONG.raf = requestAnimationFrame(songTick);
+  };
+  window.crtSongSpeak = function () {
+    if (SONG.playing) songStop(false);
+    crtSay("와이? 와이? 왜 두 타야! 오비도, 잃어버려도, 못 치겠어도, 와이? 와이? 다 두 타야! 마지막 나간 자리, 양팔 벌려, 두 클럽, 홀컵 반대! 마, 양, 이, 홀!", "v4", 0.95);
+    toast("🎤 가사를 읽습니다 — 따라 불러 보세요.");
+  };
+  window.crtSongTempo = function (d) {
+    SONG.bpm = d === 0 ? 128 : Math.max(100, Math.min(160, SONG.bpm + d * 4));
+    CERT.tempo = SONG.bpm; save();
+    var v = $("crtTempoVal"); if (v) v.textContent = SONG.bpm + " BPM";
+    if (SONG.playing) { songStop(false); window.crtSongToggle(); }
+  };
+
+  /* ---------------------------------------------------------------- ⑦ 실기 계산·체크 */
+  function calcVals() {
+    var vals = [];
+    for (var i = 1; i <= 5; i++) {
+      var el = $("crtCalc" + i);
+      var n = el ? parseInt(el.value, 10) : NaN;
+      if (!isNaN(n) && n >= 40 && n <= 120) vals.push(n);
+      if (el) CERT.calc[i - 1] = el.value;
+    }
+    save();
+    return vals;
+  }
+  window.crtCalcRun = function () {
+    var vals = calcVals();
+    var out = $("crtCalcOut"); if (!out) return;
+    if (!vals.length) {
+      out.className = "crt-calc-out";
+      out.innerHTML = "타수를 넣으면 평균과 목표 차이를 계산합니다. (이 폰에만 저장)";
+      return;
+    }
+    var sum = vals.reduce(function (a, b) { return a + b; }, 0);
+    var avg = sum / vals.length;
+    var gap = Math.round(avg - 60);
+    out.className = "crt-calc-out" + (gap > 0 ? " warn" : "");
+    if (gap <= 0) {
+      out.innerHTML = "최근 " + vals.length + "회 평균 <b>" + avg.toFixed(1) + "타</b> — 60타 기준 <b>" + Math.abs((avg - 60).toFixed(1)) + "타 여유</b>입니다. 이대로 첫 세 홀만 안전하게, 3퍼트만 피하세요.";
+      return;
+    }
+    var tip = "";
+    if (gap <= 2) tip = "3퍼트 1홀을 2퍼트로 바꾸면 −1, OB 1회를 없애면 −2.";
+    else if (gap <= 4) tip = "파3 버디 2개(−2) + 3퍼트 2홀 정리(−2)면 닿습니다.";
+    else if (gap <= 6) tip = "파3 버디 3개 + 파4 버디 2개 + 파5 버디 1개 = −6 — 욕심내지 말고 파 지키기부터.";
+    else tip = "OB·3퍼트를 먼저 0으로: OB 1회 −2, 3퍼트 1홀 −1씩. 60타는 그다음입니다.";
+    out.innerHTML = "최근 " + vals.length + "회 평균 <b>" + avg.toFixed(1) + "타</b> — 60타까지 <b>" + gap + "타 부족</b>. " + tip;
+  };
+  window.crtCalcClear = function () {
+    for (var i = 1; i <= 5; i++) { var el = $("crtCalc" + i); if (el) el.value = ""; }
+    CERT.calc = ["", "", "", "", ""]; save();
+    var out = $("crtCalcOut");
+    if (out) { out.className = "crt-calc-out"; out.innerHTML = "타수를 넣으면 평균과 목표 차이를 계산합니다. (이 폰에만 저장)"; }
+  };
+  function chkButtons() { return [].slice.call(document.querySelectorAll("#crtChk button")); }
+  window.crtChkToggle = function (btn) {
+    if (!btn) return;
+    btn.classList.toggle("on");
+    CERT.chk = chkButtons().map(function (b) { return b.classList.contains("on") ? 1 : 0; });
+    save();
+    chkPaint();
+  };
+  function chkPaint() {
+    var btns = chkButtons();
+    var on = btns.filter(function (b) { return b.classList.contains("on"); }).length;
+    var p = $("crtChkPct"), bar = $("crtChkBar");
+    if (p) p.textContent = on + " / " + btns.length;
+    if (bar) bar.style.width = (btns.length ? (on / btns.length) * 100 : 0) + "%";
+  }
+  window.crtChkReset = function () {
+    chkButtons().forEach(function (b) { b.classList.remove("on"); });
+    CERT.chk = []; save(); chkPaint();
+    toast("체크리스트를 모두 해제했습니다.");
+  };
+
+  /* ---------------------------------------------------------------- 열 때/닫을 때 */
+  window.crtOnOpen = function () {
+    qzPaint();
+    chkPaint();
+    calcVals();
+    crtCalcRun();
+    timerPaint();
+    histRender();
+    var st = $("crtAiSt"), btn = $("crtAiBtn");
+    if (aiReady()) {
+      if (st) { st.textContent = "🤖 AI 성우 준비됨 — 면접관 톤으로 읽습니다"; st.className = "ai"; }
+      if (btn) btn.textContent = "🤖 준비됨";
+    }
+    var tv = $("crtTempoVal"); if (tv) tv.textContent = CERT.tempo + " BPM";
+    SONG.bpm = CERT.tempo;
+  };
+  window.crtStopAll = function () {
+    try { clearInterval(CM.timer); } catch (e) {}
+    if (SONG.playing) songStop(false);
+    if (OT.running) crtOralStop(true);
+    stopSpeech();
+  };
+
+  function boot() {
+    load();
+    oralBuild();
+    qzPaint();
+    chkButtons().forEach(function (b, i) { if (CERT.chk[i]) b.classList.add("on"); });
+    chkPaint();
+    for (var i = 1; i <= 5; i++) { var el = $("crtCalc" + i); if (el && CERT.calc[i - 1]) el.value = CERT.calc[i - 1]; }
+    crtCalcRun();
+    histRender();
+    timerPaint();
+    var tv = $("crtTempoVal"); if (tv) tv.textContent = CERT.tempo + " BPM";
+    SONG.bpm = CERT.tempo;
+    var st = $("crtAiSt"), btn = $("crtAiBtn");
+    if (aiReady()) {
+      if (st) { st.textContent = "🤖 AI 성우 준비됨 — 면접관 톤으로 읽습니다"; st.className = "ai"; }
+      if (btn) btn.textContent = "🤖 준비됨";
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+
 </script>
 </body>
 </html>
