@@ -59968,9 +59968,7 @@ try { hstRender(); } catch (e) {}
     var ep = COMIC_EPS[i], sel = $("crtEpSel");
     if (sel) {
       var r = sel.getBoundingClientRect();
-      if (r.top < 120 || r.top > window.innerHeight * 0.55) {
-        try { sel.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) {}
-      }
+      if (r.top < 120 || r.top > window.innerHeight * 0.55) comicScrollTo(sel, true);
     }
     try { toast("제" + ep.no + "화 — " + ep.sub.split("·").pop().replace(/^\s*/, "") + " · " + ep.cuts.length + "컷" + (i === 1 ? " (끝에 클리프행어)" : "")); } catch (e2) {}
   };
@@ -59982,6 +59980,29 @@ try { hstRender(); } catch (e) {}
     if (b) { try { b.focus({ preventScroll: true }); } catch (e2) {} }
   };
 
+  /* v2.16 : 컷이 길어져(4:5) 화면 가운데 정렬만 하면 컷 위쪽이 머리·탭·서브탭 바에 가린다.
+     붙어 있는 머리·탭줄·서브탭 바 높이를 빼고 '보이는 영역'의 가운데로 데려온다. */
+  function comicChrome() {
+    var h = 0;
+    try {
+      var hd = document.querySelector(".header"), tb = document.querySelector(".tabs"), sbx = $("crtSubtabs");
+      if (hd) h += hd.getBoundingClientRect().height;
+      if (tb) h += tb.getBoundingClientRect().height;
+      if (sbx) h += sbx.getBoundingClientRect().height;
+    } catch (e) {}
+    return Math.round(h);
+  }
+  function comicScrollTo(el, smooth) {
+    if (!el) return;
+    var r = el.getBoundingClientRect();
+    if (!r.height) return;
+    var top = comicChrome() + 10;
+    var avail = window.innerHeight - top - 14;
+    var y = window.pageYOffset + r.top - top - (r.height <= avail ? (avail - r.height) / 2 : 0);
+    y = Math.max(0, Math.round(y));
+    try { window.scrollTo({ top: y, behavior: smooth ? "smooth" : "auto" }); }
+    catch (e) { try { window.scrollTo(0, y); } catch (e2) {} }
+  }
   function comicShow(i) {
     var cuts = comicCuts();
     CM.idx = i;
@@ -59994,11 +60015,7 @@ try { hstRender(); } catch (e) {}
       note.textContent = "제" + (i + 1) + "컷 / " + cuts.length + " — " + cuts[i].note;
     }
     /* v2.15 : 한 칸씩 세로로 읽는 웹툰 — 지금 컷이 화면 가운데로 따라온다 */
-    var cur = $("crtCut" + (i + 1));
-    if (cur && i >= 0) {
-      try { cur.scrollIntoView({ block: "center", behavior: CM.smooth ? "smooth" : "auto" }); }
-      catch (e) { try { cur.scrollIntoView(); } catch (e2) {} }
-    }
+    if (i >= 0) comicScrollTo($("crtCut" + (i + 1)), CM.smooth);
   }
   window.crtComicAuto = function () {
     var cuts = comicCuts(), btn = $("crtComicAuto");
