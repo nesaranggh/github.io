@@ -1544,7 +1544,8 @@
         (c.statusSource ? '<span class="sbs">자료 · ' + esc(c.statusSource) + "</span>" : "") + "</div>";
     }
     var cls = c.status === "closed" ? "statusbox closed" : "statusbox";
-    var t = c.status === "closed" ? "⛔ 지금은 휴장 중입니다" : "⚠️ 보수공사·안내";
+    var t = c.status === "closed" ? "⛔ 지금은 휴장 중입니다"
+      : (c.statusLabel ? "⚠️ " + esc(c.statusLabel) : "⚠️ 보수공사·안내");
     return '<div class="' + cls + '"><span class="sbt">' + t + "</span>" + esc(c.statusNote) +
       (c.statusSource ? '<span class="sbs">자료 · ' + esc(c.statusSource) + "</span>" : "") + "</div>";
   }
