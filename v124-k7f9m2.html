@@ -18,7 +18,16 @@
      ③ 컷 모션 5종(넥타이 흔들림·초침 깜빡·공 팝 바운스·정·처·벌 칩 1→2→3 점등·서류 밀기 느린 줌), 탭하면 1회 재생.
      ④ 클리프행어 컷(5컷) = 위 간극 120px + '🎬 제3화 예고 1타인가, 2벌타인가?!' + [🧠 함정 퀴즈 바로 풀기] → 두문자·퀴즈.
      ⑤ 화별 함정 3문항·예고 티저도 함께 바뀐다. 다른 11개 탭 무손상.
-     v2.16 / sw v217 -->
+     v2.17 : ⛳ 8 공략 탭 — '탭 인 탭' 4칸 재구성 (딥 터프 그린 × 프로 캐디 야디지북 그대로).
+     ① 구장 선택 마스트헤드 아래 상단 고정 4서브탭 — 🗺️ 야디지·코스 / 🎧 성우·팟캐스트 / 🤖 AI 캐디 / 🏆 명품 12선.
+        단추 50px·가로 넘침 0(320~768px), overflow-x: clip 으로 sticky 정상, 칸마다 스크롤 위치 기억.
+     ② 한 번에 한 구장만 그린다 — 31장 세로 158,964px → 4칸 합 약 6,000px. 홀 공략(코스 탭·1~9H 퀵 점프·홀 카드·메모)을
+        칸 앞에, 총평·지형·승부처·현장·주의·근거·복사/저장은 [📖 구장 상세] 접이식으로. 카드 본문은 한 글자도 새로 쓰지 않음.
+     ③ 🎧 칸 = 스튜디오 데크(성우 6명→배속 순서 그대로) + 구장 팟캐스트. 🤖 칸 = 티샷/세컨샷/퍼팅 · 페어웨이/러프/벙커/그린 앞 ·
+        오르막/내리막/맞바람/뒷바람 · 위험구역 원탭 키캡 → aiNextShotLines 그 자리 답변 + 즉시 음성.
+     ④ 🏆 칸 = 1호 영등포 양평누리~12호 창원 대산면 빠른 전환 카드(누르면 그 구장 야디지로) + 전체 구장 찾기.
+     ⑤ pg-tts.js·STRATEGY_DB·창원 대산면 '미확인 8홀'·뒤로가기 스택 무손상. 다른 11개 탭 무손상.
+     v2.17 / sw v218 -->
 <meta charset="UTF-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -112,7 +121,7 @@
 <!-- v1.77 : 📸 9 학교 「AI 3초 스윙 진단」을 스크린 프로버전으로 전면 교체 — ① 어두운 단색 무대를 버리고 맑은 하늘·해·구름·먼 산·나무 숲·원근 페어웨이(깎은 잔디 줄무늬)·벙커·그린, 티박스 매트와 홀컵·붉은 깃발이 있는 실사풍 타석으로 다시 그렸습니다. ② 60mm 딤플 없는 파크골프공이 임팩트 뒤 실제로 날아가며 빛나는 탄도 트레이서·착지 링·바운스·먼지·거리 표시(48m/18m/6m)를 보여 주고, 드라이버는 힘찬 포물선+런, 어프로치는 부드러운 로브+스톱, 퍼팅은 잔디 위 매끈한 직선 롤링으로 샘플마다 다르게 날아갑니다. ③ 스틱맨을 폐기하고 모자(바이저)·얼굴·카라티·베스트·장갑 낀 손·바지·골프화에 그라데이션 음영과 지면 그림자를 갖춘 입체 스포츠 마네킹 골퍼로 다시 그렸고, 클럽도 원목 말렛 헤드+수직 카본 페이스+바닥 황동 솔+무광 카본 샤프트가 스윙 각도에 맞춰 회전합니다. ④ 반투명 에메랄드·골드 스윙 플레인 밴드와 선명한 클럽 헤드 잔상 라인(스윙 궤적선), 어드레스 50:50 → 백스윙 35:65 → 임팩트 70:30 → 피니시 85:15로 실시간 움직이는 체중이동 발판 게이지(모션플레이트)를 넣었습니다. ⑤ 상단에 반투명 다크글래스 키오스크 HUD(템포 2.8:1 · 진자 안정도 94% · 페이스 각 · 예상 비거리)를 띄우고, ▶재생·0.5배속·4단계 점프에 🐌 0.25배속 초슬로우 버튼을 더했습니다. ⑥ 내 영상·사진을 올렸을 때 척추각·어깨 수평선·스윙 아크 기준선을 겹쳐 보는 ‘📐 나스모 기준선’ 토글(기본 ON)을 넣었고, 교실 TV 수업 모드 6단계(swgBigCanvas)도 같은 렌더러를 써서 TV에서 0.25배속까지 됩니다. 기존 촬영·샘플·나란히/겹쳐·교정 포인트 음성·1·4주차 기록·저장 데이터·주소는 그대로이고, 공용 SW 캐시 v178·아이콘/manifest 쿼리 ?v=178로 올렸습니다. -->
 <!-- v1.76 : 🗑️ 5 공지 '인물 감사 엽서형'에서 초록 지도자 테마를 완전히 걷어냈습니다 — 캐릭터 선택 버튼과 기본값, 이미지를 모두 지우고 남 임원진(네이비 점퍼)·여 임원진(핑크 점퍼) 2종만 남겼습니다. 예전에 초록을 골라 저장해 둔 설정은 앱을 열 때 자동으로 남 임원진으로 바뀌고, 3 조편성의 [💌 감사 카드 만들기]에서도 두 종만 씁니다. 프리셋 이름은 '마무리 감사(2종)', 안내 문구도 2종 기준으로 다듬었습니다. 함께 🌅 집결 안내 일러스트형 모양을 새로 넣었습니다 — 회원님들께 인사하는 일러스트(notices/gathering_illust.webp, 1000px WebP) 위에 날짜는 가운데 달력, 시간·장소는 큰 배너, 내용은 오른쪽 점선 말풍선, 인사·서명은 아래 띠에 얹고, [원본 이미지 그대로 저장]도 됩니다. 🌅 아침 리마인드 프리셋과 3 조편성 [🌅 집결 안내 카드]가 이 모양으로 바로 이어집니다. 기능·저장 데이터·주소는 그대로, 공용 SW 캐시 v177. -->
 <!-- v1.75 : 📢 범용·비밀병기 공지 탭 대폭 강화 — ① 5 공지 프리셋 4종→14종(규칙·경기 / 날씨·안전 / 모임·행사 / 회원·운영 4묶음: 로컬룰·에티켓10가지·협회대회요강·우천휴장·폭염한파·아침리마인드·회식·월례회·번개라운딩·홀인원축하·정기총회·신입환영·회비결산·마무리감사)을 누르면 제목·본문·날짜·장소·시간·회비와 어울리는 모양까지 한 번에 세팅 ② 공지 모양 3종→8종 — 🦸 에티켓 10컷형(원본 인포그래픽 10컷 그대로 + 아래 날짜·모임명·서명 띠) · 💌 인물 감사 엽서형(네이비 남 임원진/핑크 여 임원진 2종, 오른쪽 메모지에 제목·본문, 아래 종이 쪽지에 인사말, 나무 팻말에 서명, '원본 이미지 그대로' 토글) · 📰 스포츠 신문 특보형(제호·속보 배지·헤드라인·리드·정보표·2단 기사) · 🎫 D-Day 티켓형(날짜로 D-Day 자동 계산, 절취선 스텁·체크리스트·바코드) · 🚨 긴급 기상·결산 영수증형(지그재그 영수증·품목/금액·합계) ③ 3 조편성 공지 — 공지란 위 원클릭 칩 6종(📍집결·주차 📜로컬룰 ☔우천·안전 🍻식사·뒷풀이 💌마무리감사 ✅핵심에티켓), [🎨 에티켓 10가지 저장]·[💌 감사 카드 만들기] 빠른 연결, 대진표 PNG 하단을 구분선·📢 공지사항 뱃지·넉넉한 여백의 카드형 푸터로 개편(글자별 글꼴·색·공지 바탕색 유지), 카톡 복사에 공지사항+핵심 에티켓 한 줄 추가 ④ 새 이미지 4장을 notices/ 에 1000px WebP(약 220KB)로 최적화해 저장소 용량 절약. 공용 SW 캐시 v176. -->
-<title>파크골프 경기위원장 · 조편성·공지·코스공략·3D드론뷰·AI학교·3D입체스윙스튜디오·교실TV수업모드·4주전후기록·기관보고서·기록원스코어카드·전국예약컨시어지·XR파크룸수업OS·파크핏4주성과리포트·구장팟캐스트서머리·AI캐디팟캐스트·성우배속0.1단위·프로캐디야디지북·오디오스튜디오데크·홀퀵점프·필드메모·라이브리더보드·원탭스텝퍼·포디움시상·드래프트본부·팀컬러조카드·규칙키캡·지식도감·플립퀴즈·암기장·매거진공지포스터스튜디오·테마스킨3종·낙관스탬프·아카데미캠퍼스·코치보드·4주커리큘럼·3D강의키캡·코치노트·클럽하우스로스터·원탭출석부·회원카드데크·레프리심판실·규칙보드·컨트롤데크·시뮬레이션프리뷰·프리셋키캡6종·시즌아카이브볼트·라운드타임라인·클럽통계대시보드·공지자유편집·백지재창작·내공지프리셋·신작프리셋4종·자격패스포트·국가협회자격·두문자암기·3분구술모의면접·함정퀴즈·60타채점·제2화5컷웹툰 v2.16</title>
+<title>파크골프 경기위원장 · 조편성·공지·코스공략·3D드론뷰·AI학교·3D입체스윙스튜디오·교실TV수업모드·4주전후기록·기관보고서·기록원스코어카드·전국예약컨시어지·XR파크룸수업OS·파크핏4주성과리포트·구장팟캐스트서머리·AI캐디팟캐스트·성우배속0.1단위·프로캐디야디지북·오디오스튜디오데크·홀퀵점프·필드메모·라이브리더보드·원탭스텝퍼·포디움시상·드래프트본부·팀컬러조카드·규칙키캡·지식도감·플립퀴즈·암기장·매거진공지포스터스튜디오·테마스킨3종·낙관스탬프·아카데미캠퍼스·코치보드·4주커리큘럼·3D강의키캡·코치노트·클럽하우스로스터·원탭출석부·회원카드데크·레프리심판실·규칙보드·컨트롤데크·시뮬레이션프리뷰·프리셋키캡6종·시즌아카이브볼트·라운드타임라인·클럽통계대시보드·공지자유편집·백지재창작·내공지프리셋·신작프리셋4종·자격패스포트·국가협회자격·두문자암기·3분구술모의면접·함정퀴즈·60타채점·제2화5컷웹툰·8공략4서브탭 v2.17</title>
 <!-- v1.74 : 🎨 비밀병기 앱 아이콘 교체(사용자 선택 2번 · 새 원본 pro_pg5_02) — 금빛 이중 원 안에 원목 파크골프 헤드와 에메랄드 공, 좌우 월계관을 담은 '마스터스 메달리언 v2'로 홈 화면 아이콘을 바꿨습니다. 180·192·512 풀블리드(여백 0%) + maskable 192·512(피사체 79%·원형 마스크 안에 월계 인장·그립 끝·하단 헤드가 들어오게, 바깥은 아이보리 톤) + 앱 안 헤더 로고(icon-pro-header.png)까지 모두 새 그림으로 교체했고, 캐시가 남지 않도록 아이콘·manifest 쿼리를 ?v=175, 공용 SW 캐시를 v175로 올렸습니다. 핀치 줌(v1.73에서 해제)은 그대로 두었고, 앱 이름·주소·기능·JS·저장 데이터는 그대로입니다. -->
 <!-- v1.73 : 📊 파크핏(ParkFit) 4주 성과 리포트 — 9 학교 탭, 🏛️ XR·스크린 파크룸 수업 OS 카드 아래. ① 수강생 이름·반 구분(시니어 기본반·인지케어 집중반·3세대 짝꿍반) ② 1주차(사전)와 4주차(사후)의 4대 지표(하체 균형 안정성·보행·스윙 리듬·인지·규칙 반응·스윙 자세 정확도, 0~100점)를 큰 −·＋ 버튼과 슬라이더로 입력(초기값 62/58/65/60 → 81/79/84/82, '초기값은 예시 수치' 안내) ③ 1주차 연한 회색 vs 4주차 에메랄드 그린 가로 비교 바·변화량(+19점)과 종합 평균·향상률(+33%) 배지 실시간 자동 계산 ④ 🖼️ 성과 리포트 이미지 저장(Canvas 1080×1440 PNG, 한국어 폰트) · 📋 기관 보고용 요약 복사(토스트). 저장 키는 parkgolf_parkfit_v173 하나만 새로 쓰고, 범용·심판·기록원·예약 허브·로고·회전 설정은 건드리지 않았습니다. 공용 SW 캐시는 v174, 아이콘·manifest 쿼리는 ?v=173으로 올렸습니다. 함께, 어르신·강사가 두 손가락으로 화면을 확대·축소(핀치 줌)할 수 있게 viewport의 maximum-scale=1.0·user-scalable=no 제한을 풀어 width=device-width, initial-scale=1.0, viewport-fit=cover로 바꿨습니다(서명판 .rec-sign의 touch-action:none은 그리기용으로만 남김). -->
 <!-- v1.72 : 🎨 앱 아이콘 교체(사용자 선택 1번) — 골드 월계관 인장에 원목 파크골프체와 에메랄드 공을 담은 '마스터스 메달리언'으로 홈 화면 아이콘을 바꿨습니다. 180·192·512 풀블리드(여백 0%)에 더해 maskable 192·512는 피사체를 79%로 줄여 원형 마스크에서도 월계 인장·그립 끝·하단 헤드가 잘리지 않게 하고 바깥은 아이보리 바탕색으로 자연스럽게 이어 붙었습니다. 앱 안 헤더 로고도 새 그림(icon-pro-header.png)으로 교체했고, 캐시가 남지 않도록 아이콘·manifest 쿼리를 ?v=172, 공용 SW 캐시를 v173으로 올렸습니다. 앱 이름·주소·기능·JS·저장 데이터는 그대로입니다. -->
@@ -5059,6 +5068,314 @@ body.pg-stg-on .tab-btn.active::after {
 @media (prefers-reduced-motion: reduce) {
   .yd-meter.on i, .yd-deck-lamp.on::before, .yd-hcard.flash, .yd-jk.flash { animation: none; }
 }
+
+/* =====================================================================
+   v2.17 : ⛳ 8 공략 — '탭 인 탭' 4칸 (딥 터프 그린 × 프로 캐디 야디지북)
+   ① 구장 선택 마스트헤드(표지 안 [⛳ 지금 구장] 셀렉트) 아래에 상단 고정 4서브탭.
+      한 번에 한 칸만 — 🗺️ 야디지·코스 / 🎧 성우·팟캐스트 / 🤖 AI 캐디 / 🏆 명품 12선.
+   ② 기존 한 장짜리 구장 카드를 그대로 쓰되, 홀 공략을 앞에 두고 나머지는
+      [📖 구장 상세] 접이식으로 내렸다(데이터·id·낭독·메모·팟캐스트 로직 무손상).
+   ③ sticky 가 갇히지 않게 overflow-x: clip, 바 높이는 --stg-subh 로 재어 홀 퀵 점프와 겹치지 않게.
+   ===================================================================== */
+#tab-strategy { overflow-x: hidden; overflow-x: clip; }
+#tab-strategy .stg-barspot { display: block; width: 1px; height: 0; margin: 0; padding: 0; pointer-events: none; }
+
+/* ---------- ① 상단 고정 4서브탭 ---------- */
+.stg-subtabs {
+  position: sticky; z-index: 14;
+  top: calc(var(--header-h, 76px) + var(--tabs-h, 44px));
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px;
+  margin: 0 0 10px; padding: 4px;
+  border-radius: 15px; border: 1.5px solid #2c5f40;
+  background:
+    repeating-linear-gradient(115deg, rgba(245,247,243,.035) 0 2px, rgba(245,247,243,0) 2px 12px),
+    linear-gradient(180deg, #123023 0%, #0b2416 58%, #071c10 100%);
+  box-shadow: 0 7px 18px rgba(11,36,23,.30), inset 0 1px 0 rgba(255,255,255,.10);
+}
+.stg-subtab {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  min-height: 50px; padding: 5px 2px 4px; cursor: pointer;
+  border: 1px solid transparent; border-radius: 11px; background: transparent;
+  color: #bcd6bc; font-family: inherit; -webkit-tap-highlight-color: transparent;
+  transition: background .16s, color .16s, border-color .16s, box-shadow .16s, transform .08s;
+}
+.stg-subtab > i { font-style: normal; font-size: 16px; line-height: 1.05; filter: saturate(.85); }
+.stg-subtab > span { font-size: 11px; font-weight: 900; letter-spacing: -.45px; white-space: nowrap; }
+.stg-subtab > em { font-style: normal; font-size: 8.5px; font-weight: 800; letter-spacing: -.2px; color: #8fbf9a; white-space: nowrap; }
+.stg-subtab:active { transform: translateY(2px); }
+.stg-subtab.on {
+  color: #2b1403; border-color: #f3c39c;
+  background: linear-gradient(180deg,#f0a163 0%,#d97736 55%,#b45f22 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 3px 0 #8b4513, 0 6px 14px rgba(217,119,54,.26);
+}
+.stg-subtab.on > i { filter: none; }
+.stg-subtab.on > em { color: #6b3410; }
+.stg-subtab.on > span { text-shadow: 0 1px 0 rgba(255,236,214,.45); }
+@media (max-width: 345px) {
+  .stg-subtab > em { display: none; }
+  .stg-subtab > span { font-size: 10px; letter-spacing: -.55px; }
+  .stg-subtab > i { font-size: 15px; }
+}
+
+/* ---------- 서브탭 칸 · 리드 카드 ---------- */
+.stg-subpane { display: block; animation: stgSubIn .18s ease both; }
+.stg-subpane[hidden] { display: none !important; }
+.stg-subpane:focus { outline: none; }
+@keyframes stgSubIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .stg-subpane { animation: none; } }
+
+.stg-lc {
+  position: relative; margin: 0 0 10px; padding: 11px 12px 10px;
+  border-radius: 14px; border: 1px solid #cfe0c7;
+  background:
+    radial-gradient(120% 120% at 100% 0%, rgba(217,119,54,.10) 0%, rgba(217,119,54,0) 58%),
+    linear-gradient(165deg, #ffffff 0%, #f7fbf3 60%, #eef5e8 100%);
+  box-shadow: 0 2px 0 #dfe9d8, inset 0 1px 0 #fff;
+}
+.stg-lc::before {
+  content: ""; position: absolute; left: 0; top: 10px; bottom: 10px; width: 4px;
+  border-radius: 0 4px 4px 0; background: linear-gradient(180deg,#16a34a,#0f5132);
+}
+.stg-lc-hd { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; margin: 0 0 4px 6px; }
+.stg-lc-hd > b { font-size: 15px; font-weight: 900; color: #0f2d1e; letter-spacing: -.6px; }
+.stg-lc-hd > em { font-style: normal; font-size: 10.5px; font-weight: 900; color: #a5501f; letter-spacing: -.2px; }
+.stg-lc > p { margin: 0 0 8px 6px; font-size: 12.2px; line-height: 1.6; color: #42594a; word-break: keep-all; font-weight: 700; }
+.stg-lc > p b { color: #14532d; }
+.stg-lc-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-left: 6px; }
+.stg-lc-chips > span {
+  font-size: 9.5px; font-weight: 900; letter-spacing: -.2px; color: #14532d;
+  padding: 3px 7px; border-radius: 999px; background: #eef7e8; border: 1px solid #c3ddb8;
+}
+.stg-lc-chips > span.hot { color: #7c2d12; background: #fff3e6; border-color: #f0c9a3; }
+
+/* ---------- 구장 선택 마스트헤드 셀 (표지 안) ---------- */
+.yd-pick {
+  position: relative; z-index: 1; margin: 0 0 10px; padding: 9px 10px 10px;
+  border-radius: 13px; border: 1px solid rgba(217,119,54,.58);
+  background: linear-gradient(180deg, rgba(6,22,13,.62) 0%, rgba(10,33,20,.48) 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.10), inset 0 -2px 6px rgba(0,0,0,.30);
+}
+.yd-pick-hd { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.yd-pick-hd > span { font-size: 11.5px; font-weight: 900; color: #cfe6cf; letter-spacing: -.3px; }
+.yd-pick-hd > em {
+  font-style: normal; font-size: 9.5px; font-weight: 900; color: #ffd9b8; letter-spacing: -.2px;
+  padding: 2px 7px; border-radius: 99px; border: 1px solid rgba(217,119,54,.55); background: rgba(217,119,54,.18);
+}
+.yd-pick select {
+  width: 100%; min-height: 47px; padding: 0 10px;
+  font-family: inherit; font-size: 14px; font-weight: 900; color: #f3faf0; letter-spacing: -.3px;
+  border: 1px solid #3f7a55; border-radius: 11px; cursor: pointer;
+  background: linear-gradient(180deg, #071c10 0%, #133024 100%);
+  box-shadow: inset 0 2px 8px rgba(0,0,0,.55);
+}
+.yd-pick-meta { margin-top: 6px; font-size: 11px; font-weight: 800; color: #a9d6b4; letter-spacing: -.2px; word-break: keep-all; }
+.yd-pick-meta b { color: #ffd9b8; font-variant-numeric: tabular-nums; }
+
+/* ---------- 홀 퀵 점프가 서브탭 바에 가리지 않게 ---------- */
+#tab-strategy .yd-jump { top: calc(var(--header-h, 76px) + var(--tabs-h, 44px) + var(--stg-subh, 56px)); }
+#tab-strategy .yd-hcard, #tab-strategy .stg-holes, #tab-strategy .stg-sec, #tab-strategy .stg-info {
+  scroll-margin-top: calc(var(--header-h, 76px) + var(--tabs-h, 44px) + var(--stg-subh, 56px) + 62px);
+}
+
+/* ---------- 한 구장 카드 → 칸 안 배치 ---------- */
+.stg-card-live { margin: 0 0 10px; }
+.stg-holehost { display: block; }
+.stg-strip { margin: 0 0 4px; }
+.stg-info {
+  margin: 12px 0 0; border-radius: 13px; border: 1.5px solid #cfe0c7; background: #f8fbf4;
+  box-shadow: 0 2px 0 #e2ecdb, inset 0 1px 0 #fff; overflow: hidden;
+}
+.stg-info > summary {
+  display: flex; align-items: center; gap: 7px; min-height: 48px; padding: 0 12px; cursor: pointer;
+  font-size: 12.5px; font-weight: 900; color: #14532d; letter-spacing: -.4px;
+  background: linear-gradient(180deg,#ffffff,#edf6e6); list-style: none;
+}
+.stg-info > summary::-webkit-details-marker { display: none; }
+.stg-info > summary::after {
+  content: "▾"; margin-left: auto; font-size: 13px; color: #16a34a; transition: transform .16s;
+}
+.stg-info[open] > summary { border-bottom: 1px dashed #cfe0c7; }
+.stg-info[open] > summary::after { transform: rotate(180deg); }
+.stg-info > summary > b { font-size: 12.5px; font-weight: 900; }
+.stg-info > summary > em { font-style: normal; font-size: 10px; font-weight: 800; color: #6e8a72; letter-spacing: -.2px; }
+.stg-info-b { padding: 10px 11px 12px; }
+.stg-info-b > .stg-top { margin-bottom: 8px; }
+.stg-verline {
+  margin: 0 0 8px; padding: 7px 9px; border-radius: 9px; font-size: 11px; font-weight: 800; line-height: 1.45;
+  color: #3f5a45; background: #eef7e8; border: 1px dashed #bfd8b4; word-break: keep-all;
+}
+.stg-pane-note { margin: 8px 0 0; font-size: 11px; font-weight: 700; color: #5c7460; line-height: 1.55; word-break: keep-all; }
+
+/* ---------- ④ 성우·팟캐스트 칸 ---------- */
+.stg-podlab {
+  display: flex; align-items: baseline; gap: 6px; margin: 14px 2px 8px;
+  font-size: 13px; font-weight: 900; color: #0f2d1e; letter-spacing: -.4px;
+}
+.stg-podlab > em { font-style: normal; font-size: 10.5px; font-weight: 800; color: #7d8f74; letter-spacing: -.2px; }
+#stgSelPod > .pg-pod { margin-bottom: 4px; }
+
+/* ---------- ⑤ AI 캐디 칸 ---------- */
+.stg-cdy { display: block; }
+.stg-cdy-course {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 0 0 8px;
+  font-size: 11.5px; font-weight: 900; color: #14532d; letter-spacing: -.3px;
+}
+.stg-cdy-course > span {
+  font-size: 9.5px; font-weight: 900; color: #7a531a; padding: 3px 7px; border-radius: 999px;
+  background: #fff8e6; border: 1px solid #e3c78e;
+}
+.stg-cdy-ctabs { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 4px; margin-bottom: 5px; }
+.stg-cdy-ctab {
+  min-height: 40px; border-radius: 10px; border: 1.5px solid #b9cdb3; cursor: pointer;
+  background: linear-gradient(180deg,#ffffff,#edf4e8); color: #14532d;
+  font-family: inherit; font-size: 11.5px; font-weight: 900; letter-spacing: -.4px;
+  box-shadow: 0 2px 0 #d7e4cf;
+}
+.stg-cdy-ctab.on {
+  color: #fff8e2; border-color: #0a2e18;
+  background: linear-gradient(180deg,#176036,#0a2e18); box-shadow: 0 2px 0 #07210f;
+}
+.stg-cdy-holes { display: grid; grid-template-columns: repeat(9, minmax(0,1fr)); gap: 3px; margin: 0 0 9px; }
+.stg-cdy-holes > button {
+  min-height: 44px; border-radius: 9px; border: 1.5px solid #c3d6bc; cursor: pointer;
+  background: linear-gradient(180deg,#ffffff,#eef5e9); color: #14532d;
+  font-family: inherit; font-size: 12px; font-weight: 900; line-height: 1.1;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  box-shadow: 0 2px 0 #d5e2cd;
+}
+.stg-cdy-holes > button > em { font-style: normal; font-size: 8px; font-weight: 800; color: #6f8a71; }
+.stg-cdy-holes > button.on {
+  color: #2b1403; border-color: #f3c39c;
+  background: linear-gradient(180deg,#f0a163,#d97736 58%,#b45f22); box-shadow: 0 2px 0 #8b4513;
+}
+.stg-cdy-holes > button.on > em { color: #6b3410; }
+.stg-cdy-now {
+  margin: 0 0 10px; padding: 9px 10px; border-radius: 11px; border: 1px solid #dbe7d2;
+  background: #f4f9ee; color: #26402e; font-size: 12px; font-weight: 800; line-height: 1.55; word-break: keep-all;
+}
+.stg-cdy-now b { color: #0f2d1e; }
+.stg-cdy-grp { margin: 0 0 8px; }
+.stg-cdy-gt {
+  display: block; margin: 0 0 4px 2px; font-size: 10.5px; font-weight: 900; color: #3d5a45; letter-spacing: -.2px;
+}
+.stg-cdy-row { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 4px; }
+.stg-cdy-row > button {
+  min-height: 50px; padding: 4px 2px; border-radius: 11px; cursor: pointer;
+  border: 1.5px solid #3f7a55; color: #e8f5e4; font-family: inherit;
+  font-size: 11.5px; font-weight: 900; line-height: 1.2; letter-spacing: -.5px; word-break: keep-all;
+  background: linear-gradient(180deg,#1d4530 0%,#143a27 58%,#0d2a1b 100%);
+  box-shadow: 0 3px 0 #071c10, inset 0 1px 0 rgba(255,255,255,.12);
+}
+.stg-cdy-row > button:active { transform: translateY(3px); box-shadow: none; }
+.stg-cdy-row > button.wide { grid-column: 1 / -1; min-height: 46px; font-size: 12px; }
+.stg-cdy-row > button.warn { border-color: #b45309; color: #ffe7c8; background: linear-gradient(180deg,#7c2d12,#4c1d0c); box-shadow: 0 3px 0 #35110a; }
+.stg-cdy-row > button.on {
+  color: #2b1403; border-color: #f3c39c;
+  background: linear-gradient(180deg,#f0a163,#d97736 56%,#b45f22); box-shadow: 0 3px 0 #8b4513;
+}
+.stg-cdy-ans { margin: 10px 0 0; }
+.stg-cdy-hint {
+  margin: 0; padding: 11px 12px; border-radius: 12px; border: 1px dashed #c3d6bc;
+  background: #f8fbf4; color: #55705c; font-size: 12px; font-weight: 700; line-height: 1.55; word-break: keep-all;
+}
+.stg-cdy-card {
+  border-radius: 13px; border: 1.5px solid #cfe0c7; border-left: 5px solid #16a34a;
+  background: #ffffff; padding: 11px 12px 12px; box-shadow: 0 3px 10px rgba(16,52,32,.08);
+}
+.stg-cdy-card-hd { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 5px; }
+.stg-cdy-cat {
+  font-size: 9.5px; font-weight: 900; letter-spacing: -.2px; color: #14532d;
+  background: #e8f5e2; border: 1px solid #c3ddb8; border-radius: 999px; padding: 3px 8px;
+}
+.stg-cdy-t { font-size: 13.5px; font-weight: 900; color: #0f2d1e; letter-spacing: -.5px; margin: 0 0 6px; word-break: keep-all; }
+.stg-cdy-card ul { margin: 0; padding-left: 16px; }
+.stg-cdy-card li { font-size: 12px; line-height: 1.62; color: #2f4736; font-weight: 700; margin-bottom: 3px; word-break: keep-all; }
+.stg-cdy-card li::marker { color: #16a34a; }
+.stg-cdy-note {
+  margin: 8px 0 0; padding: 7px 9px; border-radius: 9px; font-size: 10.5px; font-weight: 800; line-height: 1.5;
+  color: #7a531a; background: #fff8e6; border: 1px dashed #e3c78e; word-break: keep-all;
+}
+.stg-cdy-btns { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 5px; margin-top: 9px; }
+.stg-cdy-btns > button {
+  min-height: 44px; border-radius: 10px; cursor: pointer; font-family: inherit; font-size: 11px; font-weight: 900;
+  letter-spacing: -.4px; border: 1.5px solid #b9cdb3; color: #14532d;
+  background: linear-gradient(180deg,#ffffff,#eef5e9); box-shadow: 0 2px 0 #d7e4cf;
+}
+.stg-cdy-btns > button.pri {
+  color: #2b1403; border-color: #f3c39c;
+  background: linear-gradient(180deg,#f0a163,#d97736 58%,#b45f22); box-shadow: 0 2px 0 #8b4513;
+}
+.stg-cdy-open {
+  display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: 50px; margin-top: 9px;
+  border: 0; border-radius: 12px; cursor: pointer; font-family: inherit; font-size: 13.5px; font-weight: 900; letter-spacing: -.4px;
+  color: #2b1403; background: linear-gradient(180deg,#f0a163 0%, #d97736 52%, #b45f22 100%);
+  box-shadow: 0 3px 0 #8b4513, 0 8px 16px rgba(0,0,0,.16), inset 0 1px 0 rgba(255,255,255,.50);
+}
+.stg-cdy-open:active { transform: translateY(3px); box-shadow: none; }
+
+/* ---------- ⑥ 명품 12선·도감 칸 ---------- */
+.stg-hall { display: grid; grid-template-columns: 1fr; gap: 8px; margin: 0 0 4px; }
+.stg-hallcard {
+  position: relative; display: flex; align-items: stretch; gap: 9px; width: 100%; text-align: left;
+  padding: 10px 10px 10px 9px; border-radius: 13px; cursor: pointer; font-family: inherit;
+  border: 1.5px solid #cfe0c7;
+  background: linear-gradient(170deg,#ffffff 0%,#f6fbf1 62%,#edf5e6 100%);
+  box-shadow: 0 2px 0 #dbe7d3, inset 0 1px 0 #fff;
+}
+.stg-hallcard:active { transform: translateY(2px); box-shadow: none; }
+.stg-hallcard.on { border-color: #d97736; box-shadow: 0 2px 0 #e0b892, 0 0 0 2px rgba(217,119,54,.16); }
+.stg-hallno {
+  flex: 0 0 auto; width: 42px; border-radius: 10px; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 1px; padding: 4px 2px;
+  color: #fff8e2; background: linear-gradient(180deg,#176036 0%,#0f4725 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 2px 0 #0a2e18;
+}
+.stg-hallno > b { font-size: 17px; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
+.stg-hallno > em { font-style: normal; font-size: 8px; font-weight: 900; letter-spacing: .06em; color: #a9d6b4; }
+.stg-hallbd { flex: 1 1 auto; min-width: 0; display: block; }
+.stg-hallnm { display: block; font-size: 13.5px; font-weight: 900; color: #0f2d1e; letter-spacing: -.5px; line-height: 1.3; word-break: keep-all; }
+.stg-hallct { display: block; font-size: 10px; font-weight: 800; color: #6d8172; letter-spacing: -.2px; margin-top: 1px; }
+.stg-hallchips { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 5px; }
+.stg-hallchips > i {
+  font-style: normal; font-size: 9px; font-weight: 900; letter-spacing: -.2px; color: #14532d;
+  padding: 2px 6px; border-radius: 999px; background: #eef7e8; border: 1px solid #c3ddb8;
+}
+.stg-hallsum {
+  display: block; margin-top: 5px; font-size: 10.5px; font-weight: 700; line-height: 1.45; color: #4d6354;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.stg-hallgo {
+  flex: 0 0 auto; align-self: center; font-size: 10px; font-weight: 900; color: #a5501f; white-space: nowrap;
+  padding: 4px 6px; border-radius: 8px; background: #fff3e6; border: 1px solid #f0c9a3;
+}
+.stg-morelab {
+  display: flex; align-items: baseline; gap: 6px; margin: 14px 2px 7px;
+  font-size: 12.5px; font-weight: 900; color: #0f2d1e; letter-spacing: -.4px;
+}
+.stg-morelab > b { font-size: 12.5px; }
+.stg-morelab > em { font-style: normal; font-size: 10px; font-weight: 800; color: #7d8f74; letter-spacing: -.2px; }
+.stg-morelist { display: grid; grid-template-columns: 1fr; gap: 5px; }
+.stg-morerow {
+  display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; min-height: 46px; padding: 7px 10px;
+  border-radius: 11px; cursor: pointer; font-family: inherit;
+  border: 1px solid #d7e5d0; background: linear-gradient(180deg,#fffdf8,#f2f8ec);
+}
+.stg-morerow.on { border-color: #d97736; background: #fff6ec; }
+.stg-morerow > b { flex: 1 1 auto; min-width: 0; font-size: 12px; font-weight: 900; color: #1d3a27; letter-spacing: -.4px; word-break: keep-all; }
+.stg-morerow > em { flex: 0 0 auto; font-style: normal; font-size: 9.5px; font-weight: 800; color: #7d8f74; letter-spacing: -.2px; }
+.stg-morerow > i { flex: 0 0 auto; font-style: normal; font-size: 13px; font-weight: 900; color: #b37418; }
+.stg-empty2 { padding: 16px 12px; text-align: center; font-size: 12.5px; font-weight: 800; color: #5c7460; line-height: 1.6; }
+
+/* ---------- 좁은 폰 ---------- */
+@media (max-width: 360px) {
+  .stg-cdy-holes { grid-template-columns: repeat(9, minmax(0,1fr)); gap: 2px; }
+  .stg-cdy-holes > button { font-size: 11px; min-height: 42px; }
+  .stg-cdy-row { gap: 3px; }
+  .stg-cdy-row > button { font-size: 10.5px; letter-spacing: -.6px; }
+  .stg-lc-hd > b { font-size: 14px; }
+  .stg-hallnm { font-size: 12.5px; }
+}
+
 
 /* =====================================================================
    v2.03 : 🏆 4 성적 — '차콜 블랙 × 트로피 골드 라이브 리더보드'
@@ -10137,7 +10454,7 @@ body.pg-cert-on .ai-fab { display: none; }
   <div class="header-top">
     <img class="brand-logo" src="icons/icon-pro-header.png?v=182" alt="파크골프 AI 프로 — 골드 월계관 마스터스 메달리언" width="40" height="40" decoding="async">
     <div class="title" id="headerTitle">파크골프 경기위원장 조편성</div>
-    <span class="badge-ver">v2.16</span>
+    <span class="badge-ver">v2.17</span>
   </div>
   <div class="sub-status" id="headerStatus">참석 0명 · 선택 홀 0개 · 직전 이력 없음</div>
 </div>
@@ -11141,17 +11458,54 @@ body.pg-cert-on .ai-fab { display: none; }
 
   <!-- TAB 8: ⛳ 전국 코스 공략 (v1.26) -->
   <div id="tab-strategy" class="panel">
+    <!-- ① v2.17 : 구장 선택 마스트헤드 — 한 권의 야디지북 표지 -->
     <section class="yd-cover">
       <div class="yd-cover-top">
         <span class="yd-stamp">PRO CADDY</span>
-        <span class="yd-ed">YARDAGE BOOK · v2.02</span>
+        <span class="yd-ed">YARDAGE BOOK · v2.17</span>
       </div>
       <h2 class="yd-title">코스 공략 야디지북</h2>
       <p class="yd-sub">한 구장을 골라 1번 홀부터 마지막 홀까지 — 티샷·세컨드·퍼트를 성우 목소리로 들으며 걷는 필드 매뉴얼</p>
       <div class="yd-cover-meta" id="ydCoverMeta"></div>
-      <button class="yd-ai"  onclick="openAiCaddy()">🎙️ AI 캐디에게 “이순신 B5번 홀 러프인데 다음 샷?” 물어보기</button>
+      <div class="yd-pick" id="ydPick">
+        <div class="yd-pick-hd"><span>⛳ 지금 구장</span><em id="ydPickTag">—</em></div>
+        <select id="stgCourseSel" onchange="stgSetCourse(this.value)" aria-label="지금 구장 선택"></select>
+        <div class="yd-pick-meta" id="ydPickMeta"></div>
+      </div>
+      <button class="yd-ai" onclick="stgCdyOpenSel()">🎙️ AI 캐디에게 “이 홀 러프인데 다음 샷?” 물어보기</button>
     </section>
 
+    <!-- ② v2.17 : 상단 고정 4개 서브탭 — 한 번에 한 칸만 보인다 -->
+    <div class="stg-barspot" id="stgBarSpot" aria-hidden="true"></div>
+    <nav class="stg-subtabs" id="stgSubtabs" role="tablist" aria-label="8 공략 갈래" tabindex="-1" onkeydown="stgSubKey(event)">
+      <button class="stg-subtab on" data-sub="map" role="tab" aria-selected="true" onclick="stgSub('map')"><i>🗺️</i><span>야디지·코스</span><em>홀 공략</em></button>
+      <button class="stg-subtab" data-sub="audio" role="tab" aria-selected="false" onclick="stgSub('audio')"><i>🎧</i><span>성우·팟캐스트</span><em>낭독</em></button>
+      <button class="stg-subtab" data-sub="caddy" role="tab" aria-selected="false" onclick="stgSub('caddy')"><i>🤖</i><span>AI 캐디</span><em>원탭 질문</em></button>
+      <button class="stg-subtab" data-sub="hall" role="tab" aria-selected="false" onclick="stgSub('hall')"><i>🏆</i><span>명품 12선</span><em>도감</em></button>
+    </nav>
+
+    <!-- ③ 서브탭 1 : 🗺️ 야디지·코스 — 코스 탭 · 1H~9H 퀵 점프 · 홀별 야디지 카드 -->
+    <section class="stg-subpane" id="stgPaneMap" role="tabpanel" aria-label="야디지·코스">
+      <div class="stg-lc">
+        <div class="stg-lc-hd"><b id="stgLeadName">—</b><em id="stgLeadTag"></em></div>
+        <p id="stgLeadLine">구장을 고르면 그 구장의 코스 탭과 1번 홀부터 마지막 홀까지의 야디지가 여기 펼쳐집니다.</p>
+        <div class="stg-lc-chips" id="stgLeadChips"></div>
+      </div>
+      <div id="stgSelMap"></div>
+      <details class="yd-guide">
+        <summary>📖 이 탭 사용법 · 확인 범위</summary>
+        <p class="stg-lead">내가 갈 <b>한 구장</b>을 골라 <b>1번 홀부터 마지막 홀까지</b> 빠뜨리지 않고 볼 수 있습니다. 위 <b>4칸</b>이 이 탭의 갈래입니다 — <b>🗺️ 야디지·코스</b>(코스 탭·1~9홀 퀵 점프·홀별 카드·메모), <b>🎧 성우·팟캐스트</b>(성우 6명·배속·구장 전체 듣기·팟캐스트), <b>🤖 AI 캐디</b>(샷 단계·공 위치·경사·바람 원탭 질문), <b>🏆 명품 12선</b>(전국 12곳 도감·바로 전환). <b>1호 양평누리 36홀</b>·<b>2호 포천 한여울 36홀</b>·<b>3호 의성 비안 36홀</b>·<b>4호 경산 하양 물빛 27홀</b>·<b>5호 예천 한천 36홀</b>·<b>6호 화천 산천어 36홀</b>·<b>7호 구미 동락 36홀</b>·<b>8호 양산 황산 36홀</b>·<b>9호 영천 웨스트우드 27홀</b>·<b>10호 성주 피닉스 36홀</b>·<b>11호 울진 왕피천 36홀</b>·<b>12호 창원 대산면 2구장 36홀</b>은 홀마다 사실 기반 야디지 도식·현장감 일러스트·컨디션 보정·실제 라운딩 영상까지 담았고(울진은 녹음 MP3 없이 AI·폰 성우가 낭독), 다른 구장도 홀마다 <b>티샷 조준·스윙 강도·세컨드·위험·공격/안전 루트·퍼트</b> 6칸 실전 공략을 담았고, 홀별 표가 공개되지 않은 4개 구장은 코스 단위로 적었습니다. <b>📖 구장 상세</b>를 펼치면 총평·지형·승부처·현장 포인트·주의·근거·영상까지, <b>📋 공략 복사·저장</b> 단추도 그 안에 있습니다.</p>
+        <p class="stg-note" style="margin:0;">📌 홀별 파·거리는 구장 코스표를 그대로 옮기고 합계를 다시 더해 검산했습니다. 표기 차이·확인 범위는 카드의 <b>확인 범위</b>와 <b>홀 표 메모</b>에 적었습니다. 거리·휴장·요금은 바뀔 수 있으니 방문 전에 구장에 확인하세요.</p>
+      </details>
+    </section>
+
+    <!-- ④ 서브탭 2 : 🎧 성우·팟캐스트 — 성우 6명 → 배속 순서 그대로 · 구장 팟캐스트 -->
+    <section class="stg-subpane" id="stgPaneAudio" role="tabpanel" aria-label="성우·팟캐스트" hidden>
+      <div class="stg-lc">
+        <div class="stg-lc-hd"><b>🎧 성우 · 팟캐스트</b><em>성우 먼저 → 배속</em></div>
+        <p>성우를 고르고 배속을 맞춘 뒤 <b>[▶ 구장 전체 듣기]</b>를 누르면 지금 구장 1번 홀부터 이어서 읽습니다. 아래 <b>🎙️ 팟캐스트</b>는 남·녀 성우 2명이 1분으로 요약합니다.</p>
+        <div class="stg-lc-chips"><span>성우 6명</span><span>0.7~1.6× · 0.1 단위</span><span>구장공략 1.0× · 팟캐스트 1.01×</span><span>오프라인 낭독</span></div>
+      </div>
     <section class="yd-deck" aria-label="오디오 스튜디오 데크">
       <div class="yd-deck-hd">
         <span class="yd-deck-t">🎛️ 스튜디오 데크</span>
@@ -11195,7 +11549,29 @@ body.pg-cert-on .ai-fab { display: none; }
         <p class="ypn-vnote" style="margin-top:6px;">※ 2026-11-28 일부 다국어 성우 서버가 응답하지 않아, 묵직한 베테랑·활기찬 캐디·부드러운 해설·듬직한 원로·빠른 요약은 한국어 성우(인준·선희)를 높낮이와 속도로 확실히 달리해 만들었습니다. 차분한 아나운서·다정한 여 코치·밝은 안내 성우는 원래 음성 그대로입니다.</p>
       </details>
     </section>
+      <div class="stg-sec-t stg-podlab">🎙️ 구장 팟캐스트 <em id="stgPodName">—</em></div>
+      <div id="stgSelPod"></div>
+    </section>
 
+    <!-- ⑤ 서브탭 3 : 🤖 AI 캐디 — 원탭 필드 키캡 · 즉시 답변·음성 -->
+    <section class="stg-subpane" id="stgPaneCaddy" role="tabpanel" aria-label="AI 캐디" hidden>
+      <div class="stg-lc">
+        <div class="stg-lc-hd"><b>🤖 AI 캐디</b><em>장갑 낀 손으로 한 번에</em></div>
+        <p>홀을 고르고 <b>샷 단계·공 위치·경사·바람</b> 키캡을 누르면 그 홀 제원에 맞춰 지금 칠 한 타만 골라 <b>바로 읽어</b> 드립니다.</p>
+        <div class="stg-lc-chips"><span>티샷 · 세컨샷 · 퍼팅</span><span>페어웨이 · 러프 · 벙커</span><span>오르막 · 내리막</span><span>맞바람 · 뒷바람 · 위험구역</span></div>
+      </div>
+      <div id="stgSelCaddy"></div>
+    </section>
+
+    <!-- ⑥ 서브탭 4 : 🏆 명품 12선·도감 — 누르면 그 구장 야디지로 -->
+    <section class="stg-subpane" id="stgPaneHall" role="tabpanel" aria-label="명품 12선·도감" hidden>
+      <div class="stg-lc">
+        <div class="stg-lc-hd"><b>🏆 전국 명품 모범 구장 12선</b><em id="stgHallTotal">—</em></div>
+        <p>1호 영등포 양평누리부터 12호 창원 대산면까지 — 카드를 누르면 그 구장이 골라지고 <b>🗺️ 야디지·코스</b>로 바로 넘어갑니다.</p>
+        <div class="stg-lc-chips"><span>12곳</span><span>홀별 8요소 공략</span><span>현장 라운딩 근거</span><span>유튜브 실전 영상</span></div>
+      </div>
+      <div class="stg-hall" id="stgHall"></div>
+      <div class="stg-morelab"><b>🔎 전체 구장</b><em>이름·지역으로 찾기</em></div>
     <section class="yd-find">
       <div class="yd-find-hd"><span>🗺️ 구장 찾기</span><p class="stg-count" id="stgCount">28개 구장</p></div>
       <div class="stg-regions" id="stgRegions"></div>
@@ -11204,14 +11580,8 @@ body.pg-cert-on .ai-fab { display: none; }
         <button onclick="clearStrategySearch()">지우기</button>
       </div>
     </section>
-
-    <details class="yd-guide">
-      <summary>📖 이 탭 사용법 · 확인 범위</summary>
-      <p class="stg-lead">내가 갈 <b>한 구장</b>을 골라 <b>1번 홀부터 마지막 홀까지</b> 빠뜨리지 않고 들을 수 있습니다. <b>1호 양평누리 36홀</b>·<b>2호 포천 한여울 36홀</b>·<b>3호 의성 비안 36홀</b>·<b>4호 경산 하양 물빛 27홀</b>·<b>5호 예천 한천 36홀</b>·<b>6호 화천 산천어 36홀</b>·<b>7호 구미 동락 36홀</b>·<b>8호 양산 황산 36홀</b>·<b>9호 영천 웨스트우드 27홀</b>·<b>10호 성주 피닉스 36홀</b>·<b>11호 울진 왕피천 36홀</b>·<b>12호 창원 대산면 2구장 36홀</b>은 홀마다 사실 기반 야디지 도식·현장감 일러스트·컨디션 보정·실제 라운딩 영상까지 담았고(울진은 녹음 MP3 없이 AI·폰 성우가 낭독), 다른 구장도 홀마다 <b>티샷 조준·스윙 강도·세컨드·위험·공격/안전 루트·퍼트</b> 6칸 실전 공략을 담았고, 홀별 표가 공개되지 않은 4개 구장은 코스 단위로 적었습니다. 카드 안에서 <b>성우 6명 · 전체 듣기 · 홀 지정 · 복사 · 저장 · MP3</b>와, <b>낭독하는 홀의 야디지가 자동으로 따라오는 싱크 레이어</b>까지 됩니다. 구장 카드 맨 위 <b>[🎙️ 팟캐스트]</b> 탭을 누르면 랜덤 남·녀 성우 2명이 그 구장을 1분으로 요약해 줍니다.</p>
-      <p class="stg-note" style="margin:0;">📌 홀별 파·거리는 구장 코스표를 그대로 옮기고 합계를 다시 더해 검산했습니다. 표기 차이·확인 범위는 카드의 <b>확인 범위</b>와 <b>홀 표 메모</b>에 적었습니다. 거리·휴장·요금은 바뀔 수 있으니 방문 전에 구장에 확인하세요.</p>
-    </details>
-
-    <div id="stgList"></div>
+      <div class="stg-morelist" id="stgMoreList"></div>
+    </section>
   </div>
 
   <!-- TAB 9: 🎓 AI 학교 -->
@@ -38156,16 +38526,18 @@ function openStrategy(slug) {
   strategyRegion = "all"; strategyQuery = "";
   const inp = document.getElementById("stgSearchInput"); if (inp) inp.value = "";
   switchTab("strategy");
-  renderStrategies();
+  if (strategyBySlug(slug)) stgSetCourse(slug, true);
+  stgSub("map", true, true);
+  stgHallRender();
+  pgNavCommit(__navBefore);
   setTimeout(function () {
+    stgScrollToBar();
     const el = document.getElementById("stg-" + slug);
     if (el) {
-      try { el.scrollIntoView({ block: "start", behavior: "smooth" }); } catch (e) {}
       el.classList.add("flash");
       setTimeout(function () { el.classList.remove("flash"); }, 3000);
     }
   }, 120);
-  pgNavCommit(__navBefore);
 }
 function setStrategyRegion(r) {
   strategyRegion = r;
@@ -38318,12 +38690,611 @@ function strategyCardHtml(c) {
       '<button class="stg-btn stg-sch" data-slug="' + c.slug + '" onclick="schPrepFromCourse(this.dataset.slug)">🎓 이 구장 3분 예습</button>' +
     "</div></div>";
 }
-function renderStrategies() {
-  try { if (PG_POD.playing) pgPodStop(true); } catch (e) {}
-  const box = document.getElementById("stgList");
-  const cnt = document.getElementById("stgCount");
+/* =====================================================================
+   v2.17 : ⛳ 8 공략 — '탭 인 탭' 4칸 (동작부)
+   ① 구장 선택은 하나 — 마스트헤드 셀렉트(#stgCourseSel)와 데크 셀렉트(#stgDeckCourse)를
+      같은 구장으로 묶고, 고른 구장은 이 폰에만 기억한다(parkgolf_stg_sel_v217).
+   ② 카드 본문은 strategyCardHtml 을 그대로 써서 한 구장만 옮겨 담는다:
+      홀 공략(.stg-holes)은 칸 앞, 나머지(총평·지형·승부처·현장·주의·근거·복사/저장)는
+      [📖 구장 상세] 접이식. 데이터·id·낭독·메모·팟캐스트 로직은 손대지 않는다.
+   ③ 서브탭은 sticky 바. 칸마다 스크롤 위치를 기억하고, 처음 여는 칸은 바 바로 아래에서 시작.
+   ④ 🤖 AI 캐디 칸은 aiNextShotLines(모달과 같은 엔진)로 그 자리에서 답하고 바로 읽는다. */
+var STG_SEL_KEY = "parkgolf_stg_sel_v217";
+var STG_SUB_KEY = "parkgolf_stg_sub_v217";
+var STG_SUB_ORDER = ["map", "audio", "caddy", "hall"];
+var STG_SUB_PANE = { map: "stgPaneMap", audio: "stgPaneAudio", caddy: "stgPaneCaddy", hall: "stgPaneHall" };
+var stgSelSlug = "";
+var stgSubNow = "map";
+var stgSubY = { map: 0, audio: 0, caddy: 0, hall: 0 };
+var stgSubSeen = { map: true, audio: false, caddy: false, hall: false };
+var STG_CDY = { ckey: "", h: 0, stage: "", last: null };
+
+function stgPremiumNo(c) {
+  var m = String((c && c.pick) || "").match(/([0-9]+)\s*호/);
+  return m ? parseInt(m[1], 10) : 99;
+}
+/* 명품 1호~12호 먼저, 나머지는 원래 순서 그대로 */
+function stgCourseList() {
+  var list = (STRATEGY_DB.courses || []).slice();
+  list.sort(function (a, b) {
+    var pa = a.pick ? 1 : 0, pb = b.pick ? 1 : 0;
+    if (pa !== pb) return pb - pa;
+    if (pa) return stgPremiumNo(a) - stgPremiumNo(b);
+    return 0;
+  });
+  return list;
+}
+function stgSelInit() {
+  if (stgSelSlug) return;
+  try {
+    var v = localStorage.getItem(STG_SEL_KEY) || localStorage.getItem("pg_stg_deck_course_v1") || "";
+    if (v && strategyBySlug(v)) stgSelSlug = v;
+  } catch (e) {}
+  try {
+    var s = localStorage.getItem(STG_SUB_KEY) || "";
+    if (STG_SUB_ORDER.indexOf(s) >= 0) stgSubNow = s;
+  } catch (e) {}
+  if (STG_SUB_ORDER.indexOf(stgSubNow) < 0) stgSubNow = "map";
+}
+function stgSel() {
+  stgSelInit();
+  if (stgSelSlug && strategyBySlug(stgSelSlug)) return stgSelSlug;
+  var l = stgCourseList();
+  stgSelSlug = l.length ? l[0].slug : "";
+  return stgSelSlug;
+}
+function stgOptLabel(c) {
+  var head = c.pick ? String(c.pick).replace(/\s*명품 모범 구장\s*/, "") : "";
+  return head ? head + " · " + c.name : c.name;
+}
+function stgFillSelects() {
+  var opts = stgCourseList().map(function (c) {
+    return '<option value="' + factEsc(c.slug) + '">' + factEsc(stgOptLabel(c)) + "</option>";
+  }).join("");
+  var slug = stgSel();
+  ["stgCourseSel", "stgDeckCourse"].forEach(function (id) {
+    var sel = document.getElementById(id);
+    if (!sel) return;
+    sel.innerHTML = opts;
+    if (slug) sel.value = slug;
+  });
+}
+
+/* ---------- 구장 바꾸기 ---------- */
+function stgSetCourse(slug, quiet) {
+  if (!strategyBySlug(slug)) return;
+  var before = stgSel();
+  if (before !== slug) {
+    /* 구장이 바뀌면 그 구장 소리·열어 둔 홀은 접는다 */
+    try { if (STG_HOLE.slug) stopStrategyHoles(false); } catch (e) {}
+    try { if (PG_POD.playing || PG_POD.paused) pgPodStop(true); } catch (e) {}
+    try { stopAiCaddySpeech(false); } catch (e) {}
+    stgSelSlug = slug;
+    STG_CUR = { slug: "", ckey: "", h: 0 };
+    STG_CDY = { ckey: "", h: 0, stage: "", last: null };
+  }
+  try { localStorage.setItem(STG_SEL_KEY, slug); localStorage.setItem("pg_stg_deck_course_v1", slug); } catch (e) {}
+  stgFillSelects();
+  stgPanesRender();
+  stgHallRender();
+  if (!quiet) {
+    var c = strategyBySlug(slug);
+    if (c) showToast("⛳ " + c.name + " — " + ((c.holeCount || (c.holes || []).length) || "") + "홀 공략으로 바꿨습니다.");
+  }
+}
+
+/* ---------- 마스트헤드 · 리드 ---------- */
+function stgLeadLine(c) {
+  var t = String((c && (c.overview || c.verdict)) || "").replace(/\s+/g, " ").trim();
+  if (t.length > 96) {
+    var cut = t.slice(0, 96);
+    var dot = cut.lastIndexOf(". ");
+    t = (dot > 30 ? cut.slice(0, dot + 1) : cut.replace(/[\s,·]+$/, "") + "…");
+  }
+  return t;
+}
+function stgLeadChips(c) {
+  var hc = c.holeCount || (c.holes || []).length;
+  var out = [];
+  if (hc) out.push('<span>' + hc + "홀</span>");
+  if (c.parTotal) out.push("<span>파" + c.parTotal + "</span>");
+  if (c.length) out.push("<span>" + factEsc(String(c.length).split(" (")[0]) + "</span>");
+  var t3 = (c.top3 || []).map(function (t) { return t.h; }).filter(Boolean).slice(0, 3);
+  if (t3.length) out.push('<span class="hot">승부처 ' + factEsc(t3.join(" · ")) + "</span>");
+  if (!t3.length && c.fee) out.push("<span>" + factEsc(String(c.fee).split("·")[0].trim()) + "</span>");
+  return out.join("");
+}
+function stgMastPaint(c) {
+  var hc = c.holeCount || (c.holes || []).length;
+  var tag = document.getElementById("ydPickTag");
+  if (tag) tag.textContent = c.pick ? String(c.pick).replace(/\s*명품 모범 구장\s*/, " 명품") : strategyRegionLabel(c.region);
+  var meta = document.getElementById("ydPickMeta");
+  if (meta) {
+    meta.innerHTML = "🏌️ <b>" + hc + "홀</b>" + (c.parTotal ? " · 파<b>" + c.parTotal + "</b>" : "") +
+      (c.length ? " · " + factEsc(String(c.length).split(" (")[0]) : "") +
+      (c.city ? " · " + factEsc(c.city) : "");
+  }
+  var nm = document.getElementById("stgLeadName");
+  if (nm) nm.textContent = c.name;
+  var tg = document.getElementById("stgLeadTag");
+  if (tg) tg.textContent = (c.pick ? c.pick : strategyRegionLabel(c.region)) + (c.city ? " · " + c.city : "");
+  var ln = document.getElementById("stgLeadLine");
+  if (ln) ln.textContent = stgLeadLine(c);
+  var ch = document.getElementById("stgLeadChips");
+  if (ch) ch.innerHTML = stgLeadChips(c);
+}
+
+/* ---------- 🗺️ 칸 : 한 구장 카드 → 홀 공략 앞 + [📖 구장 상세] ---------- */
+function stgMapRender(c) {
+  var host = document.getElementById("stgSelMap");
+  if (!host) return;
+  if (host.dataset.slug === c.slug && host.querySelector("#stg-" + c.slug)) return;
+  var tmp = document.createElement("div");
+  tmp.innerHTML = strategyCardHtml(c);
+  var card = tmp.firstElementChild;
+  if (!card) { host.innerHTML = ""; return; }
+  var top = card.querySelector(".stg-top");
+  var ver = "";
+  if (top) {
+    var vv = top.querySelector(".stg-check");
+    ver = vv ? String(vv.textContent || "").trim() : "";
+    top.parentNode.removeChild(top);
+  }
+  [".pg-pod-switch", ".pg-pod-panel"].forEach(function (s) {
+    var n = card.querySelector(s);
+    if (n && n.parentNode) n.parentNode.removeChild(n);
+  });
+  var body = card.querySelector(".pg-course-body");
+  var strip = document.createElement("div");
+  strip.className = "stg-strip";
+  if (body) {
+    [".ypn-hero", ".stg-thumb-t", ".stg-thumbs"].forEach(function (s) {
+      var n = body.querySelector(s);
+      if (n) { body.removeChild(n); strip.appendChild(n); }
+    });
+  }
+  var holeHost = document.createElement("div");
+  holeHost.className = "stg-holehost";
+  holeHost.id = "stgHoleHost";
+  var holeSec = body ? body.querySelector(".stg-holes") : null;
+  if (holeSec) { body.removeChild(holeSec); holeHost.appendChild(holeSec); }
+
+  var det = document.createElement("details");
+  det.className = "stg-info";
+  det.innerHTML = "<summary><b>📖 구장 상세</b><em>총평·지형·승부처·현장·주의·근거·복사</em></summary>";
+  var inner = document.createElement("div");
+  inner.className = "stg-info-b";
+  if (ver) {
+    var pv = document.createElement("p");
+    pv.className = "stg-verline";
+    pv.textContent = "✔ 확인 범위 — " + ver;
+    inner.appendChild(pv);
+  }
+  if (body) inner.appendChild(body);
+  [".stg-src", ".stg-btns"].forEach(function (s) {
+    var n = card.querySelector(s);
+    if (n) inner.appendChild(n);
+  });
+  det.appendChild(inner);
+
+  var wrap = document.createElement("div");
+  wrap.className = "stg-card stg-card-live";
+  wrap.id = "stg-" + c.slug;
+  if (strip.hasChildNodes()) wrap.appendChild(strip);
+  /* 접힌 [📖 구장 상세]를 홀 앞에 — 48px 한 줄이라 홀 흐름을 가리지 않으면서 총평·근거가 바로 보인다 */
+  wrap.appendChild(det);
+  wrap.appendChild(holeHost);
+
+  host.innerHTML = "";
+  host.appendChild(wrap);
+  host.dataset.slug = c.slug;
+
+  /* 앱을 다시 열거나 탭을 오가도 열어 둔 홀 상세를 그 카드 아래로 되살린다 */
+  if (STG_CUR && STG_CUR.slug === c.slug) {
+    var h = (c.holes || []).filter(function (x) { return x.c === STG_CUR.ckey && x.h === STG_CUR.h; })[0];
+    var d = document.getElementById("stgHole-" + c.slug);
+    if (h && d) { d.innerHTML = stgHoleDetailHtml(c, h); try { stgPlaceDetail(c.slug); } catch (e) {} }
+  }
+}
+
+/* ---------- 🎧 칸 : 팟캐스트 ---------- */
+function stgPodRender(c) {
+  var host = document.getElementById("stgSelPod");
+  if (!host) return;
+  var nm = document.getElementById("stgPodName");
+  if (nm) nm.textContent = c.name;
+  if (host.querySelector("#pgPod-" + c.slug)) return;
+  try { host.innerHTML = pgPodHtml(c); } catch (e) { host.innerHTML = ""; }
+  try { pgPodStateAll(); } catch (e) {}
+}
+
+/* ---------- 🤖 칸 : AI 캐디 필드 키캡 ---------- */
+function stgCdyHoles(c, ckey) {
+  var hs = (c.holes || []).filter(function (h) { return h.c === ckey; });
+  if (hs.length) return hs;
+  var out = [];
+  for (var i = 1; i <= 9; i++) out.push({ c: ckey, cl: stgHoleLabel(c, ckey), h: i, par: null, m: null, guess: true });
+  return out;
+}
+function stgCdyKeys(c) {
+  var keys = stgHoleCourseKeys(c);
+  if (!keys.length) keys = aiSitFallbackKeys(c);
+  return keys.length ? keys : ["A"];
+}
+function stgCdySync(c) {
+  var keys = stgCdyKeys(c);
+  if (keys.indexOf(STG_CDY.ckey) < 0) STG_CDY.ckey = keys[0];
+  var hs = stgCdyHoles(c, STG_CDY.ckey);
+  if (!hs.filter(function (h) { return h.h === STG_CDY.h; }).length) STG_CDY.h = hs.length ? hs[0].h : 1;
+}
+function stgCdyHoleObj(c) {
+  var cc = c || strategyBySlug(stgSel());
+  if (!cc) return null;
+  return stgCdyHoles(cc, STG_CDY.ckey).filter(function (h) { return h.h === STG_CDY.h; })[0] || null;
+}
+function stgCdyRender(c) {
+  var host = document.getElementById("stgSelCaddy");
+  if (!host) return;
+  stgCdySync(c);
+  var keys = stgCdyKeys(c);
+  var hs = stgCdyHoles(c, STG_CDY.ckey);
+  var cur = stgCdyHoleObj(c) || hs[0];
+  var hc = c.holeCount || (c.holes || []).length;
+  var tabs = keys.map(function (k) {
+    return '<button class="stg-cdy-ctab' + (k === STG_CDY.ckey ? " on" : "") + '" onclick="stgCdyKey(\'' + k + '\')">' +
+      factEsc(stgHoleLabel(c, k)) + "</button>";
+  }).join("");
+  var holes = hs.map(function (h) {
+    return '<button class="' + (h.h === STG_CDY.h ? "on" : "") + '" onclick="stgCdyHole(' + h.h + ')" aria-label="' +
+      stgForcedesc(h.cl + " " + h.h + "번 홀 고르기") + '">' + h.h +
+      "<em>" + (ypnHasPar(h) ? "파" + h.par : "파?") + "</em></button>";
+  }).join("");
+  var now = "";
+  if (cur) {
+    var planTee = "";
+    try {
+      planTee = stgHolePlan(cur).tee || "";
+      if (ypnIs(c)) planTee = ypnFill(planTee, ypnAdj(cur));
+    } catch (e) {}
+    now = '<div class="stg-cdy-now" id="stgCdyNow">📍 <b>' + factEsc(cur.cl + " " + cur.h + "번") + "</b> · " +
+      factEsc(ypnPM(cur, " · ")) +
+      (ypnKnown(cur) && planTee ? " — 🎯 " + factEsc(planTee) : " — 홀별 제원이 공개되지 않아 단계별 정석으로 답합니다") +
+      "</div>";
+  }
+  var kbtn = function (stage, label) {
+    return '<button onclick="stgCdyAsk(\'' + stage + '\')">' + label + "</button>";
+  };
+  var wbtn = function (w, label) {
+    return '<button onclick="stgCdyWord(\'' + w + '\')">' + label + "</button>";
+  };
+  host.innerHTML = '<div class="stg-cdy">' +
+    '<div class="stg-cdy-course">' + factEsc(c.name) + "<span>" + hc + "홀</span>" +
+      (c.parTotal ? "<span>파" + c.parTotal + "</span>" : "") + "</div>" +
+    '<div class="stg-cdy-ctabs" id="stgCdyCtabs">' + tabs + "</div>" +
+    '<div class="stg-cdy-holes" id="stgCdyHoles">' + holes + "</div>" +
+    now +
+    '<div class="stg-cdy-grp"><span class="stg-cdy-gt">🎯 샷 단계 — 지금 칠 한 타</span><div class="stg-cdy-row">' +
+      kbtn("tee", "🎯 티샷") + kbtn("second", "↗️ 세컨샷") + kbtn("putt", "⛳ 퍼팅") + kbtn("", "🏌️ 다음 샷") +
+    "</div></div>" +
+    '<div class="stg-cdy-grp"><span class="stg-cdy-gt">📍 지금 공 위치</span><div class="stg-cdy-row">' +
+      wbtn("페어웨이", "🛣️ 페어웨이") + wbtn("러프", "🌿 러프") + wbtn("벙커", "🏖️ 벙커") + wbtn("그린 앞", "🟢 그린 앞") +
+    "</div></div>" +
+    '<div class="stg-cdy-grp"><span class="stg-cdy-gt">⛰️ 경사·바람</span><div class="stg-cdy-row">' +
+      wbtn("오르막", "⛰️ 오르막") + wbtn("내리막", "⬇️ 내리막") + wbtn("맞바람", "🌬️ 맞바람") + wbtn("뒷바람", "💨 뒷바람") +
+    "</div></div>" +
+    '<div class="stg-cdy-grp"><span class="stg-cdy-gt">⚠️ 위험구역 — 이 홀에서 조심할 곳</span><div class="stg-cdy-row">' +
+      '<button class="warn wide" onclick="stgCdyRisk()">⚠️ 위험·안전 루트 바로 보기</button>' +
+    "</div></div>" +
+    '<div class="stg-cdy-ans" id="stgCdyAns"><p class="stg-cdy-hint">위 키캡을 누르면 이 홀 제원에 맞춘 답이 여기에 뜨고, 고른 성우가 그대로 읽어 줍니다. 말로 묻고 싶으면 아래 [🎙️ 말로 묻기]를 누르세요.</p></div>' +
+    '<button class="stg-cdy-open" onclick="stgCdyOpenModal()">🎙️ 말로 묻기 — AI 캐디 열기</button>' +
+    '<p class="stg-pane-note">※ 앱 안의 자료(홀별 8요소 공략·로컬룰·협회 규칙)로만 답합니다. 대회에서는 그날 요강과 로컬룰이 먼저입니다.</p>' +
+    "</div>";
+  STG_CDY.last = null;
+  stgCdyPaintKeys();
+}
+function stgCdyPaintKeys() {
+  var stageBtns = document.querySelectorAll("#stgSelCaddy .stg-cdy-row > button");
+  /* 샷 단계 키만 .on 으로 남긴다(공 위치·경사 키는 한 번 누르면 답만 바뀐다) */
+  for (var i = 0; i < stageBtns.length; i++) {
+    var t = stageBtns[i].getAttribute("onclick") || "";
+    var on = STG_CDY.stage && t.indexOf("stgCdyAsk('" + STG_CDY.stage + "')") >= 0;
+    stageBtns[i].classList.toggle("on", !!on);
+  }
+}
+function stgCdyKey(k) {
+  var c = strategyBySlug(stgSel());
+  if (!c) return;
+  STG_CDY.ckey = k;
+  STG_CDY.h = 0;
+  stgCdyRender(c);
+}
+function stgCdyHole(n) {
+  var c = strategyBySlug(stgSel());
+  if (!c) return;
+  STG_CDY.h = parseInt(n, 10) || 1;
+  stgCdyRender(c);
+}
+function stgCdyPaint(it) {
+  var box = document.getElementById("stgCdyAns");
   if (!box) return;
-  const reg = document.getElementById("stgRegions");
+  var lines = (it.lines || []).map(function (l) { return "<li>" + factEsc(l) + "</li>"; }).join("");
+  box.innerHTML = '<div class="stg-cdy-card">' +
+    '<div class="stg-cdy-card-hd"><span class="stg-cdy-cat">' + factEsc((it.icon || "🎯") + " " + it.cat) + "</span>" +
+      '<span class="stg-cdy-cat">' + factEsc(it.holeLabel || "") + "</span></div>" +
+    '<p class="stg-cdy-t">' + factEsc(it.title) + "</p>" +
+    "<ul>" + lines + "</ul>" +
+    (it.note ? '<p class="stg-cdy-note">' + factEsc(it.note) + "</p>" : "") +
+    '<div class="stg-cdy-btns">' +
+      '<button class="pri" onclick="stgCdyAgain()">🔊 다시 듣기</button>' +
+      '<button onclick="stgCdyOpenModal()">🎙️ 말로 묻기</button>' +
+      '<button onclick="stgCdyToHole()">📖 이 홀 공략</button>' +
+    "</div></div>";
+}
+/* v2.17 : 필드에서 한 번 누를 때 277MB AI 성우 모델을 갑자기 받지 않는다 —
+   AI 성우가 이미 준비돼 있으면 그 목소리로, 아니면 폰 성우로 곧바로 읽는다. */
+function stgCdyVoiceMode() {
+  var aiReady = false;
+  try { aiReady = !!(window.PG_TTS && PG_TTS.ready && PG_TTS.ready()); } catch (e) {}
+  var wantAI = false;
+  try { wantAI = (typeof pgEngineIsAI === "function") && pgEngineIsAI(); } catch (e) {}
+  return { mode: (wantAI && aiReady) ? "ai" : "phone", wantAI: wantAI, aiReady: aiReady };
+}
+function stgCdySpeak(it) {
+  var txt = "";
+  try { txt = aiSpeakHole(it); } catch (e) { return; }
+  try { stopAiCaddySpeech(false); } catch (e) {}
+  var v = stgCdyVoiceMode();
+  if (v.mode === "ai") {
+    try { if (speakAiCaddy(txt, true) !== false) return; } catch (e) {}
+  }
+  try { speakAiCaddyPhone(txt); } catch (e) {}
+  it.note = (v.wantAI && !v.aiReady)
+    ? "📱 폰 성우로 바로 읽었습니다 — 🤖 AI 성우 6명은 🎧 성우·팟캐스트 칸에서 한 번만 준비하면 그 목소리로 읽습니다(약 277MB, Wi-Fi 권장)."
+    : "";
+  var box = document.getElementById("stgCdyAns");
+  var card = box ? box.querySelector(".stg-cdy-card") : null;
+  if (card && it.note) {
+    var p = card.querySelector(".stg-cdy-note");
+    if (!p) {
+      p = document.createElement("p");
+      p.className = "stg-cdy-note";
+      var btns = card.querySelector(".stg-cdy-btns");
+      if (btns && btns.parentNode === card) card.insertBefore(p, btns); else card.appendChild(p);
+    }
+    p.textContent = it.note;
+  }
+}
+function stgCdySay(stage, words, cat) {
+  var c = strategyBySlug(stgSel());
+  if (!c) return;
+  stgCdySync(c);
+  var h = stgCdyHoleObj(c);
+  if (!h) { showToast("이 구장은 홀별 제원이 없어 코스 단위로 답합니다."); return; }
+  var sit = { words: words || [], dist: 0, stage: stage || "" };
+  var stageName = stage ? aiShotStageName(stage) : "";
+  var it = {
+    icon: "🎯",
+    cat: cat || (stage ? (stageName + " 공략") : "다음 샷 공략"),
+    title: h.cl + " " + h.h + "번 · " + ypnPM(h, " · "),
+    lines: aiNextShotLines(c, h, sit),
+    ref: "8.공략 · " + c.name,
+    holeLabel: h.cl + " " + h.h + "번 홀",
+    slug: c.slug, ckey: h.c, h: h.h
+  };
+  STG_CDY.last = it;
+  STG_CDY.stage = stage || "";
+  stgCdyPaintKeys();
+  stgCdyPaint(it);
+  stgCdySpeak(it);
+}
+function stgCdyAsk(stage) {
+  STG_CDY.stage = stage || "";
+  stgCdySay(stage, [], "");
+}
+function stgCdyWord(w) {
+  STG_CDY.stage = "";
+  stgCdySay("", [w], "다음 샷 · " + w);
+}
+function stgCdyRisk() {
+  var c = strategyBySlug(stgSel());
+  if (!c) return;
+  var h = stgCdyHoleObj(c);
+  if (!h) return;
+  var L = ["📍 " + h.cl + " " + h.h + "번 · " + ypnPM(h, " · ")];
+  if (h.risk) L.push("⚠️ 위험구역: " + h.risk);
+  if (h.safe) L.push("🛡️ 안전 루트: " + h.safe);
+  if (h.attack) L.push("⚔️ 공격 루트: " + h.attack);
+  if (!h.risk && !h.safe && !h.attack) L.push("이 홀은 위험·안전 루트가 따로 적혀 있지 않습니다. 그린을 넘기지 말고 한 뼘 짧게 잡으세요.");
+  var it = {
+    icon: "⚠️", cat: "위험구역", title: h.cl + " " + h.h + "번 · " + ypnPM(h, " · "),
+    lines: L, ref: "8.공략 · " + c.name, holeLabel: h.cl + " " + h.h + "번 홀",
+    slug: c.slug, ckey: h.c, h: h.h
+  };
+  STG_CDY.last = it;
+  STG_CDY.stage = "";
+  stgCdyPaintKeys();
+  stgCdyPaint(it);
+  stgCdySpeak(it);
+}
+function stgCdyAgain() {
+  if (STG_CDY.last) stgCdySpeak(STG_CDY.last);
+  else showToast("먼저 위 키캡을 눌러 답을 받아 주세요.");
+}
+function stgCdyOpenModal() {
+  var c = strategyBySlug(stgSel());
+  if (!c) return;
+  var h = stgCdyHoleObj(c);
+  if (!h) { openAiCaddy(); return; }
+  aiCaddyPrefill(c.slug, h.c, h.h, STG_CDY.stage || "");
+}
+function stgCdyOpenSel() {
+  var c = strategyBySlug(stgSel());
+  if (!c) { openAiCaddy(); return; }
+  stgCdySync(c);
+  var h = stgCdyHoleObj(c);
+  if (h) aiCaddyPrefill(c.slug, h.c, h.h, STG_CDY.stage || "");
+  else openAiCaddy();
+}
+function stgCdyToHole() {
+  var c = strategyBySlug(stgSel());
+  var h = c ? stgCdyHoleObj(c) : null;
+  if (!c || !h) return;
+  openStrategyHole(c.slug, h.c, h.h);
+}
+
+/* ---------- 🏆 칸 : 명품 12선 도감 + 전체 구장 ---------- */
+function stgHallCardHtml(c, sel) {
+  var no = stgPremiumNo(c);
+  var hc = c.holeCount || (c.holes || []).length;
+  var chips = [];
+  if (hc) chips.push(hc + "홀");
+  if (c.parTotal) chips.push("파" + c.parTotal);
+  if (c.length) chips.push(String(c.length).split(" (")[0]);
+  var t3 = (c.top3 || []).map(function (t) { return t.h; }).filter(Boolean).slice(0, 3);
+  return '<button class="stg-hallcard' + (c.slug === sel ? " on" : "") + '" onclick="stgGoCourse(\'' + c.slug + '\')" aria-label="' +
+    stgForcedesc(c.name + " — 이 구장 야디지로 가기") + '">' +
+    '<span class="stg-hallno"><b>' + (no < 99 ? no : "★") + "</b><em>" + (no < 99 ? "호" : "PICK") + "</em></span>" +
+    '<span class="stg-hallbd">' +
+      '<span class="stg-hallnm">' + factEsc(c.name) + "</span>" +
+      '<span class="stg-hallct">' + factEsc(c.city || "") + "</span>" +
+      '<span class="stg-hallchips">' + chips.map(function (x) { return "<i>" + factEsc(x) + "</i>"; }).join("") + "</span>" +
+      '<span class="stg-hallsum">' + factEsc(c.overview || c.verdict || "") + "</span>" +
+      (t3.length ? '<span class="stg-hallchips"><i>승부처 ' + factEsc(t3.join(" · ")) + "</i></span>" : "") +
+    "</span>" +
+    '<span class="stg-hallgo">야디지 →</span>' +
+  "</button>";
+}
+function stgHallRender() {
+  var hall = document.getElementById("stgHall");
+  var more = document.getElementById("stgMoreList");
+  var cnt = document.getElementById("stgCount");
+  if (!hall) return;
+  var all = stgCourseList();
+  var list = all.filter(strategyMatch);
+  var prem = list.filter(function (c) { return !!c.pick; });
+  var rest = list.filter(function (c) { return !c.pick; });
+  var sel = stgSel();
+  hall.innerHTML = prem.length ? prem.map(function (c) { return stgHallCardHtml(c, sel); }).join("")
+    : '<div class="stg-empty2">🔍 이 조건에 맞는 명품 구장이 없습니다.<br>아래 전체 구장에서 찾아보세요.</div>';
+  if (more) {
+    more.innerHTML = rest.length ? rest.map(function (c) {
+      var hc = c.holeCount || (c.holes || []).length;
+      return '<button class="stg-morerow' + (c.slug === sel ? " on" : "") + '" onclick="stgGoCourse(\'' + c.slug + '\')">' +
+        "<b>" + factEsc(c.name) + "</b><em>" + factEsc((c.city || "") + (hc ? " · " + hc + "홀" : "")) + "</em><i>→</i></button>";
+    }).join("") : '<div class="stg-empty2">🔍 찾는 구장이 없습니다.<br>이름이나 지역을 짧게 넣어 보세요.</div>';
+  }
+  if (cnt) cnt.textContent = list.length + "개 구장" + (strategyQuery ? " · “" + strategyQuery + "”" : "");
+  var tot = document.getElementById("stgHallTotal");
+  if (tot) {
+    var holes = 0;
+    all.filter(function (c) { return !!c.pick; }).forEach(function (c) { holes += (c.holes || []).length; });
+    var pn = all.filter(function (c) { return !!c.pick; }).length;
+    tot.textContent = pn + "곳 · " + holes.toLocaleString("ko-KR") + "홀";
+  }
+}
+
+/* ---------- 칸 그리기 / 서브탭 ---------- */
+function stgPanesRender() {
+  var c = strategyBySlug(stgSel());
+  if (!c) return;
+  stgMastPaint(c);
+  stgMapRender(c);
+  stgPodRender(c);
+  stgCdyRender(c);
+  try { stgDeckPaint(); } catch (e) {}
+  try { stgDeckTickStart(); } catch (e) {}
+  try { stgPlayButtons(); } catch (e) {}
+}
+function stgSubPaint() {
+  var bar = document.getElementById("stgSubtabs");
+  STG_SUB_ORDER.forEach(function (k) {
+    var on = k === stgSubNow;
+    var pane = document.getElementById(STG_SUB_PANE[k]);
+    if (pane) pane.hidden = !on;
+    var btn = bar ? bar.querySelector('.stg-subtab[data-sub="' + k + '"]') : null;
+    if (btn) {
+      btn.classList.toggle("on", on);
+      btn.setAttribute("aria-selected", on ? "true" : "false");
+      btn.setAttribute("tabindex", on ? "0" : "-1");
+    }
+  });
+}
+function stgStickyTop() {
+  var hd = document.querySelector(".header"), tb = document.querySelector(".tabs");
+  return Math.round((hd ? hd.getBoundingClientRect().height : 0) + (tb ? tb.getBoundingClientRect().height : 0));
+}
+function stgStickyVars() {
+  try {
+    var tb = document.querySelector(".tabs");
+    if (tb) {
+      var t = Math.round(tb.getBoundingClientRect().height);
+      if (t > 0) document.documentElement.style.setProperty("--tabs-h", t + "px");
+    }
+    /* 데크·칸이 숨겨져 있으면 높이가 0 이므로 마지막으로 잰 값을 그대로 둔다 */
+    var bar = document.getElementById("stgSubtabs");
+    if (bar) {
+      var h = Math.round(bar.getBoundingClientRect().height);
+      if (h > 0) document.documentElement.style.setProperty("--stg-subh", h + "px");
+    }
+  } catch (e) {}
+}
+function stgScrollMin() {
+  var bar = document.getElementById("stgSubtabs");
+  var spot = document.getElementById("stgBarSpot");
+  if (!bar) return 0;
+  var y0 = window.pageYOffset || document.documentElement.scrollTop || 0;
+  var base = (spot ? spot.getBoundingClientRect().top : bar.getBoundingClientRect().top) + y0;
+  return Math.max(0, Math.round(base - stgStickyTop() - 2));
+}
+function stgScrollToBar() {
+  var target = stgScrollMin();
+  try { window.scrollTo({ top: target, behavior: "auto" }); }
+  catch (e) { try { window.scrollTo(0, target); } catch (e2) {} }
+}
+function stgSub(key, skipScroll, noNav) {
+  if (STG_SUB_ORDER.indexOf(key) < 0) key = "map";
+  var nav = noNav ? null : pgNavBegin();
+  if (key !== stgSubNow) stgSubY[stgSubNow] = window.pageYOffset || document.documentElement.scrollTop || 0;
+  var first = !stgSubSeen[key];
+  stgSubSeen[key] = true;
+  stgSubNow = key;
+  try { localStorage.setItem(STG_SUB_KEY, key); } catch (e) {}
+  stgSubPaint();
+  stgStickyVars();
+  if (!skipScroll) {
+    var minY = stgScrollMin();
+    var maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    var want = (!first && stgSubY[key] > 0) ? stgSubY[key] : minY;
+    var target = Math.min(maxY, Math.max(minY, want));
+    try { window.scrollTo({ top: target, behavior: "auto" }); }
+    catch (e) { try { window.scrollTo(0, target); } catch (e2) {} }
+  }
+  var bar = document.getElementById("stgSubtabs");
+  if (bar) { try { bar.focus({ preventScroll: true }); } catch (e) {} }
+  if (!noNav) pgNavCommit(nav);
+}
+function stgSubKey(e) {
+  if (!e) return;
+  if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+  var idx = STG_SUB_ORDER.indexOf(stgSubNow);
+  var next = e.key === "ArrowRight" ? (idx + 1) % STG_SUB_ORDER.length : (idx + STG_SUB_ORDER.length - 1) % STG_SUB_ORDER.length;
+  e.preventDefault();
+  stgSub(STG_SUB_ORDER[next]);
+  var bar = document.getElementById("stgSubtabs");
+  var nb = bar ? bar.querySelector('.stg-subtab[data-sub="' + STG_SUB_ORDER[next] + '"]') : null;
+  if (nb) { try { nb.focus({ preventScroll: true }); } catch (e2) {} }
+}
+function stgGoCourse(slug) {
+  if (!strategyBySlug(slug)) return;
+  var nav = pgNavBegin();
+  stgSetCourse(slug, true);
+  stgSub("map", true, true);
+  pgNavCommit(nav);
+  setTimeout(stgScrollToBar, 20);
+}
+
+function renderStrategies() {
+  var reg = document.getElementById("stgRegions");
   if (reg && !reg.dataset.built) {
     reg.innerHTML = (STRATEGY_DB.regions || []).map(function (r) {
       return '<button class="stg-region' + (r.key === "all" ? " active" : "") + '" data-region="' + r.key + '" onclick="setStrategyRegion(\'' + r.key + '\')">' + factEsc(r.label) + "</button>";
@@ -38331,36 +39302,19 @@ function renderStrategies() {
     reg.dataset.built = "1";
   }
   strategyVoicePaint();
-  const list = (STRATEGY_DB.courses || []).filter(strategyMatch);
-  /* v1.27 : 오늘 추천(★) 구장을 목록 맨 위로 */
-  /* v1.40 : 모범 구장은 번호(1호~10호) 순으로 — 나머지 구장 순서는 그대로 둔다 */
-  const pickNo = function (x) {
-    const m = String(x.pick || "").match(/([0-9]+)\s*호/);
-    return m ? parseInt(m[1], 10) : 99;
-  };
-  list.sort(function (a, b) {
-    const pa = a.pick ? 1 : 0, pb = b.pick ? 1 : 0;
-    if (pa !== pb) return pb - pa;
-    if (pa) return pickNo(a) - pickNo(b);
-    return 0;
-  });
-  box.innerHTML = list.length ? list.map(strategyCardJsonSafe).join("") : '<div class="card"><div class="stg-empty">🔍 찾는 구장이 없습니다.<br>구장 이름이나 지역을 짧게 넣어 보세요.</div></div>';
-  if (cnt) cnt.textContent = list.length + "개 구장" + (strategyQuery ? " · “" + strategyQuery + "”" : "");
-  stgPlayButtons();
-  /* 다시 그린 뒤에도 열어 둔 홀 상세를 되살린다 */
-  if (STG_CUR.slug) {
-    const c = strategyBySlug(STG_CUR.slug);
-    if (c && box.querySelector("#stg-" + STG_CUR.slug)) {
-      const h = (c.holes || []).filter(function (x) { return x.c === STG_CUR.ckey && x.h === STG_CUR.h; })[0];
-      const det = document.getElementById("stgHole-" + STG_CUR.slug);
-      if (h && det) det.innerHTML = stgHoleDetailHtml(c, h);
-    }
-  }
+  stgSelInit();
+  try { stgCoverMeta(); } catch (e) {}
+  stgFillSelects();
+  stgPanesRender();
+  stgHallRender();
+  stgSubPaint();
+  stgStickyVars();
   try { pgPodStateAll(); } catch (e) {}
-  /* v2.02 : 야디지북 데크·표지 요약을 채우고, 열어 둔 홀 상세를 그 카드 아래로 되돌린다 */
-  try { stgDeckFeed(); stgCoverMeta(); stgDeckPaint(); stgDeckTickStart(); } catch (e) {}
-  try { if (STG_CUR.slug) stgPlaceDetail(STG_CUR.slug); } catch (e) {}
 }
+/* v2.17 : 회전·창 크기가 바뀌면 서브탭 바 높이를 다시 재어 홀 점프 바 위치를 맞춘다 */
+window.addEventListener("resize", function () { try { stgStickyVars(); } catch (e) {} });
+window.addEventListener("orientationchange", function () { setTimeout(function () { try { stgStickyVars(); } catch (e) {} }, 320); });
+
 function strategyCardJsonSafe(c) { return strategyCardHtml(c); }
 
 /* ================= v1.85 : 🎙️ 구장 팟캐스트 서머리 =================
@@ -42655,7 +43609,12 @@ function pgNavSnap() {
   try { schl = (typeof schLevel === "string") ? schLevel : ""; } catch (e) {}
   let pod = {};
   try { Object.keys(PG_POD.view).forEach(function (k) { pod[k] = PG_POD.view[k]; }); } catch (e) {}
-  return { tab: pgActiveTabName(), slug: cur.slug, ckey: cur.ckey, h: cur.h, open: open, s3d: s3, shot: shot, schl: schl, pod: pod };
+  /* v2.17 : 8 공략의 고른 구장·서브탭도 화면 상태로 함께 기억한다 */
+  let sel = "";
+  try { sel = (typeof stgSelSlug === "string") ? stgSelSlug : ""; } catch (e) {}
+  let sub = "";
+  try { sub = (typeof stgSubNow === "string") ? stgSubNow : ""; } catch (e) {}
+  return { tab: pgActiveTabName(), slug: cur.slug, ckey: cur.ckey, h: cur.h, open: open, s3d: s3, shot: shot, schl: schl, pod: pod, sel: sel, sub: sub };
 }
 
 function pgNavKey(s) {
@@ -42663,7 +43622,7 @@ function pgNavKey(s) {
   const o = s.open || {};
   const ok = Object.keys(o).sort().map(function (k) { return k + "=" + o[k]; }).join("|");
   const pd = Object.keys(s.pod || {}).sort().map(function (k) { return k + "=" + s.pod[k]; }).join("|");
-  return [s.tab, s.slug, s.ckey, s.h, s.s3d, s.shot || "", s.schl || "", ok, pd].join("~");
+  return [s.tab, s.slug, s.ckey, s.h, s.s3d, s.shot || "", s.schl || "", ok, pd, s.sel || "", s.sub || ""].join("~");
 }
 
 /* 화면을 바꾸기 직전에 불러 상태를 잡아 두고, 바뀐 뒤 pgNavCommit 으로 확정한다 */
@@ -42705,12 +43664,15 @@ function pgNavRestore(s) {
       STG_CUR = { slug: "", ckey: "", h: 0 };
     } catch (e) {}
     try { if (typeof STG_SHOT !== "undefined") STG_SHOT = s.shot || ""; } catch (e) {}
+    /* v2.17 : 8 공략에서 고른 구장·서브탭을 먼저 되살린다(탭을 그릴 때 이 값을 읽는다) */
+    try { if (s.sel && typeof stgSelSlug !== "undefined" && strategyBySlug(s.sel)) stgSelSlug = s.sel; } catch (e) {}
+    try { if (s.sub && typeof stgSubNow !== "undefined" && STG_SUB_ORDER.indexOf(s.sub) >= 0) stgSubNow = s.sub; } catch (e) {}
     try { if (s.schl && typeof schLevel !== "undefined" && schLevel !== s.schl) schLevel = s.schl; } catch (e) {}
     /* ② 탭 되돌리기 */
     if (s.tab && pgActiveTabName() !== s.tab) { try { switchTab(s.tab); } catch (e) {} }
     /* ③ 공략 탭이면 코스·홀까지 그 상태로 다시 그린다 */
     if (s.tab === "strategy") {
-      try { renderStrategies(); } catch (e) {}
+      try { renderStrategies(); stgSubPaint(); } catch (e) {}
       if (s.slug && s.ckey && s.h) { try { stgPickHole(s.slug, s.ckey, s.h); } catch (e) {} }
       else { try { stgCloseHole(); } catch (e) {} }
       try { stgHoleDetailRender(); } catch (e) {}
@@ -47060,36 +48022,8 @@ function stgDeckSlug() {
   const sel = document.getElementById("stgDeckCourse");
   return sel ? sel.value : "";
 }
-function stgDeckFeed() {
-  const sel = document.getElementById("stgDeckCourse");
-  if (!sel || sel.dataset.built) return;
-  const list = (STRATEGY_DB.courses || []).slice();
-  const no = function (x) {
-    const m = String(x.pick || "").match(/([0-9]+)\s*호/);
-    return m ? parseInt(m[1], 10) : 99;
-  };
-  list.sort(function (a, b) {
-    const pa = a.pick ? 1 : 0, pb = b.pick ? 1 : 0;
-    if (pa !== pb) return pb - pa;
-    if (pa) return no(a) - no(b);
-    return 0;
-  });
-  sel.innerHTML = list.map(function (c) {
-    const head = c.pick ? String(c.pick).replace(/\s*명품 모범 구장\s*/, "") : "";
-    return '<option value="' + c.slug + '">' + factEsc(head ? head + " · " + c.name : c.name) + "</option>";
-  }).join("");
-  let saved = "";
-  try { saved = localStorage.getItem(STG_DECK_COURSE_KEY) || ""; } catch (e) {}
-  if (saved && strategyBySlug(saved)) sel.value = saved;
-  else if (list.length) sel.value = list[0].slug;
-  sel.dataset.built = "1";
-}
-function stgDeckPick(v) {
-  const sel = document.getElementById("stgDeckCourse");
-  if (sel && strgSafe(v)) sel.value = v;          /* 코드에서 불러도 고른 구장으로 맞춘다 */
-  try { localStorage.setItem(STG_DECK_COURSE_KEY, v); } catch (e) {}
-  stgDeckPaint();
-}
+function stgDeckFeed() { stgFillSelects(); }
+function stgDeckPick(v) { if (strgSafe(v)) stgSetCourse(v); }
 function strgSafe(v) { return typeof v === "string" && v.length > 0; }
 /* 지금 데크가 무엇을 하고 있는지 — 실제 재생 상태를 그대로 읽는다 */
 function stgDeckState() {
@@ -47316,8 +48250,10 @@ function stgJumpHole(slug, ckey, hn) {
   card.classList.add("on");
   const head = document.querySelector(".header"), tabs = document.querySelector(".tabs");
   const jump = document.getElementById("ydJump-" + slug);
-  /* 붙박이 점프 바가 카드 머리를 가리지 않게 그 높이까지 더한다 */
-  const off = (head ? head.offsetHeight : 76) + (tabs ? tabs.offsetHeight : 44) + (jump ? jump.offsetHeight : 0) + 6;
+  /* v2.17 : 붙박이 서브탭 바 + 점프 바가 카드 머리를 가리지 않게 그 높이까지 더한다 */
+  const sub = document.getElementById("stgSubtabs");
+  const off = (head ? head.offsetHeight : 76) + (tabs ? tabs.offsetHeight : 44) +
+    (sub ? sub.offsetHeight : 0) + (jump ? jump.offsetHeight : 0) + 6;
   const y = card.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - off;
   try { window.scrollTo({ top: Math.max(0, Math.round(y)), behavior: "smooth" }); }
   catch (e) { window.scrollTo(0, Math.max(0, y)); }
