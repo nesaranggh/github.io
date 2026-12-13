@@ -5,6 +5,14 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#d4af37">
+<!-- v2.13 : ✍️ 5 공지 · 3 조편성 공지 프리셋을 '완전 자유 편집 × 백지 재창작 × 내 프리셋 풀'로.
+     ① ✏️ 자유 편집 · 🧹 전체 비우고 새로 쓰기(두 번 눌러 확인 · 비우기 전으로 되돌리기) · ↺ 기본문 복원 · 💾 내 프리셋으로 저장.
+     ② 내 공지 프리셋 — 5 공지에서 고치거나 새로 쓴 공지를 이름 붙여 localStorage(parkgolf_notice_pool_v213)에 저장하고
+        이름 바꾸기·지금 공지로 덮어쓰기·두 번 눌러 삭제. 3 조편성 📝 공지 메모장에서도 같은 풀을 그대로 꺼내 씁니다(양쪽 동기).
+     ③ 오늘의 신작 프리셋 4종(NEW) — ❄️ 한파·동절기 웜업, 📱 QR 출입·유료화·추첨 예약, 🤝 신입 첫 라운딩 환대, 🏆 번개 니어핀·홀인원 미니 시상.
+        프리셋 16종 → 20종, 5 공지와 3 조편성 공지 목록이 같은 최신 풀을 공유.
+     ④ 기존 프리셋 16종·모양 10종·글자별 서식·저장 데이터·다른 10개 탭은 그대로. state.notice 에 blanked 한 칸만 더했습니다.
+     v2.13 / sw v214 -->
 <!-- v2.12 : 🔄 영등포 양평누리 운영 변동 전방위 동기화 — 8 공략 · 10 예약 · 11 투어를 같은 날짜·같은 문구로.
      ① 2027-01-01 유료화: 구민 1회 3,000원, 타지역 주민 5,000원(1회 2시간 30분) — 조례 제2032호 별표2(2026-11-05 공포).
      ② 예약은 선착순 → 추첨제, 현장 확인은 개인별 QR 인증으로 2026년 11월부터 시행 중(유료화만 2027-01-01부터).
@@ -86,7 +94,7 @@
 <!-- v1.77 : 📸 9 학교 「AI 3초 스윙 진단」을 스크린 프로버전으로 전면 교체 — ① 어두운 단색 무대를 버리고 맑은 하늘·해·구름·먼 산·나무 숲·원근 페어웨이(깎은 잔디 줄무늬)·벙커·그린, 티박스 매트와 홀컵·붉은 깃발이 있는 실사풍 타석으로 다시 그렸습니다. ② 60mm 딤플 없는 파크골프공이 임팩트 뒤 실제로 날아가며 빛나는 탄도 트레이서·착지 링·바운스·먼지·거리 표시(48m/18m/6m)를 보여 주고, 드라이버는 힘찬 포물선+런, 어프로치는 부드러운 로브+스톱, 퍼팅은 잔디 위 매끈한 직선 롤링으로 샘플마다 다르게 날아갑니다. ③ 스틱맨을 폐기하고 모자(바이저)·얼굴·카라티·베스트·장갑 낀 손·바지·골프화에 그라데이션 음영과 지면 그림자를 갖춘 입체 스포츠 마네킹 골퍼로 다시 그렸고, 클럽도 원목 말렛 헤드+수직 카본 페이스+바닥 황동 솔+무광 카본 샤프트가 스윙 각도에 맞춰 회전합니다. ④ 반투명 에메랄드·골드 스윙 플레인 밴드와 선명한 클럽 헤드 잔상 라인(스윙 궤적선), 어드레스 50:50 → 백스윙 35:65 → 임팩트 70:30 → 피니시 85:15로 실시간 움직이는 체중이동 발판 게이지(모션플레이트)를 넣었습니다. ⑤ 상단에 반투명 다크글래스 키오스크 HUD(템포 2.8:1 · 진자 안정도 94% · 페이스 각 · 예상 비거리)를 띄우고, ▶재생·0.5배속·4단계 점프에 🐌 0.25배속 초슬로우 버튼을 더했습니다. ⑥ 내 영상·사진을 올렸을 때 척추각·어깨 수평선·스윙 아크 기준선을 겹쳐 보는 ‘📐 나스모 기준선’ 토글(기본 ON)을 넣었고, 교실 TV 수업 모드 6단계(swgBigCanvas)도 같은 렌더러를 써서 TV에서 0.25배속까지 됩니다. 기존 촬영·샘플·나란히/겹쳐·교정 포인트 음성·1·4주차 기록·저장 데이터·주소는 그대로이고, 공용 SW 캐시 v178·아이콘/manifest 쿼리 ?v=178로 올렸습니다. -->
 <!-- v1.76 : 🗑️ 5 공지 '인물 감사 엽서형'에서 초록 지도자 테마를 완전히 걷어냈습니다 — 캐릭터 선택 버튼과 기본값, 이미지를 모두 지우고 남 임원진(네이비 점퍼)·여 임원진(핑크 점퍼) 2종만 남겼습니다. 예전에 초록을 골라 저장해 둔 설정은 앱을 열 때 자동으로 남 임원진으로 바뀌고, 3 조편성의 [💌 감사 카드 만들기]에서도 두 종만 씁니다. 프리셋 이름은 '마무리 감사(2종)', 안내 문구도 2종 기준으로 다듬었습니다. 함께 🌅 집결 안내 일러스트형 모양을 새로 넣었습니다 — 회원님들께 인사하는 일러스트(notices/gathering_illust.webp, 1000px WebP) 위에 날짜는 가운데 달력, 시간·장소는 큰 배너, 내용은 오른쪽 점선 말풍선, 인사·서명은 아래 띠에 얹고, [원본 이미지 그대로 저장]도 됩니다. 🌅 아침 리마인드 프리셋과 3 조편성 [🌅 집결 안내 카드]가 이 모양으로 바로 이어집니다. 기능·저장 데이터·주소는 그대로, 공용 SW 캐시 v177. -->
 <!-- v1.75 : 📢 범용·비밀병기 공지 탭 대폭 강화 — ① 5 공지 프리셋 4종→14종(규칙·경기 / 날씨·안전 / 모임·행사 / 회원·운영 4묶음: 로컬룰·에티켓10가지·협회대회요강·우천휴장·폭염한파·아침리마인드·회식·월례회·번개라운딩·홀인원축하·정기총회·신입환영·회비결산·마무리감사)을 누르면 제목·본문·날짜·장소·시간·회비와 어울리는 모양까지 한 번에 세팅 ② 공지 모양 3종→8종 — 🦸 에티켓 10컷형(원본 인포그래픽 10컷 그대로 + 아래 날짜·모임명·서명 띠) · 💌 인물 감사 엽서형(네이비 남 임원진/핑크 여 임원진 2종, 오른쪽 메모지에 제목·본문, 아래 종이 쪽지에 인사말, 나무 팻말에 서명, '원본 이미지 그대로' 토글) · 📰 스포츠 신문 특보형(제호·속보 배지·헤드라인·리드·정보표·2단 기사) · 🎫 D-Day 티켓형(날짜로 D-Day 자동 계산, 절취선 스텁·체크리스트·바코드) · 🚨 긴급 기상·결산 영수증형(지그재그 영수증·품목/금액·합계) ③ 3 조편성 공지 — 공지란 위 원클릭 칩 6종(📍집결·주차 📜로컬룰 ☔우천·안전 🍻식사·뒷풀이 💌마무리감사 ✅핵심에티켓), [🎨 에티켓 10가지 저장]·[💌 감사 카드 만들기] 빠른 연결, 대진표 PNG 하단을 구분선·📢 공지사항 뱃지·넉넉한 여백의 카드형 푸터로 개편(글자별 글꼴·색·공지 바탕색 유지), 카톡 복사에 공지사항+핵심 에티켓 한 줄 추가 ④ 새 이미지 4장을 notices/ 에 1000px WebP(약 220KB)로 최적화해 저장소 용량 절약. 공용 SW 캐시 v176. -->
-<title>파크골프 경기위원장 · 조편성·공지·코스공략·3D드론뷰·AI학교·3D입체스윙스튜디오·교실TV수업모드·4주전후기록·기관보고서·기록원스코어카드·전국예약컨시어지·XR파크룸수업OS·파크핏4주성과리포트·구장팟캐스트서머리·AI캐디팟캐스트·성우배속0.1단위·프로캐디야디지북·오디오스튜디오데크·홀퀵점프·필드메모·라이브리더보드·원탭스텝퍼·포디움시상·드래프트본부·팀컬러조카드·규칙키캡·지식도감·플립퀴즈·암기장·매거진공지포스터스튜디오·테마스킨3종·낙관스탬프·아카데미캠퍼스·코치보드·4주커리큘럼·3D강의키캡·코치노트·클럽하우스로스터·원탭출석부·회원카드데크·레프리심판실·규칙보드·컨트롤데크·시뮬레이션프리뷰·프리셋키캡6종·시즌아카이브볼트·라운드타임라인·클럽통계대시보드 v2.12</title>
+<title>파크골프 경기위원장 · 조편성·공지·코스공략·3D드론뷰·AI학교·3D입체스윙스튜디오·교실TV수업모드·4주전후기록·기관보고서·기록원스코어카드·전국예약컨시어지·XR파크룸수업OS·파크핏4주성과리포트·구장팟캐스트서머리·AI캐디팟캐스트·성우배속0.1단위·프로캐디야디지북·오디오스튜디오데크·홀퀵점프·필드메모·라이브리더보드·원탭스텝퍼·포디움시상·드래프트본부·팀컬러조카드·규칙키캡·지식도감·플립퀴즈·암기장·매거진공지포스터스튜디오·테마스킨3종·낙관스탬프·아카데미캠퍼스·코치보드·4주커리큘럼·3D강의키캡·코치노트·클럽하우스로스터·원탭출석부·회원카드데크·레프리심판실·규칙보드·컨트롤데크·시뮬레이션프리뷰·프리셋키캡6종·시즌아카이브볼트·라운드타임라인·클럽통계대시보드·공지자유편집·백지재창작·내공지프리셋·신작프리셋4종 v2.13</title>
 <!-- v1.74 : 🎨 비밀병기 앱 아이콘 교체(사용자 선택 2번 · 새 원본 pro_pg5_02) — 금빛 이중 원 안에 원목 파크골프 헤드와 에메랄드 공, 좌우 월계관을 담은 '마스터스 메달리언 v2'로 홈 화면 아이콘을 바꿨습니다. 180·192·512 풀블리드(여백 0%) + maskable 192·512(피사체 79%·원형 마스크 안에 월계 인장·그립 끝·하단 헤드가 들어오게, 바깥은 아이보리 톤) + 앱 안 헤더 로고(icon-pro-header.png)까지 모두 새 그림으로 교체했고, 캐시가 남지 않도록 아이콘·manifest 쿼리를 ?v=175, 공용 SW 캐시를 v175로 올렸습니다. 핀치 줌(v1.73에서 해제)은 그대로 두었고, 앱 이름·주소·기능·JS·저장 데이터는 그대로입니다. -->
 <!-- v1.73 : 📊 파크핏(ParkFit) 4주 성과 리포트 — 9 학교 탭, 🏛️ XR·스크린 파크룸 수업 OS 카드 아래. ① 수강생 이름·반 구분(시니어 기본반·인지케어 집중반·3세대 짝꿍반) ② 1주차(사전)와 4주차(사후)의 4대 지표(하체 균형 안정성·보행·스윙 리듬·인지·규칙 반응·스윙 자세 정확도, 0~100점)를 큰 −·＋ 버튼과 슬라이더로 입력(초기값 62/58/65/60 → 81/79/84/82, '초기값은 예시 수치' 안내) ③ 1주차 연한 회색 vs 4주차 에메랄드 그린 가로 비교 바·변화량(+19점)과 종합 평균·향상률(+33%) 배지 실시간 자동 계산 ④ 🖼️ 성과 리포트 이미지 저장(Canvas 1080×1440 PNG, 한국어 폰트) · 📋 기관 보고용 요약 복사(토스트). 저장 키는 parkgolf_parkfit_v173 하나만 새로 쓰고, 범용·심판·기록원·예약 허브·로고·회전 설정은 건드리지 않았습니다. 공용 SW 캐시는 v174, 아이콘·manifest 쿼리는 ?v=173으로 올렸습니다. 함께, 어르신·강사가 두 손가락으로 화면을 확대·축소(핀치 줌)할 수 있게 viewport의 maximum-scale=1.0·user-scalable=no 제한을 풀어 width=device-width, initial-scale=1.0, viewport-fit=cover로 바꿨습니다(서명판 .rec-sign의 touch-action:none은 그리기용으로만 남김). -->
 <!-- v1.72 : 🎨 앱 아이콘 교체(사용자 선택 1번) — 골드 월계관 인장에 원목 파크골프체와 에메랄드 공을 담은 '마스터스 메달리언'으로 홈 화면 아이콘을 바꿨습니다. 180·192·512 풀블리드(여백 0%)에 더해 maskable 192·512는 피사체를 79%로 줄여 원형 마스크에서도 월계 인장·그립 끝·하단 헤드가 잘리지 않게 하고 바깥은 아이보리 바탕색으로 자연스럽게 이어 붙었습니다. 앱 안 헤더 로고도 새 그림(icon-pro-header.png)으로 교체했고, 캐시가 남지 않도록 아이콘·manifest 쿼리를 ?v=172, 공용 SW 캐시를 v173으로 올렸습니다. 앱 이름·주소·기능·JS·저장 데이터는 그대로입니다. -->
@@ -3724,6 +3732,90 @@ body.pg-notice-on .ai-fab { display: none; }
 #tab-notices .notice-preset[data-cat="weather"] { --nkc: #0f5e7a; }
 #tab-notices .notice-preset[data-cat="meet"] { --nkc: #b45309; }
 #tab-notices .notice-preset[data-cat="member"] { --nkc: #4d7c0f; }
+
+/* ===== v2.13 : NEW 배지 · 자유 편집 · 내 공지 프리셋 · 3 조편성 공지 프리셋 ===== */
+#tab-notices .notice-preset .np-new {
+  position: absolute; top: 4px; right: 4px; padding: 1px 4px; border-radius: 5px;
+  background: #c0392b; color: #fff; font-size: 7.5px; font-weight: 900; font-style: normal;
+  letter-spacing: .04em; line-height: 1.35; box-shadow: 0 1px 4px rgba(160,40,20,.35);
+}
+#tab-notices .notice-preset.new { border-color: #e0a88a; }
+#tab-notices .nfp-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.nfp-b {
+  position: relative; min-height: 58px; padding: 8px 8px 7px; border-radius: 12px; border: 1px solid #d9c7a8;
+  background: linear-gradient(180deg,#fffdf8,#f4e9d6); color: #3a2c1c; font-family: inherit;
+  font-size: 12px; font-weight: 900; letter-spacing: -.5px; text-align: left; line-height: 1.25;
+  box-shadow: 0 3px 0 #dbc7a2; cursor: pointer; transition: transform .07s ease, box-shadow .07s ease;
+}
+.nfp-b b { display: block; font-size: 14px; }
+.nfp-b small { display: block; margin-top: 2px; font-size: 9.5px; font-weight: 800; color: #8a7761; letter-spacing: -.3px; }
+.nfp-b:active { transform: translateY(3px); box-shadow: 0 0 0 #dbc7a2; }
+.nfp-b.main { background: linear-gradient(180deg,#26314e,#18213a); color: #fdf6ea; border-color: #4a5878; box-shadow: 0 3px 0 #0e1524; }
+.nfp-b.main small { color: #c7b79f; }
+.nfp-b.armed { background: linear-gradient(180deg,#b45309,#8a3d05); color: #fff; border-color: #8a3d05; box-shadow: 0 3px 0 #6b2f04; }
+.nfp-b.armed small { color: #ffe3bf; }
+.nfp-b.warn.armed { background: linear-gradient(180deg,#c0392b,#8f2317); border-color: #8f2317; box-shadow: 0 3px 0 #6d1a11; }
+.nfp-b.warn.armed small { color: #ffd9d2; }
+.nfp-undo {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px;
+  padding: 8px 10px; border-radius: 10px; background: #fdf3e3; border: 1.5px dashed #d9a884;
+  font-size: 11px; font-weight: 800; color: #7c4a2e; line-height: 1.45;
+}
+.nfp-undo button {
+  flex: none; min-height: 40px; padding: 0 12px; border-radius: 9px; border: 1.5px solid #c2603c;
+  background: #fffdf8; color: #9a4527; font-family: inherit; font-size: 11.5px; font-weight: 900;
+}
+.nfp-listhd { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; margin: 12px 2px 6px; }
+.nfp-listhd span { font-size: 11.5px; font-weight: 900; color: #18213a; }
+.nfp-listhd em { font-style: normal; font-size: 9px; font-weight: 800; color: #8a7761; text-align: right; line-height: 1.3; }
+.nfp-list, .mnp-list { display: flex; flex-direction: column; gap: 5px; }
+.nfp-item { display: flex; align-items: stretch; gap: 4px; }
+.nfp-open {
+  flex: 1 1 auto; min-width: 0; min-height: 52px; padding: 7px 10px; text-align: left;
+  border-radius: 11px; border: 1.5px solid #e2d3b4; background: #fffdf8; font-family: inherit;
+  cursor: pointer; box-shadow: 0 2px 0 #e7d9c0; transition: transform .07s ease, box-shadow .07s ease;
+}
+.nfp-open:active { transform: translateY(2px); box-shadow: 0 0 0 #e7d9c0; }
+.nfp-open b { display: block; font-size: 12.5px; font-weight: 900; color: #18213a; letter-spacing: -.4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nfp-open small { display: block; margin-top: 2px; font-size: 9.5px; font-weight: 800; color: #8a7761; }
+.nfp-mini { flex: 0 0 44px; min-height: 52px; border-radius: 10px; border: 1.5px solid #ddceb4; background: #fbf3e4; font-family: inherit; font-size: 14px; cursor: pointer; }
+.nfp-mini.del { flex-basis: 46px; }
+.nfp-mini.del.armed { background: #c0392b; border-color: #8f2317; color: #fff; font-size: 10.5px; font-weight: 900; }
+.nfp-empty {
+  margin: 2px 1px 0; padding: 12px 12px 13px; border-radius: 11px; border: 1.5px dashed #d8bf9a;
+  background: #fffaf1; font-size: 11px; font-weight: 700; line-height: 1.6; color: #7c6a56; word-break: keep-all;
+}
+.nfp-suggest { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+.nfp-chip {
+  min-height: 40px; padding: 0 10px; border-radius: 999px; border: 1.5px solid #d9c7a8;
+  background: #fbf3e4; color: #6b533a; font-family: inherit; font-size: 11px; font-weight: 900; cursor: pointer;
+}
+.mnp-cat { margin: 0 2px 6px; font-size: 10.5px; font-weight: 900; color: #14532d; letter-spacing: -.2px; }
+.mnp-cat em { font-style: normal; color: #166534; }
+.mnp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+.mnp-b {
+  position: relative; min-height: 52px; padding: 7px 8px; text-align: left; border-radius: 11px;
+  border: 1.5px solid #cfe3cd; background: linear-gradient(180deg,#ffffff,#eef7ec); color: #14532d;
+  font-family: inherit; font-size: 11.5px; font-weight: 900; letter-spacing: -.4px;
+  box-shadow: 0 3px 0 #d6e6d3; cursor: pointer; transition: transform .07s ease, box-shadow .07s ease;
+}
+.mnp-b b { display: block; font-size: 14px; }
+.mnp-b i { position: absolute; top: 4px; right: 4px; font-style: normal; padding: 1px 4px; border-radius: 5px; background: #c0392b; color: #fff; font-size: 7.5px; font-weight: 900; }
+.mnp-b:active { transform: translateY(3px); box-shadow: 0 0 0 #d6e6d3; }
+.mnp-all {
+  width: 100%; min-height: 46px; margin-top: 8px; border-radius: 11px; border: 1.5px dashed #b9cfb5;
+  background: #f7fcf5; color: #14532d; font-family: inherit; font-size: 11.5px; font-weight: 900; letter-spacing: -.3px; cursor: pointer;
+}
+.mnp-all.open { border-style: solid; background: #eef7ec; }
+.mnp-apcat { margin: 9px 2px 5px; font-size: 10px; font-weight: 900; color: #166534; }
+.mnp-apgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.mnp-ap {
+  position: relative; min-height: 46px; padding: 6px 7px; text-align: left; border-radius: 10px;
+  border: 1px solid #dce9da; background: #ffffff; color: #1f4130; font-family: inherit;
+  font-size: 11px; font-weight: 900; letter-spacing: -.35px; line-height: 1.25; cursor: pointer;
+}
+.mnp-ap i { position: absolute; top: 3px; right: 3px; font-style: normal; padding: 0 3px; border-radius: 4px; background: #c0392b; color: #fff; font-size: 7px; font-weight: 900; }
+.mnp-ap:active { transform: translateY(2px); }
 
 /* ---------- ③ 글 쓰는 지면 ---------- */
 #tab-notices .rt-editor {
@@ -8975,7 +9067,7 @@ body.pg-history-on .ai-fab { display: none; }
   <div class="header-top">
     <img class="brand-logo" src="icons/icon-pro-header.png?v=182" alt="파크골프 AI 프로 — 골드 월계관 마스터스 메달리언" width="40" height="40" decoding="async">
     <div class="title" id="headerTitle">파크골프 경기위원장 조편성</div>
-    <span class="badge-ver">v2.12</span>
+    <span class="badge-ver">v2.13</span>
   </div>
   <div class="sub-status" id="headerStatus">참석 0명 · 선택 홀 0개 · 직전 이력 없음</div>
 </div>
@@ -9385,6 +9477,26 @@ body.pg-history-on .ai-fab { display: none; }
         <label class="field-label" style="margin-top:10px;">🖌️ 공지 바탕색</label>
         <div class="bg-palette" id="memoBgPalette"></div>
       </div>
+      <!-- v2.13 : 📢 5 공지와 같은 프리셋 풀 — 신작 4종 + 내 프리셋 -->
+      <div class="card mnp-card">
+        <div class="card-title">
+          <span>📢 공지 프리셋</span>
+          <span>5 공지와 같은 풀</span>
+        </div>
+        <p class="hint">누르면 <b>공지 메모장 본문과 제목·인사말</b>이 한 번에 바뀝니다. 고친 뒤 <b>[💾 지금 공지를 내 프리셋에 저장]</b>을 누르면 5 공지에도 그대로 남습니다.</p>
+        <div class="mnp-cat">🆕 오늘의 신작</div>
+        <div class="mnp-grid">
+          <button type="button" class="mnp-b" onclick="memoUseNoticePreset('winter')"><b>❄️</b>한파·웜업<i>NEW</i></button>
+          <button type="button" class="mnp-b" onclick="memoUseNoticePreset('qrentry')"><b>📱</b>QR 출입·예약<i>NEW</i></button>
+          <button type="button" class="mnp-b" onclick="memoUseNoticePreset('rookie')"><b>🤝</b>신입 첫 라운딩<i>NEW</i></button>
+          <button type="button" class="mnp-b" onclick="memoUseNoticePreset('miniprize')"><b>🏆</b>미니 시상<i>NEW</i></button>
+        </div>
+        <button type="button" class="mnp-all" id="mnpAllBtn" onclick="memoToggleAllPresets()">📚 5 공지 프리셋 20종 모두 보기 ▾</button>
+        <div id="memoAllPresets" style="display:none; margin-top:6px;"></div>
+        <div class="mnp-cat" style="margin-top:10px;">🗂️ 내 공지 프리셋 <em id="mnpCount">0</em></div>
+        <div class="mnp-list" id="memoPoolList"></div>
+        <button type="button" class="btn btn-soft" style="width:100%; margin-top:6px;" onclick="openNoticeSaveModal('memo')">💾 지금 공지를 내 프리셋에 저장</button>
+      </div>
       <div id="memoBoard"></div>
       <div class="btn-grid-2">
         <button class="btn btn-soft" onclick="copyMemoForKakao()">💬 카톡 글 복사</button>
@@ -9613,7 +9725,7 @@ body.pg-history-on .ai-fab { display: none; }
       <h2 class="nst-h1">오늘의 공지를<br><em>한 장의 매거진</em>으로</h2>
       <p class="nst-sub">프리셋을 고르고 조편성에서 날짜·인원을 한 번에 불러오세요. 카톡 글과 포스터 이미지가 한 번에 나옵니다.</p>
       <div class="nst-stats">
-        <div class="nst-stat"><b id="nstStatPreset">16</b><span>프리셋</span></div>
+        <div class="nst-stat"><b id="nstStatPreset">20</b><span>프리셋</span></div>
         <div class="nst-stat"><b id="nstStatStyle">10</b><span>모양</span></div>
         <div class="nst-stat"><b id="nstStatCrew">0</b><span>참석</span></div>
         <div class="nst-stat"><b id="nstStatGroup">0</b><span>조</span></div>
@@ -9632,7 +9744,7 @@ body.pg-history-on .ai-fab { display: none; }
     <div class="card" style="margin-top:12px;">
       <div class="card-title">
         <span>📢 프리셋 한 번에</span>
-        <span>16종 · 갈래 4묶음</span>
+        <span>20종 · 갈래 4묶음</span>
       </div>
       <p class="hint">자주 쓰는 공지를 하나 고르면 <b>제목·본문·날짜·장소·회비와 어울리는 모양까지</b> 한 번에 채워집니다.</p>
       <div class="notice-preset-groups">
@@ -9651,6 +9763,7 @@ body.pg-history-on .ai-fab { display: none; }
             <button class="notice-preset" data-cat="weather" data-preset="rain" onclick="applyNoticePreset('rain')">☔ 우천·휴장</button>
             <button class="notice-preset" data-cat="weather" data-preset="heatcold" onclick="applyNoticePreset('heatcold')">🌡️ 폭염·한파</button>
             <button class="notice-preset" data-cat="weather" data-preset="morning" onclick="applyNoticePreset('morning')">🌅 아침 리마인드</button>
+            <button class="notice-preset new" data-cat="weather" data-preset="winter" data-new="1" onclick="applyNoticePreset('winter')">❄️ 한파·웜업<i class="np-new">NEW</i></button>
           </div>
         </div>
         <div class="np-group">
@@ -9662,6 +9775,7 @@ body.pg-history-on .ai-fab { display: none; }
             <button class="notice-preset" data-cat="meet" data-preset="dinner" onclick="applyNoticePreset('dinner')">🍻 회식 장소</button>
             <button class="notice-preset" data-cat="meet" data-preset="holeinone" onclick="applyNoticePreset('holeinone')">🎉 홀인원·축하</button>
             <button class="notice-preset" data-cat="meet" data-preset="general" onclick="applyNoticePreset('general')">🏛️ 정기총회</button>
+            <button class="notice-preset new" data-cat="meet" data-preset="miniprize" data-new="1" onclick="applyNoticePreset('miniprize')">🏆 미니 시상<i class="np-new">NEW</i></button>
           </div>
         </div>
         <div class="np-group">
@@ -9670,9 +9784,29 @@ body.pg-history-on .ai-fab { display: none; }
             <button class="notice-preset" data-cat="member" data-preset="welcome" onclick="applyNoticePreset('welcome')">🌱 신입 환영</button>
             <button class="notice-preset" data-cat="member" data-preset="dues" onclick="applyNoticePreset('dues')">💰 회비·결산</button>
             <button class="notice-preset" data-cat="member" data-preset="thanks" onclick="applyNoticePreset('thanks')">💌 마무리 감사</button>
+            <button class="notice-preset new" data-cat="member" data-preset="qrentry" data-new="1" onclick="applyNoticePreset('qrentry')">📱 QR 출입·예약<i class="np-new">NEW</i></button>
+            <button class="notice-preset new" data-cat="member" data-preset="rookie" data-new="1" onclick="applyNoticePreset('rookie')">🤝 신입 첫 라운딩<i class="np-new">NEW</i></button>
           </div>
         </div>
       </div>
+    </div>
+
+    <!-- ②-2 v2.13 : ✏️ 자유 편집 · 🧹 백지 재창작 · 💾 내 공지 프리셋(5 공지 ↔ 3 조편성 공유) -->
+    <div class="card nfp-card" id="nfpCard">
+      <div class="card-title">
+        <span>✍️ 자유 편집 · 내 공지</span>
+        <span id="nfpCount">내 프리셋 0</span>
+      </div>
+      <p class="hint">프리셋은 출발점일 뿐입니다. <b>일부만 고쳐도 되고, 종이를 통째로 비워 처음부터 새로 써도</b> 됩니다. 고친 공지는 <b>내 프리셋</b>으로 이름 붙여 두면 <b>3 조편성</b>에서도 그대로 꺼내 씁니다.</p>
+      <div class="nfp-acts">
+        <button type="button" class="nfp-b" id="nfpEditBtn" onclick="noticeFocusEdit()"><b>✏️</b>자유 편집<small>제목·본문 바로 고치기</small></button>
+        <button type="button" class="nfp-b warn" id="nfpBlankBtn" onclick="noticeBlankAll()"><b>🧹</b>전체 비우고<small>백지에서 새로 쓰기</small></button>
+        <button type="button" class="nfp-b" id="nfpRestoreBtn" onclick="noticeRestoreDefault()"><b>↺</b>기본문 복원<small>지금 프리셋 원래대로</small></button>
+        <button type="button" class="nfp-b main" onclick="openNoticeSaveModal('new')"><b>💾</b>내 프리셋으로<small>이름 붙여 저장</small></button>
+      </div>
+      <div class="nfp-undo" id="nfpUndo" style="display:none;"></div>
+      <div class="nfp-listhd"><span>🗂️ 내 공지 프리셋</span><em>눌러서 불러오기 · ✏️ 이름 · 💾 덮어쓰기 · 🗑️ 삭제(두 번)</em></div>
+      <div class="nfp-list" id="nfpList"></div>
     </div>
 
     <!-- ③ 공지 쓰기 -->
@@ -10576,6 +10710,24 @@ body.pg-history-on .ai-fab { display: none; }
     <div class="btn-row" style="margin-top:10px;">
       <button class="btn btn-soft" style="flex:1" onclick="resetTextEditZone()">↩️ 이 구역 기본값</button>
       <button class="btn btn-primary" style="flex:1" onclick="closeTextEdit()">완료</button>
+    </div>
+  </div>
+</div>
+
+<!-- v2.13 : 💾 내 공지 프리셋 이름 · 저장 -->
+<div class="modal-backdrop" id="noticeSaveModal">
+  <div class="modal-box" style="max-width:420px;">
+    <div class="modal-head">
+      <span class="modal-title" id="noticeSaveTitle">💾 내 공지 프리셋으로 저장</span>
+      <button class="btn btn-outline btn-sm" onclick="closeNoticeSaveModal()">닫기</button>
+    </div>
+    <p class="hint" id="noticeSaveHint" style="margin-bottom:8px;"></p>
+    <label class="field-label" for="noticeSaveName">프리셋 이름</label>
+    <input type="text" id="noticeSaveName" placeholder="예: 우리 구장 겨울 라운딩" maxlength="30" onkeydown="if(event.key==='Enter'){event.preventDefault();noticeSaveConfirm();}">
+    <div class="nfp-suggest" id="noticeSaveChips"></div>
+    <div class="btn-row" style="margin-top:10px;">
+      <button class="btn btn-primary" style="flex:1" onclick="noticeSaveConfirm()" id="noticeSaveOk">저장</button>
+      <button class="btn btn-outline" onclick="closeNoticeSaveModal()">취소</button>
     </div>
   </div>
 </div>
@@ -14393,6 +14545,9 @@ function renderAll() {
   renderLockPickChips();
   renderLockedGroups();
   renderNoticeInputs();
+  try { renderNoticePool(); } catch (e) {}
+  try { renderMemoPool(); } catch (e) {}
+  try { renderNoticeUndo(); } catch (e) {}
   renderDraw();
   renderHistory();
   renderNoticePreview();
@@ -15287,6 +15442,35 @@ const NOTICE_PRESETS = {
     body: "오늘 예보된 비와 강풍으로 안전을 위해 라운딩을 순연합니다.\n그린이 미끄러워 부상 위험이 큽니다.\n다음 라운딩 일정은 정해지는 대로 다시 공지드리겠습니다.",
     date: "", place: "", time: "", fee: "",
     greeting: "안전이 먼저입니다. 너그러이 양해 부탁드립니다", sign: "경기위원장"
+  },
+  /* ===== v2.13 : 오늘 새로 넣은 신작 프리셋 4종 (NEW) ===== */
+  winter: {
+    cat: "weather", label: "❄️ 한파·웜업", style: "receipt", isNew: true,
+    title: "❄️ 한파 라운딩, 이렇게 나옵니다",
+    body: "집에서부터 3분, 구장에서 5분 — 겨울 준비운동은 평소의 두 배로 합니다.\n목·어깨 돌리기 → 손목·팔꿈치 → 허리 회전 → 무릎·발목 순서, 반동 없이 10~15초씩.\n첫 1~2홀은 평소의 70~80% 힘으로. 겨울 부상은 대부분 첫 티샷에서 납니다.\n언 땅에서는 공이 더 튀고 멀리 갑니다. 한 번에 그린을 넘기지 말고 짧게 끊으세요.\n서리·빙판에서는 보폭을 줄이고, 티잉 매트 오르내리는 경사를 특히 조심합니다.\n얇게 여러 겸 + 넥워머, 주머니에 핫팽 하나(수건에 싸서). 장갑은 여벌로.\n보온병에 따뜻한 물, 9홀 뒤 쉼터에서 한 잔. 어지럽거나 가슴이 답답하면 바로 멈춥니다.",
+    date: "", place: "영등포 양평누리 파크골프장", time: "오전 10시 출발 (해가 오른 뒤)", fee: "",
+    greeting: "❄️ 오늘은 '안전하게 끝까지'가 목표입니다", sign: "경기위원장"
+  },
+  qrentry: {
+    cat: "member", label: "📱 QR 출입·예약", style: "ticket", isNew: true,
+    title: "📱 예약증 QR, 이렇게 확인합니다",
+    body: "2027년 1월 1일부터 이용료를 받습니다 — 구민 3,000원, 타지역 5,000원(1회 2시간 30분).\n예약은 선착순에서 추첨제로 바뀌었습니다. 구민은 전월 20일, 타지역은 25일 오전 9시에 다음 달분을 접수합니다.\n예약은 4명 한 팀 단위. 제1·2구장은 예약이 따로이니 구장 이름을 꼭 확인하세요.\n이용 하루 전, 개인별 QR코드가 문자로 옵니다. 캡처해 두면 현장에서 편합니다.\n현장에서는 QR 확인 뒤 본인 확인을 거쳐 시작 홀이 적힌 명찰을 받습니다.\n명찰의 홀 번호가 내 출발 홀입니다. 안내방송 전 티샷은 없습니다.\n전용 주차장이 없으니 선유도역 1번 출구에서 걸어오시고, 구두·등산화는 안 됩니다.",
+    date: "", place: "영등포 양평누리 파크골프장 (제1·2구장 예약 따로)", time: "회차 2시간 30분 · 18팀 샷건 출발", fee: "구민 3,000원 · 타지역 5,000원 (2027-01-01~)",
+    greeting: "📱 QR 하나면 입장 끝, 명찰의 홀부터 출발!", sign: "경기위원장"
+  },
+  rookie: {
+    cat: "member", label: "🤝 신입 첫 라운딩", style: "infographic", isNew: true,
+    title: "🤝 이번 주 처음 오신 분, 이렇게 맞이합니다",
+    body: "약속보다 15분 먼저 도착하시면 장비 챙기며 자연스럽게 인사를 나눕니다.\n조는 선배 2~3명에 신입 1명. 낯선 조에 혼자 넣지 않습니다.\n첫날은 점수보다 세 가지만 — 안전하게 기다릴 곳, 내 차례, 공을 친 횟수.\n조언은 물어보실 때만 한 가지씩. 자세 교정은 다음 시간에 천천히.\n장비는 구장에서 빌릴 수 있고, 첫 달 그린피는 동호회에서 챙깁니다.\n라운딩 뒤에는 한 잔 나누며 오늘 함께한 조원에게 감사 인사 한마디 부탁드립니다.",
+    date: "", place: "", time: "", fee: "신입 첫 달 그린피 동호회 부담",
+    greeting: "🤝 잘 치는 것보다 함께 걷는 게 먼저입니다", sign: "동호회 회원 일동"
+  },
+  miniprize: {
+    cat: "meet", label: "🏆 미니 시상", style: "news", isNew: true,
+    title: "🏆 오늘의 미니 이벤트 · 시상 안내",
+    body: "이벤트 홀은 A3 니어핀, B7 롱기스트 두 곳. 남녀 각각 시상합니다.\n니어핀은 홀컵 가장자리부터 잴니다. 홀인원은 0cm로 보고 니어핀 1위로 인정합니다.\n롱기스트는 페어웨이 안에 멈춘 공만 인정 — 러프·OB는 기록하지 않습니다.\n홀인원이 나오면 그 홀이 끝난 뒤 바로 단톡방에 알려 주세요. 기념공과 떡은 총무가 준비했습니다.\n동타는 서든데스, 그래도 같으면 티샷 니어핀으로 가립니다.\n가장자리에 걸린 공은 10초 안에 들어가야 컵인입니다. 기다리며 매너를 잃지 맙시다.\n시상은 라운딩 뒤 식당에서 10분, 상품은 작은 것부터 엽니다.",
+    date: "", place: "", time: "시상은 라운딩 뒤 식당에서", fee: "",
+    greeting: "🏆 오늘의 주인공은 바로 옆자리일지도!", sign: "총무"
   }
 };
 
@@ -15324,8 +15508,14 @@ function noticeState() {
   if (typeof n.magStampText !== "string") n.magStampText = "";
   if (n.magStampType !== "seal" && n.magStampType !== "round") n.magStampType = "seal";
   if (!n.preset) n.preset = "rule";
+  if (typeof n.blanked !== "boolean") n.blanked = false;
+  /* v2.13 : 글을 고치면 n.preset은 비워지지만(직접 고침 표시), [↺ 기본문 복원]을 위해 마지막으로 불러온 프리셋은 따로 기억합니다 */
+  if (typeof n.basePreset !== "string") n.basePreset = "";
+  if (!n.basePreset) {
+    if (n.preset && (NOTICE_PRESETS[n.preset] || n.preset.indexOf("pool:") === 0)) n.basePreset = n.preset;
+  }
   if (!n.sign) n.sign = "경기위원장";
-  if (!n.title && !n.body) {
+  if (!n.blanked && !n.title && !n.body) {
     n.title = NOTICE_PRESETS.rule.title;
     n.body = NOTICE_PRESETS.rule.body;
   }
@@ -15337,6 +15527,8 @@ function applyNoticePreset(key) {
   if (!p) return;
   const n = noticeState();
   n.preset = key;
+  n.basePreset = key;
+  n.blanked = false;
   n.title = p.title;
   n.body = p.body;
   n.titleRich = "";
@@ -15367,6 +15559,425 @@ function applyNoticePreset(key) {
   });
   const hint = p.style && noticeStyleIsArt(p.style) ? ` · ${NOTICE_ART_META[p.style] ? NOTICE_ART_META[p.style].label : ""} 모양` : "";
   showToast(`${p.label} 문구를 불러왔습니다${hint}. 내용을 고쳐서 쓰세요!`);
+}
+
+/* ==========================================================================
+   v2.13 : ✍️ 자유 편집 · 🧹 백지 재창작 · 💾 내 공지 프리셋
+   — 5 공지와 3 조편성이 같은 풀(localStorage)을 꺼내 씁니다.
+   ========================================================================== */
+var NOTICE_POOL_KEY = "parkgolf_notice_pool_v213";
+var NOTICE_POOL_MAX = 40;
+var NOTICE_STYLE_SHORT = { poster: "포스터", infographic: "인포그래픽", gif: "애니메이션", magazine: "매거진", etiquette: "에티켓 10컷", thanks: "감사 엽서", gathering: "집결 안내", news: "신문 특보", ticket: "D-Day 티켓", receipt: "긴급 영수증", memo: "공지 메모" };
+var noticeBlankUndo = null;
+var noticeBlankArmed = 0;
+var noticeRestoreArmed = 0;
+var noticeDelArmed = "";
+var noticeDelAt = 0;
+var noticeSaveCtx = null;
+
+function noticePoolAll() {
+  try {
+    var raw = localStorage.getItem(NOTICE_POOL_KEY);
+    var arr = raw ? JSON.parse(raw) : [];
+    return Array.isArray(arr) ? arr : [];
+  } catch (e) { return []; }
+}
+function noticePoolStore(arr) {
+  var list = (arr || []).slice(0, NOTICE_POOL_MAX);
+  try { localStorage.setItem(NOTICE_POOL_KEY, JSON.stringify(list)); } catch (e) {}
+  renderNoticePool();
+  renderMemoPool();
+}
+function noticePoolNewId() { return "np" + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36); }
+function noticePoolFind(id) {
+  var a = noticePoolAll();
+  for (var i = 0; i < a.length; i++) { if (a[i] && a[i].id === id) return a[i]; }
+  return null;
+}
+function noticePoolWhen(ts) {
+  var d = new Date(Number(ts) || 0);
+  if (!ts || isNaN(d.getTime())) return "저장됨";
+  var now = new Date();
+  var same = function (x, y) { return x.getFullYear() === y.getFullYear() && x.getMonth() === y.getMonth() && x.getDate() === y.getDate(); };
+  var y = new Date(now.getTime() - 86400000);
+  if (same(d, now)) return "오늘 저장";
+  if (same(d, y)) return "어제 저장";
+  return (d.getMonth() + 1) + "." + d.getDate() + " 저장";
+}
+function noticePlainName(s, fallback) {
+  var v = String(s || "").replace(/^[^0-9A-Za-z가-힣]+/, "").replace(/\s+/g, " ").trim();
+  return (v || fallback || "내 공지").slice(0, 26);
+}
+function noticePoolPayload(kind, name) {
+  var id = noticePoolNewId();
+  if (kind === "memo") {
+    return { id: id, name: name, kind: "memo", style: "memo", cat: "mine",
+      title: state.eventTitle || "", body: state.memoText || "",
+      date: state.eventDate || "", place: "", time: "", fee: "",
+      greeting: state.eventGreeting || "", sign: state.eventDirector || "",
+      titleRich: "", bodyRich: state.memoTextRich || "", signRich: "",
+      bg: state.memoBg || "default", savedAt: Date.now() };
+  }
+  var n = noticeState();
+  return { id: id, name: name, kind: "notice", style: n.style, cat: "mine",
+    title: n.title || "", body: n.body || "",
+    date: n.date || "", place: n.place || "", time: n.time || "", fee: n.fee || "",
+    greeting: n.greeting || "", sign: n.sign || "",
+    titleRich: n.titleRich || "", bodyRich: n.bodyRich || "", signRich: n.signRich || "",
+    thanksTheme: n.thanksTheme || "navy", magSkin: n.magSkin || "cream", magKicker: n.magKicker || "",
+    bg: n.bg || "default", savedAt: Date.now() };
+}
+function noticePoolRowHtml(it, forMemo) {
+  if (!it) return "";
+  var armed = noticeDelArmed === it.id;
+  var act = forMemo ? "memoPoolApply" : "noticePoolApply";
+  var html = '<div class="nfp-item">' +
+    '<button type="button" class="nfp-open" onclick="' + act + '(\'' + it.id + '\')">' +
+      '<b>' + escapeHtml(it.name || "이름 없는 공지") + '</b>' +
+      '<small>' + escapeHtml(NOTICE_STYLE_SHORT[it.style] || "포스터") + ' · ' + escapeHtml(noticePoolWhen(it.savedAt)) + '</small>' +
+    '</button>';
+  if (!forMemo) {
+    html += '<button type="button" class="nfp-mini" onclick="noticePoolRename(\'' + it.id + '\')" aria-label="이름 바꾸기" title="이름 바꾸기">✏️</button>' +
+      '<button type="button" class="nfp-mini" onclick="noticePoolOverwrite(\'' + it.id + '\')" aria-label="지금 공지로 덮어쓰기" title="지금 공지로 덮어쓰기">💾</button>' +
+      '<button type="button" class="nfp-mini del' + (armed ? ' armed' : '') + '" onclick="noticePoolDelete(\'' + it.id + '\')" aria-label="삭제" title="삭제 (두 번 누르기)">' + (armed ? "확인" : "🗑️") + '</button>';
+  }
+  html += '</div>';
+  return html;
+}
+function renderNoticePool() {
+  var box = document.getElementById("nfpList");
+  var cnt = document.getElementById("nfpCount");
+  var arr = noticePoolAll();
+  if (cnt) cnt.textContent = "내 프리셋 " + arr.length;
+  if (!box) return;
+  box.innerHTML = arr.length
+    ? arr.map(function (it) { return noticePoolRowHtml(it, false); }).join("")
+    : '<p class="nfp-empty">아직 내 프리셋이 없습니다. 위 <b>[💾 내 프리셋으로]</b>를 누르면 지금 공지를 이름 붙여 저장하고, <b>3 조편성 → 공지 프리셋</b>에서도 그대로 꺼내 씁니다.</p>';
+}
+function renderMemoPool() {
+  var box = document.getElementById("memoPoolList");
+  var cnt = document.getElementById("mnpCount");
+  var arr = noticePoolAll();
+  if (cnt) cnt.textContent = arr.length;
+  if (!box) return;
+  box.innerHTML = arr.length
+    ? arr.map(function (it) { return noticePoolRowHtml(it, true); }).join("")
+    : '<p class="nfp-empty">내 프리셋이 비어 있습니다. 5 공지의 <b>[💾 내 프리셋으로]</b>에서 저장하면 여기에도 나옵니다.</p>';
+}
+/* ---- ✏️ 자유 편집 ---- */
+function noticeFocusEdit() {
+  var host = document.getElementById("rtNoticeTitle");
+  if (host && host.scrollIntoView) { try { host.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {} }
+  var ed = host ? host.querySelector(".rt-editor") : null;
+  if (ed) { try { ed.focus(); } catch (e) {} }
+  showToast("✏️ 제목·본문을 바로 고치세요. 처음부터 새로 쓰려면 [🧹 전체 비우고].");
+}
+/* ---- 🧹 전체 비우고 새로 쓰기 (두 번 눌러 확인 · 되돌리기) ---- */
+function noticeBlankUi(armed) {
+  var b = document.getElementById("nfpBlankBtn");
+  if (!b) return;
+  b.classList.toggle("armed", !!armed);
+  var small = b.querySelector("small");
+  if (small) small.textContent = armed ? "한 번 더 누르면 비웁니다" : "백지에서 새로 쓰기";
+}
+function renderNoticeUndo() {
+  var box = document.getElementById("nfpUndo");
+  if (!box) return;
+  if (!noticeBlankUndo) { box.style.display = "none"; box.innerHTML = ""; return; }
+  box.style.display = "";
+  box.innerHTML = '<span>방금 비우기 전 공지가 남아 있습니다.</span><button type="button" onclick="noticeUndoBlank()">↩️ 되돌리기</button>';
+}
+function noticeUndoBlank() {
+  if (!noticeBlankUndo) return;
+  var b = noticeBlankUndo;
+  var n = noticeState();
+  ["title", "body", "titleRich", "bodyRich", "signRich", "date", "place", "time", "fee", "greeting", "sign", "preset", "basePreset", "style"].forEach(function (k) {
+    if (typeof b[k] === "string") n[k] = b[k];
+  });
+  n.blanked = false;
+  noticeBlankUndo = null;
+  saveState();
+  renderNoticeInputs();
+  renderNoticePreview();
+  updateNoticeArtUI();
+  noticePrepareArt();
+  renderNoticeUndo();
+  showToast("↩️ 비우기 전 공지를 되돌렸습니다.");
+}
+function noticeBlankAll() {
+  var now = Date.now();
+  if (!noticeBlankArmed || now - noticeBlankArmed > 5000) {
+    noticeBlankArmed = now;
+    noticeBlankUi(true);
+    showToast("🧹 종이를 비웁니다. 한 번 더 누르면 전체가 비워집니다.");
+    return;
+  }
+  noticeBlankArmed = 0;
+  noticeBlankUi(false);
+  var n = noticeState();
+  noticeBlankUndo = { title: n.title, body: n.body, titleRich: n.titleRich, bodyRich: n.bodyRich, signRich: n.signRich, date: n.date, place: n.place, time: n.time, fee: n.fee, greeting: n.greeting, sign: n.sign, preset: n.preset, basePreset: n.basePreset, style: n.style };
+  n.title = ""; n.body = ""; n.titleRich = ""; n.bodyRich = ""; n.signRich = "";
+  n.date = ""; n.place = ""; n.time = ""; n.fee = ""; n.greeting = ""; n.sign = "";
+  n.preset = "blank";
+  n.basePreset = "";
+  n.blanked = true;
+  saveState();
+  renderNoticeInputs();
+  renderNoticePreview();
+  updateNoticeArtUI();
+  noticePrepareArt();
+  document.querySelectorAll(".notice-preset").forEach(function (b) { b.classList.remove("active"); });
+  renderNoticeUndo();
+  showToast("🧹 전체를 비웠습니다. 처음부터 자유롭게 쓰세요. (↩️ 되돌리기 가능)");
+  noticeFocusEdit();
+}
+/* ---- ↺ 기본문 복원 (두 번 눌러 확인) ---- */
+function noticeRestoreDefault() {
+  var n = noticeState();
+  var key = n.basePreset || n.preset || "";
+  var p = null, poolItem = null;
+  if (key.indexOf("pool:") === 0) poolItem = noticePoolFind(key.slice(5));
+  else p = NOTICE_PRESETS[key] || null;
+  if (!p && !poolItem) {
+    showToast("이 공지는 복원할 기본문이 없습니다. 지금 문구를 내 프리셋으로 저장해 두세요.");
+    return;
+  }
+  var now = Date.now();
+  if (!noticeRestoreArmed || now - noticeRestoreArmed > 5000) {
+    noticeRestoreArmed = now;
+    var b = document.getElementById("nfpRestoreBtn");
+    if (b) { b.classList.add("armed"); var s = b.querySelector("small"); if (s) s.textContent = "한 번 더 누르면 복원"; }
+    showToast("↺ " + (poolItem ? "‘" + poolItem.name + "’" : (p.label || "기본문")) + " 원래 문구로 되돌립니다. 한 번 더 누르세요.");
+    return;
+  }
+  noticeRestoreArmed = 0;
+  var btn = document.getElementById("nfpRestoreBtn");
+  if (btn) { btn.classList.remove("armed"); var sm = btn.querySelector("small"); if (sm) sm.textContent = "지금 프리셋 원래대로"; }
+  if (poolItem) { noticePoolLoad(poolItem, true); showToast("↺ ‘" + poolItem.name + "’ 원래 문구로 복원했습니다."); return; }
+  applyNoticePreset(key);
+  showToast("↺ " + (p.label || "기본문") + " 원래 문구로 복원했습니다.");
+}
+/* ---- 💾 내 공지 프리셋 ---- */
+function noticePoolLoad(it, silent) {
+  if (!it) return;
+  var n = noticeState();
+  n.preset = "pool:" + it.id;
+  n.basePreset = n.preset;
+  n.blanked = false;
+  n.title = it.title || "";
+  n.body = it.body || "";
+  n.titleRich = it.titleRich || "";
+  n.bodyRich = it.bodyRich || "";
+  n.signRich = it.signRich || "";
+  n.date = it.date || "";
+  n.place = it.place || "";
+  n.time = it.time || "";
+  n.fee = it.fee || "";
+  n.greeting = it.greeting || "";
+  n.sign = it.sign || "";
+  if (it.style && NOTICE_STYLE_KEYS.indexOf(it.style) >= 0) n.style = it.style;
+  if (it.thanksTheme) n.thanksTheme = it.thanksTheme;
+  if (it.magSkin) n.magSkin = it.magSkin;
+  if (typeof it.magKicker === "string" && it.magKicker) n.magKicker = it.magKicker;
+  if (it.bg) n.bg = it.bg;
+  saveState();
+  renderNoticeInputs();
+  renderNoticePreview();
+  updateNoticeArtUI();
+  noticePrepareArt();
+  document.querySelectorAll(".notice-preset").forEach(function (b) { b.classList.toggle("active", b.getAttribute("data-preset") === n.preset); });
+  if (!silent) { try { showToast("💾 ‘" + it.name + "’ 를 불러왔습니다. 고쳐서 쓰세요!"); } catch (e) {} }
+}
+function noticePoolApply(id) {
+  var it = noticePoolFind(id);
+  if (!it) { showToast("프리셋을 찾지 못했습니다."); return; }
+  noticePoolLoad(it);
+}
+function noticePoolRename(id) { openNoticeSaveModal("rename", id); }
+function noticePoolOverwrite(id) { openNoticeSaveModal("overwrite", id); }
+function noticePoolDelete(id) {
+  var now = Date.now();
+  if (noticeDelArmed !== id || now - noticeDelAt > 4000) {
+    noticeDelArmed = id;
+    noticeDelAt = now;
+    renderNoticePool();
+    renderMemoPool();
+    showToast("🗑️ 한 번 더 누르면 이 프리셋을 지웁니다.");
+    return;
+  }
+  noticeDelArmed = "";
+  noticeDelAt = 0;
+  noticePoolStore(noticePoolAll().filter(function (it) { return it.id !== id; }));
+  showToast("🗑️ 내 프리셋에서 지웠습니다.");
+}
+function openNoticeSaveModal(mode, id) {
+  noticeSaveCtx = { mode: mode || "new", id: id || "" };
+  var it = id ? noticePoolFind(id) : null;
+  var titleEl = document.getElementById("noticeSaveTitle");
+  var hintEl = document.getElementById("noticeSaveHint");
+  var input = document.getElementById("noticeSaveName");
+  var ok = document.getElementById("noticeSaveOk");
+  var chips = document.getElementById("noticeSaveChips");
+  if (mode === "rename") {
+    if (titleEl) titleEl.textContent = "🏷️ 내 프리셋 이름 바꾸기";
+    if (hintEl) hintEl.innerHTML = "이름만 바꿉니다. 저장해 둔 공지 내용은 그대로 남습니다.";
+    if (input) input.value = it ? it.name : "";
+    if (ok) ok.textContent = "이름 저장";
+  } else if (mode === "overwrite") {
+    if (titleEl) titleEl.textContent = "💾 내 프리셋에 덮어쓰기";
+    if (hintEl) hintEl.innerHTML = "지금 5 공지의 제목·본문·날짜·장소·회비·모양으로 <b>이 프리셋을 새로 저장</b>합니다. 예전 문구는 사라집니다.";
+    if (input) input.value = it ? it.name : "";
+    if (ok) ok.textContent = "덮어쓰기";
+  } else if (mode === "memo") {
+    if (titleEl) titleEl.textContent = "💾 지금 공지를 내 프리셋에 저장";
+    if (hintEl) hintEl.innerHTML = "3 조편성 <b>공지 메모장의 제목·본문·인사말·서명</b>을 그대로 담습니다. 저장하면 5 공지에서도 꺼내 씁니다.";
+    if (input) input.value = noticePlainName(state.eventTitle, "공지 메모");
+    if (ok) ok.textContent = "저장";
+  } else {
+    if (titleEl) titleEl.textContent = "💾 내 공지 프리셋으로 저장";
+    if (hintEl) hintEl.innerHTML = "지금 5 공지의 <b>제목·본문·날짜·장소·시간·회비·서명·모양</b>을 그대로 담습니다. 이름만 붙여 주세요.";
+    if (input) input.value = noticePlainName(noticeState().title, "내 공지");
+    if (ok) ok.textContent = "저장";
+  }
+  if (chips) {
+    var p = NOTICE_PRESETS[noticeState().preset];
+    var sugg = [];
+    if (mode === "new" || mode === "memo") sugg.push(noticePlainName(mode === "memo" ? state.eventTitle : noticeState().title, "내 공지"));
+    if (p && p.label) sugg.push(noticePlainName(p.label, "") + " 공지");
+    sugg.push("우리 구장 공지");
+    var seen = [];
+    chips.innerHTML = sugg.filter(function (v) {
+      v = String(v || "").trim();
+      if (!v || seen.indexOf(v) >= 0) return false;
+      seen.push(v);
+      return true;
+    }).slice(0, 3).map(function (v) {
+      return '<button type="button" class="nfp-chip" data-name="' + escapeHtml(v) + '" onclick="noticeSaveChip(this)">' + escapeHtml(v) + '</button>';
+    }).join("");
+  }
+  var m = document.getElementById("noticeSaveModal");
+  if (m) m.classList.add("open");
+  setTimeout(function () { if (input) { try { input.focus(); input.select(); } catch (e) {} } }, 140);
+}
+function noticeSaveChip(btn) {
+  var v = btn ? btn.getAttribute("data-name") : "";
+  var input = document.getElementById("noticeSaveName");
+  if (input && v) input.value = v;
+}
+function closeNoticeSaveModal() {
+  var m = document.getElementById("noticeSaveModal");
+  if (m) m.classList.remove("open");
+  noticeSaveCtx = null;
+}
+function noticeSaveConfirm() {
+  var input = document.getElementById("noticeSaveName");
+  var name = input ? String(input.value || "").replace(/\s+/g, " ").trim() : "";
+  var ctx = noticeSaveCtx || { mode: "new" };
+  if (!name) { showToast("프리셋 이름을 적어 주세요."); if (input) input.focus(); return; }
+  name = name.slice(0, 30);
+  var arr = noticePoolAll();
+  if (ctx.mode === "rename" && ctx.id) {
+    var found = false;
+    arr.forEach(function (it) { if (it.id === ctx.id) { it.name = name; it.savedAt = Date.now(); found = true; } });
+    if (!found) { showToast("프리셋을 찾지 못했습니다."); closeNoticeSaveModal(); return; }
+    noticePoolStore(arr);
+    closeNoticeSaveModal();
+    showToast("🏷️ 이름을 ‘" + name + "’으로 바꿨습니다.");
+    return;
+  }
+  var payload = noticePoolPayload(ctx.mode === "memo" ? "memo" : "notice", name);
+  if (ctx.mode === "overwrite" && ctx.id) {
+    var idx = -1;
+    arr.forEach(function (it, i) { if (it.id === ctx.id) idx = i; });
+    payload.id = ctx.id;
+    if (idx >= 0) arr[idx] = payload; else arr.unshift(payload);
+  } else {
+    arr.unshift(payload);
+  }
+  noticePoolStore(arr);
+  if (ctx.mode !== "memo") {
+    try {
+      var nn = noticeState();
+      nn.preset = "pool:" + payload.id;
+      nn.basePreset = nn.preset;
+      saveState();
+      renderNoticeInputs();
+    } catch (e) {}
+  }
+  closeNoticeSaveModal();
+  showToast("💾 ‘" + name + "’ 을(를) 내 프리셋에 저장했습니다. 3 조편성에서도 꺼내 씁니다.");
+}
+/* ---- 3 조편성 : 같은 프리셋 풀 ---- */
+function memoInfoLine(src, body) {
+  var info = [];
+  if (src.place) info.push("📍 " + src.place);
+  if (src.time) info.push("🕒 " + src.time);
+  if (src.fee) info.push("💰 " + src.fee);
+  var text = String(body || "").replace(/\s+$/, "");
+  if (info.length) text += "\n\n" + info.join("\n");
+  return text;
+}
+function memoUIFromState() {
+  var t = document.getElementById("eventTitleInput");
+  if (t) t.value = state.eventTitle || "";
+  var g = document.getElementById("eventGreetingInput");
+  if (g) g.value = state.eventGreeting || "";
+  var d = document.getElementById("eventDirectorInput");
+  if (d) d.value = state.eventDirector || "";
+  if (RT.has("rtMemo")) RT.set("rtMemo", rtStoredHtml(state.memoText || "", state.memoTextRich || ""));
+  saveState();
+  renderMemoBoard();
+  try { renderDraw(); } catch (e) {}
+}
+function renderMemoAllPresets() {
+  var box = document.getElementById("memoAllPresets");
+  if (!box) return;
+  if (box.getAttribute("data-ready") === "1") return;
+  box.innerHTML = NOTICE_PRESET_CATS.map(function (c) {
+    var keys = Object.keys(NOTICE_PRESETS).filter(function (k) { return NOTICE_PRESETS[k].cat === c.key; });
+    if (!keys.length) return "";
+    return '<div class="mnp-apcat">' + c.label + '</div><div class="mnp-apgrid">' +
+      keys.map(function (k) {
+        var p = NOTICE_PRESETS[k];
+        return '<button type="button" class="mnp-ap" onclick="memoUseNoticePreset(\'' + k + '\')">' +
+          escapeHtml(p.label) + (p.isNew ? '<i>NEW</i>' : '') + '</button>';
+      }).join("") + '</div>';
+  }).join("");
+  box.setAttribute("data-ready", "1");
+}
+function memoToggleAllPresets() {
+  var box = document.getElementById("memoAllPresets");
+  var btn = document.getElementById("mnpAllBtn");
+  if (!box) return;
+  renderMemoAllPresets();
+  var open = box.style.display === "none";
+  box.style.display = open ? "" : "none";
+  if (btn) {
+    btn.classList.toggle("open", open);
+    btn.textContent = open ? "📚 프리셋 접기 ▴" : "📚 5 공지 프리셋 20종 모두 보기 ▾";
+  }
+}
+function memoUseNoticePreset(key) {
+  var p = NOTICE_PRESETS[key];
+  if (!p) return;
+  state.memoText = memoInfoLine(p, p.body || "");
+  state.memoTextRich = "";
+  if (p.title) state.eventTitle = p.title;
+  if (typeof p.greeting === "string" && p.greeting) { state.eventGreeting = p.greeting; state.eventGreetingRich = ""; }
+  if (p.sign) state.eventDirector = p.sign;
+  memoUIFromState();
+  showToast("📢 " + (p.label || "프리셋") + " 문구를 공지 메모장과 제목·인사말에 넣었습니다. 제목은 [🏆 대회 명판]에서 되돌릴 수 있습니다.");
+}
+function memoPoolApply(id) {
+  var it = noticePoolFind(id);
+  if (!it) { showToast("프리셋을 찾지 못했습니다."); return; }
+  state.memoText = memoInfoLine(it, it.body || "");
+  state.memoTextRich = it.bodyRich || "";
+  if (it.title) state.eventTitle = it.title;
+  if (it.greeting) { state.eventGreeting = it.greeting; state.eventGreetingRich = ""; }
+  if (it.sign) state.eventDirector = it.sign;
+  memoUIFromState();
+  showToast("💾 ‘" + it.name + "’ 를 공지 메모장과 제목·인사말에 불러왔습니다.");
 }
 
 function renderNoticeInputs() {
