@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0f4725">
 <!-- v1.30b : ✍️ 리치 텍스트(한 글자·한 단어·한 문장 단위 글꼴·색 혼합) 에디터 + 공지 바탕색(9종·어두우면 글자색 자동 반전) — 3. 조편성 제목·하단 멘트·자유 공지 메모장, 5. 공지 제목·본문·서명에 [글꼴▾][글자색▾][↩️ 초기화] 적용, 화면·대진표 PNG·공지 포스터 PNG·GIF에 글자별 서식 그대로 (비밀병기 v1.64와 동일) / v1.29b : 3. 조편성 결과 바로 위 문서작성기 스타일 한 줄 서식 바([대상 ▾] [글꼴 ▾] [글자색 ▾] [↩️]) + 제목·하단 멘트 눌러 문구·서식 수정 + 조원 이름 눌러 [✏️ 이름 수정]·[🎨 이 분만 꾸미기] (비밀병기 v1.63과 동일) / v1.28b : 🎨 대진표 이미지 모달을 열면 '글꼴·색상 꾸미기' 패널이 처음부터 펼쳐지고(접기 가능), 모달에서 고른 조원·신입(🌱)·부부(💑) 글꼴·색이 3. 조편성 탭의 [대회 대진표 보기]·[조별 카드 보기] 이름에도 바로 반영(기본값이면 기존 화면 그대로, 밝은 색은 어두운 칩 보정, 모달을 닫으면 즉시 갱신) / v1.27b : 🎨 대진표 글꼴·색상 꾸미기 — 제목·조원·신입(🌱)·부부(💑)·멘트 5구역 독립 글꼴·색상, 실시간 미리보기·localStorage 저장·[기본값 되돌리기] (비밀병기 v1.61과 동일) / v1.26b : 조편성 결과에서 조 안의 순서를 선배(일반) 먼저 → 신입(🌱) 뒤로 안정 정렬 (비밀병기 v1.60과 동일) / v1.25b : 🌱 신입 회원 일괄 지정 칩 토글 UI (비밀병기 v1.59와 동일) -->
+<!-- v1.41b : ✨ 1~6 핵심 탭에 '로스터 퓨전'을 그대로 — 비밀병기 v2.22와 같은 손놀림.
+     ① 1 명단 마스트헤드 아래 5 허브 타일(📋 출석·추가 / 🌱 신입 / 💑 부부 / 🚫 같은 조 금지 / 💾 불러오기·저장) + 아코디언 섹션 — 긴 스크롤 0.
+     ② 3 조편성 DRAFT HQ 아래 [⚡ 명단·신입·부부 손보기] 바텀 시트 — 탭 이동 없이 고치고 바로 다시 뽑기.
+     ③ 로스터 줄 위 원탭 알약([출석]·[🌱신입]·[⭐조장]) + ㄱ~ㅎ 초성 점프.
+     ④ 💬 카톸 글 / 📷 사진·화면 캡처 자동 등록 — 규칙 파서 → 미리보기 칩 → 1탭 등록(이 폰 안 OCR).
+     ⑤ 잔디 그린×개나리 옐로우 머리·1~6 탭 구성·저장 키(parkgolf_draw_v1_state) 그대로. 탭 안 배지만 v1.41b.
 <!-- v1.40b : 🧭 1~6 현장 운영 핵심 6탭을 비밀병기 v2.20 최신판과 동기화 — 겉옷(디자인)과 현장 기능을 함께.
      ① 1 명단 '클럽하우스 로스터 × 원탭 출석부 & 회원 카드 데크' — 마스트헤드 5스탯(전체·오늘 참석·🌱신입·⭐조장·💑부부)+출석률 막대, 퀵 필터/액션 키캡 6+3, 한 사람 한 줄 46px 원탭 출석, 회원 카드 시트(이름 수정이 부부·대진표·성적까지), 명단 묶음·CSV에 조장·등급·성별·신입까지.
      ② 2 규칙 '레프리 심판실 × 인터랙티브 라운드 규칙 보드' — REFEREE 규격 마스트헤드·실시간 조 구성 시뮬레이션 프리뷰·원탭 프리셋 키캡 6종('적용됨' 도장)·규칙 컨트롤 데크·출발 홀 규격판(3×3).
@@ -16,7 +22,7 @@
      ⑧ 저장 키·데이터 그대로(기존 명단·조편성·공지·기록 유지), 공용 SW 캐시 v222. -->
 <!-- v1.39b : 🗑️ 공지 '인물 감사 엽서형' 초록 지도자 테마 제거(비밀병기 v1.76과 동일) — 남 임원진(네이비)·여 임원진(핑크) 2종만 남기고, 초록을 골라 저장해 둔 설정은 남 임원진으로 자동 변경. 프리셋 이름은 '마무리 감사(2종)'. 함께 🌅 집결 안내 일러스트형 모양을 새로 넣었습니다(날짜·시간·장소는 가운데 달력·배너, 내용은 오른쪽 말풍선, 인사·서명은 아래 띠, 원본 그대로 저장 지원). 🌅 아침 리마인드 프리셋과 3 조편성 [🌅 집결 안내 카드]가 이 모양으로 이어집니다. 기능·저장 데이터·주소 그대로, 공용 SW 캐시 v177. -->
 <!-- v1.75 : 📢 범용·비밀병기 공지 탭 대폭 강화 — ① 5 공지 프리셋 4종→14종(규칙·경기 / 날씨·안전 / 모임·행사 / 회원·운영 4묶음: 로컬룰·에티켓10가지·협회대회요강·우천휴장·폭염한파·아침리마인드·회식·월례회·번개라운딩·홀인원축하·정기총회·신입환영·회비결산·마무리감사)을 누르면 제목·본문·날짜·장소·시간·회비와 어울리는 모양까지 한 번에 세팅 ② 공지 모양 3종→8종 — 🦸 에티켓 10컷형(원본 인포그래픽 10컷 그대로 + 아래 날짜·모임명·서명 띠) · 💌 인물 감사 엽서형(네이비 남 임원진/핑크 여 임원진 2종, 오른쪽 메모지에 제목·본문, 아래 종이 쪽지에 인사말, 나무 팻말에 서명, '원본 이미지 그대로' 토글) · 📰 스포츠 신문 특보형(제호·속보 배지·헤드라인·리드·정보표·2단 기사) · 🎫 D-Day 티켓형(날짜로 D-Day 자동 계산, 절취선 스텁·체크리스트·바코드) · 🚨 긴급 기상·결산 영수증형(지그재그 영수증·품목/금액·합계) ③ 3 조편성 공지 — 공지란 위 원클릭 칩 6종(📍집결·주차 📜로컬룰 ☔우천·안전 🍻식사·뒷풀이 💌마무리감사 ✅핵심에티켓), [🎨 에티켓 10가지 저장]·[💌 감사 카드 만들기] 빠른 연결, 대진표 PNG 하단을 구분선·📢 공지사항 뱃지·넉넉한 여백의 카드형 푸터로 개편(글자별 글꼴·색·공지 바탕색 유지), 카톡 복사에 공지사항+핵심 에티켓 한 줄 추가 ④ 새 이미지 4장을 notices/ 에 1000px WebP(약 220KB)로 최적화해 저장소 용량 절약. 공용 SW 캐시 v176. -->
-<title>파크골프 경기위원장 · 조편성·공지·기록원스코어카드·사진스캔 v1.40b</title>
+<title>파크골프 경기위원장 · 조편성·공지·기록원스코어카드·사진스캔·로스터퓨전5허브·초성점프원탭알약·카톡사진자동등록 v1.41b</title>
 <!-- v1.37b : 📱 두 손가락 핀치 줌 허용 — 어르신이 화면을 확대·축소할 수 있게 viewport의 maximum-scale=1.0·user-scalable=no 제한을 풀어 "width=device-width, initial-scale=1.0, viewport-fit=cover"로 바꿨습니다(비밀병기·예약 허브와 동일). 레이아웃·여백·기능·JS·저장 데이터는 그대로이고, 공용 SW 캐시를 v175로 올려 바로 반영되게 했습니다. -->
 <!-- v1.36b : 🎨 앱 아이콘 교체(사용자 선택 3번) — 잔디 위 원목 파크골프 헤드와 4색 크리스탈 공(빨강·하늘·연두·노랑)을 담은 '잔디 위 티샷' 그림으로 홈 화면 아이콘을 바꿨습니다. 180·192·512 풀블리드(여백 0%)에 더해 maskable 192·512는 공 4개와 원목 헤드가 원형 마스크 안에 모두 들어오도록 79%로 줄이고 바깥은 잔디·나뭇잎 톤으로 자연스럽게 이어 붙었습니다. 앱 안 헤더 로고도 새 그림(icon-draw-header.png)으로 교체했고, 캐시가 남지 않도록 아이콘·manifest 쿼리를 ?v=136b, 공용 SW 캐시를 v173으로 올렸습니다. 앱 이름·주소·기능·JS·저장 데이터는 그대로입니다. -->
 <!-- v1.35b : 📱 가로 회전·반응형 — 폰을 가로로 돌려도(845×390)·폴더블을 펼쳐도(768px+) 세로 한 줄에 갇히지 않게 다듬었습니다. ① 앱 매니페스트 회전 잠금 해제(manifest-v120a.json orientation portrait→any) ② 640px 이상에서 본문이 680→1004px로 넓어지고 1.명단 카드가 2열로 펼쳐져 회원 칩·부부 명단을 한 화면에 더 많이 봅니다 ③ 폰 가로 낮은 화면(max-height 520px)에서는 헤더·탭을 납작하게 해 본문 자리를 살렸습니다 ④ 세로 화면(390×844) 디자인·여백·기능·JS·저장 데이터는 그대로이고, 로고 이미지는 이번에 건드리지 않았습니다. 공용 SW 캐시는 v172, manifest·아이콘 쿼리는 ?v=135b로 올렸습니다. -->
@@ -1629,6 +1635,313 @@ body.pg-members-on .ai-fab {
 }
 </style>
 
+<style id="pgRosterFusionV222css">
+/* =====================================================================
+   v2.22 : ✨ 로스터·조편성 퓨전 UX (1 명단 + 3 조편성)
+   ① 5 허브 타일(2×2+1) + 아코디언 섹션 — 위아래 긴 스크롤 없이 한 화면
+   ② 3 조편성 ⚡ 빠른 손보기 서랍 ③ 초성 점프 · 줄 위 원탭 알약
+   ④ 카톡 글 / 사진·화면 캡처 자동 등록 마법사 (OCR → 파서 → 미리보기 → 1탭 등록)
+   기존 클레이/브론즈 로스터 팔레트만 이어 쓰고, 기존 규칙은 덮지 않는다.
+   ===================================================================== */
+#tab-members .mbr-hub {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+  margin: 0 0 10px; padding: 0;
+}
+#tab-members .mbr-tile {
+  position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 1px;
+  min-height: 76px; padding: 9px 11px 8px; border-radius: 16px; text-align: left;
+  border: 2px solid #e0cbb0; color: #3b1d12; font-family: inherit; cursor: pointer;
+  background: linear-gradient(180deg,#fffdf8 0%,#faf1e3 100%);
+  box-shadow: 0 3px 0 #e6d5bd, inset 0 1px 0 #fff;
+  transition: transform .07s ease, box-shadow .07s ease, background .16s, border-color .16s, color .16s;
+  -webkit-tap-highlight-color: transparent;
+}
+#tab-members .mbr-tile:active { transform: translateY(2px); box-shadow: 0 0 0 #e6d5bd, inset 0 1px 0 #fff; }
+#tab-members .mbr-tile > b { font-size: 20px; line-height: 1.05; }
+#tab-members .mbr-tile .t { font-size: 13.5px; font-weight: 900; letter-spacing: -.4px; }
+#tab-members .mbr-tile > em { font-style: normal; font-size: 11px; font-weight: 900; color: #9a7757; letter-spacing: -.2px; }
+#tab-members .mbr-tile::after {
+  content: "▸"; position: absolute; right: 10px; bottom: 8px; font-size: 12px; font-weight: 900; color: #c9b39a;
+}
+#tab-members .mbr-tile.on {
+  border-color: #4a1a10; color: #fff6ec;
+  background: linear-gradient(180deg,#b14a28 0%,#8b3320 58%,#6d2415 100%);
+  box-shadow: 0 3px 0 #4a1a10, inset 0 1px 0 rgba(255,255,255,.22);
+}
+#tab-members .mbr-tile.on > em { color: #ffd9a5; }
+#tab-members .mbr-tile.on::after { content: "✓"; color: #ffe1b8; }
+#tab-members .mbr-tile.wide {
+  grid-column: 1 / -1; flex-direction: row; align-items: center; flex-wrap: wrap;
+  gap: 8px; min-height: 58px; padding: 9px 30px 9px 12px;
+}
+#tab-members .mbr-tile.wide::after { right: 10px; top: 50%; bottom: auto; transform: translateY(-50%); }
+#tab-members .mbr-tile.wide > b { font-size: 18px; }
+#tab-members .mbr-tile.wide > em { margin-left: auto; font-size: 10.5px; }
+
+.rf-sec { display: none; }
+.rf-sec.open { display: block; animation: rfPop .18s ease-out both; }
+@keyframes rfPop { from { opacity: .35; transform: translateY(-5px); } to { opacity: 1; transform: none; } }
+.rf-lead {
+  margin: 0 0 9px; padding: 7px 10px; border-radius: 11px;
+  background: #f8efe1; border: 1px dashed #ddc9ac;
+  font-size: 11.5px; font-weight: 800; line-height: 1.5; color: #8a6a50;
+}
+.rf-lead b { color: #7a3a20; }
+
+/* ---- 회원 1명 바로 추가 ---- */
+.rf-addrow { display: flex; gap: 6px; margin: 0 0 4px; }
+.rf-addrow input {
+  flex: 1; min-width: 0; min-height: 48px; padding: 0 11px;
+  border: 2px solid #e0cbb0; border-radius: 13px; background: #fffdf8;
+  font-family: inherit; font-size: 15px; font-weight: 800; color: #3b1d12;
+}
+.rf-addrow input::placeholder { color: #b79c82; font-weight: 700; }
+.rf-addrow input:focus { outline: none; border-color: #c98a3c; box-shadow: 0 0 0 3px rgba(201,138,60,.18); }
+.rf-addrow button {
+  flex: 0 0 auto; min-height: 48px; padding: 0 14px; border-radius: 13px;
+  border: 2px solid #4a1a10; background: linear-gradient(180deg,#c2562f,#8b3320); color: #fff6ec;
+  font-family: inherit; font-size: 14px; font-weight: 900; cursor: pointer;
+  box-shadow: 0 2px 0 #4a1a10, inset 0 1px 0 rgba(255,255,255,.2);
+}
+.rf-addrow button:active { transform: translateY(2px); box-shadow: 0 0 0 #4a1a10; }
+
+/* ---- ㄱ·ㄴ·ㄷ 초성 점프 ---- */
+#tab-members .mbr-jump {
+  display: flex; gap: 5px; overflow-x: auto; overflow-y: hidden;
+  padding: 1px 1px 7px; margin: 0 0 5px; scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+#tab-members .mbr-jump::-webkit-scrollbar { display: none; }
+#tab-members .mbr-jbtn {
+  flex: 0 0 auto; display: inline-flex; align-items: center; gap: 3px;
+  min-height: 36px; padding: 3px 10px; border-radius: 999px;
+  border: 1.5px solid #ddc9ac; background: #fffdf8; color: #6d4a33;
+  font-family: inherit; font-size: 12.5px; font-weight: 900; cursor: pointer;
+  box-shadow: 0 2px 0 #ecdfcb;
+}
+#tab-members .mbr-jbtn b { font-size: 9.5px; font-weight: 900; color: #a08a72; }
+#tab-members .mbr-jbtn.on {
+  background: linear-gradient(180deg,#b14a28,#8b3320); border-color: #4a1a10; color: #fff6ec;
+  box-shadow: 0 2px 0 #4a1a10;
+}
+#tab-members .mbr-jbtn.on b { color: #ffd9a5; }
+#tab-members .mbr-jbtn.off { opacity: .42; }
+
+/* ---- 줄 위 원탭 알약 ---- */
+#tab-members .mbr-pills { flex: 0 0 auto; display: flex; flex-direction: column; justify-content: center; gap: 3px; }
+#tab-members .mbr-pill {
+  display: inline-flex; align-items: center; justify-content: center; gap: 2px;
+  min-height: 24px; min-width: 44px; padding: 1px 6px; border-radius: 999px;
+  border: 1.5px solid #e6d9c6; background: #fffdf8; color: #9a7f66;
+  font-family: inherit; font-size: 10px; font-weight: 900; letter-spacing: -.3px; cursor: pointer;
+  box-shadow: 0 1px 0 #efe4d4;
+}
+#tab-members .mbr-pill em { font-style: normal; }
+#tab-members .mbr-pill:active { transform: translateY(1px); box-shadow: none; }
+#tab-members .mbr-pill.on.nb { background: #eafaf0; border-color: #8fd8ad; color: #166534; }
+#tab-members .mbr-pill.on.ld { background: #fff2d6; border-color: #dcae72; color: #8a4b12; }
+#tab-members .mbr-tick { flex-direction: column; gap: 0; }
+#tab-members .mbr-tick > span { font-size: 17px; line-height: 1; }
+#tab-members .mbr-tick > em { font-style: normal; font-size: 8.5px; font-weight: 900; letter-spacing: -.3px; opacity: .92; }
+.mbr-row.mbr-flash { animation: rfFlash 1.6s ease-out both; }
+@keyframes rfFlash {
+  0% { box-shadow: 0 0 0 3px rgba(177,74,40,.55), 0 2px 6px rgba(122,58,32,.07); background: #fff3e6; }
+  100% { box-shadow: 0 2px 6px rgba(122,58,32,.07); }
+}
+
+/* ---- 💬 카톡 글 · 📷 사진 자동 등록 마법사 ---- */
+.rf-wiz {
+  margin: 0 0 12px; padding: 12px; border-radius: 18px;
+  border: 2px solid #4a1a10; background: var(--mb-paper, #fffaf1);
+  box-shadow: 0 8px 20px rgba(74,26,16,.16), inset 0 0 0 3px #fffdf8;
+}
+.rf-wiz-hd { display: flex; align-items: center; gap: 7px; margin: 0 0 5px; }
+.rf-wiz-hd b { font-size: 15px; font-weight: 900; color: #7a3a20; letter-spacing: -.4px; }
+.rf-wiz-hd span {
+  margin-left: auto; font-size: 10px; font-weight: 900; color: #8a4b12;
+  background: #fbefd8; border: 1px solid #e6cfa8; border-radius: 999px; padding: 2px 7px;
+}
+.rf-wiz-sub { margin: 0 0 8px; font-size: 11.5px; line-height: 1.6; color: #8a6a50; font-weight: 700; }
+.rf-wiz-sub b { color: #7a3a20; }
+.rf-wiz textarea {
+  width: 100%; box-sizing: border-box; min-height: 88px; padding: 10px 11px;
+  border: 2px solid #e0cbb0; border-radius: 13px; background: #fffdf8;
+  font-family: inherit; font-size: 14.5px; font-weight: 700; line-height: 1.62; color: #3b1d12;
+  resize: vertical;
+}
+.rf-wiz textarea::placeholder { color: #b79c82; font-weight: 700; }
+.rf-wiz textarea:focus { outline: none; border-color: #c98a3c; box-shadow: 0 0 0 3px rgba(201,138,60,.18); }
+.rf-wiz-btns { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; }
+.rf-big {
+  flex: 1 1 100%; min-height: 50px; border-radius: 14px; border: 2px solid #4a1a10;
+  background: linear-gradient(180deg,#c2562f,#8b3320); color: #fff6ec;
+  font-family: inherit; font-size: 15.5px; font-weight: 900; cursor: pointer;
+  box-shadow: 0 3px 0 #4a1a10, inset 0 1px 0 rgba(255,255,255,.2);
+}
+.rf-big:active { transform: translateY(2px); box-shadow: 0 1px 0 #4a1a10; }
+.rf-mid {
+  min-height: 46px; padding: 0 12px; border-radius: 12px;
+  border: 2px solid #ddc9ac; background: #fffdf8; color: #6d4a33;
+  font-family: inherit; font-size: 12.5px; font-weight: 900; cursor: pointer;
+  box-shadow: 0 2px 0 #ecdfcb;
+}
+.rf-mid:active { transform: translateY(1px); box-shadow: none; }
+.rf-photo {
+  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 56px;
+  margin: 8px 0 0; padding: 6px 12px; text-align: left;
+  border-radius: 14px; border: 2px dashed #c98a3c; background: #fff8ec; color: #7a3a20;
+  font-family: inherit; font-size: 14.5px; font-weight: 900; cursor: pointer;
+}
+.rf-photo b { flex: 0 0 auto; font-size: 20px; line-height: 1; }
+.rf-photo > span { flex: 1; min-width: 0; display: block; text-align: left; line-height: 1.35; }
+.rf-photo small { display: block; margin-top: 3px; font-size: 10.5px; font-weight: 800; color: #a08468; white-space: normal; }
+.rf-thumb {
+  display: flex; align-items: center; gap: 9px; margin: 8px 0 0; padding: 7px;
+  border: 1.5px solid #e0cbb0; border-radius: 12px; background: #fffdf8;
+}
+.rf-thumb img { width: 62px; height: 62px; object-fit: cover; border-radius: 9px; border: 1px solid #e6d5bd; }
+.rf-thumb span { font-size: 11px; font-weight: 800; color: #8a6a50; line-height: 1.55; white-space: pre-line; }
+.rf-ocrwrap { margin: 8px 0 0; }
+.rf-ocrbar { height: 11px; border-radius: 999px; background: #efe3d2; border: 1px solid #e0cbb0; overflow: hidden; }
+.rf-ocrbar i { display: block; height: 100%; width: 0%; background: linear-gradient(90deg,#d8a563,#b14a28); transition: width .25s ease; }
+.rf-ocrnote { display: block; margin-top: 5px; font-size: 11.5px; font-weight: 800; line-height: 1.5; color: #8a6a50; }
+.rf-ocrnote b { color: #7a3a20; }
+
+/* ---- 미리보기 칩 ---- */
+.rf-prev { margin: 10px 0 0; }
+.rf-prev-hd { display: flex; align-items: center; gap: 6px; margin: 0 0 7px; }
+.rf-prev-hd b { font-size: 13px; font-weight: 900; color: #7a3a20; }
+.rf-prev-hd span { margin-left: auto; font-size: 10.5px; font-weight: 900; color: #a9743a; }
+.rf-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.rf-chip {
+  display: flex; flex-direction: column; gap: 4px; padding: 6px 6px 5px;
+  border: 1.5px solid #e0d3c0; border-radius: 13px; background: #fffdf8;
+  box-shadow: 0 2px 0 #efe4d4;
+}
+.rf-chip.cp { border-color: #f5b8c6; background: #fffafb; }
+.rf-chip.ab { opacity: .74; border-style: dashed; }
+.rf-chip input {
+  width: 86px; min-height: 36px; padding: 0 6px; text-align: center;
+  border: 1.5px solid #e6d9c6; border-radius: 9px; background: #fff;
+  font-family: inherit; font-size: 13.5px; font-weight: 900; color: #2f160d;
+}
+.rf-chip input:focus { outline: none; border-color: #c98a3c; box-shadow: 0 0 0 2px rgba(201,138,60,.2); }
+.rf-tags { display: flex; flex-wrap: wrap; gap: 3px; }
+.rf-tag {
+  min-height: 28px; padding: 0 7px; border-radius: 999px;
+  border: 1.5px solid #e0d3c0; background: #fffdf8; color: #9a7f66;
+  font-family: inherit; font-size: 10px; font-weight: 900; letter-spacing: -.3px; cursor: pointer;
+}
+.rf-tag.on.nb { background: #eafaf0; border-color: #8fd8ad; color: #166534; }
+.rf-tag.on.ld { background: #fff2d6; border-color: #dcae72; color: #8a4b12; }
+.rf-tag.on.ab { background: #fdecec; border-color: #f2b3b3; color: #a11d1d; }
+.rf-del {
+  min-height: 28px; min-width: 28px; border-radius: 999px; font-family: inherit;
+  border: 1.5px solid #f0cfcf; background: #fdf3f3; color: #b91c1c;
+  font-size: 11px; font-weight: 900; cursor: pointer;
+}
+.rf-cplist { display: flex; flex-wrap: wrap; gap: 5px; margin: 7px 0 0; }
+.rf-cpitem {
+  display: inline-flex; align-items: center; gap: 5px; padding: 2px 4px 2px 9px;
+  border-radius: 999px; border: 1.5px solid #f5b8c6; background: #fff0f3;
+  color: #a11d43; font-size: 11.5px; font-weight: 900;
+}
+.rf-cpitem button {
+  width: 24px; height: 24px; border: 0; border-radius: 999px; font-family: inherit;
+  background: #f8dbe2; color: #a11d43; font-size: 11px; font-weight: 900; cursor: pointer;
+}
+.rf-warn { margin: 7px 0 0; font-size: 11.5px; font-weight: 800; line-height: 1.55; color: #a16207; }
+
+/* ---- ② 3 조편성 ⚡ 빠른 손보기 서랍 ---- */
+#tab-draw .dhq-quick {
+  display: flex; align-items: center; gap: 9px; width: 100%; margin: 9px 0 0;
+  padding: 9px 10px; border-radius: 14px; text-align: left; cursor: pointer;
+  border: 1.5px solid rgba(250,204,21,.52); background: rgba(250,204,21,.10);
+  font-family: inherit; color: #fde68a;
+}
+#tab-draw .dhq-quick:active { transform: translateY(1px); }
+#tab-draw .dhq-quick > b { font-size: 17px; line-height: 1; filter: drop-shadow(0 0 6px rgba(250,204,21,.5)); }
+#tab-draw .dhq-quick .tx { display: flex; flex-direction: column; gap: 1px; flex: 1; min-width: 0; }
+#tab-draw .dhq-quick .tx strong { font-size: 13px; font-weight: 900; color: #fffbeb; letter-spacing: -.3px; }
+#tab-draw .dhq-quick .tx em { font-style: normal; font-size: 10.5px; font-weight: 800; color: #c9bb95; }
+#tab-draw .dhq-quick > i {
+  font-style: normal; font-size: 10.5px; font-weight: 900; color: #0b1220;
+  background: #facc15; border-radius: 999px; padding: 3px 8px; white-space: nowrap;
+}
+
+/* ---- 바텀 시트(서랍) ---- */
+.rf-sheet { position: fixed; inset: 0; z-index: 130; display: none; }
+.rf-sheet.open { display: block; }
+.rf-sheet-mask { position: absolute; inset: 0; background: rgba(20,12,8,.5); }
+.rf-sheet-card {
+  position: absolute; left: 0; right: 0; bottom: 0; max-height: 88vh;
+  display: flex; flex-direction: column;
+  border-radius: 20px 20px 0 0; border: 2px solid #4a1a10; border-bottom: 0;
+  background: #fffaf1; box-shadow: 0 -12px 30px rgba(20,12,8,.34);
+  animation: rfUp .22s cubic-bezier(.2,.9,.3,1) both;
+}
+@keyframes rfUp { from { transform: translateY(44px); opacity: .5; } to { transform: none; opacity: 1; } }
+.rf-sheet-hd {
+  display: flex; align-items: center; gap: 8px; padding: 11px 12px;
+  background: linear-gradient(160deg,#5d1f11 0%,#7d2f1d 56%,#9c3d22 100%);
+  border-bottom: 2px solid #c98a3c; color: #fff6ec;
+}
+.rf-sheet-hd b { font-size: 14.5px; font-weight: 900; letter-spacing: -.3px; }
+.rf-sheet-hd button {
+  margin-left: auto; min-height: 40px; padding: 0 11px; border-radius: 10px;
+  border: 1.5px solid #c98a3c; background: #3d1409; color: #ffe8cc;
+  font-family: inherit; font-size: 12px; font-weight: 900; cursor: pointer;
+}
+.rf-sheet-seg { display: flex; gap: 5px; padding: 9px 11px 0; }
+.rf-sheet-seg button {
+  flex: 1; min-height: 44px; border-radius: 11px; font-family: inherit;
+  border: 1.5px solid #ddc9ac; background: #fffdf8; color: #6d4a33;
+  font-size: 12.5px; font-weight: 900; cursor: pointer;
+}
+.rf-sheet-seg button.on {
+  background: linear-gradient(180deg,#b14a28,#8b3320); border-color: #4a1a10; color: #fff6ec;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.2);
+}
+.rf-sheet-body { flex: 1; min-height: 0; overflow-y: auto; padding: 10px 11px 12px; -webkit-overflow-scrolling: touch; }
+.rf-sheet-ft {
+  display: flex; align-items: center; gap: 8px; padding: 9px 11px calc(10px + env(safe-area-inset-bottom));
+  border-top: 1.5px solid #e6d5bd; background: #fffdf8;
+}
+.rf-sheet-ft span { flex: 1; min-width: 0; font-size: 11px; font-weight: 800; line-height: 1.45; color: #8a6a50; }
+.rf-sheet-ft button {
+  min-height: 48px; padding: 0 14px; border-radius: 12px; border: 2px solid #4a1a10;
+  background: linear-gradient(180deg,#c2562f,#8b3320); color: #fff6ec;
+  font-family: inherit; font-size: 14px; font-weight: 900; cursor: pointer;
+  box-shadow: 0 2px 0 #4a1a10;
+}
+.rf-qgrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+.rf-qchip {
+  display: flex; align-items: center; gap: 6px; min-height: 48px; padding: 5px 9px; text-align: left;
+  border-radius: 12px; border: 1.5px solid #e0d3c0; background: #fffdf8; color: #3b1d12;
+  font-family: inherit; font-size: 13px; font-weight: 900; cursor: pointer;
+}
+.rf-qchip .st { flex: 0 0 auto; font-size: 13px; font-weight: 900; color: #b9a38b; }
+.rf-qchip .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rf-qchip .tg { flex: 0 0 auto; font-size: 10px; }
+.rf-qchip.on { background: linear-gradient(180deg,#fff7ee,#f8e6d2); border-color: #c98a3c; }
+.rf-qchip.on .st { color: #8b3320; }
+.rf-qchip.nb.on { background: #eafaf0; border-color: #8fd8ad; }
+.rf-qchip.nb.on .st { color: #166534; }
+.rf-qchip.ld.on { background: #fff2d6; border-color: #dcae72; }
+.rf-qchip.ld.on .st { color: #8a4b12; }
+.rf-qsec { margin: 0 0 10px; font-size: 12px; font-weight: 900; color: #7a3a20; }
+.rf-qsec:last-child { margin-bottom: 0; }
+body.rf-sheet-on { overflow: hidden; }
+
+/* 좁은 폰(320~390)에서 타일·알약이 넘치지 않게 */
+@media (max-width: 360px) {
+  #tab-members .mbr-tile { min-height: 72px; padding: 8px 9px 7px; }
+  #tab-members .mbr-tile .t { font-size: 12.5px; }
+  #tab-members .mbr-pill { min-width: 40px; font-size: 9.5px; }
+  .rf-qgrid { grid-template-columns: 1fr 1fr; }
+}
+
+</style>
 <style id="pgRulesV210">
 /* =====================================================================
    v2.10 : ⚖️ 2 규칙 탭 — '레프리 심판실 × 인터랙티브 라운드 규칙 보드 & 홀·조편성 컨트롤 데크'
@@ -4778,7 +5091,7 @@ body.pg-notice-on .ai-fab { display: none; }
   <div class="header-top">
     <img class="brand-logo" src="icons/icon-draw-header.png?v=140b" alt="파크골프 경기위원장 앱 로고 — 잔디 위 원목 헤드와 4색 공" width="40" height="40" decoding="async">
     <div class="title" id="headerTitle">파크골프 경기위원장 조편성</div>
-    <span class="badge-ver">v1.40b</span>
+    <span class="badge-ver">v1.41b</span>
   </div>
   <div class="sub-status" id="headerStatus">참석 0명 · 선택 홀 0개 · 직전 이력 없음</div>
 </div>
@@ -4803,7 +5116,7 @@ body.pg-notice-on .ai-fab { display: none; }
       <div class="mbr-board">
         <div class="mbr-board-hd">
           <span class="mbr-kick">Park Golf Club · Clubhouse Roster</span>
-          <span class="mbr-vol" id="mbrVol">v1.40b</span>
+          <span class="mbr-vol" id="mbrVol">v1.41b</span>
         </div>
         <h2 class="mbr-h1">클럽하우스 <em>로스터</em></h2>
         <p class="mbr-board-sub">이름 한 번이면 오늘 출석, 카드를 열면 조장·등급·배우자까지. 이 명단이 그대로 오늘의 조편성이 됩니다.</p>
@@ -4821,6 +5134,32 @@ body.pg-notice-on .ai-fab { display: none; }
       <nav class="mbr-keys" id="mbrKeys" aria-label="출석 빠른 동작"></nav>
     </section>
 
+    <!-- v2.22 : ✨ 로스터 퓨전 — 5 허브 타일(2×2+1). 고른 타일 하나만 그 자리에서 펼쳐진다(스크롤 제로) -->
+    <nav class="mbr-hub" id="mbrHub" aria-label="로스터 빠른 작업 타일">
+      <button type="button" class="mbr-tile" data-sec="attend" onclick="rfTile('attend')" aria-expanded="true" aria-controls="rfSecAttend">
+        <b>📋</b><span class="t">출석·추가</span><em id="rfTileAttend">0 / 0명</em>
+      </button>
+      <button type="button" class="mbr-tile" data-sec="newbie" onclick="rfTile('newbie')" aria-expanded="false" aria-controls="rfSecNewbie">
+        <b>🌱</b><span class="t">신입 관리</span><em id="rfTileNewbie">아직 없음</em>
+      </button>
+      <button type="button" class="mbr-tile" data-sec="couple" onclick="rfTile('couple')" aria-expanded="false" aria-controls="rfSecCouple">
+        <b>💑</b><span class="t">부부 관리</span><em id="rfTileCouple">아직 없음</em>
+      </button>
+      <button type="button" class="mbr-tile" data-sec="forbid" onclick="rfTile('forbid')" aria-expanded="false" aria-controls="rfSecForbid">
+        <b>🚫</b><span class="t">같은 조 금지</span><em id="rfTileForbid">아직 없음</em>
+      </button>
+      <button type="button" class="mbr-tile wide" data-sec="save" onclick="rfTile('save')" aria-expanded="false" aria-controls="rfSecSave">
+        <b>💾</b><span class="t">불러오기·저장</span><em id="rfTileSave">카톡·사진 등록 · CSV</em>
+      </button>
+    </nav>
+
+    <div class="rf-sec open" id="rfSecAttend" data-rf-sec="attend">
+    <p class="rf-lead">타일을 누르면 <b>그 자리만</b> 펼쳐집니다 — 신입·부부·분리·저장을 찾아 위아래로 길게 내려갈 필요 없이 한 화면에서 끝내세요.</p>
+    <div class="rf-addrow">
+      <input type="text" id="rfAddName" maxlength="10" placeholder="회원 이름 한 명 바로 추가" enterkeyhint="done" aria-label="회원 이름 한 명 바로 추가">
+      <button type="button" onclick="rfQuickAdd()">➕ 추가</button>
+    </div>
+
     <div class="mbr-lab"><b>1</b>로스터 데크<button type="button" class="mbr-mini" onclick="mbrCopyRoster()">📋 명단 복사</button><button type="button" class="mbr-mini" onclick="toggleAllMembers()">전체 켜기/끄기</button></div>
     <div class="mbr-tools">
       <div class="mbr-search" id="mbrSearchWrap">
@@ -4830,7 +5169,8 @@ body.pg-notice-on .ai-fab { display: none; }
       </div>
       <div class="mbr-filters" id="mbrFilters"></div>
     </div>
-    <p class="mbr-deckhint">왼쪽 <b>동그라미</b> = 오늘 출석(누를 때마다 켜고 끄기). <b>이름</b>을 누르면 회원 카드가 열립니다.</p>
+    <p class="mbr-deckhint">왼쪽 <b>출석</b> 칸 = 오늘 참석(누를 때마다 켜고 끄기). 오른쪽 <b>🌱신입 · ⭐조장</b> 알약은 카드를 열지 않고 1초에 바꾸고, <b>이름</b>을 누르면 회원 카드가 열립니다.</p>
+    <nav class="mbr-jump" id="mbrJump" aria-label="가나다 초성으로 바로 이동"></nav>
     <div class="mbr-deck" id="memberChips"></div>
     <div class="mbr-empty" id="mbrEmptyNote" style="display:none;"></div>
     <p class="mbr-count" id="memberCountLabel">전체 회원 / 오늘 참석 (0 / 0명)</p>
@@ -4849,6 +5189,9 @@ body.pg-notice-on .ai-fab { display: none; }
       </div>
     </div>
 
+    </div><!-- /rf-sec attend -->
+
+    <div class="rf-sec" id="rfSecNewbie" data-rf-sec="newbie" hidden>
     <div class="card">
       <div class="card-title"><span>🌱 신입 회원 지정 (자동 분산 대상)</span></div>
       <p class="hint">신입 회원은 조편성 때 <b>한 조에 몰리지 않고 각 조에 고르게</b> 나뉘어 선배들과 섞입니다. (2.규칙 탭에서 끄고 켤 수 있습니다)</p>
@@ -4861,6 +5204,40 @@ body.pg-notice-on .ai-fab { display: none; }
       <div class="nb-sub">🌱 지정된 신입</div>
       <div class="chips" id="newbieChips" style="margin-top:6px;"></div>
     </div>
+    </div><!-- /rf-sec newbie -->
+
+    <div class="rf-sec" id="rfSecSave" data-rf-sec="save" hidden>
+      <!-- v2.22 : 💬 카톡 글 + 📷 사진·화면 캡처 자동 등록 마법사 (OCR → 규칙 파서 → 미리보기 → 1탭 등록) -->
+      <div class="rf-wiz" id="rfWiz">
+        <div class="rf-wiz-hd"><b>💬 카톡 글 · 📷 사진으로 자동 등록</b><span>NEW</span></div>
+        <p class="rf-wiz-sub">총무님이 카톡으로 보낸 명단을 <b>그대로 붙여넣고</b> [🔎 자동 분석]만 누르세요. 이름·신입·부부·조장·불참을 읽어 <b>미리보기 칩</b>으로 보여 줍니다. 카톡방 <b>화면 캡처</b>나 <b>종이 명단 사진</b>도 [📷] 버튼으로 올리면 글자를 읽어 자동으로 채웁니다.</p>
+        <textarea id="rfKakaoText" rows="4" placeholder="예) 홍길동(신입), 김철수-이영희 부부, 박민수 불참, 최영수 조장&#10;또는 1. 홍길동  2. 김철수  3. 이영희"></textarea>
+        <div class="rf-wiz-btns">
+          <button type="button" class="rf-big" onclick="rfAnalyze()">🔎 자동 분석 — 이름·신입·부부 읽기</button>
+          <button type="button" class="rf-mid" onclick="rfSampleText()">✍️ 예시 문장</button>
+          <button type="button" class="rf-mid" onclick="rfClearText()">입력칸 지우기</button>
+          <button type="button" class="rf-mid" onclick="loadSample()">샘플 24명</button>
+        </div>
+        <button type="button" class="rf-photo" onclick="rfPickPhoto()">
+          <b>📷</b><span>사진·카톡 캡처로 등록<small>갤러리 사진·카톡방 화면 캡처 → 글자 읽기 → 자동 분석</small></span>
+        </button>
+        <input type="file" id="rfPhotoInput" accept="image/*" style="display:none" onchange="rfOnPhoto(event)">
+        <div class="rf-thumb" id="rfThumb" hidden><img id="rfThumbImg" alt="올린 사진 미리보기"><span id="rfThumbMeta"></span></div>
+        <div class="rf-ocrwrap" id="rfOcrWrap" hidden>
+          <div class="rf-ocrbar"><i id="rfOcrBar"></i></div>
+          <span class="rf-ocrnote" id="rfOcrNote">준비 중…</span>
+        </div>
+        <div class="rf-prev" id="rfPrev" hidden>
+          <div class="rf-prev-hd"><b>👀 미리보기</b><span id="rfPrevCount"></span></div>
+          <div class="rf-chips" id="rfPrevPeople"></div>
+          <div class="rf-cplist" id="rfPrevCouples"></div>
+          <p class="rf-warn" id="rfPrevWarn" hidden></p>
+          <div class="rf-wiz-btns">
+            <button type="button" class="rf-big" onclick="rfRegister()">✅ 한 번에 등록</button>
+            <button type="button" class="rf-mid" id="rfReplaceBtn" onclick="rfRegisterReplace()">♻️ 기존 명단 비우고 등록</button>
+          </div>
+        </div>
+      </div>
 
     <div class="card">
       <div class="card-title"><span>💾 전체 명단 · 부부 저장 및 불러오기</span></div>
@@ -4876,7 +5253,9 @@ body.pg-notice-on .ai-fab { display: none; }
         <input type="file" id="importRosterInput" accept=".csv,.txt,.json" style="display:none" onchange="importRosterFile(event)">
       </div>
     </div>
+    </div><!-- /rf-sec save -->
 
+    <div class="rf-sec" id="rfSecCouple" data-rf-sec="couple" hidden>
     <div class="card">
       <div class="card-title"><span>💑 부부 (같은 조 피하기)</span></div>
       <p class="hint">등록된 부부는 조편성 시 <b>서로 다른 조</b>에 배치됩니다. (2.규칙 탭에서 <b>같은 조</b>로 바꿀 수 있습니다)</p>
@@ -4909,6 +5288,9 @@ body.pg-notice-on .ai-fab { display: none; }
       </div>
       <div id="coupleList"></div>
     </div>
+    </div><!-- /rf-sec couple -->
+
+    <div class="rf-sec" id="rfSecForbid" data-rf-sec="forbid" hidden>
 
     <div class="card">
       <div class="card-title">
@@ -4927,6 +5309,7 @@ body.pg-notice-on .ai-fab { display: none; }
       </div>
       <div id="forbidGroupList"></div>
     </div>
+    </div><!-- /rf-sec forbid -->
   </div>
 
   <!-- TAB 2: 출발 홀 & 라운드 규칙 — v2.10 ⚖️ 레프리 심판실 × 인터랙티브 라운드 규칙 보드 -->
@@ -4938,7 +5321,7 @@ body.pg-notice-on .ai-fab { display: none; }
           <div class="rfr-board-tx">
             <div class="rfr-board-hd">
               <span class="rfr-kick">Park Golf · Referee Room</span>
-              <span class="rfr-vol">v1.40b</span>
+              <span class="rfr-vol">v1.41b</span>
             </div>
             <h2 class="rfr-h1">라운드 <em>규칙 보드</em></h2>
             <p class="rfr-board-sub">홀 수, 조당 인원, 신입·부부·지난 조까지 — 오늘 라운드의 규칙을 여기서 한 번에 정하고, 그대로 조편성으로 넘깁니다.</p>
@@ -5111,6 +5494,12 @@ body.pg-notice-on .ai-fab { display: none; }
         <div class="dhq-stat"><b id="dhqStatHoles">0</b><span>출발 홀</span></div>
         <div class="dhq-stat"><b id="dhqStatCouples">0</b><span>부부</span></div>
       </div>
+      <!-- v2.22 : ⚡ 탭 이동 없이 이 화면에서 명단·신입·부부를 고친다 -->
+      <button type="button" class="dhq-quick" onclick="rfQuickOpen()">
+        <b>⚡</b>
+        <span class="tx"><strong>명단·신입·부부 손보기</strong><em>이 화면에서 고치고 바로 다시 뽑기</em></span>
+        <i id="rfQuickSummary">참석 0 · 신입 0 · 부부 0</i>
+      </button>
       <div class="dhq-go-row">
         <button type="button" class="dhq-go" onclick="runDraw()">
           <span class="dhq-go-ico">&#127922;</span>
@@ -5640,7 +6029,7 @@ body.pg-notice-on .ai-fab { display: none; }
       <div class="hst-board">
         <div class="hst-board-hd">
           <span class="hst-kick">Park Golf · Season Archive</span>
-          <span class="hst-vol">v1.40b</span>
+          <span class="hst-vol">v1.41b</span>
         </div>
         <h2 class="hst-h1">시즌 아카이브 <em>볼트</em></h2>
         <p class="hst-sub">확정한 조편성과 끝난 라운드의 성적을 한 권의 기록장에 모읍니다. 다시 불러오고, 파일로 백업하고, 한 시즌을 되돌아보세요.</p>
@@ -16287,7 +16676,7 @@ function recBuildPng() {
   g.textAlign = "center";
   g.fillStyle = "#94a3b8";
   g.font = "700 19px " + REC_FONT;
-  g.fillText("범용 v1.40b · 현장 기록원 스코어카드 · " + (formatKoreanDate(REC.date) || REC.date), W / 2, canvas.height - 13);
+  g.fillText("범용 v1.41b · 현장 기록원 스코어카드 · " + (formatKoreanDate(REC.date) || REC.date), W / 2, canvas.height - 13);
 
   return canvas;
 }
@@ -18361,7 +18750,7 @@ function mbrPaintMast() {
   var line = mbrEl("mbrToday");
   if (line) {
     if (!total) {
-      line.innerHTML = '아직 등록된 회원이 없습니다 — 아래 <b>2 명단 도구</b>에서 이름을 붙여넣거나 <b>[샘플 24명]</b>으로 먼저 구경해 보세요.';
+      line.innerHTML = '아직 등록된 회원이 없습니다 — <b>💾 불러오기·저장</b> 타일에서 카톡 글·사진으로 등록하거나 <b>[샘플 24명]</b>으로 먼저 구경해 보세요.';
     } else {
       var dateTxt = (typeof formatKoreanDate === "function" ? formatKoreanDate(state.eventDate) : "") || "오늘";
       line.innerHTML = '<span>' + dateTxt + '</span> · 참석 <b>' + on + '</b>명 / ' + total + '명'
@@ -18469,10 +18858,14 @@ function mbrRowHtml(m, idx) {
   var sx = mbrGenderLabel(m);
   return '<div class="mbr-row' + (m.active ? "" : " off") + '" data-idx="' + idx + '" data-name="' + name + '">'
     + '<button type="button" class="mbr-tick' + (m.active ? " on" : "") + '" onclick="mbrTick(' + idx + ', event)" aria-pressed="' + (m.active ? "true" : "false") + '" aria-label="' + name + ' 오늘 ' + (m.active ? "참석" : "불참") + '"><span>'
-    + (m.active ? "✓" : "○") + '</span></button>'
+    + (m.active ? "✓" : "○") + '</span><em>출석</em></button>'
     + '<button type="button" class="mbr-main" onclick="mbrOpenCard(' + idx + ', event)">'
     + '<span class="mbr-nm">' + name + (sx ? '<em class="mbr-sex">' + sx + '</em>' : '') + '</span>'
     + (bds ? '<span class="mbr-bds">' + bds + '</span>' : '') + '</button>'
+    + '<span class="mbr-pills">'
+    + '<button type="button" class="mbr-pill nb' + (m.newbie ? " on" : "") + '" onclick="rfPill(this,' + idx + ',\'newbie\',event)" aria-pressed="' + (m.newbie ? "true" : "false") + '" aria-label="' + name + ' 신입 지정">🌱<em>신입</em></button>'
+    + '<button type="button" class="mbr-pill ld' + (m.lead ? " on" : "") + '" onclick="rfPill(this,' + idx + ',\'lead\',event)" aria-pressed="' + (m.lead ? "true" : "false") + '" aria-label="' + name + ' 조장 지정">⭐<em>조장</em></button>'
+    + '</span>'
     + '<span class="mbr-no">' + (idx + 1) + '</span>'
     + '</div>';
 }
@@ -18482,7 +18875,7 @@ function mbrRender() {
   if (!box) return;
   var list = mbrList();
   if (!list.length) {
-    box.innerHTML = '<div class="mbr-empty">아직 등록된 회원이 없습니다.<br>아래 <b>2 명단 도구</b>의 [📋 전체 명단 입력]에 카톡 명단을 그대로 붙여넣거나 <b>[샘플 24명]</b>으로 먼저 구경해 보세요.</div>';
+    box.innerHTML = '<div class="mbr-empty">아직 등록된 회원이 없습니다.<br><b>💾 불러오기·저장</b> 타일의 [📷 사진·카톡 캡처]·[🔎 자동 분석]으로 한 번에 등록하거나 <b>[샘플 24명]</b>으로 먼저 구경해 보세요.</div>';
   } else {
     box.innerHTML = list.map(function (m, idx) { return mbrRowHtml(m, idx); }).join("");
   }
@@ -19769,6 +20162,884 @@ function hstExportCsv() {
 /* ---------- 예전 renderHistory 를 이 타임라인으로 바꿔 끼운다 ---------- */
 renderHistory = function () { try { hstRender(); } catch (e) {} };
 try { hstRender(); } catch (e) {}
+</script>
+<!-- v2.22 : ⚡ 3 조편성 안 '명단·신입·부부 손보기' 바텀 시트 (탭 이동 0) -->
+<div class="rf-sheet" id="rfQuickSheet" aria-hidden="true">
+  <div class="rf-sheet-mask" onclick="rfQuickClose()"></div>
+  <div class="rf-sheet-card" role="dialog" aria-modal="true" aria-labelledby="rfSheetTitle">
+    <div class="rf-sheet-hd">
+      <b id="rfSheetTitle">⚡ 명단·신입·부부 손보기</b>
+      <button type="button" onclick="rfQuickClose()">닫기</button>
+    </div>
+    <div class="rf-sheet-seg" id="rfSheetSeg">
+      <button type="button" data-k="att" class="on" onclick="rfSheetTab('att')">📋 출석·추가</button>
+      <button type="button" data-k="nb" onclick="rfSheetTab('nb')">🌱 신입</button>
+      <button type="button" data-k="cp" onclick="rfSheetTab('cp')">💑 부부</button>
+    </div>
+    <div class="rf-sheet-body" id="rfSheetBody"></div>
+    <div class="rf-sheet-ft">
+      <span id="rfSheetNote">조편성 스탯은 닫을 때 바로 갱신됩니다.</span>
+      <button type="button" onclick="rfQuickClose()">✓ 고치고 닫기</button>
+    </div>
+  </div>
+</div>
+<script id="pgRosterFusionV222js">
+/* =====================================================================
+   v2.22 : ✨ 로스터·조편성 퓨전 동작부 (비밀병기 v2.22 / 범용 v1.41b 공통)
+   · 1 명단 : 5 허브 타일 + 아코디언 섹션 · ㄱ~ㅎ 초성 점프 · 줄 위 원탭 알약
+   · 3 조편성 : ⚡ 명단·신입·부부 손보기 바텀 시트 (탭 이동 0)
+   · 💬 카톡 글 규칙 파서 → 수정 가능한 미리보기 칩 → 1탭 등록
+   · 📷 사진·화면 캡처 : 온디바이스 OCR(기존 scanEnsureTesseract 재사용) → 같은 파서
+   · 기존 명단 입력칸·저장·부부·분리·조편성·공지·성적 기능은 그대로 둔다(퓨전).
+   ===================================================================== */
+var RF = {
+  sec: "attend",
+  sheet: "",
+  prev: [],
+  prevCouples: [],
+  jump: "all",
+  clearArm: false,
+  latin: false,
+  ocrBusy: false,
+  ocrUrl: ""
+};
+var RF_SECS = ["attend", "newbie", "couple", "forbid", "save"];
+var RF_CHO = ["ㄱ","ㄲ","ㄴ","ㄷ","ㄸ","ㄹ","ㅁ","ㅂ","ㅃ","ㅅ","ㅆ","ㅇ","ㅈ","ㅉ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"];
+var RF_GROUPS = [["ㄱ","ㄲ"],["ㄴ"],["ㄷ","ㄸ"],["ㄹ"],["ㅁ"],["ㅂ","ㅃ"],["ㅅ","ㅆ"],["ㅇ"],["ㅈ","ㅉ"],["ㅊ"],["ㅋ"],["ㅌ"],["ㅍ"],["ㅎ"]];
+
+function rfEl(id) { return document.getElementById(id); }
+function rfVibe() { try { if (navigator.vibrate) navigator.vibrate(7); } catch (e) {} }
+function rfList() {
+  if (!Array.isArray(state.members)) state.members = [];
+  return state.members;
+}
+function rfCounts() {
+  var list = rfList(), on = 0, nb = 0, lead = 0;
+  list.forEach(function (m) { if (m.active) on++; if (m.newbie) nb++; if (m.lead) lead++; });
+  var cpAll = (state.couples || []).length, cpOn = 0;
+  (state.couples || []).forEach(function (p) {
+    var a = list.filter(function (m) { return m.name === p[0] && m.active; })[0];
+    var b = list.filter(function (m) { return m.name === p[1] && m.active; })[0];
+    if (a && b) cpOn++;
+  });
+  return {
+    total: list.length, on: on, off: Math.max(list.length - on, 0), nb: nb, lead: lead,
+    couples: cpAll, coupleOn: cpOn,
+    forbid: (state.forbidPairs || []).length,
+    presets: (state.rosterPresets || []).length
+  };
+}
+
+/* ---------- ① 허브 타일 ---------- */
+function rfPaintHub() {
+  var c = rfCounts();
+  function put(id, txt) { var e = rfEl(id); if (e) e.textContent = txt; }
+  put("rfTileAttend", c.total ? (c.on + " / " + c.total + "명") : "명단 없음");
+  put("rfTileNewbie", c.nb ? (c.nb + "명 지정") : "아직 없음");
+  put("rfTileCouple", c.couples ? (c.couples + "쌍") : "아직 없음");
+  put("rfTileForbid", c.forbid ? (c.forbid + "건") : "아직 없음");
+  put("rfTileSave", c.presets ? ("저장 " + c.presets + "개 · 카톡·사진 등록") : "카톡·사진 등록 · CSV");
+  var tiles = document.querySelectorAll("#mbrHub .mbr-tile");
+  Array.prototype.forEach.call(tiles, function (b) {
+    var on = b.getAttribute("data-sec") === RF.sec;
+    if (on) b.classList.add("on"); else b.classList.remove("on");
+    b.setAttribute("aria-expanded", on ? "true" : "false");
+  });
+  var qs = rfEl("rfQuickSummary");
+  if (qs) qs.textContent = "참석 " + c.on + " · 신입 " + c.nb;
+}
+function rfSecBox(sec) {
+  return rfEl("rfSec" + sec.charAt(0).toUpperCase() + sec.slice(1));
+}
+function rfHdrH() {
+  var h = 0;
+  try { var a = document.querySelector(".header"); if (a) h += a.offsetHeight; } catch (e) {}
+  try { var b = document.querySelector(".tabs"); if (b) h += b.offsetHeight; } catch (e) {}
+  return h + 8;
+}
+function rfScrollTo(el) {
+  if (!el) return;
+  try {
+    var top = el.getBoundingClientRect().top + (window.pageYOffset || 0) - rfHdrH();
+    window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+  } catch (e) {}
+}
+function rfOpenSec(sec, scroll) {
+  if (RF_SECS.indexOf(sec) < 0) sec = "attend";
+  RF.sec = sec;
+  RF_SECS.forEach(function (k) {
+    var box = rfSecBox(k);
+    if (!box) return;
+    var on = k === sec;
+    if (on) box.classList.add("open"); else box.classList.remove("open");
+    box.hidden = !on;
+  });
+  rfPaintHub();
+  if (scroll) rfScrollTo(rfEl("mbrHub"));
+}
+function rfTile(sec) {
+  rfVibe();
+  rfOpenSec(sec, true);
+  if (sec === "newbie") { try { renderNewbiePicker(); } catch (e) {} }
+  if (sec === "couple") { try { renderCoupleSelects(); renderCouples(); } catch (e) {} }
+  if (sec === "forbid") { try { renderForbidGroups(); renderForbidPickChips(); } catch (e) {} }
+  if (sec === "save") { try { renderRosterPresets(); } catch (e) {} }
+}
+
+/* ---------- ③ ㄱ~ㅎ 초성 점프 ---------- */
+function rfChoOf(name) {
+  var s = String(name || "").trim();
+  if (!s) return "";
+  var c = s.charCodeAt(0);
+  if (c >= 0xAC00 && c <= 0xD7A3) return RF_CHO[Math.floor((c - 0xAC00) / 588)] || "";
+  return "#";
+}
+function rfGroupOf(name) {
+  var ch = rfChoOf(name);
+  for (var i = 0; i < RF_GROUPS.length; i++) {
+    if (RF_GROUPS[i].indexOf(ch) >= 0) return RF_GROUPS[i][0];
+  }
+  return ch === "#" ? "" : "";
+}
+function rfPaintJump() {
+  var box = rfEl("mbrJump");
+  if (!box) return;
+  var list = rfList(), have = {};
+  list.forEach(function (m) {
+    var g = rfGroupOf(m.name);
+    if (g) have[g] = (have[g] || 0) + 1;
+  });
+  var html = '<button type="button" class="mbr-jbtn' + (RF.jump === "all" ? " on" : "") + '" onclick="rfJump(\'all\')">전체<b>' + list.length + '</b></button>';
+  RF_GROUPS.forEach(function (g) {
+    var k = g[0], n = have[k] || 0;
+    html += '<button type="button" class="mbr-jbtn' + (RF.jump === k ? " on" : "") + (n ? "" : " off") + '" onclick="rfJump(\'' + k + '\')" aria-label="' + k + ' 성씨 회원으로 이동">' + k + '<b>' + n + '</b></button>';
+  });
+  box.innerHTML = html;
+}
+function rfRowOf(idx) {
+  return document.querySelector('#memberChips .mbr-row[data-idx="' + idx + '"]');
+}
+function rfFlashRow(row) {
+  if (!row) return;
+  row.classList.add("mbr-flash");
+  setTimeout(function () { try { row.classList.remove("mbr-flash"); } catch (e) {} }, 1700);
+}
+function rfJump(k) {
+  RF.jump = k;
+  if (RF.sec !== "attend") rfOpenSec("attend", true);
+  rfVibe();
+  if (k === "all") {
+    try {
+      MBR_FILTER = "all"; MBR_QUERY = "";
+      var s0 = rfEl("mbrSearch"); if (s0) s0.value = "";
+      mbrSearchInput("");
+    } catch (e) {}
+    rfPaintJump();
+    rfScrollTo(rfEl("memberChips"));
+    return;
+  }
+  var list = rfList(), hit = -1, i;
+  for (i = 0; i < list.length; i++) { if (rfGroupOf(list[i].name) === k) { hit = i; break; } }
+  rfPaintJump();
+  if (hit < 0) { showToast(k + " 성씨로 시작하는 회원이 없습니다."); return; }
+  var row = rfRowOf(hit);
+  if (!row || row.classList.contains("hide")) {
+    try {
+      MBR_FILTER = "all"; MBR_QUERY = "";
+      var s1 = rfEl("mbrSearch"); if (s1) s1.value = "";
+      mbrSearchInput("");
+    } catch (e) {}
+    row = rfRowOf(hit);
+  }
+  rfScrollTo(row);
+  rfFlashRow(row);
+  showToast("🔤 " + k + " — " + list[hit].name + " 님 위치로 이동했습니다.");
+}
+
+/* ---------- ③ 줄 위 원탭 알약 ---------- */
+function rfPill(btn, idx, key, e) {
+  if (e) { try { e.preventDefault(); e.stopPropagation(); } catch (er) {} }
+  var m = rfList()[idx];
+  if (!m) return;
+  rfVibe();
+  if (key === "newbie") m.newbie = !m.newbie;
+  else if (key === "lead") m.lead = !m.lead;
+  try { saveState(); } catch (e2) {}
+  try { renderMembers(); } catch (e3) { try { mbrRender(); } catch (e4) {} }
+  try { updateHeaderStatus(); } catch (e5) {}
+  var msg;
+  if (key === "newbie") msg = m.newbie ? ("🌱 " + m.name + " 님을 신입으로 지정했습니다 (조편성에 반영)") : (m.name + " 님 신입 지정을 해제했습니다.");
+  else msg = m.lead ? ("⭐ " + m.name + " 님을 조장으로 표시했습니다.") : (m.name + " 님 조장 표시를 해제했습니다.");
+  showToast(msg);
+}
+
+/* ---------- 회원 1명 바로 추가 ---------- */
+function rfQuickAdd() {
+  var inp = rfEl("rfAddName");
+  var name = String((inp && inp.value) || "").replace(/\s+/g, "").trim();
+  if (!name) { showToast("추가할 회원 이름을 적어 주세요."); if (inp) inp.focus(); return; }
+  if (name.length > 10) { showToast("이름은 10자까지 적을 수 있습니다."); return; }
+  var list = rfList();
+  if (list.some(function (m) { return m.name === name; })) { showToast("이미 명단에 있는 이름입니다."); if (inp) inp.value = ""; return; }
+  list.push({ name: name, active: true, newbie: false, lead: false, grade: "", gender: "" });
+  try { saveState(); } catch (e) {}
+  if (inp) inp.value = "";
+  try { renderAll(); } catch (e2) { try { renderMembers(); } catch (e3) {} }
+  showToast("✅ " + name + " 님을 명단에 추가하고 오늘 참석으로 켰습니다.");
+  var idx = list.length - 1;
+  var row = rfRowOf(idx);
+  rfScrollTo(row);
+  rfFlashRow(row);
+}
+
+/* ---------- 💬 카톡 글 파서 ---------- */
+var RF_NOISE = {
+  "모임":1,"파크골프":1,"파크":1,"골프":1,"회원":1,"명단":1,"참석":1,"불참":1,"결석":1,"참가":1,
+  "신입":1,"신규":1,"조장":1,"부부":1,"커플":1,"내외":1,"안내":1,"공지":1,"일정":1,"날짜":1,
+  "시간":1,"장소":1,"회비":1,"연락":1,"문의":1,"총무":1,"회장":1,"오전":1,"오후":1,"오늘":1,
+  "내일":1,"이름":1,"성명":1,"번호":1,"연번":1,"비고":1,"사진":1,"캡처":1,"라운딩":1,"대회":1,
+  "경기":1,"클럽":1,"로스터":1,"정모":1,"번개":1,"출석":1,"인원":1,"현황":1,"합계":1,"총원":1,
+  "분들":1,"이상":1,"이하":1,"까지":1,"부터":1,"그리고":1,"합니다":1,"드립니다":1,"부탁":1,
+  "확인":1,"감사":1,"반갑":1,"조":1,"명":1,"분":1,"시":1,"회":1,"번":1,"개":1,"팀":1
+};
+function rfStripTime(t) {
+  /* 줄바꿈은 절대 건드리지 않는다 — 시간·날짜만 [스페이스/탭] 안에서 지운다 */
+  return String(t || "")
+    .replace(/(오전|오후|am|pm)?[ \t]*\d{1,2}[ \t]*[:：][ \t]*\d{1,2}/gi, " ")
+    .replace(/\d{1,2}[ \t]*[Hh][ \t]*\d{0,2}[ \t]*[:：]?[ \t]*\d{0,2}/g, " ")
+    .replace(/\d{4}[ \t]*[.\-\/][ \t]*\d{1,2}[ \t]*[.\-\/][ \t]*\d{1,2}/g, " ")
+    .replace(/\d{1,2}[ \t]*월[ \t]*\d{1,2}[ \t]*일/g, " ")
+    .replace(/[월화수목금토일]요일/g, " ")
+    .replace(/\d+[ \t]*(명|분|시|회|번|개|조|타|홀)(?![가-힣])/g, " ");
+}
+function rfCleanToken(w) {
+  var s = String(w || "")
+    .replace(/^[^가-힣A-Za-z]+/, "")
+    .replace(/[^가-힣A-Za-z]+$/, "");
+  /* '김철수와', '이순자님', '박민수씨' 같은 조사·호칭 꼬리 떼기 (이름 안 글자는 건드리지 않는다) */
+  for (var i = 0; i < 2; i++) {
+    s = s.replace(/(님께서|님께|이랑|랑|와|과|님|씨|외)$/, "");
+  }
+  return s;
+}
+function rfIsNameToken(w) {
+  if (!w) return false;
+  if (/^[가-힣]+$/.test(w)) {
+    if (w.length < 2 || w.length > 5) return false;
+    if (RF_NOISE[w]) return false;
+    if (/(합니다|습니다|입니다|해요|드림|부탁|때문|합니다)$/.test(w)) return false;
+    return true;
+  }
+  if (RF.latin && /^[A-Za-z]{2,12}$/.test(w)) return !RF_NOISE[w.toLowerCase()];
+  return false;
+}
+var RF_MARK = [
+  { k: "newbie", re: /(신입|신규|새회원|새내기|초보|처음)/g },
+  { k: "lead", re: /(조장|팀장|리더|반장|진행)/g },
+  { k: "absent", re: /(불참|결석|미참석|참석\s*못|참석\s*안|못\s*나|못\s*옴|불참석)/g },
+  { k: "label", re: /(부부|커플|내외|참석|출석|참가|참여|총무|회장|감사|회원|오전|오후|am|pm|님)/gi }
+];
+function rfMarkFlags(seg) {
+  var out = { body: seg, newbie: false, lead: false, absent: false };
+  RF_MARK.forEach(function (m) {
+    if (m.re.test(out.body) && m.k !== "label") { out[m.k] = true; }
+    m.re.lastIndex = 0;
+    out.body = out.body.replace(m.re, " ");
+    m.re.lastIndex = 0;
+  });
+  return out;
+}
+/* 텍스트 전체에서 부부 쌍을 먼저 걷어 낸다 (남은 글은 이름 후보로)
+   · 패턴이 맞아도 두 이름이 실제 이름일 때만 지운다 — '부부, 박민수' 같은 오인으로 글자를 잃지 않게 */
+function rfFindCouples(text) {
+  var t = String(text || ""), pairs = [], spans = [];
+  var L = "[-–~∼·\\/♥♡]";
+  var pats = [
+    new RegExp("([가-힣]{2,5})\\s*" + L + "\\s*([가-힣]{2,5})\\s*(?:부부|커플|내외)", "g"),
+    new RegExp("(?:부부|커플|내외)\\s*[:：]\\s*([가-힣]{2,5})\\s*(?:" + L + "\\s*)?([가-힣]{2,5})", "g"),
+    new RegExp("(?:부부|커플|내외)\\s*([가-힣]{2,5})\\s*" + L + "\\s*([가-힣]{2,5})", "g"),
+    new RegExp("([가-힣]{2,5})\\s*(?:와|과|랑|이랑)\\s*([가-힣]{2,5})\\s*(?:부부|커플|내외)", "g"),
+    new RegExp("([가-힣]{2,5})\\s+([가-힣]{2,5})\\s*(?:부부|커플|내외)", "g")
+  ];
+  pats.forEach(function (re) {
+    var m;
+    re.lastIndex = 0;
+    while ((m = re.exec(t)) !== null) {
+      if (m[0] === "") { re.lastIndex++; continue; }
+      var a = rfCleanToken(m[1]), b = rfCleanToken(m[2]);
+      if (!a || !b || a === b) continue;
+      if (!rfIsNameToken(a) || !rfIsNameToken(b)) continue;
+      if (!pairs.some(function (p) { return (p[0] === a && p[1] === b) || (p[0] === b && p[1] === a); })) pairs.push([a, b]);
+      spans.push([m.index, m.index + m[0].length]);
+    }
+  });
+  var keep = [];
+  for (var i = 0; i < t.length; i++) keep.push(true);
+  spans.forEach(function (sp) { for (var k = sp[0]; k < sp[1] && k < keep.length; k++) keep[k] = false; });
+  var rest = "";
+  for (i = 0; i < t.length; i++) rest += keep[i] ? t[i] : " ";
+  return { pairs: pairs, rest: rest };
+}
+function rfParseSegment(seg) {
+  var res = { names: [], newbie: false, lead: false, absent: false, pair: null, dropped: 0 };
+  var s = String(seg || "").replace(/\d+\s*[.)\]]/g, " ");
+  var marked = rfMarkFlags(s);
+  res.newbie = marked.newbie; res.lead = marked.lead; res.absent = marked.absent;
+  var body = marked.body
+    .replace(/\([^)]*\)/g, " ").replace(/\[[^\]]*\]/g, " ").replace(/\{[^}]*\}/g, " ")
+    .replace(/[〈〉<>「」『』]/g, " ").replace(/["'“”‘’]/g, " ");
+  /* "김철수-이영희" / "이철수/박미자" 처럼 표시만 있는 한 쌍 */
+  var pairM = body.match(/^\s*([가-힣]{2,5})\s*[\-–~∼·\/♥]\s*([가-힣]{2,5})\s*$/);
+  if (pairM) {
+    var pa = rfCleanToken(pairM[1]), pb = rfCleanToken(pairM[2]);
+    if (pa && pb && pa !== pb && rfIsNameToken(pa) && rfIsNameToken(pb)) res.pair = [pa, pb];
+    return res;
+  }
+  /* '김영수·이순자·박철호' 처럼 가운뎃점·빗금으로 이어진 이름도 토막 내서 살린다 */
+  var toks = body.replace(/[·\/]/g, " ").split(/\s+/).filter(Boolean);
+  var dropped = 0;
+  toks.forEach(function (raw) {
+    var w = rfCleanToken(raw);
+    if (!w) return;
+    if (/^[0-9]+$/.test(w)) return;
+    if (RF_NOISE[w] || /(합니다|습니다|입니다|해요)$/.test(w)) { dropped++; return; }
+    if (rfIsNameToken(w)) res.names.push(w);
+    else if (/^[가-힣]+$/.test(w)) dropped++;
+    /* 영문 잡음(ral GRILL 등)은 이름 후보로 세지도, 잡음으로 치지도 않는다 */
+  });
+  /* 머리말·인사말(제목 줄)로 보이면 통째로 버린다 — 한 줄에 한글 잡음이 둘 이상 섞였을 때.
+     잡음이 하나뿐이면 이름을 살린다(조용히 한 명이 빠지는 것이 더 위험하다 — 미리보기에서 지울 수 있다) */
+  if (dropped >= 2 && res.names.length >= 1) { res.names = []; res.dropped = dropped; }
+  return res;
+}
+function rfParse(text) {
+  var res = { people: [], couples: [], warn: [] };
+  var raw = String(text || "");
+  if (!raw.trim()) return res;
+  var cp = rfFindCouples(rfStripTime(raw));
+  var map = {}, order = [];
+  function add(name, flags, isCouple) {
+    if (!name) return;
+    if (!map[name]) {
+      map[name] = { name: name, newbie: false, lead: false, absent: false, couple: false };
+      order.push(name);
+    }
+    var p = map[name];
+    if (flags) {
+      if (flags.newbie) p.newbie = true;
+      if (flags.lead) p.lead = true;
+      if (flags.absent) p.absent = true;
+    }
+    if (isCouple) p.couple = true;
+  }
+  cp.pairs.forEach(function (pr) {
+    res.couples.push([pr[0], pr[1]]);
+    add(pr[0], null, true);
+    add(pr[1], null, true);
+  });
+  var segs = cp.rest.split(/[\n,;、•\|\t]+/);
+  segs.forEach(function (seg) {
+    if (!String(seg || "").trim()) return;
+    /* 한 줄에 이름 여러 개가 공백으로만 이어진 경우도 살린다 */
+    var r = rfParseSegment(seg);
+    if (r.pair) {
+      if (!res.couples.some(function (p) { return (p[0] === r.pair[0] && p[1] === r.pair[1]) || (p[0] === r.pair[1] && p[1] === r.pair[0]); })) {
+        res.couples.push([r.pair[0], r.pair[1]]);
+      }
+      add(r.pair[0], r, true);
+      add(r.pair[1], r, true);
+      return;
+    }
+    r.names.forEach(function (n) { add(n, r, false); });
+  });
+  order.sort(function (a, b) {
+    var ia = raw.indexOf(a), ib = raw.indexOf(b);
+    if (ia < 0) ia = 1e9; if (ib < 0) ib = 1e9;
+    return ia - ib;
+  });
+  res.people = order.map(function (n) { return map[n]; });
+  if (res.people.length > 40) res.warn.push("이름이 40명을 넘습니다. 사진이 명단이 아닌 것 같으면 [입력칸 지우기]로 다시 시도해 주세요.");
+  return res;
+}
+
+/* ---------- 미리보기 칩 ---------- */
+function rfAnalyze(silent) {
+  var ta = rfEl("rfKakaoText");
+  var txt = ta ? ta.value : "";
+  if (!String(txt || "").trim()) {
+    if (!silent) showToast("붙여넣은 글이 없습니다. 카톡 명단을 위 칸에 붙여넣어 주세요.");
+    return false;
+  }
+  var r = rfParse(txt);
+  RF.prev = r.people.map(function (p) { return { name: p.name, newbie: p.newbie, lead: p.lead, absent: p.absent, couple: p.couple }; });
+  RF.prevCouples = r.couples.map(function (c) { return [c[0], c[1]]; });
+  RF.clearArm = false;
+  var b = rfEl("rfReplaceBtn");
+  if (b) b.textContent = "♻️ 기존 명단 비우고 등록";
+  rfPaintPreview();
+  if (!RF.prev.length) {
+    showToast("이름을 찾지 못했습니다. 쉼표·줄바꿈으로 이름을 나눠 다시 시도해 주세요.");
+    return false;
+  }
+  showToast("🔎 이름 " + RF.prev.length + "명 · 부부 " + RF.prevCouples.length + "쌍을 읽었습니다. 미리보기를 확인하세요.");
+  try { rfScrollTo(rfEl("rfPrev")); } catch (e) {}
+  return true;
+}
+function rfPaintPreview() {
+  var box = rfEl("rfPrev");
+  var chips = rfEl("rfPrevPeople");
+  var cps = rfEl("rfPrevCouples");
+  var warn = rfEl("rfPrevWarn");
+  var cnt = rfEl("rfPrevCount");
+  if (!box || !chips) return;
+  box.hidden = false;
+  var nb = 0, ab = 0;
+  RF.prev.forEach(function (p) { if (p.newbie) nb++; if (p.absent) ab++; });
+  if (cnt) cnt.textContent = "이름 " + RF.prev.length + "명 · 🌱 " + nb + " · 불참 " + ab + " · 💑 " + RF.prevCouples.length + "쌍";
+  chips.innerHTML = RF.prev.map(function (p, i) {
+    return '<div class="rf-chip' + (p.couple ? " cp" : "") + (p.absent ? " ab" : "") + '" data-i="' + i + '">'
+      + '<input type="text" maxlength="10" value="' + escapeHtml(p.name) + '" oninput="rfEditName(' + i + ',this.value)" aria-label="이름 고치기">'
+      + '<div class="rf-tags">'
+      + '<button type="button" class="rf-tag nb' + (p.newbie ? " on" : "") + '" onclick="rfTag(' + i + ',\'newbie\')">🌱신입</button>'
+      + '<button type="button" class="rf-tag ld' + (p.lead ? " on" : "") + '" onclick="rfTag(' + i + ',\'lead\')">⭐조장</button>'
+      + '<button type="button" class="rf-tag ab' + (p.absent ? " on" : "") + '" onclick="rfTag(' + i + ',\'absent\')">불참</button>'
+      + '<button type="button" class="rf-del" onclick="rfDel(' + i + ')" aria-label="' + escapeHtml(p.name) + ' 빼기">✕</button>'
+      + '</div></div>';
+  }).join("");
+  if (cps) {
+    cps.innerHTML = RF.prevCouples.map(function (c, i) {
+      return '<span class="rf-cpitem">💑 ' + escapeHtml(c[0]) + ' ↔ ' + escapeHtml(c[1])
+        + '<button type="button" onclick="rfCplDel(' + i + ')" aria-label="부부쌍 빼기">✕</button></span>';
+    }).join("");
+  }
+  var msg = [];
+  if (!RF.prev.length) msg.push("읽은 이름이 없습니다. [입력칸 지우기] 후 다시 시도해 주세요.");
+  if (RF.prev.some(function (p) { return !String(p.name || "").trim(); })) msg.push("이름이 빈 칸이 있습니다 — 고치거나 ✕로 빼 주세요.");
+  if (warn) {
+    if (msg.length) { warn.hidden = false; warn.textContent = "⚠️ " + msg.join(" "); }
+    else { warn.hidden = true; warn.textContent = ""; }
+  }
+}
+function rfEditName(i, v) {
+  if (!RF.prev[i]) return;
+  RF.prev[i].name = String(v || "").replace(/\s+/g, "");
+}
+function rfTag(i, key) {
+  if (!RF.prev[i]) return;
+  RF.prev[i][key] = !RF.prev[i][key];
+  rfVibe();
+  rfPaintPreview();
+}
+function rfDel(i) {
+  if (!RF.prev[i]) return;
+  var nm = RF.prev[i].name;
+  RF.prev.splice(i, 1);
+  RF.prevCouples = RF.prevCouples.filter(function (c) { return c[0] !== nm && c[1] !== nm; });
+  rfVibe();
+  rfPaintPreview();
+}
+function rfCplDel(i) {
+  RF.prevCouples.splice(i, 1);
+  rfVibe();
+  rfPaintPreview();
+}
+function rfRegisterReplace() {
+  if (!RF.prev.length) { showToast("먼저 [자동 분석]으로 명단을 읽어 주세요."); return; }
+  if (!RF.clearArm) {
+    RF.clearArm = true;
+    var b = rfEl("rfReplaceBtn");
+    if (b) b.textContent = "⚠️ 한 번 더 누르면 기존 명단을 비웁니다";
+    showToast("한 번 더 누르면 이 폰에 저장된 명단·부부를 모두 비우고 이 명단으로 새로 시작합니다.");
+    return;
+  }
+  rfRegister(true);
+}
+function rfRegister(replace) {
+  if (!RF.prev.length) { showToast("먼저 [자동 분석]으로 명단을 읽어 주세요."); return; }
+  RF.clearArm = false;
+  var b = rfEl("rfReplaceBtn");
+  if (b) b.textContent = "♻️ 기존 명단 비우고 등록";
+  var list = rfList();
+  if (replace) { state.members = []; state.couples = []; list = state.members; }
+  if (!Array.isArray(state.couples)) state.couples = [];
+  var added = 0, updated = 0, renamed = [];
+  RF.prev.forEach(function (p) {
+    var nm = String(p.name || "").trim();
+    if (!nm) return;
+    var hit = null;
+    for (var i = 0; i < list.length; i++) { if (list[i].name === nm) { hit = list[i]; break; } }
+    if (hit) {
+      if (p.newbie) hit.newbie = true;
+      if (p.lead) hit.lead = true;
+      if (p.absent) hit.active = false; else if (!hit.active) hit.active = true;
+      updated++;
+      return;
+    }
+    var cand = { name: nm, active: !p.absent, newbie: !!p.newbie, lead: !!p.lead, grade: "", gender: "" };
+    if (list.some(function (x) { return x.name === nm; })) { renamed.push(nm); return; }
+    list.push(cand);
+    added++;
+  });
+  var cpAdded = 0, cpSkip = [];
+  RF.prevCouples.forEach(function (c) {
+    var a = String(c[0] || "").trim(), bb = String(c[1] || "").trim();
+    if (!a || !bb || a === bb) return;
+    var ex = state.couples.some(function (p) { return (p[0] === a && p[1] === bb) || (p[0] === bb && p[1] === a); });
+    if (ex) return;
+    var sa = "", sb = "";
+    try { sa = getSpouseOf(a) || ""; sb = getSpouseOf(bb) || ""; } catch (e) {}
+    if ((sa && sa !== bb) || (sb && sb !== a)) { cpSkip.push(a + "↔" + bb); return; }
+    state.couples.push([a, bb]);
+    cpAdded++;
+  });
+  try { saveState(); } catch (e) {}
+  try { renderAll(); } catch (e2) { try { renderMembers(); } catch (e3) {} }
+  try { rfOpenSec("attend", false); } catch (e4) {}
+  RF.jump = "all";
+  rfPaintHub();
+  var c = rfCounts();
+  var msg = (replace ? "♻️ 새 명단으로 시작 — " : "✅ 등록 완료 — ") + "새로 " + added + "명";
+  if (updated) msg += " · 표시 갱신 " + updated + "명";
+  if (cpAdded) msg += " · 부부 " + cpAdded + "쌍";
+  msg += " (참석 " + c.on + "/" + c.total + "명)";
+  showToast(msg);
+  if (cpSkip.length) {
+    var warn = rfEl("rfPrevWarn");
+    if (warn) {
+      warn.hidden = false;
+      warn.textContent = "⚠️ 이미 다른 배우자가 등록된 부부쌍은 건너뛰었습니다: " + cpSkip.join(", ") + " — 💑 부부 관리 타일에서 먼저 해제해 주세요.";
+    }
+  }
+  RF.prev = [];
+  RF.prevCouples = [];
+  var pv = rfEl("rfPrev");
+  if (pv) pv.hidden = true;
+  var ta = rfEl("rfKakaoText");
+  if (ta) ta.value = "";
+}
+
+/* ---------- 📷 사진·화면 캡처 OCR ---------- */
+function rfOcrStep(pct, note, tone) {
+  var wrap = rfEl("rfOcrWrap"), bar = rfEl("rfOcrBar"), noteEl = rfEl("rfOcrNote");
+  if (wrap) wrap.hidden = false;
+  if (bar) bar.style.width = Math.max(0, Math.min(100, Math.round(pct))) + "%";
+  if (noteEl) {
+    noteEl.innerHTML = note || "";
+    noteEl.style.color = tone === "bad" ? "#b91c1c" : (tone === "ok" ? "#166534" : "#8a6a50");
+  }
+}
+function rfPickPhoto() {
+  var i = rfEl("rfPhotoInput");
+  if (!i) { showToast("이 브라우저에서는 사진을 고를 수 없습니다."); return; }
+  i.value = "";
+  i.click();
+}
+function rfShowThumb(file) {
+  var box = rfEl("rfThumb"), img = rfEl("rfThumbImg"), meta = rfEl("rfThumbMeta");
+  if (!box || !img) return;
+  try { if (RF.ocrUrl) URL.revokeObjectURL(RF.ocrUrl); } catch (e) {}
+  RF.ocrUrl = "";
+  try { RF.ocrUrl = URL.createObjectURL(file); } catch (e) {}
+  try { img.src = RF.ocrUrl || ""; } catch (e) {}
+  if (meta) meta.textContent = (file.name || "사진") + " · " + Math.round((file.size || 0) / 1024) + "KB\n읽는 동안 잠시만 기다려 주세요. (사진은 이 폰 밖으로 나가지 않습니다)";
+  box.hidden = false;
+}
+function rfOnPhoto(ev) {
+  var f = ev && ev.target && ev.target.files ? ev.target.files[0] : null;
+  if (!f) return;
+  if (!/^image\//.test(String(f.type || ""))) { showToast("사진(이미지) 파일만 올릴 수 있습니다."); return; }
+  rfShowThumb(f);
+  rfRunOcr(f);
+}
+/* 글자를 읽기 좋게 : 회색조 + 대비 늘리기 + 살짝 또렷하게 (모두 이 폰 안에서) */
+function rfPreprocess(file) {
+  return new Promise(function (resolve, reject) {
+    var url = "";
+    try { url = URL.createObjectURL(file); } catch (e) { reject(e); return; }
+    var img = new Image();
+    img.onload = function () {
+      try {
+        var w0 = img.naturalWidth || img.width || 1;
+        var h0 = img.naturalHeight || img.height || 1;
+        var scale = Math.max(1, Math.min(2.4, 1400 / w0));
+        var w = Math.round(w0 * scale), h = Math.round(h0 * scale);
+        var cap = 2400;
+        if (Math.max(w, h) > cap) {
+          var s2 = cap / Math.max(w, h);
+          w = Math.round(w * s2); h = Math.round(h * s2);
+        }
+        var cv = document.createElement("canvas");
+        cv.width = w; cv.height = h;
+        var g = cv.getContext("2d");
+        g.imageSmoothingEnabled = true;
+        if ("imageSmoothingQuality" in g) g.imageSmoothingQuality = "high";
+        g.drawImage(img, 0, 0, w, h);
+        var im = g.getImageData(0, 0, w, h), d = im.data, i, n = d.length;
+        var gray = new Uint8ClampedArray(w * h), lo = 255, hi = 0;
+        for (i = 0, n = 0; i < d.length; i += 4, n++) {
+          var v = (d[i] * 299 + d[i + 1] * 587 + d[i + 2] * 114) / 1000;
+          gray[n] = v;
+          if (v < lo) lo = v;
+          if (v > hi) hi = v;
+        }
+        /* 대비를 펴고 나서 3x3 최솟값(어두운 쪽 확장)으로 획을 살짝 두껍게.
+           캔버스 확대는 획이 가늘게 번져 판독이 통째로 비는 일이 있어, 이 한 단계가 판독률을 좌우한다. */
+        var span = Math.max(24, hi - lo);
+        var con = new Uint8ClampedArray(gray.length);
+        var p2;
+        for (p2 = 0; p2 < gray.length; p2++) {
+          var g0 = (gray[p2] - lo) * (255 / span);
+          con[p2] = g0 < 0 ? 0 : (g0 > 255 ? 255 : g0);
+        }
+        var out = new Uint8ClampedArray(gray.length);
+        for (var y = 0; y < h; y++) {
+          for (var x = 0; x < w; x++) {
+            var mn = 255, v;
+            var y0 = y > 0 ? y - 1 : 0, y1 = y < h - 1 ? y + 1 : h - 1;
+            var x0 = x > 0 ? x - 1 : 0, x1 = x < w - 1 ? x + 1 : w - 1;
+            for (var yy = y0; yy <= y1; yy++) {
+              for (var xx = x0; xx <= x1; xx++) {
+                v = con[yy * w + xx];
+                if (v < mn) mn = v;
+              }
+            }
+            out[y * w + x] = mn;
+          }
+        }
+        for (i = 0, n = 0; i < d.length; i += 4, n++) {
+          d[i] = d[i + 1] = d[i + 2] = out[n];
+          d[i + 3] = 255;
+        }
+        g.putImageData(im, 0, 0);
+        /* 판독에는 무손실 PNG — JPEG 로 저장하면 작은 글자가 뭉개져 판독이 통째로 비는 것을 확인했다 */
+        resolve(cv.toDataURL("image/png"));
+      } catch (e2) { reject(e2); }
+      finally { try { URL.revokeObjectURL(url); } catch (e3) {} }
+    };
+    img.onerror = function () { try { URL.revokeObjectURL(url); } catch (e) {} reject(new Error("image-load")); };
+    img.src = url;
+  });
+}
+function rfRunOcr(file) {
+  if (RF.ocrBusy) { showToast("이미 판독 중입니다. 잠시만 기다려 주세요."); return; }
+  RF.ocrBusy = true;
+  rfOcrStep(5, "사진을 읽기 좋게 다듬는 중…");
+  rfPreprocess(file).then(function (dataUrl) {
+    rfOcrStep(14, "판독 엔진을 준비하는 중… 처음 한 번은 10~30초 걸립니다.");
+    return scanEnsureTesseract().then(function (T) {
+      return T.recognize(dataUrl, "kor+eng", {
+        logger: function (m) {
+          if (!m) return;
+          if (m.status === "recognizing text") rfOcrStep(22 + (m.progress || 0) * 72, "사진 속 글자를 읽는 중 … <b>" + Math.round((m.progress || 0) * 100) + "%</b>");
+          else if (m.status === "loading language traineddata") rfOcrStep(16, "한국어 글자 사전을 내려받는 중… (이후부터는 바로 읽습니다)");
+        }
+      });
+    });
+  }).then(function (res) {
+    RF.ocrBusy = false;
+    var txt = (res && res.data && res.data.text) ? String(res.data.text) : "";
+    txt = txt.replace(/\r/g, "").replace(/[ \t]{3,}/g, "  ").replace(/\n{3,}/g, "\n\n").trim();
+    if (!txt) {
+      rfOcrStep(100, "⚠️ 사진에서 글자를 찾지 못했습니다. 더 밝고 또렷한 사진으로 다시 시도하거나, 위 칸에 이름을 직접 붙여넣어 주세요.", "bad");
+      return;
+    }
+    var ta = rfEl("rfKakaoText");
+    if (ta) ta.value = txt;
+    var lines = txt.split("\n").filter(function (s) { return String(s).trim(); }).length;
+    rfOcrStep(100, "✅ 글자 " + lines + "줄을 읽었습니다 — 아래 <b>미리보기</b>에서 이름·신입·부부를 확인하고 고쳐 주세요.", "ok");
+    var ok = rfAnalyze(true);
+    if (!ok) rfOcrStep(100, "글자는 읽었지만 이름을 찾지 못했습니다. 위 칸에서 이름만 남기고 지운 뒤 [🔎 자동 분석]을 눌러 주세요.", "bad");
+  }).catch(function () {
+    RF.ocrBusy = false;
+    rfOcrStep(100, "⚠️ 판독 엔진을 불러오지 못했습니다(인터넷 필요). 사진은 그대로 두었으니, 위 칸에 이름을 직접 붙여넣으면 자동 분석은 그대로 됩니다.", "bad");
+  });
+}
+function rfSampleText() {
+  var ta = rfEl("rfKakaoText");
+  if (!ta) return;
+  ta.value = "홍길동(신입), 김철수-이영희 부부, 박민수 불참, 최영수 조장";
+  rfAnalyze();
+}
+function rfClearText() {
+  var ta = rfEl("rfKakaoText");
+  if (ta) ta.value = "";
+  RF.prev = []; RF.prevCouples = []; RF.clearArm = false;
+  var pv = rfEl("rfPrev"); if (pv) pv.hidden = true;
+  var ow = rfEl("rfOcrWrap"); if (ow) ow.hidden = true;
+  var th = rfEl("rfThumb"); if (th) th.hidden = true;
+  var b = rfEl("rfReplaceBtn"); if (b) b.textContent = "♻️ 기존 명단 비우고 등록";
+}
+
+/* ---------- ② 3 조편성 ⚡ 손보기 서랍 ---------- */
+function rfQuickOpen() {
+  var sh = rfEl("rfQuickSheet");
+  if (!sh) return;
+  RF.sheet = "att";
+  rfSheetTab("att");
+  sh.classList.add("open");
+  sh.setAttribute("aria-hidden", "false");
+  document.body.classList.add("rf-sheet-on");
+  rfVibe();
+}
+function rfQuickClose() {
+  var sh = rfEl("rfQuickSheet");
+  if (!sh) return;
+  sh.classList.remove("open");
+  sh.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("rf-sheet-on");
+  RF.sheet = "";
+  try { saveState(); } catch (e) {}
+  try { renderAll(); } catch (e2) { try { renderMembers(); } catch (e3) {} }
+  try { if (typeof dhqPaint === "function") dhqPaint(); } catch (e4) {}
+  try { if (typeof renderDraw === "function" && state.currentDraw) renderDraw(); } catch (e5) {}
+  var c = rfCounts();
+  showToast("⚡ 손보기 완료 — 참석 " + c.on + "명 · 신입 " + c.nb + "명 · 부부(오늘) " + c.coupleOn + "쌍으로 조편성 스탯을 갱신했습니다.");
+}
+function rfSheetTab(k) {
+  RF.sheet = k;
+  var seg = document.querySelectorAll("#rfSheetSeg button");
+  Array.prototype.forEach.call(seg, function (b) { b.classList.toggle("on", b.getAttribute("data-k") === k); });
+  rfSheetPaint();
+}
+function rfSheetPaint() {
+  var box = rfEl("rfSheetBody");
+  var note = rfEl("rfSheetNote");
+  if (!box) return;
+  var list = rfList(), k = RF.sheet || "att", c = rfCounts();
+  var h = "";
+  if (k === "att") {
+    h += '<div class="rf-addrow" style="margin:0 0 9px"><input type="text" id="rfSheetAdd" maxlength="10" placeholder="이름 한 명 바로 추가" aria-label="이름 한 명 바로 추가"><button type="button" onclick="rfSheetAdd()">➕ 추가</button></div>';
+    h += '<div class="rf-wiz-btns" style="margin:0 0 9px"><button type="button" class="rf-mid" onclick="rfSheetAll(true)">✓ 전원 출석</button><button type="button" class="rf-mid" onclick="rfSheetAll(false)">↺ 출석 초기화</button></div>';
+    h += '<div class="rf-qsec">📋 오늘 참석 — 누를 때마다 켜고 끄기 (' + c.on + ' / ' + c.total + '명)</div>';
+    h += list.length ? ('<div class="rf-qgrid">' + list.map(function (m, i) {
+      return '<button type="button" class="rf-qchip' + (m.active ? " on" : "") + '" onclick="rfSheetTick(' + i + ')" aria-pressed="' + (m.active ? "true" : "false") + '">'
+        + '<span class="st">' + (m.active ? "✓" : "○") + '</span><span class="nm">' + escapeHtml(m.name) + '</span>'
+        + (m.newbie ? '<span class="tg">🌱</span>' : '') + (m.lead ? '<span class="tg">⭐</span>' : '') + '</button>';
+    }).join("") + '</div>') : '<p class="rf-wiz-sub">아직 명단이 비어 있습니다. 위 칸에 이름을 적어 한 명씩 추가하거나, 1 명단의 💾 불러오기·저장 타일에서 카톡 글·사진으로 한 번에 등록하세요.</p>';
+    if (note) note.textContent = "참석 " + c.on + "명 · 조편성 스탯은 닫을 때 바로 갱신됩니다.";
+  } else if (k === "nb") {
+    h += '<div class="rf-qsec">🌱 신입 회원 — 누르면 지정/해제 (' + c.nb + '명)</div>';
+    h += list.length ? ('<div class="rf-qgrid">' + list.map(function (m, i) {
+      return '<button type="button" class="rf-qchip nb' + (m.newbie ? " on" : "") + '" onclick="rfSheetNewbie(' + i + ')" aria-pressed="' + (m.newbie ? "true" : "false") + '">'
+        + '<span class="st">' + (m.newbie ? "🌱" : "○") + '</span><span class="nm">' + escapeHtml(m.name) + '</span>'
+        + (m.active ? '' : '<span class="tg">불참</span>') + '</button>';
+    }).join("") + '</div>') : '<p class="rf-wiz-sub">아직 등록된 회원이 없습니다.</p>';
+    if (note) note.textContent = "신입은 조편성에서 각 조에 고르게 나뉩니다.";
+  } else {
+    h += '<div class="rf-qsec">💑 부부 쌍 — 서로 다른 조로 (2 규칙에서 같은 조로 바꿀 수 있음)</div>';
+    h += '<div class="couple-selects"><select id="rfSheetA" aria-label="부부 첫 번째"></select><span style="font-weight:800;color:var(--rose);">♥</span><select id="rfSheetB" aria-label="부부 두 번째"></select></div>';
+    h += '<div class="rf-wiz-btns" style="margin:8px 0 10px"><button type="button" class="rf-big" style="min-height:46px;font-size:14px" onclick="rfSheetAddCouple()">♥ 부부 쌍 등록</button></div>';
+    h += '<div class="rf-qsec">등록된 부부 (' + c.couples + '쌍)</div>';
+    h += (state.couples || []).length ? ('<div class="rf-cplist">' + state.couples.map(function (p, i) {
+      return '<span class="rf-cpitem">💑 ' + escapeHtml(p[0]) + ' ↔ ' + escapeHtml(p[1]) + '<button type="button" onclick="rfSheetDelCouple(' + i + ')" aria-label="부부쌍 해제">✕</button></span>';
+    }).join("") + '</div>') : '<p class="rf-wiz-sub">아직 등록된 부부가 없습니다.</p>';
+    if (note) note.textContent = "부부 " + c.couples + "쌍 · 부부 명단 저장·복사는 1 명단 💑 타일에서.";
+  }
+  box.innerHTML = h;
+  if (k === "cp") {
+    var names = list.map(function (m) { return m.name; });
+    var sa = rfEl("rfSheetA"), sb = rfEl("rfSheetB");
+    var opts = '<option value="">회원을 고르세요</option>' + names.map(function (n) { return '<option value="' + escapeHtml(n) + '">' + escapeHtml(n) + '</option>'; }).join("");
+    if (sa) sa.innerHTML = names.length ? opts : '<option value="">회원 2명 이상 필요</option>';
+    if (sb) sb.innerHTML = names.length > 1 ? ('<option value="">회원을 고르세요</option>' + names.map(function (n, i) { return '<option value="' + escapeHtml(n) + '"' + (i === 1 ? " selected" : "") + '>' + escapeHtml(n) + '</option>'; }).join("")) : '<option value="">회원 2명 이상 필요</option>';
+  }
+  if (k === "att") {
+    var inp = rfEl("rfSheetAdd");
+    if (inp) inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); rfSheetAdd(); } });
+  }
+}
+function rfSheetTick(i) {
+  var m = rfList()[i];
+  if (!m) return;
+  m.active = !m.active;
+  rfVibe();
+  rfSheetPaint();
+  try { if (state.viewMode === "table" && state.currentDraw) renderDraw(); } catch (e) {}
+}
+function rfSheetNewbie(i) {
+  var m = rfList()[i];
+  if (!m) return;
+  m.newbie = !m.newbie;
+  rfVibe();
+  rfSheetPaint();
+}
+function rfSheetAll(on) {
+  var list = rfList();
+  if (!list.length) { showToast("먼저 회원 명단을 등록해 주세요."); return; }
+  list.forEach(function (m) { m.active = !!on; });
+  rfVibe();
+  rfSheetPaint();
+  showToast(on ? ("✓ " + list.length + "명 전원 출석으로 켰습니다.") : "↺ 출석을 모두 껐습니다. 오늘 오신 분만 켜 주세요.");
+}
+function rfSheetAdd() {
+  var inp = rfEl("rfSheetAdd");
+  var name = String((inp && inp.value) || "").replace(/\s+/g, "").trim();
+  if (!name) { showToast("추가할 회원 이름을 적어 주세요."); return; }
+  if (name.length > 10) { showToast("이름은 10자까지 적을 수 있습니다."); return; }
+  var list = rfList();
+  if (list.some(function (m) { return m.name === name; })) { showToast("이미 명단에 있는 이름입니다."); return; }
+  list.push({ name: name, active: true, newbie: false, lead: false, grade: "", gender: "" });
+  rfVibe();
+  rfSheetPaint();
+  showToast("✅ " + name + " 님을 명단에 추가했습니다 (오늘 참석).");
+}
+function rfSheetAddCouple() {
+  var sa = rfEl("rfSheetA"), sb = rfEl("rfSheetB");
+  var a = sa ? sa.value : "", b = sb ? sb.value : "";
+  if (!a || !b || a === b) { showToast("서로 다른 두 분을 골라 주세요."); return; }
+  if (!Array.isArray(state.couples)) state.couples = [];
+  if (state.couples.some(function (p) { return (p[0] === a && p[1] === b) || (p[0] === b && p[1] === a); })) { showToast("이미 등록된 부부 쌍입니다."); return; }
+  var x = "", y = "";
+  try { x = getSpouseOf(a) || ""; y = getSpouseOf(b) || ""; } catch (e) {}
+  if (x || y) { showToast((x ? a + " 님은 " + x : b + " 님은 " + y) + " 님과 부부입니다. 먼저 해제해 주세요."); return; }
+  state.couples.push([a, b]);
+  rfVibe();
+  try { renderCouples(); renderCoupleSelects(); } catch (e2) {}
+  rfSheetPaint();
+  showToast("💑 " + a + " ♥ " + b + " 부부로 등록했습니다 (조편성에 반영)");
+}
+function rfSheetDelCouple(i) {
+  var p = (state.couples || [])[i];
+  if (!p) return;
+  state.couples.splice(i, 1);
+  rfVibe();
+  try { renderCouples(); renderCoupleSelects(); } catch (e) {}
+  rfSheetPaint();
+  showToast("💑 " + p[0] + " ♥ " + p[1] + " 부부 등록을 해제했습니다.");
+}
+
+/* ---------- 시작 · mbrRender 에 붙여 타일 숫자를 늘 맞춘다 ---------- */
+function rfAfterRender() {
+  rfPaintHub();
+  rfPaintJump();
+}
+function rfHookRender() {
+  if (typeof window.mbrRender !== "function" || window.__rfHook) return;
+  var prev = window.mbrRender;
+  window.mbrRender = function () {
+    var r = prev.apply(this, arguments);
+    try { rfAfterRender(); } catch (e) {}
+    return r;
+  };
+  window.__rfHook = 1;
+}
+function rfInit() {
+  try {
+    if (rfEl("mbrHub")) rfOpenSec(RF.sec || "attend", false);
+    var add = rfEl("rfAddName");
+    if (add) add.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); rfQuickAdd(); } });
+    var ta = rfEl("rfKakaoText");
+    if (ta) ta.addEventListener("input", function () { RF.clearArm = false; });
+    rfHookRender();
+    rfAfterRender();
+  } catch (e) {}
+}
+try {
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { rfInit(); });
+  else rfInit();
+  window.addEventListener("load", function () { try { rfHookRender(); rfAfterRender(); } catch (e) {} });
+} catch (e) {}
+
 </script>
 </body>
 </html>
