@@ -61247,7 +61247,7 @@ try { hstRender(); } catch (e) {}
       CM.idx = -1;
       if (note) note.textContent = "만화책 페이지 — 컷 크기와 손글씨·말풍선으로 읽는 순서를 따라가세요. [🎯 한 컷씩]을 누르면 한 컷씩 크게 봅니다.";
     } else {
-      if (note) note.textContent = "한 컷씩 — 2.5초마다 다음 컷으로. [▶ 자동]으로 이어 보거나 [📖 전체 페이지]로 돌아갑니다.";
+      if (note) note.textContent = "한 컷씩 — 지금 컷만 밝게 보입니다. [다음 컷 ▶] 또는 [▶ 자동으로 7컷 보기]로 넘기고, [📖 전체 페이지]로 돌아갑니다.";
       if (CM.idx < 0) comicShow(0);
     }
   };
@@ -61262,7 +61262,7 @@ try { hstRender(); } catch (e) {}
     var md = $("crtComicMode"); if (md) md.hidden = !!ep.soon;
     var ab = $("crtComicAuto"); if (ab) ab.innerHTML = "▶ 자동으로 " + n + "컷 보기";
     var note = $("crtComicNote");
-    if (note) note.textContent = ep.soon ? "제2화는 다음 작업에서 7컷으로 들어갑니다 — 지금은 미리보기." : (CM.mode === "focus" ? "한 컷씩 — 2.5초마다 다음 컷으로. [▶ 자동]으로 이어 보거나 [📖 전체 페이지]로 돌아갑니다." : "만화책 페이지 — 컷 크기와 손글씨·말풍선으로 읽는 순서를 따라가세요. [🎯 한 컷씩]을 누르면 한 컷씩 크게 봅니다.");
+    if (note) note.textContent = ep.soon ? "제2화는 다음 작업에서 7컷으로 들어갑니다 — 지금은 미리보기." : (CM.mode === "focus" ? "한 컷씩 — 지금 컷만 밝게 보입니다. [다음 컷 ▶] 또는 [▶ 자동으로 7컷 보기]로 넘기고, [📖 전체 페이지]로 돌아갑니다." : "만화책 페이지 — 컷 크기와 손글씨·말풍선으로 읽는 순서를 따라가세요. [🎯 한 컷씩]을 누르면 한 컷씩 크게 봅니다.");
     var sel = $("crtEpSel");
     if (sel) {
       var btns = sel.querySelectorAll("button");
