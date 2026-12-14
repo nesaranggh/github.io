@@ -14621,9 +14621,10 @@ function lateHintText() {
   const o = latePlanInfo();
   if (o.pref === "3") return "3명씩 — 3인조가 기본";
   if (!o.pct) return "4인 우선 · 남는 인원만 3명";
-  if (!(state.members || []).some(m => m.active)) return "참석자를 먼저 켜 주세요";
-  if (!o.applied) return o.n + "명 — 3인조 조합 없음 · 4인조로";
-  return "총 " + o.g + "조 중 " + o.b + "조 3인조 · 여유 " + o.b + "석";
+  if (!o.n || !(state.members || []).some(m => m.active)) return "참석자를 먼저 켜 주세요";
+  if (o.applied) return "총 " + o.g + "조 중 " + o.b + "조 3인조 · 여유 " + o.b + "석";
+  if (o.b) return o.n + "명 — 4인 기준(3인조 " + o.b + "조 · 여유 " + o.b + "석)";
+  return o.n + "명 — 4인조로만 · 3인조 조합 없음";
 }
 
 function buildPrevPairSet() {
@@ -49557,7 +49558,7 @@ function dhqSet(kind, val) {
     var lo = latePlanInfo();
     if (!state.latePct) showToast("🪑 지각 배려를 껐습니다 — 4인 우선(남는 인원만 3명)으로 편성합니다.");
     else if (lo.pref === "3") showToast("3명씩 규칙에서는 3인조가 기본입니다.");
-    else if (!lo.applied) showToast("🪑 " + lo.n + "명 — 3인조 조합이 없어 4인조로만 편성합니다.");
+    else if (!lo.applied) showToast("🪑 " + lateHintText());
     else showToast("🪑 지각 배려 " + state.latePct + "% — 총 " + lo.g + "조 중 " + lo.b + "조를 3인조로(여유 " + lo.b + "석). [🎲 조 편성하기]를 누르면 반영됩니다.");
     return;
   }
@@ -59931,13 +59932,7 @@ function rfrPaint() {
   var ch = rfrEl("rfrCoupleHint");
   if (ch) ch.textContent = sameCouple ? "부부를 한 조에 함께 (포섬)" : "부부는 서로 다른 조";
   var lh = rfrEl("rfrLateHint");
-  if (lh) {
-    if (pref === "3") lh.textContent = "3명씩 — 3인조가 기본";
-    else if (!latePct) lh.textContent = "4인 우선 · 남는 인원만 3명";
-    else if (!n) lh.textContent = "참석자를 먼저 켜 주세요";
-    else if (!late3) lh.textContent = n + "명 — 3인조 조합 없음 · 4인조로";
-    else lh.textContent = "총 " + g + "조 중 " + late3 + "조 3인조 · 여유 " + late3 + "석";
-  }
+  if (lh) lh.textContent = lateHintText();
 
   var tgN = rfrEl("rfrTgNewbie");
   if (tgN) {
