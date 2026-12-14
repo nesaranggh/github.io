@@ -51,7 +51,15 @@
      ⑤ 보기 모드: 📖 전체 페이지(만화책형) ↔ 🎯 한 컷씩(다른 컷은 26%로 가라앉고 지금 컷만 금테). 자동 넘김은 한 컷씩 모드에서.
      ⑥ 세계관: 자연 의인화(해님·구름·바람)는 주인공을 가리지 않게 배경·포인트로만 — 2컷 구름 대사는 자막으로 내리고,
         7컷 구름 대사는 마지막 한 방으로. 다른 11개 탭·리듬송·퀴즈 무손상.
-     v2.19 / sw v220 -->
+     v2.20 : 🪑 3 조편성 — '지각 배려 3인조'(현장 건의사항) 4인 기본 + 전체 조의 약 20%를 3인조로.
+     ① 규칙 키캡 [🪑 지각 배려] = 4인만 / 3인조 20% / 3인조 30% — 2 규칙 데크와 3 조편성 본부가 같은 state를 함께 읽는다(현장 기본 20%).
+     ② 4a+3b=N 을 만족하는 (4인조 a, 3인조 b) 중 b/(a+b)가 목표에 가장 가까운 조합을 고른다 — 38명 → 4×8+3×2(20%),
+        40명 → 4×7+3×4(36%). 1~2인 낙오 조는 생기지 않는다. 해가 없는 인원(24·28명 등)은 4인조로만 + 그 이유를 한 줄로 안내.
+     ③ 조마다 정원(4 또는 3)을 지켜 채운다 — 신입 흩기·부부 포섬·지난 조 회피·같은 조 금지 규칙은 그대로 지킨다.
+     ④ 요약 바에 '3인조 4 · 지각 여유 4석', 3인조 조 카드에 '🪑 여유 1석' 배지 + 4번 자리 '지각 회원 넣기'.
+     ⑤ [🪑 지각 회원 넣기] 줄 — 뒤늦게 오신 회원을 탭 한 번으로 빈 3인조에 합류. 여유석이 없으면 조 편성·이동 UI로 안내.
+        공지 연동·PNG 내보내기·CSV·성적 집계·카톡 복사는 그대로. 다른 11개 탭 무손상.
+     v2.20 / sw v221 -->
 <meta charset="UTF-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -145,7 +153,7 @@
 <!-- v1.77 : 📸 9 학교 「AI 3초 스윙 진단」을 스크린 프로버전으로 전면 교체 — ① 어두운 단색 무대를 버리고 맑은 하늘·해·구름·먼 산·나무 숲·원근 페어웨이(깎은 잔디 줄무늬)·벙커·그린, 티박스 매트와 홀컵·붉은 깃발이 있는 실사풍 타석으로 다시 그렸습니다. ② 60mm 딤플 없는 파크골프공이 임팩트 뒤 실제로 날아가며 빛나는 탄도 트레이서·착지 링·바운스·먼지·거리 표시(48m/18m/6m)를 보여 주고, 드라이버는 힘찬 포물선+런, 어프로치는 부드러운 로브+스톱, 퍼팅은 잔디 위 매끈한 직선 롤링으로 샘플마다 다르게 날아갑니다. ③ 스틱맨을 폐기하고 모자(바이저)·얼굴·카라티·베스트·장갑 낀 손·바지·골프화에 그라데이션 음영과 지면 그림자를 갖춘 입체 스포츠 마네킹 골퍼로 다시 그렸고, 클럽도 원목 말렛 헤드+수직 카본 페이스+바닥 황동 솔+무광 카본 샤프트가 스윙 각도에 맞춰 회전합니다. ④ 반투명 에메랄드·골드 스윙 플레인 밴드와 선명한 클럽 헤드 잔상 라인(스윙 궤적선), 어드레스 50:50 → 백스윙 35:65 → 임팩트 70:30 → 피니시 85:15로 실시간 움직이는 체중이동 발판 게이지(모션플레이트)를 넣었습니다. ⑤ 상단에 반투명 다크글래스 키오스크 HUD(템포 2.8:1 · 진자 안정도 94% · 페이스 각 · 예상 비거리)를 띄우고, ▶재생·0.5배속·4단계 점프에 🐌 0.25배속 초슬로우 버튼을 더했습니다. ⑥ 내 영상·사진을 올렸을 때 척추각·어깨 수평선·스윙 아크 기준선을 겹쳐 보는 ‘📐 나스모 기준선’ 토글(기본 ON)을 넣었고, 교실 TV 수업 모드 6단계(swgBigCanvas)도 같은 렌더러를 써서 TV에서 0.25배속까지 됩니다. 기존 촬영·샘플·나란히/겹쳐·교정 포인트 음성·1·4주차 기록·저장 데이터·주소는 그대로이고, 공용 SW 캐시 v178·아이콘/manifest 쿼리 ?v=178로 올렸습니다. -->
 <!-- v1.76 : 🗑️ 5 공지 '인물 감사 엽서형'에서 초록 지도자 테마를 완전히 걷어냈습니다 — 캐릭터 선택 버튼과 기본값, 이미지를 모두 지우고 남 임원진(네이비 점퍼)·여 임원진(핑크 점퍼) 2종만 남겼습니다. 예전에 초록을 골라 저장해 둔 설정은 앱을 열 때 자동으로 남 임원진으로 바뀌고, 3 조편성의 [💌 감사 카드 만들기]에서도 두 종만 씁니다. 프리셋 이름은 '마무리 감사(2종)', 안내 문구도 2종 기준으로 다듬었습니다. 함께 🌅 집결 안내 일러스트형 모양을 새로 넣었습니다 — 회원님들께 인사하는 일러스트(notices/gathering_illust.webp, 1000px WebP) 위에 날짜는 가운데 달력, 시간·장소는 큰 배너, 내용은 오른쪽 점선 말풍선, 인사·서명은 아래 띠에 얹고, [원본 이미지 그대로 저장]도 됩니다. 🌅 아침 리마인드 프리셋과 3 조편성 [🌅 집결 안내 카드]가 이 모양으로 바로 이어집니다. 기능·저장 데이터·주소는 그대로, 공용 SW 캐시 v177. -->
 <!-- v1.75 : 📢 범용·비밀병기 공지 탭 대폭 강화 — ① 5 공지 프리셋 4종→14종(규칙·경기 / 날씨·안전 / 모임·행사 / 회원·운영 4묶음: 로컬룰·에티켓10가지·협회대회요강·우천휴장·폭염한파·아침리마인드·회식·월례회·번개라운딩·홀인원축하·정기총회·신입환영·회비결산·마무리감사)을 누르면 제목·본문·날짜·장소·시간·회비와 어울리는 모양까지 한 번에 세팅 ② 공지 모양 3종→8종 — 🦸 에티켓 10컷형(원본 인포그래픽 10컷 그대로 + 아래 날짜·모임명·서명 띠) · 💌 인물 감사 엽서형(네이비 남 임원진/핑크 여 임원진 2종, 오른쪽 메모지에 제목·본문, 아래 종이 쪽지에 인사말, 나무 팻말에 서명, '원본 이미지 그대로' 토글) · 📰 스포츠 신문 특보형(제호·속보 배지·헤드라인·리드·정보표·2단 기사) · 🎫 D-Day 티켓형(날짜로 D-Day 자동 계산, 절취선 스텁·체크리스트·바코드) · 🚨 긴급 기상·결산 영수증형(지그재그 영수증·품목/금액·합계) ③ 3 조편성 공지 — 공지란 위 원클릭 칩 6종(📍집결·주차 📜로컬룰 ☔우천·안전 🍻식사·뒷풀이 💌마무리감사 ✅핵심에티켓), [🎨 에티켓 10가지 저장]·[💌 감사 카드 만들기] 빠른 연결, 대진표 PNG 하단을 구분선·📢 공지사항 뱃지·넉넉한 여백의 카드형 푸터로 개편(글자별 글꼴·색·공지 바탕색 유지), 카톡 복사에 공지사항+핵심 에티켓 한 줄 추가 ④ 새 이미지 4장을 notices/ 에 1000px WebP(약 220KB)로 최적화해 저장소 용량 절약. 공용 SW 캐시 v176. -->
-<title>파크골프 경기위원장 · 조편성·공지·코스공략·3D드론뷰·AI학교·3D입체스윙스튜디오·교실TV수업모드·4주전후기록·기관보고서·기록원스코어카드·전국예약컨시어지·XR파크룸수업OS·파크핏4주성과리포트·구장팟캐스트서머리·AI캐디팟캐스트·성우배속0.1단위·프로캐디야디지북·오디오스튜디오데크·홀퀵점프·필드메모·라이브리더보드·원탭스텝퍼·포디움시상·드래프트본부·팀컬러조카드·규칙키캡·지식도감·플립퀴즈·암기장·매거진공지포스터스튜디오·테마스킨3종·낙관스탬프·아카데미캠퍼스·코치보드·4주커리큘럼·3D강의키캡·코치노트·클럽하우스로스터·원탭출석부·회원카드데크·레프리심판실·규칙보드·컨트롤데크·시뮬레이션프리뷰·프리셋키캡6종·시즌아카이브볼트·라운드타임라인·클럽통계대시보드·공지자유편집·백지재창작·내공지프리셋·신작프리셋4종·자격패스포트·국가협회자격·두문자암기·3분구술모의면접·함정퀴즈·60타채점·우리집한조만화책판형·손글씨·말풍선·8공략4서브탭 v2.19</title>
+<title>파크골프 경기위원장 · 조편성·공지·코스공략·3D드론뷰·AI학교·3D입체스윙스튜디오·교실TV수업모드·4주전후기록·기관보고서·기록원스코어카드·전국예약컨시어지·XR파크룸수업OS·파크핏4주성과리포트·구장팟캐스트서머리·AI캐디팟캐스트·성우배속0.1단위·프로캐디야디지북·오디오스튜디오데크·홀퀵점프·필드메모·라이브리더보드·원탭스텝퍼·포디움시상·드래프트본부·팀컬러조카드·규칙키캡·지식도감·플립퀴즈·암기장·매거진공지포스터스튜디오·테마스킨3종·낙관스탬프·아카데미캠퍼스·코치보드·4주커리큘럼·3D강의키캡·코치노트·클럽하우스로스터·원탭출석부·회원카드데크·레프리심판실·규칙보드·컨트롤데크·시뮬레이션프리뷰·프리셋키캡6종·시즌아카이브볼트·라운드타임라인·클럽통계대시보드·공지자유편집·백지재창작·내공지프리셋·신작프리셋4종·자격패스포트·국가협회자격·두문자암기·3분구술모의면접·함정퀴즈·60타채점·우리집한조만화책판형·손글씨·말풍선·8공략4서브탭·지각배려3인조20%·여유1석 v2.20</title>
 <!-- v1.74 : 🎨 비밀병기 앱 아이콘 교체(사용자 선택 2번 · 새 원본 pro_pg5_02) — 금빛 이중 원 안에 원목 파크골프 헤드와 에메랄드 공, 좌우 월계관을 담은 '마스터스 메달리언 v2'로 홈 화면 아이콘을 바꿨습니다. 180·192·512 풀블리드(여백 0%) + maskable 192·512(피사체 79%·원형 마스크 안에 월계 인장·그립 끝·하단 헤드가 들어오게, 바깥은 아이보리 톤) + 앱 안 헤더 로고(icon-pro-header.png)까지 모두 새 그림으로 교체했고, 캐시가 남지 않도록 아이콘·manifest 쿼리를 ?v=175, 공용 SW 캐시를 v175로 올렸습니다. 핀치 줌(v1.73에서 해제)은 그대로 두었고, 앱 이름·주소·기능·JS·저장 데이터는 그대로입니다. -->
 <!-- v1.73 : 📊 파크핏(ParkFit) 4주 성과 리포트 — 9 학교 탭, 🏛️ XR·스크린 파크룸 수업 OS 카드 아래. ① 수강생 이름·반 구분(시니어 기본반·인지케어 집중반·3세대 짝꿍반) ② 1주차(사전)와 4주차(사후)의 4대 지표(하체 균형 안정성·보행·스윙 리듬·인지·규칙 반응·스윙 자세 정확도, 0~100점)를 큰 −·＋ 버튼과 슬라이더로 입력(초기값 62/58/65/60 → 81/79/84/82, '초기값은 예시 수치' 안내) ③ 1주차 연한 회색 vs 4주차 에메랄드 그린 가로 비교 바·변화량(+19점)과 종합 평균·향상률(+33%) 배지 실시간 자동 계산 ④ 🖼️ 성과 리포트 이미지 저장(Canvas 1080×1440 PNG, 한국어 폰트) · 📋 기관 보고용 요약 복사(토스트). 저장 키는 parkgolf_parkfit_v173 하나만 새로 쓰고, 범용·심판·기록원·예약 허브·로고·회전 설정은 건드리지 않았습니다. 공용 SW 캐시는 v174, 아이콘·manifest 쿼리는 ?v=173으로 올렸습니다. 함께, 어르신·강사가 두 손가락으로 화면을 확대·축소(핀치 줌)할 수 있게 viewport의 maximum-scale=1.0·user-scalable=no 제한을 풀어 width=device-width, initial-scale=1.0, viewport-fit=cover로 바꿨습니다(서명판 .rec-sign의 touch-action:none은 그리기용으로만 남김). -->
 <!-- v1.72 : 🎨 앱 아이콘 교체(사용자 선택 1번) — 골드 월계관 인장에 원목 파크골프체와 에메랄드 공을 담은 '마스터스 메달리언'으로 홈 화면 아이콘을 바꿨습니다. 180·192·512 풀블리드(여백 0%)에 더해 maskable 192·512는 피사체를 79%로 줄여 원형 마스크에서도 월계 인장·그립 끝·하단 헤드가 잘리지 않게 하고 바깥은 아이보리 바탕색으로 자연스럽게 이어 붙었습니다. 앱 안 헤더 로고도 새 그림(icon-pro-header.png)으로 교체했고, 캐시가 남지 않도록 아이콘·manifest 쿼리를 ?v=172, 공용 SW 캐시를 v173으로 올렸습니다. 앱 이름·주소·기능·JS·저장 데이터는 그대로입니다. -->
@@ -6436,6 +6444,66 @@ body.pg-draw-on #tab-draw #drawStyleBar #drawBarHint { color: #4338ca !important
 }
 #tab-draw .dhq-tg.on i { background: rgba(30,27,75,.14); }
 
+/* v2.20 : 🪑 대진표 4번 빈칸 = 지각 여유석 표시 */
+#tab-draw .excel-table .seat-pill {
+  display: inline-block; white-space: nowrap;
+  padding: 1px 5px; border-radius: 6px;
+  font-size: 10.5px; font-weight: 900; letter-spacing: -.3px;
+  color: #047857; background: #ecfdf5; border: 1px solid #6ee7b7;
+  box-shadow: 0 1px 2px rgba(4,120,87,.12);
+}
+
+/* v2.20 : 🪑 지각 배려 — 규칙 줄 · 여유석 배지 · 지각 회원 합류 줄 */
+#tab-draw .dhq-rule-late { gap: 6px; }
+#tab-draw .dhq-late-hint {
+  position: relative; z-index: 1;
+  font-size: 10px; font-weight: 900; color: #fde68a; letter-spacing: -.2px;
+  flex: 1 1 auto; min-width: 0;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+#tab-draw .dhq-team-seat {
+  position: relative; z-index: 1;
+  font-size: 9.5px; font-weight: 900; letter-spacing: -.2px;
+  padding: 2px 6px; border-radius: 999px; white-space: nowrap;
+  color: #064e3b; background: #d1fae5;
+  box-shadow: 0 1px 2px rgba(0,0,0,.18);
+}
+#tab-draw .dhq-p-seat {
+  flex-direction: column; gap: 2px; text-align: center;
+  justify-content: center;
+  border-style: dashed; border-color: #34d399;
+  background: #ecfdf5; color: #047857;
+  font-size: 12px; font-weight: 900;
+}
+#tab-draw .dhq-p-seat .dhq-p-no { background: #10b981; box-shadow: none; }
+#tab-draw .dhq-p-seat em { font-style: normal; font-weight: 800; font-size: 9.5px; color: #059669; }
+#tab-draw .late-seat-bar {
+  margin: 9px 0 10px; padding: 9px 10px;
+  border-radius: 13px; border: 1.5px solid #34d399;
+  background: linear-gradient(180deg,#f0fdf4 0%,#dcfce7 100%);
+  box-shadow: 0 2px 8px rgba(4,120,87,.12);
+}
+#tab-draw .late-seat-hd {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  font-size: 12px; font-weight: 900; color: #065f46; line-height: 1.35;
+}
+#tab-draw .late-seat-hd em { font-style: normal; font-weight: 800; font-size: 11px; color: #047857; }
+#tab-draw .late-seat-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+#tab-draw .late-seat-chip {
+  display: flex; align-items: center; gap: 5px;
+  min-height: 42px; padding: 0 10px; border-radius: 10px; cursor: pointer;
+  border: 1.5px solid #059669; background: #ffffff; color: #065f46;
+  font-size: 12.5px; font-weight: 900; font-family: inherit;
+  box-shadow: 0 2px 0 #a7f3d0;
+  -webkit-tap-highlight-color: transparent;
+}
+#tab-draw .late-seat-chip:active { transform: translateY(1px); box-shadow: none; }
+#tab-draw .late-seat-chip .tgt {
+  font-size: 10px; font-weight: 900; color: #0369a1;
+  background: #e0f2fe; border-radius: 6px; padding: 1px 5px; white-space: nowrap;
+}
+#tab-draw .late-seat-note { margin-top: 6px; font-size: 10.5px; font-weight: 800; color: #047857; line-height: 1.45; }
+
 /* 공유 도크 */
 #tab-draw .dhq-dock {
   display: grid; grid-template-columns: 1fr 1fr; gap: 7px;
@@ -8812,6 +8880,11 @@ body.pg-rules-on .ai-fab {
 #tab-holes .rfr-rowhd > span { flex: 1; min-width: 0; }
 #tab-holes .rfr-rowhd > i { font-style: normal; font-size: 10.5px; font-weight: 800; color: #a3836a; text-align: right; }
 #tab-holes .rfr-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+/* v2.20 : 🪑 지각 배려 3칸 키캡 */
+#tab-holes .rfr-seg.rfr-seg-3 { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+#tab-holes .rfr-seg.rfr-seg-3 .rfr-key { padding: 6px 7px 7px; }
+#tab-holes .rfr-seg.rfr-seg-3 .rfr-key b { font-size: 12.5px; }
+#tab-holes .rfr-seg.rfr-seg-3 .rfr-key span { font-size: 9.5px; letter-spacing: -.3px; }
 #tab-holes .rfr-key {
   display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1px;
   min-height: 48px; padding: 6px 10px 7px; border-radius: 12px; cursor: pointer;
@@ -10748,7 +10821,7 @@ body.pg-cert-on .ai-fab { display: none; }
   <div class="header-top">
     <img class="brand-logo" src="icons/icon-pro-header.png?v=182" alt="파크골프 AI 프로 — 골드 월계관 마스터스 메달리언" width="40" height="40" decoding="async">
     <div class="title" id="headerTitle">파크골프 경기위원장 조편성</div>
-    <span class="badge-ver">v2.19</span>
+    <span class="badge-ver">v2.20</span>
   </div>
   <div class="sub-status" id="headerStatus">참석 0명 · 선택 홀 0개 · 직전 이력 없음</div>
 </div>
@@ -10955,6 +11028,14 @@ body.pg-cert-on .ai-fab { display: none; }
           <button type="button" class="rfr-key" data-rule="couple" data-v="same" aria-pressed="false" onclick="dhqSet('couple','same')"><b>부부 동반</b><span>한 조에 함께 (포섬)</span></button>
         </div>
       </div>
+      <div class="rfr-row">
+        <div class="rfr-rowhd"><span>🪑 지각 배려</span><i id="rfrLateHint">총 조의 약 20%를 3인조로</i></div>
+        <div class="rfr-seg rfr-seg-3">
+          <button type="button" class="rfr-key" data-rule="late" data-v="0" aria-pressed="false" onclick="dhqSet('late','0')"><b>일반</b><span>4인 우선</span></button>
+          <button type="button" class="rfr-key" data-rule="late" data-v="20" aria-pressed="true" onclick="dhqSet('late','20')"><b>20%</b><span>지각 여유 · 기본</span></button>
+          <button type="button" class="rfr-key" data-rule="late" data-v="30" aria-pressed="false" onclick="dhqSet('late','30')"><b>30%</b><span>여유 넉넉히</span></button>
+        </div>
+      </div>
       <button type="button" class="rfr-tg" id="rfrTgNewbie" aria-pressed="true" onclick="dhqSet('newbie')">
         <b class="ico">🌱</b>
         <span class="tx"><b>신입 회원 흩기</b><i id="rfrNewbieSub">신입을 각 조에 한 명씩 · 선배와 섞기</i></span>
@@ -11100,6 +11181,15 @@ body.pg-cert-on .ai-fab { display: none; }
           <button type="button" data-v="same" onclick="dhqSet('couple','same')">같은 조</button>
         </div>
       </div>
+      <div class="dhq-rule dhq-rule-late">
+        <span class="dhq-rule-lbl">🪑 지각 배려</span>
+        <div class="dhq-seg" id="dhqLateSeg">
+          <button type="button" data-v="0" onclick="dhqSet('late','0')">일반</button>
+          <button type="button" data-v="20" onclick="dhqSet('late','20')">3인조 20%</button>
+          <button type="button" data-v="30" onclick="dhqSet('late','30')">30%</button>
+        </div>
+        <span class="dhq-late-hint" id="dhqLateHint">총 조의 약 20%를 3인조로</span>
+      </div>
       <div class="dhq-toggles">
         <button type="button" class="dhq-tg" id="dhqTgNewbie" onclick="dhqSet('newbie')"><b>&#127793;</b><span>신입 흩기</span></button>
         <button type="button" class="dhq-tg" id="dhqTgPrev" onclick="dhqSet('prev')"><b>&#128257;</b><span>지난 조 피하기</span></button>
@@ -11119,6 +11209,8 @@ body.pg-cert-on .ai-fab { display: none; }
     </div>
 
     <div id="drawBanner"></div>
+    <!-- v2.20 : 🪑 지각 배려 — 빈 3인조와 미배정(뒤 늦게 온) 회원을 한 줄로 모아 탭 한 번에 합류 -->
+    <div id="lateSeatBar" class="late-seat-bar" style="display:none;"></div>
     <div id="viewSwitchBox" class="view-switch" style="display:none;">
       <button class="view-btn active" id="viewBtnTable" onclick="setViewMode('table')">📊 대진표</button>
       <button class="view-btn" id="viewBtnCard" onclick="setViewMode('card')">🗂️ 조별 카드</button>
@@ -13654,6 +13746,7 @@ let state = {
   rosterPresets: [],
   holes: [],
   groupPref: "4",
+  latePct: 20,            /* v2.20 : 🪑 지각 배려 3인조 비율(%) — 0 | 20 | 30, 현장 기본 20 */
   avoidPrev: true,
   avoidCouple: true,
   viewMode: "table",
@@ -13699,6 +13792,8 @@ function loadState() {
       if (!parsed.bgKey) state.bgKey = "course:" + (state.courseIdx || 0);
       if (!state.bgKey) state.bgKey = "course:0";
       if (!state.coupleMode) state.coupleMode = (state.avoidCouple === false) ? "same" : "avoid";
+      if ([0, 20, 30].indexOf(Number(state.latePct)) < 0) state.latePct = 20;
+      state.latePct = Number(state.latePct);
       state.avoidCouple = state.coupleMode !== "same";
       if (!Array.isArray(state.lockedGroups)) state.lockedGroups = [];
       if (typeof state.newbieSpread !== "boolean") state.newbieSpread = true;
@@ -14458,7 +14553,40 @@ function renderHoles() {
   }).join("");
 }
 
-function computeGroupSizes(n, pref) {
+/* v2.20 : 🪑 지각 배려 3인조 — 4a + 3b = N 을 만족하면서 b/(a+b) 가 목표(20·30%)에 가장 가까운 조합.
+   · 1~2인 남는 조는 구조적으로 생기지 않는다(4·3 만 쓰므로).
+   · 4인 기본을 뒤집지 않도록 3인조 비율 상한 = 목표 + 20%p (20% → 40%, 30% → 50%).
+   · 해가 없는 인원(24·28명 등)은 null → 기존 방식(4인 우선)으로 안전하게 돌아간다. */
+function computeLatePlan(n, pct) {
+  if (!pct || n < 6) return null;
+  const target = pct / 100;
+  const cap = target + 0.20 + 1e-9;
+  const gMin = Math.ceil((n + 1) / 4);   /* b >= 1 → 3인조가 최소 한 조 */
+  const gMax = Math.floor(n / 3);        /* a >= 0 */
+  let best = null;
+  for (let G = gMin; G <= gMax; G++) {
+    const b = 4 * G - n, a = n - 3 * G;
+    if (a < 0 || b < 1) continue;
+    const ratio = b / G;
+    if (ratio > cap) continue;
+    const d = Math.abs(ratio - target);
+    if (!best || d < best.d - 1e-9 || (Math.abs(d - best.d) <= 1e-9 && b < best.b)) {
+      best = { a, b, G, ratio, d };
+    }
+  }
+  return best;
+}
+
+function computeGroupSizes(n, pref, latePct) {
+  if (latePct && pref !== "3") {
+    const plan = computeLatePlan(n, latePct);
+    if (plan) {
+      const arr = [];
+      for (let i = 0; i < plan.a; i++) arr.push(4);
+      for (let j = 0; j < plan.b; j++) arr.push(3);
+      return arr;
+    }
+  }
   if (n <= 4) return [n];
   if (n === 5) return [3, 2];
   if (pref === "4") {
@@ -14477,6 +14605,26 @@ function computeGroupSizes(n, pref) {
 }
 
 function pairKey(a, b) { return a < b ? `${a}|${b}` : `${b}|${a}`; }
+
+/* v2.20 : 🪑 지각 배려 — 지금 인원·규칙으로 3인조가 몇 조 나오는지 한 번에 보는 값 */
+function latePlanInfo() {
+  const n = (state.members || []).filter(m => m.active).length;
+  const pref = state.groupPref || "4";
+  const pct = pref === "3" ? 0 : (Number(state.latePct) || 0);
+  const sizes = computeGroupSizes(n, pref, pct);
+  const b = sizes.filter(s => s === 3).length;
+  const a = sizes.filter(s => s === 4).length;
+  const plan = (pct && n) ? computeLatePlan(n, pct) : null;
+  return { n, pref, pct, sizes, g: sizes.length, a, b, plan: plan, applied: !!plan };
+}
+function lateHintText() {
+  const o = latePlanInfo();
+  if (o.pref === "3") return "3명씩 — 3인조가 기본";
+  if (!o.pct) return "4인 우선 · 남는 인원만 3명";
+  if (!(state.members || []).some(m => m.active)) return "참석자를 먼저 켜 주세요";
+  if (!o.applied) return o.n + "명 — 3인조 조합 없음 · 4인조로";
+  return "총 " + o.g + "조 중 " + o.b + "조 3인조 · 여유 " + o.b + "석";
+}
 
 function buildPrevPairSet() {
   const set = new Set();
@@ -14895,9 +15043,18 @@ function runDraw() {
     coupleGroups.forEach(g => groups.push(g));
   }
   // v1.53 : 계획한 조 수만큼 빈 조를 먼저 만들어 두고, 신입을 각 조에 한 명씩 흩어 놓는다
-  const planSizes = computeGroupSizes(activeNames.length, state.groupPref || "4");
+  // v2.20 : 🪑 지각 배려 — 계획한 조마다 정원(4 또는 3)을 그대로 지킨다(3인조 조는 3에서 멈춘다)
+  const latePct = state.groupPref === "3" ? 0 : (Number(state.latePct) || 0);
+  const planSizes = computeGroupSizes(activeNames.length, state.groupPref || "4", latePct);
   const plannedG = Math.max(groups.length, planSizes.length);
   while (groups.length < plannedG) groups.push([]);
+  /* 이미 사람이 들어 있는 조(수동·부부)는 4까지, 빈 조는 계획한 정원(4 또는 3) 그대로 */
+  const caps = [];
+  for (let i = 0; i < groups.length; i++) {
+    const planned = planSizes[i] || 4;
+    caps.push(groups[i].length > 0 ? Math.max(4, groups[i].length) : planned);
+  }
+  const capOf = i => (caps[i] > 0 ? caps[i] : 4);
 
   // 🌱 신입 먼저 — 신입이 가장 적은 조로 한 명씩
   const soloNewbies = [];
@@ -14908,7 +15065,7 @@ function runDraw() {
   soloNewbies.forEach(name => {
     let target = -1, minNb = 99, minLen = 99;
     groups.forEach((g, i) => {
-      if (g.length >= 4) return;
+      if (g.length >= capOf(i)) return;
       // v1.54 : 부부로 묶인 신입이 이미 있는 조에는 다른 (비부부) 신입을 넣지 않는다
       if (groupHoldsNewbieCouple(g, nbSetEarly, coupleSetEarly)) return;
       const nb = g.filter(isNewbieName).length;
@@ -14916,8 +15073,8 @@ function runDraw() {
     });
     if (target === -1) {
       let fallback = -1;
-      groups.forEach((g, i) => { if (g.length < 4 && (fallback === -1 || g.length < groups[fallback].length)) fallback = i; });
-      if (fallback === -1) groups.push([name]);
+      groups.forEach((g, i) => { if (g.length < capOf(i) && (fallback === -1 || g.length < groups[fallback].length)) fallback = i; });
+      if (fallback === -1) { groups.push([name]); caps.push(4); }
       else groups[fallback].push(name);
     } else groups[target].push(name);
   });
@@ -14925,9 +15082,9 @@ function runDraw() {
   soloSeniors.forEach(name => {
     let target = -1;
     groups.forEach((g, i) => {
-      if (g.length < 4 && (target === -1 || g.length < groups[target].length)) target = i;
+      if (g.length < capOf(i) && (target === -1 || g.length < groups[target].length)) target = i;
     });
-    if (target === -1) groups.push([name]);
+    if (target === -1) { groups.push([name]); caps.push(4); }
     else groups[target].push(name);
   });
   // 아무도 배치되지 않은 빈 조는 정리
@@ -15081,10 +15238,14 @@ function runDraw() {
   hideQuickBar();
   saveState();
   renderDraw();
-  if (state.coupleMode === "same") showToast("💑 부부 같은 조(포섬 연습) 모드로 조편성 완료!");
-  else if (lockedUnits.length) showToast(`조편성 완료! 수동 조 ${lockedUnits.length}개를 먼저 배치했습니다.`);
-  else if (state.newbieSpread && activeNames.filter(isNewbieName).length > 0) showToast(`🌱 신입 ${activeNames.filter(isNewbieName).length}명을 각 조에 나눠 조편성 완료!`);
-  else showToast("조편성이 완료되었습니다!");
+  /* v2.20 : 🪑 지각 배려 — 3인조 조 수와 여유석을 함께 알린다 */
+  const threeCnt = combined.filter(g => g.members.length === 3).length;
+  const lateTail = threeCnt ? ` · 🪑 3인조 ${threeCnt}조(여유 ${threeCnt}석)` : "";
+  const lateMiss = latePct && !threeCnt ? " 이 인원에서는 3인조 조합이 없어 4인조로만 편성했습니다." : "";
+  if (state.coupleMode === "same") showToast("💑 부부 같은 조(포섬 연습) 모드로 조편성 완료!" + lateTail + lateMiss);
+  else if (lockedUnits.length) showToast(`조편성 완료! 수동 조 ${lockedUnits.length}개를 먼저 배치했습니다.` + lateTail + lateMiss);
+  else if (state.newbieSpread && activeNames.filter(isNewbieName).length > 0) showToast(`🌱 신입 ${activeNames.filter(isNewbieName).length}명을 각 조에 나눠 조편성 완료!` + lateTail + lateMiss);
+  else showToast("조편성이 완료되었습니다!" + lateTail + lateMiss);
 }
 
 
@@ -15186,6 +15347,79 @@ function setViewMode(mode) {
 /* (v1.20) 배경·사진 업로드 함수는 파일 끝 v1.20 블록에 있습니다. */
 
 
+/* ================= v2.20 : 🪑 지각 배려 — 여유석과 지각 회원 한 탭 합류 ================= */
+function lateModeOn() {
+  return state.groupPref !== "3" && (Number(state.latePct) || 0) > 0;
+}
+function lateSeatIdx() {
+  const groups = (state.currentDraw && state.currentDraw.groups) || [];
+  const out = [];
+  groups.forEach((g, i) => { if (g.members.length === 3) out.push(i); });
+  return out;
+}
+function lateUnassigned() {
+  const groups = (state.currentDraw && state.currentDraw.groups) || [];
+  const inDraw = new Set();
+  groups.forEach(g => g.members.forEach(n => inDraw.add(n)));
+  return (state.members || []).filter(m => m.active && !inDraw.has(m.name)).map(m => m.name);
+}
+function renderLateSeatBar() {
+  const bar = document.getElementById("lateSeatBar");
+  if (!bar) return;
+  const groups = (state.currentDraw && state.currentDraw.groups) || [];
+  if (!groups.length || state.drawMode === "memo") { bar.style.display = "none"; bar.innerHTML = ""; return; }
+  const seats = lateSeatIdx();
+  const late = lateUnassigned();
+  if (!seats.length && !late.length) { bar.style.display = "none"; bar.innerHTML = ""; return; }
+  let html = '<div class="late-seat-hd">🪑 <b>지각 여유 ' + seats.length + "석</b>"
+    + (seats.length ? '<em>빈자리 ' + seats.map(i => (i + 1) + "조").join(" · ") + "</em>" : "")
+    + "</div>";
+  if (late.length) {
+    html += '<div class="late-seat-list">' + late.map((n, k) => {
+      const seat = seats.length ? seats[Math.min(k, seats.length - 1)] : -1;
+      return '<button type="button" class="late-seat-chip" data-name="' + escapeHtml(n) + '" onclick="lateJoinMember(this.dataset.name)">'
+        + "🪑 " + escapeHtml(n) + ' <span class="tgt">'
+        + (seat >= 0 ? (seat + 1) + "조로 합류" : "빈자리로") + "</span></button>";
+    }).join("") + "</div>";
+    html += '<div class="late-seat-note">뒤늦게 오신 회원입니다. 이름을 누르면 빈 3인조에 바로 들어갑니다.</div>';
+  } else {
+    html += '<div class="late-seat-note">지각 회원이 오면 <b>1 명단</b>에서 참석을 켜는 순간 이 줄에 나타납니다. 조 카드의 4번 자리를 눌러도 바로 넣을 수 있습니다.</div>';
+  }
+  bar.innerHTML = html;
+  bar.style.display = "";
+}
+function lateJoinMember(name) {
+  const nm = String(name || "").trim();
+  const groups = (state.currentDraw && state.currentDraw.groups) || [];
+  if (!nm || !groups.length) return;
+  let gIdx = -1;
+  for (let i = 0; i < groups.length; i++) {
+    if (groups[i].members.length === 3 && groups[i].members.indexOf(nm) < 0) { gIdx = i; break; }
+  }
+  if (gIdx < 0) {
+    for (let i = 0; i < groups.length; i++) {
+      if (groups[i].members.length < 4 && groups[i].members.indexOf(nm) < 0) { gIdx = i; break; }
+    }
+  }
+  if (gIdx < 0) { showToast("🪑 여유석이 없습니다. [🎲 조 편성하기]로 다시 뽑거나 조 카드에서 자리를 바꿔 주세요."); return; }
+  const g = groups[gIdx];
+  groups.forEach((gg, i) => { if (i !== gIdx) { const at = gg.members.indexOf(nm); if (at >= 0) gg.members.splice(at, 1); } });
+  /* v1.60 규칙 유지 — 선배 먼저, 신입 뒤 */
+  if (isNewbieName(nm)) g.members.push(nm);
+  else {
+    let at = g.members.findIndex(n => isNewbieName(n));
+    if (at < 0) g.members.push(nm); else g.members.splice(at, 0, nm);
+  }
+  const roster = state.members.find(m => m.name === nm);
+  if (roster) roster.active = true;
+  saveState();
+  renderDraw();
+  try { renderMembers(); } catch (e) {}
+  try { if (navigator.vibrate) navigator.vibrate(9); } catch (e) {}
+  const left = 4 - g.members.length;
+  showToast("🪑 " + nm + "님을 " + (gIdx + 1) + "조에 넣었습니다." + (left > 0 ? " 여유석 " + left + "석 남았습니다." : " 이 조는 4명이 되었습니다."));
+}
+
 function renderDraw() {
   try { renderDrawChips(); } catch (e) {}
   const banner = document.getElementById("drawBanner");
@@ -15209,6 +15443,7 @@ function renderDraw() {
     if (banner) banner.innerHTML = "";
     if (switchBox) switchBox.style.display = "none";
     if (guide) guide.style.display = "none";
+    try { const lb = document.getElementById("lateSeatBar"); if (lb) { lb.style.display = "none"; lb.innerHTML = ""; } } catch (e) {}
     renderMemoBoard();
     return;
   }
@@ -15217,6 +15452,7 @@ function renderDraw() {
     if (banner) banner.innerHTML = "";
     if (switchBox) switchBox.style.display = "none";
     if (guide) guide.style.display = "none";
+    try { const lb = document.getElementById("lateSeatBar"); if (lb) { lb.style.display = "none"; lb.innerHTML = ""; } } catch (e) {}
     /* v2.04 : 대진이 없을 때도 본부 보드처럼 — 다음에 무엇을 채워야 하는지 한눈에 */
     if (box) box.innerHTML = '<div class="dhq-wait"><div class="dhq-wait-ico">🎲</div><b>아직 대진이 없습니다</b>'
       + '<span>위의 <b>[🎲 조 편성하기]</b>를 누르면 규칙대로 조를 나눠 드립니다.</span>'
@@ -15233,6 +15469,8 @@ function renderDraw() {
 
   /* v2.04 : 요약 배너는 '드래프트 티켓' — 조별 팀 컬러 점·충돌 배지·READY 스탬프 */
   if (banner) banner.innerHTML = dhqBannerHtml(totalPlayers, groups);
+  /* v2.20 : 🪑 지각 여유석·뒤는 늦게 온 회원을 결과 바로 위에 */
+  try { renderLateSeatBar(); } catch (e) {}
 
   if (switchBox) switchBox.style.display = "flex";
   const vbT = document.getElementById("viewBtnTable");
@@ -15256,7 +15494,13 @@ function renderDraw() {
       const holeColor = getHoleColor(g.hole);
       const cells = [0, 1, 2, 3].map(mIdx => {
         const name = g.members[mIdx] || "";
-        if (!name) return `<td style="color:#94a3b8;" onclick="openGroupEditor(${gIdx})">＋</td>`;
+        if (!name) {
+          /* v2.20 : 🪑 3인조의 4번 칸 = 지각 여유석 */
+          const seat = g.members.length === 3 && lateModeOn();
+          return seat
+            ? `<td onclick="openGroupEditor(${gIdx})"><span class="seat-pill">🪑 여유</span></td>`
+            : `<td style="color:#94a3b8;" onclick="openGroupEditor(${gIdx})">＋</td>`;
+        }
         const isSel = (swapSelected && swapSelected.gIdx === gIdx && swapSelected.mIdx === mIdx) ||
                       (quickTarget && quickTarget.gIdx === gIdx && quickTarget.mIdx === mIdx);
         const flags = memberFlags[`${gIdx}-${mIdx}`];
@@ -49251,6 +49495,15 @@ function dhqPaint() {
         b.classList.toggle("on", b.getAttribute("data-v") === cm);
       });
     }
+    var lSeg = document.getElementById("dhqLateSeg");
+    if (lSeg) {
+      var lp = (state.groupPref === "3") ? 0 : (Number(state.latePct) || 0);
+      [].forEach.call(lSeg.querySelectorAll("button"), function (b) {
+        b.classList.toggle("on", Number(b.getAttribute("data-v")) === lp);
+      });
+    }
+    var lHint = document.getElementById("dhqLateHint");
+    if (lHint) lHint.textContent = lateHintText();
     var tgN = document.getElementById("dhqTgNewbie");
     if (tgN) tgN.classList.toggle("on", state.newbieSpread !== false);
     var tgP = document.getElementById("dhqTgPrev");
@@ -49294,6 +49547,18 @@ function dhqSet(kind, val) {
     if (cm) cm.value = (val === "same") ? "same" : "avoid";
     syncCoupleModeFromQuick(val === "same" ? "same" : "avoid");
     renderDraw();
+    return;
+  }
+  if (kind === "late") {
+    var pv = Number(val);
+    state.latePct = [0, 20, 30].indexOf(pv) >= 0 ? pv : 20;
+    saveState();
+    renderDraw();
+    var lo = latePlanInfo();
+    if (!state.latePct) showToast("🪑 지각 배려를 껐습니다 — 4인 우선(남는 인원만 3명)으로 편성합니다.");
+    else if (lo.pref === "3") showToast("3명씩 규칙에서는 3인조가 기본입니다.");
+    else if (!lo.applied) showToast("🪑 " + lo.n + "명 — 3인조 조합이 없어 4인조로만 편성합니다.");
+    else showToast("🪑 지각 배려 " + state.latePct + "% — 총 " + lo.g + "조 중 " + lo.b + "조를 3인조로(여유 " + lo.b + "석). [🎲 조 편성하기]를 누르면 반영됩니다.");
     return;
   }
   if (kind === "newbie") {
@@ -49390,6 +49655,16 @@ function dhqBannerHtml(totalPlayers, groups) {
   if (state.coupleMode === "same" && c.coupleNewbieGroups) {
     bit("💑 신입 부부 " + c.coupleNewbieGroups + "조 함께", "");
   }
+  /* v2.20 : 🪑 지각 배려 — 4인조·3인조 수와 빈 여유석을 한 줄로 */
+  var threeCnt = 0, fourCnt = 0;
+  (groups || []).forEach(function (g) {
+    var len = (g && g.members) ? g.members.length : 0;
+    if (len === 3) threeCnt++;
+    else if (len === 4) fourCnt++;
+  });
+  if (threeCnt) {
+    bit("🪑 4인조 " + fourCnt + " · 3인조 " + threeCnt + " · 여유 " + threeCnt + "석", "ok");
+  }
   var clean = !(c.coupleHits || c.prevHits || c.forbidHits || c.nbExcess);
   var dots = groups.map(function (g, i) {
     var t = dhqTeam(i);
@@ -49426,8 +49701,11 @@ function dhqTeamCardsHtml(groups, memberFlags) {
     var chips = [0, 1, 2, 3].map(function (mIdx) {
       var name = g.members[mIdx];
       if (!name) {
-        return '<button type="button" class="dhq-p dhq-p-empty" onclick="openGroupEditor(' + gIdx + ')">' +
-          '<span class="dhq-p-no">＋</span><span>빈자리 · 눌러서 채우기</span></button>';
+        /* v2.20 : 🪑 3인조의 4번 자리는 '지각 여유석' — 탭하면 미배정/불참 회원을 바로 넣는다 */
+        var isSeat = g.members.length === 3;
+        return '<button type="button" class="dhq-p ' + (isSeat ? "dhq-p-seat" : "dhq-p-empty") + '" onclick="openGroupEditor(' + gIdx + ')">' +
+          '<span class="dhq-p-no">＋</span><span>' + (isSeat ? "여유 1석 · 지각 회원 넣기" : "빈자리 · 눌러서 채우기") + "</span>" +
+          (isSeat ? "<em>뒤늦게 온 회원 자리</em>" : "") + "</button>";
       }
       var isSel = (typeof swapSelected !== "undefined" && swapSelected && swapSelected.gIdx === gIdx && swapSelected.mIdx === mIdx) ||
                   (typeof quickTarget !== "undefined" && quickTarget && quickTarget.gIdx === gIdx && quickTarget.mIdx === mIdx);
@@ -49463,6 +49741,7 @@ function dhqTeamCardsHtml(groups, memberFlags) {
         '<span class="dhq-medal">' + (gIdx + 1) + "</span>" +
         '<span class="dhq-team-nm">' + (gIdx + 1) + "조</span>" +
         '<span class="dhq-team-hole">⛳ ' + escapeHtml(holeText) + " 출발</span>" +
+        (g.members.length === 3 ? '<span class="dhq-team-seat">🪑 여유 1석</span>' : "") +
         '<span class="dhq-team-cnt">' + g.members.length + "명</span>" +
       "</div>" +
       '<div class="dhq-pgrid">' + chips + "</div>" +
@@ -59509,7 +59788,11 @@ function rfrNewbies() {
 }
 function rfrSizes(n) {
   if (!n) return [];
-  try { return computeGroupSizes(n, state.groupPref || "4"); } catch (e) { return []; }
+  try { return computeGroupSizes(n, state.groupPref || "4", rfrLatePct()); } catch (e) { return []; }
+}
+/* v2.20 : 🪑 지각 배려 — 3명 우선 규칙에서는 3인조가 기본이므로 0 */
+function rfrLatePct() {
+  return (state.groupPref === "3") ? 0 : (Number(state.latePct) || 0);
 }
 function rfrHoleSetOf(mode) {
   var all = initDefaultHoles();
@@ -59543,6 +59826,8 @@ function rfrPaint() {
   var nbSpread = state.newbieSpread !== false;
   var sameCouple = state.coupleMode === "same";
   var hist = (state.history || []).length;
+  var latePct = rfrLatePct();
+  var late3 = sizes.filter(function (s) { return s === 3; }).length;
 
   rfrSyncControls();
 
@@ -59570,7 +59855,8 @@ function rfrPaint() {
       today.innerHTML = '아직 명단이 비어 있습니다 — <b>1 명단</b>에서 오늘 참석자를 먼저 켜 주세요.';
     } else {
       today.innerHTML = "<span>" + (d || "오늘") + "</span> · 참석 <b>" + n + "</b>/" + total + "명 · <b>"
-        + holes + "</b>홀 · 예상 <b>" + g + "</b>조";
+        + holes + "</b>홀 · 예상 <b>" + g + "</b>조"
+        + (late3 ? " · 🪑 3인조 <b>" + late3 + "</b>조(여유 " + late3 + "석)" : "");
     }
   }
 
@@ -59589,9 +59875,9 @@ function rfrPaint() {
       html += sizes.map(function (sz, i) {
         var dots = "";
         for (var k = 0; k < sz; k++) dots += "<i></i>";
-        return '<div class="rfr-gchip"><b>' + (i + 1) + '조</b><span class="dots">' + dots + "</span><em>" + sz + "</em></div>";
+        return '<div class="rfr-gchip' + (sz === 3 && latePct ? " seat" : "") + '"><b>' + (i + 1) + '조</b><span class="dots">' + dots + "</span><em>" + sz + "</em></div>";
       }).join("");
-      html += '<div class="rfr-gsum">' + g + "조 · " + n + "명</div>";
+      html += '<div class="rfr-gsum">' + g + "조 · " + n + "명" + (late3 ? " · 3인조 " + late3 : "") + "</div>";
       pv.innerHTML = html;
     }
   }
@@ -59625,13 +59911,18 @@ function rfrPaint() {
     ps.push('<span class="rfr-pill ' + (sameCouple ? "same" : "on") + '">💑 부부 '
       + (sameCouple ? "동반" : "분리") + (cpl ? " " + cpl + "쌍" : "") + "</span>");
     if (locks) ps.push('<span class="rfr-pill lock">📌 수동 조 ' + locks + "</span>");
+    ps.push('<span class="rfr-pill ' + (latePct ? "on" : "off") + '">🪑 지각 '
+      + (pref === "3" ? "3인조 기본" : (latePct ? latePct + "%" : "OFF"))
+      + (late3 ? " 여유 " + late3 + "석" : "") + "</span>");
     pills.innerHTML = ps.join("");
   }
 
   /* ④ 컨트롤 데크 키캡 상태 */
   [].forEach.call(document.querySelectorAll("#rfrDeck [data-rule]"), function (b) {
     var r = b.getAttribute("data-rule"), v = b.getAttribute("data-v");
-    var on = (r === "size" && v === pref) || (r === "couple" && v === (sameCouple ? "same" : "avoid"));
+    var on = (r === "size" && v === pref)
+      || (r === "couple" && v === (sameCouple ? "same" : "avoid"))
+      || (r === "late" && Number(v) === latePct);
     b.classList.toggle("on", on);
     b.setAttribute("aria-pressed", on ? "true" : "false");
   });
@@ -59639,6 +59930,14 @@ function rfrPaint() {
   if (sh) sh.textContent = pref === "3" ? "3명 우선 · 남으면 4명" : "4명 우선 · 남으면 3명";
   var ch = rfrEl("rfrCoupleHint");
   if (ch) ch.textContent = sameCouple ? "부부를 한 조에 함께 (포섬)" : "부부는 서로 다른 조";
+  var lh = rfrEl("rfrLateHint");
+  if (lh) {
+    if (pref === "3") lh.textContent = "3명씩 — 3인조가 기본";
+    else if (!latePct) lh.textContent = "4인 우선 · 남는 인원만 3명";
+    else if (!n) lh.textContent = "참석자를 먼저 켜 주세요";
+    else if (!late3) lh.textContent = n + "명 — 3인조 조합 없음 · 4인조로";
+    else lh.textContent = "총 " + g + "조 중 " + late3 + "조 3인조 · 여유 " + late3 + "석";
+  }
 
   var tgN = rfrEl("rfrTgNewbie");
   if (tgN) {
