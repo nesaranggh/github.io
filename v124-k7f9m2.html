@@ -8678,7 +8678,7 @@ body.pg-members-on .ai-fab {
 .mbr-deckhint b { color: #7a3a20; }
 
 /* ---------- ④ 로스터 데크 ---------- */
-.mbr-deck { display: flex; flex-direction: column; gap: 7px; }
+.mbr-deck { display: flex; flex-direction: column; gap: 6px; }
 .mbr-row {
   position: relative; display: flex; align-items: stretch; gap: 9px;
   min-height: 62px; padding: 7px 9px 7px 7px; border-radius: 14px;
@@ -11552,7 +11552,7 @@ body.pg-cert-on .ai-fab { display: none; }
   <div class="header-top">
     <img class="brand-logo" src="icons/icon-pro-header.png?v=182" alt="파크골프 AI 프로 — 골드 월계관 마스터스 메달리언" width="40" height="40" decoding="async">
     <div class="title" id="headerTitle">파크골프 경기위원장 조편성</div>
-    <span class="badge-ver">v2.36</span>
+    <span class="badge-ver">v2.37</span>
   </div>
   <div class="sub-status" id="headerStatus">참석 0명 · 선택 홀 0개 · 직전 이력 없음</div>
 </div>
@@ -11607,7 +11607,7 @@ body.pg-cert-on .ai-fab { display: none; }
         </div>
         <div class="mbr-board-hd">
           <span class="mbr-kick">Autumn Sports Day · Blue vs White</span>
-          <span class="mbr-vol" id="mbrVol">v2.36</span>
+          <span class="mbr-vol" id="mbrVol">v2.37</span>
         </div>
         <!-- v1.52b : 🎒 초등학교 가을 운동회 간판 — 만국기 줄 · 청팀/백팀 간판 글씨 · 석회 트랙선 · 단풍잎·호루라기 (전부 인라인 SVG) -->
         <h2 class="mbr-sign" aria-label="클럽하우스 출석·출전 명단">
@@ -11707,7 +11707,7 @@ body.pg-cert-on .ai-fab { display: none; }
 
     <!-- v2.22 : ✨ 로스터 퓨전 — 5 허브 타일(2×2+1). 고른 타일 하나만 그 자리에서 펼쳐진다(스크롤 제로) -->
     <nav class="mbr-hub" id="mbrHub" aria-label="회원 명단 빠른 작업 타일">
-      <button type="button" class="mbr-tile" data-sec="attend" onclick="rfTile('attend')" aria-expanded="true" aria-controls="rfSecAttend">
+      <button type="button" class="mbr-tile" data-sec="attend" onclick="rfTile('attend')" aria-expanded="false" aria-controls="rfSecAttend">
         <b>📋</b><span class="t">출석·추가</span><em id="rfTileAttend">0 / 0명</em>
       </button>
       <button type="button" class="mbr-tile" data-sec="newbie" onclick="rfTile('newbie')" aria-expanded="false" aria-controls="rfSecNewbie">
@@ -11724,8 +11724,8 @@ body.pg-cert-on .ai-fab { display: none; }
       </button>
     </nav>
 
-    <div class="rf-sec open" id="rfSecAttend" data-rf-sec="attend">
-    <p class="rf-lead">타일을 누르면 <b>그 자리만</b> 펼쳐집니다 — 신입·부부·분리·저장을 찾아 위아래로 길게 내려갈 필요 없이 한 화면에서 끝내세요.</p>
+    <div class="rf-sec" id="rfSecAttend" data-rf-sec="attend" hidden>
+    <p class="rf-lead">타일을 누르면 <b>그 자리만</b> 펼쳐지고, 다른 타일은 스르륵 접힙니다 — 한 번 더 누르면 다시 접혀 명단이 한눈에 보입니다.</p>
     <div class="rf-addrow">
       <input type="text" id="rfAddName" maxlength="10" placeholder="회원 이름 한 명 바로 추가" enterkeyhint="done" aria-label="회원 이름 한 명 바로 추가">
       <button type="button" onclick="rfQuickAdd()">➕ 추가</button>
@@ -45522,9 +45522,12 @@ function pgLayerBackOne() {
     if (lb) lb.textContent = "목록";
     return true;
   }
-  /* ④ 1 명단 — 펼친 타일 서랍을 접어 5타일 한눈 보기로 */
+  /* ④ 1 명단 — 펼친 타일 서랍을 접어 5타일 한눈 보기로 (v2.37 : 다섯 타일 + ⚡ 오늘 출석 칸 모두) */
   try {
-    if (typeof RF !== "undefined" && RF && RF.sec && RF.sec !== "attend") {
+    if (typeof window.attQuickBodyOpen === "function" && window.attQuickBodyOpen()) {
+      if (typeof window.attQuickCollapse === "function") { window.attQuickCollapse(); return true; }
+    }
+    if (typeof RF !== "undefined" && RF && RF.sec) {
       var box = document.getElementById("rfSec" + RF.sec.charAt(0).toUpperCase() + RF.sec.slice(1));
       if (box && !box.hidden && typeof rfCloseSec === "function") { rfCloseSec(); return true; }
     }
@@ -63393,7 +63396,7 @@ try { hstRender(); } catch (e) {}
    · 기존 명단 입력칸·저장·부부·분리·조편성·공지·성적 기능은 그대로 둔다(퓨전).
    ===================================================================== */
 var RF = {
-  sec: "attend",
+  sec: "",
   sheet: "",
   prev: [],
   prevCouples: [],
@@ -63467,15 +63470,42 @@ function rfScrollTo(el) {
 function rfOpenSec(sec, scroll) {
   if (RF_SECS.indexOf(sec) < 0) sec = "attend";
   RF.sec = sec;
+  /* v1.55b : 한 번에 하나만 — ⚡ 오늘 출석 칸이 열려 있으면 같이 접는다 */
+  try { if (typeof window.attQuickCollapse === "function") window.attQuickCollapse(); } catch (e) {}
   RF_SECS.forEach(function (k) {
     var box = rfSecBox(k);
     if (!box) return;
     var on = k === sec;
-    if (on) box.classList.add("open"); else box.classList.remove("open");
-    box.hidden = !on;
+    if (on) {
+      box.hidden = false;
+      void box.offsetWidth;
+      box.classList.add("open");
+    } else if (!box.hidden) {
+      rfFoldSec(box);
+    } else {
+      box.classList.remove("open");
+    }
   });
   rfPaintHub();
   if (scroll) rfScrollTo(rfEl("mbrHub"));
+}
+/* v1.55b : 접히는 서랍은 살짝 미끄러지듯 접는다(끝나면 인라인 스타일을 지워 원래대로) */
+function rfFoldSec(box) {
+  if (!box) return;
+  try {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      box.classList.remove("open"); box.hidden = true; box.style.cssText = ""; return;
+    }
+  } catch (e) {}
+  box.style.overflow = "hidden";
+  box.style.transition = "opacity .14s ease, transform .14s ease";
+  box.style.opacity = "0";
+  box.style.transform = "translateY(-6px)";
+  setTimeout(function () {
+    box.classList.remove("open");
+    box.hidden = true;
+    box.style.cssText = "";
+  }, 140);
 }
 /* v1.46b : 뒤로가기 — 펼친 타일 서랍을 접어 5타일 한눈 보기로 돌아간다 */
 function rfCloseSec() {
@@ -63487,10 +63517,13 @@ function rfCloseSec() {
     box.hidden = true;
   });
   rfPaintHub();
-  try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (e) {}
+  /* v1.55b : 맨 위가 아니라 5타일 한눈 보기(허브)로 돌아온다 */
+  try { rfScrollTo(rfEl("mbrHub")); } catch (e) {}
 }
 function rfTile(sec) {
   rfVibe();
+  /* v1.55b : 열려 있는 타일을 한 번 더 누르면 접힌다(정돈 아코디언) */
+  if (RF.sec === sec) { rfCloseSec(); return; }
   rfOpenSec(sec, true);
   try { rf8RefreshAll(); } catch (e) {}
   if (sec === "newbie") { try { renderNewbiePicker(); } catch (e) {} }
@@ -64272,7 +64305,7 @@ function rfHookRender() {
 }
 function rfInit() {
   try {
-    if (rfEl("mbrHub")) rfOpenSec(RF.sec || "attend", false);
+    if (rfEl("mbrHub")) { if (RF.sec) rfOpenSec(RF.sec, false); else rfPaintHub(); }
     var add = rfEl("rfAddName");
     if (add) add.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); rfQuickAdd(); } });
     var ta = rfEl("rfKakaoText");
@@ -68459,7 +68492,7 @@ html[data-pg-theme="h9"] .pgt-prev{ border-width:2px; }
       </section>
     </div>
     <div class="pgt-sheet-ft">
-      <span class="ver">© 2026 파크골프슈퍼마니아 · v2.36</span>
+      <span class="ver">© 2026 파크골프슈퍼마니아 · v2.37</span>
       <button type="button" class="pgt-ok" onclick="pgThemeInfoClose()">확인했습니다</button>
     </div>
   </div>
@@ -70333,11 +70366,12 @@ html[data-pg-theme="h9"] .pgt-prev{ border-width:2px; }
   function norm(n) { return String(n == null ? "" : n).replace(/[\s.·_\-]/g, ""); }
 
   var PANEL =
-    '<div class="att-q-hd"><span class="att-q-ic">⚡</span>' +
+    '<button type="button" class="att-q-hd" id="attQuickHd" onclick="attQuickToggle()" aria-expanded="false" aria-controls="attQuickBody"><span class="att-q-ic">⚡</span>' +
       '<span class="att-q-tx"><b>오늘 출석 한 번에 등록</b>' +
-        '<em>카톡 투표·출석 명단 글을 붙여넣거나 캡처 사진을 올리면 — 오늘 온 사람만 한 번에 켭니다</em></span>' +
-      '<span class="att-q-cnt" id="attQuickCnt">0 / 0명</span></div>' +
-    '<div class="att-q-body">' +
+        '<em>카톡 투표·명단 글·캡처 사진 → 오늘 온 사람만 한 번에</em></span>' +
+      '<span class="att-q-cnt" id="attQuickCnt">0 / 0명</span>' +
+      '<span class="att-q-caret" aria-hidden="true">▾</span></button>' +
+    '<div class="att-q-body" id="attQuickBody" hidden>' +
       '<textarea id="attBulkText" rows="4" enterkeyhint="done" placeholder="카톡 투표 결과·출석 명단을 그대로 붙여넣으세요.\n예) 1. 홍길동  2. 김철수  3. 이영희\n박민수 불참"></textarea>' +
       '<div class="att-q-row">' +
         '<button type="button" class="att-q-b main" onclick="attBulkRead()">🔎 이름 읽기</button>' +
@@ -70383,9 +70417,14 @@ html[data-pg-theme="h9"] .pgt-prev{ border-width:2px; }
       box.className = "att-quick";
       box.id = "attQuick";
       box.innerHTML = PANEL;
-      var lead = sec.querySelector(".rf-lead");
-      if (lead && lead.parentNode === sec) sec.insertBefore(box, lead);
-      else sec.insertBefore(box, sec.firstChild);
+      /* v1.55b : 타일 허브 바로 위 — 서랍이 접혀 있어도 늘 보이는 '오늘의 첫 동작' */
+      var hub = $("mbrHub");
+      if (hub && hub.parentNode) hub.parentNode.insertBefore(box, hub);
+      else {
+        var lead = sec.querySelector(".rf-lead");
+        if (lead && lead.parentNode === sec) sec.insertBefore(box, lead);
+        else sec.insertBefore(box, sec.firstChild);
+      }
     }
     syncCnt();
   }
@@ -70622,6 +70661,7 @@ html[data-pg-theme="h9"] .pgt-prev{ border-width:2px; }
     try { if (typeof window.ezToggle === "function") window.ezToggle(false); } catch (e) {}
     try { switchTab("members"); } catch (e) {}
     try { rfOpenSec("attend", false); } catch (e) {}
+    setTimeout(function () { try { openPanel(true); } catch (e) {} }, 40);
     setTimeout(function () {
       var p = $("attQuick");
       try { if (typeof rfScrollTo === "function" && p) rfScrollTo(p); else if (p) p.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {}
@@ -70630,6 +70670,49 @@ html[data-pg-theme="h9"] .pgt-prev{ border-width:2px; }
       toast("⚡ 오늘 출석 — 카톡 투표·명단을 붙여넣거나 캡처 사진을 올리세요.");
     }, 260);
   }
+
+  /* ---------- v1.55b : 접이식 머리 (한 번에 하나만 펼쳐지는 정돈 아코디언) ---------- */
+  function paintOpen(on) {
+    var body = $("attQuickBody"), hd = $("attQuickHd"), box = $("attQuick");
+    if (body) body.hidden = !on;
+    if (hd) hd.setAttribute("aria-expanded", on ? "true" : "false");
+    if (box) { if (on) box.classList.add("open"); else box.classList.remove("open"); }
+  }
+  function openPanel(quiet) {
+    var hd = $("attQuickHd"), box = $("attQuick");
+    if (!hd) return;
+    /* 다른 타일 서랍은 접고 이 칸만 펼친다 */
+    try {
+      if (typeof RF !== "undefined" && RF && RF.sec) {
+        RF.sec = "";
+        (typeof RF_SECS !== "undefined" ? RF_SECS : []).forEach(function (k) {
+          var b = $("rfSec" + k.charAt(0).toUpperCase() + k.slice(1));
+          if (b) { b.classList.remove("open"); b.hidden = true; b.style.cssText = ""; }
+        });
+        if (typeof rfPaintHub === "function") rfPaintHub();
+      }
+    } catch (e) {}
+    paintOpen(true);
+    vibe(7);
+    setTimeout(function () {
+      try { if (typeof rfScrollTo === "function" && box) rfScrollTo(box); } catch (e) {}
+      if (!quiet) toast("⚡ 오늘 출석 — 카톡 투표·출석 명단을 붙여넣거나 캡처 사진을 올리세요.");
+    }, 80);
+  }
+  window.attQuickTo = function (on) {
+    var body = $("attQuickBody"), hd = $("attQuickHd");
+    if (!hd) return;
+    if (on) openPanel(true);
+    else { paintOpen(false); vibe(6); }
+  };
+  window.attQuickOpen = function () { openPanel(false); };
+  window.attQuickCollapse = function () { paintOpen(false); };
+  window.attQuickBodyOpen = function () { var b = $("attQuickBody"); return !!(b && !b.hidden); };
+  window.attQuickToggle = function () {
+    var b = $("attQuickBody");
+    if (b && !b.hidden) { paintOpen(false); vibe(6); }
+    else openPanel(false);
+  };
 
   /* ---------- 바깥에 내놓기 ---------- */
   window.attBulkRead = function () { read(false); };
@@ -70676,5 +70759,291 @@ function scanPickGallery() {
   inp.click();
 }
 </script>
+<!-- v2.37 : ✨ UI 정돈 · 손가락 동선 패스 ----------------------------------------------
+     ① 1 명단 — ⚡ 오늘 출석 + 다섯 타일이 '한 번에 하나만 펼쳐지는' 정돈 아코디언.
+        기본은 모두 접힘(요약 타일·카운터만) → 하나를 누르면 나머지는 스르륵 접히고 그 칸만 그 자리에서 펼쳐짐.
+        ⚡ 오늘 출석 = 오늘의 빠른 출석(카톡·사진 한 번에) / 출석·추가 = 손으로 한 명씩 · 명단 전체 손보기.
+     ② 엄지 동작 줄 — 1·3·4·5 탭에서 제일 자주 쓰는 단추를 화면 맨 아래(엄지 닿는 곳)에 고정.
+        1 명단 ⚡오늘 출석·📋명단 펼치기·🎲조편성 / 3 조편성 🎲조 편성하기·💬카톡 복사·🎨대진표 이미지·⇄자리 바꾸기
+        4 성적 📷사진 스캔·🖼️이미지·🏆순위 보기 / 5 공지 💬카톡 복사·🖼️이미지 저장·📤공유
+     ③ 4H·5H·6H(밝은 테마) 조편성 본부 — 스탯 상자·구간 단추·토글의 안쪽 면을 또렷하게(흰 면 + 진한 괘선).
+     ④ 펼친 서랍·시트·모달의 여백·글자·단추 높이를 한 리듬으로(360·340px 포함). 기능·저장 키·자료·주소는 그대로. -->
+<style id="pgUiPolishV155Css">
+@media screen {
+/* ══════════════════════════════════════════════════════════════════
+   v1.55b / v2.37 — ✨ UI 정돈 · 손가락 동선 패스
+   ══════════════════════════════════════════════════════════════════ */
+:root{ --ui-gap:10px; --ui-gap-s:7px; --ui-r:13px; }
+
+/* ── ① 펼침은 부드럽게 ─────────────────────────────────────────── */
+.rf-sec.open{ animation:pgRfIn .22s cubic-bezier(.2,.85,.3,1) both; }
+@keyframes pgRfIn{ from{ opacity:0; transform:translateY(-8px); } to{ opacity:1; transform:none; } }
+
+/* ── ② 1 명단 머리 — 한결 조밀하게(스크롤 줄이기) ─────────────── */
+.mbr-board{ padding:11px 13px 10px; }
+.mbr-board-sub{ margin:0 0 7px; font-size:12.5px; line-height:1.45; }
+.mbr-path{ margin-bottom:7px; }
+.mbr-statwrap{ padding:9px 11px 10px; }
+.mbr-statlab{ margin-bottom:6px; }
+.mbr-barwrap{ margin-top:7px; }
+.mbr-keys{ padding:9px; gap:6px; }
+.mbr-key{ min-height:50px; padding:6px 9px 7px; }
+.mbr-key .t{ font-size:14px; }
+.mbr-key .s{ font-size:10px; }
+
+/* ── ③ 허브 타일 — 요약 카드(눌러서 펼치기) ───────────────────── */
+#tab-members .mbr-hub{ gap:6px; margin:0 0 8px; }
+#tab-members .mbr-tile{ min-height:64px; padding:7px 9px 6px; gap:0; border-radius:14px;
+  box-shadow:0 2px 0 #e6d5bd, inset 0 1px 0 #fff; }
+#tab-members .mbr-tile > b{ font-size:17px; }
+#tab-members .mbr-tile .t{ font-size:12.5px; }
+#tab-members .mbr-tile > em{ font-size:10.5px; }
+#tab-members .mbr-tile::after{ right:8px; bottom:6px; font-size:11px; }
+#tab-members .mbr-tile.wide{ min-height:48px; padding:7px 26px 7px 10px; }
+#tab-members .mbr-tile.on{ box-shadow:0 2px 0 #4a1a10, inset 0 1px 0 rgba(255,255,255,.22); }
+
+/* ── ④ ⚡ 오늘 출석 — 접이식 머리 ─────────────────────────────── */
+.att-quick{ margin:0 0 9px; }
+.att-q-hd{ width:100%; box-sizing:border-box; border:0; cursor:pointer; font-family:inherit; text-align:left;
+  min-height:52px; border-radius:14px 14px 0 0; -webkit-tap-highlight-color:transparent; }
+.att-quick:not(.open) .att-q-hd{ border-radius:14px; }
+.att-q-hd:active{ filter:brightness(.95); }
+.att-q-caret{ flex:0 0 auto; font-size:12px; line-height:1; opacity:.85; transition:transform .2s ease; }
+.att-quick.open .att-q-caret{ transform:rotate(180deg); }
+.att-q-body[hidden]{ display:none !important; }
+/* 접혀 있을 때는 두 줄까지만 — 타일이 화면 밖으로 밀리지 않게 */
+.att-quick:not(.open) .att-q-tx > em{ display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+/* 회원 줄 — 손가락은 그대로(58px) 편하게, 서랍 안 스크롤은 조금 짧게 */
+.mbr-row{ min-height:58px; padding:6px 8px 6px 7px; }
+.mbr-row::before{ top:8px; bottom:8px; }
+.att-q-body{ animation:pgRfIn .2s ease both; padding:10px 11px 12px; gap:8px; }
+.att-q-body textarea{ min-height:72px; }
+
+/* ── ⑤ 엄지 동작 줄(맨 아래 고정) ─────────────────────────────── */
+#pgThumbBar{ display:none; }
+body.pg-members-on #pgThumbBar, body.pg-draw-on #pgThumbBar,
+body.pg-score-on #pgThumbBar, body.pg-notice-on #pgThumbBar{ display:block; }
+#pgThumbBar{ position:fixed; left:0; right:0; bottom:0; z-index:45;
+  padding:6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+  background:var(--pg-surface, #ffffff);
+  border-top:1.5px solid var(--pg-line, #d6e2d6);
+  box-shadow:0 -6px 18px rgba(16,24,40,.12); }
+.pg-tb-row{ display:none; gap:6px; max-width:680px; margin:0 auto; }
+body.pg-members-on .pg-tb-row[data-for="members"],
+body.pg-draw-on .pg-tb-row[data-for="draw"],
+body.pg-score-on .pg-tb-row[data-for="score"],
+body.pg-notice-on .pg-tb-row[data-for="notice"]{ display:flex; }
+.pg-tb-b{ flex:1 1 0; min-width:0; min-height:50px; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:1px; padding:3px 2px;
+  border:1.5px solid var(--pg-line, #dbe6db); border-radius:12px;
+  background:var(--pg-surface, #fff); color:var(--pg-surface-ink, #1f3b2a);
+  font-family:inherit; font-size:11px; font-weight:900; letter-spacing:-.3px; line-height:1.15;
+  cursor:pointer; box-shadow:var(--pg-btn-shadow, 0 2px 0 #e7efe7);
+  word-break:keep-all; -webkit-tap-highlight-color:transparent; }
+.pg-tb-b b{ font-size:16px; line-height:1; }
+.pg-tb-b span{ display:block; max-width:100%; }
+.pg-tb-b:active{ transform:translateY(1px); box-shadow:none; }
+.pg-tb-b.main{ color:var(--pg-accent-ink, #ffffff); border-color:var(--pg-accent-deep, #0f4725);
+  background:var(--pg-accent-deep, #15803d); }
+@media (max-width:400px){ .pg-tb-b{ font-size:10.5px; min-height:48px; } .pg-tb-b b{ font-size:15px; } }
+@media (max-width:344px){ .pg-tb-b{ font-size:10px; letter-spacing:-.4px; } .pg-tb-b b{ font-size:14px; } }
+body.pg-easy-on #pgThumbBar, body.marker-mode #pgThumbBar,
+body.pgt-lock #pgThumbBar, body.rf-sheet-on #pgThumbBar{ display:none !important; }
+body:has(.modal-backdrop.open) #pgThumbBar{ opacity:0; pointer-events:none; }
+body.pg-members-on #tab-members, body.pg-draw-on #tab-draw,
+body.pg-score-on #tab-score, body.pg-notice-on #tab-notices{ padding-bottom:84px; }
+body.pg-members-on #pgtFoot, body.pg-draw-on #pgtFoot,
+body.pg-score-on #pgtFoot, body.pg-notice-on #pgtFoot{ margin-bottom:78px; }
+body.pg-members-on .toast, body.pg-draw-on .toast,
+body.pg-score-on .toast, body.pg-notice-on .toast{ bottom:calc(80px + env(safe-area-inset-bottom, 0px)); }
+
+/* ── ⑥ 4H·5H·6H 조편성 본부 — 안쪽 면 대비 ──────────────── */
+/* 🍁 4홀 가을 단풍 운동회 — 크림 지면 위 앰버 상자 */
+html[data-pg-theme="h4"] #tab-draw .dhq-stats{ background:#fff7ea !important; border:1.5px solid #d9a869 !important; box-shadow:inset 0 1px 2px rgba(0,0,0,.07) !important; }
+html[data-pg-theme="h4"] #tab-draw .dhq-stat{ border-left-color:#d9a869 !important; }
+html[data-pg-theme="h4"] #tab-draw .dhq-stat b{ color:#7c2d12 !important; }
+html[data-pg-theme="h4"] #tab-draw .dhq-stat span{ color:#6f4726 !important; opacity:1 !important; }
+html[data-pg-theme="h4"] #tab-draw .dhq-live{ background:#fff7ea !important; border:1.5px solid #d9a869 !important; color:#7c2d12 !important; }
+html[data-pg-theme="h4"] #tab-draw .dhq-live i{ background:#b45309 !important; box-shadow:0 0 0 3px rgba(0,0,0,.08) !important; }
+html[data-pg-theme="h4"] #tab-draw .dhq.live-ok .dhq-live i{ background:#0f9d58 !important; box-shadow:0 0 0 3px rgba(15,157,88,.22) !important; }
+html[data-pg-theme="h4"] #tab-draw .dhq-quick{ background:#fff7ea !important; border:1.5px solid #d9a869 !important; color:#7c2d12 !important; }
+html[data-pg-theme="h4"] #tab-draw .dhq-quick strong{ color:#7c2d12 !important; }
+html[data-pg-theme="h4"] #tab-draw .dhq-quick em{ color:#6f4726 !important; opacity:1 !important; }
+html[data-pg-theme="h4"] #tab-draw .dhq-quick i{ background:#b45309 !important; color:#fff !important; }
+html[data-pg-theme="h4"] #tab-draw .dhq-seg{ background:#f3ddbe !important; border:1.5px solid #d9a869 !important; box-shadow:inset 0 1px 3px rgba(0,0,0,.12) !important; }
+html[data-pg-theme="h4"] #tab-draw .dhq-seg button{ background:#fffdf7 !important; color:#6f4726 !important; border:1px solid #d9a869 !important; box-shadow:none !important; }
+html[data-pg-theme="h4"] #tab-draw .dhq-seg button.on{ background:linear-gradient(180deg,#fde68a 0%,#f59e0b 100%) !important; color:#4a2109 !important; border-color:#8a3410 !important; box-shadow:0 1px 0 #8a3410 !important; }
+html[data-pg-theme="h4"] #tab-draw .dhq-tg{ background:#fffdf7 !important; border:1.5px solid #d9a869 !important; color:#6f4726 !important; box-shadow:0 2px 0 rgba(0,0,0,.08) !important; }
+html[data-pg-theme="h4"] #tab-draw .dhq-tg.on{ background:linear-gradient(180deg,#fff7ed 0%,#fcd9a0 100%) !important; border-color:#8a3410 !important; color:#7c2d12 !important; }
+html[data-pg-theme="h4"] #tab-draw .dhq-tg i{ background:#b45309 !important; color:#fff !important; }
+html[data-pg-theme="h4"] #tab-draw .dhq-tg.on i{ background:#8a3410 !important; color:#4a2109 !important; }
+html[data-pg-theme="h4"] #tab-draw .dhq-again{ background:#fffdf7 !important; border:1.5px solid #d9a869 !important; color:#7c2d12 !important; }
+html[data-pg-theme="h4"] #tab-draw .dhq-again span{ color:#7c2d12 !important; opacity:.9 !important; }
+html[data-pg-theme="h4"] #tab-draw .dhq-rule-lbl, #tab-draw .dhq-late-hint{ color:#6f4726 !important; opacity:1 !important; }
+html[data-pg-theme="h4"] #tab-draw .dhq-key{ background:#fffdf7 !important; border:1.5px solid #d9a869 !important; color:#7c2d12 !important; }
+html[data-pg-theme="h4"] #tab-draw .dhq-key-save{ background:linear-gradient(180deg,#fff7ed 0%,#fcd9a0 100%) !important; border-color:#8a3410 !important; }
+html[data-pg-theme="h4"] #tab-draw .dhq-banner{ background:#fff7ea !important; border-color:#d9a869 !important; color:#7c2d12 !important; }
+/* ❄️ 5홀 겨울 설원 모던 — 흰 지면 위 슬레이트 상자 */
+html[data-pg-theme="h5"] #tab-draw .dhq-stats{ background:#ffffff !important; border:1.5px solid #b3c5d8 !important; box-shadow:inset 0 1px 2px rgba(0,0,0,.07) !important; }
+html[data-pg-theme="h5"] #tab-draw .dhq-stat{ border-left-color:#b3c5d8 !important; }
+html[data-pg-theme="h5"] #tab-draw .dhq-stat b{ color:#16233a !important; }
+html[data-pg-theme="h5"] #tab-draw .dhq-stat span{ color:#465a72 !important; opacity:1 !important; }
+html[data-pg-theme="h5"] #tab-draw .dhq-live{ background:#ffffff !important; border:1.5px solid #b3c5d8 !important; color:#16233a !important; }
+html[data-pg-theme="h5"] #tab-draw .dhq-live i{ background:#2c4058 !important; box-shadow:0 0 0 3px rgba(0,0,0,.08) !important; }
+html[data-pg-theme="h5"] #tab-draw .dhq.live-ok .dhq-live i{ background:#0f9d58 !important; box-shadow:0 0 0 3px rgba(15,157,88,.22) !important; }
+html[data-pg-theme="h5"] #tab-draw .dhq-quick{ background:#ffffff !important; border:1.5px solid #b3c5d8 !important; color:#16233a !important; }
+html[data-pg-theme="h5"] #tab-draw .dhq-quick strong{ color:#16233a !important; }
+html[data-pg-theme="h5"] #tab-draw .dhq-quick em{ color:#465a72 !important; opacity:1 !important; }
+html[data-pg-theme="h5"] #tab-draw .dhq-quick i{ background:#2c4058 !important; color:#fff !important; }
+html[data-pg-theme="h5"] #tab-draw .dhq-seg{ background:#e3ebf4 !important; border:1.5px solid #b3c5d8 !important; box-shadow:inset 0 1px 3px rgba(0,0,0,.12) !important; }
+html[data-pg-theme="h5"] #tab-draw .dhq-seg button{ background:#ffffff !important; color:#465a72 !important; border:1px solid #b3c5d8 !important; box-shadow:none !important; }
+html[data-pg-theme="h5"] #tab-draw .dhq-seg button.on{ background:linear-gradient(180deg,#4a6b8e 0%,#2c4058 100%) !important; color:#ffffff !important; border-color:#1c2f45 !important; box-shadow:0 1px 0 #1c2f45 !important; }
+html[data-pg-theme="h5"] #tab-draw .dhq-tg{ background:#ffffff !important; border:1.5px solid #b3c5d8 !important; color:#465a72 !important; box-shadow:0 2px 0 rgba(0,0,0,.08) !important; }
+html[data-pg-theme="h5"] #tab-draw .dhq-tg.on{ background:linear-gradient(180deg,#ffffff 0%,#dbe6f3 100%) !important; border-color:#1c2f45 !important; color:#16233a !important; }
+html[data-pg-theme="h5"] #tab-draw .dhq-tg i{ background:#2c4058 !important; color:#fff !important; }
+html[data-pg-theme="h5"] #tab-draw .dhq-tg.on i{ background:#1c2f45 !important; color:#ffffff !important; }
+html[data-pg-theme="h5"] #tab-draw .dhq-again{ background:#ffffff !important; border:1.5px solid #b3c5d8 !important; color:#16233a !important; }
+html[data-pg-theme="h5"] #tab-draw .dhq-again span{ color:#16233a !important; opacity:.9 !important; }
+html[data-pg-theme="h5"] #tab-draw .dhq-rule-lbl, #tab-draw .dhq-late-hint{ color:#465a72 !important; opacity:1 !important; }
+html[data-pg-theme="h5"] #tab-draw .dhq-key{ background:#ffffff !important; border:1.5px solid #b3c5d8 !important; color:#16233a !important; }
+html[data-pg-theme="h5"] #tab-draw .dhq-key-save{ background:linear-gradient(180deg,#ffffff 0%,#dbe6f3 100%) !important; border-color:#1c2f45 !important; }
+html[data-pg-theme="h5"] #tab-draw .dhq-banner{ background:#ffffff !important; border-color:#b3c5d8 !important; color:#16233a !important; }
+/* 📰 6홀 레트로 파크일보 — 신문지 위 검정 괘선 상자 */
+html[data-pg-theme="h6"] #tab-draw .dhq-stats{ background:#fffdf4 !important; border:1.5px solid #1a1a1a !important; box-shadow:inset 0 1px 2px rgba(0,0,0,.07) !important; }
+html[data-pg-theme="h6"] #tab-draw .dhq-stat{ border-left-color:#1a1a1a !important; }
+html[data-pg-theme="h6"] #tab-draw .dhq-stat b{ color:#141210 !important; }
+html[data-pg-theme="h6"] #tab-draw .dhq-stat span{ color:#3d3730 !important; opacity:1 !important; }
+html[data-pg-theme="h6"] #tab-draw .dhq-live{ background:#fffdf4 !important; border:1.5px solid #1a1a1a !important; color:#141210 !important; }
+html[data-pg-theme="h6"] #tab-draw .dhq-live i{ background:#141210 !important; box-shadow:0 0 0 3px rgba(0,0,0,.08) !important; }
+html[data-pg-theme="h6"] #tab-draw .dhq.live-ok .dhq-live i{ background:#0f9d58 !important; box-shadow:0 0 0 3px rgba(15,157,88,.22) !important; }
+html[data-pg-theme="h6"] #tab-draw .dhq-quick{ background:#fffdf4 !important; border:1.5px solid #1a1a1a !important; color:#141210 !important; }
+html[data-pg-theme="h6"] #tab-draw .dhq-quick strong{ color:#141210 !important; }
+html[data-pg-theme="h6"] #tab-draw .dhq-quick em{ color:#3d3730 !important; opacity:1 !important; }
+html[data-pg-theme="h6"] #tab-draw .dhq-quick i{ background:#141210 !important; color:#fff !important; }
+html[data-pg-theme="h6"] #tab-draw .dhq-seg{ background:#efe6cf !important; border:1.5px solid #1a1a1a !important; box-shadow:inset 0 1px 3px rgba(0,0,0,.12) !important; }
+html[data-pg-theme="h6"] #tab-draw .dhq-seg button{ background:#fffdf4 !important; color:#3d3730 !important; border:1px solid #1a1a1a !important; box-shadow:none !important; }
+html[data-pg-theme="h6"] #tab-draw .dhq-seg button.on{ background:linear-gradient(180deg,#2a2620 0%,#141210 100%) !important; color:#fbf6e6 !important; border-color:#141210 !important; box-shadow:0 1px 0 #141210 !important; }
+html[data-pg-theme="h6"] #tab-draw .dhq-tg{ background:#fffdf4 !important; border:1.5px solid #1a1a1a !important; color:#3d3730 !important; box-shadow:0 2px 0 rgba(0,0,0,.08) !important; }
+html[data-pg-theme="h6"] #tab-draw .dhq-tg.on{ background:linear-gradient(180deg,#fff8e4 0%,#eeddb0 100%) !important; border-color:#141210 !important; color:#141210 !important; }
+html[data-pg-theme="h6"] #tab-draw .dhq-tg i{ background:#141210 !important; color:#fff !important; }
+html[data-pg-theme="h6"] #tab-draw .dhq-tg.on i{ background:#141210 !important; color:#fbf6e6 !important; }
+html[data-pg-theme="h6"] #tab-draw .dhq-again{ background:#fffdf4 !important; border:1.5px solid #1a1a1a !important; color:#141210 !important; }
+html[data-pg-theme="h6"] #tab-draw .dhq-again span{ color:#141210 !important; opacity:.9 !important; }
+html[data-pg-theme="h6"] #tab-draw .dhq-rule-lbl, #tab-draw .dhq-late-hint{ color:#3d3730 !important; opacity:1 !important; }
+html[data-pg-theme="h6"] #tab-draw .dhq-key{ background:#fffdf4 !important; border:1.5px solid #1a1a1a !important; color:#141210 !important; }
+html[data-pg-theme="h6"] #tab-draw .dhq-key-save{ background:linear-gradient(180deg,#fff8e4 0%,#eeddb0 100%) !important; border-color:#141210 !important; }
+html[data-pg-theme="h6"] #tab-draw .dhq-banner{ background:#fffdf4 !important; border-color:#1a1a1a !important; color:#141210 !important; }
+
+/* ── ⑦ 펼친 서랍·시트·모달 공통 리듬(390·360·340) ─────────────── */
+.rf-sec > .card:first-child, .rf-sec > .rf8:first-child{ margin-top:0; }
+.rf-lead{ margin:0 0 10px; padding:8px 11px; font-size:12px; line-height:1.5; border-radius:11px; }
+.rf8{ margin-top:12px; }
+.rf8-row{ gap:7px; margin-top:7px; }
+.rf8-btn{ min-height:44px; border-radius:12px; }
+.rf-addrow{ gap:7px; margin:0 0 8px; }
+.mbr-lab{ margin:12px 0 7px; }
+.mbr-tools{ gap:7px; }
+.rf-sheet-body{ padding:11px 12px 12px; }
+.rf-sheet-ft{ gap:9px; padding:9px 12px calc(10px + env(safe-area-inset-bottom)); }
+.rf-sheet-ft button{ min-height:46px; border-radius:12px; }
+.modal-box{ padding:15px; border-radius:18px; }
+.modal-box .btn{ min-height:44px; }
+#tab-draw .dhq{ padding:11px 11px 12px; }
+#tab-draw .dhq-go-row{ gap:6px; margin-bottom:8px; }
+#tab-draw .dhq-dock{ gap:5px; }
+#tab-draw .dhq-key{ min-height:50px; border-radius:12px; }
+.dhq-quick{ min-height:50px; }
+@media (max-width:359px){
+  .rf8-btn{ min-height:42px; font-size:11.5px; }
+  .rf-sheet-ft button{ min-height:44px; padding:0 10px; font-size:13px; }
+}
+}
+@media print{ #pgThumbBar{ display:none !important; } }
+</style>
+<script id="pgUiPolishV155Js">
+/* ============================================================================
+   v1.55b / v2.37 — 엄지 동작 줄: 탭마다 '제일 자주 쓰는 단추'를 그 기능 그대로 부른다.
+   새 저장 키·새 자료는 만들지 않고, 이미 있는 기능만 손이 닿는 곳으로 옮겨 놓는다.
+   ============================================================================ */
+(function () {
+  "use strict";
+  function $(id) { return document.getElementById(id); }
+  function vibe(ms) { try { if (navigator.vibrate) navigator.vibrate(ms || 8); } catch (e) {} }
+  function toast(m) { try { showToast(m); } catch (e) {} }
+  function scrollToEl(el) {
+    try { if (typeof rfScrollTo === "function") rfScrollTo(el); else if (el) el.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {}
+  }
+  window.pgTbAct = function (tab, act) {
+    vibe(8);
+    if (tab === "members") {
+      if (act === "attend") {
+        try { switchTab("members"); } catch (e) {}
+        setTimeout(function () { try { window.attQuickOpen(); } catch (e) {} }, 60);
+        return;
+      }
+      if (act === "roster") {
+        try { switchTab("members"); } catch (e) {}
+        try { if (typeof window.attQuickCollapse === "function") window.attQuickCollapse(); } catch (e) {}
+        try { rfOpenSec("attend", false); } catch (e) {}
+        setTimeout(function () { scrollToEl($("memberChips") || $("rfSecAttend")); }, 140);
+        return;
+      }
+      if (act === "draw") {
+        try { switchTab("draw"); } catch (e) {}
+        setTimeout(function () { scrollToEl($("dhqBoard")); }, 160);
+        toast("🎲 이 명단 그대로 조를 짭니다.");
+        return;
+      }
+    }
+    if (tab === "draw") {
+      if (act === "run") { try { runDraw(); } catch (e) {} return; }
+      if (act === "kakao") { try { copyForKakao(); } catch (e) {} return; }
+      if (act === "image") { try { openTableImageModal(); } catch (e) {} return; }
+      if (act === "swap") {
+        var g = $("swapGuide");
+        var has = false;
+        try { has = !!(state.currentDraw && state.currentDraw.groups && state.currentDraw.groups.length); } catch (e) {}
+        if (has && g) { g.style.display = "block"; scrollToEl(g); }
+        toast(has ? "💡 이름을 두 번 누르면 그 두 사람의 자리가 바뀝니다."
+                  : "먼저 [🎲 조 편성하기]로 조를 뽑으면, 이름을 눌러 자리를 바꿀 수 있습니다.");
+        return;
+      }
+    }
+    if (tab === "score") {
+      if (act === "scan") { try { scanPickPhoto(); } catch (e) {} return; }
+      if (act === "gallery") { try { scanPickGallery(); } catch (e) {} return; }
+      if (act === "rank") { try { calculateRankings(); } catch (e) {} return; }
+    }
+    if (tab === "notice") {
+      if (act === "kakao") { try { copyNoticeText(); } catch (e) {} return; }
+      if (act === "png") { try { downloadNoticePng(); } catch (e) {} return; }
+      if (act === "share") { try { shareNoticeImage(); } catch (e) {} return; }
+    }
+  };
+})();
+</script>
+<nav id="pgThumbBar" aria-label="엄지 빠른 동작">
+  <div class="pg-tb-row" data-for="members">
+    <button type="button" class="pg-tb-b main" onclick="pgTbAct('members','attend')"><b>⚡</b><span>오늘 출석</span></button>
+    <button type="button" class="pg-tb-b" onclick="pgTbAct('members','roster')"><b>📋</b><span>명단 펼치기</span></button>
+    <button type="button" class="pg-tb-b" onclick="pgTbAct('members','draw')"><b>🎲</b><span>조편성</span></button>
+  </div>
+  <div class="pg-tb-row" data-for="draw">
+    <button type="button" class="pg-tb-b main" onclick="pgTbAct('draw','run')"><b>🎲</b><span>조 편성하기</span></button>
+    <button type="button" class="pg-tb-b" onclick="pgTbAct('draw','kakao')"><b>💬</b><span>카톡 복사</span></button>
+    <button type="button" class="pg-tb-b" onclick="pgTbAct('draw','image')"><b>🎨</b><span>대진표 이미지</span></button>
+    <button type="button" class="pg-tb-b" onclick="pgTbAct('draw','swap')"><b>⇄</b><span>자리 바꾸기</span></button>
+  </div>
+  <div class="pg-tb-row" data-for="score">
+    <button type="button" class="pg-tb-b main" onclick="pgTbAct('score','scan')"><b>📷</b><span>사진 스캔</span></button>
+    <button type="button" class="pg-tb-b" onclick="pgTbAct('score','gallery')"><b>🖼️</b><span>이미지</span></button>
+    <button type="button" class="pg-tb-b" onclick="pgTbAct('score','rank')"><b>🏆</b><span>순위 보기</span></button>
+  </div>
+  <div class="pg-tb-row" data-for="notice">
+    <button type="button" class="pg-tb-b main" onclick="pgTbAct('notice','kakao')"><b>💬</b><span>카톡 복사</span></button>
+    <button type="button" class="pg-tb-b" onclick="pgTbAct('notice','png')"><b>🖼️</b><span>이미지 저장</span></button>
+    <button type="button" class="pg-tb-b" onclick="pgTbAct('notice','share')"><b>📤</b><span>공유</span></button>
+  </div>
+</nav>
 </body>
 </html>
