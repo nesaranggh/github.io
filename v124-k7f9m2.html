@@ -1,4 +1,10 @@
 <!DOCTYPE html>
+<!-- v2.31 : 🪧 클럽하우스 간판 리디자인 + 📋 4타일 8단추 일괄 관리 통일 (출석·추가 / 신입 / 부부 / 같은 조 금지).
+      ① 1 명단 마스트헤드 '클럽하우스 출석·출전 명단' — 명조 금테 명패 · 반대로 기운 초록(출석)/코랄(출전) ·
+         손글씨(명단) + 금빛 리본 받침 + 채·공·티·잎 인라인 SVG.
+      ② 네 허브 타일이 같은 8단추 구조 — [✅ 일괄 등록][⌫ 입력칸 지우기][🗑️ 전체 삭제] /
+         [💾 저장][📂 저장된 명단 불러오기] / [📋 복사][📥 클립보드 붙여넣기][📤 파일 저장].
+         신입·같은 조 금지에 일괄 붙여넣기 등록 신설, 단추 글자가 단어 중간에서 잘리지 않게 word-break: keep-all.
 <!-- v2.30 : 📄📊📝 파일로 저장 — 대자보 성적표·비상용 명단·대진표·기록장을 PDF · 엑셀(.xls) · 워드·한글(.doc)로.
      ① 🖨️ 대자보용 성적표 · 🖨️ 비상용 명단·수기표 미리보기의 [🖨️ 인쇄하기] 바로 아래에 [📄 PDF 저장][📊 엑셀(.xls)][📝 워드·한글(.doc)] 세 칸을 붙였습니다.
         PDF 는 미리보기에서 고른 A4 / A3 용지를 그대로 따르고(A4 595.28×841.89pt · A3 841.89×1190.55pt), 표가 한 장을 넘으면 쪽을 나눠 표 머리를 다시 그립니다.
@@ -229,7 +235,7 @@
 <!-- v1.77 : 📸 9 학교 「AI 3초 스윙 진단」을 스크린 프로버전으로 전면 교체 — ① 어두운 단색 무대를 버리고 맑은 하늘·해·구름·먼 산·나무 숲·원근 페어웨이(깎은 잔디 줄무늬)·벙커·그린, 티박스 매트와 홀컵·붉은 깃발이 있는 실사풍 타석으로 다시 그렸습니다. ② 60mm 딤플 없는 파크골프공이 임팩트 뒤 실제로 날아가며 빛나는 탄도 트레이서·착지 링·바운스·먼지·거리 표시(48m/18m/6m)를 보여 주고, 드라이버는 힘찬 포물선+런, 어프로치는 부드러운 로브+스톱, 퍼팅은 잔디 위 매끈한 직선 롤링으로 샘플마다 다르게 날아갑니다. ③ 스틱맨을 폐기하고 모자(바이저)·얼굴·카라티·베스트·장갑 낀 손·바지·골프화에 그라데이션 음영과 지면 그림자를 갖춘 입체 스포츠 마네킹 골퍼로 다시 그렸고, 클럽도 원목 말렛 헤드+수직 카본 페이스+바닥 황동 솔+무광 카본 샤프트가 스윙 각도에 맞춰 회전합니다. ④ 반투명 에메랄드·골드 스윙 플레인 밴드와 선명한 클럽 헤드 잔상 라인(스윙 궤적선), 어드레스 50:50 → 백스윙 35:65 → 임팩트 70:30 → 피니시 85:15로 실시간 움직이는 체중이동 발판 게이지(모션플레이트)를 넣었습니다. ⑤ 상단에 반투명 다크글래스 키오스크 HUD(템포 2.8:1 · 진자 안정도 94% · 페이스 각 · 예상 비거리)를 띄우고, ▶재생·0.5배속·4단계 점프에 🐌 0.25배속 초슬로우 버튼을 더했습니다. ⑥ 내 영상·사진을 올렸을 때 척추각·어깨 수평선·스윙 아크 기준선을 겹쳐 보는 ‘📐 나스모 기준선’ 토글(기본 ON)을 넣었고, 교실 TV 수업 모드 6단계(swgBigCanvas)도 같은 렌더러를 써서 TV에서 0.25배속까지 됩니다. 기존 촬영·샘플·나란히/겹쳐·교정 포인트 음성·1·4주차 기록·저장 데이터·주소는 그대로이고, 공용 SW 캐시 v178·아이콘/manifest 쿼리 ?v=178로 올렸습니다. -->
 <!-- v1.76 : 🗑️ 5 공지 '인물 감사 엽서형'에서 초록 지도자 테마를 완전히 걷어냈습니다 — 캐릭터 선택 버튼과 기본값, 이미지를 모두 지우고 남 임원진(네이비 점퍼)·여 임원진(핑크 점퍼) 2종만 남겼습니다. 예전에 초록을 골라 저장해 둔 설정은 앱을 열 때 자동으로 남 임원진으로 바뀌고, 3 조편성의 [💌 감사 카드 만들기]에서도 두 종만 씁니다. 프리셋 이름은 '마무리 감사(2종)', 안내 문구도 2종 기준으로 다듬었습니다. 함께 🌅 집결 안내 일러스트형 모양을 새로 넣었습니다 — 회원님들께 인사하는 일러스트(notices/gathering_illust.webp, 1000px WebP) 위에 날짜는 가운데 달력, 시간·장소는 큰 배너, 내용은 오른쪽 점선 말풍선, 인사·서명은 아래 띠에 얹고, [원본 이미지 그대로 저장]도 됩니다. 🌅 아침 리마인드 프리셋과 3 조편성 [🌅 집결 안내 카드]가 이 모양으로 바로 이어집니다. 기능·저장 데이터·주소는 그대로, 공용 SW 캐시 v177. -->
 <!-- v1.75 : 📢 범용·비밀병기 공지 탭 대폭 강화 — ① 5 공지 프리셋 4종→14종(규칙·경기 / 날씨·안전 / 모임·행사 / 회원·운영 4묶음: 로컬룰·에티켓10가지·협회대회요강·우천휴장·폭염한파·아침리마인드·회식·월례회·번개라운딩·홀인원축하·정기총회·신입환영·회비결산·마무리감사)을 누르면 제목·본문·날짜·장소·시간·회비와 어울리는 모양까지 한 번에 세팅 ② 공지 모양 3종→8종 — 🦸 에티켓 10컷형(원본 인포그래픽 10컷 그대로 + 아래 날짜·모임명·서명 띠) · 💌 인물 감사 엽서형(네이비 남 임원진/핑크 여 임원진 2종, 오른쪽 메모지에 제목·본문, 아래 종이 쪽지에 인사말, 나무 팻말에 서명, '원본 이미지 그대로' 토글) · 📰 스포츠 신문 특보형(제호·속보 배지·헤드라인·리드·정보표·2단 기사) · 🎫 D-Day 티켓형(날짜로 D-Day 자동 계산, 절취선 스텁·체크리스트·바코드) · 🚨 긴급 기상·결산 영수증형(지그재그 영수증·품목/금액·합계) ③ 3 조편성 공지 — 공지란 위 원클릭 칩 6종(📍집결·주차 📜로컬룰 ☔우천·안전 🍻식사·뒷풀이 💌마무리감사 ✅핵심에티켓), [🎨 에티켓 10가지 저장]·[💌 감사 카드 만들기] 빠른 연결, 대진표 PNG 하단을 구분선·📢 공지사항 뱃지·넉넉한 여백의 카드형 푸터로 개편(글자별 글꼴·색·공지 바탕색 유지), 카톡 복사에 공지사항+핵심 에티켓 한 줄 추가 ④ 새 이미지 4장을 notices/ 에 1000px WebP(약 220KB)로 최적화해 저장소 용량 절약. 공용 SW 캐시 v176. -->
-<title>파크골프 경기위원장 · 조편성·공지·코스공략·3D드론뷰·AI학교·3D입체스윙스튜디오·교실TV수업모드·4주전후기록·기관보고서·기록원스코어카드·전국예약컨시어지·XR파크룸수업OS·파크핏4주성과리포트·구장팟캐스트서머리·AI캐디팟캐스트·성우배속0.1단위·프로캐디야디지북·오디오스튜디오데크·홀퀵점프·필드메모·라이브리더보드·원탭스텝퍼·포디움시상·드래프트본부·팀컬러조카드·규칙키캡·지식도감·플립퀴즈·암기장·매거진공지포스터스튜디오·테마스킨3종·낙관스탬프·아카데미캠퍼스·코치보드·4주커리큘럼·3D강의키캡·코치노트·출석출전회원명단·원탭출석부·회원카드데크·레프리심판실·규칙보드·컨트롤데크·시뮬레이션프리뷰·프리셋키캡6종·시즌아카이브볼트·라운드타임라인·클럽통계대시보드·공지자유편집·백지재창작·내공지프리셋·신작프리셋4종·자격패스포트·국가협회자격·두문자암기·3분구술모의면접·함정퀴즈·60타채점·우리집한조만화책판형·손글씨·말풍선·8공략4서브탭·지각배려3인조20%·여유1석·우리집한조박티샷패밀리·4인1조조편성칩·카메오2개조8인매치·회원명단5허브·초성점프원탭알약·카톡사진자동등록·5종테마·저작권이용안내 v2.30</title>
+<title>파크골프 경기위원장 · 조편성·공지·코스공략·3D드론뷰·AI학교·3D입체스윙스튜디오·교실TV수업모드·4주전후기록·기관보고서·기록원스코어카드·전국예약컨시어지·XR파크룸수업OS·파크핏4주성과리포트·구장팟캐스트서머리·AI캐디팟캐스트·성우배속0.1단위·프로캐디야디지북·오디오스튜디오데크·홀퀵점프·필드메모·라이브리더보드·원탭스텝퍼·포디움시상·드래프트본부·팀컬러조카드·규칙키캡·지식도감·플립퀴즈·암기장·매거진공지포스터스튜디오·테마스킨3종·낙관스탬프·아카데미캠퍼스·코치보드·4주커리큘럼·3D강의키캡·코치노트·출석출전회원명단·원탭출석부·회원카드데크·레프리심판실·규칙보드·컨트롤데크·시뮬레이션프리뷰·프리셋키캡6종·시즌아카이브볼트·라운드타임라인·클럽통계대시보드·공지자유편집·백지재창작·내공지프리셋·신작프리셋4종·자격패스포트·국가협회자격·두문자암기·3분구술모의면접·함정퀴즈·60타채점·우리집한조만화책판형·손글씨·말풍선·8공략4서브탭·지각배려3인조20%·여유1석·우리집한조박티샷패밀리·4인1조조편성칩·카메오2개조8인매치·회원명단5허브·초성점프원탭알약·카톡사진자동등록·5종테마·저작권이용안내 v2.31</title>
 <!-- v1.74 : 🎨 비밀병기 앱 아이콘 교체(사용자 선택 2번 · 새 원본 pro_pg5_02) — 금빛 이중 원 안에 원목 파크골프 헤드와 에메랄드 공, 좌우 월계관을 담은 '마스터스 메달리언 v2'로 홈 화면 아이콘을 바꿨습니다. 180·192·512 풀블리드(여백 0%) + maskable 192·512(피사체 79%·원형 마스크 안에 월계 인장·그립 끝·하단 헤드가 들어오게, 바깥은 아이보리 톤) + 앱 안 헤더 로고(icon-pro-header.png)까지 모두 새 그림으로 교체했고, 캐시가 남지 않도록 아이콘·manifest 쿼리를 ?v=175, 공용 SW 캐시를 v175로 올렸습니다. 핀치 줌(v1.73에서 해제)은 그대로 두었고, 앱 이름·주소·기능·JS·저장 데이터는 그대로입니다. -->
 <!-- v1.73 : 📊 파크핏(ParkFit) 4주 성과 리포트 — 9 학교 탭, 🏛️ XR·스크린 파크룸 수업 OS 카드 아래. ① 수강생 이름·반 구분(시니어 기본반·인지케어 집중반·3세대 짝꿍반) ② 1주차(사전)와 4주차(사후)의 4대 지표(하체 균형 안정성·보행·스윙 리듬·인지·규칙 반응·스윙 자세 정확도, 0~100점)를 큰 −·＋ 버튼과 슬라이더로 입력(초기값 62/58/65/60 → 81/79/84/82, '초기값은 예시 수치' 안내) ③ 1주차 연한 회색 vs 4주차 에메랄드 그린 가로 비교 바·변화량(+19점)과 종합 평균·향상률(+33%) 배지 실시간 자동 계산 ④ 🖼️ 성과 리포트 이미지 저장(Canvas 1080×1440 PNG, 한국어 폰트) · 📋 기관 보고용 요약 복사(토스트). 저장 키는 parkgolf_parkfit_v173 하나만 새로 쓰고, 범용·심판·기록원·예약 허브·로고·회전 설정은 건드리지 않았습니다. 공용 SW 캐시는 v174, 아이콘·manifest 쿼리는 ?v=173으로 올렸습니다. 함께, 어르신·강사가 두 손가락으로 화면을 확대·축소(핀치 줌)할 수 있게 viewport의 maximum-scale=1.0·user-scalable=no 제한을 풀어 width=device-width, initial-scale=1.0, viewport-fit=cover로 바꿨습니다(서명판 .rec-sign의 touch-action:none은 그리기용으로만 남김). -->
 <!-- v1.72 : 🎨 앱 아이콘 교체(사용자 선택 1번) — 골드 월계관 인장에 원목 파크골프체와 에메랄드 공을 담은 '마스터스 메달리언'으로 홈 화면 아이콘을 바꿨습니다. 180·192·512 풀블리드(여백 0%)에 더해 maskable 192·512는 피사체를 79%로 줄여 원형 마스크에서도 월계 인장·그립 끝·하단 헤드가 잘리지 않게 하고 바깥은 아이보리 바탕색으로 자연스럽게 이어 붙었습니다. 앱 안 헤더 로고도 새 그림(icon-pro-header.png)으로 교체했고, 캐시가 남지 않도록 아이콘·manifest 쿼리를 ?v=172, 공용 SW 캐시를 v173으로 올렸습니다. 앱 이름·주소·기능·JS·저장 데이터는 그대로입니다. -->
@@ -8311,6 +8317,87 @@ body.pg-members-on .ai-fab {
   font-style: normal; color: #ffd9a5;
   text-shadow: 0 2px 4px rgba(42,12,6,.5), 0 0 12px rgba(255,196,120,.30);
 }
+/* ---------- v1.50b : 🪧 클럽하우스 간판 — 서체·색·기울기·손글씨 + 채·공·리본 ---------- */
+.mbr-sign {
+  position: relative; z-index: 0;
+  display: flex; align-items: flex-end; flex-wrap: wrap;
+  gap: 2px 4px; margin: 3px 0 9px; padding: 2px 2px 16px;
+  min-height: 44px;
+}
+.mbr-sign::before {                                    /* 금빛 리본 받침 — 양 끝이 홈처럼 파인 띠 */
+  content: ""; position: absolute; left: -5px; right: -5px; bottom: 4px; height: 12px; z-index: -1;
+  background: linear-gradient(180deg,#fff0cd 0%,#f0c073 34%,#c9913f 72%,#8f5f24 100%);
+  box-shadow: 0 2px 6px rgba(30,8,4,.45), inset 0 1px 0 rgba(255,255,255,.65);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 9px) 50%, 100% 100%, 0 100%, 9px 50%);
+}
+.mbr-sign::after {                                     /* 리본 윗면 하이라이트 */
+  content: ""; position: absolute; left: -5px; right: -5px; bottom: 12px; height: 4px; z-index: -1;
+  background: linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,0));
+  clip-path: polygon(0 0, 100% 0, calc(100% - 9px) 50%, 100% 100%, 0 100%, 9px 50%);
+}
+.sg-tag {                                              /* 클럽하우스 — 크림빛 금테 명패 (명조) */
+  position: relative; z-index: 2; align-self: center;
+  font-family: "Noto Serif KR", "Nanum Myeongjo", serif; font-weight: 900;
+  font-size: clamp(10.5px, 3vw, 13px); line-height: 1; letter-spacing: .08em;
+  color: #4a1a10; white-space: nowrap;
+  padding: 5px 10px 6px; border-radius: 999px;
+  background: linear-gradient(180deg,#fffaf0 0%,#f6dca6 44%,#dcae68 100%);
+  border: 1px solid rgba(255,255,255,.6);
+  box-shadow: 0 2px 5px rgba(30,8,4,.42), inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(122,58,32,.30);
+  transform: rotate(-.7deg);
+}
+.sg-att, .sg-ent {                                     /* 출석 · 출전 — 굵은 디스플레이, 서로 반대로 기움 */
+  position: relative; z-index: 2;
+  font-family: "Black Han Sans", "Noto Sans KR", sans-serif; font-weight: 400;
+  line-height: 1; letter-spacing: -.5px; padding: 0 1px;
+  color: #eaffce;
+  filter: drop-shadow(0 2px 2px rgba(24,8,4,.72));
+}
+.sg-att { font-size: clamp(19px, 6.5vw, 25px); transform: rotate(-2deg); }
+.sg-ent { font-size: clamp(19px, 6.5vw, 25px); transform: rotate(1.5deg); color: #fff0c8; }
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .sg-att {
+    background: linear-gradient(176deg,#f8ffe8 0%,#c9f9a8 30%,#63e29b 64%,#1fae70 100%);
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent; -webkit-text-fill-color: transparent;
+  }
+  .sg-ent {
+    background: linear-gradient(176deg,#fff6d8 0%,#ffcf72 32%,#ff9147 66%,#ff6a45 100%);
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent; -webkit-text-fill-color: transparent;
+  }
+}
+.sg-dot {                                              /* 가운데 금빛 구슬 */
+  position: relative; z-index: 2; align-self: center; flex: 0 0 auto;
+  width: 6px; height: 6px; border-radius: 50%; margin: 0 2px 4px;
+  background: radial-gradient(circle at 34% 30%, #fff8e0 0%, #ffd477 44%, #c9871f 100%);
+  box-shadow: 0 0 9px rgba(255,200,120,.85), 0 1px 2px rgba(24,8,4,.6);
+}
+.sg-li {                                               /* 명단 — 붓글씨 손글씨 + 금빛 붓 밑줄 */
+  position: relative; z-index: 2;
+  font-family: "Yeon Sung", "Nanum Pen Script", "Noto Sans KR", serif;
+  font-size: clamp(24px, 8.3vw, 32px); line-height: .84; padding: 0 3px 4px;
+  color: #fff9ee; transform: rotate(-1.2deg);
+  text-shadow: 0 2px 4px rgba(24,8,4,.82), 0 0 11px rgba(255,196,120,.38);
+}
+.sg-stroke {
+  position: absolute; left: 0; right: -1px; bottom: 0; height: 7px; width: auto;
+  pointer-events: none;
+}
+.sg-ball, .sg-club { flex: 0 0 auto; filter: drop-shadow(0 2px 3px rgba(20,6,3,.55)); }
+.sg-ball { height: clamp(18px, 6vw, 25px); width: auto; margin-left: 1px; }
+.sg-club { height: clamp(28px, 9vw, 40px); width: auto; margin-left: -1px; }
+/* 아주 좁은 폰(380px 이하) — 간판은 꼭 한 줄, 채·공은 조금 더 작게 */
+@media (max-width: 379px) {
+  .mbr-sign { gap: 2px 3px; padding-bottom: 15px; }
+  .sg-tag { font-size: 10.2px; padding: 4px 8px 5px; letter-spacing: .05em; }
+  .sg-att, .sg-ent { font-size: 20px; }
+  .sg-li { font-size: 25px; }
+  .sg-ball { height: 20px; }
+  .sg-club { height: 28px; }
+  .sg-stroke { height: 5px; }
+}
+
 .mbr-board-sub { margin: 0 0 9px; font-size: 13px; line-height: 1.55; color: #f7ddc4; word-break: keep-all; }
 .mbr-path { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 9px; }
 .mbr-path i {
@@ -8413,8 +8500,8 @@ body.pg-members-on .ai-fab {
   transform: translateY(4px);
   box-shadow: 0 0 0 #c79a63, 0 1px 3px rgba(109,36,21,.2), inset 0 1px 0 rgba(255,255,255,.7);
 }
-.mbr-key .t { font-size: 15px; letter-spacing: -.3px; line-height: 1.2; }
-.mbr-key .s { font-size: 10.5px; font-weight: 800; color: #95714f; line-height: 1.3; }
+.mbr-key .t { font-size: 15px; letter-spacing: -.3px; line-height: 1.2; word-break: keep-all; }
+.mbr-key .s { font-size: 10.5px; font-weight: 800; color: #95714f; line-height: 1.3; word-break: keep-all; overflow-wrap: normal; }
 .mbr-key.on { background: linear-gradient(180deg,#fff3e0,#ffdca8 54%,#f0bd77 100%); border-color: #c08a3e; }
 .mbr-key.wide { grid-column: 1 / -1; }
 .mbr-key.go {
@@ -8748,6 +8835,53 @@ body.pg-members-on .ai-fab {
 
 .rf-sec { display: none; }
 .rf-sec.open { display: block; animation: rfPop .18s ease-out both; }
+/* ---------- v1.50b : 4타일 공통 8단추 일괄 관리 (붙여넣기 → 일괄 등록 → 저장/불러오기 → 복사/파일) ---------- */
+.rf8 { margin-top: 11px; }
+.rf8-hint { margin: 0 0 7px; font-size: 12.5px; line-height: 1.55; color: #8a6a50; word-break: keep-all; }
+.rf8-hint code { font-size: 11.5px; color: #7a3a20; background: #f7ead6; border-radius: 5px; padding: 1px 4px; white-space: nowrap; }
+.rf8 textarea { font-size: 14px; line-height: 1.5; }
+.rf8-row { display: grid; gap: 7px; margin-top: 7px; }
+.rf8-row.r3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.rf8-row.r2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.rf8-btn {
+  display: flex; align-items: center; justify-content: center; gap: 4px;
+  min-height: 44px; padding: 6px 4px;
+  font-family: inherit; font-weight: 900; line-height: 1.22; letter-spacing: -.2px;
+  font-size: clamp(11.5px, 3.1vw, 13.5px);
+  word-break: keep-all; overflow-wrap: normal; text-align: center;
+  color: #3b1d12; background: #fffdf8;
+  border: 1.5px solid #e6d5bd; border-radius: 11px; cursor: pointer;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  box-shadow: inset 0 1px 0 #fff, 0 1px 3px rgba(122,58,32,.10);
+  transition: transform .08s ease, box-shadow .14s ease, background .14s ease;
+}
+.rf8-btn:active { transform: translateY(1px) scale(.985); box-shadow: none; }
+.rf8-btn:focus-visible { outline: 2px solid #c98a3c; outline-offset: 2px; }
+.rf8-btn.primary {
+  color: #fff6e8; border-color: #6d2110;
+  background: linear-gradient(180deg,#c14a29 0%,#a53a20 52%,#842914 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.32), 0 3px 8px rgba(109,33,16,.30);
+}
+.rf8-btn.soft {
+  color: #7a3a20; border-color: #dcbe95;
+  background: linear-gradient(180deg,#fff8ec 0%,#f3e2c7 100%);
+}
+.rf8-btn.danger {
+  color: #9c2a1c; border-color: #f0b3aa;
+  background: linear-gradient(180deg,#fff2f0 0%,#ffe0da 100%);
+}
+.rf8-note { min-height: 15px; margin-top: 6px; font-size: 11px; font-weight: 800; color: #9a7757; word-break: keep-all; }
+.rf8-mini {
+  margin-left: 4px; padding: 1px 7px; border-radius: 999px; cursor: pointer;
+  font-family: inherit; font-size: 11px; font-weight: 900; color: #7a3a20;
+  background: #fff8ec; border: 1px solid #dcbe95;
+}
+@media (max-width: 359px) {
+  .rf8-row { gap: 6px; }
+  .rf8-btn { min-height: 42px; padding: 5px 3px; font-size: 11px; }
+}
+
+
 @keyframes rfPop { from { opacity: .35; transform: translateY(-5px); } to { opacity: 1; transform: none; } }
 .rf-lead {
   margin: 0 0 9px; padding: 7px 10px; border-radius: 11px;
@@ -11262,7 +11396,7 @@ body.pg-cert-on .ai-fab { display: none; }
   <div class="header-top">
     <img class="brand-logo" src="icons/icon-pro-header.png?v=182" alt="파크골프 AI 프로 — 골드 월계관 마스터스 메달리언" width="40" height="40" decoding="async">
     <div class="title" id="headerTitle">파크골프 경기위원장 조편성</div>
-    <span class="badge-ver">v2.30</span>
+    <span class="badge-ver">v2.31</span>
   </div>
   <div class="sub-status" id="headerStatus">참석 0명 · 선택 홀 0개 · 직전 이력 없음</div>
 </div>
@@ -11293,9 +11427,57 @@ body.pg-cert-on .ai-fab { display: none; }
       <div class="mbr-board">
         <div class="mbr-board-hd">
           <span class="mbr-kick">Park Golf Club · Clubhouse Member List</span>
-          <span class="mbr-vol" id="mbrVol">v2.30</span>
+          <span class="mbr-vol" id="mbrVol">v2.31</span>
         </div>
-        <h2 class="mbr-h1">클럽하우스 <em>출석·출전 명단</em></h2>
+        <!-- v1.50b : 🪧 클럽하우스 간판 리디자인 — 명조 명패 · 반대로 기운 채/색 · 손글씨 + 금빛 리본 (전부 인라인 SVG) -->
+        <h2 class="mbr-sign" aria-label="클럽하우스 출석·출전 명단">
+          <span class="sg-tag">클럽하우스</span>
+          <span class="sg-att" aria-hidden="true">출석</span>
+          <span class="sg-dot" aria-hidden="true"></span>
+          <span class="sg-ent" aria-hidden="true">출전</span>
+          <span class="sg-li" aria-hidden="true">명단<svg class="sg-stroke" viewBox="0 0 70 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2.5 8.6 Q 18 2 35 6.8 T 68 4.2" fill="none" stroke="#ffdc92" stroke-width="5" stroke-linecap="round" opacity=".97"/><path d="M9 10.4 Q 24 6.6 44 9" fill="none" stroke="#c98a2c" stroke-width="1.6" stroke-linecap="round" opacity=".55"/></svg></span>
+          <svg class="sg-ball" viewBox="0 0 64 56" aria-hidden="true" focusable="false">
+            <defs>
+              <radialGradient id="sgBallG" cx=".34" cy=".26" r=".84">
+                <stop offset="0" stop-color="#fffce4"/><stop offset=".36" stop-color="#ffd35c"/><stop offset=".76" stop-color="#f6961f"/><stop offset="1" stop-color="#cf6f16"/>
+              </radialGradient>
+              <linearGradient id="sgTeeG" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#f8eed8"/><stop offset="1" stop-color="#b08f63"/>
+              </linearGradient>
+            </defs>
+            <path d="M5 49 Q 31 43 57 49" fill="none" stroke="#2b0f06" stroke-width="2.6" stroke-linecap="round" opacity=".32"/>
+            <path d="M26.5 34.5 h9 l-2.4 10.5 h-4.2 z" fill="url(#sgTeeG)"/>
+            <circle cx="31" cy="22" r="15" fill="url(#sgBallG)"/>
+            <ellipse cx="24" cy="15.4" rx="5.4" ry="3.5" fill="#fffdf4" opacity=".78" transform="rotate(-26 24 15.4)"/>
+            <ellipse cx="38" cy="28" rx="4.6" ry="2.9" fill="#bf5d13" opacity=".30"/>
+            <path d="M47 43 q7.4 -9 14 -5.8 q-3.8 10.2 -14 5.8 z" fill="#3f9f5d"/>
+            <path d="M47.6 42.4 q6.2 -1.8 11.8 -4.4" fill="none" stroke="#2c7a44" stroke-width="1.2" stroke-linecap="round" opacity=".85"/>
+          </svg>
+          <svg class="sg-club" viewBox="0 0 52 100" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="sgGripG" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#7a5537"/><stop offset=".45" stop-color="#4a3121"/><stop offset="1" stop-color="#2a1a10"/>
+              </linearGradient>
+              <linearGradient id="sgShaftG" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#fff6de"/><stop offset=".42" stop-color="#e8d19c"/><stop offset="1" stop-color="#96763a"/>
+              </linearGradient>
+              <linearGradient id="sgHeadG" x1=".18" y1="0" x2=".86" y2="1">
+                <stop offset="0" stop-color="#9fb2c4"/><stop offset=".34" stop-color="#4b5b6a"/><stop offset="1" stop-color="#121b23"/>
+              </linearGradient>
+            </defs>
+            <g transform="rotate(11 26 50)">
+              <rect x="22.4" y="15" width="5.6" height="52" rx="2.6" fill="url(#sgShaftG)"/>
+              <rect x="20.2" y="2" width="10" height="21" rx="5" fill="url(#sgGripG)"/>
+              <rect x="20.2" y="8.4" width="10" height="2" rx="1" fill="#dcb87a" opacity=".92"/>
+              <rect x="20.2" y="15" width="10" height="2" rx="1" fill="#dcb87a" opacity=".92"/>
+              <rect x="21.4" y="60.4" width="7.6" height="4.8" rx="2.3" fill="#cfae6d"/>
+              <path d="M7.6 64.4 q18.4 -3.8 34.8 0 q5 1.1 5 6 v11.4 q0 7.4 -7.6 7.4 H10.2 q-7.6 0 -7.6 -7.4 V70.4 q0 -4.9 5 -6 z"
+                    fill="url(#sgHeadG)" stroke="#dbe8f6" stroke-width="1.5" stroke-opacity=".45"/>
+              <path d="M12.4 67.4 q13.6 -2.4 26.4 0" stroke="#eaf4ff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".8"/>
+              <ellipse cx="25.6" cy="88.6" rx="16.8" ry="2.8" fill="#08111a" opacity=".42"/>
+            </g>
+          </svg>
+        </h2>
         <p class="mbr-board-sub">이름 한 번이면 오늘 출석, 카드를 열면 조장·등급·배우자까지. 이 명단이 그대로 오늘의 조편성이 됩니다.</p>
         <div class="mbr-path" id="mbrPath" role="group" aria-label="회원 명단 빠른 길잡이">
           <button type="button" class="mbr-path-btn" id="mbrPathAttend" onclick="mbrPathGo('attend')" aria-label="① 출석 체크 — 오늘 참석 명단으로 이동"><b>①</b>출석 체크</button>
@@ -11356,21 +11538,30 @@ body.pg-cert-on .ai-fab { display: none; }
     <div class="mbr-empty" id="mbrEmptyNote" style="display:none;"></div>
     <p class="mbr-count" id="memberCountLabel">전체 회원 / 오늘 참석 (0 / 0명)</p>
 
-    <div class="mbr-lab"><b>2</b>명단 도구 — 일괄 입력 · 저장 · 부부 · 분리</div>
-    <div class="card">
-      <div class="card-title">
-        <span>📋 전체 명단 입력</span>
-        <button class="btn btn-soft btn-sm" onclick="loadSample()">샘플 24명</button>
-      </div>
-      <p class="hint">카톡 공지나 회원 명단을 그대로 붙여넣으세요. (쉼표, 줄바꿈, 번호 자동 정리)</p>
+    <div class="mbr-lab"><b>2</b>명단 일괄 관리 — 붙여넣기 · 저장 · 복사 · 파일</div>
+    <div class="card" style="padding-top:12px;">
+    <div class="rf8" id="rf8Member" style="margin-top:0;">
+      <p class="rf8-hint">카톡 공지나 회원 명단을 <b>그대로 붙여넣으세요</b> — <b>쉼표 · 줄바꿈 · 띄어쓰기 · 빗금(/)</b> 아무거나 괜찮고, <b>번호(1.&nbsp;2.)·괄호</b>는 저절로 지웁니다.<br>예) <code>1. 홍길동, 2. 김철수 3. 이영희</code><button type="button" class="rf8-mini" onclick="loadSample()">샘플 24명</button></p>
       <textarea id="bulkInput" rows="3" placeholder="예: 1. 홍길동, 2. 김철수, 3. 이영희..."></textarea>
-      <div class="btn-row">
-        <button class="btn btn-primary" onclick="addBulkMembers()">명단에 추가하기</button>
-        <button class="btn btn-outline btn-sm" onclick="clearAllMembers()">전체 비우기</button>
+      <div class="rf8-row r3">
+        <button type="button" class="rf8-btn primary" onclick="rf8Apply('member')">✅ 일괄 등록</button>
+        <button type="button" class="rf8-btn" onclick="rf8ClearInput('member')">⌫ 입력칸 지우기</button>
+        <button type="button" class="rf8-btn danger" onclick="rf8ClearAll('member')">🗑️ 전체 삭제</button>
       </div>
+      <div class="rf8-row r2">
+        <button type="button" class="rf8-btn soft" onclick="rf8Save('member')">💾 저장</button>
+        <button type="button" class="rf8-btn soft" onclick="rf8Load('member')">📂 저장된 명단 불러오기</button>
+      </div>
+      <div class="rf8-row r3">
+        <button type="button" class="rf8-btn" onclick="rf8Copy('member')">📋 복사</button>
+        <button type="button" class="rf8-btn" onclick="rf8Paste('member')">📥 클립보드 붙여넣기</button>
+        <button type="button" class="rf8-btn" onclick="rf8Export('member')">📤 파일 저장</button>
+      </div>
+      <div class="rf8-note" id="rf8NoteMember"></div>
+    </div>
     </div>
 
-    </div><!-- /rf-sec attend -->
+        </div><!-- /rf-sec attend -->
 
     <div class="rf-sec" id="rfSecNewbie" data-rf-sec="newbie" hidden>
     <div class="card">
@@ -11384,6 +11575,25 @@ body.pg-cert-on .ai-fab { display: none; }
       <div class="chips nb-toggle-wrap" id="newbieToggleChips"></div>
       <div class="nb-sub">🌱 지정된 신입</div>
       <div class="chips" id="newbieChips" style="margin-top:6px;"></div>
+      <div class="rf8" id="rf8Newbie">
+        <p class="rf8-hint">신입 이름을 <b>한 번에 붙여넣으세요</b> — <b>쉼표 · 줄바꿈 · 띄어쓰기 · 빗금(/)</b> 아무거나 괜찮습니다. 명단에 없는 이름은 <b>회원으로 새로 등록</b>하고 바로 🌱 신입으로 표시합니다.</p>
+        <textarea id="bulkNewbieInput" rows="2" placeholder="예: 홍길동, 김철수&#10;이영희 박민수"></textarea>
+        <div class="rf8-row r3">
+          <button type="button" class="rf8-btn primary" onclick="rf8Apply('newbie')">✅ 일괄 등록</button>
+          <button type="button" class="rf8-btn" onclick="rf8ClearInput('newbie')">⌫ 입력칸 지우기</button>
+          <button type="button" class="rf8-btn danger" onclick="rf8ClearAll('newbie')">🗑️ 전체 삭제</button>
+        </div>
+        <div class="rf8-row r2">
+          <button type="button" class="rf8-btn soft" onclick="rf8Save('newbie')">💾 저장</button>
+          <button type="button" class="rf8-btn soft" onclick="rf8Load('newbie')">📂 저장된 명단 불러오기</button>
+        </div>
+        <div class="rf8-row r3">
+          <button type="button" class="rf8-btn" onclick="rf8Copy('newbie')">📋 복사</button>
+          <button type="button" class="rf8-btn" onclick="rf8Paste('newbie')">📥 클립보드 붙여넣기</button>
+          <button type="button" class="rf8-btn" onclick="rf8Export('newbie')">📤 파일 저장</button>
+        </div>
+        <div class="rf8-note" id="rf8NoteNewbie"></div>
+      </div>
     </div>
     </div><!-- /rf-sec newbie -->
 
@@ -11449,23 +11659,25 @@ body.pg-cert-on .ai-fab { display: none; }
         <button class="btn btn-rose" style="flex:1" onclick="addCouple()">부부 쌍 등록</button>
       </div>
       <div style="margin-top:10px; padding-top:10px; border-top:1px dashed var(--line);">
-        <p class="hint" style="margin-bottom:6px;">부부 명단 한 번에 붙여넣기 — <b>콤마 · 줄바꿈 · 띄어쓰기 · 빗금(/) · 하이픈(-)</b> 아무거나 괜찮습니다.<br>예) <code>김영수-이순자, 박철호 최미경</code> · <code>이철수/박미자</code></p>
-        <textarea id="bulkCoupleInput" rows="2" placeholder="김영수-이순자, 박철호 최미경&#10;이철수/박미자"></textarea>
-        <div class="btn-row">
-          <button class="btn btn-primary" style="flex:1; min-height:44px; font-size:15px;" onclick="addBulkCouples()">부부 일괄 등록</button>
-          <button class="btn btn-outline btn-sm" onclick="clearBulkCoupleInput()">입력칸 지우기</button>
-          <button class="btn btn-rose btn-sm" onclick="clearAllCouples()">부부 전체 삭제</button>
+        <div class="rf8" id="rf8Couple">
+          <p class="rf8-hint">부부 명단 한 번에 붙여넣기 — <b>콤마 · 줄바꿈 · 띄어쓰기 · 빗금(/) · 하이픈(-)</b> 아무거나 괜찮습니다.<br>예) <code>김영수-이순자, 박철호 최미경</code> · <code>이철수/박미자</code></p>
+          <textarea id="bulkCoupleInput" rows="2" placeholder="김영수-이순자, 박철호 최미경&#10;이철수/박미자"></textarea>
+          <div class="rf8-row r3">
+            <button type="button" class="rf8-btn primary" onclick="rf8Apply('couple')">✅ 일괄 등록</button>
+            <button type="button" class="rf8-btn" onclick="rf8ClearInput('couple')">⌫ 입력칸 지우기</button>
+            <button type="button" class="rf8-btn danger" onclick="rf8ClearAll('couple')">🗑️ 전체 삭제</button>
+          </div>
+          <div class="rf8-row r2">
+            <button type="button" class="rf8-btn soft" onclick="rf8Save('couple')">💾 저장</button>
+            <button type="button" class="rf8-btn soft" onclick="rf8Load('couple')">📂 저장된 명단 불러오기</button>
+          </div>
+          <div class="rf8-row r3">
+            <button type="button" class="rf8-btn" onclick="rf8Copy('couple')">📋 복사</button>
+            <button type="button" class="rf8-btn" onclick="rf8Paste('couple')">📥 클립보드 붙여넣기</button>
+            <button type="button" class="rf8-btn" onclick="rf8Export('couple')">📤 파일 저장</button>
+          </div>
+          <div class="rf8-note" id="rf8NoteCouple"></div>
         </div>
-        <div class="btn-row">
-          <button class="btn btn-primary btn-sm" style="flex:1" onclick="saveCouplesPreset()">💾 부부명단 저장</button>
-          <button class="btn btn-soft btn-sm" style="flex:1" onclick="loadCouplesPreset()">📂 저장된 부부 불러오기</button>
-        </div>
-        <div class="btn-row">
-          <button class="btn btn-soft btn-sm" style="flex:1" onclick="copyCouplesText()">📋 부부명단 복사</button>
-          <button class="btn btn-outline btn-sm" style="flex:1" onclick="pasteCouplesFromClipboard()">📥 클립보드 붙여넣기</button>
-          <button class="btn btn-outline btn-sm" style="flex:1" onclick="exportCouplesFile()">📤 파일 저장</button>
-        </div>
-        <div id="savedCouplesHint" class="hint" style="margin-top:4px;"></div>
       </div>
       <div id="coupleList"></div>
     </div>
@@ -11476,7 +11688,6 @@ body.pg-cert-on .ai-fab { display: none; }
     <div class="card">
       <div class="card-title">
         <span>🚫 같은 조 금지 (분리) 쌍 · 그룹</span>
-        <button class="btn btn-outline btn-sm" onclick="clearForbidGroups()">모두 해제</button>
       </div>
       <p class="hint">부부 말고도 <b>같은 조에 넣으면 안 되는 분</b>을 2~4명 골라 등록하세요. (친목·실력균형·진행 등) 조편성 때 서로 다른 조로 나뉘고, 결과 화면에 제약 건수와 충돌이 표시됩니다.</p>
       <div class="chips" id="forbidPickChips"></div>
@@ -11487,6 +11698,25 @@ body.pg-cert-on .ai-fab { display: none; }
       <div class="btn-row">
         <button class="btn btn-primary" style="flex:1; min-height:44px; font-size:15px;" onclick="addForbidGroup()">🚫 같은 조 금지 추가</button>
         <button class="btn btn-outline btn-sm" onclick="clearForbidPick()">선택 취소</button>
+      </div>
+      <div class="rf8" id="rf8Forbid">
+        <p class="rf8-hint">같은 조에 넣지 않을 <b>이름 짝을 한 번에</b> 붙여넣으세요 — <b>쉼표 · 줄바꿈 · 하이픈(-) · 빗금(/)</b>. 3~4명도 <code>가-나-다</code>처럼 한 줄에 적으면 한 묶음이 됩니다.<br>예) <code>김영수-박철호, 이순자/최미경</code></p>
+        <textarea id="bulkForbidInput" rows="2" placeholder="김영수-박철호, 이순자/최미경&#10;정대성 한정숙"></textarea>
+        <div class="rf8-row r3">
+          <button type="button" class="rf8-btn primary" onclick="rf8Apply('forbid')">✅ 일괄 등록</button>
+          <button type="button" class="rf8-btn" onclick="rf8ClearInput('forbid')">⌫ 입력칸 지우기</button>
+          <button type="button" class="rf8-btn danger" onclick="rf8ClearAll('forbid')">🗑️ 전체 삭제</button>
+        </div>
+        <div class="rf8-row r2">
+          <button type="button" class="rf8-btn soft" onclick="rf8Save('forbid')">💾 저장</button>
+          <button type="button" class="rf8-btn soft" onclick="rf8Load('forbid')">📂 저장된 명단 불러오기</button>
+        </div>
+        <div class="rf8-row r3">
+          <button type="button" class="rf8-btn" onclick="rf8Copy('forbid')">📋 복사</button>
+          <button type="button" class="rf8-btn" onclick="rf8Paste('forbid')">📥 클립보드 붙여넣기</button>
+          <button type="button" class="rf8-btn" onclick="rf8Export('forbid')">📤 파일 저장</button>
+        </div>
+        <div class="rf8-note" id="rf8NoteForbid"></div>
       </div>
       <div id="forbidGroupList"></div>
     </div>
@@ -21988,6 +22218,235 @@ function pasteCouplesFromClipboard() {
 }
 
 
+
+/* ================= v1.50b : 4타일 공통 8단추 일괄 관리 =================
+   출석·추가 / 신입 관리 / 부부 관리 / 같은 조 금지 — 네 타일이 똑같은 8단추 구조를 쓴다.
+   ① 붙여넣기 → ② 일괄 등록·입력칸 지우기·전체 삭제 → ③ 저장·불러오기 → ④ 복사·붙여넣기·파일 저장 */
+var RF8 = {
+  member: { key: "parkgolf_rf8_members_v1", ta: "bulkInput",        note: "rf8NoteMember", label: "회원 명단",     unit: "명" },
+  newbie: { key: "parkgolf_rf8_newbies_v1", ta: "bulkNewbieInput",  note: "rf8NoteNewbie", label: "신입 명단",     unit: "명" },
+  couple: { key: "parkgolf_saved_couples_v1", ta: "bulkCoupleInput", note: "rf8NoteCouple", label: "부부 명단",     unit: "쌍" },
+  forbid: { key: "parkgolf_rf8_forbid_v1",  ta: "bulkForbidInput", note: "rf8NoteForbid", label: "같은 조 금지 명단", unit: "건" }
+};
+
+function rf8Lines(kind) {
+  if (kind === "member") return (state.members || []).map(m => m.name).filter(Boolean);
+  if (kind === "newbie") return (state.members || []).filter(m => m.newbie).map(m => m.name);
+  if (kind === "couple") return (state.couples || []).map(c => Array.isArray(c) ? c.join("-") : String(c)).filter(Boolean);
+  if (kind === "forbid") return getForbidGroups().map(g => g.join("-"));
+  return [];
+}
+
+function rf8Count(kind) { return rf8Lines(kind).length; }
+
+function rf8Apply(kind) {
+  if (kind === "member") return addBulkMembers();
+  if (kind === "newbie") return addBulkNewbies();
+  if (kind === "couple") return addBulkCouples();
+  if (kind === "forbid") return addBulkForbidPairs();
+}
+
+function rf8ClearInput(kind) {
+  var cfg = RF8[kind]; if (!cfg) return;
+  var el = document.getElementById(cfg.ta);
+  if (el) el.value = "";
+  showToast("입력칸을 비웠습니다.");
+}
+
+function rf8ClearAll(kind) {
+  if (kind === "member") return pgAskClearMembers();
+  if (kind === "newbie") return clearAllNewbies();
+  if (kind === "couple") return clearAllCouples();
+  if (kind === "forbid") return clearForbidGroups();
+}
+
+function rf8RefreshNote(kind) {
+  var cfg = RF8[kind]; if (!cfg || !cfg.note) return;
+  var el = document.getElementById(cfg.note); if (!el) return;
+  var txt = "지금 " + rf8Count(kind) + cfg.unit;
+  try {
+    var raw = localStorage.getItem(cfg.key);
+    if (raw) {
+      var d = JSON.parse(raw);
+      var n = Array.isArray(d.lines) ? d.lines.length : (Array.isArray(d.couples) ? d.couples.length : 0);
+      txt += " · 저장본 " + n + cfg.unit + (d.savedAt ? " (" + d.savedAt + ")" : "");
+    } else {
+      txt += " · 저장본 없음";
+    }
+  } catch (e) {}
+  el.textContent = txt;
+}
+
+function rf8RefreshAll() { Object.keys(RF8).forEach(function (k) { try { rf8RefreshNote(k); } catch (e) {} }); }
+
+function rf8Save(kind) {
+  var cfg = RF8[kind]; if (!cfg) return;
+  var lines = rf8Lines(kind);
+  if (!lines.length) { showToast("먼저 " + cfg.label + "을 1" + cfg.unit + " 이상 등록해 주세요."); return; }
+  try {
+    var payload = { savedAt: new Date().toLocaleString("ko-KR"), kind: kind, lines: lines };
+    if (kind === "couple") payload.couples = JSON.parse(JSON.stringify(state.couples || []));
+    localStorage.setItem(cfg.key, JSON.stringify(payload));
+    rf8RefreshNote(kind);
+    showToast("💾 " + cfg.label + " " + lines.length + cfg.unit + " 저장 완료! 다음에는 [📂 저장된 명단 불러오기]로 꺼내 쓰세요.");
+  } catch (e) {
+    showToast("저장에 실패했습니다. [📤 파일 저장]을 이용해 주세요.");
+  }
+}
+
+function rf8Load(kind) {
+  var cfg = RF8[kind]; if (!cfg) return;
+  var raw = null;
+  try { raw = localStorage.getItem(cfg.key); } catch (e) {}
+  if (!raw) { showToast("먼저 [💾 저장]으로 저장해 둔 " + cfg.label + "이 없습니다."); return; }
+  var lines = [];
+  try {
+    var d = JSON.parse(raw);
+    if (Array.isArray(d.lines)) lines = d.lines;
+    else if (Array.isArray(d.couples)) lines = d.couples.map(function (c) { return Array.isArray(c) ? c.join("-") : String(c); });
+  } catch (e) {
+    lines = String(raw).split(/\r?\n/);
+  }
+  lines = lines.filter(function (s) { return s && String(s).trim(); });
+  if (!lines.length) { showToast("저장된 " + cfg.label + "이 비어 있습니다."); return; }
+  var ta = document.getElementById(cfg.ta);
+  if (ta) ta.value = lines.join("\n");
+  rf8Apply(kind);
+}
+
+function rf8Copy(kind) {
+  var cfg = RF8[kind]; if (!cfg) return;
+  var lines = rf8Lines(kind);
+  if (!lines.length) { showToast("복사할 " + cfg.label + "이 없습니다."); return; }
+  var text = lines.join("\n");
+  var ta = document.getElementById("kakaoPreviewText");
+  if (ta) ta.value = text;
+  var ttl = document.getElementById("kakaoModalTitle");
+  if (ttl) ttl.textContent = "📋 " + cfg.label + " 복사";
+  var st = document.getElementById("kakaoCopyStatus");
+  if (st) st.textContent = cfg.label + " " + lines.length + cfg.unit + "을 준비했습니다. 카톡·메모장에 붙여넣으세요.";
+  var modal = document.getElementById("kakaoModal");
+  if (modal) modal.classList.add("open");
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function () {
+      showToast("📋 " + cfg.label + " " + lines.length + cfg.unit + "이 복사되었습니다!");
+    }).catch(function () {
+      var ok = fallbackCopyText(text);
+      showToast(ok ? "📋 " + cfg.label + "이 복사되었습니다!" : "아래 칸에서 길게 눌러 복사해 주세요.");
+    });
+  } else {
+    var ok2 = fallbackCopyText(text);
+    showToast(ok2 ? "📋 " + cfg.label + "이 복사되었습니다!" : "아래 칸에서 길게 눌러 복사해 주세요.");
+  }
+}
+
+function rf8Paste(kind) {
+  var cfg = RF8[kind]; if (!cfg) return;
+  var el = document.getElementById(cfg.ta);
+  if (!el) return;
+  if (navigator.clipboard && navigator.clipboard.readText) {
+    navigator.clipboard.readText().then(function (txt) {
+      if (!txt || !txt.trim()) { showToast("클립보드가 비어 있습니다. " + cfg.label + "을 먼저 복사해 주세요."); return; }
+      el.value = txt.trim();
+      showToast("붙여넣었습니다. [✅ 일괄 등록]을 눌러 주세요.");
+    }).catch(function () {
+      try { el.focus(); } catch (e) {}
+      showToast("입력칸을 길게 눌러 '붙여넣기'를 사용해 주세요.");
+    });
+  } else {
+    try { el.focus(); } catch (e) {}
+    showToast("입력칸을 길게 눌러 '붙여넣기'를 사용해 주세요.");
+  }
+}
+
+function rf8Export(kind) {
+  var cfg = RF8[kind]; if (!cfg) return;
+  var lines = rf8Lines(kind);
+  if (!lines.length) { showToast("저장할 " + cfg.label + "이 없습니다."); return; }
+  var fname = "파크골프_" + cfg.label.replace(/\s+/g, "") + "_" + getTodayIso() + ".txt";
+  var ok = triggerTextDownload(fname, lines.join("\r\n"), "text/plain");
+  if (ok) showToast("📤 " + cfg.label + " " + lines.length + cfg.unit + " 파일 저장 완료!");
+  else rf8Copy(kind);
+}
+
+/* 🌱 신입 명단 한 번에 — 명단에 없으면 회원으로 새로 만들고 바로 신입 표시 */
+function addBulkNewbies() {
+  var el = document.getElementById("bulkNewbieInput");
+  var raw = el ? el.value.trim() : "";
+  if (!raw) { showToast("먼저 위 칸에 신입 이름을 적어 주세요. (예: 홍길동, 김철수)"); return; }
+  var names = parseNames(raw);
+  if (!names.length) { showToast("이름을 읽지 못했습니다. 쉼표·줄바꿈으로 구분해 주세요."); return; }
+  var made = 0, marked = 0;
+  names.forEach(function (n) {
+    var m = (state.members || []).find(function (x) { return x.name === n; });
+    if (!m) { state.members.push({ name: n, active: true, newbie: true }); made++; marked++; return; }
+    if (!m.newbie) { m.newbie = true; marked++; }
+  });
+  if (marked && el) el.value = "";
+  saveState();
+  renderAll();
+  try { syncNewbieUI(); } catch (e) {}
+  if (marked) showToast("🌱 신입 " + marked + "명 지정 완료" + (made ? " (새 회원 " + made + "명 포함)" : "") + "!");
+  else showToast("이미 모두 신입으로 지정되어 있습니다.");
+}
+
+/* 🚫 같은 조 금지 — '이름-이름' · '이름/이름' · '이름 이름' 한 줄 = 한 묶음 (2~4명) */
+function parseForbidGroups(raw) {
+  var groups = [], leftover = [];
+  var OK = /^[가-힣a-zA-Z0-9]{1,12}$/;
+  String(raw || "").replace(/[()\[\]{}]/g, " ")
+    .split(/[\n;、]+/).map(function (s) { return s.trim(); }).filter(Boolean)
+    .forEach(function (chunk) {
+      /* 콤마는 '짝과 짝'을 가르는 자리 — 한 줄에 쉼표로 여러 짝을 적어도 된다 */
+      chunk.split(/\s*,\s*/).forEach(function (piece) {
+        var noNum = piece.replace(/^\s*(?:\d+[.)]\s*|[①-⑳]\s*)/, "")
+          .replace(/[♥♡↔⇔=~·•➡–—:&+]/g, "-").trim();
+        if (!noNum) return;
+        var names = noNum.split(/\s*(?:-|\/|vs|VS)\s*/).map(function (s) { return s.trim(); })
+          .filter(function (n) { return OK.test(n); });
+        if (names.length >= 2) { groups.push(names.slice(0, 4)); return; }
+        if (names.length === 1) { leftover.push(names[0]); return; }
+        /* 공백으로만 구분된 경우 (예: '정대성 한정숙') */
+        var bySpace = noNum.split(/\s+/).filter(function (n) { return OK.test(n); });
+        if (bySpace.length >= 2) groups.push(bySpace.slice(0, 4));
+        else if (bySpace.length === 1) leftover.push(bySpace[0]);
+      });
+    });
+  for (var i = 0; i + 1 < leftover.length; i += 2) groups.push([leftover[i], leftover[i + 1]]);
+  return groups;
+}
+
+function addBulkForbidPairs() {
+  var el = document.getElementById("bulkForbidInput");
+  var raw = el ? el.value.trim() : "";
+  if (!raw) { showToast("먼저 위 칸에 같은 조에 넣지 않을 이름을 적어 주세요. (예: 김영수-박철호)"); return; }
+  var groups = parseForbidGroups(raw);
+  if (!groups.length) { showToast("이름 짝을 읽지 못했습니다. '이름-이름' 형태로 적어 주세요."); return; }
+  if (!Array.isArray(state.forbidPairs)) state.forbidPairs = [];
+  var added = 0, skipped = 0, made = 0;
+  groups.forEach(function (g) {
+    g.forEach(function (n) {
+      if (!(state.members || []).some(function (m) { return m.name === n; })) {
+        state.members.push({ name: n, active: true });
+        made++;
+      }
+    });
+    var same = state.forbidPairs.some(function (p) {
+      var mem = (Array.isArray(p) ? p : ((p && p.members) || [])).filter(Boolean);
+      return mem.length === g.length && g.every(function (n) { return mem.indexOf(n) >= 0; });
+    });
+    if (same) { skipped++; return; }
+    state.forbidPairs.push({ members: g.slice(), reason: "" });
+    added++;
+  });
+  if (added && el) el.value = "";
+  saveState();
+  renderAll();
+  try { renderForbidGroups(); } catch (e) {}
+  if (added) showToast("🚫 같은 조 금지 " + added + "건 등록 완료" + (skipped ? " (이미 있던 " + skipped + "건 제외)" : "") + (made ? " · 새 회원 " + made + "명" : "") + "!");
+  else if (skipped) showToast("이미 등록되어 있는 묶음 " + skipped + "건입니다.");
+  else showToast("새로 등록할 묶음을 찾지 못했습니다. 이름을 확인해 주세요.");
+}
 
 /* ---------- 메모 공지 포스터(캔버스) ---------- */
 function renderMemoPosterCanvas() {
@@ -62736,6 +63195,7 @@ function rfCloseSec() {
 function rfTile(sec) {
   rfVibe();
   rfOpenSec(sec, true);
+  try { rf8RefreshAll(); } catch (e) {}
   if (sec === "newbie") { try { renderNewbiePicker(); } catch (e) {} }
   if (sec === "couple") { try { renderCoupleSelects(); renderCouples(); } catch (e) {} }
   if (sec === "forbid") { try { renderForbidGroups(); renderForbidPickChips(); } catch (e) {} }
@@ -63520,6 +63980,7 @@ function rfInit() {
     if (add) add.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); rfQuickAdd(); } });
     var ta = rfEl("rfKakaoText");
     if (ta) ta.addEventListener("input", function () { RF.clearArm = false; });
+    try { rf8RefreshAll(); } catch (e) {}
     rfHookRender();
     rfAfterRender();
   } catch (e) {}
@@ -64882,7 +65343,7 @@ body.marker-mode #pgEasyPill, body.marker-mode #pgEasy{ display:none !important;
    ============================================================================ */
 (function () {
   "use strict";
-  var VER = "v2.30";
+  var VER = "v2.31";
   var K_STATE = "parkgolf_draw_v1_state";
   var K_SAFE = "parkgolf_safe_state_v1";
   var K_META = "parkgolf_safe_meta_v1";
@@ -66831,7 +67292,7 @@ body.pgt-lock{ overflow:hidden !important; }
       </section>
     </div>
     <div class="pgt-sheet-ft">
-      <span class="ver">© 2026 파크골프슈퍼마니아 · v2.30</span>
+      <span class="ver">© 2026 파크골프슈퍼마니아 · v2.31</span>
       <button type="button" class="pgt-ok" onclick="pgThemeInfoClose()">확인했습니다</button>
     </div>
   </div>
@@ -67223,7 +67684,7 @@ body.pgt-lock{ overflow:hidden !important; }
    ============================================================================ */
 (function () {
   "use strict";
-  var VER = "v2.30";
+  var VER = "v2.31";
   var K_SEL = "pg_course_sel_v1";
   var K_CUS = "pg_custom_courses_v1";
   var DEF_ID = "ydp";          /* 기본 샘플 구장 — 영등포 양평누리 파크골프장(A~D 36홀 파132) */
@@ -67684,7 +68145,7 @@ body.pgt-lock{ overflow:hidden !important; }
 })();
 </script>
 <!-- ============================================================================
-     v1.49b(범용) / v2.30(비밀병기) — 📄📊📝 파일로 저장 (PDF · 엑셀 .xls · 워드·한글 .doc)
+     v1.50b(범용) / v2.31(비밀병기) — 📄📊📝 파일로 저장 (PDF · 엑셀 .xls · 워드·한글 .doc)
      ① 🖨️ 대자보용 성적표 · 🖨️ 비상용 명단·수기표 미리보기에 [📄 PDF 저장][📊 엑셀][📝 워드·한글] —
         PDF 는 미리보기에서 고른 A4 / A3 용지를 그대로 따릅니다.
      ② 3 조편성 도구 줄 아래 [📄 대진표 PDF][📊 엑셀][📝 워드·한글].
@@ -67725,7 +68186,7 @@ body.pgt-lock{ overflow:hidden !important; }
 </style>
 <script id="pgExportV149Js">
 /* ============================================================================
-   v1.49b(범용) / v2.30(비밀병기) — 📄📊📝 파일로 저장 동작부
+   v1.50b(범용) / v2.31(비밀병기) — 📄📊📝 파일로 저장 동작부
    · PDF   : 이 폰에서 표를 직접 캔버스에 그려 PDF 1.4 로 묶습니다(외부 서버 0 · 외부 라이브러리 0).
              A4 595.28×841.89pt · A3 841.89×1190.55pt, 넘치면 여러 쪽으로 나눕니다(표 머리 반복).
    · 엑셀  : UTF-8 BOM + <meta charset> 로 .xls(MS 엑셀·한셀에서 한글 그대로).
@@ -67734,7 +68195,7 @@ body.pgt-lock{ overflow:hidden !important; }
    ============================================================================ */
 (function () {
   "use strict";
-  var VER = "v2.30";
+  var VER = "v2.31";
   var DPI = 150;                                  /* 인쇄용 해상도 */
   var S = DPI / 72;                               /* pt → px */
   var FAM = '"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR",sans-serif';
