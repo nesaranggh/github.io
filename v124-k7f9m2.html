@@ -90,12 +90,16 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#d4af37">
+<!-- v2.24 : 🛡️ 실전 안전 패키지 — 데이터 무손실(자동 안전 사본·실수 비우기 방지) · 💾 전체 백업/불러오기(.json)
+     · 👥 회원 누적 성적(참가·평균·베스트·추이) · 📤 개인 성적표 카톡 공유 · 🖨️ 대자보용 성적표 / 비상용 명단·수기표 A4 인쇄
+     · 🐣 초간단 3단계 ① 안에서 💑 부부 일괄 / 🌱 신입 일괄 / 📷 사진 OCR 등록
+     · 다듬기 ② : 🐣 ② 조 뽑기 안 🪑 3인조 배려 칩(일반/20%/30%) · 🚫 같은 조 제외 · 🌱 신입 자리(1번 경험자 + 2~4번 무작위) · 이름 아래 작은 '신입' 표시 -->
 <!-- v2.23 : 🏆 4 성적 2트랙 + 🐣 초간단 3단계 모드 + ⚡ 5 공지 빈칸 5개 10초 공지 (범용 v1.42b와 같은 기능).
      ① 4 성적 맨 위 🧾 홀별 상세 / ⚡ 합계 타수만 스위치 — 홀별 상세 카드마다 [종이 합계] 대조(✅ 일치 통과 / ⚠️ 합계 불일치),
         [⚠️ 불일치만 보기] + 불일치·일치 숫자. 합계 타수만 모드는 큰 숫자 한 칸·즉시 순위·동타 처리·원탭 순위표 카톡 복사.
      ② 🐣 초간단 3단계 모드 — 헤더 아래 알약, ① 오늘 온 사람 ② 조 뽑기 ③ 카톡 복사. 같은 state·저장 키, 끄면 12탭 그대로.
      ③ ⚡ 5 공지 빈칸 5개 10초 공지 — 날짜·구장·집결시간·회비·보내는 사람(기억) → 본문·서명·포스터 실시간.
-     ④ 나머지 11개 탭·기능·저장 데이터·저장 키 그대로. v2.23 / sw v226 -->
+     ④ 나머지 11개 탭·기능·저장 데이터·저장 키 그대로. v2.24 / sw v227 -->
 <!-- v2.13 : ✍️ 5 공지 · 3 조편성 공지 프리셋을 '완전 자유 편집 × 백지 재창작 × 내 프리셋 풀'로.
      ① ✏️ 자유 편집 · 🧹 전체 비우고 새로 쓰기(두 번 눌러 확인 · 비우기 전으로 되돌리기) · ↺ 기본문 복원 · 💾 내 프리셋으로 저장.
      ② 내 공지 프리셋 — 5 공지에서 고치거나 새로 쓴 공지를 이름 붙여 localStorage(parkgolf_notice_pool_v213)에 저장하고
@@ -185,7 +189,7 @@
 <!-- v1.77 : 📸 9 학교 「AI 3초 스윙 진단」을 스크린 프로버전으로 전면 교체 — ① 어두운 단색 무대를 버리고 맑은 하늘·해·구름·먼 산·나무 숲·원근 페어웨이(깎은 잔디 줄무늬)·벙커·그린, 티박스 매트와 홀컵·붉은 깃발이 있는 실사풍 타석으로 다시 그렸습니다. ② 60mm 딤플 없는 파크골프공이 임팩트 뒤 실제로 날아가며 빛나는 탄도 트레이서·착지 링·바운스·먼지·거리 표시(48m/18m/6m)를 보여 주고, 드라이버는 힘찬 포물선+런, 어프로치는 부드러운 로브+스톱, 퍼팅은 잔디 위 매끈한 직선 롤링으로 샘플마다 다르게 날아갑니다. ③ 스틱맨을 폐기하고 모자(바이저)·얼굴·카라티·베스트·장갑 낀 손·바지·골프화에 그라데이션 음영과 지면 그림자를 갖춘 입체 스포츠 마네킹 골퍼로 다시 그렸고, 클럽도 원목 말렛 헤드+수직 카본 페이스+바닥 황동 솔+무광 카본 샤프트가 스윙 각도에 맞춰 회전합니다. ④ 반투명 에메랄드·골드 스윙 플레인 밴드와 선명한 클럽 헤드 잔상 라인(스윙 궤적선), 어드레스 50:50 → 백스윙 35:65 → 임팩트 70:30 → 피니시 85:15로 실시간 움직이는 체중이동 발판 게이지(모션플레이트)를 넣었습니다. ⑤ 상단에 반투명 다크글래스 키오스크 HUD(템포 2.8:1 · 진자 안정도 94% · 페이스 각 · 예상 비거리)를 띄우고, ▶재생·0.5배속·4단계 점프에 🐌 0.25배속 초슬로우 버튼을 더했습니다. ⑥ 내 영상·사진을 올렸을 때 척추각·어깨 수평선·스윙 아크 기준선을 겹쳐 보는 ‘📐 나스모 기준선’ 토글(기본 ON)을 넣었고, 교실 TV 수업 모드 6단계(swgBigCanvas)도 같은 렌더러를 써서 TV에서 0.25배속까지 됩니다. 기존 촬영·샘플·나란히/겹쳐·교정 포인트 음성·1·4주차 기록·저장 데이터·주소는 그대로이고, 공용 SW 캐시 v178·아이콘/manifest 쿼리 ?v=178로 올렸습니다. -->
 <!-- v1.76 : 🗑️ 5 공지 '인물 감사 엽서형'에서 초록 지도자 테마를 완전히 걷어냈습니다 — 캐릭터 선택 버튼과 기본값, 이미지를 모두 지우고 남 임원진(네이비 점퍼)·여 임원진(핑크 점퍼) 2종만 남겼습니다. 예전에 초록을 골라 저장해 둔 설정은 앱을 열 때 자동으로 남 임원진으로 바뀌고, 3 조편성의 [💌 감사 카드 만들기]에서도 두 종만 씁니다. 프리셋 이름은 '마무리 감사(2종)', 안내 문구도 2종 기준으로 다듬었습니다. 함께 🌅 집결 안내 일러스트형 모양을 새로 넣었습니다 — 회원님들께 인사하는 일러스트(notices/gathering_illust.webp, 1000px WebP) 위에 날짜는 가운데 달력, 시간·장소는 큰 배너, 내용은 오른쪽 점선 말풍선, 인사·서명은 아래 띠에 얹고, [원본 이미지 그대로 저장]도 됩니다. 🌅 아침 리마인드 프리셋과 3 조편성 [🌅 집결 안내 카드]가 이 모양으로 바로 이어집니다. 기능·저장 데이터·주소는 그대로, 공용 SW 캐시 v177. -->
 <!-- v1.75 : 📢 범용·비밀병기 공지 탭 대폭 강화 — ① 5 공지 프리셋 4종→14종(규칙·경기 / 날씨·안전 / 모임·행사 / 회원·운영 4묶음: 로컬룰·에티켓10가지·협회대회요강·우천휴장·폭염한파·아침리마인드·회식·월례회·번개라운딩·홀인원축하·정기총회·신입환영·회비결산·마무리감사)을 누르면 제목·본문·날짜·장소·시간·회비와 어울리는 모양까지 한 번에 세팅 ② 공지 모양 3종→8종 — 🦸 에티켓 10컷형(원본 인포그래픽 10컷 그대로 + 아래 날짜·모임명·서명 띠) · 💌 인물 감사 엽서형(네이비 남 임원진/핑크 여 임원진 2종, 오른쪽 메모지에 제목·본문, 아래 종이 쪽지에 인사말, 나무 팻말에 서명, '원본 이미지 그대로' 토글) · 📰 스포츠 신문 특보형(제호·속보 배지·헤드라인·리드·정보표·2단 기사) · 🎫 D-Day 티켓형(날짜로 D-Day 자동 계산, 절취선 스텁·체크리스트·바코드) · 🚨 긴급 기상·결산 영수증형(지그재그 영수증·품목/금액·합계) ③ 3 조편성 공지 — 공지란 위 원클릭 칩 6종(📍집결·주차 📜로컬룰 ☔우천·안전 🍻식사·뒷풀이 💌마무리감사 ✅핵심에티켓), [🎨 에티켓 10가지 저장]·[💌 감사 카드 만들기] 빠른 연결, 대진표 PNG 하단을 구분선·📢 공지사항 뱃지·넉넉한 여백의 카드형 푸터로 개편(글자별 글꼴·색·공지 바탕색 유지), 카톡 복사에 공지사항+핵심 에티켓 한 줄 추가 ④ 새 이미지 4장을 notices/ 에 1000px WebP(약 220KB)로 최적화해 저장소 용량 절약. 공용 SW 캐시 v176. -->
-<title>파크골프 경기위원장 · 조편성·공지·코스공략·3D드론뷰·AI학교·3D입체스윙스튜디오·교실TV수업모드·4주전후기록·기관보고서·기록원스코어카드·전국예약컨시어지·XR파크룸수업OS·파크핏4주성과리포트·구장팟캐스트서머리·AI캐디팟캐스트·성우배속0.1단위·프로캐디야디지북·오디오스튜디오데크·홀퀵점프·필드메모·라이브리더보드·원탭스텝퍼·포디움시상·드래프트본부·팀컬러조카드·규칙키캡·지식도감·플립퀴즈·암기장·매거진공지포스터스튜디오·테마스킨3종·낙관스탬프·아카데미캠퍼스·코치보드·4주커리큘럼·3D강의키캡·코치노트·클럽하우스로스터·원탭출석부·회원카드데크·레프리심판실·규칙보드·컨트롤데크·시뮬레이션프리뷰·프리셋키캡6종·시즌아카이브볼트·라운드타임라인·클럽통계대시보드·공지자유편집·백지재창작·내공지프리셋·신작프리셋4종·자격패스포트·국가협회자격·두문자암기·3분구술모의면접·함정퀴즈·60타채점·우리집한조만화책판형·손글씨·말풍선·8공략4서브탭·지각배려3인조20%·여유1석·우리집한조박티샷패밀리·4인1조조편성칩·카메오2개조8인매치·로스터퓨전5허브·초성점프원탭알약·카톡사진자동등록 v2.23</title>
+<title>파크골프 경기위원장 · 조편성·공지·코스공략·3D드론뷰·AI학교·3D입체스윙스튜디오·교실TV수업모드·4주전후기록·기관보고서·기록원스코어카드·전국예약컨시어지·XR파크룸수업OS·파크핏4주성과리포트·구장팟캐스트서머리·AI캐디팟캐스트·성우배속0.1단위·프로캐디야디지북·오디오스튜디오데크·홀퀵점프·필드메모·라이브리더보드·원탭스텝퍼·포디움시상·드래프트본부·팀컬러조카드·규칙키캡·지식도감·플립퀴즈·암기장·매거진공지포스터스튜디오·테마스킨3종·낙관스탬프·아카데미캠퍼스·코치보드·4주커리큘럼·3D강의키캡·코치노트·클럽하우스로스터·원탭출석부·회원카드데크·레프리심판실·규칙보드·컨트롤데크·시뮬레이션프리뷰·프리셋키캡6종·시즌아카이브볼트·라운드타임라인·클럽통계대시보드·공지자유편집·백지재창작·내공지프리셋·신작프리셋4종·자격패스포트·국가협회자격·두문자암기·3분구술모의면접·함정퀴즈·60타채점·우리집한조만화책판형·손글씨·말풍선·8공략4서브탭·지각배려3인조20%·여유1석·우리집한조박티샷패밀리·4인1조조편성칩·카메오2개조8인매치·로스터퓨전5허브·초성점프원탭알약·카톡사진자동등록 v2.24</title>
 <!-- v1.74 : 🎨 비밀병기 앱 아이콘 교체(사용자 선택 2번 · 새 원본 pro_pg5_02) — 금빛 이중 원 안에 원목 파크골프 헤드와 에메랄드 공, 좌우 월계관을 담은 '마스터스 메달리언 v2'로 홈 화면 아이콘을 바꿨습니다. 180·192·512 풀블리드(여백 0%) + maskable 192·512(피사체 79%·원형 마스크 안에 월계 인장·그립 끝·하단 헤드가 들어오게, 바깥은 아이보리 톤) + 앱 안 헤더 로고(icon-pro-header.png)까지 모두 새 그림으로 교체했고, 캐시가 남지 않도록 아이콘·manifest 쿼리를 ?v=175, 공용 SW 캐시를 v175로 올렸습니다. 핀치 줌(v1.73에서 해제)은 그대로 두었고, 앱 이름·주소·기능·JS·저장 데이터는 그대로입니다. -->
 <!-- v1.73 : 📊 파크핏(ParkFit) 4주 성과 리포트 — 9 학교 탭, 🏛️ XR·스크린 파크룸 수업 OS 카드 아래. ① 수강생 이름·반 구분(시니어 기본반·인지케어 집중반·3세대 짝꿍반) ② 1주차(사전)와 4주차(사후)의 4대 지표(하체 균형 안정성·보행·스윙 리듬·인지·규칙 반응·스윙 자세 정확도, 0~100점)를 큰 −·＋ 버튼과 슬라이더로 입력(초기값 62/58/65/60 → 81/79/84/82, '초기값은 예시 수치' 안내) ③ 1주차 연한 회색 vs 4주차 에메랄드 그린 가로 비교 바·변화량(+19점)과 종합 평균·향상률(+33%) 배지 실시간 자동 계산 ④ 🖼️ 성과 리포트 이미지 저장(Canvas 1080×1440 PNG, 한국어 폰트) · 📋 기관 보고용 요약 복사(토스트). 저장 키는 parkgolf_parkfit_v173 하나만 새로 쓰고, 범용·심판·기록원·예약 허브·로고·회전 설정은 건드리지 않았습니다. 공용 SW 캐시는 v174, 아이콘·manifest 쿼리는 ?v=173으로 올렸습니다. 함께, 어르신·강사가 두 손가락으로 화면을 확대·축소(핀치 줌)할 수 있게 viewport의 maximum-scale=1.0·user-scalable=no 제한을 풀어 width=device-width, initial-scale=1.0, viewport-fit=cover로 바꿨습니다(서명판 .rec-sign의 touch-action:none은 그리기용으로만 남김). -->
 <!-- v1.72 : 🎨 앱 아이콘 교체(사용자 선택 1번) — 골드 월계관 인장에 원목 파크골프체와 에메랄드 공을 담은 '마스터스 메달리언'으로 홈 화면 아이콘을 바꿨습니다. 180·192·512 풀블리드(여백 0%)에 더해 maskable 192·512는 피사체를 79%로 줄여 원형 마스크에서도 월계 인장·그립 끝·하단 헤드가 잘리지 않게 하고 바깥은 아이보리 바탕색으로 자연스럽게 이어 붙었습니다. 앱 안 헤더 로고도 새 그림(icon-pro-header.png)으로 교체했고, 캐시가 남지 않도록 아이콘·manifest 쿼리를 ?v=172, 공용 SW 캐시를 v173으로 올렸습니다. 앱 이름·주소·기능·JS·저장 데이터는 그대로입니다. -->
@@ -11200,7 +11204,7 @@ body.pg-cert-on .ai-fab { display: none; }
   <div class="header-top">
     <img class="brand-logo" src="icons/icon-pro-header.png?v=182" alt="파크골프 AI 프로 — 골드 월계관 마스터스 메달리언" width="40" height="40" decoding="async">
     <div class="title" id="headerTitle">파크골프 경기위원장 조편성</div>
-    <span class="badge-ver">v2.23</span>
+    <span class="badge-ver">v2.24</span>
   </div>
   <div class="sub-status" id="headerStatus">참석 0명 · 선택 홀 0개 · 직전 이력 없음</div>
 </div>
@@ -11231,7 +11235,7 @@ body.pg-cert-on .ai-fab { display: none; }
       <div class="mbr-board">
         <div class="mbr-board-hd">
           <span class="mbr-kick">Park Golf Club · Clubhouse Roster</span>
-          <span class="mbr-vol" id="mbrVol">v2.23</span>
+          <span class="mbr-vol" id="mbrVol">v2.24</span>
         </div>
         <h2 class="mbr-h1">클럽하우스 <em>로스터</em></h2>
         <p class="mbr-board-sub">이름 한 번이면 오늘 출석, 카드를 열면 조장·등급·배우자까지. 이 명단이 그대로 오늘의 조편성이 됩니다.</p>
@@ -64511,6 +64515,1727 @@ body.marker-mode #pgEasyPill, body.marker-mode #pgEasy{ display:none !important;
   window.nqRefresh = nqRefresh;
   window.nqFillDate = nqFillDate;
   window.nqClear = nqClear;
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+})();
+</script>
+
+<!-- ============================================================================
+     v1.43b(범용) / v2.24(비밀병기) — 🛡️ 실전 안전 패키지 (Real-Tournament Stability & Printing)
+     ① 데이터 무손실 : 버전이 올라가도 명단·부부·신입·조편성·성적·기록이 지워지지 않습니다.
+        - 저장 전 '안전 사본'(parkgolf_safe_state_v1)을 계속 남기고, 비어 버린 상태를 만나면 그 사본에서 되살립니다.
+        - 실수로 전부 비우는 저장은 막습니다(전체 비우기 단추로 비울 때만 허용).
+     ② 💾 전체 데이터 백업(.json) · 📂 백업 불러오기 : 1 명단 · 6 기록에서 한 번에. 모든 parkgolf 저장 키를 담습니다.
+     ③ 👥 회원 누적 성적 : 참가 횟수 · 평균 · 베스트 · 최근 추이를 6 기록과 1 명단 회원 카드에 표시.
+     ④ 📤 개인 성적표 카톡 공유 : 4 성적 카드 · 6 기록 누적표에서 한 사람씩 바로 복사.
+     ⑤ 🖨️ 대자보용 성적표 인쇄(A4 세로) · 🖨️ 비상용 전체 명단·수기표 인쇄(A4 세로) — 화면·탭·단추는 인쇄에서 빠집니다.
+     ⑥ 🐣 초간단 3단계 모드 ① 안에서 💑 부부 일괄 · 🌱 신입 일괄 · 📷 사진 OCR 등록이 그 자리에서 끝납니다.
+     기존 탭·기능·저장 키·화면은 바꾸지 않고 '덧붙이기'만 합니다.
+     ============================================================================ -->
+<style id="pgSafeV143Css">
+/* ══════════ 공통 : 도구 단추 · 카드 ══════════ */
+.pgs-tools{ display:flex; flex-wrap:wrap; gap:7px; margin:10px 0 4px; }
+.pgs-tools .pgs-b{ flex:1 1 46%; min-height:52px; padding:6px 8px; border-radius:13px; border:2px solid #cfe0cf;
+  background:linear-gradient(180deg,#ffffff,#f3faf3); color:#14532d; font-family:inherit; font-size:13px; font-weight:900;
+  letter-spacing:-.4px; line-height:1.3; cursor:pointer; box-shadow:0 3px 0 #dbe9db; }
+.pgs-tools .pgs-b:active{ transform:translateY(2px); box-shadow:0 1px 0 #dbe9db; }
+.pgs-tools .pgs-b.safe{ border-color:#0f4725; background:linear-gradient(180deg,#22c55e,#15803d); color:#fff; box-shadow:0 3px 0 #0f4725; }
+.pgs-tools .pgs-b small{ display:block; font-size:10px; font-weight:800; opacity:.82; margin-top:2px; letter-spacing:0; }
+.pgs-line{ margin:6px 2px 0; font-size:11px; font-weight:800; color:#7c8f84; line-height:1.5; letter-spacing:-.2px; }
+.pgs-line b{ color:#15803d; }
+.pgs-line.warn b{ color:#b45309; }
+
+.pgs-card{ margin:10px 0 0; border-radius:16px; border:2px solid #d7e7d7;
+  background:linear-gradient(180deg,#ffffff,#f7fcf5); padding:11px 12px 12px;
+  box-shadow:0 6px 16px rgba(20,83,45,.08); }
+.pgs-card h4{ margin:0 0 4px; font-size:14.5px; font-weight:900; color:#12351f; letter-spacing:-.5px; }
+.pgs-card p{ margin:0 0 8px; font-size:11.5px; font-weight:800; color:#5f7a6a; line-height:1.55; letter-spacing:-.2px; }
+
+/* ══════════ 6 기록 : 회원 누적 성적 보드 ══════════ */
+.pgs-cum{ margin:12px 0 10px; border-radius:16px; border:2px solid #d9c3a4;
+  background:linear-gradient(180deg,#fffdf7,#fbf2e2); padding:11px 12px 12px;
+  box-shadow:0 6px 16px rgba(122,90,32,.10); }
+.pgs-cum-hd{ display:flex; align-items:baseline; gap:7px; flex-wrap:wrap; margin-bottom:8px; }
+.pgs-cum-hd b{ font-size:15px; font-weight:900; color:#7a4a12; letter-spacing:-.6px; }
+.pgs-cum-hd span{ font-size:10.5px; font-weight:800; color:#a08963; letter-spacing:-.2px; }
+.pgs-cum-empty{ margin:0; padding:11px; border-radius:11px; border:1.5px dashed #e0cfa9;
+  background:#fffdf6; font-size:12px; font-weight:800; color:#8a6a20; line-height:1.6; }
+.pgs-crow{ display:grid; grid-template-columns:18px minmax(0,1fr) auto; align-items:center; gap:6px;
+  padding:6px 8px; border-radius:11px; background:#fffdf8; border:1.5px solid #efe0c6; margin-bottom:4px; }
+.pgs-crow .nm{ font-size:14.5px; font-weight:900; color:#3b2410; letter-spacing:-.3px;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.pgs-crow .nm em{ font-style:normal; font-size:10px; font-weight:900; color:#a08963; margin-left:4px; }
+.pgs-crow .st{ grid-column:2 / 3; display:flex; flex-wrap:wrap; gap:4px; margin-top:0; }
+.pgs-crow .st i{ font-style:normal; font-size:10px; font-weight:900; line-height:1; padding:2.5px 6px; border-radius:999px;
+  background:#f6ecdc; color:#7a4a12; border:1px solid #e6d5bd; white-space:nowrap; }
+.pgs-crow .st i.up{ background:#ecfdf5; color:#047857; border-color:#a7f3d0; }
+.pgs-crow .st i.dn{ background:#fef2f2; color:#b91c1c; border-color:#fecaca; }
+.pgs-crow .rk{ font-size:11px; font-weight:900; color:#a08963; text-align:center; }
+.pgs-crow .pgs-share.thin{ min-height:38px; min-width:46px; padding:0 8px; font-size:15px; }
+.pgs-share{ display:inline-flex; align-items:center; justify-content:center; gap:4px; min-height:38px; padding:0 10px;
+  border-radius:10px; border:1.5px solid #e2d3b6; background:#fffdf6; color:#7a4a12;
+  font-family:inherit; font-size:11.5px; font-weight:900; letter-spacing:-.3px; cursor:pointer; white-space:nowrap; }
+.pgs-share:active{ transform:translateY(1px); }
+
+/* 4 성적 카드 안 공유 줄 */
+#tab-score .pgs-cardfoot{ display:flex; justify-content:flex-end; gap:6px; margin-top:7px;
+  padding-top:7px; border-top:1.5px dashed #dbe0e8; }
+#tab-score .pgs-share{ border-color:#f59e0b; background:#3a2a09; color:#fde68a; }
+
+/* 1 명단 회원 줄 누적 한 줄 */
+.mbr-hstat{ display:block; font-size:10.5px; font-weight:800; color:#4b7a5c; letter-spacing:-.2px; margin-top:1px;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
+/* ══════════ 인쇄 미리보기 모달 ══════════ */
+#pgPrintModal .modal-box{ max-width:560px; }
+.pgs-prevnote{ margin:0 0 8px; font-size:11.5px; font-weight:800; color:#5f7a6a; line-height:1.55; }
+.pgs-prevwrap{ background:#eef2ee; border:1.5px solid #d5ded5; border-radius:12px; padding:6px; overflow:auto; max-height:56vh; }
+.pgs-prevwrap .pgs-sheet{ zoom:.46; }
+.pgs-printbtns{ display:flex; gap:7px; margin-top:9px; }
+.pgs-printbtns button{ flex:1 1 0; min-height:52px; border-radius:13px; font-family:inherit; font-size:14.5px; font-weight:900;
+  letter-spacing:-.4px; cursor:pointer; }
+.pgs-printbtns .go{ border:2px solid #0f4725; background:linear-gradient(180deg,#22c55e,#15803d); color:#fff; box-shadow:0 4px 0 #0f4725; }
+.pgs-printbtns .no{ border:2px solid #cbd5e1; background:#f8fafc; color:#475569; box-shadow:0 3px 0 #dbe2ea; }
+.pgs-printbtns button:active{ transform:translateY(2px); box-shadow:none; }
+
+/* ══════════ 백업 복원 확인 상자 ══════════ */
+.pgs-rbox{ margin-top:8px; padding:11px 12px; border-radius:13px; border:2px solid #f0c36d;
+  background:#fffdf3; font-size:12px; font-weight:800; color:#7a5a25; line-height:1.6; }
+.pgs-rbox b{ color:#8a4b12; }
+.pgs-rbox .pgs-rbtns{ display:flex; gap:6px; margin-top:8px; }
+.pgs-rbox .pgs-rbtns button{ flex:1 1 0; min-height:46px; border-radius:11px; font-family:inherit; font-size:12.5px;
+  font-weight:900; cursor:pointer; border:1.5px solid #e0cfa9; background:#fffdf8; color:#7a5a25; }
+.pgs-rbox .pgs-rbtns button.armed{ border-color:#b91c1c; background:#fef2f2; color:#b91c1c; }
+.pgs-rbox .pgs-rbtns button.ghost{ flex:0 0 auto; padding:0 12px; color:#96733f; }
+
+/* ══════════ 인쇄물(A4) — 화면에서는 숨김 ══════════ */
+#pgPrintRoot{ display:none; }
+.pgs-sheet{ background:#fff; color:#111; font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif; }
+.pgs-sheet *{ box-sizing:border-box; }
+.pgs-poster .pgs-ph{ text-align:center; border-bottom:3px double #111; padding-bottom:6mm; }
+.pgs-poster .pgs-kick{ display:block; font-size:8.5pt; letter-spacing:2.4px; font-weight:900; color:#555; }
+.pgs-poster h1{ margin:2mm 0 1mm; font-size:30pt; font-weight:900; letter-spacing:-1px; line-height:1.1; }
+.pgs-poster .pgs-sub{ margin:0; font-size:11pt; font-weight:800; color:#222; }
+.pgs-poster .pgs-pod{ display:flex; justify-content:center; align-items:flex-end; gap:5mm; margin:5mm 0 0; }
+.pgs-poster .pgs-pod div{ text-align:center; }
+.pgs-poster .pgs-pod em{ display:block; font-style:normal; font-size:20pt; line-height:1; }
+.pgs-poster .pgs-pod b{ display:block; font-size:15pt; font-weight:900; margin-top:1.5mm; }
+.pgs-poster .pgs-pod i{ display:block; font-style:normal; font-size:12pt; font-weight:800; color:#333; }
+.pgs-tb{width:100%; border-collapse:collapse; table-layout:fixed; margin-top:5mm;}
+.pgs-tb th, .pgs-tb td{ border:1px solid #333; padding:1.8mm 1.2mm; text-align:center;
+  white-space:nowrap; word-break:keep-all; overflow:hidden; }
+.pgs-tb th{ background:#eee; font-size:8.5pt; font-weight:900; letter-spacing:-.2px; }
+.pgs-tb td{ font-size:11.5pt; font-weight:800; }
+.pgs-tb td.nm{ font-size:13pt; font-weight:900; }
+.pgs-tb td.grp{ font-size:10pt; }
+.pgs-tb td.prz{ font-size:10.5pt; }
+.pgs-tb td.dot{ font-size:13pt; }
+.pgs-tb tr.top1 td{ background:#fffbe8; }
+.pgs-tb tr.top2 td{ background:#f7f7f7; }
+.pgs-tb tr.top3 td{ background:#fbf4ee; }
+.pgs-poster .pgs-foot{ margin-top:5mm; display:flex; justify-content:space-between; gap:6mm;
+  font-size:10pt; font-weight:800; color:#333; border-top:1px solid #999; padding-top:3mm; }
+.pgs-poster .pgs-note{ margin:3mm 0 0; font-size:8.5pt; font-weight:700; color:#666; text-align:center; }
+
+.pgs-roster .pgs-rh{ border-bottom:2.5px solid #111; padding-bottom:4mm; margin-bottom:4mm; }
+.pgs-roster .pgs-rh h1{ margin:0 0 1.5mm; font-size:20pt; font-weight:900; letter-spacing:-.5px; }
+.pgs-roster .pgs-rh p{ margin:0; font-size:9.5pt; font-weight:800; color:#333; }
+.pgs-roster .pgs-rh .pgs-rtag{ display:inline-block; margin-top:2mm; font-size:8.5pt; font-weight:900;
+  border:1px solid #111; border-radius:2mm; padding:1mm 3mm; }
+.pgs-rtb th, .pgs-rtb td{ padding:1.4mm .8mm; }
+.pgs-rtb td{ font-size:10.5pt; }
+.pgs-rtb td.nm{ text-align:left; padding-left:1.6mm; white-space:normal; }
+.pgs-rtb td.nm b{ display:block; font-size:11.5pt; font-weight:900; line-height:1.2; }
+.pgs-rtb td.nm .tg{ display:block; font-size:7.5pt; font-weight:700; color:#444; line-height:1.25; }
+.pgs-rtb td.box{ color:#777; font-weight:700; }
+.pgs-roster .pgs-rfoot{ margin-top:4mm; font-size:8.5pt; font-weight:700; color:#555; line-height:1.6; }
+
+/* 인쇄 페이지는 이름 붙인 페이지(pgs)로만 — 기관 보고서의 @page{margin:0} 규칙을 건드리지 않는다 */
+@page pgs{ size:A4 portrait; margin:12mm; }
+#pgPrintRoot .pgs-sheet{ page:pgs; }
+@media print{
+  html, body{ background:#fff !important; }
+  body.pg-print-on{ background:#fff !important; }
+  body.pg-print-on > *{ display:none !important; }
+  body.pg-print-on > #pgPrintRoot{ display:block !important; }
+  #pgPrintRoot .pgs-sheet{ box-shadow:none; width:100%; }
+  #pgPrintRoot thead{ display:table-header-group; }
+  #pgPrintRoot tr, #pgPrintRoot .pgs-pod{ page-break-inside:avoid; }
+}
+
+/* ══════════ 🐣 초간단 모드 안쪽 패널 ══════════ */
+.ez-panel{ padding:0 12px 2px; }
+.ez-panel textarea{ width:100%; box-sizing:border-box; min-height:86px; padding:10px; border-radius:12px;
+  border:2px solid #cfe0cf; background:#fffdf8; font-family:inherit; font-size:14px; font-weight:700;
+  line-height:1.6; color:#243c2c; resize:vertical; }
+.ez-cplist{ display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 0; }
+.ez-cpitem{ display:inline-flex; align-items:center; gap:5px; font-size:12.5px; font-weight:900; color:#7a3b52;
+  background:#fff1f5; border:1.5px solid #f3c6d5; border-radius:999px; padding:5px 8px; }
+.ez-cpitem button{ border:0; background:transparent; color:#b3466a; font-size:14px; font-weight:900; cursor:pointer; padding:0 2px; }
+.ez-ocrbar{ height:9px; border-radius:999px; background:#e6efe6; overflow:hidden; margin:8px 0 5px; }
+.ez-ocrbar i{ display:block; height:100%; width:0%; background:linear-gradient(90deg,#22c55e,#15803d); transition:width .25s; }
+.ez-ocrnote{ margin:0 0 4px; font-size:11.5px; font-weight:800; color:#557062; line-height:1.55; }
+.ez-ocrnote.bad{ color:#b91c1c; }
+.ez-ocrnote.ok{ color:#166534; }
+.ez-photoprev{ margin:8px 0 0; }
+.ez-panel .ez-b{ flex:1 1 100%; width:100%; }
+.ez-panel .ez-kakao-row{ margin-top:7px; }
+.ez-quick2{ display:flex; gap:7px; flex:1 1 100%; }
+.ez-quick2 .ez-b{ flex:1 1 0; min-height:50px; }
+#pg143CoupleBox[hidden], #pg143NewbieBox[hidden], #pg143PhotoBox[hidden],
+#pg143OcrWrap[hidden], #pg143PhotoPrev[hidden]{ display:none !important; }
+</style>
+
+<!-- 인쇄 전용 그릇(화면에서는 숨김) · 백업 파일 입력 -->
+<div id="pgPrintRoot" aria-hidden="true"></div>
+
+<!-- 🖨️ 인쇄 미리보기 모달 -->
+<div class="modal-backdrop" id="pgPrintModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <span class="modal-title" id="pgPrintTitle">🖨️ 인쇄 미리보기</span>
+      <button class="btn btn-outline btn-sm" onclick="pg143ClosePrint()">닫기</button>
+    </div>
+    <p class="pgs-prevnote" id="pgPrintNote">A4 세로 · 여백 12mm 로 인쇄됩니다. 미리보기는 실제 인쇄물을 줄여 보여 줍니다.</p>
+    <div class="pgs-prevwrap" id="pgPrintPreview"></div>
+    <div class="pgs-printbtns">
+      <button type="button" class="go" id="pgPrintGo" onclick="pg143PrintNow()">🖨️ 인쇄하기</button>
+      <button type="button" class="no" onclick="pg143ClosePrint()">닫기</button>
+    </div>
+  </div>
+</div>
+
+<script id="pgSafeV143Js">
+/* ============================================================================
+   v1.43b(범용) / v2.24(비밀병기) — 🛡️ 실전 안전 패키지 동작부
+   · 기존 함수(state · saveState · hstRender · mbrRender · scbInputs …)를
+     '감싸서(wrap)' 덧붙이기만 합니다. 원래 로직·저장 키는 그대로입니다.
+   ============================================================================ */
+(function () {
+  "use strict";
+  var VER = "v2.24";
+  var K_STATE = "parkgolf_draw_v1_state";
+  var K_SAFE = "parkgolf_safe_state_v1";
+  var K_META = "parkgolf_safe_meta_v1";
+  var K_LASTBK = "parkgolf_fullbackup_v1";
+  var K_CLEARED = "parkgolf_user_cleared_v1";
+  var K_FILEIN = "pg143_import_file_v1";
+
+  function $(id) { return document.getElementById(id); }
+  function esc(v) {
+    return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) {
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
+    });
+  }
+  function lsGet(k, d) { try { var v = localStorage.getItem(k); return v == null ? d : v; } catch (e) { return d; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  function toast(m) { try { showToast(m); } catch (e) {} }
+  function vibe(ms) { try { if (navigator.vibrate) navigator.vibrate(ms || 8); } catch (e) {} }
+  function isoToday() { try { return getTodayIso(); } catch (e) { return new Date().toISOString().slice(0, 10); } }
+  function kdate(d) { try { return formatKoreanDate(d); } catch (e) { return d || ""; } }
+
+  /* ======================================================================
+     0. 데이터 무게 — '비어 있는 상태'를 판별하는 기준
+     ====================================================================== */
+  function weight(o) {
+    if (!o || typeof o !== "object") return 0;
+    var w = 0;
+    if (Array.isArray(o.members)) w += o.members.length * 2;
+    if (Array.isArray(o.couples)) w += o.couples.length;
+    if (Array.isArray(o.history)) w += o.history.length * 3;
+    if (Array.isArray(o.scores)) w += o.scores.length;
+    return w;
+  }
+  var ALLOW_EMPTY = false;
+  var CLEARING = null;      /* '명단 비우기' 같은 의도된 비우기 표시 */
+  var lastSnap = 0;
+
+  /* ---------- 안전 사본 ---------- */
+  function snapshot() {
+    try {
+      var raw = lsGet(K_STATE, "");
+      if (!raw) return;
+      var o = JSON.parse(raw);
+      if (weight(o) <= 0) return;
+      lsSet(K_SAFE, raw);
+      lsSet(K_META, JSON.stringify({ at: Date.now(), w: weight(o), ver: VER,
+        members: (o.members || []).length, history: (o.history || []).length }));
+    } catch (e) {}
+  }
+  function safeMeta() {
+    try { return JSON.parse(lsGet(K_META, "null")); } catch (e) { return null; }
+  }
+
+  /* ---------- 저장 감싸기 : 실수로 전부 지우는 저장을 막는다 ---------- */
+  var origSaveState = (typeof window.saveState === "function") ? window.saveState : null;
+  function guardSave() {
+    if (ALLOW_EMPTY || CLEARING) return true;
+    try {
+      if (!state || weight(state) > 0) return true;
+      var stored = null;
+      try { stored = JSON.parse(lsGet(K_STATE, "null")); } catch (e) { stored = null; }
+      if (weight(stored) > 0) return false;   /* 지금 저장하면 기존 자료가 사라진다 */
+    } catch (e) {}
+    return true;
+  }
+  if (origSaveState) {
+    window.saveState = function () {
+      if (!guardSave()) {
+        toast("🛡️ 데이터 보호 — 기존 명단·기록이 있어 비우지 않았습니다.");
+        return;
+      }
+      var r = origSaveState.apply(this, arguments);
+      if (Date.now() - lastSnap > 2000) { lastSnap = Date.now(); snapshot(); }
+      return r;
+    };
+  }
+
+  /* ---------- 의도된 비우기 표시 ---------- */
+  function wrapClear(name) {
+    var f = (typeof window[name] === "function") ? window[name] : null;
+    if (!f) return;
+    window[name] = function () {
+      CLEARING = name; ALLOW_EMPTY = true;
+      lsSet(K_CLEARED, String(Date.now()));
+      try { return f.apply(this, arguments); }
+      finally {
+        CLEARING = null; ALLOW_EMPTY = false;
+        setTimeout(function () { try { snapshot(); } catch (e) {} }, 400);
+      }
+    };
+  }
+
+  /* ---------- 첫 화면에서 사본으로 되살리기 ---------- */
+  function recover() {
+    var raw = lsGet(K_STATE, "");
+    var cur = null;
+    try { cur = raw ? JSON.parse(raw) : null; } catch (e) { cur = null; }
+    var broken = !raw || !cur || typeof cur !== "object";
+    var empty = broken || weight(cur) <= 0;
+    if (!empty) { snapshot(); return false; }
+
+    var safe = null;
+    try { safe = JSON.parse(lsGet(K_SAFE, "null")); } catch (e) { safe = null; }
+    if (!safe || weight(safe) <= 0) return false;
+    /* 사용자가 스스로 비운 뒤라면 되살리지 않는다 */
+    if (lsGet(K_CLEARED, "") ) {
+      var m = safeMeta();
+      if (!m || !m.at || Number(lsGet(K_CLEARED, "0")) > Number(m.at)) return false;
+    }
+    if (!state || typeof state !== "object") return false;
+
+    ["members", "couples", "history", "scores", "rosterPresets", "forbidPairs",
+     "lockedGroups", "memberCustomStyles", "currentDraw"].forEach(function (k) {
+      if (safe[k] !== undefined) state[k] = safe[k];
+    });
+    ALLOW_EMPTY = true;
+    try { if (origSaveState) origSaveState(); } catch (e) {}
+    ALLOW_EMPTY = false;
+    lsDel(K_CLEARED);
+    try { snapshot(); } catch (e) {}
+    try { renderAll(); } catch (e) {}
+    var n = (state.members || []).length, h = (state.history || []).length;
+    toast("🛡️ 데이터를 안전 사본에서 되살렸습니다 — 회원 " + n + "명 · 기록 " + h + "건");
+    return true;
+  }
+
+  /* ---------- 스키마 정리(버전이 올라가도 자료는 그대로) ---------- */
+  function migrate() {
+    if (!state || typeof state !== "object") return;
+    try {
+      if (!Array.isArray(state.members)) state.members = [];
+      if (!Array.isArray(state.couples)) state.couples = [];
+      if (!Array.isArray(state.history)) state.history = [];
+      if (!Array.isArray(state.scores)) state.scores = [];
+      state.members.forEach(function (m) {
+        if (m && typeof m.newbie !== "boolean") m.newbie = false;
+        if (m && typeof m.active !== "boolean") m.active = true;
+      });
+      if (typeof state.schema !== "number") state.schema = 2;
+      state.appVer = VER;
+    } catch (e) {}
+  }
+
+  /* ======================================================================
+     1. 💾 전체 데이터 백업(.json) & 📂 불러오기
+     ====================================================================== */
+  function storeKeys() {
+    var out = [];
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (!k) continue;
+        if (!/^(parkgolf|pg_)/.test(k)) continue;
+        if (k === K_SAFE || k === K_META) continue;
+        out.push(k);
+      }
+    } catch (e) {}
+    return out;
+  }
+  function collectStore() {
+    var out = {};
+    storeKeys().forEach(function (k) { out[k] = lsGet(k, ""); });
+    return out;
+  }
+  function countsNow() {
+    return { members: (state.members || []).length, couples: (state.couples || []).length,
+      history: (state.history || []).length, scores: (state.scores || []).length };
+  }
+
+  function backupLineHtml() {
+    var bk = null;
+    try { bk = JSON.parse(lsGet(K_LASTBK, "null")); } catch (e) { bk = null; }
+    var meta = safeMeta();
+    if (bk && bk.at) {
+      var d = new Date(bk.at);
+      var when = (d.getMonth() + 1) + "월 " + d.getDate() + "일 " +
+        ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2);
+      return '✅ 마지막 전체 백업 <b>' + when + '</b> · 회원 <b>' + (bk.members || 0) + '</b>명 · 기록 <b>' +
+        (bk.history || 0) + '</b>건 — 파일은 폰의 <b>다운로드</b> 폴더에 있습니다.';
+    }
+    if (meta && meta.at) {
+      return '⚠️ 아직 <b>전체 백업 파일</b>을 만든 적이 없습니다. 폰을 잃어버리거나 브라우저를 지우면 자료가 사라지니 오늘 한 번 눌러 두세요. (안전 사본은 이 폰 안에 자동으로 남고 있습니다)';
+    }
+    return '⚠️ 아직 백업이 없습니다 — <b>💾 전체 데이터 백업</b>을 한 번 눌러 두세요.';
+  }
+  function paintBackupLines() {
+    var a = $("pgSafeLineMem"), b = $("pgSafeLineHst");
+    var html = backupLineHtml();
+    if (a) { a.innerHTML = html; a.className = "pgs-line" + (/⚠️/.test(html) ? " warn" : ""); }
+    if (b) { b.innerHTML = html; b.className = "pgs-line" + (/⚠️/.test(html) ? " warn" : ""); }
+  }
+
+  function fullBackup() {
+    vibe(10);
+    try {
+      var payload = {
+        app: "parkgolf-pro",
+        kind: "full-data",
+        schema: 2,
+        version: VER,
+        exportedAt: new Date().toISOString(),
+        counts: countsNow(),
+        state: JSON.parse(JSON.stringify(state)),
+        store: collectStore()
+      };
+      var name = "파크골프_전체백업_" + isoToday().replace(/-/g, "") + ".json";
+      var ok = false;
+      try { ok = triggerTextDownload(name, JSON.stringify(payload, null, 1), "application/json"); } catch (e) { ok = false; }
+      if (!ok) { toast("파일 저장이 막혔습니다 — 브라우저에서 다운로드를 허용해 주세요."); return; }
+      var c = countsNow();
+      lsSet(K_LASTBK, JSON.stringify({ at: Date.now(), members: c.members, history: c.history,
+        couples: c.couples, scores: c.scores }));
+      paintBackupLines();
+      toast("💾 전체 데이터를 파일로 백업했습니다 — 회원 " + c.members + "명 · 기록 " + c.history + "건");
+    } catch (e) {
+      toast("백업 파일을 만들지 못했습니다. 잠시 뒤 다시 눌러 주세요.");
+    }
+  }
+
+  /* ---------- 불러오기 ---------- */
+  var IMP = { data: null, name: "", armed: false, t: null };
+
+  function importPick() {
+    vibe(7);
+    var f = $("pg143ImportFile");
+    if (!f) return;
+    try { f.value = ""; } catch (e) {}
+    f.click();
+  }
+  function validate(data) {
+    if (!data || typeof data !== "object") return null;
+    var store = (data.store && typeof data.store === "object") ? data.store : null;
+    var st = (data.state && typeof data.state === "object") ? data.state : null;
+    if (!store && !st) return null;
+    if (!store && st) { store = {}; store[K_STATE] = JSON.stringify(st); }
+    var rawState = store[K_STATE] || "";
+    var parsed = null;
+    try { parsed = rawState ? JSON.parse(rawState) : null; } catch (e) { parsed = null; }
+    if (!parsed && st) parsed = st;
+    if (!parsed || typeof parsed !== "object") return null;
+    return { store: store, state: parsed, at: data.exportedAt || "", ver: data.version || "" };
+  }
+  function paintImportBox() {
+    var box = $("pgSafeRbox");
+    if (!box) return;
+    if (!IMP.data) { box.style.display = "none"; box.innerHTML = ""; return; }
+    var c = { members: (IMP.data.state.members || []).length, couples: (IMP.data.state.couples || []).length,
+      history: (IMP.data.state.history || []).length };
+    var now = countsNow();
+    box.style.display = "block";
+    box.innerHTML = '📂 <b>' + esc(IMP.name) + '</b>' +
+      (IMP.data.at ? ' <span style="font-weight:800">(' + esc(String(IMP.data.at).slice(0, 10)) + ')</span>' : "") +
+      '<br>백업 내용 — 회원 <b>' + c.members + '명</b> · 부부 <b>' + c.couples + '쌍</b> · 기록 <b>' + c.history + '건</b>' +
+      '<br>지금 이 폰 — 회원 <b>' + now.members + '명</b> · 부부 <b>' + now.couples + '쌍</b> · 기록 <b>' + now.history + '건</b>' +
+      '<div class="pgs-rbtns">' +
+        '<button type="button" id="pgSafeGo" class="' + (IMP.armed ? "armed" : "") + '" onclick="pg143ImportGo()">' +
+          (IMP.armed ? "⚠️ 한 번 더 — 지금 자료를 백업 내용으로 바꿉니다" : "📂 이 백업으로 되돌리기") + '</button>' +
+        '<button type="button" class="ghost" onclick="pg143ImportCancel()">닫기</button>' +
+      '</div>';
+  }
+  function importOnFile(ev) {
+    var input = (ev && ev.target) ? ev.target : $("pg143ImportFile");
+    var file = (input && input.files) ? input.files[0] : null;
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      var data = null;
+      try { data = JSON.parse(String(reader.result || "")); } catch (e) { data = null; }
+      var ok = validate(data);
+      if (!ok) {
+        toast("이 파일에서는 자료를 찾지 못했습니다 — 이 앱의 [💾 전체 데이터 백업] JSON인지 확인해 주세요.");
+        return;
+      }
+      IMP.data = ok; IMP.name = file.name || "백업 파일"; IMP.armed = false;
+      paintImportBox();
+      var box = $("pgSafeRbox");
+      if (box) { try { box.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) {} }
+      toast("📂 백업 파일을 확인했습니다 — 되돌릴지 한 번 더 눌러 주세요.");
+    };
+    reader.onerror = function () { toast("파일을 읽지 못했습니다."); };
+    try { reader.readAsText(file); } catch (e) { toast("파일을 읽지 못했습니다."); }
+  }
+  function importGo() {
+    if (!IMP.data) return;
+    vibe(9);
+    if (!IMP.armed) {
+      IMP.armed = true;
+      paintImportBox();
+      toast("한 번 더 누르면 이 폰의 자료를 백업 파일 내용으로 바꿉니다. (지금 자료는 자동 안전 사본에 남습니다)");
+      clearTimeout(IMP.t);
+      IMP.t = setTimeout(function () { IMP.armed = false; paintImportBox(); }, 6000);
+      return;
+    }
+    clearTimeout(IMP.t);
+    IMP.armed = false;
+    snapshot();                       /* 지금 자료를 먼저 안전 사본으로 */
+    try {
+      var store = IMP.data.store || {};
+      Object.keys(store).forEach(function (k) { try { localStorage.setItem(k, String(store[k])); } catch (e) {} });
+      var st = IMP.data.state;
+      if (st && typeof st === "object") {
+        ALLOW_EMPTY = true;
+        try { localStorage.setItem(K_STATE, JSON.stringify(st)); } catch (e) {}
+        ALLOW_EMPTY = false;
+      }
+      lsDel(K_CLEARED);
+    } catch (e) {
+      toast("복원에 실패했습니다. 파일을 확인해 주세요.");
+      return;
+    }
+    var c = countsNow();
+    toast("📂 백업으로 되돌렸습니다 — 회원 " + (st.members || []).length + "명 · 기록 " + (st.history || []).length + "건. 화면을 새로 엽니다.");
+    setTimeout(function () { try { location.reload(); } catch (e) {} }, 700);
+  }
+  function importCancel() {
+    IMP.data = null; IMP.armed = false; clearTimeout(IMP.t);
+    paintImportBox();
+  }
+
+  /* ======================================================================
+     2. 👥 회원 누적 성적 (참가 · 평균 · 베스트 · 최근 추이)
+     ====================================================================== */
+  function totalOf(s) {
+    if (!s) return null;
+    var d = (s.totalDirect === "" || s.totalDirect == null) ? null : parseInt(s.totalDirect, 10);
+    if (d != null && !isNaN(d)) return d;
+    var sum = 0, any = false;
+    ["a", "b", "c", "d"].forEach(function (k) {
+      var v = s[k];
+      if (v === "" || v == null) return;
+      var n = parseInt(v, 10);
+      if (isNaN(n)) return;
+      sum += n; any = true;
+    });
+    return any ? sum : null;
+  }
+
+  var CUM = { key: "", map: null };
+  function cumMap() {
+    var hist = Array.isArray(state.history) ? state.history : [];
+    var key = hist.length + "|" + hist.map(function (h) { return (h && h.id) || 0; }).join(",");
+    if (CUM.key === key && CUM.map) return CUM.map;
+    var map = {};
+    var rows = [];
+    hist.forEach(function (h, i) {
+      var sc = (h && Array.isArray(h.scores)) ? h.scores : [];
+      sc.forEach(function (s) {
+        if (!s || !s.name) return;
+        var t = totalOf(s);
+        if (t == null) return;
+        rows.push({ name: String(s.name), total: t, id: (h.id || 0), iso: h.iso || "", idx: i });
+      });
+    });
+    /* 오래된 라운드부터 정렬해 '최근 추이'를 계산한다 */
+    rows.sort(function (a, b) {
+      if (a.id !== b.id) return a.id - b.id;
+      return b.idx - a.idx;
+    });
+    rows.forEach(function (r) {
+      var o = map[r.name] || (map[r.name] = { name: r.name, totals: [] });
+      o.totals.push(r.total);
+    });
+    (state.members || []).forEach(function (m) {
+      if (m && m.name && !map[m.name]) map[m.name] = { name: m.name, totals: [] };
+    });
+    Object.keys(map).forEach(function (k) {
+      var o = map[k], t = o.totals;
+      o.n = t.length;
+      o.sum = t.reduce(function (a, b) { return a + b; }, 0);
+      o.avg = o.n ? Math.round((o.sum / o.n) * 10) / 10 : null;
+      o.best = o.n ? Math.min.apply(null, t) : null;
+      o.last = o.n ? t[t.length - 1] : null;
+      o.prev = o.n > 1 ? t[t.length - 2] : null;
+      o.trend = (o.n > 1) ? (o.last - o.prev) : null;
+    });
+    CUM.key = key; CUM.map = map;
+    return map;
+  }
+  function statsOf(name) {
+    var m = cumMap();
+    var o = m[name];
+    if (!o) return { n: 0, avg: null, best: null, trend: null, last: null };
+    return o;
+  }
+  function trendText(d) {
+    if (d == null) return "";
+    if (d === 0) return "지난 경기와 같음";
+    return d < 0 ? (Math.abs(d) + "타 향상") : (d + "타 하락");
+  }
+  function trendCls(d) {
+    if (d == null) return "";
+    if (d < 0) return "up";
+    if (d > 0) return "dn";
+    return "";
+  }
+
+  /* ---------- 6 기록 : 누적 성적 보드 ---------- */
+  function paintCumBoard() {
+    var box = $("pgCumBody");
+    if (!box) return;
+    var map = cumMap();
+    var arr = Object.keys(map).map(function (k) { return map[k]; })
+      .filter(function (o) { return o.n > 0; })
+      .sort(function (a, b) { return (b.n - a.n) || (a.best - b.best) || a.name.localeCompare(b.name); });
+    var cnt = $("pgCumCnt");
+    if (cnt) cnt.textContent = "저장된 라운드 " + ((state.history || []).length) + "회 · 성적 있는 회원 " + arr.length + "명";
+    if (!arr.length) {
+      box.innerHTML = '<p class="pgs-cum-empty">아직 쌓인 성적이 없습니다. 4 성적에서 타수를 넣고 <b>[＋ 이번 라운드 저장]</b>을 누르면 그때부터 회원별 참가·평균·베스트·추이가 여기에 쌓입니다.</p>';
+      return;
+    }
+    box.innerHTML = arr.map(function (o, i) {
+      var tr = o.trend == null ? "" : '<i class="' + trendCls(o.trend) + '">' +
+        (o.trend === 0 ? "±0" : (o.trend < 0 ? "-" : "+") + Math.abs(o.trend)) + '타</i>';
+      return '<div class="pgs-crow">' +
+        '<span class="rk">' + (i + 1) + '</span>' +
+        '<span class="nm">' + esc(o.name) + '</span>' +
+        '<button type="button" class="pgs-share thin" title="' + esc(o.name) + ' 개인 성적표 카톡 공유" aria-label="' + esc(o.name) + ' 개인 성적표 카톡 공유" onclick="pg143Share(' + JSON.stringify(o.name).replace(/"/g, "&quot;") + ')">📤</button>' +
+        '<span class="st"><i>' + o.n + '회</i><i>평균 ' + o.avg + '</i><i>베스트 ' + o.best + '</i>' + tr + '</span>' +
+        '</div>';
+    }).join("");
+  }
+
+  /* ---------- 1 명단 : 회원 줄에 누적 한 줄 ---------- */
+  function paintMemberStats() {
+    var box = $("memberChips");
+    if (!box) return;
+    var rows = box.querySelectorAll(".mbr-row");
+    if (!rows.length) return;
+    var map = cumMap();
+    for (var i = 0; i < rows.length; i++) {
+      var row = rows[i];
+      var idx = parseInt(row.getAttribute("data-idx"), 10);
+      var m = (state.members || [])[idx];
+      var main = row.querySelector(".mbr-main");
+      if (!main) continue;
+      var old = main.querySelector(".mbr-hstat");
+      if (old && old.parentNode) old.parentNode.removeChild(old);
+      if (!m) continue;
+      var o = map[m.name];
+      if (!o || !o.n) continue;
+      var span = document.createElement("span");
+      span.className = "mbr-hstat";
+      span.textContent = "📊 " + o.n + "회 · 평균 " + o.avg + " · 베스트 " + o.best +
+        (o.trend != null ? " · " + trendText(o.trend) : "");
+      main.appendChild(span);
+    }
+  }
+
+  /* ======================================================================
+     3. 📤 개인 성적표 카톡 공유
+     ====================================================================== */
+  function shareText(name) {
+    var title = String(state.eventTitle || "").trim() || "파크골프 친선 라운딩";
+    var dateStr = kdate(state.eventDate);
+    var ranked = [];
+    try { ranked = getComputedRankings(); } catch (e) { ranked = []; }
+    var me = null;
+    for (var i = 0; i < ranked.length; i++) { if (ranked[i].name === name) { me = ranked[i]; break; } }
+    var groupName = "", groupMembers = [];
+    try {
+      var gs = (state.currentDraw && state.currentDraw.groups) || [];
+      for (var g = 0; g < gs.length; g++) {
+        if ((gs[g].members || []).indexOf(name) >= 0) {
+          groupName = (g + 1) + "조";
+          try { var hole = formatHoleLabel(gs[g].hole, gs[g].wave); if (hole) groupName += "(" + hole + "홀)"; } catch (e) {}
+          groupMembers = (gs[g].members || []).slice();
+          break;
+        }
+      }
+    } catch (e) {}
+    var st = statsOf(name);
+    var lines = [];
+    lines.push("🏌️ " + name + " 님 성적표");
+    lines.push("📅 " + dateStr + " · " + title);
+    lines.push("━━━━━━━━━━━━━━");
+    if (me) {
+      var par = null;
+      try { par = scbParForScore(me); } catch (e) { par = null; }
+      var diff = (par == null || me.total == null) ? null : (me.total - par);
+      lines.push("오늘 성적 : " + me.total + "타" + (diff == null ? "" : " (" + (diff === 0 ? "파" : (diff > 0 ? "+" + diff : diff)) + ")"));
+      lines.push("오늘 순위 : " + me.rank + "위 / " + ranked.length + "명" + (groupName ? " · " + groupName : ""));
+    } else {
+      lines.push("오늘 성적 : 아직 입력 전입니다.");
+      if (groupName) lines.push("오늘 조 : " + groupName);
+    }
+    if (groupMembers.length) lines.push("같은 조 : " + groupMembers.join(" · "));
+    lines.push("━━━━━━━━━━━━━━");
+    if (st.n) {
+      lines.push("누적 " + st.n + "회 · 평균 " + st.avg + "타 · 베스트 " + st.best + "타");
+      if (st.trend != null) lines.push("최근 추이 : " + trendText(st.trend) + " (" + st.prev + " → " + st.last + "타)");
+    } else {
+      lines.push("누적 기록 : 이번이 첫 라운드입니다.");
+    }
+    var greet = String(state.eventGreeting || "").trim() || "⛳ 즐겁고 안전한 라운딩 되세요!";
+    var dir = String(state.eventDirector || "").trim();
+    lines.push("━━━━━━━━━━━━━━");
+    lines.push(dir ? greet + " (" + dir + ")" : greet);
+    return lines.join("\n");
+  }
+
+  function share(name) {
+    if (!name) return;
+    var text = shareText(name);
+    vibe(10);
+    var done = false;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          toast("📤 " + name + " 님 개인 성적표를 복사했습니다 — 카톡에 붙여넣으세요.");
+        }).catch(function () {
+          var ok = false;
+          try { ok = fallbackCopyText(text); } catch (e) { ok = false; }
+          toast(ok ? "📤 개인 성적표를 복사했습니다." : "복사가 막혔습니다 — 화면의 성적표를 길게 눌러 복사해 주세요.");
+        });
+        done = true;
+      }
+    } catch (e) {}
+    if (!done) {
+      var ok2 = false;
+      try { ok2 = fallbackCopyText(text); } catch (e) { ok2 = false; }
+      toast(ok2 ? "📤 개인 성적표를 복사했습니다." : "복사가 막혔습니다 — 성적표를 길게 눌러 복사해 주세요.");
+    }
+  }
+
+  /* ---------- 4 성적 카드마다 공유 단추 ---------- */
+  function paintScoreCards() {
+    var box = $("scoreInputContainer");
+    if (!box) return;
+    var cards = box.querySelectorAll(".scb-card");
+    for (var i = 0; i < cards.length; i++) {
+      var card = cards[i];
+      if (card.querySelector(".pgs-cardfoot")) continue;
+      var idx = parseInt(card.getAttribute("data-i"), 10);
+      var s = (state.scores || [])[idx];
+      if (!s || !s.name) continue;
+      var nm = String(s.name).replace(/"/g, "&quot;");
+      var foot = document.createElement("div");
+      foot.className = "pgs-cardfoot";
+      foot.innerHTML = '<button type="button" class="pgs-share" onclick="pg143Share(&quot;' + nm + '&quot;)">📤 개인 성적표 카톡 공유</button>';
+      card.appendChild(foot);
+    }
+  }
+
+  /* ======================================================================
+     4. 🖨️ 인쇄 두 가지 (A4 세로)
+     ====================================================================== */
+  var PRINT = { mode: "", html: "" };
+
+  function sheetHead(kind) {
+    var title = String(state.eventTitle || "").trim() || "파크골프 친선 라운딩";
+    var dateStr = kdate(state.eventDate);
+    var place = "";
+    try { place = (getCurrentCourse() || {}).name || ""; } catch (e) { place = ""; }
+    return { title: title, dateStr: dateStr, place: place };
+  }
+  function diffTxt(d) {
+    if (d == null) return "—";
+    if (d === 0) return "E";
+    return (d < 0 ? "−" : "+") + Math.abs(d);
+  }
+
+  /* 현재 성적 → 순위 행 */
+  function rowsNow() {
+    var ranked = [];
+    try { ranked = getComputedRankings(); } catch (e) { ranked = []; }
+    return ranked.map(function (r) {
+      var par = null;
+      try { par = scbParForScore(r); } catch (e) { par = null; }
+      var grp = (r.groupLabel && r.groupLabel !== "-") ? r.groupLabel : "";
+      return { rank: r.rank, name: r.name, group: grp, total: r.total,
+        diff: (par == null ? null : r.total - par) };
+    });
+  }
+  /* 저장된 기록 한 건 → 순위 행 */
+  function rowsHist(h) {
+    var sc = (h && Array.isArray(h.scores)) ? h.scores : [];
+    var arr = sc.map(function (s) {
+      return { name: String((s && s.name) || ""), total: totalOf(s), s: s };
+    }).filter(function (x) { return x.name && x.total != null; });
+    arr.sort(function (a, b) { return a.total - b.total; });
+    var prev = null, rank = 0;
+    arr.forEach(function (x, i) {
+      if (prev === null || x.total !== prev) { rank = i + 1; prev = x.total; }
+      x.rank = rank;
+    });
+    var gmap = {};
+    ((h && h.groups) || []).forEach(function (g, gi) {
+      var hole = "";
+      try { hole = g.hole ? formatHoleLabel(g.hole, g.wave) : ""; } catch (e) { hole = g.hole || ""; }
+      (g.members || []).forEach(function (n) {
+        gmap[n] = (gi + 1) + "조" + (hole ? "(" + hole + "홀)" : "");
+      });
+    });
+    return arr.map(function (x) {
+      var par = null;
+      try { par = scbParForScore(x.s); } catch (e) { par = null; }
+      return { rank: x.rank, name: x.name, group: gmap[x.name] || "",
+        total: x.total, diff: (par == null ? null : x.total - par) };
+    });
+  }
+
+  function posterHtml(rows, src) {
+    var hd = sheetHead();
+    var medal = ["🥇", "🥈", "🥉"];
+    var prize = function (r) {
+      if (r.rank === 1) return "🥇 우승";
+      if (r.rank === 2) return "🥈 준우승";
+      if (r.rank === 3) return "🥉 3위";
+      return "";
+    };
+    var top = rows.slice(0, 3);
+    var pod = '<div class="pgs-pod">' + top.map(function (r, i) {
+      var m = (i === 0 && rows.length > 1 && rows[1].total === rows[0].total) ? "🥇" : medal[i];
+      return '<div><em>' + m + '</em><b>' + esc(r.name) + '</b><i>' + r.total + '타</i></div>';
+    }).join("") + '</div>';
+    var body = rows.map(function (r) {
+      var cls = r.rank <= 3 ? "top" + r.rank : "";
+      return '<tr class="' + cls + '">' +
+        '<td>' + r.rank + '</td>' +
+        '<td class="nm">' + esc(r.name) + '</td>' +
+        '<td class="grp">' + esc(r.group || "—") + '</td>' +
+        '<td><b>' + r.total + '</b></td>' +
+        '<td>' + diffTxt(r.diff) + '</td>' +
+        '<td class="prz">' + prize(r) + '</td>' +
+        '</tr>';
+    }).join("");
+    var greet = String(state.eventGreeting || "").trim() || "⛳ 즐겁고 안전한 라운딩 되세요!";
+    var dir = String(state.eventDirector || "").trim() || "경기위원장";
+    return '<article class="pgs-sheet pgs-poster">' +
+      '<div class="pgs-ph">' +
+        '<span class="pgs-kick">PARK GOLF · TOURNAMENT RESULT</span>' +
+        '<h1>대 회 결 과</h1>' +
+        '<p class="pgs-sub">' + esc(hd.title) + '</p>' +
+        '<p class="pgs-sub">' + esc(hd.dateStr) + (hd.place ? ' · ' + esc(hd.place) : '') + ' · 참가 ' + rows.length + '명</p>' +
+        pod +
+      '</div>' +
+      '<table class="pgs-tb"><thead><tr>' +
+        '<th style="width:10%">순위</th><th style="width:24%">성명</th><th style="width:24%">조</th>' +
+        '<th style="width:12%">타수</th><th style="width:15%">파 대비</th><th style="width:15%">시상</th>' +
+      '</tr></thead><tbody>' + body + '</tbody></table>' +
+      '<div class="pgs-foot"><span>' + esc(greet) + '</span><span>' + esc(dir) + '</span></div>' +
+      '<p class="pgs-note">' + (src === "history" ? "저장된 기록 중 가장 최근 라운드" : "이번 라운드 집계") +
+        ' · ' + esc(isoToday()) + ' 인쇄 · 파크골프 경기위원장 앱 ' + VER + '</p>' +
+      '</article>';
+  }
+
+  function rosterHtml() {
+    var hd = sheetHead();
+    var list = (state.members || []).slice();
+    var rows = list.map(function (m, i) {
+      var tags = [];
+      if (m.newbie) tags.push("🌱신입");
+      if (m.lead) tags.push("⭐조장");
+      var sp = "";
+      try { sp = getSpouseOf(m.name) || ""; } catch (e) { sp = ""; }
+      if (sp) tags.push("💑" + sp);
+      return '<tr>' +
+        '<td class="box">□</td>' +
+        '<td>' + ('0' + (i + 1)).slice(-2) + '</td>' +
+        '<td class="nm"><b>' + esc(m.name) + '</b>' + (tags.length ? '<span class="tg">' + esc(tags.join(" ")) + '</span>' : '') + '</td>' +
+        '<td class="box">____</td>' +
+        '<td class="box">____</td>' +
+        '<td class="box">___</td><td class="box">___</td><td class="box">___</td><td class="box">___</td>' +
+        '<td class="box">____</td>' +
+        '</tr>';
+    }).join("");
+    return '<article class="pgs-sheet pgs-roster">' +
+      '<div class="pgs-rh">' +
+        '<h1>' + esc(hd.title) + '</h1>' +
+        '<p>' + esc(hd.dateStr) + (hd.place ? ' · ' + esc(hd.place) : '') + ' · 전체 회원 ' + list.length + '명</p>' +
+        '<p class="pgs-rtag">📵 통신이 끊겨도 종이로 대회를 진행하는 비상용 명단 · 수기 기록표</p>' +
+      '</div>' +
+      '<table class="pgs-tb pgs-rtb"><thead><tr>' +
+        '<th style="width:8%">출석</th><th style="width:7%">번호</th><th style="width:35%">성명</th>' +
+        '<th style="width:10%">조</th><th style="width:10%">출발홀</th>' +
+        '<th style="width:5%">A</th><th style="width:5%">B</th><th style="width:5%">C</th><th style="width:5%">D</th>' +
+        '<th style="width:10%">합계</th>' +
+      '</tr></thead><tbody>' + rows + '</tbody></table>' +
+      '<div class="pgs-rfoot">' +
+        '□ 출석한 분은 출석 칸에 ✔ · 조와 출발 홀은 3 조편성 결과를 그대로 적습니다.<br>' +
+        '타수는 A·B·C·D 코스별로 적고 마지막에 합계를 적습니다. 동타일 때는 D→C→B→A 순으로 뒤 코스가 적은 사람이 위입니다.<br>' +
+        '기록 담당 : ______________  검수 : ______________  경기위원장 : ' + esc(String(state.eventDirector || "").trim() || "______________") +
+      '</div>' +
+      '</article>';
+  }
+
+  function openPrint(mode) {
+    vibe(9);
+    var rows = [], src = "now", html = "";
+    if (mode === "poster") {
+      rows = rowsNow();
+      if (!rows.length) {
+        var hist = Array.isArray(state.history) ? state.history : [];
+        for (var i = 0; i < hist.length; i++) {
+          var hr = rowsHist(hist[i]);
+          if (hr.length) { rows = hr; src = "history"; break; }
+        }
+      }
+      if (!rows.length) {
+        toast("인쇄할 성적이 아직 없습니다 — 4 성적에서 타수를 넣어 주세요.");
+        return;
+      }
+      html = posterHtml(rows, src);
+      PRINT.mode = "poster";
+      var t1 = $("pgPrintTitle");
+      if (t1) t1.textContent = "🖨️ 대자보용 성적표 인쇄";
+      var n1 = $("pgPrintNote");
+      if (n1) n1.innerHTML = "A4 세로 한 장 · 순위·성명·조·타수·파 대비·시상 — 클럽하우스 게시판에 붙이는 큰 글씨 성적표입니다." +
+        (src === "history" ? " <b>지금 성적이 없어 가장 최근 저장 기록으로 만듭니다.</b>" : "");
+    } else {
+      if (!(state.members || []).length) {
+        toast("전체 회원 명단이 비어 있습니다 — 1 명단에서 먼저 등록해 주세요.");
+        return;
+      }
+      html = rosterHtml();
+      PRINT.mode = "roster";
+      var t2 = $("pgPrintTitle");
+      if (t2) t2.textContent = "🖨️ 비상용 전체 명단·수기표 인쇄";
+      var n2 = $("pgPrintNote");
+      if (n2) n2.innerHTML = "A4 세로 · 전체 회원 " + (state.members || []).length + "명 — 출석 칸·조·출발홀·A~D 타수·합계가 빈칸으로 인쇄됩니다.";
+    }
+    PRINT.html = html;
+    var root = $("pgPrintRoot");
+    if (root) root.innerHTML = html;
+    var pv = $("pgPrintPreview");
+    if (pv) pv.innerHTML = html;
+    var md = $("pgPrintModal");
+    if (md) md.classList.add("open");
+  }
+
+  function closePrint() {
+    var md = $("pgPrintModal");
+    if (md) md.classList.remove("open");
+  }
+  function printNow() {
+    if (!PRINT.html) { toast("먼저 인쇄할 표를 만들어 주세요."); return; }
+    var root = $("pgPrintRoot");
+    if (root) root.innerHTML = PRINT.html;
+    closePrint();
+    vibe(12);
+    document.body.classList.add("pg-print-on");
+    setTimeout(function () {
+      try { window.print(); } catch (e) { toast("이 브라우저에서는 인쇄 창을 열 수 없습니다."); }
+      /* 인쇄 창이 닫힐 때(afterprint)까지 유지 — 안드로이드처럼 창이 늦게 뜨는 환경 대비. 화면에는 영향 없음 */
+      setTimeout(function () { document.body.classList.remove("pg-print-on"); }, 60000);
+    }, 120);
+  }
+  try {
+    window.addEventListener("afterprint", function () { document.body.classList.remove("pg-print-on"); });
+  } catch (e) {}
+
+  /* ======================================================================
+     5. 화면에 단추 붙이기
+     ====================================================================== */
+  function toolsHtml(where) {
+    if (where === "mem") {
+      return '<div class="pgs-card">' +
+        '<h4>🛡️ 실전 데이터 — 백업 · 되살리기</h4>' +
+        '<p>명단·부부·조편성·성적·기록이 버전이 올라가도 지워지지 않습니다. 한 달에 한 번 <b>전체 백업</b> 파일을 남겨 두면 폰을 바꿔도 그대로 되살릴 수 있습니다.</p>' +
+        '<div class="pgs-tools">' +
+          '<button type="button" class="pgs-b safe" onclick="pg143Backup()">💾 전체 데이터 백업<small>.json 파일 · 폰 다운로드 폴더</small></button>' +
+          '<button type="button" class="pgs-b" onclick="pg143Import()">📂 백업 불러오기<small>백업 파일로 되돌리기</small></button>' +
+          '<button type="button" class="pgs-b" onclick="pg143PrintRoster()">🖨️ 비상용 명단·수기표<small>통신 먹통 대비 A4</small></button>' +
+        '</div>' +
+        '<p class="pgs-line" id="pgSafeLineMem"></p>' +
+        '<input type="file" id="pg143ImportFile" accept=".json,application/json" style="display:none" onchange="pg143ImportFile(event)">' +
+        '<div class="pgs-rbox" id="pgSafeRbox" style="display:none;"></div>' +
+      '</div>';
+    }
+    if (where === "hst") {
+      return '<div class="pgs-tools" style="margin:9px 0 2px;">' +
+          '<button type="button" class="pgs-b safe" onclick="pg143Backup()">💾 전체 데이터 백업<small>.json</small></button>' +
+          '<button type="button" class="pgs-b" onclick="pg143Import()">📂 백업 불러오기<small>되돌리기</small></button>' +
+          '<button type="button" class="pgs-b" onclick="pg143PrintPoster()">🖨️ 대자보용 성적표<small>A4 큰 글씨</small></button>' +
+        '</div>' +
+        '<p class="pgs-line" id="pgSafeLineHst"></p>' +
+        '<p class="pgs-line" style="margin-top:2px;">위 <b>📦 전체 백업</b>은 <b>기록 20건만</b> 담습니다. <b>💾 전체 데이터 백업</b>은 명단·부부·신입·성적·설정까지 <b>전부</b> 담아 폰을 바꿔도 그대로 되살립니다.</p>' +
+        '<div class="pgs-rbox" id="pgSafeRboxHst" style="display:none;"></div>';
+    }
+    if (where === "score") {
+      return '<div class="pgs-tools" style="margin:9px 0 6px;">' +
+          '<button type="button" class="pgs-b safe" onclick="pg143PrintPoster()">🖨️ 대자보용 성적표 인쇄<small>A4 세로 · 게시판용</small></button>' +
+          '<button type="button" class="pgs-b" onclick="pg143PrintRoster()">🖨️ 비상용 명단·수기표<small>A4 세로 · 통신 대비</small></button>' +
+        '</div>';
+    }
+    return "";
+  }
+
+  function inject() {
+    /* 1 명단 — 💾 불러오기·저장 구역 끝에 카드 하나 */
+    var save = $("rfSecSave");
+    if (save && !$("pgSafeLineMem")) {
+      save.insertAdjacentHTML("beforeend", toolsHtml("mem"));
+    }
+    /* 4 성적 — LIVE 보드 아래 */
+    var live = $("scbLive");
+    if (live && !$("pg143ScoreTools")) {
+      var box = document.createElement("div");
+      box.id = "pg143ScoreTools";
+      box.innerHTML = toolsHtml("score");
+      live.parentNode.insertBefore(box, live.nextSibling);
+    }
+    /* 6 기록 — 아카이브 도구 줄 아래 */
+    var acts = document.querySelector("#tab-history .hst-acts");
+    if (acts && !$("pgSafeLineHst")) {
+      acts.insertAdjacentHTML("afterend", toolsHtml("hst"));
+    }
+    /* 6 기록 — 누적 성적 보드 (타임라인 위) */
+    var hist = $("tab-history");
+    if (hist && !$("pgCumBoard")) {
+      var deck = hist.querySelector(".hst-deckhd");
+      var sec = document.createElement("section");
+      sec.className = "pgs-cum";
+      sec.id = "pgCumBoard";
+      sec.innerHTML = '<div class="pgs-cum-hd"><b>👥 회원 누적 성적</b><span id="pgCumCnt">—</span></div>' +
+        '<div id="pgCumBody"></div>';
+      if (deck && deck.parentNode) deck.parentNode.insertBefore(sec, deck);
+      else hist.appendChild(sec);
+    }
+    /* 3 조편성 — 도구 줄에 비상용 명단 인쇄 */
+    var dock = document.querySelector("#tab-draw .dhq-dock");
+    if (dock && !$("pg143DrawPrint")) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.id = "pg143DrawPrint";
+      b.className = "dhq-key";
+      b.innerHTML = '<b>🖨️</b>비상용 명단 인쇄';
+      b.onclick = function () { openPrint("roster"); };
+      dock.appendChild(b);
+    }
+  }
+
+  /* ======================================================================
+     6. 🐣 초간단 3단계 모드 — ① 안에서 부부·신입·사진
+     ====================================================================== */
+  function ezPanels() {
+    var step1 = $("ezAttendBody");
+    if (!step1) return;
+    var acts = step1.parentNode.querySelector(".ez-acts");
+    if (acts && !$("pg143CoupleBtn")) {
+      var b1 = document.createElement("button");
+      b1.type = "button"; b1.className = "ez-b ghost"; b1.id = "pg143CoupleBtn";
+      b1.textContent = "💑 부부 일괄 지정";
+      b1.onclick = function () { ezPanel("couple"); };
+      var b2 = document.createElement("button");
+      b2.type = "button"; b2.className = "ez-b ghost"; b2.id = "pg143NewbieBtn";
+      b2.textContent = "🌱 신입 일괄 지정";
+      b2.onclick = function () { ezPanel("newbie"); };
+      var pair = document.createElement("div");
+      pair.className = "ez-quick2";
+      pair.appendChild(b1);
+      pair.appendChild(b2);
+      acts.appendChild(pair);
+    }
+    /* 📷 사진 단추는 1 명단으로 건너뛰지 않고 이 자리에서 판독 */
+    var ph = $("ezBtnPhoto");
+    if (ph && !ph.getAttribute("data-pg143")) {
+      ph.setAttribute("data-pg143", "1");
+      ph.textContent = "📷 사진·캡처로 등록";
+      ph.onclick = function () { ezPanel("photo"); };
+    }
+    var kakao = $("ezKakaoBox");
+    if (kakao && !$("pg143CoupleBox")) {
+      var host = kakao.parentNode;
+      host.insertAdjacentHTML("beforeend",
+        '<div class="ez-kakao" id="pg143CoupleBox" hidden>' +
+          '<div class="ez-panel">' +
+            '<p class="ez-note" style="margin:0 0 6px;">부부 이름을 <b>한 줄에 한 쌍</b>으로 붙여넣으세요. 콤마·띄어쓰기·빗금(/)·하이픈(-) 모두 됩니다.</p>' +
+            '<textarea id="pg143CoupleText" rows="3" placeholder="김철수-이영희&#10;박민수/최정임"></textarea>' +
+            '<div class="ez-kakao-row">' +
+              '<button type="button" class="ez-b main" onclick="pg143CoupleApply()">💑 부부로 등록</button>' +
+              '<button type="button" class="ez-b ghost" onclick="pg143PanelClose()">닫기</button>' +
+            '</div>' +
+            '<div class="ez-cplist" id="pg143CoupleList"></div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="ez-kakao" id="pg143NewbieBox" hidden>' +
+          '<div class="ez-panel">' +
+            '<p class="ez-note" style="margin:0 0 6px;">신입 회원 이름을 <b>톡톡</b> 눌러 지정하세요. 다시 누르면 해제됩니다.</p>' +
+            '<div class="pg-ez-chips" id="pg143NbChips"></div>' +
+            '<div class="ez-kakao-row">' +
+              '<button type="button" class="ez-b ghost" onclick="pg143NewbieClear()">🌱 전체 해제</button>' +
+              '<button type="button" class="ez-b ghost" onclick="pg143PanelClose()">닫기</button>' +
+            '</div>' +
+            '<p class="ez-note" id="pg143NbNote"></p>' +
+          '</div>' +
+        '</div>' +
+        '<div class="ez-kakao" id="pg143PhotoBox" hidden>' +
+          '<div class="ez-panel">' +
+            '<button type="button" class="ez-b main" onclick="pg143PhotoPick()">📷 사진·캡처 고르기</button>' +
+            '<input type="file" id="pg143PhotoInput" accept="image/*" style="display:none" onchange="pg143PhotoOn(event)">' +
+            '<div class="ez-ocrbar" id="pg143OcrWrap" hidden><i id="pg143OcrBar"></i></div>' +
+            '<p class="ez-ocrnote" id="pg143OcrNote">카톡방 화면 캡처나 종이 명단 사진을 고르면 글자를 읽어 이름 칩으로 보여 줍니다. (사진은 이 폰 밖으로 나가지 않습니다)</p>' +
+            '<div class="ez-photoprev" id="pg143PhotoPrev" hidden>' +
+              '<div class="pg-ez-chips" id="pg143PhotoChips"></div>' +
+              '<div class="ez-kakao-row">' +
+                '<button type="button" class="ez-b main" onclick="pg143PhotoRegister()">✅ 명단에 등록</button>' +
+                '<button type="button" class="ez-b ghost" onclick="pg143PhotoReset()">다시 고르기</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="ez-kakao-row" style="margin-top:7px;">' +
+              '<button type="button" class="ez-b ghost" onclick="pg143PanelClose()">닫기</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>');
+    }
+  }
+
+  function ezPanel(which) {
+    ["couple", "newbie", "photo"].forEach(function (k) {
+      var el = $("pg143" + k.charAt(0).toUpperCase() + k.slice(1) + "Box");
+      if (el) el.hidden = (k !== which);
+    });
+    var kak = $("ezKakaoBox");
+    if (kak) kak.hidden = true;
+    if (which === "couple") paintCouples();
+    if (which === "newbie") paintNewbies();
+    if (which === "photo") {
+      try { $("pg143OcrNote").className = "ez-ocrnote"; } catch (e) {}
+    }
+    vibe(6);
+  }
+  function ezPanelClose() {
+    ["couple", "newbie", "photo"].forEach(function (k) {
+      var el = $("pg143" + k.charAt(0).toUpperCase() + k.slice(1) + "Box");
+      if (el) el.hidden = true;
+    });
+  }
+
+  function paintCouples() {
+    var box = $("pg143CoupleList");
+    if (!box) return;
+    var cs = state.couples || [];
+    if (!cs.length) { box.innerHTML = '<span class="ez-note">아직 등록된 부부가 없습니다.</span>'; return; }
+    box.innerHTML = cs.map(function (p, i) {
+      return '<span class="ez-cpitem">💑 ' + esc(p[0]) + ' ↔ ' + esc(p[1]) +
+        '<button type="button" onclick="pg143CoupleDel(' + i + ')" aria-label="부부쌍 해제">✕</button></span>';
+    }).join("");
+  }
+  function coupleApply() {
+    var ta = $("pg143CoupleText");
+    var raw = ta ? String(ta.value || "").trim() : "";
+    if (!raw) { toast("부부 이름을 먼저 적어 주세요. 예) 김철수-이영희"); return; }
+    var target = $("bulkCoupleInput");
+    if (target) {
+      target.value = raw;
+      try { addBulkCouples(); } catch (e) { toast("부부 등록 중 문제가 생겼습니다."); }
+    } else {
+      /* 1 명단이 없는 화면 구성이면 직접 처리 */
+      var pairs = [];
+      try { pairs = parseCouplePairs(raw) || []; } catch (e) { pairs = []; }
+      if (!pairs.length) { toast("부부 짝을 읽지 못했습니다 — '이름-이름' 형태로 적어 주세요."); return; }
+      if (!Array.isArray(state.couples)) state.couples = [];
+      var added = 0;
+      pairs.forEach(function (p) {
+        var a = String(p[0] || "").trim(), b = String(p[1] || "").trim();
+        if (!a || !b || a === b) return;
+        if (!(state.members || []).some(function (x) { return x.name === a; })) state.members.push({ name: a, active: true });
+        if (!(state.members || []).some(function (x) { return x.name === b; })) state.members.push({ name: b, active: true });
+        var ex = state.couples.some(function (c) { return (c[0] === a && c[1] === b) || (c[0] === b && c[1] === a); });
+        if (ex) return;
+        state.couples.push([a, b]); added++;
+      });
+      saveState();
+      try { renderAll(); } catch (e) {}
+      toast("💑 부부 " + added + "쌍을 등록했습니다.");
+    }
+    if (ta) ta.value = "";
+    try { renderAll(); } catch (e) {}
+    paintCouples();
+    try { ezRender(); } catch (e) {}
+  }
+  function coupleDel(i) {
+    var cs = state.couples || [];
+    if (i < 0 || i >= cs.length) return;
+    cs.splice(i, 1);
+    try { saveState(); } catch (e) {}
+    try { renderAll(); } catch (e) {}
+    paintCouples();
+    try { ezRender(); } catch (e) {}
+    vibe(7);
+    toast("💑 부부쌍을 해제했습니다.");
+  }
+
+  function paintNewbies() {
+    var box = $("pg143NbChips");
+    if (!box) return;
+    var list = (state.members || []);
+    if (!list.length) { box.innerHTML = '<span class="ez-note">아직 명단이 비어 있습니다.</span>'; return; }
+    box.innerHTML = list.map(function (m, i) {
+      return '<button type="button" class="pg-ez-chip' + (m.newbie ? " on" : "") + '" onclick="pg143NewbieToggle(' + i + ')" aria-pressed="' + (m.newbie ? "true" : "false") + '">' +
+        (m.newbie ? "🌱 " : "") + esc(m.name) + (m.active ? "" : ' <small style="font-weight:800;opacity:.7">불참</small>') + '</button>';
+    }).join("");
+    var note = $("pg143NbNote");
+    if (note) {
+      var n = list.filter(function (m) { return m.newbie; }).length;
+      note.innerHTML = "🌱 지금 신입 <b>" + n + "명</b> — 신입은 조편성에서 각 조에 고르게 나뉩니다.";
+    }
+  }
+  function newbieToggle(i) {
+    var m = (state.members || [])[i];
+    if (!m) return;
+    m.newbie = !m.newbie;
+    try { saveState(); } catch (e) {}
+    try { renderMembers(); } catch (e) {}
+    paintNewbies();
+    try { ezRender(); } catch (e) {}
+    vibe(6);
+  }
+  function newbieClear() {
+    var n = 0;
+    (state.members || []).forEach(function (m) { if (m.newbie) { m.newbie = false; n++; } });
+    try { saveState(); } catch (e) {}
+    try { renderMembers(); } catch (e) {}
+    paintNewbies();
+    try { ezRender(); } catch (e) {}
+    toast(n ? "🌱 신입 지정을 모두 해제했습니다. (" + n + "명)" : "지정된 신입이 없습니다.");
+  }
+
+  /* ---------- 📷 초간단 모드 안 사진 OCR ---------- */
+  var PH = { busy: false };
+  function ocrNote(msg, tone) {
+    var el = $("pg143OcrNote");
+    if (!el) return;
+    el.innerHTML = msg;
+    el.className = "ez-ocrnote" + (tone ? " " + tone : "");
+  }
+  function ocrBar(pct) {
+    var wrap = $("pg143OcrWrap"), bar = $("pg143OcrBar");
+    if (wrap) wrap.hidden = false;
+    if (bar) bar.style.width = Math.max(0, Math.min(100, Math.round(pct))) + "%";
+  }
+  function photoPick() {
+    var f = $("pg143PhotoInput");
+    if (!f) { toast("이 브라우저에서는 사진을 고를 수 없습니다."); return; }
+    try { f.value = ""; } catch (e) {}
+    f.click();
+  }
+  function photoReset() {
+    var pv = $("pg143PhotoPrev");
+    if (pv) pv.hidden = true;
+    var wrap = $("pg143OcrWrap");
+    if (wrap) wrap.hidden = true;
+    ocrNote("카톡방 화면 캡처나 종이 명단 사진을 고르면 글자를 읽어 이름 칩으로 보여 줍니다. (사진은 이 폰 밖으로 나가지 않습니다)");
+    photoPick();
+  }
+  function photoOn(ev) {
+    var f = (ev && ev.target && ev.target.files) ? ev.target.files[0] : null;
+    if (!f) return;
+    if (!/^image\//.test(String(f.type || ""))) { toast("사진(이미지) 파일만 올릴 수 있습니다."); return; }
+    if (PH.busy) { toast("이미 판독 중입니다. 잠시만 기다려 주세요."); return; }
+    PH.busy = true;
+    var pv = $("pg143PhotoPrev");
+    if (pv) pv.hidden = true;
+    ocrBar(6);
+    ocrNote("사진을 읽기 좋게 다듬는 중…");
+    var chain;
+    try { chain = rfPreprocess(f); } catch (e) { chain = Promise.reject(e); }
+    chain.then(function (dataUrl) {
+      ocrBar(16);
+      ocrNote("판독 엔진을 준비하는 중… 처음 한 번은 10~30초 걸립니다.");
+      return scanEnsureTesseract().then(function (T) {
+        return T.recognize(dataUrl, "kor+eng", {
+          logger: function (m) {
+            if (!m) return;
+            if (m.status === "recognizing text") ocrBar(22 + (m.progress || 0) * 72), ocrNote("사진 속 글자를 읽는 중 … <b>" + Math.round((m.progress || 0) * 100) + "%</b>");
+            else if (m.status === "loading language traineddata") ocrBar(18), ocrNote("한국어 글자 사전을 내려받는 중… (이후부터는 바로 읽습니다)");
+          }
+        });
+      });
+    }).then(function (res) {
+      PH.busy = false;
+      var txt = (res && res.data && res.data.text) ? String(res.data.text) : "";
+      txt = txt.replace(/\r/g, "").replace(/[ \t]{3,}/g, "  ").replace(/\n{3,}/g, "\n\n").trim();
+      if (!txt) {
+        ocrBar(100);
+        ocrNote("⚠️ 사진에서 글자를 찾지 못했습니다. 더 밝고 또렷한 사진으로 다시 시도해 주세요.", "bad");
+        return;
+      }
+      var ta = $("rfKakaoText");
+      if (ta) ta.value = txt;
+      var ok = false;
+      try { ok = rfAnalyze(true); } catch (e) { ok = false; }
+      if (!ok) {
+        ocrBar(100);
+        ocrNote("글자는 읽었지만 이름을 찾지 못했습니다. 카톡 글을 그대로 붙여넣어 주세요.", "bad");
+        return;
+      }
+      ocrBar(100);
+      ocrNote("✅ 이름 " + RF.prev.length + "명을 읽었습니다 — 확인하고 <b>명단에 등록</b>을 누르세요.", "ok");
+      paintPhotoChips();
+      vibe(12);
+    }).catch(function () {
+      PH.busy = false;
+      ocrBar(100);
+      ocrNote("⚠️ 판독 엔진을 불러오지 못했습니다(인터넷 필요). [💬 카톡 글 붙여넣기]로는 그대로 등록할 수 있습니다.", "bad");
+    });
+  }
+  function paintPhotoChips() {
+    var box = $("pg143PhotoChips");
+    var pv = $("pg143PhotoPrev");
+    if (!box) return;
+    if (pv) pv.hidden = false;
+    box.innerHTML = RF.prev.map(function (p, i) {
+      return '<button type="button" class="pg-ez-chip' + (p.absent ? "" : " on") + '" onclick="pg143PhotoDel(' + i + ')">' +
+        (p.newbie ? "🌱 " : "") + esc(p.name) + ' ✕</button>';
+    }).join("") + ((RF.prevCouples && RF.prevCouples.length)
+      ? '<span class="ez-cpitem" style="align-self:center;">💑 ' + RF.prevCouples.length + '쌍</span>' : "");
+  }
+  function photoDel(i) {
+    try { if (typeof rfDel === "function") { rfDel(i); paintPhotoChips(); return; } } catch (e) {}
+    if (RF.prev[i]) RF.prev.splice(i, 1);
+    paintPhotoChips();
+  }
+  function photoRegister() {
+    if (!(RF.prev || []).length) { toast("먼저 사진을 골라 이름을 읽어 주세요."); return; }
+    try { rfRegister(false); } catch (e) { toast("등록 중 문제가 생겼습니다. 1 명단에서 다시 시도해 주세요."); return; }
+    vibe(14);
+    var pv = $("pg143PhotoPrev");
+    if (pv) pv.hidden = true;
+    var wrap = $("pg143OcrWrap");
+    if (wrap) wrap.hidden = true;
+    ocrNote("✅ 명단에 등록했습니다. ①에서 오늘 온 사람을 확인하세요.", "ok");
+    try { ezRender(); } catch (e) {}
+    toast("✅ 사진으로 읽은 이름을 명단에 넣었습니다.");
+  }
+
+  /* ======================================================================
+     7. 감싸기(wrap) — 원래 함수 뒤에 한 번 더
+     ====================================================================== */
+  function wrapAfter(name, fn) {
+    var f = (typeof window[name] === "function") ? window[name] : null;
+    if (!f) return;
+    window[name] = function () {
+      var r = f.apply(this, arguments);
+      try { fn.apply(this, arguments); } catch (e) {}
+      return r;
+    };
+  }
+
+  function boot() {
+    wrapClear("clearAllMembers");
+    wrapClear("clearHistory");
+    wrapClear("hstClearAll");
+    wrapClear("rfRegisterReplace");
+
+    var recovered = recover();
+    migrate();
+    snapshot();
+
+    inject();
+    ezPanels();
+
+    wrapAfter("hstRender", function () { paintCumBoard(); paintBackupLines(); });
+    wrapAfter("mbrRender", function () { paintMemberStats(); });
+    wrapAfter("scbInputs", function () { paintScoreCards(); });
+    wrapAfter("renderScoreInputs", function () { paintScoreCards(); });
+    wrapAfter("switchTab", function (name) {
+      if (name === "history") { paintCumBoard(); paintBackupLines(); }
+      if (name === "score") { paintScoreCards(); }
+      if (name === "members") { paintMemberStats(); }
+    });
+    wrapAfter("ezRender", function () { /* ez 렌더 뒤 단추가 그대로 남게 */ });
+    wrapAfter("rfRegister", function () {
+      lsDel(K_CLEARED);
+      try { paintImportBox(); } catch (e) {}
+      try { ezRender(); } catch (e) {}
+    });
+    wrapAfter("addBulkMembers", function () { lsDel(K_CLEARED); });
+    wrapAfter("loadSample", function () { lsDel(K_CLEARED); });
+
+    paintBackupLines();
+    try { paintCumBoard(); } catch (e) {}
+    try { paintMemberStats(); } catch (e) {}
+    try { paintScoreCards(); } catch (e) {}
+
+    /* 처음 한 번은 조금 있다가 한 번 더(다른 탭이 늦게 그리는 경우) */
+    setTimeout(function () {
+      try { inject(); } catch (e) {}
+      try { ezPanels(); } catch (e) {}
+      try { paintBackupLines(); } catch (e) {}
+      try { if ($("tab-history") && $("tab-history").classList.contains("active")) paintCumBoard(); } catch (e) {}
+      if (recovered) { try { renderAll(); } catch (e) {} }
+    }, 300);
+  }
+
+  /* 전역 노출 — HTML 인라인 onclick 이 부르는 이름들 */
+  window.pg143Backup = fullBackup;
+  window.pg143Import = importPick;
+  window.pg143ImportFile = importOnFile;
+  window.pg143ImportGo = importGo;
+  window.pg143ImportCancel = importCancel;
+  window.pg143Share = share;
+  window.pg143PrintPoster = function () { openPrint("poster"); };
+  window.pg143PrintRoster = function () { openPrint("roster"); };
+  window.pg143PrintNow = printNow;
+  window.pg143ClosePrint = closePrint;
+  window.pg143PanelClose = ezPanelClose;
+  window.pg143CoupleApply = coupleApply;
+  window.pg143CoupleDel = coupleDel;
+  window.pg143NewbieToggle = newbieToggle;
+  window.pg143NewbieClear = newbieClear;
+  window.pg143PhotoPick = photoPick;
+  window.pg143PhotoOn = photoOn;
+  window.pg143PhotoDel = photoDel;
+  window.pg143PhotoRegister = photoRegister;
+  window.pg143PhotoReset = photoReset;
+  window.pg143Stats = statsOf;
+  window.pg143Sheet = function (m) { return m === "roster" ? rosterHtml() : posterHtml(rowsNow(), "now"); };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+})();
+</script>
+
+<!-- ============================================================================
+     v1.43b(범용) / v2.24(비밀병기) — 다듬기 ② : 현장 2가지 (조편성 손맛 · 신입 예의)
+     ⓐ 🐣 초간단 3단계 ② 조편성 자동 뽑기 안에
+        · 🪑 3인조 배려 칩(일반 / 3인조 20% / 30%) — 3 조편성의 지각 배려 설정과 같은 값.
+        · 🚫 같은 조 제외 — 두 사람만 골라 등록(접었다 펴는 상자).
+     ⓑ 🌱 신입 자리 — 1번 자리는 경험자(⭐ 조장 우선, 없으면 선배), 2~4번 자리는 신입·선배를
+        함께 무작위로 섞습니다. 부부·같은 조 제외·지난 조 피하기·신입 고른 분산은 그대로 지킵니다.
+        조 카드·대진표 이름 아래에 작은 '신입' 표시를 조용히 붙입니다(🌱 모서리 표시 대신).
+     ============================================================================ -->
+<style id="pgSeatV143Css">
+/* ── 3 조편성 : 이름 아래 작은 '신입' 표시 ── */
+#tab-draw .nb-sub{ display:block; margin-top:1px; font-size:9.5px; font-weight:900;
+  color:#41586b; letter-spacing:-.1px; line-height:1.05; }
+#tab-draw .excel-table td .nb-sub{ color:#33495c; text-shadow:0 1px 0 rgba(255,255,255,.85); }
+#tab-draw .dhq-p-nm .nb-sub{ font-size:9px; color:#5d6f82; margin-top:1px; }
+#tab-draw .excel-table .nb-corner{ display:none !important; }
+#tab-draw .dhq-bd.bd-new{ display:none !important; }
+
+/* ── 초간단 3단계 ② 안 조작판 ── */
+.ez-s2{ padding:0 12px 8px; }
+.ez-s2-hd{ display:flex; align-items:baseline; gap:6px; flex-wrap:wrap; margin:0 2px 6px; }
+.ez-s2-hd b{ font-size:12.5px; font-weight:900; color:#12351f; letter-spacing:-.4px; }
+.ez-s2-hd span{ font-size:10.5px; font-weight:800; color:#6b8375; letter-spacing:-.2px; }
+.ez-seg2{ display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin:0 0 8px; }
+.ez-seg2 button{ appearance:none; min-height:46px; padding:4px 2px; border-radius:12px;
+  border:1.5px solid #cfe0cf; background:#ffffff; color:#3f5c4b; font-family:inherit;
+  font-size:12.5px; font-weight:900; letter-spacing:-.4px; cursor:pointer; box-shadow:0 2px 0 #e3eee3; }
+.ez-seg2 button.on{ background:linear-gradient(180deg,#22c55e,#15803d); border-color:#0f4725;
+  color:#fff; box-shadow:0 2px 0 #0f4725; }
+.ez-seg2 button small{ display:block; font-size:9px; font-weight:800; opacity:.8; letter-spacing:0; margin-top:1px; }
+.ez-fold{ width:100%; min-height:46px; display:flex; align-items:center; gap:7px; padding:0 11px;
+  border-radius:12px; border:1.5px dashed #e0c3c3; background:#fff8f8; color:#8a4b4b;
+  font-family:inherit; font-size:12.5px; font-weight:900; letter-spacing:-.4px; cursor:pointer; }
+.ez-fold b{ font-size:11px; font-weight:900; background:#f6d5d5; color:#8a2f2f; border-radius:999px; padding:2px 7px; }
+.ez-fold .ar{ margin-left:auto; font-size:11px; color:#a97c7c; }
+.ez-foldbody{ margin-top:7px; padding:9px 10px 10px; border-radius:12px; border:1.5px solid #f0d6d6; background:#fffdfd; }
+.ez-sel2{ display:grid; grid-template-columns:1fr 18px 1fr; align-items:center; gap:4px; margin-bottom:7px; }
+.ez-sel2 select{ width:100%; min-width:0; height:46px; padding:0 6px; border-radius:11px;
+  border:1.5px solid #e3d2d2; background:#fff; font-family:inherit; font-size:13px; font-weight:900; color:#3b2b2b; }
+.ez-sel2 span{ text-align:center; font-size:15px; font-weight:900; color:#b07a7a; }
+.ez-foldbody .ez-b{ min-height:46px; width:100%; flex:1 1 100%; }
+.ez-foldbody .ez-cplist{ margin-top:7px; }
+</style>
+
+<script id="pgSeatV143Js">
+/* ============================================================================
+   v1.43b / v2.24 다듬기 ② — 조편성 손맛(신입 자리) + 초간단 3단계 ② 조작판
+   ============================================================================ */
+(function () {
+  "use strict";
+  function $(id) { return document.getElementById(id); }
+  function esc(v) {
+    return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) {
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
+    });
+  }
+  function toast(m) { try { showToast(m); } catch (e) {} }
+  function vibe(ms) { try { if (navigator.vibrate) navigator.vibrate(ms || 7); } catch (e) {} }
+  function isNb(n) { try { return isNewbieName(n); } catch (e) { return false; } }
+
+  /* ======================================================================
+     1. 🌱 신입 자리 — 1번은 경험자, 2~4번은 무작위
+     ====================================================================== */
+  function reseat() {
+    var d = state && state.currentDraw;
+    if (!d || !Array.isArray(d.groups)) return false;
+    var byName = {};
+    (state.members || []).forEach(function (m) { if (m && m.name) byName[m.name] = m; });
+    var changed = false;
+    d.groups.forEach(function (g) {
+      var mem = Array.isArray(g.members) ? g.members.slice() : [];
+      if (mem.length < 2) return;
+      /* ① 1번 자리 : ⭐ 조장(선배) → 없으면 선배 → 그것도 없으면 첫 사람 */
+      var lead = -1, i;
+      for (i = 0; i < mem.length; i++) {
+        var m = byName[mem[i]];
+        if (m && m.lead && !isNb(mem[i])) { lead = i; break; }
+      }
+      if (lead < 0) for (i = 0; i < mem.length; i++) if (!isNb(mem[i])) { lead = i; break; }
+      if (lead < 0) lead = 0;
+      var first = mem.splice(lead, 1)[0];
+      /* ② 나머지 자리(2~4번)는 신입·선배를 함께 무작위로 — 조 구성은 이미 규칙대로 짜여 있다 */
+      var rest = mem.slice();
+      for (var k = rest.length - 1; k > 0; k--) {
+        var t = Math.floor(Math.random() * (k + 1));
+        var tmp = rest[k]; rest[k] = rest[t]; rest[t] = tmp;
+      }
+      var next = [first].concat(rest);
+      if (next.join("\u0001") !== (g.members || []).join("\u0001")) changed = true;
+      g.members = next;
+    });
+    return changed;
+  }
+
+  var origRunDraw = (typeof window.runDraw === "function") ? window.runDraw : null;
+  if (origRunDraw) {
+    window.runDraw = function () {
+      var r = origRunDraw.apply(this, arguments);
+      try {
+        if (reseat()) {
+          try { saveState(); } catch (e) {}
+          try { renderDraw(); } catch (e) {}
+          try { if (typeof dhqPaint === "function") dhqPaint(); } catch (e) {}
+        }
+      } catch (e) {}
+      return r;
+    };
+  }
+
+  /* ======================================================================
+     2. 조 카드·대진표 이름 아래 작은 '신입' 표시
+     ====================================================================== */
+  function paintNbLabels() {
+    var root = $("drawResults");
+    if (!root) return;
+    try {
+      var cells = root.querySelectorAll(".excel-table td.excel-cell-tap");
+      for (var i = 0; i < cells.length; i++) {
+        var td = cells[i];
+        var old = td.querySelector(".nb-sub");
+        if (old && old.parentNode) old.parentNode.removeChild(old);
+        var plate = td.querySelector(".name-plate");
+        var nm = plate ? String(plate.textContent || "").trim() : "";
+        if (!nm || !isNb(nm)) continue;
+        var s = document.createElement("span");
+        s.className = "nb-sub";
+        s.textContent = "신입";
+        td.appendChild(s);
+      }
+    } catch (e) {}
+    try {
+      var cards = root.querySelectorAll(".dhq-p");
+      for (var j = 0; j < cards.length; j++) {
+        var btn = cards[j];
+        var old2 = btn.querySelector(".nb-sub");
+        if (old2 && old2.parentNode) old2.parentNode.removeChild(old2);
+        var nmEl = btn.querySelector(".dhq-p-nm");
+        if (!nmEl) continue;
+        var nm2 = String(nmEl.textContent || "").trim();
+        if (!nm2 || !isNb(nm2)) continue;
+        var s2 = document.createElement("span");
+        s2.className = "nb-sub";
+        s2.textContent = "신입";
+        nmEl.appendChild(s2);
+      }
+    } catch (e) {}
+  }
+  var origRenderDraw = (typeof window.renderDraw === "function") ? window.renderDraw : null;
+  if (origRenderDraw) {
+    window.renderDraw = function () {
+      var r = origRenderDraw.apply(this, arguments);
+      try { paintNbLabels(); } catch (e) {}
+      return r;
+    };
+  }
+
+  /* ======================================================================
+     3. 🐣 초간단 3단계 ② — 3인조 배려 칩 + 🚫 같은 조 제외
+     ====================================================================== */
+  function injectStep2() {
+    var body = $("ezDrawBody");
+    if (!body || $("pg143S2")) return;
+    body.insertAdjacentHTML("afterend",
+      '<div class="ez-s2" id="pg143S2">' +
+        '<div class="ez-s2-hd"><b>🪑 3인조 배려</b><span>뒤늦게 오는 회원 몫 · 3 조편성과 같은 설정</span></div>' +
+        '<div class="ez-seg2" id="pg143LateSeg">' +
+          '<button type="button" data-v="0" onclick="pg143SetLate(0)">일반<small>4인 우선</small></button>' +
+          '<button type="button" data-v="20" onclick="pg143SetLate(20)">3인조 20%<small>기본 추천</small></button>' +
+          '<button type="button" data-v="30" onclick="pg143SetLate(30)">30%<small>3인조 더</small></button>' +
+        '</div>' +
+        '<button type="button" class="ez-fold" id="pg143ForbidFold" onclick="pg143ForbidFold()" aria-expanded="false">' +
+          '🚫 같은 조 제외 <b id="pg143ForbidCnt">0</b><span class="ar" id="pg143ForbidAr">▾</span>' +
+        '</button>' +
+        '<div class="ez-foldbody" id="pg143ForbidBody" hidden>' +
+          '<p class="ez-note" style="margin:0 0 7px;">같은 조에 넣지 않을 두 사람을 골라 등록하세요. 다음 조 뽑기부터 다른 조로 나뉩니다.</p>' +
+          '<div class="ez-sel2">' +
+            '<select id="pg143ForbidA" aria-label="같은 조 제외 첫 번째"></select>' +
+            '<span>↔</span>' +
+            '<select id="pg143ForbidB" aria-label="같은 조 제외 두 번째"></select>' +
+          '</div>' +
+          '<button type="button" class="ez-b" onclick="pg143ForbidAdd()">🚫 같은 조 제외로 등록</button>' +
+          '<div class="ez-cplist" id="pg143ForbidList"></div>' +
+        '</div>' +
+      '</div>');
+    paintLate();
+    paintForbid();
+  }
+
+  function paintLate() {
+    var seg = $("pg143LateSeg");
+    if (!seg) return;
+    var cur = [0, 20, 30].indexOf(Number(state.latePct)) >= 0 ? Number(state.latePct) : 20;
+    Array.prototype.forEach.call(seg.querySelectorAll("button"), function (b) {
+      b.classList.toggle("on", String(b.getAttribute("data-v")) === String(cur));
+    });
+  }
+  function setLate(v) {
+    vibe(7);
+    try { if (typeof dhqSet === "function") { dhqSet("late", v); } else { state.latePct = Number(v) || 0; saveState(); renderDraw(); } }
+    catch (e) { try { state.latePct = Number(v) || 0; saveState(); } catch (e2) {} }
+    paintLate();
+    try { ezRender(); } catch (e) {}
+  }
+
+  function activeNames() {
+    return (state.members || []).filter(function (m) { return m.active; }).map(function (m) { return m.name; });
+  }
+  function paintForbid() {
+    var a = $("pg143ForbidA"), b = $("pg143ForbidB");
+    var names = activeNames();
+    [a, b].forEach(function (sel) {
+      if (!sel) return;
+      var keep = sel.value;
+      sel.innerHTML = names.map(function (n) { return '<option value="' + esc(n) + '">' + esc(n) + "</option>"; }).join("");
+      if (keep && names.indexOf(keep) >= 0) sel.value = keep;
+    });
+    if (a && b && names.length > 1 && a.value === b.value) b.selectedIndex = 1;
+    var gs = Array.isArray(state.forbidPairs) ? state.forbidPairs : [];
+    var cnt = $("pg143ForbidCnt");
+    if (cnt) cnt.textContent = String(gs.length);
+    var box = $("pg143ForbidList");
+    if (!box) return;
+    box.innerHTML = gs.length
+      ? gs.map(function (p, i) {
+          var nm = (p && Array.isArray(p.members)) ? p.members.join(" · ") : "";
+          return '<span class="ez-cpitem" style="color:#8a2f2f;background:#fff4f4;border-color:#f0d6d6;">🚫 ' + esc(nm) +
+            '<button type="button" onclick="pg143ForbidDel(' + i + ')" aria-label="같은 조 제외 해제">✕</button></span>';
+        }).join("")
+      : '<span class="ez-note">아직 등록된 조합이 없습니다.</span>';
+  }
+  function forbidFold() {
+    var box = $("pg143ForbidBody"), fold = $("pg143ForbidFold"), ar = $("pg143ForbidAr");
+    if (!box) return;
+    var open = box.hidden;
+    box.hidden = !open;
+    if (fold) fold.setAttribute("aria-expanded", open ? "true" : "false");
+    if (ar) ar.textContent = open ? "▾" : "▴";
+    if (open) paintForbid();
+    vibe(6);
+  }
+  function forbidAdd() {
+    var a = $("pg143ForbidA"), b = $("pg143ForbidB");
+    var na = a ? a.value : "", nb = b ? b.value : "";
+    if (!na || !nb || na === nb) { toast("서로 다른 두 사람을 골라 주세요."); return; }
+    if (!Array.isArray(state.forbidPairs)) state.forbidPairs = [];
+    var dup = state.forbidPairs.some(function (p) {
+      return p && Array.isArray(p.members) && p.members.indexOf(na) >= 0 && p.members.indexOf(nb) >= 0;
+    });
+    if (dup) { toast("이미 같은 조 제외로 등록된 두 사람입니다."); return; }
+    state.forbidPairs.push({ members: [na, nb], reason: "3단계 모드" });
+    try { saveState(); } catch (e) {}
+    try { if (typeof renderForbidGroups === "function") renderForbidGroups(); } catch (e) {}
+    try { if (typeof renderForbidPickChips === "function") renderForbidPickChips(); } catch (e) {}
+    paintForbid();
+    vibe(9);
+    toast("🚫 " + na + " · " + nb + " — 다음 조 뽑기부터 다른 조로 나뉩니다.");
+  }
+  function forbidDel(i) {
+    try {
+      if (typeof deleteForbidGroup === "function") deleteForbidGroup(i);
+      else { state.forbidPairs.splice(i, 1); saveState(); }
+    } catch (e) {}
+    paintForbid();
+    vibe(7);
+  }
+
+  /* ======================================================================
+     4. 자리 잡기 / 전역 노출
+     ====================================================================== */
+  var origEzRender = (typeof window.ezRender === "function") ? window.ezRender : null;
+  if (origEzRender) {
+    window.ezRender = function () {
+      var r = origEzRender.apply(this, arguments);
+      try { paintLate(); } catch (e) {}
+      return r;
+    };
+  }
+
+  function boot() {
+    injectStep2();
+    try { paintNbLabels(); } catch (e) {}
+    setTimeout(function () {
+      try { injectStep2(); } catch (e) {}
+      try { paintNbLabels(); } catch (e) {}
+    }, 320);
+    /* 3 조편성 탭에 들어올 때마다 이름 아래 '신입' 표시를 다시 붙인다 */
+    var origSwitch = (typeof window.switchTab === "function") ? window.switchTab : null;
+    if (origSwitch) {
+      window.switchTab = function (name) {
+        var r = origSwitch.apply(this, arguments);
+        if (name === "draw") { try { paintNbLabels(); } catch (e) {} }
+        return r;
+      };
+    }
+  }
+
+  window.pg143SetLate = setLate;
+  window.pg143ForbidFold = forbidFold;
+  window.pg143ForbidAdd = forbidAdd;
+  window.pg143ForbidDel = forbidDel;
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", boot);
