@@ -64961,22 +64961,30 @@ body.marker-mode #pgEasyPill, body.marker-mode #pgEasy{ display:none !important;
     return { store: store, state: parsed, at: data.exportedAt || "", ver: data.version || "" };
   }
   function paintImportBox() {
-    var box = $("pgSafeRbox");
-    if (!box) return;
-    if (!IMP.data) { box.style.display = "none"; box.innerHTML = ""; return; }
-    var c = { members: (IMP.data.state.members || []).length, couples: (IMP.data.state.couples || []).length,
-      history: (IMP.data.state.history || []).length };
-    var now = countsNow();
-    box.style.display = "block";
-    box.innerHTML = '📂 <b>' + esc(IMP.name) + '</b>' +
-      (IMP.data.at ? ' <span style="font-weight:800">(' + esc(String(IMP.data.at).slice(0, 10)) + ')</span>' : "") +
-      '<br>백업 내용 — 회원 <b>' + c.members + '명</b> · 부부 <b>' + c.couples + '쌍</b> · 기록 <b>' + c.history + '건</b>' +
-      '<br>지금 이 폰 — 회원 <b>' + now.members + '명</b> · 부부 <b>' + now.couples + '쌍</b> · 기록 <b>' + now.history + '건</b>' +
-      '<div class="pgs-rbtns">' +
-        '<button type="button" id="pgSafeGo" class="' + (IMP.armed ? "armed" : "") + '" onclick="pg143ImportGo()">' +
-          (IMP.armed ? "⚠️ 한 번 더 — 지금 자료를 백업 내용으로 바꿉니다" : "📂 이 백업으로 되돌리기") + '</button>' +
-        '<button type="button" class="ghost" onclick="pg143ImportCancel()">닫기</button>' +
-      '</div>';
+    /* 1 명단과 6 기록 두 곳에 같은 확인 상자를 그린다 — 지금 보고 있는 탭에서 바로 확인 */
+    var boxes = ["pgSafeRbox", "pgSafeRboxHst"];
+    var html = "";
+    if (IMP.data) {
+      var c = { members: (IMP.data.state.members || []).length, couples: (IMP.data.state.couples || []).length,
+        history: (IMP.data.state.history || []).length };
+      var now = countsNow();
+      html = '📂 <b>' + esc(IMP.name) + '</b>' +
+        (IMP.data.at ? ' <span style="font-weight:800">(' + esc(String(IMP.data.at).slice(0, 10)) + ')</span>' : "") +
+        '<br>백업 내용 — 회원 <b>' + c.members + '명</b> · 부부 <b>' + c.couples + '쌍</b> · 기록 <b>' + c.history + '건</b>' +
+        '<br>지금 이 폰 — 회원 <b>' + now.members + '명</b> · 부부 <b>' + now.couples + '쌍</b> · 기록 <b>' + now.history + '건</b>' +
+        '<div class="pgs-rbtns">' +
+          '<button type="button" class="' + (IMP.armed ? "armed" : "") + '" onclick="pg143ImportGo()">' +
+            (IMP.armed ? "⚠️ 한 번 더 — 지금 자료를 백업 내용으로 바꿉니다" : "📂 이 백업으로 되돌리기") + '</button>' +
+          '<button type="button" class="ghost" onclick="pg143ImportCancel()">닫기</button>' +
+        '</div>';
+    }
+    boxes.forEach(function (id) {
+      var box = $(id);
+      if (!box) return;
+      if (!html) { box.style.display = "none"; box.innerHTML = ""; return; }
+      box.style.display = "block";
+      box.innerHTML = html;
+    });
   }
   function importOnFile(ev) {
     var input = (ev && ev.target) ? ev.target : $("pg143ImportFile");
