@@ -90,6 +90,12 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#d4af37">
+<!-- v2.23 : 🏆 4 성적 2트랙 + 🐣 초간단 3단계 모드 + ⚡ 5 공지 빈칸 5개 10초 공지 (범용 v1.42b와 같은 기능).
+     ① 4 성적 맨 위 🧾 홀별 상세 / ⚡ 합계 타수만 스위치 — 홀별 상세 카드마다 [종이 합계] 대조(✅ 일치 통과 / ⚠️ 합계 불일치),
+        [⚠️ 불일치만 보기] + 불일치·일치 숫자. 합계 타수만 모드는 큰 숫자 한 칸·즉시 순위·동타 처리·원탭 순위표 카톡 복사.
+     ② 🐣 초간단 3단계 모드 — 헤더 아래 알약, ① 오늘 온 사람 ② 조 뽑기 ③ 카톡 복사. 같은 state·저장 키, 끄면 12탭 그대로.
+     ③ ⚡ 5 공지 빈칸 5개 10초 공지 — 날짜·구장·집결시간·회비·보내는 사람(기억) → 본문·서명·포스터 실시간.
+     ④ 나머지 11개 탭·기능·저장 데이터·저장 키 그대로. v2.23 / sw v226 -->
 <!-- v2.13 : ✍️ 5 공지 · 3 조편성 공지 프리셋을 '완전 자유 편집 × 백지 재창작 × 내 프리셋 풀'로.
      ① ✏️ 자유 편집 · 🧹 전체 비우고 새로 쓰기(두 번 눌러 확인 · 비우기 전으로 되돌리기) · ↺ 기본문 복원 · 💾 내 프리셋으로 저장.
      ② 내 공지 프리셋 — 5 공지에서 고치거나 새로 쓴 공지를 이름 붙여 localStorage(parkgolf_notice_pool_v213)에 저장하고
@@ -179,7 +185,7 @@
 <!-- v1.77 : 📸 9 학교 「AI 3초 스윙 진단」을 스크린 프로버전으로 전면 교체 — ① 어두운 단색 무대를 버리고 맑은 하늘·해·구름·먼 산·나무 숲·원근 페어웨이(깎은 잔디 줄무늬)·벙커·그린, 티박스 매트와 홀컵·붉은 깃발이 있는 실사풍 타석으로 다시 그렸습니다. ② 60mm 딤플 없는 파크골프공이 임팩트 뒤 실제로 날아가며 빛나는 탄도 트레이서·착지 링·바운스·먼지·거리 표시(48m/18m/6m)를 보여 주고, 드라이버는 힘찬 포물선+런, 어프로치는 부드러운 로브+스톱, 퍼팅은 잔디 위 매끈한 직선 롤링으로 샘플마다 다르게 날아갑니다. ③ 스틱맨을 폐기하고 모자(바이저)·얼굴·카라티·베스트·장갑 낀 손·바지·골프화에 그라데이션 음영과 지면 그림자를 갖춘 입체 스포츠 마네킹 골퍼로 다시 그렸고, 클럽도 원목 말렛 헤드+수직 카본 페이스+바닥 황동 솔+무광 카본 샤프트가 스윙 각도에 맞춰 회전합니다. ④ 반투명 에메랄드·골드 스윙 플레인 밴드와 선명한 클럽 헤드 잔상 라인(스윙 궤적선), 어드레스 50:50 → 백스윙 35:65 → 임팩트 70:30 → 피니시 85:15로 실시간 움직이는 체중이동 발판 게이지(모션플레이트)를 넣었습니다. ⑤ 상단에 반투명 다크글래스 키오스크 HUD(템포 2.8:1 · 진자 안정도 94% · 페이스 각 · 예상 비거리)를 띄우고, ▶재생·0.5배속·4단계 점프에 🐌 0.25배속 초슬로우 버튼을 더했습니다. ⑥ 내 영상·사진을 올렸을 때 척추각·어깨 수평선·스윙 아크 기준선을 겹쳐 보는 ‘📐 나스모 기준선’ 토글(기본 ON)을 넣었고, 교실 TV 수업 모드 6단계(swgBigCanvas)도 같은 렌더러를 써서 TV에서 0.25배속까지 됩니다. 기존 촬영·샘플·나란히/겹쳐·교정 포인트 음성·1·4주차 기록·저장 데이터·주소는 그대로이고, 공용 SW 캐시 v178·아이콘/manifest 쿼리 ?v=178로 올렸습니다. -->
 <!-- v1.76 : 🗑️ 5 공지 '인물 감사 엽서형'에서 초록 지도자 테마를 완전히 걷어냈습니다 — 캐릭터 선택 버튼과 기본값, 이미지를 모두 지우고 남 임원진(네이비 점퍼)·여 임원진(핑크 점퍼) 2종만 남겼습니다. 예전에 초록을 골라 저장해 둔 설정은 앱을 열 때 자동으로 남 임원진으로 바뀌고, 3 조편성의 [💌 감사 카드 만들기]에서도 두 종만 씁니다. 프리셋 이름은 '마무리 감사(2종)', 안내 문구도 2종 기준으로 다듬었습니다. 함께 🌅 집결 안내 일러스트형 모양을 새로 넣었습니다 — 회원님들께 인사하는 일러스트(notices/gathering_illust.webp, 1000px WebP) 위에 날짜는 가운데 달력, 시간·장소는 큰 배너, 내용은 오른쪽 점선 말풍선, 인사·서명은 아래 띠에 얹고, [원본 이미지 그대로 저장]도 됩니다. 🌅 아침 리마인드 프리셋과 3 조편성 [🌅 집결 안내 카드]가 이 모양으로 바로 이어집니다. 기능·저장 데이터·주소는 그대로, 공용 SW 캐시 v177. -->
 <!-- v1.75 : 📢 범용·비밀병기 공지 탭 대폭 강화 — ① 5 공지 프리셋 4종→14종(규칙·경기 / 날씨·안전 / 모임·행사 / 회원·운영 4묶음: 로컬룰·에티켓10가지·협회대회요강·우천휴장·폭염한파·아침리마인드·회식·월례회·번개라운딩·홀인원축하·정기총회·신입환영·회비결산·마무리감사)을 누르면 제목·본문·날짜·장소·시간·회비와 어울리는 모양까지 한 번에 세팅 ② 공지 모양 3종→8종 — 🦸 에티켓 10컷형(원본 인포그래픽 10컷 그대로 + 아래 날짜·모임명·서명 띠) · 💌 인물 감사 엽서형(네이비 남 임원진/핑크 여 임원진 2종, 오른쪽 메모지에 제목·본문, 아래 종이 쪽지에 인사말, 나무 팻말에 서명, '원본 이미지 그대로' 토글) · 📰 스포츠 신문 특보형(제호·속보 배지·헤드라인·리드·정보표·2단 기사) · 🎫 D-Day 티켓형(날짜로 D-Day 자동 계산, 절취선 스텁·체크리스트·바코드) · 🚨 긴급 기상·결산 영수증형(지그재그 영수증·품목/금액·합계) ③ 3 조편성 공지 — 공지란 위 원클릭 칩 6종(📍집결·주차 📜로컬룰 ☔우천·안전 🍻식사·뒷풀이 💌마무리감사 ✅핵심에티켓), [🎨 에티켓 10가지 저장]·[💌 감사 카드 만들기] 빠른 연결, 대진표 PNG 하단을 구분선·📢 공지사항 뱃지·넉넉한 여백의 카드형 푸터로 개편(글자별 글꼴·색·공지 바탕색 유지), 카톡 복사에 공지사항+핵심 에티켓 한 줄 추가 ④ 새 이미지 4장을 notices/ 에 1000px WebP(약 220KB)로 최적화해 저장소 용량 절약. 공용 SW 캐시 v176. -->
-<title>파크골프 경기위원장 · 조편성·공지·코스공략·3D드론뷰·AI학교·3D입체스윙스튜디오·교실TV수업모드·4주전후기록·기관보고서·기록원스코어카드·전국예약컨시어지·XR파크룸수업OS·파크핏4주성과리포트·구장팟캐스트서머리·AI캐디팟캐스트·성우배속0.1단위·프로캐디야디지북·오디오스튜디오데크·홀퀵점프·필드메모·라이브리더보드·원탭스텝퍼·포디움시상·드래프트본부·팀컬러조카드·규칙키캡·지식도감·플립퀴즈·암기장·매거진공지포스터스튜디오·테마스킨3종·낙관스탬프·아카데미캠퍼스·코치보드·4주커리큘럼·3D강의키캡·코치노트·클럽하우스로스터·원탭출석부·회원카드데크·레프리심판실·규칙보드·컨트롤데크·시뮬레이션프리뷰·프리셋키캡6종·시즌아카이브볼트·라운드타임라인·클럽통계대시보드·공지자유편집·백지재창작·내공지프리셋·신작프리셋4종·자격패스포트·국가협회자격·두문자암기·3분구술모의면접·함정퀴즈·60타채점·우리집한조만화책판형·손글씨·말풍선·8공략4서브탭·지각배려3인조20%·여유1석·우리집한조박티샷패밀리·4인1조조편성칩·카메오2개조8인매치·로스터퓨전5허브·초성점프원탭알약·카톡사진자동등록 v2.22b</title>
+<title>파크골프 경기위원장 · 조편성·공지·코스공략·3D드론뷰·AI학교·3D입체스윙스튜디오·교실TV수업모드·4주전후기록·기관보고서·기록원스코어카드·전국예약컨시어지·XR파크룸수업OS·파크핏4주성과리포트·구장팟캐스트서머리·AI캐디팟캐스트·성우배속0.1단위·프로캐디야디지북·오디오스튜디오데크·홀퀵점프·필드메모·라이브리더보드·원탭스텝퍼·포디움시상·드래프트본부·팀컬러조카드·규칙키캡·지식도감·플립퀴즈·암기장·매거진공지포스터스튜디오·테마스킨3종·낙관스탬프·아카데미캠퍼스·코치보드·4주커리큘럼·3D강의키캡·코치노트·클럽하우스로스터·원탭출석부·회원카드데크·레프리심판실·규칙보드·컨트롤데크·시뮬레이션프리뷰·프리셋키캡6종·시즌아카이브볼트·라운드타임라인·클럽통계대시보드·공지자유편집·백지재창작·내공지프리셋·신작프리셋4종·자격패스포트·국가협회자격·두문자암기·3분구술모의면접·함정퀴즈·60타채점·우리집한조만화책판형·손글씨·말풍선·8공략4서브탭·지각배려3인조20%·여유1석·우리집한조박티샷패밀리·4인1조조편성칩·카메오2개조8인매치·로스터퓨전5허브·초성점프원탭알약·카톡사진자동등록 v2.23</title>
 <!-- v1.74 : 🎨 비밀병기 앱 아이콘 교체(사용자 선택 2번 · 새 원본 pro_pg5_02) — 금빛 이중 원 안에 원목 파크골프 헤드와 에메랄드 공, 좌우 월계관을 담은 '마스터스 메달리언 v2'로 홈 화면 아이콘을 바꿨습니다. 180·192·512 풀블리드(여백 0%) + maskable 192·512(피사체 79%·원형 마스크 안에 월계 인장·그립 끝·하단 헤드가 들어오게, 바깥은 아이보리 톤) + 앱 안 헤더 로고(icon-pro-header.png)까지 모두 새 그림으로 교체했고, 캐시가 남지 않도록 아이콘·manifest 쿼리를 ?v=175, 공용 SW 캐시를 v175로 올렸습니다. 핀치 줌(v1.73에서 해제)은 그대로 두었고, 앱 이름·주소·기능·JS·저장 데이터는 그대로입니다. -->
 <!-- v1.73 : 📊 파크핏(ParkFit) 4주 성과 리포트 — 9 학교 탭, 🏛️ XR·스크린 파크룸 수업 OS 카드 아래. ① 수강생 이름·반 구분(시니어 기본반·인지케어 집중반·3세대 짝꿍반) ② 1주차(사전)와 4주차(사후)의 4대 지표(하체 균형 안정성·보행·스윙 리듬·인지·규칙 반응·스윙 자세 정확도, 0~100점)를 큰 −·＋ 버튼과 슬라이더로 입력(초기값 62/58/65/60 → 81/79/84/82, '초기값은 예시 수치' 안내) ③ 1주차 연한 회색 vs 4주차 에메랄드 그린 가로 비교 바·변화량(+19점)과 종합 평균·향상률(+33%) 배지 실시간 자동 계산 ④ 🖼️ 성과 리포트 이미지 저장(Canvas 1080×1440 PNG, 한국어 폰트) · 📋 기관 보고용 요약 복사(토스트). 저장 키는 parkgolf_parkfit_v173 하나만 새로 쓰고, 범용·심판·기록원·예약 허브·로고·회전 설정은 건드리지 않았습니다. 공용 SW 캐시는 v174, 아이콘·manifest 쿼리는 ?v=173으로 올렸습니다. 함께, 어르신·강사가 두 손가락으로 화면을 확대·축소(핀치 줌)할 수 있게 viewport의 maximum-scale=1.0·user-scalable=no 제한을 풀어 width=device-width, initial-scale=1.0, viewport-fit=cover로 바꿨습니다(서명판 .rec-sign의 touch-action:none은 그리기용으로만 남김). -->
 <!-- v1.72 : 🎨 앱 아이콘 교체(사용자 선택 1번) — 골드 월계관 인장에 원목 파크골프체와 에메랄드 공을 담은 '마스터스 메달리언'으로 홈 화면 아이콘을 바꿨습니다. 180·192·512 풀블리드(여백 0%)에 더해 maskable 192·512는 피사체를 79%로 줄여 원형 마스크에서도 월계 인장·그립 끝·하단 헤드가 잘리지 않게 하고 바깥은 아이보리 바탕색으로 자연스럽게 이어 붙었습니다. 앱 안 헤더 로고도 새 그림(icon-pro-header.png)으로 교체했고, 캐시가 남지 않도록 아이콘·manifest 쿼리를 ?v=172, 공용 SW 캐시를 v173으로 올렸습니다. 앱 이름·주소·기능·JS·저장 데이터는 그대로입니다. -->
@@ -11194,7 +11200,7 @@ body.pg-cert-on .ai-fab { display: none; }
   <div class="header-top">
     <img class="brand-logo" src="icons/icon-pro-header.png?v=182" alt="파크골프 AI 프로 — 골드 월계관 마스터스 메달리언" width="40" height="40" decoding="async">
     <div class="title" id="headerTitle">파크골프 경기위원장 조편성</div>
-    <span class="badge-ver">v2.22b</span>
+    <span class="badge-ver">v2.23</span>
   </div>
   <div class="sub-status" id="headerStatus">참석 0명 · 선택 홀 0개 · 직전 이력 없음</div>
 </div>
@@ -11225,7 +11231,7 @@ body.pg-cert-on .ai-fab { display: none; }
       <div class="mbr-board">
         <div class="mbr-board-hd">
           <span class="mbr-kick">Park Golf Club · Clubhouse Roster</span>
-          <span class="mbr-vol" id="mbrVol">v2.22b</span>
+          <span class="mbr-vol" id="mbrVol">v2.23</span>
         </div>
         <h2 class="mbr-h1">클럽하우스 <em>로스터</em></h2>
         <p class="mbr-board-sub">이름 한 번이면 오늘 출석, 카드를 열면 조장·등급·배우자까지. 이 명단이 그대로 오늘의 조편성이 됩니다.</p>
@@ -63361,5 +63367,1158 @@ try {
 } catch (e) {}
 
 </script>
+<!-- ============================================================================
+     v1.42b(범용) / v2.23(비밀병기) — 현장 3대 업그레이드
+     ① 4 성적 2트랙 : A. 스코어카드 사진·자동 합산 검수(기재 합계 대조 · 불일치만 보기)
+                      B. ⚡ 합계 타수만 간편 모드(큰 숫자 한 칸 · 즉시 순위 · 동타 처리 · 원탭 순위표 복사)
+     ② 🐣 초간단 3단계 모드 : ① 오늘 온 사람 ② 조 뽑기 ③ 카톡 복사 (같은 state·같은 localStorage)
+     ③ 5 공지 ⚡ 빈칸 5개 10초 공지 : 날짜·구장·집결시간·회비·보내는 사람(기억) → 본문·서명·포스터 실시간
+     기존 탭·기능·저장 키·화면은 하나도 바꾸지 않고 '덧붙이기'만 합니다.
+     ============================================================================ -->
+<!-- ============================================================================
+     v1.42b(범용) / v2.23(비밀병기) — 현장 3대 업그레이드
+     ① 4 성적 2트랙 : A. 스코어카드 사진·자동 합산 검수(기재 합계 대조 · 불일치만 보기)
+                      B. ⚡ 합계 타수만 간편 모드(큰 숫자 한 칸 · 즉시 순위 · 동타 처리 · 원탭 순위표 복사)
+     ② 🐣 초간단 3단계 모드 : ① 오늘 온 사람 ② 조 뽑기 ③ 카톡 복사 (같은 state·같은 localStorage)
+     ③ 5 공지 ⚡ 빈칸 5개 10초 공지 : 날짜·구장·집결시간·회비·보내는 사람(기억) → 본문·서명·포스터 실시간
+     기존 탭·기능·저장 키·화면은 하나도 바꾸지 않고 '덧붙이기'만 합니다.
+     ============================================================================ -->
+<!-- ============================================================================
+     v1.42b(범용) / v2.23(비밀병기) — 현장 3대 업그레이드
+     ① 4 성적 2트랙 : A. 스코어카드 사진·자동 합산 검수(기재 합계 대조 · 불일치만 보기)
+                      B. ⚡ 합계 타수만 간편 모드(큰 숫자 한 칸 · 즉시 순위 · 동타 처리 · 원탭 순위표 복사)
+     ② 🐣 초간단 3단계 모드 : ① 오늘 온 사람 ② 조 뽑기 ③ 카톡 복사 (같은 state·같은 localStorage)
+     ③ 5 공지 ⚡ 빈칸 5개 10초 공지 : 날짜·구장·집결시간·회비·보내는 사람(기억) → 본문·서명·포스터 실시간
+     기존 탭·기능·저장 키·화면은 하나도 바꾸지 않고 '덧붙이기'만 합니다.
+     ============================================================================ -->
+<style id="pgUpV223Css">
+/* ══════════ ① 🐣 초간단 3단계 모드 ══════════ */
+.ez-pill{ display:flex; align-items:center; gap:8px; width:calc(100% - 20px); margin:8px 10px 0;
+  min-height:52px; padding:0 13px; border-radius:15px; border:2px solid #b7d8b0;
+  background:linear-gradient(180deg,#ffffff,#eefaf0); color:#14532d;
+  font-family:inherit; font-size:14.5px; font-weight:900; letter-spacing:-.5px;
+  cursor:pointer; text-align:left; box-shadow:0 3px 0 #cfe7d6, 0 5px 14px rgba(20,83,45,.10); }
+.ez-pill:active{ transform:translateY(2px); box-shadow:0 1px 0 #cfe7d6; }
+.ez-pill .ez-pill-e{ font-size:19px; line-height:1; }
+.ez-pill .ez-pill-t{ flex:1 1 auto; min-width:0; }
+.ez-pill .ez-pill-on{ font-size:11px; font-weight:900; letter-spacing:.8px; padding:3px 10px; border-radius:999px;
+  background:#e2e8f0; color:#475569; border:1px solid #cbd5e1; }
+.ez-pill[aria-pressed="true"]{ background:linear-gradient(180deg,#15803d,#0f4725); color:#fff7c2; border-color:#0f4725; box-shadow:0 3px 0 #0b3a1e; }
+.ez-pill[aria-pressed="true"] .ez-pill-on{ background:#fde047; color:#3f2d00; border-color:#eab308; }
+
+#pgEasy{ display:none; padding:10px 10px 30px; }
+body.pg-easy-on #pgEasy{ display:block; }
+body.pg-easy-on .tabs{ display:none !important; }
+body.pg-easy-on .container{ display:none !important; }
+body.marker-mode #pgEasyPill, body.marker-mode #pgEasy{ display:none !important; }
+
+.ez-hd{ margin:4px 2px 12px; }
+.ez-kicker{ display:inline-block; font-size:10px; font-weight:900; letter-spacing:1.2px; color:#15803d;
+  background:#e8f7ea; border:1px solid #bfe3c4; border-radius:999px; padding:3px 9px; }
+.ez-hd h2{ margin:8px 0 5px; font-size:21px; font-weight:900; letter-spacing:-1px; color:#0f3d22; line-height:1.28; }
+.ez-hd p{ margin:0; font-size:12.5px; font-weight:700; color:#557062; line-height:1.6; }
+
+.ez-step{ margin:0 0 12px; border-radius:18px; border:2px solid #d7e7d7;
+  background:linear-gradient(180deg,#ffffff,#f7fcf5); box-shadow:0 6px 18px rgba(20,83,45,.08); overflow:hidden; }
+.ez-step-hd{ display:flex; align-items:center; gap:9px; padding:11px 12px; background:linear-gradient(180deg,#f0faf0,#e6f5e7); border-bottom:1.5px solid #d7e7d7; }
+.ez-num{ width:30px; height:30px; flex:none; display:flex; align-items:center; justify-content:center;
+  border-radius:50%; background:linear-gradient(180deg,#22c55e,#15803d); color:#fff; font-size:15px; font-weight:900;
+  box-shadow:0 2px 0 #0f4725; }
+.ez-step-hd b{ flex:1 1 auto; font-size:15.5px; font-weight:900; color:#12351f; letter-spacing:-.6px; }
+.ez-cnt{ font-size:11.5px; font-weight:900; color:#15803d; background:#fff; border:1.5px solid #c9e6cc;
+  border-radius:999px; padding:3px 9px; white-space:nowrap; }
+.ez-body{ padding:11px 12px 0; }
+.ez-acts{ display:flex; flex-wrap:wrap; gap:7px; padding:10px 12px 12px; }
+.ez-b{ flex:1 1 46%; min-height:50px; padding:0 10px; border-radius:13px; border:2px solid #cfe0cf;
+  background:#ffffff; color:#2f5f3f; font-family:inherit; font-size:13.5px; font-weight:900; letter-spacing:-.5px;
+  cursor:pointer; box-shadow:0 3px 0 #ddeade; }
+.ez-b:active{ transform:translateY(2px); box-shadow:0 1px 0 #ddeade; }
+.ez-b.main{ flex:1 1 100%; border-color:#0f4725; background:linear-gradient(180deg,#22c55e,#15803d); color:#fff;
+  box-shadow:0 4px 0 #0f4725; }
+.ez-b.main.big{ min-height:60px; font-size:16.5px; }
+.ez-b.ghost{ background:#f6faf5; color:#557062; }
+.ez-note{ margin:8px 2px 0; font-size:11.5px; font-weight:800; color:#7c8f84; line-height:1.5; }
+.ez-empty{ margin:0 0 10px; padding:12px; border-radius:12px; background:#fffdf2; border:1.5px dashed #e6d9a8;
+  font-size:12.5px; font-weight:800; color:#8a6a20; line-height:1.6; }
+
+.pg-ez-chips{ display:flex; flex-wrap:wrap; gap:7px; }
+.pg-ez-chip{ min-height:46px; padding:0 12px; border-radius:12px; border:2px solid #dbe7db;
+  background:#ffffff; color:#4a6656; font-family:inherit; font-size:14.5px; font-weight:900; letter-spacing:-.5px;
+  cursor:pointer; box-shadow:0 2px 0 #e6efe6; }
+.pg-ez-chip.on{ background:linear-gradient(180deg,#22c55e,#15803d); color:#fff; border-color:#0f4725; box-shadow:0 2px 0 #0f4725; }
+.pg-ez-groups{ display:flex; flex-direction:column; gap:6px; margin-bottom:2px; }
+.pg-ez-group{ display:flex; align-items:center; gap:8px; padding:9px 10px; border-radius:12px;
+  background:#ffffff; border:1.5px solid #e0ebe0; }
+.pg-ez-gdot{ width:9px; height:26px; border-radius:4px; flex:none; }
+.pg-ez-gnum{ font-size:12.5px; font-weight:900; color:#12351f; min-width:34px; }
+.pg-ez-ghole{ font-size:11px; font-weight:900; color:#15803d; background:#eafff0; border:1px solid #c7ecd2;
+  border-radius:999px; padding:2px 7px; white-space:nowrap; }
+.pg-ez-gnames{ flex:1 1 auto; min-width:0; font-size:13.5px; font-weight:800; color:#3c5245;
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.pg-ez-pre{ margin:0 0 4px; padding:10px 11px; max-height:210px; overflow:auto; border-radius:12px;
+  background:#0f1b14; color:#d8f5df; font-family:ui-monospace,Menlo,monospace; font-size:11.5px; font-weight:700;
+  line-height:1.62; white-space:pre-wrap; word-break:keep-all; }
+.ez-kakao{ padding:0 0 4px; }
+.ez-kakao textarea{ width:100%; box-sizing:border-box; min-height:96px; padding:10px; border-radius:12px;
+  border:2px solid #cfe0cf; background:#fffdf8; font-family:inherit; font-size:14px; font-weight:700;
+  line-height:1.6; color:#243c2c; resize:vertical; }
+.ez-kakao-row{ display:flex; gap:7px; margin-top:7px; }
+.ez-kakao-row .ez-b{ flex:1 1 auto; }
+
+/* ══════════ ② 4 성적 — 2트랙 ══════════ */
+.sc2-top{ margin:0 0 11px; padding:11px; border-radius:17px;
+  background:
+    radial-gradient(120% 90% at 50% -40%, rgba(234,179,8,.20) 0%, rgba(234,179,8,0) 62%),
+    linear-gradient(180deg,#1b2130 0%, #151a24 58%, #12161e 100%);
+  border:1px solid #2b3444; box-shadow:0 8px 22px rgba(10,14,22,.26), inset 0 1px 0 rgba(255,255,255,.06);
+  color:#e8eef7; }
+.sc2-modeset{ display:grid; grid-template-columns:1fr 1fr; gap:7px; }
+.sc2-mode{ min-height:54px; padding:5px 6px; border-radius:13px; border:1.5px solid #39445a;
+  background:linear-gradient(180deg,#232b3a,#1a212d); color:#c2cfe1;
+  font-family:inherit; font-size:13.5px; font-weight:900; letter-spacing:-.6px; cursor:pointer;
+  box-shadow:0 3px 0 #0d1219; line-height:1.25; }
+.sc2-mode small{ display:block; font-size:9.5px; font-weight:800; opacity:.82; letter-spacing:0; margin-top:2px; }
+.sc2-mode.on{ background:linear-gradient(180deg,#fde68a,#eab308); color:#20180a; border-color:#fde68a; box-shadow:0 3px 0 #8a6207; }
+.sc2-mode.on small{ opacity:.78; }
+.sc2-mode:active{ transform:translateY(2px); box-shadow:none; }
+
+.sc2-row{ display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+.sc2-chip2{ flex:1 1 40%; min-width:0; min-height:46px; padding:4px 8px; border-radius:12px;
+  border:1.5px solid #39445a; background:#1a212d; color:#c2cfe1;
+  font-family:inherit; font-size:11.5px; font-weight:900; letter-spacing:-.4px; cursor:pointer;
+  display:inline-flex; align-items:center; justify-content:center; gap:5px; box-shadow:0 2px 0 #0d1219; }
+.sc2-chip2 b{ font-size:12.5px; font-weight:900; background:#0f1620; color:#fde68a; border-radius:999px; padding:2px 7px; min-width:22px; }
+.sc2-chip2.on{ border-color:#f59e0b; background:#3a2a09; color:#fde68a; box-shadow:0 2px 0 #6b4a05; }
+.sc2-chip2.on b{ background:#fde047; color:#3f2d00; }
+.sc2-chip2.okc{ flex:0 0 auto; cursor:default; border-color:#1d6b46; background:#0f2a1d; color:#86efac; }
+.sc2-chip2.okc b{ background:#0b3a24; color:#86efac; }
+.sc2-tiebar{ display:grid; grid-template-columns:1fr 1.55fr; gap:6px; margin-top:8px; }
+.sc2-tie{ min-height:48px; padding:4px 6px; border-radius:12px; border:1.5px solid #39445a;
+  background:#1a212d; color:#c2cfe1; font-family:inherit; font-size:12px; font-weight:900;
+  letter-spacing:-.5px; cursor:pointer; box-shadow:0 2px 0 #0d1219; }
+.sc2-tie.on{ border-color:#fde68a; background:#3a2a09; color:#fde68a; box-shadow:0 2px 0 #6b4a05; }
+.sc2-copy{ width:100%; min-height:52px; margin-top:7px; border-radius:13px; border:2px solid #fde68a;
+  background:linear-gradient(180deg,#fde68a,#eab308); color:#20180a;
+  font-family:inherit; font-size:14.5px; font-weight:900; letter-spacing:-.5px; cursor:pointer;
+  box-shadow:0 4px 0 #8a6207; }
+.sc2-copy:active{ transform:translateY(2px); box-shadow:0 2px 0 #8a6207; }
+.sc2-hint{ margin:8px 2px 0; font-size:10.5px; font-weight:800; color:#8fa0b5; line-height:1.55; letter-spacing:-.2px; }
+.sc2-hint b{ color:#fde68a; }
+
+/* 카드(원탭 스코어카드) 안 '기재 합계' 대조 줄 */
+#tab-score .sc2-vrow{ display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-top:8px; padding-top:8px;
+  border-top:1.5px dashed #e2e8f0; }
+#tab-score .sc2-vlbl{ font-size:10.5px; font-weight:900; color:#94a3b8; letter-spacing:-.3px; white-space:nowrap; }
+#tab-score .sc2-vin{ width:74px; height:40px; padding:0 4px; text-align:center; font-family:inherit;
+  font-size:15px; font-weight:900; color:#0f172a; border:1.5px solid #dde3ec; border-radius:10px;
+  background:#f8fafc; font-variant-numeric:tabular-nums; }
+#tab-score .sc2-vin:focus{ outline:none; border-color:#eab308; background:#fffdf3; box-shadow:0 0 0 3px rgba(234,179,8,.16); }
+#tab-score .sc2-vin.bad{ border-color:#fca5a5; background:#fff5f5; color:#b91c1c; }
+#tab-score .sc2-vin.ok{ border-color:#86efac; background:#f2fdf6; color:#047857; }
+#tab-score .sc2-vpill{ flex:1 1 100%; min-height:34px; display:flex; align-items:center; gap:5px;
+  padding:5px 9px; border-radius:9px; font-size:11.5px; font-weight:900; letter-spacing:-.4px; line-height:1.35; }
+#tab-score .sc2-vpill.ok{ background:#ecfdf5; color:#047857; border:1px solid #a7f3d0; }
+#tab-score .sc2-vpill.bad{ background:#fef2f2; color:#b91c1c; border:1px solid #fecaca; }
+#tab-score .sc2-vpill.pend{ background:#fffbeb; color:#92400e; border:1px solid #fde68a; }
+#tab-score .sc2-vpill.none{ background:#f8fafc; color:#94a3b8; border:1px solid #e2e8f0; }
+
+/* 표 보기에서 '기재' 칸 하나 더 — 390px 안에 들어오게 폭을 줄인다 */
+#tab-score #scoreInputContainer.scb-table-on .score-row{
+  grid-template-columns:28px minmax(46px,1fr) 34px 34px 34px 34px 42px 42px;
+}
+#tab-score #scoreInputContainer.scb-table-on .score-inp{ font-size:13.5px !important; height:38px; }
+#tab-score #scoreInputContainer.scb-table-on .sc2-tin{ width:100%; height:40px; padding:0 2px; text-align:center;
+  font-family:inherit; font-size:13.5px; font-weight:900; color:#0f172a; border:1.5px solid #dde3ec;
+  border-radius:9px; background:#f8fafc; font-variant-numeric:tabular-nums; }
+#tab-score #scoreInputContainer.scb-table-on .sc2-tin.ok{ border-color:#86efac; background:#f2fdf6; color:#047857; }
+#tab-score #scoreInputContainer.scb-table-on .sc2-tin.bad{ border-color:#fca5a5; background:#fff5f5; color:#b91c1c; }
+
+/* ⚡ 합계 타수만 모드 — 큰 숫자 한 칸 */
+#tab-score.sc2-total-mode #scoreInputContainer .scb-val{ height:72px; font-size:34px; border-radius:14px; }
+#tab-score.sc2-total-mode #scoreInputContainer .scb-val::placeholder{ font-size:14px; }
+#tab-score.sc2-total-mode #scoreInputContainer .scb-nm2{ font-size:17px; }
+
+/* ══════════ ③ 5 공지 — 빈칸 5개 10초 공지 ══════════ */
+.nq{ margin:0 0 12px; padding:12px 12px 11px; border-radius:17px;
+  background:linear-gradient(180deg,#fffdf6,#fff7e6); border:2px solid #e8d9b4;
+  box-shadow:0 6px 18px rgba(122,90,32,.10), inset 0 0 0 2px #fffdf6; }
+.nq-hd{ display:flex; align-items:baseline; gap:7px; flex-wrap:wrap; margin-bottom:9px; }
+.nq-hd b{ font-size:15px; font-weight:900; color:#8a4b12; letter-spacing:-.6px; }
+.nq-hd span{ font-size:10.5px; font-weight:800; color:#a08a63; letter-spacing:-.2px; }
+.nq-grid{ display:grid; grid-template-columns:1fr 1fr; gap:7px; }
+.nq-f{ display:flex; flex-direction:column; gap:4px; min-width:0; }
+.nq-f.nq-wide{ grid-column:1 / -1; }
+.nq-f span{ font-size:10.5px; font-weight:900; color:#96733f; letter-spacing:-.2px; }
+.nq-f input{ width:100%; box-sizing:border-box; min-width:0; height:48px; padding:0 10px;
+  border:2px solid #e4d3ae; border-radius:12px; background:#ffffff; color:#3b2a10;
+  font-family:inherit; font-size:14.5px; font-weight:900; letter-spacing:-.5px; }
+.nq-f input::placeholder{ color:#c3b193; font-weight:800; font-size:12.5px; }
+.nq-f input:focus{ outline:none; border-color:#c98a3c; box-shadow:0 0 0 3px rgba(201,138,60,.16); }
+.nq-foot{ display:flex; gap:6px; margin-top:9px; }
+.nq-b{ flex:1 1 0; min-width:0; min-height:44px; padding:0 6px; border-radius:11px; border:1.5px solid #e0cfa9;
+  background:#fffdf8; color:#7a5a25; font-family:inherit; font-size:11.5px; font-weight:900; letter-spacing:-.4px;
+  cursor:pointer; box-shadow:0 2px 0 #efe3c8; white-space:nowrap; }
+.nq-b.ghost{ color:#96733f; background:#fbf6ea; }
+.nq-b:active{ transform:translateY(1px); box-shadow:none; }
+.nq-note{ margin:8px 2px 0; font-size:11px; font-weight:800; color:#9c8763; line-height:1.55; letter-spacing:-.2px; }
+.nq-note b{ color:#8a4b12; }
+
+@media (max-width:360px){
+  .sc2-mode{ font-size:12.5px; }
+  .nq-f input{ font-size:13.5px; }
+  .ez-b{ font-size:12.5px; }
+}
+</style>
+
+<!-- ══════════ ① 초간단 3단계 모드 — 헤더 바로 아래 알약 + 3단계 화면 ══════════ -->
+<section id="pgEasy" aria-label="초간단 3단계 모드">
+  <div class="ez-hd">
+    <span class="ez-kicker">FIELD MODE · 3 STEPS</span>
+    <h2>오늘은 이 세 가지만<br>누르면 끝납니다</h2>
+    <p>① 온 사람 체크 → ② 조 뽑기 → ③ 카톡 복사. 명단·조편성은 평소 쓰시던 것과 똑같은 자료입니다.</p>
+  </div>
+
+  <div class="ez-step">
+    <div class="ez-step-hd"><span class="ez-num">1</span><b>오늘 온 사람</b><span class="ez-cnt" id="ezAttendCnt">0 / 0명</span></div>
+    <div class="ez-body" id="ezAttendBody"></div>
+    <div class="ez-acts">
+      <button type="button" class="ez-b ghost" id="ezBtnAll" onclick="ezAllAttend()">✓ 오늘 모두 참석</button>
+      <button type="button" class="ez-b" id="ezBtnKakao" onclick="ezKakaoOpen()">💬 카톡 글 붙여넣기</button>
+      <button type="button" class="ez-b" id="ezBtnPhoto" onclick="ezPhoto()">📷 사진으로 등록</button>
+    </div>
+    <div class="ez-kakao" id="ezKakaoBox" hidden>
+      <div class="ez-body" style="padding:0 12px;">
+        <textarea id="ezKakaoText" rows="4" placeholder="카톡에 온 명단을 그대로 붙여넣으세요.&#10;예) 홍길동(신입), 김철수-이영희 부부, 박민수 불참"></textarea>
+        <div class="ez-kakao-row">
+          <button type="button" class="ez-b main" id="ezBtnKakaoGo" onclick="ezKakaoApply()">🔎 읽어서 명단에 넣기</button>
+          <button type="button" class="ez-b ghost" id="ezBtnKakaoClose" onclick="ezKakaoClose()">닫기</button>
+        </div>
+        <p class="ez-note" id="ezKakaoNote">이름·신입·부부·불참을 앱이 읽어서 명단에 넣습니다.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="ez-step">
+    <div class="ez-step-hd"><span class="ez-num">2</span><b>조편성 자동 뽑기</b><span class="ez-cnt" id="ezDrawCnt">아직 없음</span></div>
+    <div class="ez-body" id="ezDrawBody"></div>
+    <div class="ez-acts">
+      <button type="button" class="ez-b main big" id="ezBtnDraw" onclick="ezDrawNow()">🎲 조 뽑기</button>
+    </div>
+  </div>
+
+  <div class="ez-step">
+    <div class="ez-step-hd"><span class="ez-num">3</span><b>카톡에 복사하기</b><span class="ez-cnt" id="ezCopyCnt">—</span></div>
+    <div class="ez-body" id="ezCopyBody"></div>
+    <div class="ez-acts">
+      <button type="button" class="ez-b main big" id="ezBtnCopy" onclick="ezCopy()">📋 조편성 카톡 복사</button>
+      <button type="button" class="ez-b" id="ezBtnNotice" onclick="ezToNotice()">📢 10초 공지 쓰기</button>
+      <button type="button" class="ez-b ghost" id="ezBtnOff" onclick="ezOff()">↩ 전체 화면으로</button>
+    </div>
+  </div>
+  <p class="ez-note" style="text-align:center;">🐣 이 모드를 끄면 6탭(12탭) 전체 화면으로 돌아갑니다 — 명단·조편성 그대로.</p>
+</section>
+
+<!-- ══════════ ② 4 성적 — 2트랙 막대 ══════════ -->
+<div class="sc2-top" id="sc2Top">
+  <div class="sc2-modeset" role="group" aria-label="성적 집계 방식">
+    <button type="button" class="sc2-mode on" id="sc2ModeCourse" onclick="sc2SetMode('course')">🧾 홀별 상세<small>스코어카드 그대로</small></button>
+    <button type="button" class="sc2-mode" id="sc2ModeTotal" onclick="sc2SetMode('total')">⚡ 합계 타수만<small>숫자 한 칸으로 순위</small></button>
+  </div>
+  <div class="sc2-row" id="sc2Checks">
+    <button type="button" class="sc2-chip2" id="sc2MisBtn" onclick="sc2ToggleMis()" aria-pressed="false">⚠️ 불일치만 보기 <b id="sc2MisCnt">0</b></button>
+    <span class="sc2-chip2 okc" id="sc2OkChip">✅ 일치 <b id="sc2OkCnt">0</b></span>
+  </div>
+  <div class="sc2-tiebar" id="sc2TieBar" style="display:none;">
+    <button type="button" class="sc2-tie on" id="sc2TieJoint" onclick="sc2SetTie('joint')">공동 순위</button>
+    <button type="button" class="sc2-tie" id="sc2TieBack" onclick="sc2SetTie('back')">백카운트·연장자 우선</button>
+  </div>
+  <button type="button" class="sc2-copy" id="sc2CopyBtn" onclick="sc2CopyRanking()" style="display:none;">📋 순위표 카톡 복사</button>
+  <p class="sc2-hint" id="sc2Hint">🧾 홀별 상세 — 카드마다 <b>종이에 적힌 합계</b>를 넣으면 홀 합계와 맞는지 바로 알려 줍니다. 맞은 카드는 초록 <b>✅ 일치 통과</b>, 틀린 카드만 <b>⚠️ 불일치만 보기</b>로 모아 보세요.</p>
+</div>
+
+<!-- ══════════ ③ 5 공지 — 빈칸 5개 10초 공지 ══════════ -->
+<section class="nq" id="nqBar" aria-label="빈칸 5개 10초 공지">
+  <div class="nq-hd"><b>⚡ 빈칸 5개 · 10초 공지</b><span>칸만 채우면 본문·서명·포스터가 바로 바뀝니다</span></div>
+  <div class="nq-grid">
+    <label class="nq-f"><span>📅 날짜</span><input type="text" id="nqDate" autocomplete="off" placeholder="12월 20일(토)" oninput="nqOn()"></label>
+    <label class="nq-f"><span>⛳ 구장</span><input type="text" id="nqPlace" autocomplete="off" placeholder="양평누리 파크골프장" oninput="nqOn()"></label>
+    <label class="nq-f"><span>⏰ 집결시간</span><input type="text" id="nqTime" autocomplete="off" placeholder="오전 9시" oninput="nqOn()"></label>
+    <label class="nq-f"><span>💰 회비</span><input type="text" id="nqFee" autocomplete="off" placeholder="20,000원" oninput="nqOn()"></label>
+    <label class="nq-f nq-wide"><span>✍️ 보내는 사람</span><input type="text" id="nqSign" autocomplete="off" placeholder="경기위원장 김○○" oninput="nqOn()"></label>
+  </div>
+  <div class="nq-foot">
+    <button type="button" class="nq-b" onclick="nqFillDate()">📅 날짜 채우기</button>
+    <button type="button" class="nq-b" onclick="nqRefresh()">🔄 본문 새로고침</button>
+    <button type="button" class="nq-b ghost" onclick="nqClear()">🧽 5칸 비우기</button>
+  </div>
+  <p class="nq-note" id="nqNote">보내는 사람은 이 폰에 기억됩니다 — 다음 공지에 그대로 나옵니다.</p>
+</section>
+
+<script id="pgUpV223Js">
+/* ============================================================================
+   v1.42b(범용) / v2.23(비밀병기) 동작부
+   · 기존 함수(state·saveState·scbInputs·scbLiveRefresh·onNoticeChange…)를
+     '감싸서(wrap)' 덧붙이기만 합니다. 원래 로직은 손대지 않습니다.
+   ============================================================================ */
+(function () {
+  "use strict";
+  var LS_EASY = "pg_easy_mode_v1";
+  var LS_TIE = "pg_score_tie_v1";
+  var LS_SENDER = "pg_notice_sender_v1";
+  var LS_MIS = "pg_score_onlymis_v1";
+
+  function $(id) { return document.getElementById(id); }
+  function esc(v) {
+    var s = (v == null) ? "" : String(v);
+    return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function lsGet(k, d) { try { var v = localStorage.getItem(k); return v == null ? d : v; } catch (e) { return d; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function vibe(ms) { try { if (navigator.vibrate) navigator.vibrate(ms || 8); } catch (e) {} }
+  function toast(msg) { try { showToast(msg); } catch (e) {} }
+
+  var EZ_ON = false;
+  var SC2 = { mis: false, tie: "joint" };
+  var NQ_T = null;
+
+  /* ==========================================================
+     0. 자리 잡기 — 알약·3단계·성적 막대·공지 막대를 제 탭 안으로
+     ========================================================== */
+  function injectDom() {
+    var hdr = document.querySelector(".header");
+    if (hdr && !$("pgEasyPill")) {
+      var pill = document.createElement("button");
+      pill.type = "button";
+      pill.id = "pgEasyPill";
+      pill.className = "ez-pill";
+      pill.setAttribute("aria-pressed", "false");
+      pill.innerHTML = '<span class="ez-pill-e">🐣</span><span class="ez-pill-t">초간단 3단계 모드</span><b class="ez-pill-on" id="ezPillState">OFF</b>';
+      pill.onclick = function () { ezToggle(); };
+      if (hdr.parentNode) hdr.parentNode.insertBefore(pill, hdr.nextSibling);
+    }
+    var tabs = document.querySelector(".tabs");
+    var easy = $("pgEasy");
+    if (tabs && tabs.parentNode && easy && easy.previousElementSibling !== tabs) {
+      tabs.parentNode.insertBefore(easy, tabs.nextSibling);
+    }
+    var st = $("tab-score");
+    var sc2 = $("sc2Top");
+    if (st && sc2 && sc2.parentNode !== st) st.insertBefore(sc2, st.firstChild);
+    var nt = $("tab-notices");
+    var nq = $("nqBar");
+    if (nt && nq && nq.parentNode !== nt) nt.insertBefore(nq, nt.firstChild);
+  }
+
+  /* ==========================================================
+     1. 🐣 초간단 3단계 모드
+     ========================================================== */
+  function ezToggle(force) {
+    EZ_ON = (typeof force === "boolean") ? force : !EZ_ON;
+    lsSet(LS_EASY, EZ_ON ? "1" : "0");
+    var pill = $("pgEasyPill");
+    if (pill) pill.setAttribute("aria-pressed", EZ_ON ? "true" : "false");
+    var st = $("ezPillState");
+    if (st) st.textContent = EZ_ON ? "ON" : "OFF";
+    document.body.classList.toggle("pg-easy-on", EZ_ON);
+    vibe(EZ_ON ? 14 : 8);
+    if (EZ_ON) {
+      try { ezRender(); } catch (e) {}
+      try { window.scrollTo({ top: 0, behavior: "auto" }); } catch (e) {}
+      toast("🐣 초간단 3단계 모드 — ① 온 사람 ② 조 뽑기 ③ 카톡 복사");
+    } else {
+      try { renderAll(); } catch (e) {}
+    }
+  }
+
+  function ezRender() {
+    if (!EZ_ON) return;
+    var mem = (state.members || []);
+    var on = mem.filter(function (m) { return m.active; }).length;
+    var c1 = $("ezAttendCnt");
+    if (c1) c1.textContent = on + " / " + mem.length + "명";
+
+    var box = $("ezAttendBody");
+    if (box) {
+      if (!mem.length) {
+        box.innerHTML = '<p class="ez-empty">아직 명단이 비어 있습니다.<br><b>💬 카톡 글</b>을 붙여넣거나 <b>📷 사진</b>으로 한 번에 등록해 보세요.</p>';
+      } else {
+        box.innerHTML = '<div class="pg-ez-chips">' + mem.map(function (m, i) {
+          return '<button type="button" class="pg-ez-chip' + (m.active ? " on" : "") + '" onclick="ezTick(' + i + ')" aria-pressed="' + (m.active ? "true" : "false") + '">' +
+            (m.active ? "✓ " : "") + esc(m.name) + (m.newbie ? " 🌱" : "") + '</button>';
+        }).join("") + '</div><p class="ez-note">이름을 누르면 오늘 온 사람(초록)과 안 온 사람이 바뀝니다.</p>';
+      }
+    }
+
+    var groups = (state.currentDraw && state.currentDraw.groups) ? state.currentDraw.groups : [];
+    var dName = "아직 없음";
+    if (groups.length) {
+      var tot = 0;
+      groups.forEach(function (g) { tot += (g.members || []).length; });
+      dName = groups.length + "개 조 · " + tot + "명";
+    }
+    var c2 = $("ezDrawCnt");
+    if (c2) c2.textContent = dName;
+
+    var gbox = $("ezDrawBody");
+    if (gbox) gbox.innerHTML = ezGroupsHtml(groups);
+
+    var c3 = $("ezCopyCnt");
+    if (c3) c3.textContent = groups.length ? "준비 완료" : "조를 먼저 뽑아 주세요";
+    var cbox = $("ezCopyBody");
+    if (cbox) {
+      cbox.innerHTML = groups.length
+        ? '<pre class="pg-ez-pre">' + esc(ezDrawText()) + '</pre><p class="ez-note">아래 단추를 누르면 이 글이 그대로 복사됩니다. 카톡 단톡방에 붙여넣기만 하세요.</p>'
+        : '<p class="ez-note">②에서 <b>조 뽑기</b>를 먼저 눌러 주세요.</p>';
+    }
+  }
+
+  var EZ_COLORS = ["#15803d", "#1d4ed8", "#c2410c", "#be123c", "#7e22ce", "#0f766e", "#92400e", "#0369a1", "#4d7c0f", "#a21caf"];
+  function ezGroupsHtml(groups) {
+    if (!groups || !groups.length) {
+      return '<p class="ez-note">아직 조가 없습니다. 아래 <b>🎲 조 뽑기</b> 한 번이면 끝납니다.</p>';
+    }
+    return '<div class="pg-ez-groups">' + groups.map(function (g, i) {
+      var hole = "";
+      try { hole = formatHoleLabel(g.hole, g.wave); } catch (e) { hole = g.hole || ""; }
+      return '<div class="pg-ez-group">' +
+        '<span class="pg-ez-gdot" style="background:' + EZ_COLORS[i % EZ_COLORS.length] + '"></span>' +
+        '<span class="pg-ez-gnum">' + (i + 1) + '조</span>' +
+        (hole ? '<span class="pg-ez-ghole">' + esc(hole) + '홀</span>' : '') +
+        '<span class="pg-ez-gnames">' + esc((g.members || []).join(" · ")) + '</span>' +
+        '</div>';
+    }).join("") + '</div>';
+  }
+
+  function ezDrawText() {
+    try { return buildKakaoText(); } catch (e) { return ""; }
+  }
+
+  function ezTick(i) {
+    vibe(8);
+    try { toggleMember(i); } catch (e) { return; }
+    try { renderMembers(); } catch (e) {}
+    ezRender();
+  }
+
+  function ezAllAttend() {
+    var mem = (state.members || []);
+    if (!mem.length) { toast("먼저 명단을 등록해 주세요."); return; }
+    var wasOff = mem.filter(function (m) { return !m.active; }).length;
+    mem.forEach(function (m) { m.active = true; });
+    try { saveState(); } catch (e) {}
+    try { renderMembers(); } catch (e) {}
+    vibe(12);
+    ezRender();
+    toast(wasOff ? "✓ 불참 " + wasOff + "명까지 모두 출석으로 켰습니다." : "이미 전원 출석입니다.");
+  }
+
+  function ezKakaoOpen() {
+    var box = $("ezKakaoBox");
+    if (!box) return;
+    box.hidden = false;
+    try { $("ezKakaoText").focus(); } catch (e) {}
+  }
+  function ezKakaoClose() {
+    var box = $("ezKakaoBox");
+    if (box) box.hidden = true;
+  }
+  function ezKakaoApply() {
+    var ta = $("ezKakaoText");
+    var txt = ta ? ta.value : "";
+    if (!String(txt || "").trim()) { toast("붙여넣은 글이 없습니다."); return; }
+    var src = $("rfKakaoText");
+    if (src) src.value = txt;
+    var ok = false;
+    try { ok = rfAnalyze(true); } catch (e) { ok = false; }
+    if (!ok) {
+      var note = $("ezKakaoNote");
+      if (note) note.textContent = "이름을 찾지 못했습니다. 쉼표·줄바꿈으로 이름을 나눠 다시 붙여넣어 주세요.";
+      return;
+    }
+    try { rfRegister(false); } catch (e) {}
+    if (ta) ta.value = "";
+    ezKakaoClose();
+    vibe(14);
+    ezRender();
+  }
+
+  function ezPhoto() {
+    /* 사진 판독은 진행 막대·미리보기 칩이 있는 1 명단 화면에서 — 한 번 누르면 그 화면으로 데려간 뒤 바로 사진 고르기를 엽니다 */
+    ezToggle(false);
+    try { switchTab("members"); } catch (e) {}
+    try { rfOpenSec("save", true); } catch (e) {}
+    setTimeout(function () { try { rfPickPhoto(); } catch (e) {} }, 220);
+    toast("📷 사진·카톡 캡처를 고르면 글자를 읽어 명단에 넣습니다.");
+  }
+
+  function ezDrawNow() {
+    var on = (state.members || []).filter(function (m) { return m.active; }).length;
+    if (on < 3) { toast("참석자가 " + on + "명입니다. ①에서 3명 이상 켜 주세요."); return; }
+    try { if (!state.holes || !state.holes.length) { toast("출발 홀이 없습니다. 2.규칙 탭에서 홀을 골라 주세요."); return; } } catch (e) {}
+    try { runDraw(); } catch (e) { toast("조편성을 만들지 못했습니다. 3.조편성 탭을 확인해 주세요."); return; }
+    vibe(18);
+    try { renderDraw(); } catch (e) {}
+    ezRender();
+    var g = (state.currentDraw && state.currentDraw.groups) ? state.currentDraw.groups.length : 0;
+    if (g) toast("🎲 " + g + "개 조를 뽑았습니다 — ③에서 카톡으로 복사하세요.");
+  }
+
+  function ezCopy() {
+    var groups = (state.currentDraw && state.currentDraw.groups) ? state.currentDraw.groups : [];
+    if (!groups.length) { toast("먼저 ②에서 조를 뽑아 주세요."); return; }
+    var text = ezDrawText();
+    var done = false;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          toast("📋 복사했습니다 — 카톡 단톡방에 붙여넣기만 하세요.");
+        }).catch(function () {
+          var ok2 = false;
+          try { ok2 = fallbackCopyText(text); } catch (e) { ok2 = false; }
+          toast(ok2 ? "📋 복사했습니다 — 카톡에 붙여넣기만 하세요." : "복사가 막혔습니다. 글을 길게 눌러 복사해 주세요.");
+        });
+        done = true;
+      }
+    } catch (e) {}
+    if (!done) {
+      var ok = false;
+      try { ok = fallbackCopyText(text); } catch (e) { ok = false; }
+      toast(ok ? "📋 복사했습니다 — 카톡에 붙여넣기만 하세요." : "복사가 막혔습니다. 아래 글을 길게 눌러 복사해 주세요.");
+    }
+    vibe(12);
+  }
+
+  function ezToNotice() {
+    ezToggle(false);
+    try { switchTab("notices"); } catch (e) {}
+    setTimeout(function () {
+      try {
+        var bar = $("nqBar");
+        if (bar) bar.scrollIntoView({ block: "start", behavior: "smooth" });
+        var d = $("nqDate");
+        if (d && !d.value) {
+          try { d.value = formatKoreanDate(state.eventDate || getTodayIso()); } catch (e) {}
+        }
+      } catch (e) {}
+    }, 260);
+    toast("📢 5 공지 — 빈칸 5개만 채우면 공지가 완성됩니다.");
+  }
+
+  function ezOff() { ezToggle(false); }
+
+  /* ==========================================================
+     2. 4 성적 — A. 기재 합계 대조 · B. 합계 타수만 트랙
+     ========================================================== */
+  function sc2CourseMode() { return !state || state.scoreMode !== "total"; }
+
+  function sc2Ver(s) {
+    var sum = 0, any = false;
+    ["a", "b", "c", "d"].forEach(function (f) {
+      var v = s[f];
+      if (v === "" || v == null) return;
+      var n = parseInt(v, 10);
+      if (isNaN(n)) return;
+      sum += n; any = true;
+    });
+    var hol = any ? sum : null;
+    var w = (s.written === "" || s.written == null) ? null : parseInt(s.written, 10);
+    if (w == null || isNaN(w)) w = null;
+    var st = (w == null) ? "none" : (hol == null ? "pend" : (hol === w ? "ok" : "bad"));
+    return { hol: hol, wr: w, st: st };
+  }
+
+  function sc2PillHtml(v) {
+    if (v.st === "ok") return '<span class="sc2-vpill ok">✅ 일치 통과 <span style="opacity:.8">(' + v.hol + '타)</span></span>';
+    if (v.st === "bad") return '<span class="sc2-vpill bad">⚠️ 합계 불일치 (홀합 ' + (v.hol == null ? "—" : v.hol) + ' ≠ 기재 ' + v.wr + ')</span>';
+    if (v.st === "pend") return '<span class="sc2-vpill pend">⏳ 홀 타수를 넣으면 대조합니다 (기재 ' + v.wr + ')</span>';
+    return '<span class="sc2-vpill none">종이 합계를 넣으면 맞는지 대조해 드립니다</span>';
+  }
+
+  function sc2Decorate() {
+    var tab = $("tab-score");
+    if (!tab || !state) return;
+    var course = sc2CourseMode();
+    tab.classList.toggle("sc2-total-mode", !course);
+
+    /* 카드(원탭 스코어카드) */
+    var cards = tab.querySelectorAll("#scoreInputContainer .scb-card");
+    for (var k = 0; k < cards.length; k++) {
+      var card = cards[k];
+      var i = parseInt(card.getAttribute("data-i"), 10);
+      var old = card.querySelector(".sc2-vrow");
+      if (old && old.parentNode) old.parentNode.removeChild(old);
+      var s = (state.scores || [])[i];
+      if (!course || !s) { card.style.display = ""; continue; }
+      var v = sc2Ver(s);
+      var val = (s.written == null || s.written === "") ? "" : String(s.written);
+      card.insertAdjacentHTML("beforeend",
+        '<div class="sc2-vrow">' +
+          '<span class="sc2-vlbl">종이 합계</span>' +
+          '<input class="sc2-vin' + (v.st === "ok" ? " ok" : (v.st === "bad" ? " bad" : "")) + '" id="sc2Vin-' + i + '" inputmode="numeric" autocomplete="off" placeholder="기재" value="' + esc(val) + '" onfocus="this.select()" oninput="sc2SetWritten(' + i + ',this.value)" aria-label="스코어카드에 적힌 합계 타수">' +
+          sc2PillHtml(v) +
+        '</div>');
+      card.style.display = (SC2.mis && v.st !== "bad") ? "none" : "";
+    }
+
+    /* 표 보기 — '기재' 칸 하나 더 */
+    var table = tab.querySelector("#scoreInputContainer.scb-table-on");
+    if (table) {
+      var head = table.querySelector(".score-row.head");
+      if (head && !head.querySelector(".sc2-th")) {
+        var th = document.createElement("div");
+        th.className = "sc2-th";
+        th.textContent = "기재";
+        head.appendChild(th);
+      }
+      var rows = table.querySelectorAll(".score-row:not(.head)");
+      for (var r = 0; r < rows.length; r++) {
+        var row = rows[r];
+        var cel = row.querySelector(".sc2-tcell");
+        var idx = r;   /* 표는 state.scores 순서 그대로 그려집니다 */
+        var ss = (state.scores || [])[idx] || null;
+        if (!ss) { continue; }
+        if (!cel) {
+          cel = document.createElement("div");
+          cel.className = "sc2-tcell";
+          var inp = document.createElement("input");
+          inp.className = "sc2-tin";
+          inp.setAttribute("inputmode", "numeric");
+          inp.setAttribute("placeholder", "기재");
+          inp.value = (ss.written == null) ? "" : String(ss.written);
+          inp.addEventListener("input", (function (ix) { return function () { sc2SetWritten(ix, this.value, true); }; })(idx));
+          cel.appendChild(inp);
+          row.appendChild(cel);
+        }
+        if (course) {
+          cel.style.display = "";
+          var v2 = sc2Ver(ss);
+          var inp2 = cel.querySelector(".sc2-tin");
+          if (inp2) {
+            inp2.className = "sc2-tin" + (v2.st === "ok" ? " ok" : (v2.st === "bad" ? " bad" : ""));
+            inp2.title = v2.st === "ok" ? "✅ 일치 통과 (홀합 " + v2.hol + ")" :
+              v2.st === "bad" ? "⚠️ 합계 불일치 (홀합 " + v2.hol + " ≠ 기재 " + v2.wr + ")" :
+              v2.st === "pend" ? "⏳ 홀 타수 대기 (기재 " + v2.wr + ")" : "종이 합계를 넣어 주세요";
+          }
+          row.style.display = (SC2.mis && v2.st !== "bad") ? "none" : "";
+        } else {
+          cel.style.display = "none";
+        }
+      }
+      if (course) {
+        var ths2 = table.querySelectorAll(".sc2-th");
+        for (var q2 = 0; q2 < ths2.length; q2++) ths2[q2].style.display = "";
+      } else {
+        var ths = table.querySelectorAll(".sc2-th");
+        for (var q = 0; q < ths.length; q++) ths[q].style.display = "none";
+      }
+    }
+    sc2Counts();
+    sc2BarSync();
+  }
+
+  function sc2RefreshCard(i) {
+    if (!sc2CourseMode()) return;
+    var s = (state.scores || [])[i];
+    if (!s) return;
+    var card = $("scbCard-" + i);
+    if (!card) return;
+    var v = sc2Ver(s);
+    var row = card.querySelector(".sc2-vrow");
+    if (!row) { sc2Decorate(); return; }
+    var pills = row.querySelectorAll(".sc2-vpill");
+    var last = pills.length ? pills[pills.length - 1] : null;
+    if (last) {
+      var tmp = document.createElement("div");
+      tmp.innerHTML = sc2PillHtml(v);
+      last.className = tmp.firstChild.className;
+      last.textContent = tmp.firstChild.textContent;
+    }
+    var inp = $("sc2Vin-" + i);
+    if (inp) inp.className = "sc2-vin" + (v.st === "ok" ? " ok" : (v.st === "bad" ? " bad" : ""));
+    card.style.display = (SC2.mis && v.st !== "bad") ? "none" : "";
+  }
+
+  function sc2Counts() {
+    var bad = 0, ok = 0;
+    (state.scores || []).forEach(function (s) {
+      var v = sc2Ver(s);
+      if (v.st === "bad") bad++;
+      else if (v.st === "ok") ok++;
+    });
+    var b = $("sc2MisCnt"); if (b) b.textContent = String(bad);
+    var o = $("sc2OkCnt"); if (o) o.textContent = String(ok);
+  }
+
+  function sc2SetWritten(i, val, fromTable) {
+    if (!state.scores || !state.scores[i]) return;
+    var digits = String(val == null ? "" : val).replace(/[^0-9]/g, "").slice(0, 3);
+    state.scores[i].written = digits;
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    var el = $("sc2Vin-" + i);
+    if (el && el.value !== digits) el.value = digits;
+    sc2RefreshCard(i);
+    var tab = $("tab-score");
+    var table = tab ? tab.querySelector("#scoreInputContainer.scb-table-on") : null;
+    if (table) {
+      var rows = table.querySelectorAll(".score-row:not(.head)");
+      for (var r = 0; r < rows.length; r++) {
+        if (r !== i) continue;
+        var v = sc2Ver(state.scores[i]);
+        var inp = rows[r].querySelector(".sc2-tin");
+        if (inp) {
+          if (inp.value !== digits) inp.value = digits;
+          inp.className = "sc2-tin" + (v.st === "ok" ? " ok" : (v.st === "bad" ? " bad" : ""));
+          inp.title = v.st === "bad" ? "⚠️ 합계 불일치 (홀합 " + v.hol + " ≠ 기재 " + v.wr + ")" :
+            v.st === "ok" ? "✅ 일치 통과 (홀합 " + v.hol + ")" : "";
+        }
+        rows[r].style.display = (SC2.mis && v.st !== "bad") ? "none" : "";
+      }
+    }
+    sc2Counts();
+  }
+
+  function sc2ToggleMis() {
+    SC2.mis = !SC2.mis;
+    lsSet(LS_MIS, SC2.mis ? "1" : "0");
+    var btn = $("sc2MisBtn");
+    if (btn) {
+      btn.classList.toggle("on", SC2.mis);
+      btn.setAttribute("aria-pressed", SC2.mis ? "true" : "false");
+    }
+    sc2Decorate();
+    vibe(9);
+    var bad = $("sc2MisCnt");
+    var n = bad ? bad.textContent : "0";
+    toast(SC2.mis ? (n === "0" ? "⚠️ 지금은 불일치 카드가 없습니다 — 모두 일치 통과입니다." : "⚠️ 불일치 " + n + "장만 모아 봅니다.") : "전체 카드를 다시 보여 줍니다.");
+  }
+
+  function sc2SetMode(m) {
+    if (!state) return;
+    m = (m === "total") ? "total" : "course";
+    state.scoreMode = m;
+    try { saveState(); } catch (e) {}
+    try { renderScoreInputs(); } catch (e) {}
+    sc2Decorate();
+    vibe(10);
+    toast(m === "total" ? "⚡ 합계 타수만 — 숫자 한 칸에 총 타수를 넣으면 바로 순위가 나옵니다." : "🧾 홀별 상세 — 카드마다 홀 타수와 종이 합계를 대조합니다.");
+  }
+
+  function sc2BarSync() {
+    var course = sc2CourseMode();
+    var bc = $("sc2ModeCourse"), bt = $("sc2ModeTotal");
+    if (bc) bc.classList.toggle("on", course);
+    if (bt) bt.classList.toggle("on", !course);
+    var checks = $("sc2Checks");
+    if (checks) checks.style.display = course ? "flex" : "none";
+    var tie = $("sc2TieBar");
+    if (tie) tie.style.display = course ? "none" : "grid";
+    var cp = $("sc2CopyBtn");
+    if (cp) cp.style.display = course ? "none" : "block";
+    var hint = $("sc2Hint");
+    if (hint) {
+      hint.innerHTML = course
+        ? '🧾 홀별 상세 — 카드마다 <b>종이에 적힌 합계</b>를 넣으면 홀 합계와 맞는지 바로 알려 줍니다. 맞은 카드는 초록 <b>✅ 일치 통과</b>, 틀린 카드만 <b>⚠️ 불일치만 보기</b>로 모아 보세요.'
+        : '⚡ 합계 타수만 — 카드의 <b>큰 숫자 한 칸</b>에 총 타수만 넣으세요. 넣는 순간 위 LIVE 보드 순위가 바뀝니다. 동타는 <b>공동 순위</b> 또는 <b>백카운트·연장자 우선</b>(홀 타수가 없으면 명단에 먼저 등록된 회원 우선)으로 가립니다.';
+    }
+    var jb = $("sc2TieJoint"), bb = $("sc2TieBack");
+    if (jb) jb.classList.toggle("on", SC2.tie !== "back");
+    if (bb) bb.classList.toggle("on", SC2.tie === "back");
+    var mb = $("sc2MisBtn");
+    if (mb) {
+      mb.classList.toggle("on", SC2.mis);
+      mb.setAttribute("aria-pressed", SC2.mis ? "true" : "false");
+    }
+  }
+
+  function sc2SetTie(m) {
+    SC2.tie = (m === "back") ? "back" : "joint";
+    lsSet(LS_TIE, SC2.tie);
+    sc2BarSync();
+    try { scbLiveRefresh(); } catch (e) {}
+    vibe(9);
+    toast(SC2.tie === "back" ? "동타는 백카운트(홀 타수 D→C→B→A) → 없으면 먼저 등록된 회원 우선으로 가립니다." : "동타는 같은 순위(공동 순위)로 표시합니다.");
+  }
+
+  function sc2CopyRanking() {
+    var ranked = [];
+    try { ranked = getComputedRankings(); } catch (e) { ranked = []; }
+    if (!ranked.length) { toast("타수를 넣은 선수가 없습니다."); return; }
+    var title = ((state.eventTitle || "").trim()) || "파크골프 친선 라운딩";
+    var dateStr = "";
+    try { dateStr = formatKoreanDate(state.eventDate); } catch (e) { dateStr = state.eventDate || ""; }
+    var lines = ["🏆 [" + title + " 순위표]", "📅 " + dateStr + " · " + ranked.length + "명", "━━━━━━━━━━━━━━"];
+    ranked.forEach(function (r) {
+      var ic = r.rank === 1 ? "🥇" : r.rank === 2 ? "🥈" : r.rank === 3 ? "🥉" : r.rank + "위";
+      lines.push(ic + " " + r.name + " — " + r.total + "타");
+    });
+    lines.push("━━━━━━━━━━━━━━");
+    var greet = ((state.eventGreeting || "").trim()) || "⛳ 즐겁고 안전한 라운딩 되세요";
+    var dir = (state.eventDirector || "").trim();
+    lines.push(dir ? greet + " (" + dir + ")" : greet);
+    var text = lines.join("\n");
+    var done = false;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          toast("📋 순위표를 복사했습니다 — 카톡에 붙여넣으세요.");
+        }).catch(function () {
+          var ok2 = false;
+          try { ok2 = fallbackCopyText(text); } catch (e) { ok2 = false; }
+          toast(ok2 ? "📋 순위표를 복사했습니다 — 카톡에 붙여넣으세요." : "복사가 막혔습니다 — [📸 성적표 공유·복사]를 눌러 주세요.");
+        });
+        done = true;
+      }
+    } catch (e) {}
+    if (!done) {
+      var ok = false;
+      try { ok = fallbackCopyText(text); } catch (e2) { ok = false; }
+      toast(ok ? "📋 순위표를 복사했습니다 — 카톡에 붙여넣으세요." : "복사가 막혔습니다 — [📸 성적표 공유·복사]를 눌러 주세요.");
+    }
+    vibe(12);
+  }
+
+  /* 동타 처리 — 합계 타수만 모드에서만 순위 규칙을 바꿉니다(홀별 상세는 그대로) */
+  function sc2RosterIdx(name) {
+    var a = (state.members || []);
+    for (var i = 0; i < a.length; i++) { if (a[i].name === name) return i; }
+    return 9999;
+  }
+  function sc2BackCount(x, y) {
+    var map = ["d", "c", "b", "a"];
+    for (var i = 0; i < map.length; i++) {
+      var xv = (x[map[i]] == null) ? 999 : x[map[i]];
+      var yv = (y[map[i]] == null) ? 999 : y[map[i]];
+      if (xv !== yv) return xv - yv;
+    }
+    return 0;
+  }
+
+  /* ==========================================================
+     3. 5 공지 — 빈칸 5개 10초 공지
+     ========================================================== */
+  function nqValues() {
+    return {
+      date: ($("nqDate") || {}).value || "",
+      place: ($("nqPlace") || {}).value || "",
+      time: ($("nqTime") || {}).value || "",
+      fee: ($("nqFee") || {}).value || "",
+      sign: ($("nqSign") || {}).value || ""
+    };
+  }
+
+  function nqBlock(n) {
+    var d = (n.date || "").trim(), p = (n.place || "").trim(), t = (n.time || "").trim(), f = (n.fee || "").trim();
+    var lines = [], head = [];
+    if (d) head.push(d);
+    if (t) head.push(t + " 집결");
+    if (p) head.push(p);
+    if (head.length) lines.push("⛳ " + head.join(" · "));
+    if (f) lines.push("💰 회비 " + f);
+    var groups = (state.currentDraw && state.currentDraw.groups) ? state.currentDraw.groups : [];
+    var act = (state.members || []).filter(function (m) { return m.active; }).length;
+    if (groups.length) lines.push("👥 참석 " + act + "명 · " + groups.length + "개 조");
+    return lines.join("\n");
+  }
+
+  function nqPush() {
+    var n = noticeState();
+    var v = nqValues();
+    var map = { date: "noticeDate", place: "noticePlace", time: "noticeTime", fee: "noticeFee" };
+    ["date", "place", "time", "fee"].forEach(function (f) {
+      n[f] = v[f];
+      var el = $(map[f]);
+      if (el && el.value !== v[f]) el.value = v[f];
+    });
+    n.sign = v.sign;
+    if (RT.has("rtNoticeSign") && v.sign) RT.set("rtNoticeSign", rtStoredHtml(v.sign, ""));
+    n.signRich = "";
+    lsSet(LS_SENDER, v.sign);
+
+    /* 본문에 '10초 공지 블록' 한 덩이 — 지난번에 우리가 쓴 블록만 골라 바꿉니다 */
+    var block = nqBlock(n);
+    var prev = String(n.quickBodyText || "");
+    var cur = String(n.body || "");
+    if (prev && cur.indexOf(prev) >= 0) cur = cur.split(prev).join(block);
+    else if (block) cur = cur ? (cur + "\n" + block) : block;
+    n.quickBodyText = block;
+    n.body = cur.replace(/\n{3,}/g, "\n\n").replace(/^\n+/, "").replace(/\s+$/, "");
+    n.bodyRich = "";
+    if (RT.has("rtNoticeBody")) RT.set("rtNoticeBody", rtStoredHtml(n.body, ""));
+
+    try { onNoticeChange(); } catch (e) {}
+    try { updateNoticeStudioStats(); } catch (e) {}
+    nqNote();
+  }
+
+  function nqNote() {
+    var el = $("nqNote");
+    if (!el) return;
+    var v = nqValues();
+    var filled = ["date", "place", "time", "fee", "sign"].filter(function (k) { return String(v[k] || "").trim(); }).length;
+    var groups = (state.currentDraw && state.currentDraw.groups) ? state.currentDraw.groups.length : 0;
+    var extra = groups ? (" · 조편성에서 <b>참석·조</b>를 본문에 넣었습니다(" + groups + "개 조)") : "";
+    if (!filled) {
+      el.innerHTML = "5칸 중 아무 칸이나 채우면 <b>본문·서명·포스터</b>가 바로 따라 바뀝니다." + extra;
+    } else {
+      el.innerHTML = "✅ " + filled + "/5칸 반영 — 위 <b>🖼️ 미리보기</b>에서 그대로 확인하세요." + extra;
+    }
+  }
+
+  function nqOn() {
+    if (NQ_T) clearTimeout(NQ_T);
+    NQ_T = setTimeout(function () { NQ_T = null; try { nqPush(); } catch (e) {} }, 160);
+  }
+
+  function nqRefresh() {
+    if (NQ_T) { clearTimeout(NQ_T); NQ_T = null; }
+    nqPush();
+    toast("🔄 본문·서명·포스터를 지금 값으로 다시 맞췄습니다.");
+  }
+
+  function nqFillDate() {
+    var d = $("nqDate");
+    if (!d) return;
+    var t = "";
+    try { t = formatKoreanDate(state.eventDate || getTodayIso()); } catch (e) { t = state.eventDate || ""; }
+    d.value = t;
+    nqRefresh();
+  }
+
+  function nqClear() {
+    ["nqDate", "nqPlace", "nqTime", "nqFee", "nqSign"].forEach(function (id) {
+      var el = $(id);
+      if (el) el.value = "";
+    });
+    var n = noticeState();
+    var prev = String(n.quickBodyText || "");
+    if (prev) {
+      n.body = String(n.body || "").split(prev).join("").replace(/\n{3,}/g, "\n\n").replace(/\s+$/, "");
+      n.quickBodyText = "";
+      n.bodyRich = "";
+      if (RT.has("rtNoticeBody")) RT.set("rtNoticeBody", rtStoredHtml(n.body, ""));
+    }
+    n.date = ""; n.place = ""; n.time = ""; n.fee = ""; n.sign = "";
+    n.signRich = "";
+    if (RT.has("rtNoticeSign")) RT.set("rtNoticeSign", "");
+    ["noticeDate", "noticePlace", "noticeTime", "noticeFee"].forEach(function (id) {
+      var el = $(id);
+      if (el) el.value = "";
+    });
+    try { onNoticeChange(); } catch (e) {}
+    nqNote();
+    vibe(9);
+    toast("🧽 5칸과 10초 공지 블록을 비웠습니다.");
+  }
+
+  function nqSyncFromState() {
+    var n = null;
+    try { n = noticeState(); } catch (e) { return; }
+    var map = { nqDate: "date", nqPlace: "place", nqTime: "time", nqFee: "fee" };
+    Object.keys(map).forEach(function (id) {
+      var el = $(id);
+      if (!el || document.activeElement === el) return;
+      var v = String(n[map[id]] || "");
+      if (el.value !== v) el.value = v;
+    });
+    var sg = $("nqSign");
+    if (sg && document.activeElement !== sg) {
+      if (!sg.value) {
+        var saved = lsGet(LS_SENDER, "");
+        var cur = String(n.sign || "");
+        if (saved && cur && cur !== "경기위원장") { /* 사용자가 직접 쓴 서명은 건드리지 않습니다 */ }
+        sg.value = cur || saved || "";
+      }
+    }
+    try { nqNote(); } catch (e) {}
+  }
+
+  /* ==========================================================
+     4. 기존 함수 감싸기 — 원래 동작은 그대로, 덧붙이기만
+     ========================================================== */
+  function wrapFns() {
+    /* 성적 : 카드/표를 다시 그린 뒤 대조 줄을 붙인다 */
+    try {
+      var _scbInputs = scbInputs;
+      scbInputs = function () {
+        var r = _scbInputs.apply(this, arguments);
+        try { sc2Decorate(); } catch (e) {}
+        return r;
+      };
+    } catch (e) {}
+    try {
+      var _renderScoreInputs = renderScoreInputs;
+      renderScoreInputs = function () {
+        var r = _renderScoreInputs.apply(this, arguments);
+        try { sc2Decorate(); } catch (e) {}
+        return r;
+      };
+    } catch (e) {}
+    /* 값이 바뀌면 그 카드의 ✅/⚠️ 알약만 살짝 갱신 */
+    try {
+      var _scbAfterChange = scbAfterChange;
+      scbAfterChange = function (i, f) {
+        var r = _scbAfterChange.apply(this, arguments);
+        try { sc2RefreshCard(i); } catch (e) {}
+        try { sc2Counts(); } catch (e) {}
+        return r;
+      };
+    } catch (e) {}
+    /* LIVE 보드 : 동타(공동 순위)에서 줄을 눌러도 그 사람 카드로 정확히 */
+    try {
+      var _scbLiveRefresh = scbLiveRefresh;
+      scbLiveRefresh = function () {
+        var r = _scbLiveRefresh.apply(this, arguments);
+        try { sc2FixJump(); } catch (e) {}
+        return r;
+      };
+    } catch (e) {}
+    /* 순위 계산 : 합계 타수만 모드 + 동타 처리일 때만 규칙을 바꾼다 */
+    try {
+      var _getComputedRankings = getComputedRankings;
+      getComputedRankings = function () {
+        var ranked = _getComputedRankings.apply(this, arguments);
+        try {
+          if (state.scoreMode === "total" && ranked && ranked.length) {
+            if (SC2.tie === "back") {
+              ranked.sort(function (x, y) {
+                if (x.total !== y.total) return x.total - y.total;
+                var bc = sc2BackCount(x, y);
+                if (bc !== 0) return bc;
+                return sc2RosterIdx(x.name) - sc2RosterIdx(y.name);
+              });
+            } else {
+              var prevTotal = null, prevRank = 0;
+              ranked.forEach(function (r, k) {
+                if (prevTotal !== null && r.total === prevTotal) r.rank = prevRank;
+                else { r.rank = k + 1; prevRank = k + 1; }
+                prevTotal = r.total;
+              });
+            }
+          }
+        } catch (e) {}
+        return ranked;
+      };
+    } catch (e) {}
+    /* 공지 : 5칸 ↔ 원래 입력칸을 서로 맞춘다 */
+    try {
+      var _renderNoticeInputs = renderNoticeInputs;
+      renderNoticeInputs = function () {
+        var r = _renderNoticeInputs.apply(this, arguments);
+        try { nqSyncFromState(); } catch (e) {}
+        return r;
+      };
+    } catch (e) {}
+    /* 성적 탭을 열 때 막대 상태도 맞춘다 */
+    try {
+      var _switchTab = switchTab;
+      switchTab = function (name) {
+        var r = _switchTab.apply(this, arguments);
+        try {
+          if (name === "score") { sc2BarSync(); setTimeout(function () { try { sc2Decorate(); } catch (e) {} }, 0); }
+          if (name === "notices") { setTimeout(function () { try { nqSyncFromState(); } catch (e) {} }, 0); }
+          if (EZ_ON) { try { ezRender(); } catch (e) {} }
+        } catch (e) {}
+        return r;
+      };
+    } catch (e) {}
+    /* 기록원 카드 화면에서는 성적 막대를 숨긴다 */
+    try {
+      var _switchScorePane = switchScorePane;
+      switchScorePane = function (mode) {
+        var r = _switchScorePane.apply(this, arguments);
+        try {
+          var bar = $("sc2Top");
+          if (bar) bar.style.display = (mode === "rec") ? "none" : "";
+        } catch (e) {}
+        return r;
+      };
+    } catch (e) {}
+  }
+
+  function sc2FixJump() {
+    var board = $("scbBoard");
+    if (!board) return;
+    var rows = board.querySelectorAll(".scb-row");
+    for (var k = 0; k < rows.length; k++) {
+      (function (row) {
+        var nmEl = row.querySelector(".scb-nm b");
+        var nm = nmEl ? nmEl.textContent : "";
+        if (!nm) return;
+        row.onclick = function () {
+          var idx = -1;
+          (state.scores || []).forEach(function (s, i) { if (s.name === nm) idx = i; });
+          if (idx < 0) return;
+          var card = $("scbCard-" + idx);
+          if (!card) return;
+          try { scbFocus(idx); } catch (e) {}
+          try { card.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) {}
+          card.classList.add("flash");
+          setTimeout(function () { card.classList.remove("flash"); }, 1000);
+        };
+      })(rows[k]);
+    }
+  }
+
+  /* ==========================================================
+     5. 시작
+     ========================================================== */
+  function boot() {
+    injectDom();
+    SC2.tie = lsGet(LS_TIE, "joint") === "back" ? "back" : "joint";
+    SC2.mis = lsGet(LS_MIS, "0") === "1";
+    wrapFns();
+    var btn = $("sc2MisBtn");
+    if (btn) {
+      btn.classList.toggle("on", SC2.mis);
+      btn.setAttribute("aria-pressed", SC2.mis ? "true" : "false");
+    }
+    try {
+      var saved = lsGet(LS_SENDER, "");
+      var sg = $("nqSign");
+      if (sg && !sg.value && saved) sg.value = saved;
+    } catch (e) {}
+    try { sc2BarSync(); } catch (e) {}
+    try { sc2Counts(); } catch (e) {}
+    try { nqSyncFromState(); } catch (e) {}
+    /* 1 조/구장·성적 값은 원래 앱이 다 그린 뒤에 한 번 더 */
+    setTimeout(function () {
+      try { if ($("tab-score").classList.contains("active")) sc2Decorate(); } catch (e) {}
+      try { nqSyncFromState(); } catch (e) {}
+      if (lsGet(LS_EASY, "0") === "1") {
+        try { ezToggle(true); } catch (e) {}
+      }
+    }, 120);
+  }
+
+  /* 전역 노출 — HTML 인라인 onclick 이 부르는 이름들 */
+  window.ezToggle = ezToggle;
+  window.ezTick = ezTick;
+  window.ezAllAttend = ezAllAttend;
+  window.ezKakaoOpen = ezKakaoOpen;
+  window.ezKakaoClose = ezKakaoClose;
+  window.ezKakaoApply = ezKakaoApply;
+  window.ezPhoto = ezPhoto;
+  window.ezDrawNow = ezDrawNow;
+  window.ezCopy = ezCopy;
+  window.ezToNotice = ezToNotice;
+  window.ezOff = ezOff;
+  window.sc2SetMode = sc2SetMode;
+  window.sc2ToggleMis = sc2ToggleMis;
+  window.sc2SetWritten = sc2SetWritten;
+  window.sc2SetTie = sc2SetTie;
+  window.sc2CopyRanking = sc2CopyRanking;
+  window.nqOn = nqOn;
+  window.nqRefresh = nqRefresh;
+  window.nqFillDate = nqFillDate;
+  window.nqClear = nqClear;
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+})();
+</script>
+
 </body>
 </html>
