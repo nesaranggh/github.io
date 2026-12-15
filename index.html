@@ -10,7 +10,15 @@
      ② 3 조편성 DRAFT HQ 아래 [⚡ 명단·신입·부부 손보기] 바텀 시트 — 탭 이동 없이 고치고 바로 다시 뽑기.
      ③ 로스터 줄 위 원탭 알약([출석]·[🌱신입]·[⭐조장]) + ㄱ~ㅎ 초성 점프.
      ④ 💬 카톸 글 / 📷 사진·화면 캡처 자동 등록 — 규칙 파서 → 미리보기 칩 → 1탭 등록(이 폰 안 OCR).
-     ⑤ 잔디 그린×개나리 옐로우 머리·1~6 탭 구성·저장 키(parkgolf_draw_v1_state) 그대로. 탭 안 배지만 v1.41b.
+     ⑤ 잔디 그린×개나리 옐로우 머리·1~6 탭 구성·저장 키(parkgolf_draw_v1_state) 그대로. 탭 안 배지만 v1.41b. -->
+<!-- v1.41c : 🛠️ 화면 하단에 코드가 글자로 보이던 문제 + 로스터 머리 ①②③ 알약을 진짜 단추로.
+     ① 헤더 높이를 --header-h로 넘기는 블록이 스크립트 태그 밖으로 떨어져, 앱 맨 아래에
+        (function () { var hdr = document.querySelector(".header"); ... })(); 가 그대로 글자로 보였습니다.
+        블록을 스크립트 태그 안으로 옮겨 화면 어디에도 코드가 보이지 않습니다(동작은 그대로).
+     ② 1 명단 머리 '① 출석 체크 ② 필터·검색 ③ 조편성' 알약 — 보기만 하던 것을 진짜 단추로.
+        ①은 출석·추가 섹션을 열고 로스터 데크로, ②는 이름 찾기 칸으로(커서까지), ③은 3.조편성 탭으로.
+        알약 생김새·색·글자는 그대로 두고 누름·호버 반응과 손가락 포인터만 더했습니다.
+     ③ 나머지 탭·기능·저장 데이터·저장 키 그대로, 공용 SW 캐시 v225. -->
 <!-- v1.40b : 🧭 1~6 현장 운영 핵심 6탭을 비밀병기 v2.20 최신판과 동기화 — 겉옷(디자인)과 현장 기능을 함께.
      ① 1 명단 '클럽하우스 로스터 × 원탭 출석부 & 회원 카드 데크' — 마스트헤드 5스탯(전체·오늘 참석·🌱신입·⭐조장·💑부부)+출석률 막대, 퀵 필터/액션 키캡 6+3, 한 사람 한 줄 46px 원탭 출석, 회원 카드 시트(이름 수정이 부부·대진표·성적까지), 명단 묶음·CSV에 조장·등급·성별·신입까지.
      ② 2 규칙 '레프리 심판실 × 인터랙티브 라운드 규칙 보드' — REFEREE 규격 마스트헤드·실시간 조 구성 시뮬레이션 프리뷰·원탭 프리셋 키캡 6종('적용됨' 도장)·규칙 컨트롤 데크·출발 홀 규격판(3×3).
@@ -22,7 +30,7 @@
      ⑧ 저장 키·데이터 그대로(기존 명단·조편성·공지·기록 유지), 공용 SW 캐시 v222. -->
 <!-- v1.39b : 🗑️ 공지 '인물 감사 엽서형' 초록 지도자 테마 제거(비밀병기 v1.76과 동일) — 남 임원진(네이비)·여 임원진(핑크) 2종만 남기고, 초록을 골라 저장해 둔 설정은 남 임원진으로 자동 변경. 프리셋 이름은 '마무리 감사(2종)'. 함께 🌅 집결 안내 일러스트형 모양을 새로 넣었습니다(날짜·시간·장소는 가운데 달력·배너, 내용은 오른쪽 말풍선, 인사·서명은 아래 띠, 원본 그대로 저장 지원). 🌅 아침 리마인드 프리셋과 3 조편성 [🌅 집결 안내 카드]가 이 모양으로 이어집니다. 기능·저장 데이터·주소 그대로, 공용 SW 캐시 v177. -->
 <!-- v1.75 : 📢 범용·비밀병기 공지 탭 대폭 강화 — ① 5 공지 프리셋 4종→14종(규칙·경기 / 날씨·안전 / 모임·행사 / 회원·운영 4묶음: 로컬룰·에티켓10가지·협회대회요강·우천휴장·폭염한파·아침리마인드·회식·월례회·번개라운딩·홀인원축하·정기총회·신입환영·회비결산·마무리감사)을 누르면 제목·본문·날짜·장소·시간·회비와 어울리는 모양까지 한 번에 세팅 ② 공지 모양 3종→8종 — 🦸 에티켓 10컷형(원본 인포그래픽 10컷 그대로 + 아래 날짜·모임명·서명 띠) · 💌 인물 감사 엽서형(네이비 남 임원진/핑크 여 임원진 2종, 오른쪽 메모지에 제목·본문, 아래 종이 쪽지에 인사말, 나무 팻말에 서명, '원본 이미지 그대로' 토글) · 📰 스포츠 신문 특보형(제호·속보 배지·헤드라인·리드·정보표·2단 기사) · 🎫 D-Day 티켓형(날짜로 D-Day 자동 계산, 절취선 스텁·체크리스트·바코드) · 🚨 긴급 기상·결산 영수증형(지그재그 영수증·품목/금액·합계) ③ 3 조편성 공지 — 공지란 위 원클릭 칩 6종(📍집결·주차 📜로컬룰 ☔우천·안전 🍻식사·뒷풀이 💌마무리감사 ✅핵심에티켓), [🎨 에티켓 10가지 저장]·[💌 감사 카드 만들기] 빠른 연결, 대진표 PNG 하단을 구분선·📢 공지사항 뱃지·넉넉한 여백의 카드형 푸터로 개편(글자별 글꼴·색·공지 바탕색 유지), 카톡 복사에 공지사항+핵심 에티켓 한 줄 추가 ④ 새 이미지 4장을 notices/ 에 1000px WebP(약 220KB)로 최적화해 저장소 용량 절약. 공용 SW 캐시 v176. -->
-<title>파크골프 경기위원장 · 조편성·공지·기록원스코어카드·사진스캔·로스터퓨전5허브·초성점프원탭알약·카톡사진자동등록 v1.41b</title>
+<title>파크골프 경기위원장 · 조편성·공지·기록원스코어카드·사진스캔·로스터퓨전5허브·초성점프원탭알약·카톡사진자동등록 v1.41c</title>
 <!-- v1.37b : 📱 두 손가락 핀치 줌 허용 — 어르신이 화면을 확대·축소할 수 있게 viewport의 maximum-scale=1.0·user-scalable=no 제한을 풀어 "width=device-width, initial-scale=1.0, viewport-fit=cover"로 바꿨습니다(비밀병기·예약 허브와 동일). 레이아웃·여백·기능·JS·저장 데이터는 그대로이고, 공용 SW 캐시를 v175로 올려 바로 반영되게 했습니다. -->
 <!-- v1.36b : 🎨 앱 아이콘 교체(사용자 선택 3번) — 잔디 위 원목 파크골프 헤드와 4색 크리스탈 공(빨강·하늘·연두·노랑)을 담은 '잔디 위 티샷' 그림으로 홈 화면 아이콘을 바꿨습니다. 180·192·512 풀블리드(여백 0%)에 더해 maskable 192·512는 공 4개와 원목 헤드가 원형 마스크 안에 모두 들어오도록 79%로 줄이고 바깥은 잔디·나뭇잎 톤으로 자연스럽게 이어 붙었습니다. 앱 안 헤더 로고도 새 그림(icon-draw-header.png)으로 교체했고, 캐시가 남지 않도록 아이콘·manifest 쿼리를 ?v=136b, 공용 SW 캐시를 v173으로 올렸습니다. 앱 이름·주소·기능·JS·저장 데이터는 그대로입니다. -->
 <!-- v1.35b : 📱 가로 회전·반응형 — 폰을 가로로 돌려도(845×390)·폴더블을 펼쳐도(768px+) 세로 한 줄에 갇히지 않게 다듬었습니다. ① 앱 매니페스트 회전 잠금 해제(manifest-v120a.json orientation portrait→any) ② 640px 이상에서 본문이 680→1004px로 넓어지고 1.명단 카드가 2열로 펼쳐져 회원 칩·부부 명단을 한 화면에 더 많이 봅니다 ③ 폰 가로 낮은 화면(max-height 520px)에서는 헤더·탭을 납작하게 해 본문 자리를 살렸습니다 ④ 세로 화면(390×844) 디자인·여백·기능·JS·저장 데이터는 그대로이고, 로고 이미지는 이번에 건드리지 않았습니다. 공용 SW 캐시는 v172, manifest·아이콘 쿼리는 ?v=135b로 올렸습니다. -->
@@ -1299,6 +1307,34 @@ body.pg-members-on .ai-fab {
   display: inline-flex; align-items: center; justify-content: center;
   width: 15px; height: 15px; border-radius: 50%; font-size: 9.5px;
   color: #5d1f11; background: #ffd9a5;
+}
+/* v1.41c : ①②③ 길잡이 알약을 진짜 단추로 — 모양은 그대로, 누르면 그 자리로 데려간다 */
+.mbr-path .mbr-path-btn {
+  font-family: inherit; font-style: normal; line-height: 1.45;
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 11.5px; font-weight: 800; color: #fff2e2;
+  padding: 4px 9px 4px 5px; border-radius: 999px;
+  background: rgba(255,244,230,.14); border: 1px solid rgba(255,222,186,.34);
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: background .14s ease, border-color .14s ease, transform .1s ease, box-shadow .14s ease;
+}
+.mbr-path .mbr-path-btn b {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 15px; height: 15px; border-radius: 50%; font-size: 9.5px;
+  color: #5d1f11; background: #ffd9a5; transition: background .14s ease;
+}
+.mbr-path .mbr-path-btn:hover {
+  background: rgba(255,244,230,.26); border-color: rgba(255,222,186,.62);
+  box-shadow: 0 2px 8px rgba(42,12,6,.28);
+}
+.mbr-path .mbr-path-btn:hover b { background: #ffe7c2; }
+.mbr-path .mbr-path-btn:active {
+  transform: translateY(1px) scale(.975);
+  background: rgba(255,244,230,.36); border-color: rgba(255,222,186,.85);
+  box-shadow: none;
+}
+.mbr-path .mbr-path-btn:focus-visible {
+  outline: 2px solid #ffd9a5; outline-offset: 2px;
 }
 .mbr-today {
   display: block;
@@ -5092,7 +5128,7 @@ body.pg-notice-on .ai-fab { display: none; }
   <div class="header-top">
     <img class="brand-logo" src="icons/icon-draw-header.png?v=140b" alt="파크골프 경기위원장 앱 로고 — 잔디 위 원목 헤드와 4색 공" width="40" height="40" decoding="async">
     <div class="title" id="headerTitle">파크골프 경기위원장 조편성</div>
-    <span class="badge-ver">v1.41b</span>
+    <span class="badge-ver">v1.41c</span>
   </div>
   <div class="sub-status" id="headerStatus">참석 0명 · 선택 홀 0개 · 직전 이력 없음</div>
 </div>
@@ -5117,11 +5153,15 @@ body.pg-notice-on .ai-fab { display: none; }
       <div class="mbr-board">
         <div class="mbr-board-hd">
           <span class="mbr-kick">Park Golf Club · Clubhouse Roster</span>
-          <span class="mbr-vol" id="mbrVol">v1.41b</span>
+          <span class="mbr-vol" id="mbrVol">v1.41c</span>
         </div>
         <h2 class="mbr-h1">클럽하우스 <em>로스터</em></h2>
         <p class="mbr-board-sub">이름 한 번이면 오늘 출석, 카드를 열면 조장·등급·배우자까지. 이 명단이 그대로 오늘의 조편성이 됩니다.</p>
-        <div class="mbr-path"><i><b>①</b>출석 체크</i><i><b>②</b>필터·검색</i><i><b>③</b>조편성</i></div>
+        <div class="mbr-path" id="mbrPath" role="group" aria-label="로스터 빠른 길잡이">
+          <button type="button" class="mbr-path-btn" id="mbrPathAttend" onclick="mbrPathGo('attend')" aria-label="① 출석 체크 — 오늘 참석 명단으로 이동"><b>①</b>출석 체크</button>
+          <button type="button" class="mbr-path-btn" id="mbrPathFilter" onclick="mbrPathGo('filter')" aria-label="② 필터·검색 — 이름 찾기 칸으로 이동"><b>②</b>필터·검색</button>
+          <button type="button" class="mbr-path-btn" id="mbrPathDraw" onclick="mbrPathGo('draw')" aria-label="③ 조편성 — 3.조편성 탭으로 이동"><b>③</b>조편성</button>
+        </div>
         <div class="mbr-today" id="mbrToday">오늘의 로스터를 읽는 중입니다.</div>
       </div>
       <div class="mbr-statwrap">
@@ -5322,7 +5362,7 @@ body.pg-notice-on .ai-fab { display: none; }
           <div class="rfr-board-tx">
             <div class="rfr-board-hd">
               <span class="rfr-kick">Park Golf · Referee Room</span>
-              <span class="rfr-vol">v1.41b</span>
+              <span class="rfr-vol">v1.41c</span>
             </div>
             <h2 class="rfr-h1">라운드 <em>규칙 보드</em></h2>
             <p class="rfr-board-sub">홀 수, 조당 인원, 신입·부부·지난 조까지 — 오늘 라운드의 규칙을 여기서 한 번에 정하고, 그대로 조편성으로 넘깁니다.</p>
@@ -6030,7 +6070,7 @@ body.pg-notice-on .ai-fab { display: none; }
       <div class="hst-board">
         <div class="hst-board-hd">
           <span class="hst-kick">Park Golf · Season Archive</span>
-          <span class="hst-vol">v1.41b</span>
+          <span class="hst-vol">v1.41c</span>
         </div>
         <h2 class="hst-h1">시즌 아카이브 <em>볼트</em></h2>
         <p class="hst-sub">확정한 조편성과 끝난 라운드의 성적을 한 권의 기록장에 모읍니다. 다시 불러오고, 파일로 백업하고, 한 시즌을 되돌아보세요.</p>
@@ -16677,7 +16717,7 @@ function recBuildPng() {
   g.textAlign = "center";
   g.fillStyle = "#94a3b8";
   g.font = "700 19px " + REC_FONT;
-  g.fillText("범용 v1.41b · 현장 기록원 스코어카드 · " + (formatKoreanDate(REC.date) || REC.date), W / 2, canvas.height - 13);
+  g.fillText("범용 v1.41c · 현장 기록원 스코어카드 · " + (formatKoreanDate(REC.date) || REC.date), W / 2, canvas.height - 13);
 
   return canvas;
 }
@@ -18648,8 +18688,8 @@ renderDraw = function () {
 try { dhqPaint(); } catch (e) {}
 /* v1.40b : 새로고침으로 되살아난 조편성도 이 블록이 준비된 뒤 한 번 더 그려 준다 */
 try { if (state.currentDraw && state.currentDraw.groups && state.currentDraw.groups.length) renderDraw(); } catch (e) {}
-</script>
-
+/* v1.41c : 헤더 높이를 --header-h 로 넘겨 sticky 여백을 맞춘다.
+   (예전엔 이 블록이 스크립트 태그 밖에 떨어져 화면 하단에 코드가 글자로 보였음 — 안으로 옮김) */
 (function () {
   var hdr = document.querySelector(".header");
   var root = document.documentElement;
@@ -18665,6 +18705,7 @@ try { if (state.currentDraw && state.currentDraw.groups && state.currentDraw.gro
   if (window.ResizeObserver && hdr) { try { new ResizeObserver(sync).observe(hdr); } catch (e) {} }
   if (window.visualViewport) { window.visualViewport.addEventListener("resize", sync); }
 })();
+</script>
 <script>
 /* v1.25b : 🌱 신입 회원 일괄 지정 — 드롭다운 대신 이름 칩 토글(한 번에 여러 명 지정·재터치로 해제·전체 해제·카운트 배지) */
 /* v1.24b : 홈 화면에 추가할 때 인터넷 바로가기 배지가 붙지 않고 정식 앱(WebAPK)으로 설치되도록 Service Worker 등록 */
@@ -20285,6 +20326,40 @@ function rfTile(sec) {
   if (sec === "couple") { try { renderCoupleSelects(); renderCouples(); } catch (e) {} }
   if (sec === "forbid") { try { renderForbidGroups(); renderForbidPickChips(); } catch (e) {} }
   if (sec === "save") { try { renderRosterPresets(); } catch (e) {} }
+}
+
+/* v1.41c : 로스터 머리 ①②③ 알약 — 누르면 그 단계로 실제로 데려간다
+   ① 출석 체크 → 출석·추가 섹션을 열고 로스터 데크(출석 칸)로 스크롤
+   ② 필터·검색 → 같은 섹션을 열고 이름 찾기 칸으로 스크롤 + 커서 넣기
+   ③ 조편성 → 3.조편성 탭으로 바로 전환 */
+function mbrPathGo(step) {
+  try { rfVibe(); } catch (e) {}
+  if (step === "draw") {
+    try { if (typeof rfQuickClose === "function") rfQuickClose(); } catch (e) {}
+    try { switchTab("draw"); } catch (e) {}
+    try { showToast("③ 조편성 — 이 명단 그대로 조를 짭니다."); } catch (e) {}
+    return;
+  }
+  if (!document.body.classList.contains("pg-members-on")) {
+    try { switchTab("members"); } catch (e) {}
+  }
+  try { rfOpenSec("attend", false); } catch (e) {}
+  setTimeout(function () {
+    if (step === "filter") {
+      var wrap = document.getElementById("mbrSearchWrap") || document.getElementById("mbrSearch");
+      try { rfScrollTo(wrap); } catch (e) { try { wrap.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e2) {} }
+      var inp = document.getElementById("mbrSearch");
+      if (inp) {
+        try { inp.focus({ preventScroll: true }); } catch (e) { try { inp.focus(); } catch (e2) {} }
+        try { inp.select(); } catch (e) {}
+      }
+      try { showToast("🔍 이름 두 글자만 쳐도 바로 찾습니다."); } catch (e) {}
+      return;
+    }
+    var deck = document.getElementById("memberChips") || document.getElementById("rfSecAttend");
+    try { rfScrollTo(deck); } catch (e) { try { deck.scrollIntoView({ behavior: "smooth" }); } catch (e2) {} }
+    try { showToast("👆 왼쪽 출석 칸을 누르면 오늘 참석이 켜지고 꺼집니다."); } catch (e) {}
+  }, 60);
 }
 
 /* ---------- ③ ㄱ~ㅎ 초성 점프 ---------- */
