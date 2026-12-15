@@ -65474,6 +65474,7 @@ body.marker-mode #pgEasyPill, body.marker-mode #pgEasy{ display:none !important;
     var pv = $("pgPrintPreview");
     if (pv) pv.innerHTML = html;
     paintPaper();
+    try { pgPaperPrintCss(PRINT.paper); } catch (e) {}
     var md = $("pgPrintModal");
     if (md) md.classList.add("open");
   }
@@ -65536,11 +65537,11 @@ body.marker-mode #pgEasyPill, body.marker-mode #pgEasy{ display:none !important;
     setTimeout(function () {
       try { window.print(); } catch (e) { toast("이 브라우저에서는 인쇄 창을 열 수 없습니다."); }
       /* 인쇄 창이 닫힐 때(afterprint)까지 유지 — 안드로이드처럼 창이 늦게 뜨는 환경 대비. 화면에는 영향 없음 */
-      setTimeout(function () { document.body.classList.remove("pg-print-on"); }, 60000);
+      setTimeout(function () { document.body.classList.remove("pg-print-on"); try { pgPaperPrintCss("a4"); } catch (e) {} }, 60000);
     }, 120);
   }
   try {
-    window.addEventListener("afterprint", function () { document.body.classList.remove("pg-print-on"); });
+    window.addEventListener("afterprint", function () { document.body.classList.remove("pg-print-on"); try { pgPaperPrintCss("a4"); } catch (e) {} });
   } catch (e) {}
 
   /* ======================================================================
