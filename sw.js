@@ -1,3 +1,9 @@
+/* v233 : 비밀병기 v2.30 / 범용 v1.49b — 🩹 sw.js 문법 오류 복구 + 🤖 AI 성우 262MB 캐시 보호.
+   ① v216 설명 글의 여는 주석 기호(슬래시+별표)가 빠져 12월 13일부터 'ServiceWorker script evaluation failed' 로
+      서비스 워커가 아예 켜지지 않았습니다(앱은 열리지만 오프라인·홈 화면 설치가 약해짐). 여는 기호를 되살렸습니다.
+   ② activate 에서 캐시를 지울 때 k !== PG_CACHE 만 보면 🤖 Supertonic AI 성우 모델(pg-supertonic-2-v1 · 약 262MB)
+      까지 지워져 매번 262MB를 다시 받았습니다. 이름이 parkgolf-pro- 로 시작하는 우리 앱 캐시만 지우도록 좁혔습니다.
+   ③ PG_CACHE 를 parkgolf-pro-2026-12-15-v233 으로 올렸습니다. 화면·기능·저장 키는 그대로입니다. */
 /* v232 : 비밀병기 v2.29 / 범용 v1.48b — 🏷️ 1 명단 마스트헤드 제목 절충 '출석 · 출전 회원 명단' → '클럽하우스 출석·출전 명단'.
    ① '클럽하우스'(흰 글씨) + '출석·출전 명단'(금빛 강조)으로 한 제목에 절충했고, 화면 낭독 이름도 같습니다.
    ② 320·360·370·390·412 폰 모두 한 줄 · 버전 배지와 겹침 0 · 가로 넘침 0 · 콘솔 오류 0.
@@ -106,6 +112,7 @@
    ④ 컷 모션 5종 + 클리프행어 컷(위 간극 120px·제3화 예고·[함정 퀴즈 바로 풀기] → 두문자·퀴즈).
    ⑤ 다른 11개 탭 무손상. 저장은 이 폰에만(localStorage parkgolf_cert_v214).
    v2.16 / sw v217 */
+/* v216 : 비밀병기 v2.15 — 🎓 12 자격증 탭 '탭 인 탭' 5서브탭 (금빛 고정 바).
    ① 5서브탭 버리 — 📋 요강·일정 / 📘 필기 전략 / 🧠 두문자·퀴즈 / 🎤 구술·실기 / 😂 만화·리듬송.
       금빛 바(단추 48px·가로 넘침 0). 스크롤해도 머리·탭줄 아래에 붙고(#tab-cert overflow-x: clip),
       칸마다 스크롤 위치를 기억, 처음 여는 칸은 바 바로 아래에서 시작, 좌우 화살표키 이동.
@@ -286,7 +293,7 @@
    전략: 네트워크 우선(network-first). 항상 최신 파일을 먼저 받고,
         인터넷이 없을 때만 캐시로 대신합니다. (오래된 버전이 눌러앉지 않음) */
 
-var PG_CACHE = "parkgolf-pro-2026-12-15-v232";
+var PG_CACHE = "parkgolf-pro-2026-12-15-v233";
 /* v190 : 비밀병기 v1.89 — ① [⛳ 8 공략] 성우 바·AI 캐디 [🎯 샷·상황별 듣기] 모두 성우 선택(6명 + AI/폰 엔진)을
    맨 위에 두고 그 바로 아래에 [⚡ 읽기 속도] 배속 칸을 붙였습니다(팟캐스트 1.01×·구장공략 1.0× 독립 유지).
    ② AI 캐디 위 탭을 세 칸 — [🎧 구장 전체듣기] [🎙️ 핵심요약(팟캐스트)] [🎯 샷·상황별 듣기].
@@ -342,7 +349,10 @@ self.addEventListener("activate", function (event) {
     (function () {
       return caches.keys().then(function (keys) {
         return Promise.all(keys.map(function (k) {
-          if (k !== PG_CACHE) return caches.delete(k);
+          /* v233 : 우리 앱 캐시(parkgolf-pro-…)만 지운다 — 🤖 AI 성우 모델 캐시
+             pg-supertonic-2-v1(약 262MB)은 여기서 지우면 다음에 또 262MB를 다시 받아야 하므로
+             이름이 parkgolf-pro- 로 시작하는 것만 골라 지우고, 그 밖의 캐시는 손대지 않습니다. */
+          if (k.indexOf("parkgolf-pro-") === 0 && k !== PG_CACHE) return caches.delete(k);
         }));
       }).then(function () {
         return self.clients.claim();
