@@ -11552,7 +11552,7 @@ body.pg-cert-on .ai-fab { display: none; }
   <div class="header-top">
     <img class="brand-logo" src="icons/icon-pro-header.png?v=182" alt="파크골프 AI 프로 — 골드 월계관 마스터스 메달리언" width="40" height="40" decoding="async">
     <div class="title" id="headerTitle">파크골프 경기위원장 조편성</div>
-    <span class="badge-ver">v2.38</span>
+    <span class="badge-ver">v2.39</span>
   </div>
   <div class="sub-status" id="headerStatus">참석 0명 · 선택 홀 0개 · 직전 이력 없음</div>
 </div>
@@ -11607,7 +11607,7 @@ body.pg-cert-on .ai-fab { display: none; }
         </div>
         <div class="mbr-board-hd">
           <span class="mbr-kick">Autumn Sports Day · Blue vs White</span>
-          <span class="mbr-vol" id="mbrVol">v2.38</span>
+          <span class="mbr-vol" id="mbrVol">v2.39</span>
         </div>
         <!-- v1.52b : 🎒 초등학교 가을 운동회 간판 — 만국기 줄 · 청팀/백팀 간판 글씨 · 석회 트랙선 · 단풍잎·호루라기 (전부 인라인 SVG) -->
         <h2 class="mbr-sign" aria-label="클럽하우스 출석·출전 명단">
@@ -12069,7 +12069,7 @@ body.pg-cert-on .ai-fab { display: none; }
       <button class="mode-btn" id="modeBtnMemo" onclick="setDrawMode('memo')">📝 자유 공지 메모장</button>
     </div>
 
-    <!-- v1.56b / v2.38 : ⚡ 매일 운동 · 초간단 원스텝 조편성 — 카톡 상단 공지형 접이식 바 -->
+    <!-- v1.57b / v2.39 : ⚡ 매일 운동 · 초간단 원스텝 조편성 — 카톡 상단 공지형 접이식 바 -->
     <button type="button" class="dsse-bar" id="dsseBar" onclick="DS1.open()" aria-expanded="false" aria-controls="dsseSheet">
       <b class="dsse-bar-ic">⚡</b>
       <span class="dsse-bar-tx"><strong>⚡ 매일 운동 초간단 조편성</strong><em>(번개·타클럽 합동) · 열기 ▾</em></span>
@@ -68499,7 +68499,7 @@ html[data-pg-theme="h9"] .pgt-prev{ border-width:2px; }
       </section>
     </div>
     <div class="pgt-sheet-ft">
-      <span class="ver">© 2026 파크골프슈퍼마니아 · v2.38</span>
+      <span class="ver">© 2026 파크골프슈퍼마니아 · v2.39</span>
       <button type="button" class="pgt-ok" onclick="pgThemeInfoClose()">확인했습니다</button>
     </div>
   </div>
@@ -71053,13 +71053,20 @@ html[data-pg-theme="h6"] #tab-draw .dhq-banner{ background:#fffdf4 !important; b
   </div>
 </nav>
 <!-- ═══════════════════════════════════════════════════════════════════════════
-     v1.56b(범용) / v2.38(비밀병기) — ⚡ 매일 운동 · 초간단 원스텝 조편성
+     v1.57b(범용) / v2.39(비밀병기) — ⚡ 매일 운동 · 초간단 원스텝 조편성
      · 3 조편성 탭 맨 위 '카톡 상단 공지형' 접이식 바 → 누르면 원스텝 팝업 시트.
      · 정모용 state.members · 대회 명판 · 조편성 본부와 저장 공간이 완전히 따로
        (localStorage pg_daily_onestep_v1). 여기서 지워도 1 명단 정모 회원은 그대로.
      · ① 코스(A~D)·홀 지정/배분 ② 카톡·문자·사진 OCR·기존 회원으로 당일 명단
        (취소 ✕ · 취소됨 접기/1탭 복구 · + 뒤늦게 추가) ③ 3인조 예비 0/20/25/30%
        → 바로 조편성 → 빈자리 쏙 넣기 · 전체 다시 짜기 · 💬 카톡 복사 · 🖼️ 이미지 저장.
+     ★ v1.57b : 간편하되 허접하지 않게 — '틀'을 갖춘다.
+       ① 🛡️ 기본방침 자동 반영(1탭, 기본 ON) — 메인 정모 state 를 읽기만 해서
+          같은 조 금지(state.forbidPairs)·부부(state.couples/coupleMode)·신입 분산
+          (state.members.newbie)·선배 1번 자리를 지켜 배치. [➕ 빈자리에 쏙 넣기]도 같은 방침.
+       ② 모임 제목 · 하단 안내 멘트 · 경기위원장 서명 — 팝업 안 콤팩트 입력(수정 가능).
+       ③ 💬 카톡 복사 = 정모 buildKakaoText() 공식 틀(제목·날짜·조별 한 줄·멘트·서명).
+       ④ 🖼️ 이미지 저장 = 정모 공식 대진표 표(조|출발홀|1~4번) 엑셀형 1080px PNG.
      ══════════════════════════════════════════════════════════════════════════ -->
 <style id="dsseCss">
 /* ── 카톡 상단 공지형 접이식 바 ───────────────────────────── */
@@ -71198,6 +71205,30 @@ html[data-pg-theme="h6"] #tab-draw .dhq-banner{ background:#fffdf4 !important; b
 #dsseSheet .dsse-share{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:9px}
 #dsseSheet .dsse-share[hidden]{display:none}
 #dsseSheet .dsse-foot{margin:2px 2px 0;font-size:10px;font-weight:800;color:#6b7280;line-height:1.5;letter-spacing:-.2px}
+
+/* ── 모임 정보(제목·안내·서명) 콤팩트 입력 ───────────────── */
+#dsseSheet .dsse-meta .dsse-sec-hd{margin-bottom:6px}
+#dsseSheet .dsse-meta-row{display:flex;align-items:center;gap:6px;margin-top:5px}
+#dsseSheet .dsse-meta-row i{flex:0 0 auto;width:38px;font-style:normal;font-size:10px;font-weight:900;letter-spacing:-.3px;
+  color:#4338ca;background:#eef2ff;border:1px solid #c7d2fe;border-radius:6px;padding:2px 0;text-align:center;line-height:1.25}
+#dsseSheet .dsse-meta-row input{flex:1 1 auto;min-width:0;min-height:33px;padding:5px 8px;font-family:inherit;font-size:11.5px;
+  font-weight:800;letter-spacing:-.3px;color:#1e1b4b;background:#fbfcff;border:1.4px solid #c7d2fe;border-radius:9px}
+#dsseSheet .dsse-meta-row input:focus{outline:none;border-color:#4338ca;box-shadow:0 0 0 3px rgba(67,56,202,.14)}
+
+/* ── 🛡️ 기본방침 1탭 토글 ─────────────────────────────── */
+#dsseSheet .dsse-rule{display:flex;align-items:center;gap:7px;width:100%;margin:0 0 7px;padding:6px 9px;
+  font-family:inherit;text-align:left;cursor:pointer;border:1.5px solid #cbd5e1;border-radius:11px;
+  background:#f8fafc;color:#475569}
+#dsseSheet .dsse-rule.on{border-color:#15803d;background:linear-gradient(180deg,#f0fdf4,#dcfce7);color:#14532d}
+#dsseSheet .dsse-rule-sw{flex:0 0 auto;position:relative;width:34px;height:19px;border-radius:999px;background:#cbd5e1;transition:background .16s}
+#dsseSheet .dsse-rule.on .dsse-rule-sw{background:#16a34a}
+#dsseSheet .dsse-rule-sw:after{content:"";position:absolute;top:2px;left:2px;width:15px;height:15px;border-radius:999px;background:#fff;
+  box-shadow:0 1px 2px rgba(15,23,42,.3);transition:transform .16s}
+#dsseSheet .dsse-rule.on .dsse-rule-sw:after{transform:translateX(15px)}
+#dsseSheet .dsse-rule-tx{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
+#dsseSheet .dsse-rule-tx b{font-size:11.5px;font-weight:900;letter-spacing:-.35px;line-height:1.2}
+#dsseSheet .dsse-rule-tx em{font-style:normal;font-size:10px;font-weight:800;letter-spacing:-.25px;line-height:1.3;color:#64748b;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#dsseSheet .dsse-rule.on .dsse-rule-tx em{color:#15803d}
 #dsseSheet .nb-sp{pointer-events:none}
 
 /* ── 기존 회원 톡톡 (체크리스트) ───────────────────────── */
@@ -71337,9 +71368,21 @@ html[data-pg-theme] #dsseSheet .dsse-g-edit input{ background:#fff !important; c
         </div>
       </section>
 
+      <!-- ✍️ 모임 정보 (제목·안내·서명) — 출력 틀에 그대로 -->
+      <section class="dsse-sec dsse-meta">
+        <div class="dsse-sec-hd"><i>✍️</i><b>모임 제목 · 안내 · 서명</b><span>출력에 그대로</span></div>
+        <div class="dsse-meta-row"><i>제목</i><input type="text" id="dsseMetaTitle" enterkeyhint="done" oninput="DS1.metaTyping('title',this.value)" onchange="DS1.metaTyping('title',this.value)"></div>
+        <div class="dsse-meta-row"><i>안내</i><input type="text" id="dsseMetaNote" enterkeyhint="done" oninput="DS1.metaTyping('note',this.value)" onchange="DS1.metaTyping('note',this.value)"></div>
+        <div class="dsse-meta-row"><i>서명</i><input type="text" id="dsseMetaDirector" enterkeyhint="done" oninput="DS1.metaTyping('director',this.value)" onchange="DS1.metaTyping('director',this.value)"></div>
+      </section>
+
       <!-- ③ 예비 + 편성 -->
       <section class="dsse-sec">
         <div class="dsse-sec-hd"><i>③</i><b>3인조 예비 → 바로 조편성</b><span id="dssePlanSum">—</span></div>
+        <button type="button" class="dsse-rule on" id="dsseRule" onclick="DS1.rules()" aria-pressed="true">
+          <span class="dsse-rule-sw"></span>
+          <span class="dsse-rule-tx"><b>🛡️ 기본방침 자동 반영</b><em id="dsseRuleSum">부부·신입·금지</em></span>
+        </button>
         <div class="dsse-seg" id="dsseReserve">
           <button type="button" data-v="0" onclick="DS1.reserve(0)">0%</button>
           <button type="button" data-v="20" onclick="DS1.reserve(20)">20%</button>
@@ -71387,6 +71430,9 @@ html[data-pg-theme] #dsseSheet .dsse-g-edit input{ background:#fff !important; c
     holes: {},                 /* "A1": true */
     roster: [],                /* {id,name,out,nb,src} */
     reserve: 20,
+    rules: true,               /* 🛡️ 기본방침 자동 반영(부부·신입·금지) — 기본 ON */
+    meta: { title: "", note: "", director: "" },   /* 모임 제목·안내·서명(사용자가 고친 값) */
+    metaEd: { title: false, note: false, director: false },
     draw: null,                /* {date, holes:[], groups:[{hole,note,members:[{id,name,nb}]}], meta:{n,g,spare}} */
     pending: [],               /* 편성 뒤에 추가된 id */
     edit: null,                /* 기록 입력 중인 조 index */
@@ -71428,6 +71474,7 @@ html[data-pg-theme] #dsseSheet .dsse-g-edit input{ background:#fff !important; c
     try {
       localStorage.setItem(KEY, JSON.stringify({
         courses: D.courses, holes: D.holes, roster: D.roster, reserve: D.reserve,
+        rules: D.rules !== false, meta: D.meta, metaEd: D.metaEd,
         draw: D.draw, pending: D.pending, outFold: D.outFold, seq: D.seq
       }));
     } catch (e) {}
@@ -71442,6 +71489,9 @@ html[data-pg-theme] #dsseSheet .dsse-g-edit input{ background:#fff !important; c
         if (o.holes && typeof o.holes === "object") D.holes = o.holes;
         if (Array.isArray(o.roster)) D.roster = o.roster.filter(function (r) { return r && r.name; });
         if ([0, 20, 25, 30].indexOf(Number(o.reserve)) >= 0) D.reserve = Number(o.reserve);
+        if (typeof o.rules === "boolean") D.rules = o.rules;
+        if (o.meta && typeof o.meta === "object") ["title", "note", "director"].forEach(function (k) { if (typeof o.meta[k] === "string") D.meta[k] = o.meta[k]; });
+        if (o.metaEd && typeof o.metaEd === "object") ["title", "note", "director"].forEach(function (k) { D.metaEd[k] = !!o.metaEd[k]; });
         if (o.draw && Array.isArray(o.draw.groups)) D.draw = o.draw;
         if (Array.isArray(o.pending)) D.pending = o.pending;
         D.outFold = !!o.outFold;
@@ -71625,7 +71675,7 @@ html[data-pg-theme] #dsseSheet .dsse-g-edit input{ background:#fff !important; c
       ob.hidden = !(off.length && D.outFold);
       ob.innerHTML = off.map(chipHtml).join("");
     }
-    paintPlan();
+    paintPlan(); paintRules();
   }
   function out(id) {
     var r = null;
@@ -71770,6 +71820,267 @@ html[data-pg-theme] #dsseSheet .dsse-g-edit input{ background:#fff !important; c
   }
   function pickClose() { PK.open = false; var el = $("dsseMembers"); if (el) el.classList.remove("on"); }
 
+  /* ── 모임 정보(제목·안내·서명) ─────────────────────────── */
+  function mainSt() {
+    try { if (typeof state !== "undefined" && state && typeof state === "object") return state; } catch (e) {}
+    return null;
+  }
+  function metaDefault(k) {
+    var st = mainSt();
+    if (k === "title") return String((st && st.eventTitle) || "").trim() || "오늘의 번개·합동 라운딩";
+    if (k === "note") return String((st && (st.eventNote || st.eventGreeting)) || "").trim() || "즐겁고 안전한 라운딩 되세요! ⛳";
+    return String((st && st.eventDirector) || "").trim() || "경기위원장";
+  }
+  function metaOf(k) {
+    var v = String((D.meta && D.meta[k]) || "").trim();
+    return v || metaDefault(k);
+  }
+  var metaT = null;
+  function metaTyping(k, v) {
+    if (["title", "note", "director"].indexOf(k) < 0) return;
+    D.meta[k] = String(v == null ? "" : v).slice(0, 60);
+    D.metaEd[k] = true;
+    clearTimeout(metaT);
+    metaT = setTimeout(function () { save(); paintBar(); }, 240);
+  }
+  function paintMeta() {
+    ["title", "note", "director"].forEach(function (k) {
+      var inp = $("dsseMeta" + k.charAt(0).toUpperCase() + k.slice(1));
+      if (!inp) return;
+      inp.placeholder = metaDefault(k);
+      inp.value = D.metaEd[k] ? String((D.meta && D.meta[k]) || "") : metaDefault(k);
+    });
+  }
+  function korDateFull(iso) {
+    var p = String(iso || "").split("-");
+    if (p.length !== 3) return iso || "";
+    var w = ["일", "월", "화", "수", "목", "금", "토"][new Date(+p[0], +p[1] - 1, +p[2]).getDay()];
+    return p[0] + "년 " + (+p[1]) + "월 " + (+p[2]) + "일 (" + w + ")";
+  }
+
+  /* ── 🛡️ 기본방침 읽기 — 메인 정모 state 는 읽기만, 절대 덮어쓰지 않는다 ── */
+  function ruleBook() {
+    var bk = {
+      on: D.rules !== false, coupleMode: "avoid", couples: [], forbid: [],
+      newbie: {}, lead: {}, known: {}, newbieSpread: true
+    };
+    var st = mainSt();
+    if (!st) return bk;
+    try {
+      bk.coupleMode = (st.coupleMode === "same" || st.avoidCouple === false) ? "same" : "avoid";
+      bk.newbieSpread = st.newbieSpread !== false;
+      (Array.isArray(st.members) ? st.members : []).forEach(function (m) {
+        if (!m || !m.name) return;
+        var k = norm(m.name);
+        bk.known[k] = 1;
+        if (m.newbie) bk.newbie[k] = 1;
+        if (m.lead) bk.lead[k] = 1;
+      });
+      (Array.isArray(st.couples) ? st.couples : []).forEach(function (c) {
+        var p = Array.isArray(c) ? c : (c && Array.isArray(c.members) ? c.members : null);
+        if (p && p.length >= 2 && p[0] && p[1]) bk.couples.push([String(p[0]), String(p[1])]);
+      });
+      (Array.isArray(st.forbidPairs) ? st.forbidPairs : [])
+        .concat(Array.isArray(st.bans) ? st.bans : [])
+        .forEach(function (p) {
+          var g = Array.isArray(p) ? p.slice() : (p && Array.isArray(p.members) ? p.members.slice() : null);
+          if (!g) return;
+          g = g.filter(Boolean);
+          for (var i = 0; i < g.length; i++) for (var j = i + 1; j < g.length; j++) bk.forbid.push([String(g[i]), String(g[j])]);
+        });
+    } catch (e) {}
+    return bk;
+  }
+  function ruleStats(bk, list) {
+    var names = {}, known = false;
+    (list || activeList()).forEach(function (r) { names[norm(r.name)] = 1; });
+    var cu = 0, fo = 0, nb = 0;
+    bk.couples.forEach(function (p) { if (names[norm(p[0])] && names[norm(p[1])]) cu++; });
+    bk.forbid.forEach(function (p) { if (names[norm(p[0])] && names[norm(p[1])]) fo++; });
+    Object.keys(names).forEach(function (k) { if (bk.newbie[k]) nb++; if (bk.known[k]) known = true; });
+    return { couples: cu, forbid: fo, newbies: nb, known: known };
+  }
+  function paintRules() {
+    var on = D.rules !== false;
+    var b = $("dsseRule");
+    if (b) { b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); }
+    var s = $("dsseRuleSum");
+    if (!s) return;
+    var st = ruleStats(ruleBook(), activeList()), parts = [];
+    if (st.couples) parts.push("부부 " + st.couples + "쌍");
+    if (st.forbid) parts.push("같은 조 금지 " + st.forbid + "쌍");
+    if (st.newbies) parts.push("신입 " + st.newbies + "명");
+    if (!parts.length) {
+      s.textContent = st.known ? "정모에 등록된 규칙 없음 — 자유 배치" : "1 명단 정모 회원 없음 — 자유 배치";
+      return;
+    }
+    s.textContent = parts.join(" · ") + (on ? " 반영" : " · 지금은 끔(자유 배치)");
+  }
+  function rules(on) {
+    D.rules = (typeof on === "boolean") ? on : !(D.rules !== false);
+    save(); paintRules(); vibe(7);
+    if (D.rules !== false) {
+      var st = ruleStats(ruleBook(), activeList());
+      toast((st.couples || st.forbid || st.newbies)
+        ? "🛡️ 기본방침 반영 — [🎲 바로 조편성하기]를 누르면 이 방침으로 짭니다."
+        : "🛡️ 기본방침 켜짐 — 지금은 지킬 규칙이 없어 자유 배치됩니다.");
+    } else {
+      toast("기본방침을 껐습니다 — 자유 배치(다시 켜면 방침대로).");
+    }
+  }
+
+  /* ── 조 편성 엔진 — 같은 조 금지 · 부부 · 신입 분산 · 선배 1번 자리 ────── */
+  function makePlace(list, bk) {
+    var it = {}, order = [];
+    list.forEach(function (r) {
+      var k = norm(r.name);
+      it[k] = { id: r.id, name: r.name, key: k, nb: !!(r.nb || bk.newbie[k]), lead: !!bk.lead[k] };
+      order.push(it[k]);
+    });
+    var place = { it: it, all: order, forbid: {}, spouse: {},
+      mode: bk.on ? bk.coupleMode : "free", newbieSpread: bk.on && bk.newbieSpread !== false };
+    if (!bk.on) return place;
+    bk.couples.forEach(function (p) {
+      var a = norm(p[0]), b = norm(p[1]);
+      if (!it[a] || !it[b] || place.spouse[a] || place.spouse[b]) return;
+      place.spouse[a] = b; place.spouse[b] = a;
+    });
+    bk.forbid.forEach(function (p) {
+      var a = norm(p[0]), b = norm(p[1]);
+      if (!it[a] || !it[b]) return;
+      place.forbid[a + ">" + b] = 1; place.forbid[b + ">" + a] = 1;
+    });
+    return place;
+  }
+  function groupHit(place, g, x) {
+    var s = 0;
+    g.forEach(function (y) {
+      if (place.forbid[x.key + ">" + y.key]) s += 260;
+      if (place.spouse[x.key] && y.key === place.spouse[x.key]) s += (place.mode === "same" ? -60 : 260);
+    });
+    return s;
+  }
+  function localHits(place, g) {
+    var v = 0;
+    for (var i = 0; i < g.length; i++) {
+      for (var j = i + 1; j < g.length; j++) {
+        if (place.forbid[g[i].key + ">" + g[j].key]) v++;
+        if (place.mode === "avoid" && place.spouse[g[i].key] === g[j].key) v++;
+      }
+      if (place.mode === "same" && place.spouse[g[i].key]) {
+        var sp = place.spouse[g[i].key];
+        if (!g.some(function (y) { return y.key === sp; })) v++;
+      }
+    }
+    return v;
+  }
+  function hitsOf(place, groups) {
+    return groups.reduce(function (s, g) { return s + localHits(place, g); }, 0);
+  }
+  function spreadPenalty(place, groups) {
+    if (!place.newbieSpread || !groups.length) return 0;
+    var G = groups.length, tot = 0;
+    groups.forEach(function (g) { tot += g.filter(function (y) { return y.nb; }).length; });
+    if (!tot) return 0;
+    var lo = Math.floor(tot / G), hi = Math.ceil(tot / G), p = 0;
+    groups.forEach(function (g) {
+      var c = g.filter(function (y) { return y.nb; }).length;
+      if (c > hi) p += c - hi; else if (c < lo) p += lo - c;
+    });
+    return p;
+  }
+  function seatOrder(g) {
+    if (!g.length) return;
+    var idx = -1, i;
+    for (i = 0; i < g.length; i++) if (g[i].lead && !g[i].nb) { idx = i; break; }
+    if (idx < 0) for (i = 0; i < g.length; i++) if (!g[i].nb) { idx = i; break; }
+    if (idx < 0) idx = 0;
+    var first = g.splice(idx, 1)[0];
+    var rest = shuffle(g.slice());
+    g.length = 0;
+    g.push(first);
+    rest.forEach(function (x) { g.push(x); });
+  }
+  function fillOnce(place, sizes) {
+    var groups = sizes.map(function () { return []; });
+    var used = {}, pool = shuffle(place.all.slice());
+    function push(g, x) { g.push(x); used[x.key] = 1; }
+    function best(score, need) {
+      var bi = -1, bs = null;
+      groups.forEach(function (g, i) {
+        if (g.length + (need || 1) > sizes[i]) return;
+        var s = score(g, i) + Math.random() * 3;
+        if (bs === null || s < bs) { bs = s; bi = i; }
+      });
+      return bi;
+    }
+    if (place.mode === "same") {
+      pool.forEach(function (x) {
+        if (used[x.key]) return;
+        var sp = place.spouse[x.key];
+        if (!sp || used[sp] || !place.it[sp]) return;
+        var y = place.it[sp];
+        var i = best(function (g) { return g.length * 3 + groupHit(place, g, x) + groupHit(place, g, y); }, 2);
+        if (i < 0) return;
+        push(groups[i], x); push(groups[i], y);
+      });
+    }
+    if (place.newbieSpread) {
+      pool.forEach(function (x) {
+        if (used[x.key] || !x.nb) return;
+        var i = best(function (g) {
+          var c = g.filter(function (y) { return y.nb; }).length;
+          return c * 30 + g.length * 2 + groupHit(place, g, x);
+        }, 1);
+        if (i >= 0) push(groups[i], x);
+      });
+    }
+    pool.forEach(function (x) {
+      if (used[x.key]) return;
+      var i = best(function (g) { return g.length * 4 + groupHit(place, g, x); }, 1);
+      if (i >= 0) push(groups[i], x);
+    });
+    groups.forEach(seatOrder);
+    return groups;
+  }
+  function repairGroups(place, groups) {
+    if (!hitsOf(place, groups)) return groups;
+    for (var pass = 0; pass < 40; pass++) {
+      var moved = false;
+      for (var a = 0; a < groups.length; a++) {
+        for (var b = a + 1; b < groups.length; b++) {
+          for (var i = 0; i < groups[a].length; i++) {
+            for (var j = 0; j < groups[b].length; j++) {
+              var x = groups[a][i], y = groups[b][j];
+              if (x.key === y.key) continue;
+              var before = localHits(place, groups[a]) + localHits(place, groups[b]);
+              groups[a][i] = y; groups[b][j] = x;
+              var after = localHits(place, groups[a]) + localHits(place, groups[b]);
+              if (after < before) moved = true;
+              else { groups[a][i] = x; groups[b][j] = y; }
+            }
+          }
+        }
+      }
+      if (!moved || !hitsOf(place, groups)) break;
+    }
+    return groups;
+  }
+  function arrange(list, sizes, bk) {
+    var place = makePlace(list, bk), best = null;
+    for (var t = 0; t < 70; t++) {
+      var groups = fillOnce(place, sizes);
+      var score = hitsOf(place, groups) * 1000 + spreadPenalty(place, groups);
+      if (!best || score < best.score) {
+        best = { groups: groups.map(function (g) { return g.slice(); }), score: score };
+      }
+      if (!best.score) break;
+    }
+    if (!best) return [];
+    if (hitsOf(place, best.groups)) best.groups = repairGroups(place, best.groups);
+    return best.groups;
+  }
+
   /* ── ③ 예비 비율 · 조편성 ─────────────────────────────── */
   function balanced(n, G) {
     var base = Math.floor(n / G), rem = n % G, out = [];
@@ -71833,13 +72144,12 @@ html[data-pg-theme] #dsseSheet .dsse-g-edit input{ background:#fff !important; c
     var hs = selectedHoles();
     if (!hs.length) { toast("① 코스·홀을 1개 이상 켜 주세요."); return; }
     var p = planSizes(act.length, D.reserve);
-    var pool = shuffle(act.slice());
+    var bk = ruleBook();
     var sizes = shuffle(p.sizes.slice());
-    var groups = [];
-    sizes.forEach(function (s) {
-      groups.push({ hole: "", note: "", members: pool.splice(0, s) });
-    });
-    if (pool.length) groups.push({ hole: "", note: "", members: pool.splice(0, pool.length) });
+    var laid = arrange(act, sizes, bk);
+    var groups = laid.map(function (mem) {
+      return { hole: "", note: "", shared: false, members: mem.map(function (x) { return { id: x.id, name: x.name, nb: !!x.nb }; }) };
+    }).filter(function (g) { return g.members.length > 0; });
     groups.forEach(function (g, i) {
       g.hole = hs[i % hs.length];
       g.shared = i >= hs.length;
@@ -71848,7 +72158,14 @@ html[data-pg-theme] #dsseSheet .dsse-g-edit input{ background:#fff !important; c
     D.pending = [];
     D.edit = null;
     save(); paintResult(); paintBar(); vibe(20);
-    toast("🎲 " + act.length + "명 · " + groups.length + "조 편성 완료" + (p.spare ? " · 여유 " + p.spare + "자리" : ""));
+    var st = ruleStats(bk, act), tags = [];
+    if (D.rules !== false) {
+      if (st.couples) tags.push("부부 " + st.couples);
+      if (st.forbid) tags.push("금지 " + st.forbid);
+      if (st.newbies) tags.push("신입 " + st.newbies);
+    }
+    toast("🎲 " + act.length + "명 · " + groups.length + "조 편성 완료" + (p.spare ? " · 여유 " + p.spare + "자리" : "") +
+      (tags.length ? " · 🛡️ " + tags.join("·") + " 반영" : ""));
     setTimeout(function () { try { $("dsseResult").scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {} }, 90);
   }
   function fillSeats() {
@@ -71859,19 +72176,46 @@ html[data-pg-theme] #dsseSheet .dsse-g-edit input{ background:#fff !important; c
       return r && !r.out;
     });
     if (!ids.length) { toast("빈자리에 넣을 추가 인원이 없습니다."); return; }
+    var bk = ruleBook(), forb = {}, sp = {};
+    if (bk.on) {
+      bk.forbid.forEach(function (p) { var a = norm(p[0]), b = norm(p[1]); forb[a + ">" + b] = 1; forb[b + ">" + a] = 1; });
+      bk.couples.forEach(function (p) { var a = norm(p[0]), b = norm(p[1]); sp[a] = b; sp[b] = a; });
+    }
     var placed = 0, extra = 0;
     ids.forEach(function (id) {
       var r = null;
       D.roster.forEach(function (x) { if (x.id === id) r = x; });
       if (!r) return;
-      var cand = null;
-      D.draw.groups.forEach(function (g) {
+      var key = norm(r.name), nb = !!(r.nb || bk.newbie[key]);
+      var bi = -1, bs = null;
+      D.draw.groups.forEach(function (g, i) {
         if (g.members.length >= CAP) return;
-        if (!cand || g.members.length < cand.members.length) cand = g;
+        var s = g.members.length * 4;
+        if (bk.on) {
+          g.members.forEach(function (m) {
+            var mk = norm(m.name);
+            if (forb[key + ">" + mk]) s += 260;
+            if (sp[key] && sp[key] === mk) s += (bk.coupleMode === "same" ? -60 : 260);
+          });
+          if (nb && bk.newbieSpread !== false) {
+            var c = g.members.filter(function (m) { return !!(m.nb || bk.newbie[norm(m.name)]); }).length;
+            s += c * 30;
+          }
+        }
+        s += Math.random() * 2;
+        if (bs === null || s < bs) { bs = s; bi = i; }
       });
-      if (cand) { cand.members.push({ id: r.id, name: r.name, nb: !!r.nb }); placed++; return; }
+      if (bi >= 0) {
+        var g = D.draw.groups[bi];
+        var seatFirst = g.members[0];
+        var firstNb = seatFirst ? !!(seatFirst.nb || bk.newbie[norm(seatFirst.name)]) : false;
+        var rec = { id: r.id, name: r.name, nb: nb };
+        if (!nb && firstNb) g.members.unshift(rec); else g.members.push(rec);
+        placed++; return;
+      }
       var hs = D.draw.holes || [];
-      D.draw.groups.push({ hole: hs[D.draw.groups.length % Math.max(1, hs.length)] || "A1", note: "", members: [{ id: r.id, name: r.name, nb: !!r.nb }], shared: true });
+      D.draw.groups.push({ hole: hs[D.draw.groups.length % Math.max(1, hs.length)] || "A1", note: "",
+        members: [{ id: r.id, name: r.name, nb: nb }], shared: true });
       extra++;
     });
     D.pending = [];
@@ -71944,25 +72288,28 @@ html[data-pg-theme] #dsseSheet .dsse-g-edit input{ background:#fff !important; c
   }
 
   /* ── 공유 ───────────────────────────────────────────── */
+  function holeOf(g, i) { return g.hole || ("A" + ((i % 9) + 1)); }
+  function holeLabelOf(g, i) { return holeOf(g, i) + "홀" + (g.shared ? "·뒷팀" : ""); }
+  /* 정모 buildKakaoText() 공식 틀 — 제목 · 날짜 · 조별 한 줄 · 멘트 · 서명 */
   function kakaoText() {
     var d = D.draw;
     if (!d || !d.groups.length) return "";
     var n = d.groups.reduce(function (s, g) { return s + g.members.length; }, 0);
     var free = d.groups.reduce(function (s, g) { return s + Math.max(0, CAP - g.members.length); }, 0);
     var lines = [];
-    lines.push("⚡ 매일 운동 초간단 조편성");
-    lines.push(korDate(d.date) + " · 번개·타클럽 합동");
-    lines.push("참석 " + n + "명 · " + d.groups.length + "조" + (free ? " · 여유 " + free + "자리" : ""));
-    lines.push("");
+    lines.push("⛳ [" + metaOf("title") + "]");
+    lines.push("📅 " + korDateFull(d.date) + " (총 " + n + "명 / " + d.groups.length + "조" + (free ? " · 여유 " + free + "자리" : "") + ")");
+    lines.push("━━━━━━━━━━━━━━");
     d.groups.forEach(function (g, i) {
       var f = CAP - g.members.length;
-      lines.push("⛳ " + (g.hole || ("A" + ((i % 9) + 1))) + " · " + (i + 1) + "조" + (f > 0 ? " (예비 " + f + "자리)" : ""));
-      lines.push("   " + g.members.map(function (m) { return m.name; }).join(" · "));
-      if (g.note) lines.push("   📝 " + g.note);
-      lines.push("");
+      lines.push("[" + holeLabelOf(g, i) + "] " + (i + 1) + "조: " + g.members.map(function (m) { return m.name; }).join(" · ") +
+        (f > 0 ? " (예비 " + f + ")" : ""));
+      if (g.note) lines.push("📝 " + g.note);
     });
-    lines.push("🏁 즐겁고 안전한 라운딩 되세요!");
-    return lines.join("\n").replace(/\n{3,}/g, "\n\n").trim();
+    lines.push("━━━━━━━━━━━━━━");
+    lines.push("📢 " + metaOf("note"));
+    lines.push("✍️ " + metaOf("director"));
+    return lines.join("\n");
   }
   function copyKakao() {
     var text = kakaoText();
@@ -72007,87 +72354,171 @@ html[data-pg-theme] #dsseSheet .dsse-g-edit input{ background:#fff !important; c
     ctx.arcTo(x, y, x + w, y, r);
     ctx.closePath();
   }
-  function wrapNames(ctx, names, maxW) {
-    var lines = [], cur = "";
-    names.forEach(function (n) {
-      var t = cur ? cur + " · " + n : n;
-      if (cur && ctx.measureText(t).width > maxW) { lines.push(cur); cur = n; }
-      else cur = t;
-    });
-    if (cur) lines.push(cur);
-    return lines;
-  }
   function saveImage() {
     var d = D.draw;
     if (!d || !d.groups.length) { toast("먼저 조편성을 해 주세요."); return; }
     try {
-      var W = 1080, PAD = 56, GAP = 22, COLS = 2;
-      var cardW = Math.floor((W - PAD * 2 - GAP) / COLS);
-      var cv0 = document.createElement("canvas");
-      var m = cv0.getContext("2d");
-      m.font = "800 30px 'Malgun Gothic','Apple SD Gothic Neo',sans-serif";
-      var parts = d.groups.map(function (g, i) {
-        var names = g.members.map(function (x) { return x.name; });
-        var lines = wrapNames(m, names, cardW - 34);
-        return { i: i, g: g, lines: lines, h: 52 + Math.max(1, lines.length) * 36 + (g.note ? 34 : 0) + 16 };
-      });
-      var rows = [];
-      for (var i = 0; i < parts.length; i += COLS) rows.push(parts.slice(i, i + COLS));
-      var headH = 214, footH = 96;
-      var bodyH = rows.reduce(function (s, r) { return s + Math.max.apply(null, r.map(function (p) { return p.h; })) + GAP; }, 0);
-      var H = headH + bodyH + footH;
+      var W = 1080, PAD = 40, CW = W - PAD * 2;
+      var title = metaOf("title"), noteTx = metaOf("note"), dirTx = metaOf("director");
+      var n = d.groups.reduce(function (s, g) { return s + g.members.length; }, 0);
+      var free = d.groups.reduce(function (s, g) { return s + Math.max(0, CAP - g.members.length); }, 0);
+      var dateStr = korDateFull(d.date);
+      var cols = [{ k: "조", w: 120 }, { k: "출발홀", w: 160 }, { k: "1번", w: 180 }, { k: "2번", w: 180 }, { k: "3번", w: 180 }, { k: "4번", w: 180 }];
+      var bannerH = 206, thH = 66, rowH = 86, noteH = 36, footH = 132;
+      var noteCnt = d.groups.filter(function (g) { return !!g.note; }).length;
+      var H = bannerH + thH + d.groups.length * rowH + noteCnt * noteH + footH + 22;
       var c = document.createElement("canvas");
       c.width = W; c.height = H;
       var ctx = c.getContext("2d");
-      var F = "900 30px 'Malgun Gothic','Apple SD Gothic Neo',sans-serif";
-      ctx.fillStyle = "#eef2ff"; ctx.fillRect(0, 0, W, H);
-      var g1 = ctx.createLinearGradient(0, 0, W, headH);
-      g1.addColorStop(0, "#312e81"); g1.addColorStop(.55, "#4338ca"); g1.addColorStop(1, "#6d28d9");
-      ctx.fillStyle = g1; roundRect(ctx, 0, 0, W, headH + 26, 0); ctx.fill();
-      ctx.fillStyle = "#fde68a"; ctx.font = "900 30px 'Malgun Gothic','Apple SD Gothic Neo',sans-serif";
-      ctx.fillText("⚡ 매일 운동 · 초간단 원스텝 조편성", PAD, 66);
-      ctx.fillStyle = "#ffffff"; ctx.font = "900 44px 'Malgun Gothic','Apple SD Gothic Neo',sans-serif";
-      ctx.fillText(korDate(d.date) + " · 번개·타클럽 합동", PAD, 128);
-      var n = d.groups.reduce(function (s, x) { return s + x.members.length; }, 0);
-      var free = d.groups.reduce(function (s, x) { return s + Math.max(0, CAP - x.members.length); }, 0);
-      ctx.fillStyle = "#c7d2fe"; ctx.font = F;
-      ctx.fillText("참석 " + n + "명 · " + d.groups.length + "조" + (free ? " · 여유 " + free + "자리" : ""), PAD, 178);
-      var y = headH;
-      rows.forEach(function (row) {
-        var rowH = Math.max.apply(null, row.map(function (p) { return p.h; }));
-        row.forEach(function (p, ci) {
-          var x = PAD + ci * (cardW + GAP);
-          ctx.fillStyle = "#ffffff"; roundRect(ctx, x, y, cardW, p.h, 18); ctx.fill();
-          ctx.strokeStyle = "#c7d2fe"; ctx.lineWidth = 2.5; ctx.stroke();
-          ctx.fillStyle = "#3730a3"; roundRect(ctx, x + 16, y + 14, 92, 34, 10); ctx.fill();
-          ctx.fillStyle = "#ffffff"; ctx.font = "900 22px 'Malgun Gothic','Apple SD Gothic Neo',sans-serif";
-          ctx.textAlign = "center"; ctx.fillText(p.g.hole || ("A" + ((p.i % 9) + 1)), x + 62, y + 38);
-          ctx.textAlign = "left";
-          ctx.fillStyle = "#312e81"; ctx.font = "900 27px 'Malgun Gothic','Apple SD Gothic Neo',sans-serif";
-          ctx.fillText((p.i + 1) + "조", x + 118, y + 40);
-          var fr = CAP - p.g.members.length;
-          if (fr > 0) {
-            ctx.fillStyle = "#fef3c7"; roundRect(ctx, x + cardW - 128, y + 16, 112, 30, 15); ctx.fill();
-            ctx.fillStyle = "#92400e"; ctx.font = "900 19px 'Malgun Gothic','Apple SD Gothic Neo',sans-serif";
-            ctx.textAlign = "center"; ctx.fillText("예비 " + fr + "자리", x + cardW - 72, y + 38); ctx.textAlign = "left";
-          }
-          ctx.fillStyle = "#1e1b4b"; ctx.font = "800 26px 'Malgun Gothic','Apple SD Gothic Neo',sans-serif";
-          p.lines.forEach(function (ln, li) { ctx.fillText(ln, x + 18, y + 84 + li * 34); });
-          if (p.g.note) {
-            ctx.fillStyle = "#92400e"; ctx.font = "800 21px 'Malgun Gothic','Apple SD Gothic Neo',sans-serif";
-            ctx.fillText("📝 " + p.g.note.slice(0, 40), x + 18, y + 92 + Math.max(1, p.lines.length) * 34);
-          }
-        });
-        y += rowH + GAP;
+      var FON = "'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif";
+      function fnt(w, s) { return w + " " + s + "px " + FON; }
+      function fit(txt, maxW, size, min, weight) {
+        var s = size;
+        ctx.font = fnt(weight || 900, s);
+        while (s > min && ctx.measureText(txt).width > maxW) { s -= 2; ctx.font = fnt(weight || 900, s); }
+        return s;
+      }
+      function clipText(txt, maxW) {
+        if (ctx.measureText(txt).width <= maxW) return txt;
+        var t = txt;
+        while (t.length > 1 && ctx.measureText(t + "…").width > maxW) t = t.slice(0, -1);
+        return t + "…";
+      }
+
+      ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, W, H);
+
+      /* ── 상단 배너 — 제목 · 날짜 · 인원 ── */
+      var bg = ctx.createLinearGradient(0, 0, W, bannerH);
+      bg.addColorStop(0, "#0f4725"); bg.addColorStop(.55, "#166534"); bg.addColorStop(1, "#15803d");
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, W, bannerH);
+      ctx.fillStyle = "#d4af37"; ctx.fillRect(0, bannerH - 5, W, 5);
+      ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+      ctx.fillStyle = "#fde68a";
+      var tSize = fit("🏆 " + title, CW - 300, 44, 24, 900);
+      ctx.font = fnt(900, tSize);
+      ctx.fillText("🏆 " + clipText(title, CW - 340), PAD, 84);
+      ctx.fillStyle = "#d1fae5";
+      var sub = "📅 " + dateStr + "   ·   총 " + n + "명 · " + d.groups.length + "조" + (free ? " · 여유 " + free + "자리" : "");
+      ctx.font = fnt(800, fit(sub, CW - 20, 27, 18, 800));
+      ctx.fillText(sub, PAD, 146);
+      /* 오른쪽 위 태그 */
+      var tagTx = "⚡ 매일 운동 · 원스텝";
+      ctx.font = fnt(800, 19);
+      var tagW = ctx.measureText(tagTx).width + 26;
+      ctx.fillStyle = "rgba(255,255,255,.16)";
+      roundRect(ctx, W - PAD - tagW, 28, tagW, 34, 17); ctx.fill();
+      ctx.fillStyle = "#fde68a"; ctx.textAlign = "center";
+      ctx.fillText(tagTx, W - PAD - tagW / 2, 51);
+      ctx.textAlign = "left";
+
+      /* ── 표 머리 ── */
+      var y = bannerH;
+      var x = PAD;
+      cols.forEach(function (col, ci) {
+        ctx.fillStyle = ci < 2 ? "#0f4725" : "#166534";
+        ctx.fillRect(x, y, col.w, thH);
+        ctx.strokeStyle = "rgba(255,255,255,.30)"; ctx.lineWidth = 1.5;
+        ctx.strokeRect(x, y, col.w, thH);
+        ctx.fillStyle = "#ffffff"; ctx.font = fnt(900, 27);
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText(col.k, x + col.w / 2, y + thH / 2 + 1);
+        x += col.w;
       });
-      ctx.fillStyle = "rgba(30,27,75,.6)"; ctx.font = "800 22px 'Malgun Gothic','Apple SD Gothic Neo',sans-serif";
-      ctx.fillText("⛳ 파크골프 경기위원장 · 매일 운동 원스텝 조편성", PAD, H - 42);
+      y += thH;
+
+      /* ── 조별 줄 ── */
+      d.groups.forEach(function (g, gi) {
+        var rowBg = gi % 2 === 1 ? "#f3faf5" : "#ffffff";
+        ctx.fillStyle = rowBg; ctx.fillRect(PAD, y, CW, rowH);
+        var cx = PAD;
+        cols.forEach(function (col, ci) {
+          ctx.strokeStyle = "#cfe3d5"; ctx.lineWidth = 1.5;
+          ctx.strokeRect(cx, y, col.w, rowH);
+          if (ci === 0) {
+            ctx.fillStyle = "#15803d"; ctx.fillRect(cx + 1, y + 1, 6, rowH - 2);
+            ctx.fillStyle = "#0f172a"; ctx.font = fnt(900, 30);
+            ctx.textAlign = "center"; ctx.textBaseline = "middle";
+            ctx.fillText((gi + 1) + "조", cx + col.w / 2 + 3, y + rowH / 2 + 1);
+          } else if (ci === 1) {
+            var hole = holeOf(g, gi) + "홀";
+            var pillH = g.shared ? 60 : 46;
+            var py = y + (rowH - pillH) / 2;
+            ctx.fillStyle = "#166534";
+            roundRect(ctx, cx + 12, py, col.w - 24, pillH, 12); ctx.fill();
+            ctx.textAlign = "center"; ctx.textBaseline = "middle";
+            if (g.shared) {
+              ctx.fillStyle = "#ffffff"; ctx.font = fnt(900, fit(hole, col.w - 34, 26, 16));
+              ctx.fillText(hole, cx + col.w / 2, py + 21);
+              ctx.fillStyle = "#fde68a"; ctx.font = fnt(800, 16);
+              ctx.fillText("뒷팀", cx + col.w / 2, py + 44);
+            } else {
+              ctx.fillStyle = "#ffffff"; ctx.font = fnt(900, fit(hole, col.w - 34, 28, 18));
+              ctx.fillText(hole, cx + col.w / 2, y + rowH / 2 + 1);
+            }
+          } else {
+            var m = g.members[ci - 2];
+            if (m) {
+              var nm = m.name;
+              ctx.fillStyle = "#0f172a";
+              var s2 = fit(nm, col.w - 22, 33, 18, 800);
+              ctx.font = fnt(800, s2);
+              ctx.textAlign = "center"; ctx.textBaseline = "middle";
+              ctx.fillText(clipText(nm, col.w - 22), cx + col.w / 2, y + rowH / 2 + 1);
+            } else {
+              ctx.fillStyle = "#fffbeb";
+              roundRect(ctx, cx + 14, y + (rowH - 42) / 2, col.w - 28, 42, 11); ctx.fill();
+              ctx.strokeStyle = "#fcd34d"; ctx.lineWidth = 1.5; ctx.stroke();
+              ctx.fillStyle = "#b45309"; ctx.font = fnt(800, 21);
+              ctx.textAlign = "center"; ctx.textBaseline = "middle";
+              ctx.fillText("(예비)", cx + col.w / 2, y + rowH / 2 + 1);
+            }
+          }
+          cx += col.w;
+        });
+        y += rowH;
+        if (g.note) {
+          ctx.fillStyle = "#fffbeb"; ctx.fillRect(PAD, y, CW, noteH);
+          ctx.fillStyle = "#f59e0b"; ctx.fillRect(PAD, y, 5, noteH);
+          ctx.strokeStyle = "#f3e2bd"; ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(PAD, y + noteH); ctx.lineTo(PAD + CW, y + noteH); ctx.stroke();
+          ctx.fillStyle = "#92400e";
+          ctx.font = fnt(800, fit("📝 " + g.note, CW - 40, 22, 15, 800));
+          ctx.textAlign = "left"; ctx.textBaseline = "middle";
+          ctx.fillText(clipText("📝 " + g.note, CW - 40), PAD + 20, y + noteH / 2 + 1);
+          y += noteH;
+        }
+      });
+
+      /* ── 하단 푸터 — 안내 멘트 + 경기위원장 서명 ── */
+      var fg = ctx.createLinearGradient(PAD, 0, PAD + CW, 0);
+      fg.addColorStop(0, "#0f4725"); fg.addColorStop(.6, "#15803d"); fg.addColorStop(1, "#166534");
+      ctx.fillStyle = fg; ctx.fillRect(PAD, y, CW, 4);
+      ctx.fillStyle = "rgba(212,175,55,.8)"; ctx.fillRect(PAD + 24, y + 12, CW - 48, 1.5);
+      ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+      ctx.fillStyle = "#0f172a";
+      var dirTxt = "✍️ " + dirTx;
+      ctx.font = fnt(900, 27);
+      var dirW = ctx.measureText(dirTxt).width;
+      if (dirW > CW * 0.42) {
+        ctx.font = fnt(900, fit(dirTxt, CW * 0.42, 27, 16));
+        dirW = ctx.measureText(dirTxt).width;
+      }
+      ctx.textAlign = "right";
+      ctx.fillText(clipText(dirTxt, CW * 0.42), PAD + CW - 22, y + 62);
+      ctx.textAlign = "left";
+      var noteMax = Math.max(240, CW - 44 - dirW - 44);
+      ctx.font = fnt(800, fit("📢 " + noteTx, noteMax, 26, 15, 800));
+      ctx.fillStyle = "#14532d";
+      ctx.fillText(clipText("📢 " + noteTx, noteMax), PAD + 22, y + 62);
+      ctx.fillStyle = "#94a3b8"; ctx.font = fnt(800, 18);
+      ctx.fillText("⛳ 파크골프 경기위원장 · 매일 운동 원스텝 조편성 · " + dateStr, PAD + 22, y + footH - 22);
+
       var url = c.toDataURL("image/png");
       var a = document.createElement("a");
       a.href = url;
       a.download = "매일운동_조편성_" + (d.date || today()) + ".png";
       document.body.appendChild(a); a.click(); document.body.removeChild(a);
-      toast("🖼️ 조편성표 이미지를 저장했습니다 — 카톡 단톡방에 올려 보세요.");
+      toast("🖼️ 대진표 이미지를 저장했습니다 — 카톡 단톡방에 올려 보세요.");
       vibe(14);
     } catch (e) {
       toast("이미지를 만들지 못했습니다 — [💬 카톡 복사]로 글을 보내 주세요.");
@@ -72121,6 +72552,7 @@ html[data-pg-theme] #dsseSheet .dsse-g-edit input{ background:#fff !important; c
     vibe(7);
   }
   function paintAll() {
+    paintMeta(); paintRules();
     paintCourses(); paintHoles(); paintReserve(); paintRoster(); paintResult(); paintBar();
   }
 
@@ -72132,6 +72564,7 @@ html[data-pg-theme] #dsseSheet .dsse-g-edit input{ background:#fff !important; c
     addLate: addLate, out: out, outFold: outFold,
     pickMembers: pickMembers, pickToggle: pickToggle, pickApply: pickApply, pickClose: pickClose,
     reserve: reserve, drawNow: drawNow, fillSeats: fillSeats,
+    rules: rules, metaTyping: metaTyping,
     noteOpen: noteOpen, noteSave: noteSave, noteClear: noteClear,
     copyKakao: copyKakao, copyRetry: copyRetry, copyClose: copyClose, saveImage: saveImage,
     kakaoText: kakaoText,
