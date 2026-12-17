@@ -359,6 +359,17 @@
       + [💾 PNG 저장][🎞️ GIF 저장] 보조 단추. 모든 단추·입력창 44px 이상, 가로 넘침 0(390×844).
    ⑥ 기존 9가지 모양·14프리셋·서식 편집기(글자별 글꼴·색)·바탕색 9종·카톡 글·PNG/GIF·공유·원본 이미지 토글·
       감사 엽서 2종·저장 데이터는 그대로. state.notice 에 매거진 필드 6개만 더했습니다. v2.07 / sw v208 -->
+<!-- v2.43 : 🐣 초간단 3단계 모드(FIELD MODE) 현장 3가지 + 카드 밖 글자 편집 — 2026-12-17
+     ① 1 오늘 온 사람 — 명단 상단에 [전체 끄기(전원 불참)] · [전원 참석(모두 켜기)] 한 줄.
+        인원이 적을 때 전체 끄기로 비운 뒤, 오늘 오신 분만 톡톡 눌러 켜면 끝. (기존 ✓ 오늘 모두 참석은 [전원 참석]으로 이동)
+     ② 2 조 뽑기 — [⛳ 출발 홀 고르기] 판을 접지 않고 카드 상단에 상시 노출.
+        [36홀 전체]·[홀수 홀]·[짝수 홀]·[홀 전체 끄기] + 코스별 [A 전체]~[D 전체](n/9) + 홀 번호 9×4,
+        실제 state.holes(2 규칙 탭과 같은 저장 키)와 실시간 연동.
+     ③ 3 카톡 복사 — 📋 세미 복사(가벼운 칸형 · ▍ 구분선 + 빈 줄, 같은 출발 홀 복수 조는 A1 → A1-1)와
+        📜 공식 복사(정모 공식 틀 그대로) 2종. 복사 칸 위에서 세미형/공식형 미리보기를 바로 전환해 비교.
+     ④ 카드 테두리 밖 모임 정보 편집 — 제목·날짜·안내 멘트·서명을 그 자리에서 눌러 고치고(맨 위 앱 제목도 가능),
+        고친 값이 state(정모 모임 정보 입력칸)에 그대로 저장되어 세미·공식 복사 글에 반영됩니다.
+        기존 저장 키·자료·주소는 그대로. v2.43 / sw v247 -->
 <!-- v2.42 : ⚡ 매일 운동 초간단 원스텝 3가지 현장 개선 — 2026-12-17
      ① 일괄 끄기 — 홀 선택 [전체 끄기] · 참석 명단 [전체 끄기(전원 불참)]/[초기화(전원 참석)].
      ② 홀 선택 상시 노출 — A·B·C·D 네 코스 1~9홀 기본 펼침 + [A 전체]~[D 전체] 빠른 토글.
@@ -11916,7 +11927,7 @@ input[type="number"].cst-in::-webkit-inner-spin-button { -webkit-appearance: non
   <div class="header-top">
     <img class="brand-logo" src="icons/icon-pro-header.png?v=182" alt="파크골프 AI 프로 — 골드 월계관 마스터스 메달리언" width="40" height="40" decoding="async">
     <div class="title" id="headerTitle">파크골프 경기위원장 조편성</div>
-    <span class="badge-ver">v2.42</span>
+    <span class="badge-ver">v2.43</span>
   </div>
   <div class="sub-status" id="headerStatus">참석 0명 · 선택 홀 0개 · 직전 이력 없음</div>
 </div>
@@ -11971,7 +11982,7 @@ input[type="number"].cst-in::-webkit-inner-spin-button { -webkit-appearance: non
         </div>
         <div class="mbr-board-hd">
           <span class="mbr-kick">Autumn Sports Day · Blue vs White</span>
-          <span class="mbr-vol" id="mbrVol">v2.42</span>
+          <span class="mbr-vol" id="mbrVol">v2.43</span>
         </div>
         <!-- v1.52b : 🎒 초등학교 가을 운동회 간판 — 만국기 줄 · 청팀/백팀 간판 글씨 · 석회 트랙선 · 단풍잎·호루라기 (전부 인라인 SVG) -->
         <h2 class="mbr-sign" aria-label="클럽하우스 출석·출전 명단">
@@ -66688,6 +66699,90 @@ body.marker-mode #pgEasyPill, body.marker-mode #pgEasy{ display:none !important;
 .ez-kakao-row{ display:flex; gap:7px; margin-top:7px; }
 .ez-kakao-row .ez-b{ flex:1 1 auto; }
 
+/* ── v1.59b : 카드 밖 모임 정보 편집 — 제목·날짜·안내·서명 ── */
+.ez-meta{ position:relative; margin:0 2px 12px; padding:9px 10px 10px; border-radius:14px;
+  background:linear-gradient(180deg,#fffdf5,#fff8e8); border:1.5px dashed #e8dcb8; }
+.ez-meta-hd{ display:flex; align-items:center; gap:6px; margin-bottom:6px; }
+.ez-meta-hd b{ flex:1 1 auto; min-width:0; font-size:12px; font-weight:900; color:#8a6a20; letter-spacing:-.35px; line-height:1.25; }
+.ez-meta-hd span{ flex:0 0 auto; font-size:9.5px; font-weight:900; color:#a08a63; background:#ffffff;
+  border:1px solid #e8dcb8; border-radius:999px; padding:2px 7px; white-space:nowrap; }
+.ez-mrow{ display:flex; align-items:center; gap:6px; margin-top:5px; }
+.ez-mrow i{ flex:0 0 auto; width:32px; font-style:normal; font-size:10px; font-weight:900; color:#96733f;
+  background:#fdf3dc; border:1px solid #ecd9ae; border-radius:6px; padding:3px 0; text-align:center; line-height:1.2; }
+.ez-mval{ flex:1 1 auto; min-width:0; min-height:34px; display:flex; align-items:center; padding:4px 8px;
+  border-radius:9px; background:#ffffff; border:1.5px solid #e8dcb8; color:#3b2a10;
+  font-size:12.5px; font-weight:900; letter-spacing:-.35px; line-height:1.4;
+  word-break:break-word; outline:none; cursor:text;
+  -webkit-user-select:text; user-select:text; }
+.ez-mval:focus{ border-color:#c98a3c; background:#fffdf3; box-shadow:0 0 0 3px rgba(201,138,60,.16); }
+.ez-mval:empty:before{ content:attr(data-ph); color:#c3b193; font-weight:800; font-size:12px; }
+.ez-mwrap{ position:relative; flex:1 1 auto; min-width:0; display:flex; }
+.ez-mdate{ flex:1 1 auto; min-width:0; min-height:34px; display:flex; align-items:center; padding:4px 8px;
+  border-radius:9px; background:#ffffff; border:1.5px solid #e8dcb8; color:#3b2a10;
+  font-size:12.5px; font-weight:900; letter-spacing:-.35px; }
+.ez-mdatein{ position:absolute; inset:0; width:100%; height:100%; opacity:0; border:0; padding:0;
+  background:transparent; cursor:pointer; }
+.ez-mnote{ margin:7px 1px 0; font-size:10.5px; font-weight:800; color:#9c8763; line-height:1.45; letter-spacing:-.2px; }
+/* 맨 위 앱 제목도 초간단 모드에서는 그 자리에서 고친다 */
+#headerTitle.ez-edit-on{ cursor:text; text-decoration:underline dotted rgba(20,83,45,.45); text-underline-offset:4px;
+  -webkit-user-select:text; user-select:text; border-radius:6px; }
+#headerTitle.ez-edit-on:focus{ outline:none; background:rgba(255,255,255,.55); box-shadow:0 0 0 2px rgba(20,83,45,.28); }
+
+/* ── v1.59b : ① 명단 일괄 끄기 · 전원 참석 ───────────────── */
+.ez-bulk{ display:grid; grid-template-columns:1.2fr 1fr; gap:7px; margin:10px 12px 0; }
+.ez-bulk button{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
+  min-height:48px; padding:4px 6px; border-radius:12px; border:2px solid #cfe0cf; background:#ffffff;
+  color:#2f5f3f; font-family:inherit; font-size:13px; font-weight:900; letter-spacing:-.5px; line-height:1.15;
+  cursor:pointer; box-shadow:0 3px 0 #ddeade; }
+.ez-bulk button b{ font-size:13.5px; font-weight:900; }
+.ez-bulk button small{ font-size:9.5px; font-weight:800; letter-spacing:-.25px; color:#7c8f84; }
+.ez-bulk button.off{ color:#b91c1c; background:#fff7f7; border-color:#fecaca; box-shadow:0 3px 0 #f6dada; }
+.ez-bulk button.off small{ color:#b45309; }
+.ez-bulk button:active{ transform:translateY(2px); box-shadow:0 1px 0 #ddeade; }
+.ez-b.wide{ flex:1 1 100%; }
+
+/* ── v1.59b : ② 홀 선택 상시 노출 ──────────────────────── */
+.ez-holes{ margin:0; padding:10px 11px 11px; border-bottom:1.5px solid #d7e7d7;
+  background:linear-gradient(180deg,#fbfefb,#f2faf1); }
+.ez-holes-hd{ display:flex; align-items:center; gap:6px; margin-bottom:7px; }
+.ez-holes-hd b{ flex:1 1 auto; min-width:0; font-size:12.5px; font-weight:900; color:#14532d; letter-spacing:-.45px; }
+.ez-holes-hd span{ flex:0 0 auto; font-size:10.5px; font-weight:900; color:#15803d; background:#ffffff;
+  border:1.5px solid #c9e6cc; border-radius:999px; padding:2px 8px; white-space:nowrap; }
+.ez-hq{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px; margin-bottom:5px; }
+.ez-hq button{ min-height:33px; padding:2px 2px; border-radius:9px; border:1.5px solid #d7e7d7;
+  background:#ffffff; color:#3f6650; font-family:inherit; font-size:10.5px; font-weight:900; letter-spacing:-.35px;
+  line-height:1.15; cursor:pointer; }
+.ez-hq button.off{ color:#b91c1c; background:#fff7f7; border-color:#fecaca; }
+.ez-hq button:active{ transform:translateY(1px); }
+.ez-hrow{ display:flex; align-items:stretch; gap:4px; min-width:0; margin-top:4px; }
+.ez-ctag{ flex:0 0 auto; width:46px; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:1px; padding:2px 0; border-radius:8px; border:1.5px solid #d7e7d7; background:#ffffff;
+  color:#5b7a68; font-family:inherit; font-size:9.5px; font-weight:900; letter-spacing:-.3px; cursor:pointer; line-height:1.05; }
+.ez-ctag b{ font-size:9.5px; font-weight:900; color:#15803d; white-space:nowrap; }
+.ez-ctag i{ font-style:normal; font-size:8.5px; font-weight:800; color:#8aa294; }
+.ez-ctag.on{ background:linear-gradient(180deg,#22c55e,#15803d); border-color:#0f4725; box-shadow:0 1px 0 #0f4725; }
+.ez-ctag.on b{ color:#ffffff; }
+.ez-ctag.on i{ color:#d1fae5; }
+.ez-ctag:active{ transform:translateY(1px); }
+.ez-hg{ flex:1 1 auto; display:grid; grid-template-columns:repeat(9,minmax(0,1fr)); gap:2px; min-width:0; }
+.ez-h{ min-height:33px; padding:0; border-radius:8px; border:1.5px solid #dfe9df; background:#fafdfa;
+  color:#8aa294; font-family:inherit; font-size:10.5px; font-weight:900; cursor:pointer; line-height:1; min-width:0; }
+.ez-h.on{ background:linear-gradient(180deg,#22c55e,#15803d); border-color:#0f4725; color:#ffffff; box-shadow:0 1px 0 #0f4725; }
+.ez-h:active{ transform:translateY(1px); }
+.ez-holes-hint{ margin:6px 1px 0; font-size:10.5px; font-weight:800; color:#6d8578; line-height:1.45; letter-spacing:-.2px; }
+
+/* ── v1.59b : ③ 세미/공식 복사 2종 ─────────────────────── */
+.ez-seg{ display:grid; grid-template-columns:1fr 1fr; gap:5px; margin:0 0 7px; }
+.ez-seg button{ min-height:38px; padding:2px 4px; border-radius:10px; border:1.5px solid #cfe0cf; background:#ffffff;
+  color:#557062; font-family:inherit; font-size:12px; font-weight:900; letter-spacing:-.4px; cursor:pointer; }
+.ez-seg button.on{ color:#ffffff; background:linear-gradient(180deg,#22c55e,#15803d); border-color:#0f4725;
+  box-shadow:0 2px 0 #0f4725; }
+.ez-seg button:active{ transform:translateY(1px); }
+.ez-cp2{ flex:1 1 100%; display:grid; grid-template-columns:1fr 1fr; gap:7px; }
+.ez-cp2 .ez-b{ min-height:58px; padding:4px 6px; font-size:13.5px; line-height:1.15; }
+.ez-cp2 .ez-b small{ display:block; margin-top:2px; font-size:9.5px; font-weight:800; letter-spacing:-.2px; opacity:.92; }
+.ez-cp2 .ez-b.offc{ background:#fffdf2; border-color:#a16207; color:#7c4a03; box-shadow:0 3px 0 #e8d9b4; }
+
 /* ══════════ ② 4 성적 — 2트랙 ══════════ */
 .sc2-top{ margin:0 0 11px; padding:11px; border-radius:17px;
   background:
@@ -66790,6 +66885,12 @@ body.marker-mode #pgEasyPill, body.marker-mode #pgEasy{ display:none !important;
   .sc2-mode{ font-size:12.5px; }
   .nq-f input{ font-size:13.5px; }
   .ez-b{ font-size:12.5px; }
+  .ez-ctag{ width:40px; }
+  .ez-ctag b{ font-size:9px; }
+  .ez-h{ font-size:9.5px; }
+  .ez-hq button{ font-size:9.5px; }
+  .ez-cp2 .ez-b{ font-size:12px; }
+  .ez-bulk button b{ font-size:12.5px; }
 }
 </style>
 
@@ -66798,17 +66899,33 @@ body.marker-mode #pgEasyPill, body.marker-mode #pgEasy{ display:none !important;
   <div class="ez-hd">
     <span class="ez-kicker">FIELD MODE · 3 STEPS</span>
     <h2>오늘은 이 세 가지만<br>누르면 끝납니다</h2>
-    <p>① 온 사람 체크 → ② 조 뽑기 → ③ 카톡 복사. 명단·조편성은 평소 쓰시던 것과 똑같은 자료입니다.</p>
+    <p>① 온 사람 체크 → ② 조 뽑기 → ③ 카톡 복사(세미·공식). 명단·조편성은 평소 쓰시던 것과 똑같은 자료입니다.</p>
+  </div>
+
+  <!-- v1.59b : 카드 테두리 밖 — 모임 정보(제목·날짜·안내·서명)를 그 자리에서 고친다 -->
+  <div class="ez-meta" id="ezMeta">
+    <div class="ez-meta-hd"><b>✏️ 모임 정보 — 글자를 눌러 바로 고치기</b><span>복사 글에 그대로</span></div>
+    <div class="ez-mrow"><i>제목</i><span class="ez-mval" id="ezMvTitle" contenteditable="true" role="textbox" aria-label="모임 제목" enterkeyhint="done" data-ph="모임 제목을 적어 주세요"></span></div>
+    <div class="ez-mrow"><i>날짜</i><span class="ez-mwrap">
+      <span class="ez-mdate" id="ezMvDate">날짜 고르기</span>
+      <input type="date" class="ez-mdatein" id="ezMetaDateIn" aria-label="모임 날짜 고르기" onchange="ezMetaDate(this.value)">
+    </span></div>
+    <div class="ez-mrow"><i>안내</i><span class="ez-mval" id="ezMvGreet" contenteditable="true" role="textbox" aria-label="안내 멘트" enterkeyhint="done" data-ph="인사·공지·에티켓 한 줄"></span></div>
+    <div class="ez-mrow"><i>서명</i><span class="ez-mval" id="ezMvDir" contenteditable="true" role="textbox" aria-label="보내는 사람 서명" enterkeyhint="done" data-ph="경기위원장 김○○"></span></div>
+    <p class="ez-mnote">여기서 고친 제목·날짜·안내·서명이 ③ 세미·공식 복사 글에 그대로 들어갑니다. 앱 제목(맨 위)도 그 자리에서 고칠 수 있습니다.</p>
   </div>
 
   <div class="ez-step">
     <div class="ez-step-hd"><span class="ez-num">1</span><b>오늘 온 사람</b><span class="ez-cnt" id="ezAttendCnt">0 / 0명</span></div>
+    <div class="ez-bulk" id="ezBulkRow">
+      <button type="button" class="off" id="ezBtnAllOff" onclick="ezAllOff()"><b>전체 끄기</b><small>전원 불참으로</small></button>
+      <button type="button" id="ezBtnAllOn" onclick="ezAllAttend()"><b>전원 참석</b><small>모두 켜기</small></button>
+    </div>
     <div class="ez-body" id="ezAttendBody"></div>
     <div class="ez-acts">
-      <button type="button" class="ez-b ghost" id="ezBtnAll" onclick="ezAllAttend()">✓ 오늘 모두 참석</button>
       <button type="button" class="ez-b" id="ezBtnKakao" onclick="ezKakaoOpen()">💬 카톡 글 붙여넣기</button>
       <button type="button" class="ez-b" id="ezBtnPhoto" onclick="ezPhoto()">📷 사진으로 등록</button>
-      <button type="button" class="ez-b ghost" id="ezBtnClear" onclick="pgAskClearMembers()">🗑️ 명단 비우기</button>
+      <button type="button" class="ez-b ghost wide" id="ezBtnClear" onclick="pgAskClearMembers()">🗑️ 명단 비우기</button>
     </div>
     <div class="ez-kakao" id="ezKakaoBox" hidden>
       <div class="ez-body" style="padding:0 12px;">
@@ -66824,6 +66941,7 @@ body.marker-mode #pgEasyPill, body.marker-mode #pgEasy{ display:none !important;
 
   <div class="ez-step">
     <div class="ez-step-hd"><span class="ez-num">2</span><b>조편성 자동 뽑기</b><span class="ez-cnt" id="ezDrawCnt">아직 없음</span></div>
+    <div class="ez-holes" id="ezHoleBox"></div>
     <div class="ez-body" id="ezDrawBody"></div>
     <div class="ez-acts">
       <button type="button" class="ez-b main big" id="ezBtnDraw" onclick="ezDrawNow()">🎲 조 뽑기</button>
@@ -66834,7 +66952,10 @@ body.marker-mode #pgEasyPill, body.marker-mode #pgEasy{ display:none !important;
     <div class="ez-step-hd"><span class="ez-num">3</span><b>카톡에 복사하기</b><span class="ez-cnt" id="ezCopyCnt">—</span></div>
     <div class="ez-body" id="ezCopyBody"></div>
     <div class="ez-acts">
-      <button type="button" class="ez-b main big" id="ezBtnCopy" onclick="ezCopy()">📋 조편성 카톡 복사</button>
+      <div class="ez-cp2">
+        <button type="button" class="ez-b main" id="ezBtnCopySemi" onclick="ezCopy('semi')">📋 세미 복사<small>가벼운 칸형</small></button>
+        <button type="button" class="ez-b offc" id="ezBtnCopyOfficial" onclick="ezCopy('official')">📜 공식 복사<small>정모 틀</small></button>
+      </div>
       <button type="button" class="ez-b" id="ezBtnNotice" onclick="ezToNotice()">📢 10초 공지 쓰기</button>
       <button type="button" class="ez-b ghost" id="ezBtnOff" onclick="ezOff()">↩ 전체 화면으로</button>
     </div>
@@ -66931,6 +67052,7 @@ body.marker-mode #pgEasyPill, body.marker-mode #pgEasy{ display:none !important;
     var nt = $("tab-notices");
     var nq = $("nqBar");
     if (nt && nq && nq.parentNode !== nt) nt.insertBefore(nq, nt.firstChild);
+    try { ezBindMeta(); } catch (e) {}
   }
 
   /* ==========================================================
@@ -66944,6 +67066,11 @@ body.marker-mode #pgEasyPill, body.marker-mode #pgEasy{ display:none !important;
     var st = $("ezPillState");
     if (st) st.textContent = EZ_ON ? "ON" : "OFF";
     document.body.classList.toggle("pg-easy-on", EZ_ON);
+    var ht = $("headerTitle");
+    if (ht) {
+      if (EZ_ON) { ht.setAttribute("contenteditable", "true"); ht.setAttribute("spellcheck", "false"); ht.classList.add("ez-edit-on"); }
+      else { ht.removeAttribute("contenteditable"); ht.classList.remove("ez-edit-on"); }
+    }
     vibe(EZ_ON ? 14 : 8);
     if (EZ_ON) {
       try { ezRender(); } catch (e) {}
@@ -66954,8 +67081,123 @@ body.marker-mode #pgEasyPill, body.marker-mode #pgEasy{ display:none !important;
     }
   }
 
+  /* ── v1.59b : 카드 밖 모임 정보 — 제목·날짜·안내·서명을 그 자리에서 고친다 ── */
+  function ezFmtDate(iso) {
+    try { return formatKoreanDate(iso) || iso || ""; } catch (e) { return iso || ""; }
+  }
+  function ezSetTxt(id, txt) {
+    var el = $(id);
+    if (!el) return;
+    if (document.activeElement === el) return;
+    if (el.textContent !== txt) el.textContent = txt;
+  }
+  function ezRenderMeta() {
+    if (!state) return;
+    ezSetTxt("ezMvTitle", String(state.eventTitle || "").trim() || "파크골프 조편성");
+    ezSetTxt("ezMvGreet", String(state.eventGreeting || "").trim());
+    ezSetTxt("ezMvDir", String(state.eventDirector || "").trim() || "경기위원장");
+    var d = $("ezMvDate");
+    if (d) d.textContent = ezFmtDate(state.eventDate) + "  ✏️";
+    var di = $("ezMetaDateIn");
+    if (di && document.activeElement !== di) {
+      var iso = state.eventDate || "";
+      if (iso && di.value !== iso) { try { di.value = iso; } catch (e) {} }
+    }
+  }
+  /* 카드 밖에서 고친 값을 정모 모임 정보 입력칸에도 그대로 옮겨 둔다
+     (saveState() 는 이 입력칸 값을 state 로 다시 읽어 오기 때문에 먼저 맞춰야 한다) */
+  function ezSyncInputs() {
+    var map = [
+      ["eventTitleInput", "eventTitle"], ["eventDateInput", "eventDate"],
+      ["eventGreetingInput", "eventGreeting"], ["eventDirectorInput", "eventDirector"],
+      ["footerGreetingInput", "eventGreeting"], ["footerDirectorInput", "eventDirector"],
+      ["modalGreetingInput", "eventGreeting"], ["modalDirectorInput", "eventDirector"]
+    ];
+    map.forEach(function (pair) {
+      var el = $(pair[0]);
+      if (el) el.value = String(state[pair[1]] == null ? "" : state[pair[1]]);
+    });
+  }
+  function ezMetaCommit(k, el) {
+    if (!state || !el) return;
+    var raw = String(el.textContent || "").replace(/\s+/g, " ").trim();
+    var msg = "";
+    if (k === "title") {
+      state.eventTitle = raw.slice(0, 60) || "파크골프 조편성";
+      if (state.eventTitleRich) state.eventTitleRich = "";
+      msg = "✏️ 제목 고침 — 복사 글에도 그대로";
+    } else if (k === "greet") {
+      state.eventGreeting = raw.slice(0, 90);
+      if (state.eventGreetingRich) state.eventGreetingRich = "";
+      msg = "✏️ 안내 고침 — 복사 글에도 그대로";
+    } else if (k === "dir") {
+      state.eventDirector = raw.slice(0, 30) || "경기위원장";
+      msg = "✏️ 서명 고침 — 복사 글에도 그대로";
+    }
+    ezSyncInputs();
+    try { saveState(); } catch (e) {}
+    try { updateHeaderStatus(); } catch (e) {}
+    ezRenderMeta();
+    ezRender();
+    vibe(8);
+    if (msg) toast(msg);
+  }
+  function ezMetaDate(v) {
+    if (!state || !v) return;
+    state.eventDate = String(v).slice(0, 10);
+    ezSyncInputs();
+    try { saveState(); } catch (e) {}
+    try { updateHeaderStatus(); } catch (e) {}
+    ezRenderMeta();
+    ezRender();
+    vibe(10);
+    toast("📅 " + ezFmtDate(state.eventDate) + " 로 바꿈");
+  }
+  function ezBindMeta() {
+    [ ["ezMvTitle", "title"], ["ezMvGreet", "greet"], ["ezMvDir", "dir"] ].forEach(function (pair) {
+      var el = $(pair[0]);
+      if (!el || el.getAttribute("data-ez-bind")) return;
+      el.setAttribute("data-ez-bind", "1");
+      el.addEventListener("blur", function () { ezMetaCommit(pair[1], el); });
+      el.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") { e.preventDefault(); el.blur(); }
+        else if (e.key === "Escape") { e.preventDefault(); ezRenderMeta(); el.blur(); }
+      });
+      el.addEventListener("paste", function (e) {
+        try {
+          var t = (e.clipboardData || window.clipboardData).getData("text") || "";
+          e.preventDefault();
+          document.execCommand("insertText", false, t.replace(/\s+/g, " "));
+        } catch (err) {}
+      });
+    });
+    /* 맨 위 앱 제목도 초간단 모드에서 그 자리에서 고친다 */
+    var ht = $("headerTitle");
+    if (ht && !ht.getAttribute("data-ez-bind")) {
+      ht.setAttribute("data-ez-bind", "1");
+      ht.addEventListener("blur", function () {
+        if (!EZ_ON) return;
+        var raw = String(ht.textContent || "").replace(/\s+/g, " ").trim();
+        if (raw === String(state.eventTitle || "").trim()) { try { updateHeaderStatus(); } catch (e) {} return; }
+        state.eventTitle = raw.slice(0, 60) || "파크골프 조편성";
+        if (state.eventTitleRich) state.eventTitleRich = "";
+        ezSyncInputs();
+        try { saveState(); } catch (e) {}
+        try { updateHeaderStatus(); } catch (e) {}
+        ezRenderMeta();
+        ezRender();
+        vibe(8);
+        toast("✏️ 제목 고침 — 복사 글에도 그대로");
+      });
+      ht.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") { e.preventDefault(); ht.blur(); }
+      });
+    }
+  }
+
   function ezRender() {
     if (!EZ_ON) return;
+    ezRenderMeta();
     var mem = (state.members || []);
     var on = mem.filter(function (m) { return m.active; }).length;
     var c1 = $("ezAttendCnt");
@@ -66988,12 +67230,158 @@ body.marker-mode #pgEasyPill, body.marker-mode #pgEasy{ display:none !important;
 
     var c3 = $("ezCopyCnt");
     if (c3) c3.textContent = groups.length ? "준비 완료" : "조를 먼저 뽑아 주세요";
-    var cbox = $("ezCopyBody");
-    if (cbox) {
-      cbox.innerHTML = groups.length
-        ? '<pre class="pg-ez-pre">' + esc(ezDrawText()) + '</pre><p class="ez-note">아래 단추를 누르면 이 글이 그대로 복사됩니다. 카톡 단톡방에 붙여넣기만 하세요.</p>'
-        : '<p class="ez-note">②에서 <b>조 뽑기</b>를 먼저 눌러 주세요.</p>';
+    ezPaintCopy(groups);
+    ezRenderHoles();
+  }
+
+  /* ── v1.59b ② 홀 선택 상시 노출 — A~D 코스 1~9홀 ─────────── */
+  var EZ_CRS = ["A", "B", "C", "D"];
+  function ezHoleOrder() { try { return initDefaultHoles(); } catch (e) { return []; } }
+  function ezSortHoles() {
+    var ord = ezHoleOrder();
+    state.holes.sort(function (a, b) { return ord.indexOf(a) - ord.indexOf(b); });
+  }
+  function ezAfterHoles(msg) {
+    try { saveState(); } catch (e) {}
+    try { renderHoles(); } catch (e) {}
+    ezRenderHoles();
+    var c2 = $("ezDrawCnt");
+    if (c2 && !(state.currentDraw && state.currentDraw.groups && state.currentDraw.groups.length)) c2.textContent = "아직 없음";
+    vibe(8);
+    if (msg) toast(msg);
+  }
+  function ezHole(h) {
+    if (!state || !state.holes) return;
+    var had = state.holes.indexOf(h) >= 0;
+    if (had) state.holes = state.holes.filter(function (x) { return x !== h; });
+    else state.holes.push(h);
+    ezSortHoles();
+    ezAfterHoles("⛳ " + h + (had ? " 꺼짐" : " 켜짐") + " — 지금 " + state.holes.length + "홀");
+  }
+  function ezCourse(c) {
+    if (!state || !state.holes) return;
+    var all = [], on = 0;
+    for (var i = 1; i <= 9; i++) { all.push(c + i); if (state.holes.indexOf(c + i) >= 0) on++; }
+    if (on === 9) state.holes = state.holes.filter(function (x) { return all.indexOf(x) < 0; });
+    else all.forEach(function (h) { if (state.holes.indexOf(h) < 0) state.holes.push(h); });
+    ezSortHoles();
+    ezAfterHoles("⛳ " + c + "코스 9홀 " + (on === 9 ? "모두 끔" : "모두 켬") + " — 지금 " + state.holes.length + "홀");
+  }
+  function ezHoles(kind) {
+    if (!state) return;
+    var cur = state.holes || [];
+    if (kind === "clear") {
+      state.holes = [];
+      ezAfterHoles("⛳ 홀 전체 끔 — 쓸 홀만 톡톡 켜 주세요.");
+      return;
     }
+    if (kind === "all") {
+      state.holes = ezHoleOrder();
+      ezAfterHoles("⛳ 36홀 전체를 켰습니다.");
+      return;
+    }
+    var targets = EZ_CRS.filter(function (c) {
+      for (var i = 1; i <= 9; i++) if (cur.indexOf(c + i) >= 0) return true;
+      return false;
+    });
+    if (!targets.length) { toast("먼저 A~D 중 한 코스를 켜 주세요."); return; }
+    var next = [];
+    targets.forEach(function (c) {
+      for (var i = 1; i <= 9; i++) {
+        if (kind === "odd" && i % 2 === 0) continue;
+        if (kind === "even" && i % 2 === 1) continue;
+        next.push(c + i);
+      }
+    });
+    state.holes = next;
+    ezSortHoles();
+    ezAfterHoles("⛳ " + (kind === "odd" ? "홀수" : "짝수") + " 홀만 — 지금 " + state.holes.length + "홀");
+  }
+  function ezRenderHoles() {
+    var box = $("ezHoleBox");
+    if (!box || !state) return;
+    var hs = Array.isArray(state.holes) ? state.holes : [];
+    var html = '<div class="ez-holes-hd"><b>⛳ 출발 홀 고르기</b><span>' + hs.length + '홀</span></div>' +
+      '<div class="ez-hq">' +
+        '<button type="button" onclick="ezHoles(\'all\')">36홀 전체</button>' +
+        '<button type="button" onclick="ezHoles(\'odd\')">홀수 홀</button>' +
+        '<button type="button" onclick="ezHoles(\'even\')">짝수 홀</button>' +
+        '<button type="button" class="off" onclick="ezHoles(\'clear\')">홀 전체 끄기</button>' +
+      '</div>';
+    EZ_CRS.forEach(function (c) {
+      var n = 0, cells = "";
+      for (var i = 1; i <= 9; i++) {
+        var h = c + i, on = hs.indexOf(h) >= 0;
+        if (on) n++;
+        cells += '<button type="button" class="ez-h' + (on ? " on" : "") + '" onclick="ezHole(\'' + h + '\')" aria-pressed="' + (on ? "true" : "false") + '" aria-label="' + h + '홀">' + i + '</button>';
+      }
+      html += '<div class="ez-hrow">' +
+        '<button type="button" class="ez-ctag' + (n === 9 ? " on" : "") + '" onclick="ezCourse(\'' + c + '\')" aria-pressed="' + (n === 9 ? "true" : "false") + '"><b>' + c + ' 전체</b><i>' + n + '/9</i></button>' +
+        '<div class="ez-hg">' + cells + '</div>' +
+      '</div>';
+    });
+    html += '<p class="ez-holes-hint">홀 전체 끄기로 비운 뒤, 오늘 쓸 홀만 톡톡 눌러 켜세요. 여기서 고른 홀이 그대로 조 출발 홀이 됩니다.</p>';
+    box.innerHTML = html;
+  }
+
+  /* ── v1.59b ③ 카톡 복사 2종 — 세미(가벼운 칸형) / 공식(정모 틀) ── */
+  var EZ_CP = "semi";
+  function ezSlot(g) {
+    var s = "";
+    try { s = formatHoleLabel(g.hole, g.wave) || g.hole || ""; } catch (e) { s = (g && g.hole) ? String(g.hole) : ""; }
+    return s;
+  }
+  function ezSemiText() {
+    var groups = (state.currentDraw && state.currentDraw.groups) ? state.currentDraw.groups : [];
+    if (!groups.length) return "";
+    var total = 0;
+    groups.forEach(function (g) { total += (g.members || []).length; });
+    var title = String(state.eventTitle || "").trim() || "파크골프 조편성";
+    var dateStr = "";
+    try { dateStr = formatKoreanDate(state.eventDate); } catch (e) { dateStr = state.eventDate || ""; }
+    var lines = [];
+    lines.push("⛳ " + title);
+    lines.push("📅 " + dateStr + " · " + total + "명 · " + groups.length + "조");
+    lines.push("────────────────");
+    groups.forEach(function (g, i) {
+      lines.push("▍" + ezSlot(g) + " 출발 · " + (i + 1) + "조");
+      lines.push("▍" + (g.members || []).join(" · "));
+      if (i < groups.length - 1) lines.push("");
+    });
+    lines.push("────────────────");
+    var greet = String(state.eventGreeting || "").trim();
+    var dir = String(state.eventDirector || "").trim() || "경기위원장";
+    if (greet) lines.push("📢 " + greet);
+    lines.push("✍️ " + dir);
+    return lines.join("\n");
+  }
+  function ezCopyText(kind) {
+    if (kind === "official") { try { return buildKakaoText(); } catch (e) { return ""; } }
+    return ezSemiText();
+  }
+  function ezPaintCopy(groups) {
+    var cbox = $("ezCopyBody");
+    if (!cbox) return;
+    if (!groups || !groups.length) {
+      cbox.innerHTML = '<p class="ez-note">②에서 <b>조 뽑기</b>를 먼저 눌러 주세요.</p>';
+      return;
+    }
+    var semi = EZ_CP !== "official";
+    cbox.innerHTML =
+      '<div class="ez-seg" role="tablist" aria-label="카톡 문구 종류">' +
+        '<button type="button" role="tab" aria-selected="' + (semi ? "true" : "false") + '" class="' + (semi ? "on" : "") + '" onclick="ezCopyKind(\'semi\')">📋 세미형</button>' +
+        '<button type="button" role="tab" aria-selected="' + (semi ? "false" : "true") + '" class="' + (semi ? "" : "on") + '" onclick="ezCopyKind(\'official\')">📜 공식형</button>' +
+      '</div>' +
+      '<pre class="pg-ez-pre">' + esc(ezCopyText(EZ_CP)) + '</pre>' +
+      '<p class="ez-note">' + (semi
+        ? "가벼운 칸형 — 조마다 ▍ 한 줄, 같은 출발 홀 복수 조는 <b>A1 · A1-1</b> 로 구분됩니다."
+        : "정모 공식 틀 — 제목·날짜·조별 한 줄·공지·서명까지 그대로입니다.") + '</p>';
+  }
+  function ezCopyKind(k) {
+    EZ_CP = (k === "official") ? "official" : "semi";
+    var groups = (state.currentDraw && state.currentDraw.groups) ? state.currentDraw.groups : [];
+    ezPaintCopy(groups);
+    vibe(5);
   }
 
   var EZ_COLORS = ["#15803d", "#1d4ed8", "#c2410c", "#be123c", "#7e22ce", "#0f766e", "#92400e", "#0369a1", "#4d7c0f", "#a21caf"];
@@ -67034,6 +67422,21 @@ body.marker-mode #pgEasyPill, body.marker-mode #pgEasy{ display:none !important;
     vibe(12);
     ezRender();
     toast(wasOff ? "✓ 불참 " + wasOff + "명까지 모두 출석으로 켰습니다." : "이미 전원 출석입니다.");
+  }
+
+  /* v1.59b : ① 일괄 끄기 — 인원이 적을 때는 전원 불참 뒤 온 사람만 톡톡 켜면 끝 */
+  function ezAllOff() {
+    var mem = (state.members || []);
+    if (!mem.length) { toast("먼저 명단을 등록해 주세요."); return; }
+    var wasOn = mem.filter(function (m) { return m.active; }).length;
+    if (!wasOn) { toast("이미 전원 불참입니다 — 오늘 오신 분만 톡톡 눌러 켜 주세요."); return; }
+    mem.forEach(function (m) { m.active = false; });
+    try { saveState(); } catch (e) {}
+    try { renderMembers(); } catch (e) {}
+    vibe(16);
+    ezRender();
+    try { $("ezAttendBody").scrollIntoView({ block: "start", behavior: "smooth" }); } catch (e) {}
+    toast("전체 끔 — 오신 분만 톡톡 켜 주세요.");
   }
 
   function ezKakaoOpen() {
@@ -67078,7 +67481,7 @@ body.marker-mode #pgEasyPill, body.marker-mode #pgEasy{ display:none !important;
   function ezDrawNow() {
     var on = (state.members || []).filter(function (m) { return m.active; }).length;
     if (on < 3) { toast("참석자가 " + on + "명입니다. ①에서 3명 이상 켜 주세요."); return; }
-    try { if (!state.holes || !state.holes.length) { toast("출발 홀이 없습니다. 2.규칙 탭에서 홀을 골라 주세요."); return; } } catch (e) {}
+    try { if (!state.holes || !state.holes.length) { toast("출발 홀이 0개입니다 — 위 [출발 홀 고르기]에서 쓸 홀을 켜 주세요."); return; } } catch (e) {}
     try { runDraw(); } catch (e) { toast("조편성을 만들지 못했습니다. 3.조편성 탭을 확인해 주세요."); return; }
     vibe(18);
     try { renderDraw(); } catch (e) {}
@@ -67087,19 +67490,24 @@ body.marker-mode #pgEasyPill, body.marker-mode #pgEasy{ display:none !important;
     if (g) toast("🎲 " + g + "개 조를 뽑았습니다 — ③에서 카톡으로 복사하세요.");
   }
 
-  function ezCopy() {
+  function ezCopy(kind) {
+    var k = (kind === "official" || kind === "semi") ? kind : (EZ_CP || "semi");
     var groups = (state.currentDraw && state.currentDraw.groups) ? state.currentDraw.groups : [];
     if (!groups.length) { toast("먼저 ②에서 조를 뽑아 주세요."); return; }
-    var text = ezDrawText();
+    EZ_CP = k;
+    try { ezPaintCopy(groups); } catch (e) {}
+    var text = ezCopyText(k);
+    if (!text) { toast("먼저 ②에서 조를 뽑아 주세요."); return; }
+    var okMsg = (k === "semi" ? "📋 세미 복사" : "📜 공식 복사") + " 완료 — 카톡에 붙여넣으세요.";
     var done = false;
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(function () {
-          toast("📋 복사했습니다 — 카톡 단톡방에 붙여넣기만 하세요.");
+          toast(okMsg);
         }).catch(function () {
           var ok2 = false;
           try { ok2 = fallbackCopyText(text); } catch (e) { ok2 = false; }
-          toast(ok2 ? "📋 복사했습니다 — 카톡에 붙여넣기만 하세요." : "복사가 막혔습니다. 글을 길게 눌러 복사해 주세요.");
+          toast(ok2 ? okMsg : "복사가 막혔습니다. 글을 길게 눌러 복사해 주세요.");
         });
         done = true;
       }
@@ -67107,7 +67515,7 @@ body.marker-mode #pgEasyPill, body.marker-mode #pgEasy{ display:none !important;
     if (!done) {
       var ok = false;
       try { ok = fallbackCopyText(text); } catch (e) { ok = false; }
-      toast(ok ? "📋 복사했습니다 — 카톡에 붙여넣기만 하세요." : "복사가 막혔습니다. 아래 글을 길게 눌러 복사해 주세요.");
+      toast(ok ? okMsg : "복사가 막혔습니다. 위 글을 길게 눌러 복사해 주세요.");
     }
     vibe(12);
   }
@@ -67718,6 +68126,12 @@ body.marker-mode #pgEasyPill, body.marker-mode #pgEasy{ display:none !important;
   window.ezToggle = ezToggle;
   window.ezTick = ezTick;
   window.ezAllAttend = ezAllAttend;
+  window.ezAllOff = ezAllOff;
+  window.ezHole = ezHole;
+  window.ezCourse = ezCourse;
+  window.ezHoles = ezHoles;
+  window.ezCopyKind = ezCopyKind;
+  window.ezMetaDate = ezMetaDate;
   window.ezKakaoOpen = ezKakaoOpen;
   window.ezKakaoClose = ezKakaoClose;
   window.ezKakaoApply = ezKakaoApply;
@@ -70760,7 +71174,7 @@ html[data-pg-theme="h9"] .pgt-prev{ border-width:2px; }
       </section>
     </div>
     <div class="pgt-sheet-ft">
-      <span class="ver">© 2026 파크골프슈퍼마니아 · v2.42</span>
+      <span class="ver">© 2026 파크골프슈퍼마니아 · v2.43</span>
       <button type="button" class="pgt-ok" onclick="pgThemeInfoClose()">확인했습니다</button>
     </div>
   </div>
