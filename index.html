@@ -1,4 +1,12 @@
 <!DOCTYPE html>
+<!-- v1.60b : ⛳ 신입 배지 높낮이 통일 · 간편 조편성 예의 규칙 · 세미/공식 그림파일 — 2026-12-17
+     ① 3 조편성 표 — 🌱 신입 배지를 칸 아래 여백에 띄워(position:absolute), 이름은 신입·선배 모두 같은 높이(일직선).
+        🎨 대진표 이미지(Canvas)도 이름은 가운데 그대로 두고 이름 아래에 작은 '신입' 알약만 그립니다.
+     ② 간편 조편성(🐣 3단계 · ⚡ 원스텝) 조 뽑기 — 선배 1번 자리(⭐조장 우선)·신입 뒤 정렬을 뽑은 뒤 한 번 더
+        확정합니다(부득이 전원 신입인 조만 예외). 세미 미리보기·세미 복사·세미 그림파일에 '신입' 표시.
+     ③ 🖼️ 세미 이미지(PNG) — 제목·날짜·총 인원/조·`A1 출발 · 1조` 칸형·신입 표시·안내·서명을 가볍게.
+     ④ 🎨 공식 대진표 이미지(PNG) — 지금 쓰시던 완전판 대진표 그림(3 조편성 🎨 대진표 이미지) 그대로 연결.
+        기존 저장 키·자료·주소는 그대로. v1.60b / sw v248 -->
 <!-- v1.59b : 🐣 초간단 3단계 모드(FIELD MODE) 현장 3가지 — 2026-12-17
      ① 1 오늘 온 사람 — 명단 상단에 [전체 끄기(전원 불참)] · [전원 참석(모두 켜기)] 한 줄.
         인원이 적을 때 전체 끄기로 비운 뒤, 오늘 오신 분만 톡톡 눌러 켜면 끝. (기존 ✓ 오늘 모두 참석은 [전원 참석]으로 이동)
@@ -5501,7 +5509,7 @@ body.pg-notice-on .ai-fab { display: none; }
   <div class="header-top">
     <img class="brand-logo" src="icons/icon-draw-header.png?v=140b" alt="파크골프 경기위원장 앱 로고 — 잔디 위 원목 헤드와 4색 공" width="40" height="40" decoding="async">
     <div class="title" id="headerTitle">파크골프 경기위원장 조편성</div>
-    <span class="badge-ver">v1.59b</span>
+    <span class="badge-ver">v1.60b</span>
   </div>
   <div class="sub-status" id="headerStatus">참석 0명 · 선택 홀 0개 · 직전 이력 없음</div>
 </div>
@@ -5550,7 +5558,7 @@ body.pg-notice-on .ai-fab { display: none; }
         </div>
         <div class="mbr-board-hd">
           <span class="mbr-kick">Autumn Sports Day · Blue vs White</span>
-          <span class="mbr-vol" id="mbrVol">v1.59b</span>
+          <span class="mbr-vol" id="mbrVol">v1.60b</span>
         </div>
         <!-- v1.52b : 🎒 초등학교 가을 운동회 간판 — 만국기 줄 · 청팀/백팀 간판 글씨 · 석회 트랙선 · 단풍잎·호루라기 (전부 인라인 SVG) -->
         <h2 class="mbr-sign" aria-label="클럽하우스 출석·출전 명단">
@@ -10003,6 +10011,23 @@ function renderTablePosterCanvas() {
             ctx.font = imgFont(nameSize, zName);
             while (nameSize > 20 && ctx.measureText(v).width > cols[cIdx].w - 18) { nameSize -= 2; ctx.font = imgFont(nameSize, zName); }
             drawImgText(ctx, v, cx + cols[cIdx].w / 2, y + rowH / 2, zName, nameSize, "center");
+            /* v1.60b : 신입은 이름 '아래' 알약으로 — 이름 높이는 누구든 y + rowH/2 그대로 */
+            if (isNewbieName(v)) {
+              const pillTx = "신입";
+              ctx.font = "900 15px sans-serif";
+              const pw = ctx.measureText(pillTx).width + 24;
+              const ph = 20;
+              const px = cx + cols[cIdx].w / 2 - pw / 2;
+              const py = y + rowH - 12;
+              const pg = ctx.createLinearGradient(px, 0, px + pw, 0);
+              pg.addColorStop(0, "#4ade80"); pg.addColorStop(1, "#15803d");
+              ctx.fillStyle = pg;
+              drawRoundRect(ctx, px, py - ph / 2, pw, ph, ph / 2);
+              ctx.fill();
+              ctx.fillStyle = "#ffffff";
+              ctx.textAlign = "center"; ctx.textBaseline = "middle";
+              ctx.fillText(pillTx, cx + cols[cIdx].w / 2, py);
+            }
           }
         }
         cx += cols[cIdx].w;
@@ -22480,6 +22505,11 @@ body.marker-mode #pgEasyPill, body.marker-mode #pgEasy{ display:none !important;
         <button type="button" class="ez-b main" id="ezBtnCopySemi" onclick="ezCopy('semi')">📋 세미 복사<small>가벼운 칸형</small></button>
         <button type="button" class="ez-b offc" id="ezBtnCopyOfficial" onclick="ezCopy('official')">📜 공식 복사<small>정모 틀</small></button>
       </div>
+      <!-- v1.60b : 세미형은 가벼운 칸형 그대로 그림파일(PNG)로 · 공식형은 완전판 대진표 그림 그대로 -->
+      <div class="ez-cp2 ez-img2" id="ezImgRow">
+        <button type="button" class="ez-b img" id="ezBtnImgSemi" onclick="ezSemiImage()">🖼️ 세미 이미지<small>가벼운 칸형 PNG</small></button>
+        <button type="button" class="ez-b img2" id="ezBtnImgOfficial" onclick="ezOfficialImage()">🎨 공식 대진표 이미지<small>완전판 PNG</small></button>
+      </div>
       <button type="button" class="ez-b" id="ezBtnNotice" onclick="ezToNotice()">📢 10초 공지 쓰기</button>
       <button type="button" class="ez-b ghost" id="ezBtnOff" onclick="ezOff()">↩ 전체 화면으로</button>
     </div>
@@ -22855,6 +22885,21 @@ body.marker-mode #pgEasyPill, body.marker-mode #pgEasy{ display:none !important;
     try { s = formatHoleLabel(g.hole, g.wave) || g.hole || ""; } catch (e) { s = (g && g.hole) ? String(g.hole) : ""; }
     return s;
   }
+  /* v1.60b : 세미 글·그림에도 신입 표시 — 이름 뒤 (신입) */
+  function ezNameList(members) {
+    return (members || []).map(function (n) {
+      var nb = false;
+      try { nb = isNewbieName(n); } catch (e) {}
+      return n + (nb ? "(신입)" : "");
+    }).join(" · ");
+  }
+  function ezGroupNamesHtml(members) {
+    return (members || []).map(function (n) {
+      var nb = false;
+      try { nb = isNewbieName(n); } catch (e) {}
+      return esc(n) + (nb ? " " + nbSp("mini") : "");
+    }).join('<span class="ez-gsep">·</span>');
+  }
   function ezSemiText() {
     var groups = (state.currentDraw && state.currentDraw.groups) ? state.currentDraw.groups : [];
     if (!groups.length) return "";
@@ -22869,7 +22914,7 @@ body.marker-mode #pgEasyPill, body.marker-mode #pgEasy{ display:none !important;
     lines.push("────────────────");
     groups.forEach(function (g, i) {
       lines.push("▍" + ezSlot(g) + " 출발 · " + (i + 1) + "조");
-      lines.push("▍" + (g.members || []).join(" · "));
+      lines.push("▍" + ezNameList(g.members));
       if (i < groups.length - 1) lines.push("");
     });
     lines.push("────────────────");
@@ -22898,8 +22943,8 @@ body.marker-mode #pgEasyPill, body.marker-mode #pgEasy{ display:none !important;
       '</div>' +
       '<pre class="pg-ez-pre">' + esc(ezCopyText(EZ_CP)) + '</pre>' +
       '<p class="ez-note">' + (semi
-        ? "가벼운 칸형 — 조마다 ▍ 한 줄, 같은 출발 홀 복수 조는 <b>A1 · A1-1</b> 로 구분됩니다."
-        : "정모 공식 틀 — 제목·날짜·조별 한 줄·공지·서명까지 그대로입니다.") + '</p>';
+        ? "가벼운 칸형 — 조마다 ▍ 한 줄, 같은 출발 홀 복수 조는 <b>A1 · A1-1</b> 로 구분되고 신입은 <b>이름(신입)</b> 으로 표시됩니다."
+        : "정모 공식 틀 — 제목·날짜·조별 한 줄·공지·서명까지 그대로이고, <b>아래 [🎨 공식 대진표 이미지]</b>를 누르면 3 조편성의 완전판 표 그림(PNG)으로 바로 이어집니다.") + '</p>';
   }
   function ezCopyKind(k) {
     EZ_CP = (k === "official") ? "official" : "semi";
@@ -22920,7 +22965,7 @@ body.marker-mode #pgEasyPill, body.marker-mode #pgEasy{ display:none !important;
         '<span class="pg-ez-gdot" style="background:' + EZ_COLORS[i % EZ_COLORS.length] + '"></span>' +
         '<span class="pg-ez-gnum">' + (i + 1) + '조</span>' +
         (hole ? '<span class="pg-ez-ghole">' + esc(hole) + '홀</span>' : '') +
-        '<span class="pg-ez-gnames">' + esc((g.members || []).join(" · ")) + '</span>' +
+        '<span class="pg-ez-gnames">' + ezGroupNamesHtml(g.members) + '</span>' +
         '</div>';
     }).join("") + '</div>';
   }
@@ -23011,7 +23056,7 @@ body.marker-mode #pgEasyPill, body.marker-mode #pgEasy{ display:none !important;
     try { renderDraw(); } catch (e) {}
     ezRender();
     var g = (state.currentDraw && state.currentDraw.groups) ? state.currentDraw.groups.length : 0;
-    if (g) toast("🎲 " + g + "개 조를 뽑았습니다 — ③에서 카톡으로 복사하세요.");
+    if (g) toast("🎲 " + g + "개 조를 뽑았습니다 — ③에서 카톡 복사나 그림(이미지)으로 보내세요.");
   }
 
   function ezCopy(kind) {
@@ -23042,6 +23087,143 @@ body.marker-mode #pgEasyPill, body.marker-mode #pgEasy{ display:none !important;
       toast(ok ? okMsg : "복사가 막혔습니다. 위 글을 길게 눌러 복사해 주세요.");
     }
     vibe(12);
+  }
+
+  /* ── v1.60b : 🖼️ 세미 이미지(PNG) · 🎨 공식 대진표 이미지 ─────────── */
+  function ezRR(ctx, x, y, w, h, r) {
+    var rr = Math.min(r, h / 2, w / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rr, y);
+    ctx.arcTo(x + w, y, x + w, y + h, rr);
+    ctx.arcTo(x + w, y + h, x, y + h, rr);
+    ctx.arcTo(x, y + h, x, y, rr);
+    ctx.arcTo(x, y, x + w, y, rr);
+    ctx.closePath();
+  }
+  function ezNBPillW(ctx) { return 54; }
+  function ezSemiImage() {
+    var groups = (state.currentDraw && state.currentDraw.groups) ? state.currentDraw.groups : [];
+    if (!groups.length) { toast("먼저 ②에서 조를 뽑아 주세요."); return; }
+    try {
+      var W = 1000, PAD = 34, CW = W - PAD * 2;
+      var FON = "'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif";
+      function fnt(w, s) { return w + " " + s + "px " + FON; }
+      var title = String(state.eventTitle || "").trim() || "파크골프 조편성";
+      var dateStr = "";
+      try { dateStr = formatKoreanDate(state.eventDate); } catch (e) { dateStr = state.eventDate || ""; }
+      var total = 0;
+      groups.forEach(function (g) { total += (g.members || []).length; });
+      var greet = String(state.eventGreeting || "").trim();
+      var dir = String(state.eventDirector || "").trim() || "경기위원장";
+      var headH = 132, blockH = 94, footH = greet ? 106 : 66;
+      var topY = PAD;
+      var listY = topY + headH + 10;
+      var footY = listY + groups.length * blockH + 6;
+      var H = footY + footH + PAD;
+      var c = document.createElement("canvas");
+      c.width = W; c.height = H;
+      var ctx = c.getContext("2d");
+      if (!ctx) throw new Error("no ctx");
+      /* 바탕 — 종이 카드 */
+      ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = "#f1fbf4"; ezRR(ctx, PAD, topY, CW, headH, 24); ctx.fill();
+      ctx.strokeStyle = "#c9e8d3"; ctx.lineWidth = 2; ctx.stroke();
+      ctx.fillStyle = "#15803d"; ezRR(ctx, PAD + 22, topY + 26, 8, headH - 52, 4); ctx.fill();
+      /* 제목 · 날짜 */
+      var tTx = "⛳ " + title;
+      var tSize = 36;
+      ctx.font = fnt(900, tSize);
+      while (tSize > 20 && ctx.measureText(tTx).width > CW - 80) { tSize -= 2; ctx.font = fnt(900, tSize); }
+      ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+      ctx.fillStyle = "#0f172a"; ctx.fillText(tTx, PAD + 44, topY + 62);
+      var subTx = "📅 " + dateStr + "   ·   총 " + total + "명 · " + groups.length + "조";
+      ctx.fillStyle = "#15803d"; ctx.font = fnt(800, 25);
+      ctx.fillText(subTx, PAD + 44, topY + 104);
+      /* 조 블록 — `A1 출발 · 1조` 한 줄 + 이름 줄 */
+      groups.forEach(function (g, i) {
+        var y = listY + i * blockH;
+        var col = EZ_COLORS[i % EZ_COLORS.length];
+        var slot = "";
+        try { slot = formatHoleLabel(g.hole, g.wave) || g.hole || ""; } catch (e) { slot = (g && g.hole) ? String(g.hole) : ""; }
+        ctx.fillStyle = col; ezRR(ctx, PAD + 10, y + 8, 7, blockH - 22, 4); ctx.fill();
+        ctx.fillStyle = "#14532d"; ctx.font = fnt(900, 27); ctx.textAlign = "left";
+        ctx.fillText(slot + " 출발 · " + (i + 1) + "조", PAD + 26, y + 34);
+        /* 이름 줄 — 신입은 이름 뒤에 작은 '신입' 알약 */
+        var mem = (g.members || []).slice();
+        var nSize = 28, gap = 16, pillW = 52, pillH = 24, pillGap = 7;
+        function lineW(size) {
+          var w = 0;
+          ctx.font = fnt(900, size);
+          mem.forEach(function (n, k) {
+            w += ctx.measureText(n).width;
+            var nb = false; try { nb = isNewbieName(n); } catch (e) {}
+            if (nb) w += pillGap + pillW;
+            if (k < mem.length - 1) w += gap * 2 + ctx.measureText("·").width;
+          });
+          return w;
+        }
+        while (nSize > 16 && lineW(nSize) > CW - 60) nSize -= 1;
+        ctx.font = fnt(900, nSize);
+        var nx = PAD + 26;
+        var ny = y + 72;
+        mem.forEach(function (n, k) {
+          ctx.fillStyle = "#0f172a"; ctx.font = fnt(900, nSize); ctx.textAlign = "left"; ctx.textBaseline = "middle";
+          ctx.fillText(n, nx, ny - 2);
+          nx += ctx.measureText(n).width;
+          var nb = false; try { nb = isNewbieName(n); } catch (e) {}
+          if (nb) {
+            nx += pillGap;
+            var pg = ctx.createLinearGradient(nx, 0, nx + pillW, 0);
+            pg.addColorStop(0, "#4ade80"); pg.addColorStop(1, "#15803d");
+            ctx.fillStyle = pg; ezRR(ctx, nx, ny - pillH / 2, pillW, pillH, pillH / 2); ctx.fill();
+            ctx.fillStyle = "#ffffff"; ctx.font = fnt(900, 15); ctx.textAlign = "center";
+            ctx.fillText("신입", nx + pillW / 2, ny - 1);
+            nx += pillW;
+          }
+          if (k < mem.length - 1) {
+            ctx.fillStyle = "#94a3b8"; ctx.font = fnt(900, nSize); ctx.textAlign = "left";
+            ctx.fillText("·", nx + gap - 6, ny - 2);
+            nx += gap * 2;
+          }
+        });
+      });
+      /* 아래 — 안내 · 서명 */
+      ctx.strokeStyle = "#cfe8d6"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(PAD + 10, footY + 16); ctx.lineTo(PAD + CW - 10, footY + 16); ctx.stroke();
+      ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+      if (greet) {
+        ctx.fillStyle = "#14532d"; ctx.font = fnt(800, 24);
+        var gTx = "📢 " + greet;
+        var gs = 24;
+        while (gs > 15 && ctx.measureText(gTx).width > CW - 60) { gs -= 1; ctx.font = fnt(800, gs); }
+        ctx.fillText(gTx, PAD + 14, footY + 58);
+      }
+      ctx.fillStyle = "#0f172a"; ctx.font = fnt(900, 24); ctx.textAlign = "right";
+      ctx.fillText("✍️ " + dir, PAD + CW - 14, footY + (greet ? 58 : 48));
+      ctx.textAlign = "left"; ctx.fillStyle = "#94a3b8"; ctx.font = fnt(800, 15);
+      ctx.fillText("간편 조편성 · 세미 · " + dateStr, PAD + 14, H - 16);
+
+      var url = c.toDataURL("image/png");
+      try { window.pgLastSemiImage = url; } catch (e) {}
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = "간편조편성_세미_" + (state.eventDate || getTodayIso()) + ".png";
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      toast("🖼️ 세미 이미지를 저장했습니다 — 카톡 단톡방에 올려 보세요.");
+      vibe(12);
+    } catch (e) {
+      toast("이미지를 만들지 못했습니다 — [📋 세미 복사]로 글을 보내 주세요.");
+    }
+  }
+  function ezOfficialImage() {
+    var groups = (state.currentDraw && state.currentDraw.groups) ? state.currentDraw.groups : [];
+    if (!groups.length) { toast("먼저 ②에서 조를 뽑아 주세요."); return; }
+    try {
+      openTableImageModal();
+      toast("🎨 완전판 대진표 이미지 — 아래 [이미지 저장]을 누르면 카톡에 올릴 수 있습니다.");
+    } catch (e) {
+      toast("대진표 이미지를 열지 못했습니다 — [📜 공식 복사]로 글을 보내 주세요.");
+    }
   }
 
   function ezToNotice() {
@@ -23662,6 +23844,9 @@ body.marker-mode #pgEasyPill, body.marker-mode #pgEasy{ display:none !important;
   window.ezPhoto = ezPhoto;
   window.ezDrawNow = ezDrawNow;
   window.ezCopy = ezCopy;
+  window.ezSemiText = ezSemiText;
+  window.ezSemiImage = ezSemiImage;
+  window.ezOfficialImage = ezOfficialImage;
   window.ezToNotice = ezToNotice;
   window.ezOff = ezOff;
   window.sc2SetMode = sc2SetMode;
@@ -26692,7 +26877,7 @@ html[data-pg-theme="h9"] .pgt-prev{ border-width:2px; }
       </section>
     </div>
     <div class="pgt-sheet-ft">
-      <span class="ver">© 2026 파크골프슈퍼마니아 · v1.59b</span>
+      <span class="ver">© 2026 파크골프슈퍼마니아 · v1.60b</span>
       <button type="button" class="pgt-ok" onclick="pgThemeInfoClose()">확인했습니다</button>
     </div>
   </div>
@@ -29634,7 +29819,8 @@ html[data-pg-theme] #dsseSheet .dsse-g-edit input{ background:#fff !important; c
         <div class="dsse-share" id="dsseShare" hidden>
           <button type="button" class="dsse-b em" onclick="DS1.copyKakao('semi')"><b>📋</b> 세미 복사<small>(가벼운 칸형)</small></button>
           <button type="button" class="dsse-b" onclick="DS1.copyKakao('official')"><b>📜</b> 공식 복사<small>(정모 틀)</small></button>
-          <button type="button" class="dsse-b dsse-wide" onclick="DS1.saveImage()"><b>🖼️</b> 이미지 저장</button>
+          <button type="button" class="dsse-b" onclick="DS1.saveSemiImage()"><b>🖼️</b> 세미 이미지<small>(칸형 PNG)</small></button>
+          <button type="button" class="dsse-b" onclick="DS1.saveImage()"><b>🎨</b> 공식 대진표 이미지<small>(완전판 PNG)</small></button>
         </div>
       </section>
 
@@ -30360,6 +30546,8 @@ html[data-pg-theme] #dsseSheet .dsse-g-edit input{ background:#fff !important; c
     }
     if (!best) return [];
     if (hitsOf(place, best.groups)) best.groups = repairGroups(place, best.groups);
+    /* v1.60b : 자리 맞바꾸기(repair) 뒤 신입이 1번으로 올라온 조가 있어도, 선배 1번 자리를 다시 확정 */
+    best.groups.forEach(seatOrder);
     return best.groups;
   }
 
@@ -30619,7 +30807,7 @@ html[data-pg-theme] #dsseSheet .dsse-g-edit input{ background:#fff !important; c
     d.groups.forEach(function (g, i) {
       var f = CAP - g.members.length;
       lines.push("▍" + slots[i] + " 출발 · " + (i + 1) + "조" + (f > 0 ? " · 예비 " + f : ""));
-      lines.push("▍" + g.members.map(function (m) { return m.name; }).join(" · "));
+      lines.push("▍" + g.members.map(function (m) { return m.name + (m.nb ? "(신입)" : ""); }).join(" · "));
       if (g.note) lines.push("▍📝 " + g.note);
       if (i < d.groups.length - 1) lines.push("");
     });
@@ -30693,6 +30881,108 @@ html[data-pg-theme] #dsseSheet .dsse-g-edit input{ background:#fff !important; c
     ctx.arcTo(x, y, x + w, y, r);
     ctx.closePath();
   }
+  /* v1.60b : 🖼️ 세미 이미지(PNG) — 가벼운 칸형 그대로 그림파일(공식 대진표 이미지와 별도) */
+  function saveSemiImage() {
+    var d = D.draw;
+    if (!d || !d.groups.length) { toast("먼저 조편성을 해 주세요."); return; }
+    try {
+      var W = 1000, PAD = 34, CW = W - PAD * 2;
+      var FON = "'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif";
+      function fnt(w, s) { return w + " " + s + "px " + FON; }
+      function laneW(ctx, m, size, gap, pillW) {
+        ctx.font = fnt(900, size);
+        return ctx.measureText(m.name).width + (m.nb ? 7 + pillW : 0) + gap * 2 + ctx.measureText("·").width;
+      }
+      var title = metaOf("title"), greet = metaOf("note"), dir = metaOf("director");
+      var n = d.groups.reduce(function (s, g) { return s + g.members.length; }, 0);
+      var free = d.groups.reduce(function (s, g) { return s + Math.max(0, CAP - g.members.length); }, 0);
+      var dateStr = korDateFull(d.date);
+      var slots = slotLabels(d.groups);
+      var COLS = ["#15803d", "#1d4ed8", "#c2410c", "#be123c", "#7e22ce", "#0f766e", "#92400e", "#0369a1", "#4d7c0f", "#a21caf"];
+      var headH = 132, blockH = 94, footH = 106;
+      var listY = PAD + headH + 10;
+      var footY = listY + d.groups.length * blockH + 6;
+      var H = footY + footH + PAD;
+      var c = document.createElement("canvas");
+      c.width = W; c.height = H;
+      var ctx = c.getContext("2d");
+      if (!ctx) throw new Error("no ctx");
+      ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = "#f1fbf4"; roundRect(ctx, PAD, PAD, CW, headH, 24); ctx.fill();
+      ctx.strokeStyle = "#c9e8d3"; ctx.lineWidth = 2; ctx.stroke();
+      ctx.fillStyle = "#15803d"; roundRect(ctx, PAD + 22, PAD + 26, 8, headH - 52, 4); ctx.fill();
+      var tTx = "⛳ " + title, tSize = 36;
+      ctx.font = fnt(900, tSize);
+      while (tSize > 20 && ctx.measureText(tTx).width > CW - 80) { tSize -= 2; ctx.font = fnt(900, tSize); }
+      ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+      ctx.fillStyle = "#0f172a"; ctx.fillText(tTx, PAD + 44, PAD + 62);
+      var subTx = "📅 " + dateStr + "   ·   총 " + n + "명 · " + d.groups.length + "조" + (free ? " · 여유 " + free + "자리" : "");
+      ctx.fillStyle = "#15803d"; ctx.font = fnt(800, 25);
+      ctx.fillText(subTx, PAD + 44, PAD + 104);
+      d.groups.forEach(function (g, i) {
+        var y = listY + i * blockH;
+        var col = COLS[i % COLS.length];
+        var f = CAP - g.members.length;
+        ctx.fillStyle = col; roundRect(ctx, PAD + 10, y + 8, 7, blockH - 22, 4); ctx.fill();
+        ctx.fillStyle = "#14532d"; ctx.font = fnt(900, 27); ctx.textAlign = "left";
+        ctx.fillText(slots[i] + " 출발 · " + (i + 1) + "조" + (f > 0 ? " · 예비 " + f : ""), PAD + 26, y + 34);
+        var mem = g.members || [];
+        var nSize = 28, gap = 16, pillW = 52, pillH = 24, pillGap = 7;
+        var total = 0;
+        mem.forEach(function (m) { total += laneW(ctx, m, nSize, gap, pillW); });
+        while (nSize > 16) {
+          total = 0;
+          mem.forEach(function (m) { total += laneW(ctx, m, nSize, gap, pillW); });
+          if (total - (gap * 2 + ctx.measureText("·").width) <= CW - 60) break;
+          nSize -= 1;
+        }
+        var nx = PAD + 26, ny = y + 72;
+        mem.forEach(function (m, k) {
+          ctx.fillStyle = "#0f172a"; ctx.font = fnt(900, nSize); ctx.textAlign = "left"; ctx.textBaseline = "middle";
+          ctx.fillText(m.name, nx, ny - 2);
+          nx += ctx.measureText(m.name).width;
+          if (m.nb) {
+            nx += pillGap;
+            var pg = ctx.createLinearGradient(nx, 0, nx + pillW, 0);
+            pg.addColorStop(0, "#4ade80"); pg.addColorStop(1, "#15803d");
+            ctx.fillStyle = pg; roundRect(ctx, nx, ny - pillH / 2, pillW, pillH, pillH / 2); ctx.fill();
+            ctx.fillStyle = "#ffffff"; ctx.font = fnt(900, 15); ctx.textAlign = "center";
+            ctx.fillText("신입", nx + pillW / 2, ny - 1);
+            nx += pillW;
+          }
+          if (k < mem.length - 1) {
+            ctx.fillStyle = "#94a3b8"; ctx.font = fnt(900, nSize); ctx.textAlign = "left";
+            ctx.fillText("·", nx + gap - 6, ny - 2);
+            nx += gap * 2;
+          }
+        });
+      });
+      ctx.strokeStyle = "#cfe8d6"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(PAD + 10, footY + 16); ctx.lineTo(PAD + CW - 10, footY + 16); ctx.stroke();
+      ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+      if (greet) {
+        ctx.fillStyle = "#14532d"; ctx.font = fnt(800, 24);
+        var gTx = "📢 " + greet, gs = 24;
+        while (gs > 15 && ctx.measureText(gTx).width > CW - 60) { gs -= 1; ctx.font = fnt(800, gs); }
+        ctx.fillText(gTx, PAD + 14, footY + 58);
+      }
+      ctx.fillStyle = "#0f172a"; ctx.font = fnt(900, 24); ctx.textAlign = "right";
+      ctx.fillText("✍️ " + dir, PAD + CW - 14, footY + 58);
+      ctx.textAlign = "left"; ctx.fillStyle = "#94a3b8"; ctx.font = fnt(800, 15);
+      ctx.fillText("매일 운동 원스텝 · 세미 · " + dateStr, PAD + 14, H - 16);
+      var url = c.toDataURL("image/png");
+      try { window.pgLastSemiImageDs1 = url; } catch (e) {}
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = "매일운동_세미조편성_" + (d.date || today()) + ".png";
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      toast("🖼️ 세미 이미지를 저장했습니다 — 카톡 단톡방에 올려 보세요.");
+      vibe(12);
+    } catch (e) {
+      toast("이미지를 만들지 못했습니다 — [📋 세미 복사]로 글을 보내 주세요.");
+    }
+  }
+
   function saveImage() {
     var d = D.draw;
     if (!d || !d.groups.length) { toast("먼저 조편성을 해 주세요."); return; }
@@ -30906,7 +31196,7 @@ html[data-pg-theme] #dsseSheet .dsse-g-edit input{ background:#fff !important; c
     rules: rules, metaTyping: metaTyping,
     noteOpen: noteOpen, noteSave: noteSave, noteClear: noteClear,
     rosterAllOff: rosterAllOff, rosterReset: rosterReset,
-    copyKakao: copyKakao, copyPreview: copyPreview, copyRetry: copyRetry, copyClose: copyClose, saveImage: saveImage,
+    copyKakao: copyKakao, copyPreview: copyPreview, copyRetry: copyRetry, copyClose: copyClose, saveImage: saveImage, saveSemiImage: saveSemiImage,
     kakaoText: kakaoText, semiKakaoText: semiKakaoText, officialKakaoText: officialKakaoText,
     _state: function () { return D; }
   };
@@ -30946,6 +31236,80 @@ html[data-pg-theme] #dsseSheet .dsse-g-edit input{ background:#fff !important; c
       };
     }
   } catch (e) {}
+})();
+</script>
+
+<!-- ════════════════════════════════════════════════════════════════════════════
+     v1.60b(범용) / v2.44(비밀병기) — 🌱 신입 배지 높낮이 통일 · 간편 조편성 예의 규칙 · 세미 그림파일
+     ① 3 조편성 표 — 신입 배지를 칸 아래 여백(position:absolute)에 띄우고, 모든 칸에 같은 여백을 두어
+        이름(일반·신입)의 세로 높이가 100% 같습니다. 🎨 대진표 이미지도 이름은 가운데 고정 + 이름 아래 알약.
+     ② 🎲 조 뽑기 직후 예의 규칙 한 번 더 확정 — 1번 자리는 선배(⭐조장 우선), 신입은 맨 앞에 오지 않습니다.
+        (전원 신입인 조만 부득이 예외) 🐣 3단계·⚡ 원스텝 두 곳 모두 같은 규칙.
+     ③ 간편 조편성 ③에 🖼️ 세미 이미지(PNG) · 🎨 공식 대진표 이미지(PNG) 단추.
+     기존 저장 키·자료·주소는 그대로.
+     ════════════════════════════════════════════════════════════════════════════ -->
+<style id="pgNbAlignV160Css">
+/* ── ① 신입 배지는 칸 아래 여백에, 이름은 모든 칸에서 같은 높이 ── */
+#tab-draw .excel-table td.excel-cell-tap{ position:relative; padding-bottom:17px !important; }
+#tab-draw .excel-table td .nb-sub{
+  position:absolute !important; left:0; right:0; bottom:1px;
+  display:block !important; margin:0 !important; text-align:center;
+  line-height:1; font-size:0; pointer-events:none;
+}
+#tab-draw .excel-table td .nb-sub .nb-sp.mini{ font-size:9px; padding:0 6px 0 1px; }
+#tab-draw .excel-table td.excel-cell-tap .name-plate{ line-height:1.08; }
+
+/* ── ③ 간편 조편성 — 그림파일 단추 2개 ── */
+.ez-img2{ margin-top:7px; }
+.ez-img2 .ez-b.img{ background:#f4fbf6; border-color:#15803d; color:#14532d; box-shadow:0 3px 0 #d6ecdc; }
+.ez-img2 .ez-b.img2{ background:#fffdf2; border-color:#a16207; color:#7c4a03; box-shadow:0 3px 0 #e8d9b4; }
+.ez-gsep{ display:inline-block; margin:0 3px; color:#94a3b8; font-weight:900; }
+#pgEasy .pg-ez-group{ align-items:flex-start; }
+#pgEasy .pg-ez-gdot{ margin-top:4px; }
+#pgEasy .pg-ez-ghole{ margin-top:1px; }
+#pgEasy .pg-ez-gnames{ white-space:normal; overflow:visible; text-overflow:clip; line-height:1.5; }
+@media (max-width:360px){ .ez-img2 .ez-b{ font-size:12px; } }
+</style>
+<script id="pgEtiquetteV160Js">
+/* v1.60b : 🎲 뽑은 직후 예의 규칙 확정 — 1번은 선배(⭐조장 우선), 신입이 맨 앞에 오면 그 자리만 바로잡는다 */
+(function () {
+  "use strict";
+  function isNb(n) { try { return isNewbieName(n); } catch (e) { return false; } }
+  function enforce() {
+    try {
+      var d = state && state.currentDraw;
+      if (!d || !Array.isArray(d.groups)) return false;
+      var byName = {};
+      (state.members || []).forEach(function (m) { if (m && m.name) byName[m.name] = m; });
+      var changed = false;
+      d.groups.forEach(function (g) {
+        var mem = Array.isArray(g.members) ? g.members : [];
+        if (mem.length < 2) return;
+        if (!isNb(mem[0])) return;              /* 1번이 이미 선배면 그대로 — 2~4번 섮임은 손대지 않는다 */
+        var lead = -1, i;
+        for (i = 0; i < mem.length; i++) { var m = byName[mem[i]]; if (m && m.lead && !isNb(mem[i])) { lead = i; break; } }
+        if (lead < 0) for (i = 0; i < mem.length; i++) if (!isNb(mem[i])) { lead = i; break; }
+        if (lead < 0) return;                    /* 전원 신입 — 부득이 예외 */
+        mem.splice(0, 0, mem.splice(lead, 1)[0]);
+        g.members = mem;
+        changed = true;
+      });
+      if (changed) { try { saveState(); } catch (e) {} }
+      return changed;
+    } catch (e) { return false; }
+  }
+  function wrap(name) {
+    var orig = window[name];
+    if (typeof orig !== "function") return;
+    window[name] = function () {
+      var r = orig.apply(this, arguments);
+      try { if (enforce()) { try { renderDraw(); } catch (e) {} try { if (typeof ezRender === "function") ezRender(); } catch (e) {} } } catch (e) {}
+      return r;
+    };
+  }
+  wrap("runDraw");
+  wrap("ezDrawNow");
+  window.pgEnforceEtiquette = enforce;
 })();
 </script>
 
