@@ -1,4 +1,19 @@
 <!DOCTYPE html>
+<!-- v1.61b : 🎯 특별 순위 네 가지 · 🏁 어제의 나와 맞대결 — 2026-12-17 (벤치마킹 1단계)
+     ① 4 성적 맨 아래 「🎯 특별 순위 — 한 번 더 줄 세우기」 판(접었다 펴는 한 칸).
+        · 🏅 팀 합산      — 팀(조·클럽)별 <b>팀 전체 합계 / 상위 3명 / 1인 평균</b>으로 겨루기. 조 이름은 3 조편성 그대로.
+        · 🎲 비밀 코스 보정 — 경기 전에 비밀 코스 하나를 뽑고, 끝나면 그 코스는 셈에서 빼고 남은 코스에서
+                            기준 파보다 더 친 만큼으로 겨룹니다(코스=9홀 단위, 남은 코스 수가 다르면 코스당 평균).
+        · ⭐ 승부처 코스    — 경기위원장이 정한 코스 타수를 두 배 / 1.5배로 치거나, 그 코스를 파 이하로 막으면 −3.
+        · 🤝 배려 타수      — 여성·신입·어르신 조건별로 정해 둔 타수를 빼고 순위(👩🌱 자동, 👵 위원장 직접).
+        네 판 모두 [📋 카톡용으로 복사] 한 번으로 모임방에 붙일 수 있습니다.
+     ② 🏁 어제의 나와 맞대결 — 이 폰에 저장된 지난 라운드(같은 구장·같은 홀 수)의 내 최고 기록과 오늘을 나란히.
+        스코어카드 카드마다 「🏁 내 최고 41 (A코스) · 지금 +2」, LIVE 순위표 이름 옆 「🏁−3」 배지.
+        🎯 목표 타수를 넣으면 모두 같은 목표로 겨룬 결과(목표 안/밖)도 함께 셉니다.
+     ③ 8 공략 홀 카드 — 「🏁 내 최고 4타 · 파 대비 +1」 과 [기록] 칸. 홀마다 내 최고 타수를 적어 두면
+        다음 라운드에 그 홀 카드에서 바로 보입니다(pg_stg_best_v1, 이 폰에만).
+     · 기본 순위(뒷코스부터 비교)·타수 입력·백업·인쇄/PDF·카톡 성적표·기존 저장 키·자료·주소는 한 글자도 건드리지 않았습니다.
+     · 타사 앱의 고유 이름·화면·계산을 옮기지 않고, 우리 현장 말과 우리 자료 구조로 새로 지었습니다. v1.61b / sw v249 -->
 <!-- v1.60b : ⛳ 신입 배지 높낮이 통일 · 간편 조편성 예의 규칙 · 세미/공식 그림파일 — 2026-12-17
      ① 3 조편성 표 — 🌱 신입 배지를 칸 아래 여백에 띄워(position:absolute), 이름은 신입·선배 모두 같은 높이(일직선).
         🎨 대진표 이미지(Canvas)도 이름은 가운데 그대로 두고 이름 아래에 작은 '신입' 알약만 그립니다.
@@ -5485,6 +5500,364 @@ body.pg-notice-on .ai-fab { display: none; }
   #tab-notices .notice-preset, #tab-notices .style-row .mode-btn, .nst-skin, .nst-tog, .nst-pull-b, .nst-dock-b, .nst-sub-b { transition: none; }
 }
 </style>
+<style id="psrV245Css">
+/* =====================================================================
+   v2.45 : 🎯 특별 순위 네 가지 · 🏁 어제의 나와 맞대결 · 8 공략 내 최고
+   ===================================================================== */
+
+/* ══════════ 공통 ══════════ */
+#psrMount { margin: 12px 0 0; }
+#psrMount section { font-family: inherit; }
+
+/* ══════════ 🏁 어제의 나와 맞대결 ══════════ */
+#tab-score .psg {
+  margin: 0 0 12px; border-radius: 16px; overflow: hidden;
+  color: #eef4ec;
+  background:
+    repeating-linear-gradient(45deg, rgba(255,255,255,.028) 0 8px, rgba(255,255,255,0) 8px 16px),
+    linear-gradient(180deg, #14301f 0%, #102619 62%, #0c1d14 100%);
+  border: 1px solid #2c4a37;
+  box-shadow: 0 8px 22px rgba(8,20,13,.32), inset 0 1px 0 rgba(255,255,255,.06);
+}
+#tab-score .psg-top {
+  display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
+  padding: 11px 12px 2px;
+}
+#tab-score .psg-title { padding: 0 12px 9px; border-bottom: 1px solid rgba(255,255,255,.08); }
+#tab-score .psg-title b {
+  display: block; font-size: 15px; font-weight: 900; letter-spacing: -.6px; color: #f4fbf3;
+}
+#tab-score .psg-kick {
+  font-size: 9px; font-weight: 900; letter-spacing: 1.6px; color: #86a894;
+}
+#tab-score .psg-fold {
+  margin-left: auto; min-height: 32px; padding: 0 10px; border-radius: 999px;
+  border: 1px solid #3f6f52; background: rgba(255,255,255,.07); color: #d9f0dd;
+  font-family: inherit; font-size: 11.5px; font-weight: 900; cursor: pointer;
+}
+#tab-score .psg-fold:active { transform: translateY(1px); }
+#tab-score .psg-body { padding: 10px 12px 12px; }
+#tab-score .psg-empty {
+  margin: 0; font-size: 12px; font-weight: 800; color: #a9c7b3; line-height: 1.65;
+}
+#tab-score .psg-empty b { color: #ffe9a8; }
+#tab-score .psg-ref {
+  margin: 0 0 8px; font-size: 10.5px; font-weight: 800; color: #8fb49b; line-height: 1.5;
+}
+#tab-score .psg-pace {
+  border-radius: 12px; padding: 9px 10px 10px;
+  background: rgba(255,255,255,.055); border: 1px solid rgba(255,255,255,.09);
+}
+#tab-score .psg-pace-main {
+  display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap;
+}
+#tab-score .psg-pace-l { font-size: 11.5px; font-weight: 900; color: #c8e3cd; }
+#tab-score .psg-pace-main b {
+  font-size: 21px; font-weight: 900; color: #fff; font-variant-numeric: tabular-nums; letter-spacing: -1px;
+}
+#tab-score .psg-pace-vs { font-size: 10.5px; font-weight: 800; color: #93b3a0; }
+#tab-score .psg-pace-main em {
+  margin-left: auto; font-style: normal; font-size: 11.5px; font-weight: 900;
+  padding: 3px 8px; border-radius: 999px;
+  background: rgba(255,255,255,.10); color: #e6f3e8; border: 1px solid rgba(255,255,255,.14);
+}
+#tab-score .psg-pace-main em.up { background: rgba(34,197,94,.18); color: #bbf7d0; border-color: rgba(34,197,94,.38); }
+#tab-score .psg-pace-main em.dn { background: rgba(248,113,113,.16); color: #fecaca; border-color: rgba(248,113,113,.34); }
+#tab-score .psg-pace-sub {
+  margin-top: 6px; padding-top: 6px; border-top: 1px dashed rgba(255,255,255,.12);
+  font-size: 11px; font-weight: 800; color: #a9c7b3; letter-spacing: -.2px;
+}
+#tab-score .psg-target {
+  display: flex; align-items: center; gap: 6px; margin: 9px 0 0;
+}
+#tab-score .psg-target label { font-size: 11.5px; font-weight: 900; color: #c8e3cd; }
+#tab-score .psg-target input {
+  width: 74px; min-height: 38px; padding: 0 8px; border-radius: 10px;
+  border: 1.5px solid #3f6f52; background: rgba(255,255,255,.92); color: #10251a;
+  font-family: inherit; font-size: 15px; font-weight: 900; text-align: center;
+}
+#tab-score .psg-target span { font-size: 11.5px; font-weight: 900; color: #a9c7b3; }
+#tab-score .psg-targetsum {
+  margin: 6px 0 0; font-size: 11px; font-weight: 800; color: #bfe0c6;
+}
+#tab-score .psg-targetsum b { color: #ffe9a8; }
+#tab-score .psg-list { margin: 9px 0 0; }
+#tab-score .psg-row {
+  display: grid; grid-template-columns: minmax(0,1fr) 52px 56px 46px;
+  align-items: center; gap: 5px; padding: 6px 8px; border-radius: 9px;
+  background: rgba(255,255,255,.045); border: 1px solid rgba(255,255,255,.06); margin-bottom: 4px;
+}
+#tab-score .psg-nm {
+  font-size: 13.5px; font-weight: 900; color: #f2fbf3; letter-spacing: -.4px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+#tab-score .psg-t { font-size: 15px; font-weight: 900; color: #fff; text-align: right; font-variant-numeric: tabular-nums; }
+#tab-score .psg-t small { font-size: 9.5px; color: #93b3a0; margin-left: 1px; }
+#tab-score .psg-b { font-size: 10.5px; font-weight: 800; color: #9dbfa8; text-align: right; white-space: nowrap; }
+#tab-score .psg-d {
+  font-size: 11.5px; font-weight: 900; text-align: right; color: #cbd5e1; white-space: nowrap;
+}
+#tab-score .psg-d.up { color: #fbbf24; }
+#tab-score .psg-d.dn { color: #4ade80; }
+#tab-score .psg-note {
+  margin: 8px 0 0; font-size: 10px; font-weight: 800; color: #7f9f8b; line-height: 1.55;
+}
+
+/* ══════════ 🎯 특별 순위 판 ══════════ */
+#tab-score .psr {
+  margin: 0 0 12px; border-radius: 16px; overflow: hidden;
+  color: #e8eef7;
+  background:
+    radial-gradient(120% 90% at 50% -40%, rgba(234,179,8,.16), rgba(234,179,8,0) 60%),
+    linear-gradient(180deg, #1b2130 0%, #151a24 58%, #12161e 100%);
+  border: 1px solid #2b3444;
+  box-shadow: 0 8px 22px rgba(10,14,22,.30), inset 0 1px 0 rgba(255,255,255,.06);
+}
+#tab-score .psr-top {
+  display: flex; align-items: center; gap: 7px; flex-wrap: wrap; padding: 11px 12px 2px;
+}
+#tab-score .psr-title { padding: 0 12px 8px; border-bottom: 1px solid rgba(255,255,255,.07); }
+#tab-score .psr-title b {
+  display: block; font-size: 15px; font-weight: 900; letter-spacing: -.6px; color: #f8fafc;
+}
+#tab-score .psr-kick { font-size: 9px; font-weight: 900; letter-spacing: 1.6px; color: #8b9cb3; }
+#tab-score .psr-fold {
+  margin-left: auto; min-height: 32px; padding: 0 11px; border-radius: 999px;
+  border: 1px solid #3a4658; background: rgba(255,255,255,.07); color: #dbe4ef;
+  font-family: inherit; font-size: 11.5px; font-weight: 900; cursor: pointer;
+}
+#tab-score .psr-fold:active { transform: translateY(1px); }
+#tab-score .psr-lead {
+  margin: 0; padding: 9px 12px 11px; font-size: 11.5px; font-weight: 800;
+  color: #9fb0c6; line-height: 1.6; letter-spacing: -.2px;
+}
+#tab-score .psr-lead b { color: #fde68a; }
+#tab-score .psr-body { padding: 0 10px 12px; }
+
+/* 네 갈래 탭 — 2×2 큰 단추(엄지) */
+#tab-score .psr-tabs {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 7px; padding: 0 0 10px;
+}
+#tab-score .psr-tab {
+  min-height: 46px; border-radius: 12px; border: 1.5px solid #333f52;
+  background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.02));
+  color: #c7d3e2; font-family: inherit; font-size: 12.5px; font-weight: 900; letter-spacing: -.3px;
+  cursor: pointer; box-shadow: 0 2px 0 rgba(0,0,0,.25);
+}
+#tab-score .psr-tab:active { transform: translateY(1px); }
+#tab-score .psr-tab.on {
+  color: #1b1503; border-color: #b98a0c;
+  background: linear-gradient(180deg, #fde68a, #eab308);
+  box-shadow: 0 2px 0 #8a6508, 0 0 14px rgba(234,179,8,.28);
+}
+
+/* 설정 줄 */
+#tab-score .psr-set {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 7px;
+}
+#tab-score .psr-set-l {
+  font-size: 10px; font-weight: 900; letter-spacing: .6px; color: #7f90a8; margin-right: 2px;
+}
+#tab-score .psr-chip {
+  min-height: 36px; padding: 0 11px; border-radius: 999px;
+  border: 1.5px solid #334054;
+  background: rgba(255,255,255,.05); color: #c7d3e2;
+  font-family: inherit; font-size: 12px; font-weight: 900; letter-spacing: -.2px; cursor: pointer;
+}
+#tab-score .psr-chip:active { transform: translateY(1px); }
+#tab-score .psr-chip.on {
+  color: #1b1503; border-color: #b98a0c; background: linear-gradient(180deg,#fde68a,#eab308);
+}
+#tab-score .psr-chip.draw {
+  border-style: dashed; border-color: #6b7f9b; color: #dbe4ef;
+}
+#tab-score .psr-note {
+  margin: 0 0 9px; font-size: 10.5px; font-weight: 800; color: #8ea0b8; line-height: 1.6;
+  letter-spacing: -.2px;
+}
+#tab-score .psr-note b { color: #fde68a; }
+#tab-score .psr-empty {
+  margin: 2px 0 0; padding: 12px 11px; border-radius: 11px;
+  border: 1.5px dashed #3b485c; background: rgba(255,255,255,.03);
+  font-size: 11.5px; font-weight: 800; color: #a9b8cb; line-height: 1.65;
+}
+#tab-score .psr-empty b { color: #fde68a; }
+
+/* 결과 줄 */
+#tab-score .psr-list { margin-top: 2px; }
+#tab-score .psr-row {
+  display: grid;
+  grid-template-columns: 26px minmax(0,1fr) auto;
+  grid-template-areas: "rk nm val" ". sub sub";
+  align-items: center; gap: 2px 6px;
+  padding: 7px 8px; margin-bottom: 5px; border-radius: 11px;
+  background: rgba(255,255,255,.045); border: 1px solid rgba(255,255,255,.07);
+}
+#tab-score .psr-row.top1 { border-color: rgba(234,179,8,.55); background: linear-gradient(90deg, rgba(234,179,8,.18), rgba(234,179,8,.02)); }
+#tab-score .psr-row.top2 { border-color: rgba(203,213,225,.36); background: linear-gradient(90deg, rgba(203,213,225,.12), rgba(203,213,225,.02)); }
+#tab-score .psr-row.top3 { border-color: rgba(217,119,6,.40); background: linear-gradient(90deg, rgba(217,119,6,.14), rgba(217,119,6,.02)); }
+#tab-score .psr-rk {
+  grid-area: rk; text-align: center; font-size: 12px; font-weight: 900; color: #93a4bb;
+  font-variant-numeric: tabular-nums;
+}
+#tab-score .psr-nm {
+  grid-area: nm; min-width: 0; display: flex; align-items: baseline; gap: 5px;
+}
+#tab-score .psr-nm b {
+  font-size: 14px; font-weight: 900; color: #f1f5fb; letter-spacing: -.4px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+#tab-score .psr-nm i {
+  font-style: normal; font-size: 9.5px; font-weight: 900; color: #8ea0b8;
+  padding: 1.5px 5px; border-radius: 999px; background: rgba(255,255,255,.08); white-space: nowrap;
+}
+#tab-score .psr-val {
+  grid-area: val; font-size: 17px; font-weight: 900; color: #fff;
+  font-variant-numeric: tabular-nums; letter-spacing: -.6px; text-align: right; white-space: nowrap;
+}
+#tab-score .psr-val small { font-size: 10px; font-weight: 800; color: #93a4bb; margin-left: 1px; }
+#tab-score .psr-sub { grid-area: sub; min-width: 0; }
+#tab-score .psr-mems {
+  display: block; font-size: 10.5px; font-weight: 800; color: #9aabc2; line-height: 1.5;
+  letter-spacing: -.2px;
+}
+#tab-score .psr-mems b { color: #fde68a; }
+#tab-score .psr-tagx {
+  display: inline-block; margin-top: 2px; font-size: 9.5px; font-weight: 900;
+  color: #1b1503; background: #fde68a; border-radius: 999px; padding: 1px 6px;
+}
+#tab-score .psr-foot { display: flex; gap: 6px; margin-top: 8px; }
+#tab-score .psr-copy {
+  flex: 1 1 auto; min-height: 44px; border-radius: 12px; border: 1.5px solid #3a4658;
+  background: linear-gradient(180deg, rgba(255,255,255,.09), rgba(255,255,255,.03));
+  color: #e5edf6; font-family: inherit; font-size: 12.5px; font-weight: 900; cursor: pointer;
+}
+#tab-score .psr-copy:active { transform: translateY(1px); }
+
+/* 배려 타수 — 규칙 스텝퍼 */
+#tab-score .psr-set-3 { gap: 8px; }
+#tab-score .psr-rule {
+  display: inline-flex; align-items: center; gap: 3px; padding: 3px 6px 3px 8px;
+  border-radius: 999px; background: rgba(255,255,255,.05); border: 1px solid #334054;
+}
+#tab-score .psr-rule b { font-size: 11px; font-weight: 900; color: #dbe4ef; margin-right: 2px; }
+#tab-score .psr-rule i {
+  font-style: normal; min-width: 18px; text-align: center;
+  font-size: 13px; font-weight: 900; color: #fde68a; font-variant-numeric: tabular-nums;
+}
+#tab-score .psr-stp {
+  width: 30px; height: 30px; border-radius: 8px; border: 1px solid #3a4658;
+  background: rgba(255,255,255,.08); color: #e5edf6;
+  font-family: inherit; font-size: 13px; font-weight: 900; line-height: 1; cursor: pointer;
+}
+#tab-score .psr-stp:active { transform: translateY(1px); background: rgba(234,179,8,.22); }
+
+/* 배려 타수 — 사람별 켜고 끄기 */
+#tab-score .psr-carelist {
+  display: grid; gap: 4px; margin: 0 0 12px; padding: 2px;
+}
+#tab-score .psr-care {
+  display: grid; grid-template-columns: minmax(0,1fr) 36px 36px 36px 46px;
+  align-items: center; gap: 4px; padding: 5px 6px; border-radius: 10px;
+  background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.07);
+}
+#tab-score .psr-care-nm {
+  font-size: 13px; font-weight: 900; color: #f1f5fb; letter-spacing: -.3px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+#tab-score .psr-care-nm i { font-style: normal; font-size: 9.5px; color: #8ea0b8; margin-left: 4px; }
+#tab-score .psr-ctog {
+  width: 34px; height: 34px; border-radius: 9px; border: 1.5px dashed #4a5769;
+  background: rgba(255,255,255,.14); font-size: 15px; line-height: 1; cursor: pointer;
+  opacity: .62;
+}
+#tab-score .psr-ctog.on {
+  opacity: 1; border-style: solid; border-color: #b98a0c;
+  background: linear-gradient(180deg, rgba(253,230,138,.92), rgba(234,179,8,.85));
+  box-shadow: 0 0 0 2px rgba(234,179,8,.20);
+}
+#tab-score .psr-ctog:active { transform: translateY(1px); }
+#tab-score .psr-care-hc {
+  font-size: 11.5px; font-weight: 900; color: #fde68a; text-align: right; white-space: nowrap;
+}
+
+/* ══════════ 스코어카드 🏁 한 줄 ══════════ */
+#tab-score .scb-card .scb-pace {
+  margin: 6px 0 0; padding: 3px 7px; border-radius: 8px;
+  font-size: 10.5px; font-weight: 900; letter-spacing: -.2px; color: #7a5a12;
+  background: linear-gradient(180deg,#fffdf2,#fdf6e0); border: 1px solid #f0dcae;
+  display: flex; align-items: center; gap: 5px;
+}
+#tab-score .scb-card .scb-pace b { color: #8a5a08; font-variant-numeric: tabular-nums; }
+#tab-score .scb-card .scb-pace em {
+  margin-left: auto; font-style: normal; font-size: 10.5px; font-weight: 900;
+  padding: 1px 7px; border-radius: 999px; background: #eef2f7; color: #475569;
+}
+#tab-score .scb-card .scb-pace.up em { background: #fff7e6; color: #b45309; }
+#tab-score .scb-card .scb-pace.dn em { background: #ecfdf5; color: #047857; }
+#tab-score .scb-card .scb-pace.even em { background: #eff6ff; color: #1d4ed8; }
+
+/* 순위표 🏁 배지 */
+#tab-score .scb-pace2 {
+  display: inline-block; margin-left: 4px; padding: 0 4px; border-radius: 999px;
+  font-size: 9px; font-weight: 900; letter-spacing: -.1px;
+  background: rgba(255,255,255,.10); color: #cbd5e1; vertical-align: 1px;
+}
+#tab-score .scb-pace2.up { background: rgba(251,191,36,.18); color: #fde68a; }
+#tab-score .scb-pace2.dn { background: rgba(74,222,128,.18); color: #bbf7d0; }
+#tab-score .scb-res-row .scb-pace2 { background: #f1f5f9; color: #64748b; }
+#tab-score .scb-res-row .scb-pace2.up { background: #fef3c7; color: #92400e; }
+#tab-score .scb-res-row .scb-pace2.dn { background: #ecfdf5; color: #047857; }
+
+/* ══════════ 8 공략 홀 카드 🏁 내 최고 ══════════ */
+#tab-strategy .yd-best {
+  display: flex; align-items: center; gap: 6px;
+  padding: 5px 9px 7px; border-top: 1px dashed #e2ead9; background: #fcfdf8;
+}
+#tab-strategy .yd-best-t {
+  font-size: 11px; font-weight: 900; color: #4b6b3f; letter-spacing: -.2px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+#tab-strategy .yd-best-t b { color: #14532d; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+#tab-strategy .yd-best-t i {
+  font-style: normal; margin-left: 3px; padding: 1px 5px; border-radius: 999px;
+  background: #eef3e8; color: #4b6b3f; font-size: 9.5px;
+}
+#tab-strategy .yd-best-btn {
+  margin-left: auto; min-height: 30px; padding: 0 10px; border-radius: 999px;
+  border: 1.5px solid #cfdcbe; background: #fff; color: #33552a;
+  font-family: inherit; font-size: 11px; font-weight: 900; cursor: pointer;
+}
+#tab-strategy .yd-best-btn:active { transform: translateY(1px); }
+#tab-strategy .yd-best-edit {
+  padding: 6px 9px 9px; background: #f7faf2; border-top: 1px dashed #e2ead9;
+  display: grid; gap: 6px;
+}
+#tab-strategy .yd-best-edit[hidden] { display: none; }
+#tab-strategy .yd-best-edit label {
+  font-size: 11.5px; font-weight: 900; color: #33552a; display: flex; align-items: center; gap: 6px;
+}
+#tab-strategy .yd-best-edit input {
+  width: 66px; min-height: 38px; padding: 0 8px; border-radius: 9px;
+  border: 1.5px solid #cfdcbe; background: #fff; color: #14301f;
+  font-family: inherit; font-size: 15px; font-weight: 900; text-align: center;
+}
+#tab-strategy .yd-best-btns { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+#tab-strategy .yd-best-btns button {
+  min-height: 40px; border-radius: 10px; font-family: inherit; font-size: 11.5px; font-weight: 900;
+  cursor: pointer; border: 1.5px solid #cfdcbe; background: #fff; color: #33552a;
+}
+#tab-strategy .yd-best-btns .save { background: linear-gradient(180deg,#22c55e,#15803d); color: #fff; border-color: #0f4725; }
+#tab-strategy .yd-best-btns .del { color: #9a3412; border-color: #f0d6c4; background: #fffaf6; }
+#tab-strategy .yd-best-btns button:active { transform: translateY(1px); }
+
+@media (max-width: 340px) {
+  #tab-score .psg-row { grid-template-columns: minmax(0,1fr) 46px 50px 40px; }
+  #tab-score .psr-care { grid-template-columns: minmax(0,1fr) 32px 32px 32px 42px; }
+  #tab-score .psr-ctog { width: 30px; height: 30px; font-size: 13px; }
+}
+
+</style>
 </head>
 <body>
 <script>/* v1.54b : 앱을 다시 열어도 저장된 9홀 테마로 첫 화면부터 (pg_app_theme_v1 → h1~h9) */try{var _pt=localStorage.getItem("pg_app_theme_v1");var _al={classic:"h1",cherry:"h2",masters:"h8",autumn:"h4",winter:"h7"};if(_pt&&_al[_pt])_pt=_al[_pt];if(_pt&&/^h[2-9]$/.test(_pt)){document.documentElement.setAttribute("data-pg-theme",_pt);var _mc={h2:"#8e1145",h3:"#0b4f68",h4:"#7c2d12",h5:"#2c4058",h6:"#f4efe2",h7:"#0d1526",h8:"#0f3d28",h9:"#2563eb"};var _m=document.querySelector('meta[name="theme-color"]');if(_m&&_mc[_pt])_m.setAttribute("content",_mc[_pt]);}}catch(e){}</script>
@@ -5509,7 +5882,7 @@ body.pg-notice-on .ai-fab { display: none; }
   <div class="header-top">
     <img class="brand-logo" src="icons/icon-draw-header.png?v=140b" alt="파크골프 경기위원장 앱 로고 — 잔디 위 원목 헤드와 4색 공" width="40" height="40" decoding="async">
     <div class="title" id="headerTitle">파크골프 경기위원장 조편성</div>
-    <span class="badge-ver">v1.60b</span>
+    <span class="badge-ver">v1.61b</span>
   </div>
   <div class="sub-status" id="headerStatus">참석 0명 · 선택 홀 0개 · 직전 이력 없음</div>
 </div>
@@ -5558,7 +5931,7 @@ body.pg-notice-on .ai-fab { display: none; }
         </div>
         <div class="mbr-board-hd">
           <span class="mbr-kick">Autumn Sports Day · Blue vs White</span>
-          <span class="mbr-vol" id="mbrVol">v1.60b</span>
+          <span class="mbr-vol" id="mbrVol">v1.61b</span>
         </div>
         <!-- v1.52b : 🎒 초등학교 가을 운동회 간판 — 만국기 줄 · 청팀/백팀 간판 글씨 · 석회 트랙선 · 단풍잎·호루라기 (전부 인라인 SVG) -->
         <h2 class="mbr-sign" aria-label="클럽하우스 출석·출전 명단">
@@ -26879,7 +27252,7 @@ html[data-pg-theme="h9"] .pgt-prev{ border-width:2px; }
       </section>
     </div>
     <div class="pgt-sheet-ft">
-      <span class="ver">© 2026 파크골프슈퍼마니아 · v1.60b</span>
+      <span class="ver">© 2026 파크골프슈퍼마니아 · v1.61b</span>
       <button type="button" class="pgt-ok" onclick="pgThemeInfoClose()">확인했습니다</button>
     </div>
   </div>
@@ -31315,5 +31688,959 @@ html[data-pg-theme] #dsseSheet .dsse-g-edit input{ background:#fff !important; c
 })();
 </script>
 
+<script id="psrV245Js">
+/* =====================================================================
+   v2.45 : 🎯 특별 순위 네 가지 · 🏁 어제의 나와 맞대결 (동작부)
+   ---------------------------------------------------------------------
+   ① 4 성적 탭 아래 「🎯 특별 순위 — 한 번 더 줄 세우기」 판
+      · 🏅 팀 합산      — 팀(조·클럽)별 합계·상위 3명·1인 평균으로 겨루기
+      · 🎲 비밀 코스 보정 — 추첨으로 정한 비밀 코스 하나는 셈에서 빼고, 남은 코스에서
+                          기준 파보다 더 친 만큼(파 대비)으로 겨루기 — 남은 코스 수가 다르면 코스당 평균
+      · ⭐ 승부처 코스    — 경기위원장이 정한 코스의 타수를 2배·1.5배로 치거나, 파 이하로 막으면 −3
+      · 🤝 배려 타수      — 여성·신입·어르신 조건별로 정해 둔 타수 빼기
+   ② 스코어카드·순위표에 🏁 내 최고 기록 대비 배지 (이 폰에 저장된 지난 라운드 기준)
+   ③ 8 공략 홀 카드에 🏁 내 최고 타수 기록·배지 (pg_stg_best_v1, 이 폰에만)
+   ---------------------------------------------------------------------
+   · 기본 순위(뒷코스부터 비교)·타수 입력·백업·인쇄/PDF·카톡 공유는 건드리지 않습니다(덧붙이기만).
+   · 타사 앱의 고유 용어·화면·계산을 옮겨 오지 않고, 우리 현장(경기위원장·동호회)의 말과
+     우리 앱의 코스(9홀) 단위 자료에 맞춰 이름·계산·안내 문구를 새로 지었습니다.
+   ===================================================================== */
+(function () {
+  "use strict";
+
+  var LS = "pg_special_rank_v1";
+  var LSB = "pg_stg_best_v1";
+  var S = null;              /* 특별 순위 설정 */
+  var G = { detail: false }; /* 어제의 나와 맞대결 — 자세히 보기 */
+  var tickTimer = null;
+
+  var ORDER = ["A", "B", "C", "D"];
+  var TAB_NAME = { team: "팀 합산", hidden: "비밀 코스 보정", bonus: "승부처 코스", care: "배려 타수" };
+
+  function $(id) { return document.getElementById(id); }
+  function esc(v) {
+    var s = (v == null) ? "" : String(v);
+    return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function toast(m) { try { showToast(m); } catch (e) {} }
+  function vibe(ms) { try { if (navigator.vibrate) navigator.vibrate(ms || 8); } catch (e) {} }
+  function nm(v) { if (v === "" || v == null) return null; var n = parseInt(v, 10); return isNaN(n) ? null : n; }
+  function stObj() { try { return (typeof state !== "undefined" && state) ? state : null; } catch (e) { return null; } }
+  function sign(n) { return (n > 0 ? "+" : (n < 0 ? "\u2212" : "")) + Math.abs(n); }
+
+  /* ---------------- 설정 읽기/쓰기 ---------------- */
+  function loadS() {
+    S = {
+      tab: "team", open: false,
+      teamMode: "sum",
+      hidden: "", bonus: "", bonusMode: "x2",
+      cw: 2, cn: 3, ce: 2, care: {},
+      target: ""
+    };
+    try {
+      var raw = localStorage.getItem(LS);
+      if (raw) {
+        var o = JSON.parse(raw) || {};
+        for (var k in o) { if (o[k] !== undefined && o[k] !== null) S[k] = o[k]; }
+      }
+    } catch (e) {}
+    if (!S.care || typeof S.care !== "object") S.care = {};
+    if (["team", "hidden", "bonus", "care"].indexOf(S.tab) < 0) S.tab = "team";
+    if (["sum", "top3", "avg"].indexOf(S.teamMode) < 0) S.teamMode = "sum";
+    if (["x2", "x15", "under"].indexOf(S.bonusMode) < 0) S.bonusMode = "x2";
+  }
+  function saveS() { try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) {} }
+
+  /* ---------------- 기본 자료 ---------------- */
+  function rows() {
+    var s = stObj(); if (!s) return [];
+    var list = Array.isArray(s.scores) ? s.scores : [];
+    var mode = s.scoreMode || "course";
+    var out = [];
+    list.forEach(function (x, i) {
+      var c = { A: nm(x.a), B: nm(x.b), C: nm(x.c), D: nm(x.d) };
+      var anyC = (c.A != null || c.B != null || c.C != null || c.D != null);
+      var total = null;
+      if (mode === "course") { if (anyC) total = (c.A || 0) + (c.B || 0) + (c.C || 0) + (c.D || 0); }
+      else total = nm(x.totalDirect);
+      if (total == null) return;
+      out.push({
+        i: i, name: String(x.name || ""), group: groupOf(x.groupLabel),
+        c: c, total: total,
+        played: ORDER.filter(function (k) { return c[k] != null; })
+      });
+    });
+    return out;
+  }
+  function groupOf(v) {
+    var g = String(v == null ? "" : v).trim();
+    if (!g || g === "-" || g === "—") return "소속 없음";
+    return g;
+  }
+  function isTotalMode() { var s = stObj(); return !!(s && s.scoreMode === "total"); }
+  function parOf(ck) {
+    try {
+      var p = scbCoursePar(String(ck).toUpperCase());
+      return (p == null || isNaN(p)) ? null : p;
+    } catch (e) { return null; }
+  }
+  function parEach() { /* 코스 하나(9홀)의 기준 파 — 모르면 36타(파4×9)로 계산 */
+    var o = { known: false };
+    ORDER.forEach(function (k) {
+      var p = parOf(k);
+      if (p != null) o.known = true;
+      o[k] = (p == null) ? 36 : p;
+    });
+    return o;
+  }
+  function rankBy(arr, valFn) {
+    arr.sort(function (a, b) {
+      var d = valFn(a) - valFn(b);
+      if (d) return d;
+      return String(a.name || a.g || "").localeCompare(String(b.name || b.g || ""), "ko");
+    });
+    var prev = null, rk = 0;
+    arr.forEach(function (r, i) {
+      var v = valFn(r);
+      if (prev === null || v !== prev) { rk = i + 1; prev = v; }
+      r.rank = rk;
+    });
+    return arr;
+  }
+  function memberOf(name) {
+    var s = stObj(); if (!s || !Array.isArray(s.members)) return null;
+    for (var i = 0; i < s.members.length; i++) { if (s.members[i] && s.members[i].name === name) return s.members[i]; }
+    return null;
+  }
+
+  /* =====================================================================
+     1. 🏅 팀 합산 — 팀(조·클럽)별로 겨루기
+     ===================================================================== */
+  function teamBoard() {
+    var rs = rows(), map = {}, order = [];
+    rs.forEach(function (r) {
+      if (!map[r.group]) { map[r.group] = []; order.push(r.group); }
+      map[r.group].push(r);
+    });
+    var arr = order.map(function (g) {
+      var ms = map[g].slice().sort(function (a, b) { return a.total - b.total; });
+      var sum = 0; ms.forEach(function (m) { sum += m.total; });
+      var top = ms.slice(0, 3);
+      var topSum = 0; top.forEach(function (m) { topSum += m.total; });
+      return {
+        g: g, name: g, ms: ms, n: ms.length, sum: sum,
+        top: top, topSum: topSum,
+        avg: Math.round((sum / ms.length) * 10) / 10
+      };
+    });
+    var valFn = (S.teamMode === "avg") ? function (o) { return o.avg; }
+      : (S.teamMode === "top3") ? function (o) { return o.topSum; }
+        : function (o) { return o.sum; };
+    return rankBy(arr, valFn);
+  }
+
+  /* =====================================================================
+     2. 🎲 비밀 코스 보정 — 우리 앱의 코스(9홀) 단위 방식
+        · 경기 전에 비밀 코스를 하나 뽑는다(끝날 때까지 공개하지 않음).
+        · 끝나면 그 코스는 셈에서 빼고, 남은 코스에서 기준 파보다 더 친 만큼(파 대비)으로 겨룬다.
+        · 한 코스에서 크게 무너져도 만회할 수 있고, 어느 코스가 빠지는지 모르니 끝까지 방심할 수 없다.
+        · 남은 코스 수가 사람마다 다를 수 있어 '코스 하나당 평균'으로 줄을 세운다.
+     ===================================================================== */
+  function hiddenBoard() {
+    var rs = rows(), H = S.hidden;
+    var pe = parEach();
+    if (!H) return { list: [], why: "noH", skipped: 0 };
+    var out = [], skipped = 0;
+    rs.forEach(function (r) {
+      var left = r.played.filter(function (ck) { return ck !== H; });
+      if (!left.length) { skipped++; return; }
+      var sum = 0, parN = 0;
+      left.forEach(function (ck) { sum += r.c[ck]; parN += pe[ck]; });
+      var over = sum - parN;
+      out.push({
+        name: r.name, group: r.group, rank: 0,
+        total: r.total, hiddenVal: r.c[H], leftN: left.length, leftTxt: left.join("·"),
+        sum: sum, parN: parN, over: over,
+        per: Math.round((over / left.length) * 10) / 10
+      });
+    });
+    return { list: rankBy(out, function (o) { return o.per; }), why: out.length ? "" : (skipped ? "skip" : "empty"), skipped: skipped };
+  }
+
+  /* =====================================================================
+     3. ⭐ 승부처 코스
+     ===================================================================== */
+  function bonusBoard() {
+    var rs = rows(), B = S.bonus;
+    if (!B) return { list: [], why: "noB" };
+    var out = [], skipped = 0;
+    rs.forEach(function (r) {
+      if (r.c[B] == null) { skipped++; return; }
+      var v = r.c[B], adj = null, note = "";
+      if (S.bonusMode === "x2") { adj = r.total + v; note = B + "코스 " + v + "타를 한 번 더"; }
+      else if (S.bonusMode === "x15") { adj = Math.round(r.total + v * 0.5); note = B + "코스 " + v + "타를 1.5배"; }
+      else {
+        var par = parOf(B);
+        if (par != null && v <= par) { adj = r.total - 3; note = B + "코스 파 이하(" + v + "타) — 3타 뺌"; }
+        else { adj = r.total; note = B + "코스 " + v + "타 · 파 넘음"; }
+      }
+      out.push({ name: r.name, group: r.group, total: r.total, bonusVal: v, adj: adj, note: note, rank: 0 });
+    });
+    return { list: rankBy(out, function (o) { return o.adj; }), why: out.length ? "" : (skipped ? "skip" : "empty") };
+  }
+
+  /* =====================================================================
+     4. 🤝 배려 타수
+     ===================================================================== */
+  function careState(name) {
+    var cur = S.care[name];
+    if (cur && typeof cur === "object") {
+      return { w: !!cur.w, n: !!cur.n, e: !!cur.e, auto: false };
+    }
+    var m = memberOf(name);
+    return {
+      w: !!(m && m.gender === "f"),
+      n: !!(m && m.newbie),
+      e: false, auto: true
+    };
+  }
+  function careStrokes(name) {
+    var c = careState(name), h = 0;
+    if (c.w) h += Number(S.cw) || 0;
+    if (c.n) h += Number(S.cn) || 0;
+    if (c.e) h += Number(S.ce) || 0;
+    return h;
+  }
+  function careBoard() {
+    var rs = rows();
+    var out = rs.map(function (r) {
+      var c = careState(r.name), h = careStrokes(r.name);
+      return {
+        name: r.name, group: r.group, total: r.total, hc: h,
+        tag: (c.w ? "👩 " : "") + (c.n ? "🌱 " : "") + (c.e ? "👵 " : ""),
+        net: r.total - h, rank: 0
+      };
+    });
+    return { list: rankBy(out, function (o) { return o.net; }) };
+  }
+
+  /* =====================================================================
+     🏁 어제의 나와 맞대결 — 이 폰에 저장된 지난 라운드에서 뽑는다
+     ===================================================================== */
+  function placeName() {
+    try { var c = getCurrentCourse(); return (c && c.name) ? c.name : ""; } catch (e) { return ""; }
+  }
+  function todayHoles() {
+    var s = stObj(); return (s && Array.isArray(s.holes)) ? s.holes.length : 0;
+  }
+  function scoreTotal(s, mode) {
+    if (!s) return null;
+    if (mode === "total") return nm(s.totalDirect);
+    var a = nm(s.a), b = nm(s.b), c = nm(s.c), d = nm(s.d);
+    if (a == null && b == null && c == null && d == null) return null;
+    return (a || 0) + (b || 0) + (c || 0) + (d || 0);
+  }
+  function paceData() {
+    var place = placeName(), holes = todayHoles();
+    var hist = [];
+    try { hist = (stObj() && Array.isArray(stObj().history)) ? stObj().history : []; } catch (e) { hist = []; }
+    var best = { A: {}, B: {}, C: {}, D: {} }, tBest = {};
+    var ref = null, refAt = -1;
+
+    function holeMismatch(h) { return !!(holes && h.holes && Number(h.holes) !== holes); }
+    function scan(strictPlace) {
+      hist.forEach(function (h, hi) {
+        if (!h || !Array.isArray(h.scores) || !h.scores.length) return;
+        var hp = String(h.place || "");
+        if (strictPlace && place && hp && hp !== place) return;
+        h.scores.forEach(function (s) {
+          var who = String((s && s.name) || "");
+          if (!who) return;
+          ORDER.forEach(function (ck) {
+            var v = nm(s[ck.toLowerCase()]);
+            if (v == null) return;
+            var cur = best[ck][who];
+            if (!cur || v < cur.v) best[ck][who] = { v: v, iso: h.iso || "" };
+          });
+          var t = scoreTotal(s, h.scoreMode);
+          if (t == null) return;
+          if (holeMismatch(h)) return;
+          var cur2 = tBest[who];
+          if (!cur2 || t < cur2.v) tBest[who] = { v: t, iso: h.iso || "", place: hp };
+        });
+        if (holeMismatch(h)) return;
+        var id = Number(h.id || 0) || (hist.length - hi);
+        if (id > refAt) { refAt = id; ref = h; }
+      });
+    }
+
+    scan(true);
+    var samePlace = Object.keys(tBest).length > 0;
+    if (!samePlace) {
+      best = { A: {}, B: {}, C: {}, D: {} }; tBest = {}; ref = null; refAt = -1;
+      scan(false);
+    }
+    return {
+      place: place, holes: holes, best: best, tBest: tBest, ref: ref,
+      samePlace: samePlace,
+      rounds: hist.filter(function (h) { return h && Array.isArray(h.scores) && h.scores.length; }).length
+    };
+  }
+
+  /* =====================================================================
+     화면 — 붙이기
+     ===================================================================== */
+  function mount() {
+    if ($("psrMount")) return true;
+    var rc = $("rankingResultCard");
+    if (!rc || !rc.parentNode) return false;
+    var box = document.createElement("div");
+    box.id = "psrMount";
+    box.innerHTML = paceHtml() + panelHtml();
+    rc.parentNode.insertBefore(box, rc.nextSibling);
+    if (box.addEventListener) box.addEventListener("click", onClick);
+    if (box.addEventListener) box.addEventListener("input", onInput);
+    if (box.addEventListener) box.addEventListener("change", onInput);
+    return true;
+  }
+
+  function panelHtml() {
+    return '' +
+      '<section class="psr" id="psrWrap" aria-label="특별 순위 네 가지">' +
+        '<div class="psr-top">' +
+          '<span class="psr-kick">OUR OWN BOARD</span>' +
+          '<button type="button" class="psr-fold" id="psrFold" data-act="fold">펼치기 ▾</button>' +
+        '</div>' +
+        '<div class="psr-title"><b>🎯 특별 순위 — 한 번 더 줄 세우기</b></div>' +
+        '<p class="psr-lead">기본 순위는 위에 그대로 있습니다. 오늘 모임 방식에 맞춰 <b>네 가지</b>로 다시 줄을 세워 보세요.</p>' +
+        '<div class="psr-body" id="psrBody" hidden>' +
+          '<div class="psr-tabs" role="tablist">' +
+            '<button type="button" class="psr-tab" role="tab" data-act="tab" data-k="team">🏅 팀 합산</button>' +
+            '<button type="button" class="psr-tab" role="tab" data-act="tab" data-k="hidden">🎲 비밀 코스</button>' +
+            '<button type="button" class="psr-tab" role="tab" data-act="tab" data-k="bonus">⭐ 승부처 코스</button>' +
+            '<button type="button" class="psr-tab" role="tab" data-act="tab" data-k="care">🤝 배려 타수</button>' +
+          '</div>' +
+          '<div class="psr-pane" id="psrPane"></div>' +
+        '</div>' +
+      '</section>';
+  }
+  function paceHtml() {
+    return '' +
+      '<section class="psg" id="psgWrap" aria-label="어제의 나와 맞대결">' +
+        '<div class="psg-top">' +
+          '<span class="psg-kick">MY PACE</span>' +
+          '<button type="button" class="psg-fold" data-act="gfold" id="psgFold">자세히 ▾</button>' +
+        '</div>' +
+        '<div class="psg-title"><b>🏁 어제의 나와 맞대결</b></div>' +
+        '<div class="psg-body" id="psgBody"></div>' +
+      '</section>';
+  }
+
+  /* ---------------- 공통 조각 ---------------- */
+  function chip(act, k, label, on) {
+    return '<button type="button" class="psr-chip' + (on ? " on" : "") + '"' +
+      ' data-act="' + act + '" data-k="' + k + '">' + label + '</button>';
+  }
+  function rowHtml(o) {
+    return '<div class="psr-row' + (o.rank && o.rank <= 3 ? " top" + o.rank : "") + '">' +
+      '<span class="psr-rk">' + (o.rank ? (o.rank === 1 ? "🥇" : o.rank === 2 ? "🥈" : o.rank === 3 ? "🥉" : o.rank) : "·") + '</span>' +
+      '<span class="psr-nm"><b>' + esc(o.name) + '</b>' + (o.group ? '<i>' + esc(o.group) + '</i>' : '') + '</span>' +
+      '<span class="psr-val">' + esc(o.value) + (o.unit === "" ? "" : '<small>' + (o.unit || "타") + '</small>') + '</span>' +
+      (o.sub ? '<span class="psr-sub">' + o.sub + '</span>' : '') +
+      '</div>';
+  }
+  function emptyHtml(txt) { return '<p class="psr-empty">' + txt + '</p>'; }
+  function copyBtn(act) { return '<button type="button" class="psr-copy" data-act="' + act + '">📋 카톡용으로 복사</button>'; }
+
+  /* ---------------- ① 팀 합산 ---------------- */
+  function paneTeam() {
+    var list = teamBoard();
+    var modeTxt = S.teamMode === "avg" ? "1인 평균" : (S.teamMode === "top3" ? "상위 3명 합계" : "팀 전체 합계");
+    var s = '<div class="psr-set"><span class="psr-set-l">겨루는 방식</span>' +
+      chip("team", "sum", "팀 전체 합계", S.teamMode === "sum") +
+      chip("team", "top3", "상위 3명", S.teamMode === "top3") +
+      chip("team", "avg", "1인 평균", S.teamMode === "avg") + '</div>';
+    s += '<p class="psr-note">팀마다 인원이 다를 때는 <b>1인 평균</b>이나 <b>상위 3명</b>으로 겨루면 공평합니다. 팀 이름은 <b>3 조편성</b>에서 불러온 조 이름을 그대로 씁니다.</p>';
+    if (!list.length) return s + emptyHtml("아직 타수가 없습니다. 위 스코어카드에 타수를 넣으면 팀별 합산이 바로 나옵니다.");
+    if (list.length === 1 && list[0].g === "소속 없음") {
+      return s + emptyHtml("조 이름이 없습니다. <b>[📥 조편성 명단 불러오기]</b>로 명단을 가져오면 팀별로 겨룰 수 있습니다.");
+    }
+    s += '<div class="psr-list">';
+    list.forEach(function (o) {
+      var mem = o.ms.map(function (m) { return esc(m.name) + " " + m.total; }).join(" · ");
+      s += rowHtml({
+        rank: o.rank, name: o.g,
+        group: o.n + "명",
+        value: (S.teamMode === "avg") ? o.avg : (S.teamMode === "top3" ? o.topSum : o.sum),
+        sub: '<span class="psr-mems">' + mem + '</span>' +
+          (S.teamMode === "top3" ? '<span class="psr-tagx">상위 ' + o.top.length + '명</span>' : '')
+      });
+    });
+    s += '</div>';
+    s += '<div class="psr-foot">' + copyBtn("copyTeam") + '</div>';
+    return s;
+  }
+
+  /* ---------------- ② 비밀 코스 보정 ---------------- */
+  function paneHidden() {
+    var r = hiddenBoard();
+    var s = '<div class="psr-set"><span class="psr-set-l">비밀 코스</span>' +
+      ORDER.map(function (k) { return chip("hidden", k, k + "코스", S.hidden === k); }).join("") +
+      '<button type="button" class="psr-chip draw" data-act="hiddenDraw">🎲 뽑기</button></div>';
+    s += '<p class="psr-note">경기 전에 <b>비밀 코스</b> 하나를 뽑아 둡니다(끝날 때까지 알리지 않음). 끝나면 그 코스는 <b>셈에서 빼고</b>, 남은 코스에서 <b>기준 파보다 더 친 만큼</b>으로 겨룹니다. 한 코스에서 크게 무너저도 만회할 수 있고, 어느 코스가 빠지는지 모르니 끝까지 방심할 수 없습니다. 남은 코스 수가 다를 때는 <b>코스 하나당 평균</b>으로 줄을 세웁니다.</p>';
+    if (isTotalMode()) return s + emptyHtml("지금은 <b>합계 타수만</b> 넣는 중입니다. 코스별(A~D) 타수가 있어야 비밀 코스를 빼고 셀 수 있습니다 — 위 <b>[🧾 홀별 상세]</b>로 바꿔 주세요.");
+    if (r.why === "noH") return s + emptyHtml("비밀 코스를 <b>A~D</b> 중에서 하나 골라 주세요. <b>🎲 뽑기</b>를 누르면 무작위로 정해집니다.");
+    if (!r.list.length) return s + emptyHtml("오늘 타수가 있는 분이 아직 없습니다.");
+    s += '<div class="psr-list">';
+    r.list.forEach(function (o) {
+      s += rowHtml({
+        rank: o.rank, name: o.name, group: o.group, unit: "",
+        value: (o.over > 0 ? "+" + o.over : (o.over === 0 ? "±0" : o.over)),
+        sub: '<span class="psr-mems">남은 ' + o.leftTxt + '코스 ' + o.leftN + '개 · ' + o.sum + '타 · 기준 파 ' + o.parN +
+          (o.leftN > 1 ? ' · 코스당 ' + (o.per > 0 ? "+" + o.per : o.per) : '') + ' · 낸 타수 ' + o.total + '</span>'
+      });
+    });
+    s += '</div>';
+    if (r.skipped) s += '<p class="psr-note">· ' + r.skipped + '명은 남은 코스가 없어(비밀 코스만 침) 순위에서 빠졌습니다.</p>';
+    s += '<div class="psr-foot">' + copyBtn("copyHidden") + '</div>';
+    return s;
+  }
+
+  /* ---------------- ③ 승부처 코스 ---------------- */
+  function paneBonus() {
+    var r = bonusBoard();
+    var s = '<div class="psr-set"><span class="psr-set-l">승부처 코스</span>' +
+      ORDER.map(function (k) { return chip("bonus", k, k + "코스", S.bonus === k); }).join("") + '</div>';
+    s += '<div class="psr-set"><span class="psr-set-l">셈하는 법</span>' +
+      chip("bonusMode", "x2", "두 배로 치기", S.bonusMode === "x2") +
+      chip("bonusMode", "x15", "1.5배로 치기", S.bonusMode === "x15") +
+      chip("bonusMode", "under", "파 이하 −3", S.bonusMode === "under") + '</div>';
+    s += '<p class="psr-note">경기위원장이 오늘의 <b>승부처 코스</b>를 정해 두면, 그 코스를 잘 막은 분이 위로 올라옵니다. <b>파 이하 −3</b>은 그 코스를 기준 파 이하로 막았을 때만 3타를 빼 줍니다.</p>';
+    if (isTotalMode()) return s + emptyHtml("지금은 <b>합계 타수만</b> 넣는 중입니다. 코스별(A~D) 타수가 있어야 승부처 코스를 셀 수 있습니다 — 위 <b>[🧾 홀별 상세]</b>로 바꿔 주세요.");
+    if (r.why === "noB") return s + emptyHtml("승부처로 삼을 코스를 <b>A~D</b> 중에서 하나 골라 주세요.");
+    if (!r.list.length) return s + emptyHtml("그 코스 타수가 들어 있는 분이 없습니다. 코스별(A~D)로 타수를 넣어 주세요.");
+    s += '<div class="psr-list">';
+    r.list.forEach(function (o) {
+      s += rowHtml({
+        rank: o.rank, name: o.name, group: o.group, value: o.adj,
+        sub: '<span class="psr-mems">낸 타수 ' + o.total + ' · ' + esc(o.note) + '</span>'
+      });
+    });
+    s += '</div>';
+    s += '<div class="psr-foot">' + copyBtn("copyBonus") + '</div>';
+    return s;
+  }
+
+  /* ---------------- ④ 배려 타수 ---------------- */
+  function stepBtn(k, d, label) {
+    return '<button type="button" class="psr-stp" data-act="cr" data-k="' + k + '" data-d="' + d + '" aria-label="' + esc(label) + '">' + (d > 0 ? "＋" : "−") + '</button>';
+  }
+  function careRankHtml() {
+    var b = careBoard();
+    var s = '<div class="psr-list">';
+    b.list.forEach(function (o) {
+      s += rowHtml({
+        rank: o.rank, name: o.name, group: o.group, value: o.net,
+        sub: '<span class="psr-mems">낸 타수 ' + o.total + (o.hc ? ' · 배려 <b>' + sign(-o.hc) + '</b> ' + o.tag : ' · 배려 없음') + '</span>'
+      });
+    });
+    s += '</div>';
+    s += '<div class="psr-foot">' + copyBtn("copyCare") + '</div>';
+    return s;
+  }
+  function paneCare() {
+    var rs = rows();
+    var s = '<div class="psr-set psr-set-3"><span class="psr-set-l">조건별로 빼 줄 타수</span>' +
+      '<span class="psr-rule"><b>👩 여성</b>' + stepBtn("cw", -1, "여성 타수 줄이기") + '<i>' + S.cw + '</i>' + stepBtn("cw", 1, "여성 타수 늘리기") + '</span>' +
+      '<span class="psr-rule"><b>🌱 신입</b>' + stepBtn("cn", -1, "신입 타수 줄이기") + '<i>' + S.cn + '</i>' + stepBtn("cn", 1, "신입 타수 늘리기") + '</span>' +
+      '<span class="psr-rule"><b>👵 어르신</b>' + stepBtn("ce", -1, "어르신 타수 줄이기") + '<i>' + S.ce + '</i>' + stepBtn("ce", 1, "어르신 타수 늘리기") + '</span>' +
+      '</div>';
+    s += '<p class="psr-note">이름 옆 <b>👩 🌱 👵</b>를 눌러 켜고 끕니다. <b>👩·🌱는 명단에 적힌 대로</b> 미리 켜 두었고, <b>👵는 경기위원장이 직접</b> 눌러 주세요.</p>';
+    if (!rs.length) return s + emptyHtml("아직 타수가 없습니다. 타수를 넣으면 배려 타수 순위가 나옵니다.");
+    s += '<div class="psr-carelist">';
+    rs.forEach(function (r) {
+      var c = careState(r.name), h = careStrokes(r.name);
+      s += '<div class="psr-care" data-nm="' + esc(r.name) + '">' +
+        '<span class="psr-care-nm">' + esc(r.name) + (r.group !== "소속 없음" ? '<i>' + esc(r.group) + '</i>' : '') + '</span>' +
+        '<button type="button" class="psr-ctog' + (c.w ? " on" : "") + '" data-act="care" data-n="' + esc(r.name) + '" data-k="w" aria-pressed="' + (c.w ? "true" : "false") + '" aria-label="여성 배려">👩</button>' +
+        '<button type="button" class="psr-ctog' + (c.n ? " on" : "") + '" data-act="care" data-n="' + esc(r.name) + '" data-k="n" aria-pressed="' + (c.n ? "true" : "false") + '" aria-label="신입 배려">🌱</button>' +
+        '<button type="button" class="psr-ctog' + (c.e ? " on" : "") + '" data-act="care" data-n="' + esc(r.name) + '" data-k="e" aria-pressed="' + (c.e ? "true" : "false") + '" aria-label="어르신 배려">👵</button>' +
+        '<span class="psr-care-hc">' + (h ? sign(-h) + '타' : '—') + '</span>' +
+        '</div>';
+    });
+    s += '</div>';
+    s += '<div class="psr-caretail">' + careRankHtml() + '</div>';
+    return s;
+  }
+  /* 배려 타수 — 사람 목록은 그대로 두고 규칙 숫자·순위표만 다시 그린다(스크롤·손가락 위치 유지) */
+  function careRefresh() {
+    var pane = $("psrPane");
+    if (!pane) return;
+    var nums = pane.querySelectorAll(".psr-rule i");
+    if (nums.length === 3) { nums[0].textContent = S.cw; nums[1].textContent = S.cn; nums[2].textContent = S.ce; }
+    var list = pane.querySelectorAll(".psr-carelist .psr-care");
+    for (var i = 0; i < list.length; i++) {
+      var who = list[i].getAttribute("data-nm");
+      if (!who) continue;
+      var h = careStrokes(who);
+      var hc = list[i].querySelector(".psr-care-hc");
+      if (hc) hc.textContent = (h ? sign(-h) + '타' : '—');
+    }
+    var tail = pane.querySelector(".psr-caretail");
+    if (tail) tail.innerHTML = careRankHtml();
+  }
+
+  /* ---------------- 판 그리기 ---------------- */
+  function renderPanel() {
+    if (!S) loadS();
+    var wrap = $("psrWrap");
+    if (!wrap) return;
+    var fold = $("psrFold");
+    if (fold) fold.textContent = S.open ? "접기 ▴" : "펼치기 ▾";
+    var body = $("psrBody");
+    if (body) body.hidden = !S.open;
+    var tabs = wrap.querySelectorAll(".psr-tab");
+    for (var i = 0; i < tabs.length; i++) {
+      var on = tabs[i].getAttribute("data-k") === S.tab;
+      tabs[i].classList.toggle("on", on);
+      tabs[i].setAttribute("aria-selected", on ? "true" : "false");
+    }
+    wrap.setAttribute("data-tab", S.tab);
+    if (!S.open) return;
+    var pane = $("psrPane");
+    if (!pane) return;
+    var html = (S.tab === "hidden") ? paneHidden() : (S.tab === "bonus") ? paneBonus() : (S.tab === "care") ? paneCare() : paneTeam();
+    pane.innerHTML = html;
+  }
+
+  /* ---------------- 🏁 어제의 나와 맞대결 ---------------- */
+  function psgRender() {
+    var box = $("psgBody");
+    if (!box) return;
+    var g = paceData();
+    var rs = rows();
+    var fold = $("psgFold");
+    if (fold) fold.textContent = G.detail ? "접기 ▴" : "자세히 ▾";
+
+    if (!g.rounds) {
+      box.innerHTML = '<p class="psg-empty">저장된 지난 라운드가 없습니다. 오늘 타수를 넣고 <b>[＋ 이번 라운드 저장]</b>을 누르면, 다음 라운드부터 <b>어제의 나</b>와 겨룰 수 있습니다.</p>';
+      return;
+    }
+    var refTxt = g.samePlace
+      ? ("이 구장" + (g.holes ? " · " + g.holes + "홀" : "") + "에 저장된 지난 기록")
+      : "이 구장 기록이 없어 다른 구장 지난 기록까지 함께 봄";
+    if (g.ref) refTxt += " · 최근 " + (g.ref.iso || g.ref.date || "") + (g.ref.place ? " (" + g.ref.place + ")" : "");
+
+    var mine = 0, theirs = 0, cnt = 0;
+    rs.forEach(function (r) {
+      var b = g.tBest[r.name];
+      if (!b) return;
+      mine += r.total; theirs += b.v; cnt++;
+    });
+    var pace = cnt ? (theirs - mine) : null;
+
+    var ck = "A";
+    try { scbInit(); ck = (SC && SC.course) ? SC.course : "A"; } catch (e) { ck = "A"; }
+    var cNow = 0, cBest = 0, cCnt = 0;
+    if ((stObj() || {}).scoreMode !== "total") {
+      rs.forEach(function (r) {
+        var v = r.c[ck], b = g.best[ck] && g.best[ck][r.name];
+        if (v == null || !b) return;
+        cNow += v; cBest += b.v; cCnt++;
+      });
+    }
+
+    var s = '';
+    s += '<p class="psg-ref">기준 — ' + esc(refTxt) + '</p>';
+    s += '<div class="psg-pace">';
+    if (cnt) {
+      s += '<div class="psg-pace-main">' +
+        '<span class="psg-pace-l">오늘 ' + cnt + '명 합계</span>' +
+        '<b>' + mine + '</b><span class="psg-pace-vs">지난 최고 합 ' + theirs + '</span>' +
+        '<em class="' + (pace > 0 ? "up" : (pace < 0 ? "dn" : "")) + '">' + (pace === 0 ? "나란히" : (pace > 0 ? Math.abs(pace) + "타 앞섬" : Math.abs(pace) + "타 뒤짐")) + '</em>' +
+        '</div>';
+    } else {
+      s += '<div class="psg-pace-main"><span class="psg-pace-l">오늘 기록한 분 중 이 구장 최고 기록이 있는 분이 아직 없습니다</span></div>';
+    }
+    if (cCnt) {
+      s += '<div class="psg-pace-sub">' + ck + '코스 — 지금 ' + cNow + '타 · 지난 최고 합 ' + cBest + '타 · ' +
+        (cNow === cBest ? "나란히" : (cNow < cBest ? (cBest - cNow) + "타 앞섬" : (cNow - cBest) + "타 뒤짐")) + '</div>';
+    }
+    s += '</div>';
+    s += '<div class="psg-target"><label for="psgTarget">🎯 모두 같은 목표로 겨룰 때</label>' +
+      '<input type="number" inputmode="numeric" id="psgTarget" data-act="gtarget" min="30" max="400" step="1" placeholder="예: 88" value="' + esc(S.target) + '"><span>타</span></div>';
+    if (S.target) {
+      var tv = Number(S.target) || 0;
+      var over = 0, under = 0;
+      rs.forEach(function (r) { if (r.total <= tv) under++; else over++; });
+      s += '<p class="psg-targetsum">목표 ' + tv + '타 — 목표 안에 든 분 <b>' + under + '명</b> · 넘은 분 <b>' + over + '</b>명</p>';
+    }
+    if (G.detail) {
+      s += '<div class="psg-list">';
+      var arr = rs.slice().sort(function (a, b) { return a.total - b.total; });
+      arr.forEach(function (r) {
+        var b2 = g.tBest[r.name];
+        var d = b2 ? (r.total - b2.v) : null;
+        s += '<div class="psg-row">' +
+          '<span class="psg-nm">' + esc(r.name) + '</span>' +
+          '<span class="psg-t">' + r.total + '<small>타</small></span>' +
+          (b2 ? '<span class="psg-b">최고 ' + b2.v + '</span><span class="psg-d ' + (d > 0 ? "up" : (d < 0 ? "dn" : "")) + '">' + (d === 0 ? "±0" : sign(d)) + '</span>'
+            : '<span class="psg-b">첫 기록</span><span class="psg-d">—</span>') +
+          '</div>';
+      });
+      s += '</div>';
+    }
+    s += '<p class="psg-note">🏁 최고 기록은 이 폰에 저장된 지난 라운드에서만 뽑습니다. 스코어카드마다 <b>내 최고</b>가 함께 보입니다.</p>';
+    box.innerHTML = s;
+  }
+
+  /* ---------------- 입력·클릭 ---------------- */
+  function onClick(e) {
+    var t = e.target;
+    while (t && t !== e.currentTarget && !(t.getAttribute && t.getAttribute("data-act"))) t = t.parentNode;
+    if (!t || t === e.currentTarget) return;
+    var act = t.getAttribute("data-act");
+    var k = t.getAttribute("data-k");
+    if (!act) return;
+    if (act === "fold") { S.open = !S.open; saveS(); vibe(9); renderPanel(); return; }
+    if (act === "tab") { S.tab = k; saveS(); vibe(8); renderPanel(); return; }
+    if (act === "team") { S.teamMode = k; saveS(); vibe(8); renderPanel(); return; }
+    if (act === "hidden") { S.hidden = (S.hidden === k) ? "" : k; saveS(); vibe(9); renderPanel(); return; }
+    if (act === "hiddenDraw") {
+      var rs = rows(), have = ORDER.filter(function (c) {
+        return rs.some(function (r) { return r.c[c] != null && r.played.length > 1; });
+      });
+      if (!have.length) { toast("먼저 코스별 타수를 넣어 주세요."); return; }
+      S.hidden = have[Math.floor(Math.random() * have.length)];
+      saveS(); vibe(16);
+      toast("🎲 오늘의 비밀 코스는 " + S.hidden + "코스입니다 — 끝날 때까지 알리지 마세요.");
+      renderPanel(); return;
+    }
+    if (act === "bonus") { S.bonus = (S.bonus === k) ? "" : k; saveS(); vibe(9); renderPanel(); return; }
+    if (act === "bonusMode") { S.bonusMode = k; saveS(); vibe(8); renderPanel(); return; }
+    if (act === "cr") {
+      var d = Number(t.getAttribute("data-d")) || 0;
+      var v = Number(S[k]) || 0;
+      v = Math.max(0, Math.min(9, v + d));
+      S[k] = v; saveS(); vibe(8);
+      careRefresh(); return;
+    }
+    if (act === "care") {
+      var who = t.getAttribute("data-n");
+      if (!who) return;
+      var cur = careState(who);
+      var nxt = { w: cur.w, n: cur.n, e: cur.e };
+      nxt[k] = !nxt[k];
+      S.care[who] = nxt; saveS(); vibe(9);
+      t.classList.toggle("on", !!nxt[k]);
+      t.setAttribute("aria-pressed", nxt[k] ? "true" : "false");
+      careRefresh(); return;
+    }
+    if (act === "gfold") { G.detail = !G.detail; vibe(8); psgRender(); return; }
+    if (act === "copyTeam") { copyBoard("team"); return; }
+    if (act === "copyHidden") { copyBoard("hidden"); return; }
+    if (act === "copyBonus") { copyBoard("bonus"); return; }
+    if (act === "copyCare") { copyBoard("care"); return; }
+  }
+  function onInput(e) {
+    var t = e.target;
+    if (!t || !t.getAttribute) return;
+    if (t.getAttribute("data-act") !== "gtarget") return;
+    S.target = t.value === "" ? "" : String(Math.max(0, Math.min(400, Number(t.value) || 0)));
+    saveS();
+    if (document.activeElement === t) return; /* 입력 중에는 다시 그리지 않는다 */
+    psgRender();
+  }
+
+  /* ---------------- 카톡용 글 ---------------- */
+  function boardText(kind) {
+    var s = stObj() || {};
+    var title = String(s.eventTitle || "").trim() || "파크골프 라운딩";
+    var date = "";
+    try { date = formatKoreanDate(s.eventDate) || ""; } catch (e) { date = s.eventDate || ""; }
+    var lines = [];
+    if (kind === "team") {
+      var list = teamBoard();
+      if (!list.length) return "";
+      var modeTxt = S.teamMode === "avg" ? "1인 평균" : (S.teamMode === "top3" ? "상위 3명 합계" : "팀 전체 합계");
+      lines.push("🏅 [" + title + "] 팀 합산 순위 (" + modeTxt + ")");
+      lines.push("📅 " + date);
+      lines.push("━━━━━━━━━━━━━━");
+      list.forEach(function (o) {
+        var v = (S.teamMode === "avg") ? o.avg : (S.teamMode === "top3" ? o.topSum : o.sum);
+        lines.push((o.rank === 1 ? "🥇 " : o.rank === 2 ? "🥈 " : o.rank === 3 ? "🥉 " : o.rank + "위 ") + o.g + " : " + v + "타 (" + o.n + "명)");
+      });
+    } else if (kind === "hidden") {
+      var h = hiddenBoard();
+      if (!h.list.length) return "";
+      lines.push("🎲 [" + title + "] 비밀 코스 보정 순위");
+      lines.push("📅 " + date + " · 비밀 코스 " + S.hidden + " (셈에서 뺌)");
+      lines.push("━━━━━━━━━━━━━━");
+      h.list.forEach(function (o) {
+        lines.push((o.rank === 1 ? "🥇 " : o.rank === 2 ? "🥈 " : o.rank === 3 ? "🥉 " : o.rank + "위 ") +
+          o.name + " : 파 대비 " + (o.over > 0 ? "+" + o.over : (o.over === 0 ? "±0" : o.over)) +
+          " (남은 " + o.leftTxt + "코스 " + o.sum + "타 · 낸 타수 " + o.total + ")");
+      });
+      lines.push("· " + S.hidden + "코스는 빼고, 남은 코스에서 기준 파보다 더 친 만큼으로 줄을 세웠습니다.");
+    } else if (kind === "bonus") {
+      var b = bonusBoard();
+      if (!b.list.length) return "";
+      var mTxt = S.bonusMode === "x2" ? "두 배" : (S.bonusMode === "x15" ? "1.5배" : "파 이하 −3");
+      lines.push("⭐ [" + title + "] 승부처 코스 순위 (" + S.bonus + "코스 · " + mTxt + ")");
+      lines.push("📅 " + date);
+      lines.push("━━━━━━━━━━━━━━");
+      b.list.forEach(function (o) {
+        lines.push((o.rank === 1 ? "🥇 " : o.rank === 2 ? "🥈 " : o.rank === 3 ? "🥉 " : o.rank + "위 ") + o.name + " : " + o.adj + "타 (낸 타수 " + o.total + ")");
+      });
+    } else if (kind === "care") {
+      var c = careBoard();
+      if (!c.list.length) return "";
+      lines.push("🤝 [" + title + "] 배려 타수 순위");
+      lines.push("📅 " + date + " · 여성 −" + S.cw + " · 신입 −" + S.cn + " · 어르신 −" + S.ce);
+      lines.push("━━━━━━━━━━━━━━");
+      c.list.forEach(function (o) {
+        lines.push((o.rank === 1 ? "🥇 " : o.rank === 2 ? "🥈 " : o.rank === 3 ? "🥉 " : o.rank + "위 ") + o.name + " : " + o.net + "타 (낸 타수 " + o.total + (o.hc ? " · 배려 −" + o.hc : "") + ")");
+      });
+    }
+    lines.push("━━━━━━━━━━━━━━");
+    var dir = String(s.eventDirector || "").trim();
+    lines.push(dir ? "⛳ 즐겁고 안전한 라운딩 되세요! (" + dir + ")" : "⛳ 즐겁고 안전한 라운딩 되세요!");
+    return lines.join("\n");
+  }
+  function copyBoard(kind) {
+    var txt = boardText(kind);
+    if (!txt) { toast("복사할 순위가 아직 없습니다."); return; }
+    try { fallbackCopyText(txt); } catch (e) {}
+    vibe(12);
+    toast("📋 " + (TAB_NAME[kind] || "") + " 순위를 복사했습니다 — 카톡에 붙여 넣으세요.");
+  }
+
+  /* =====================================================================
+     스코어카드·순위표에 🏁 배지
+     ===================================================================== */
+  function decorDeck() {
+    var box = $("scoreInputContainer");
+    if (!box) return;
+    var s = stObj(); if (!s) return;
+    var isCourse = s.scoreMode !== "total";
+    var ck = "A";
+    try { scbInit(); ck = (SC && SC.course) ? SC.course : "A"; } catch (e) {}
+    var cards = box.querySelectorAll(".scb-card");
+    if (!cards.length) return;
+    var g = paceData();
+    for (var i = 0; i < cards.length; i++) {
+      var card = cards[i];
+      var idx = parseInt(card.getAttribute("data-i"), 10);
+      var row = (s.scores || [])[idx];
+      if (!row) continue;
+      var name = String(row.name || "");
+      var best = isCourse ? (g.best[ck] && g.best[ck][name]) : g.tBest[name];
+      var old = card.querySelector(".scb-pace");
+      if (old && old.parentNode) old.parentNode.removeChild(old);
+      if (!best) continue;
+      var now = isCourse ? nm(row[ck.toLowerCase()]) : nm(row.totalDirect);
+      var d = (now == null) ? null : now - best.v;
+      var el = document.createElement("p");
+      el.className = "scb-pace" + (d == null ? "" : (d < 0 ? " dn" : (d > 0 ? " up" : " even")));
+      el.innerHTML = "🏁 내 최고 <b>" + best.v + "</b>" + (isCourse ? " (" + ck + "코스)" : " (합계)") +
+        (d == null ? "" : ' <em>' + (d === 0 ? "나란히" : sign(d)) + "</em>");
+      var anchor = card.querySelector(".scb-step-row") || card.querySelector(".scb-chips");
+      if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(el, anchor.nextSibling);
+      else card.appendChild(el);
+    }
+  }
+  function decorBoard() {
+    var s = stObj(); if (!s) return;
+    var g = paceData();
+    [$("scbBoard"), $("rankingResultTable")].forEach(function (host) {
+      if (!host) return;
+      var rowsEl = host.querySelectorAll(".scb-row, .scb-res-row");
+      for (var i = 0; i < rowsEl.length; i++) {
+        var el = rowsEl[i];
+        var nmEl = el.querySelector(".scb-nm b");
+        if (!nmEl) continue;
+        var old = el.querySelector(".scb-pace2");
+        if (old && old.parentNode) old.parentNode.removeChild(old);
+        var who = String(nmEl.textContent || "").trim();
+        var b = g.tBest[who];
+        if (!b) continue;
+        var totEl = el.querySelector(".scb-tot");
+        var tot = totEl ? parseInt(totEl.textContent, 10) : NaN;
+        if (isNaN(tot)) continue;
+        var d = tot - b.v;
+        var sp = document.createElement("span");
+        sp.className = "scb-pace2" + (d < 0 ? " dn" : (d > 0 ? " up" : " even"));
+        sp.textContent = "🏁" + (d === 0 ? "±0" : sign(d));
+        sp.title = "내 최고 " + b.v + "타 대비";
+        var sub = el.querySelector(".scb-nm span");
+        if (sub) sub.appendChild(sp); else nmEl.parentNode.appendChild(sp);
+      }
+    });
+  }
+
+  function refreshAll() {
+    if (!mount()) return;
+    renderPanel();
+    psgRender();
+    decorDeck();
+    decorBoard();
+    decorHoles();
+  }
+  function schedule() {
+    if (tickTimer) return;
+    tickTimer = setTimeout(function () {
+      tickTimer = null;
+      try { refreshAll(); } catch (e) {}
+    }, 120);
+  }
+
+  /* ---------------- 기존 함수에 얹기 ---------------- */
+  function wrap(name, after) {
+    var orig = window[name];
+    if (typeof orig !== "function") return;
+    window[name] = function () {
+      var r = orig.apply(this, arguments);
+      try { after(); } catch (e) {}
+      return r;
+    };
+  }
+  wrap("scbLiveRefresh", function () { schedule(); });
+  wrap("scbAfterChange", function () { schedule(); });
+  wrap("scbInputs", function () { schedule(); });
+  wrap("calculateRankings", function () { schedule(); });
+  wrap("switchTab", function () { schedule(); setTimeout(function () { try { decorHoles(); } catch (e) {} }, 500); });
+
+  /* 8 공략 홀 카드 — 🏁 내 최고 타수 */
+  function bestAll() {
+    try { var o = JSON.parse(localStorage.getItem(LSB) || "{}"); return (o && typeof o === "object") ? o : {}; } catch (e) { return {}; }
+  }
+  function bestKey(slug, ck, hn) { return slug + "|" + ck + "|" + hn; }
+  function bestGet(slug, ck, hn) {
+    var v = bestAll()[bestKey(slug, ck, hn)];
+    return (v && typeof v === "object" && v.t != null) ? v : null;
+  }
+  function bestBadgeFor(slug, ck, hn, h) {
+    var b = bestGet(slug, ck, hn);
+    var par = null;
+    try { par = (h && ypnKnown(h)) ? ypnParSafe(h) : null; } catch (e) { par = null; }
+    var d = (b && par) ? (b.t - par) : null;
+    return '<div class="yd-best" id="ydBest-' + slug + "-" + ck + "-" + hn + '">' +
+      '<span class="yd-best-t">🏁 내 최고 ' + (b ? '<b>' + b.t + '타</b>' + (d == null ? "" : ' <i>' + (d === 0 ? "파" : (d > 0 ? "+" + d : d)) + '</i>') : '<b>—</b>') + '</span>' +
+      '<button type="button" class="yd-best-btn" onclick="pgBestEdit(\'' + slug + "','" + ck + "'," + hn + ')">기록</button>' +
+      '</div>';
+  }
+  function bestStripFor(slug, ck, hn, h) {
+    var b = bestGet(slug, ck, hn);
+    return bestBadgeFor(slug, ck, hn, h) +
+      '' +
+      '<div class="yd-best-edit" id="ydBestEdit-' + slug + "-" + ck + "-" + hn + '" hidden>' +
+      '<label>이 홀 내 최고 <input type="number" inputmode="numeric" min="1" max="20" step="1" id="ydBestIn-' + slug + "-" + ck + "-" + hn + '" value="' + (b ? b.t : "") + '"> 타</label>' +
+      '<div class="yd-best-btns">' +
+      '<button type="button" class="save" onclick="pgBestSave(\'' + slug + "','" + ck + "'," + hn + ')">저장</button>' +
+      '<button type="button" class="del" onclick="pgBestDel(\'' + slug + "','" + ck + "'," + hn + ')">지우기</button>' +
+      '<button type="button" class="x" onclick="pgBestClose(\'' + slug + "','" + ck + "'," + hn + ')">닫기</button>' +
+      '</div></div>';
+  }
+  function bestStrip(c, h) { return bestStripFor(c.slug, h.c, h.h, h); }
+  function holeObj(slug, ck, hn) {
+    try {
+      var c = strategyBySlug(slug), list = (c && c.holes) || [];
+      for (var i = 0; i < list.length; i++) { if (list[i].c === ck && list[i].h === hn) return list[i]; }
+    } catch (e) {}
+    return null;
+  }
+  /* 공략 탭은 앱이 켜질 때 미리 그려 둔다 — 그래서 카드가 그려진 뒤에 한 번 더 붙인다 */
+  function decorHoles() {
+    var tab = $("tab-strategy");
+    if (!tab || !tab.classList.contains("active")) return;
+    var cards = tab.querySelectorAll(".yd-hcard");
+    for (var i = 0; i < cards.length; i++) {
+      var card = cards[i];
+      if (card.querySelector(".yd-best")) continue;
+      var m = /^yd-(.+)-([A-D])-(\d+)$/.exec(card.id || "");
+      if (!m) continue;
+      var hn2 = parseInt(m[3], 10);
+      var tmp = document.createElement("div");
+      tmp.innerHTML = bestStripFor(m[1], m[2], hn2, holeObj(m[1], m[2], hn2));
+      if (tmp.firstChild) card.appendChild(tmp.firstChild);
+      if (tmp.firstChild) card.appendChild(tmp.firstChild);
+    }
+  }
+  window.pgBestEdit = function (slug, ck, hn) {
+    var box = document.getElementById("ydBestEdit-" + slug + "-" + ck + "-" + hn);
+    if (!box) return;
+    var open = box.hidden;
+    box.hidden = !open;
+    if (open) {
+      var inp = document.getElementById("ydBestIn-" + slug + "-" + ck + "-" + hn);
+      if (inp) {
+        try { inp.focus({ preventScroll: true }); } catch (e) { try { inp.focus(); } catch (e2) {} }
+        try { inp.select(); } catch (e) {}
+      }
+    }
+    vibe(7);
+  };
+  window.pgBestClose = function (slug, ck, hn) {
+    var box = document.getElementById("ydBestEdit-" + slug + "-" + ck + "-" + hn);
+    if (box) box.hidden = true;
+  };
+  window.pgBestSave = function (slug, ck, hn) {
+    var inp = document.getElementById("ydBestIn-" + slug + "-" + ck + "-" + hn);
+    if (!inp) return;
+    var v = parseInt(inp.value, 10);
+    var all = bestAll();
+    if (isNaN(v) || v < 1) { delete all[bestKey(slug, ck, hn)]; }
+    else all[bestKey(slug, ck, hn)] = { t: Math.min(20, v), d: new Date().toISOString().slice(0, 10) };
+    try { localStorage.setItem(LSB, JSON.stringify(all)); } catch (e) { toast("이 브라우저에는 저장할 수 없습니다."); return; }
+    var strip = document.getElementById("ydBest-" + slug + "-" + ck + "-" + hn);
+    if (strip) {
+      try { strip.outerHTML = bestBadgeFor(slug, ck, hn, holeObj(slug, ck, hn)); } catch (e) {}
+    }
+    var box = document.getElementById("ydBestEdit-" + slug + "-" + ck + "-" + hn);
+    if (box) box.hidden = true;
+    vibe(10);
+    toast(isNaN(v) ? "🏁 기록을 지웠습니다." : "🏁 " + ck + hn + "번 홀 내 최고 " + v + "타를 저장했습니다 — 앱을 다시 열어도 남습니다.");
+  };
+  window.pgBestDel = function (slug, ck, hn) {
+    var all = bestAll();
+    delete all[bestKey(slug, ck, hn)];
+    try { localStorage.setItem(LSB, JSON.stringify(all)); } catch (e) {}
+    var inp = document.getElementById("ydBestIn-" + slug + "-" + ck + "-" + hn);
+    if (inp) inp.value = "";
+    window.pgBestSave(slug, ck, hn);
+  };
+
+  function wrapCard() {
+    var orig = window.stgHoleCardHtml;
+    if (typeof orig !== "function") return;
+    window.stgHoleCardHtml = function (c, h) {
+      var s = orig.apply(this, arguments);
+      try {
+        var add = bestStrip(c, h);
+        var at = s.lastIndexOf("</article>");
+        if (at >= 0) s = s.slice(0, at) + add + s.slice(at);
+      } catch (e) {}
+      return s;
+    };
+  }
+  wrapCard();
+
+  /* ---------------- 부팅 ---------------- */
+  function boot() {
+    loadS();
+    try { mount(); } catch (e) {}
+    try { refreshAll(); } catch (e) {}
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () { setTimeout(boot, 60); });
+  } else {
+    setTimeout(boot, 60);
+  }
+  /* 공략 카드는 앱이 미리 그려 두므로, 보이는 동안 새 카드에 🏁 칸을 덧붙인다 */
+  setInterval(function () { try { decorHoles(); } catch (e) {} }, 1000);
+  window.pgSpecialRefresh = function () { try { refreshAll(); } catch (e) {} };
+})();
+
+</script>
 </body>
 </html>
