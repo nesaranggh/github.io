@@ -359,6 +359,11 @@
       + [💾 PNG 저장][🎞️ GIF 저장] 보조 단추. 모든 단추·입력창 44px 이상, 가로 넘침 0(390×844).
    ⑥ 기존 9가지 모양·14프리셋·서식 편집기(글자별 글꼴·색)·바탕색 9종·카톡 글·PNG/GIF·공유·원본 이미지 토글·
       감사 엽서 2종·저장 데이터는 그대로. state.notice 에 매거진 필드 6개만 더했습니다. v2.07 / sw v208 -->
+<!-- v2.42 : ⚡ 매일 운동 초간단 원스텝 3가지 현장 개선 — 2026-12-17
+     ① 일괄 끄기 — 홀 선택 [전체 끄기] · 참석 명단 [전체 끄기(전원 불참)]/[초기화(전원 참석)].
+     ② 홀 선택 상시 노출 — A·B·C·D 네 코스 1~9홀 기본 펼침 + [A 전체]~[D 전체] 빠른 토글.
+     ③ 카톡 복사 2종 — 📋 세미 복사(가벼운 칸형, A1 / A1-1 구분) · 📜 공식 복사(정모 틀), 미리보기 전환.
+     기존 저장 키·v2.41 실기 트레이너·공모 성적표·배치 일지는 그대로. v2.42 / sw v246 -->
 <!-- v2.41 : 🎯 실기 합격 트레이너 · 📊 공모 성적표 · 📋 배치 일지 — 2026-12-17
      ① 12 자격증 여섯 번째 칸 「🎯 실기 합격 트레이너」 — 기존 다섯 칸(요강·일정/필기 전략/두문자·퀴즈/구술·실기/
         만화·리듬송)은 그대로 두고, 그 아래 한 줄 띠로 붙였습니다(390px에서 여섯 칸을 한 줄에 넣으면 글자가 겹침).
@@ -11911,7 +11916,7 @@ input[type="number"].cst-in::-webkit-inner-spin-button { -webkit-appearance: non
   <div class="header-top">
     <img class="brand-logo" src="icons/icon-pro-header.png?v=182" alt="파크골프 AI 프로 — 골드 월계관 마스터스 메달리언" width="40" height="40" decoding="async">
     <div class="title" id="headerTitle">파크골프 경기위원장 조편성</div>
-    <span class="badge-ver">v2.41</span>
+    <span class="badge-ver">v2.42</span>
   </div>
   <div class="sub-status" id="headerStatus">참석 0명 · 선택 홀 0개 · 직전 이력 없음</div>
 </div>
@@ -11966,7 +11971,7 @@ input[type="number"].cst-in::-webkit-inner-spin-button { -webkit-appearance: non
         </div>
         <div class="mbr-board-hd">
           <span class="mbr-kick">Autumn Sports Day · Blue vs White</span>
-          <span class="mbr-vol" id="mbrVol">v2.41</span>
+          <span class="mbr-vol" id="mbrVol">v2.42</span>
         </div>
         <!-- v1.52b : 🎒 초등학교 가을 운동회 간판 — 만국기 줄 · 청팀/백팀 간판 글씨 · 석회 트랙선 · 단풍잎·호루라기 (전부 인라인 SVG) -->
         <h2 class="mbr-sign" aria-label="클럽하우스 출석·출전 명단">
@@ -12428,7 +12433,7 @@ input[type="number"].cst-in::-webkit-inner-spin-button { -webkit-appearance: non
       <button class="mode-btn" id="modeBtnMemo" onclick="setDrawMode('memo')">📝 자유 공지 메모장</button>
     </div>
 
-    <!-- v1.57b / v2.39 : ⚡ 매일 운동 · 초간단 원스텝 조편성 — 카톡 상단 공지형 접이식 바 -->
+    <!-- v1.58b / v2.42 : ⚡ 매일 운동 · 초간단 원스텝 조편성 — 카톡 상단 공지형 접이식 바 -->
     <button type="button" class="dsse-bar" id="dsseBar" onclick="DS1.open()" aria-expanded="false" aria-controls="dsseSheet">
       <b class="dsse-bar-ic">⚡</b>
       <span class="dsse-bar-tx"><strong>⚡ 매일 운동 초간단 조편성</strong><em>(번개·타클럽 합동) · 열기 ▾</em></span>
@@ -70755,7 +70760,7 @@ html[data-pg-theme="h9"] .pgt-prev{ border-width:2px; }
       </section>
     </div>
     <div class="pgt-sheet-ft">
-      <span class="ver">© 2026 파크골프슈퍼마니아 · v2.41</span>
+      <span class="ver">© 2026 파크골프슈퍼마니아 · v2.42</span>
       <button type="button" class="pgt-ok" onclick="pgThemeInfoClose()">확인했습니다</button>
     </div>
   </div>
@@ -73309,20 +73314,26 @@ html[data-pg-theme="h6"] #tab-draw .dhq-banner{ background:#fffdf4 !important; b
   </div>
 </nav>
 <!-- ═══════════════════════════════════════════════════════════════════════════
-     v1.57b(범용) / v2.39(비밀병기) — ⚡ 매일 운동 · 초간단 원스텝 조편성
+     v1.58b(범용) / v2.42(비밀병기) — ⚡ 매일 운동 · 초간단 원스텝 조편성
      · 3 조편성 탭 맨 위 '카톡 상단 공지형' 접이식 바 → 누르면 원스텝 팝업 시트.
      · 정모용 state.members · 대회 명판 · 조편성 본부와 저장 공간이 완전히 따로
        (localStorage pg_daily_onestep_v1). 여기서 지워도 1 명단 정모 회원은 그대로.
      · ① 코스(A~D)·홀 지정/배분 ② 카톡·문자·사진 OCR·기존 회원으로 당일 명단
        (취소 ✕ · 취소됨 접기/1탭 복구 · + 뒤늦게 추가) ③ 3인조 예비 0/20/25/30%
-       → 바로 조편성 → 빈자리 쏙 넣기 · 전체 다시 짜기 · 💬 카톡 복사 · 🖼️ 이미지 저장.
+       → 바로 조편성 → 빈자리 쏙 넣기 · 전체 다시 짜기 · 카톡 복사 2종 · 🖼️ 이미지 저장.
      ★ v1.57b : 간편하되 허접하지 않게 — '틀'을 갖춘다.
        ① 🛡️ 기본방침 자동 반영(1탭, 기본 ON) — 메인 정모 state 를 읽기만 해서
           같은 조 금지(state.forbidPairs)·부부(state.couples/coupleMode)·신입 분산
           (state.members.newbie)·선배 1번 자리를 지켜 배치. [➕ 빈자리에 쏙 넣기]도 같은 방침.
        ② 모임 제목 · 하단 안내 멘트 · 경기위원장 서명 — 팝업 안 콤팩트 입력(수정 가능).
-       ③ 💬 카톡 복사 = 정모 buildKakaoText() 공식 틀(제목·날짜·조별 한 줄·멘트·서명).
-       ④ 🖼️ 이미지 저장 = 정모 공식 대진표 표(조|출발홀|1~4번) 엑셀형 1080px PNG.
+       ③ 🖼️ 이미지 저장 = 정모 공식 대진표 표(조|출발홀|1~4번) 엑셀형 1080px PNG.
+     ★ v1.58b : 현장에서 바로 쓰는 3가지 손맛.
+       ① 일괄 끄기 — 홀 [전체 끄기] · 명단 [전체 끄기(전원 불참)]/[초기화(전원 참석)].
+          전원 불참 뒤에는 취소됨 명단을 펼쳐 두어, 오늘 오신 분만 톡톡 다시 켜면 됩니다.
+       ② 홀 선택 상시 노출 — A·B·C·D 네 코스 1~9홀을 접지 않고 모두 펼치고, 왼쪽
+          [A 전체]/[B 전체] 단추로 코스 9홀을 한 번에 켜고 끕니다.
+       ③ 카톡 복사 2종 — 📋 세미 복사(가벼운 칸형, 같은 홀 복수 조는 A1 → A1-1),
+          📜 공식 복사(정모 공식 틀 그대로). 복사 상자에서 세미형/공식형 미리보기 전환.
      ══════════════════════════════════════════════════════════════════════════ -->
 <style id="dsseCss">
 /* ── 카톡 상단 공지형 접이식 바 ───────────────────────────── */
@@ -73367,6 +73378,15 @@ html[data-pg-theme="h6"] #tab-draw .dhq-banner{ background:#fffdf4 !important; b
 #dsseSheet .dsse-sec-hd b{flex:1 1 auto;min-width:0;font-size:13px;font-weight:900;letter-spacing:-.45px;color:#1e1b4b}
 #dsseSheet .dsse-sec-hd span{flex:0 0 auto;font-size:10px;font-weight:900;color:#4338ca;background:#eef2ff;
   border:1px solid #c7d2fe;border-radius:999px;padding:2px 7px;white-space:nowrap;max-width:46%;overflow:hidden;text-overflow:ellipsis}
+/* ── 참석 명단 일괄 끄기 · 초기화 ─────────────────────── */
+#dsseSheet .dsse-bulk{display:grid;grid-template-columns:1.25fr 1fr;gap:5px;margin:0 0 8px}
+#dsseSheet .dsse-bulk button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:39px;
+  padding:3px 5px;font-family:inherit;font-size:11.5px;font-weight:900;letter-spacing:-.35px;line-height:1.15;
+  color:#312e81;background:#f7f8ff;border:1.5px solid #c7d2fe;border-radius:10px;cursor:pointer}
+#dsseSheet .dsse-bulk button small{font-size:9.5px;font-weight:800;letter-spacing:-.25px;color:#64748b}
+#dsseSheet .dsse-bulk button.off{color:#b91c1c;background:#fff7f7;border-color:#fecaca}
+#dsseSheet .dsse-bulk button.off small{color:#b45309}
+#dsseSheet .dsse-bulk button:active{transform:translateY(1px)}
 #dsseSheet .dsse-chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:7px}
 #dsseSheet .dsse-chip{display:inline-flex;align-items:center;gap:4px;min-height:34px;padding:0 10px;font-family:inherit;
   font-size:12px;font-weight:900;letter-spacing:-.3px;cursor:pointer;border:1.5px solid #cbd5e1;border-radius:999px;
@@ -73379,12 +73399,21 @@ html[data-pg-theme="h6"] #tab-draw .dhq-banner{ background:#fffdf4 !important; b
 #dsseSheet .dsse-presets button{min-height:32px;padding:2px 3px;font-family:inherit;font-size:10.5px;font-weight:900;
   letter-spacing:-.35px;color:#3730a3;background:#f5f6ff;border:1.4px solid #c7d2fe;border-radius:9px;cursor:pointer;line-height:1.15}
 #dsseSheet .dsse-presets button:active{transform:translateY(1px)}
+#dsseSheet .dsse-presets button.off{color:#b91c1c;background:#fff7f7;border-color:#fecaca}
 #dsseSheet .dsse-holes{display:flex;flex-direction:column;gap:5px}
-#dsseSheet .dsse-crs-line{display:flex;align-items:center;gap:5px}
-#dsseSheet .dsse-crs-tag{flex:0 0 auto;width:20px;font-size:11px;font-weight:900;color:#4338ca}
-#dsseSheet .dsse-hrow{flex:1 1 auto;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:3px;min-width:0}
-#dsseSheet .dsse-h{min-height:31px;padding:0;font-family:inherit;font-size:10.5px;font-weight:900;cursor:pointer;
-  border:1.4px solid #dfe3f5;border-radius:8px;background:#fafbff;color:#8b93b8;line-height:1}
+#dsseSheet .dsse-crs-line{display:flex;align-items:stretch;gap:4px;min-width:0}
+#dsseSheet .dsse-crs-tag{flex:0 0 auto;width:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:1px;padding:2px 1px;font-family:inherit;font-size:10px;font-weight:900;color:#5b628f;line-height:1.05;
+  background:#f5f6ff;border:1.4px solid #dfe3f5;border-radius:8px;cursor:pointer;letter-spacing:-.3px}
+#dsseSheet .dsse-crs-tag b{font-size:10px;font-weight:900;color:#4338ca;white-space:nowrap}
+#dsseSheet .dsse-crs-tag i{font-style:normal;font-size:8.5px;font-weight:800;color:#8b93b8}
+#dsseSheet .dsse-crs-tag.on{background:linear-gradient(180deg,#eef2ff,#e0e7ff);border-color:#4338ca}
+#dsseSheet .dsse-crs-tag.on b{color:#312e81}
+#dsseSheet .dsse-crs-tag.on i{color:#4338ca}
+#dsseSheet .dsse-crs-tag.some b{color:#4338ca}
+#dsseSheet .dsse-hrow{flex:1 1 auto;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:2px;min-width:0}
+#dsseSheet .dsse-h{min-height:33px;padding:0;font-family:inherit;font-size:10.5px;font-weight:900;cursor:pointer;
+  border:1.4px solid #dfe3f5;border-radius:8px;background:#fafbff;color:#8b93b8;line-height:1;min-width:0}
 #dsseSheet .dsse-h.on{background:linear-gradient(180deg,#4338ca,#312e81);border-color:#1e1b4b;color:#fff;box-shadow:0 1px 0 #1e1b4b}
 #dsseSheet .dsse-hint{margin:7px 1px 0;font-size:10.5px;font-weight:800;color:#5b628f;line-height:1.45;letter-spacing:-.2px}
 #dsseSheet .dsse-load{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:7px}
@@ -73460,6 +73489,9 @@ html[data-pg-theme="h6"] #tab-draw .dhq-banner{ background:#fffdf4 !important; b
 #dsseSheet .dsse-g-note{margin-top:4px;font-size:10px;font-weight:800;color:#7c2d12;line-height:1.4;word-break:break-all}
 #dsseSheet .dsse-share{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:9px}
 #dsseSheet .dsse-share[hidden]{display:none}
+#dsseSheet .dsse-share .dsse-b{min-height:48px;line-height:1.15}
+#dsseSheet .dsse-share .dsse-b small{display:block;margin-top:2px;font-size:9.5px;font-weight:800;letter-spacing:-.25px;opacity:.9}
+#dsseSheet .dsse-share .dsse-wide{grid-column:1/-1;min-height:40px}
 #dsseSheet .dsse-foot{margin:2px 2px 0;font-size:10px;font-weight:800;color:#6b7280;line-height:1.5;letter-spacing:-.2px}
 
 /* ── 모임 정보(제목·안내·서명) 콤팩트 입력 ───────────────── */
@@ -73517,8 +73549,11 @@ html[data-pg-theme="h6"] #tab-draw .dhq-banner{ background:#fffdf4 !important; b
 #dsseCopy .dsse-cp{position:absolute;left:8px;right:8px;top:50%;transform:translateY(-50%);background:#fff;border-radius:16px;
   padding:11px 11px 12px;box-shadow:0 12px 40px rgba(15,23,42,.4);display:flex;flex-direction:column;gap:7px}
 #dsseCopy .dsse-cp b{font-size:12.5px;font-weight:900;color:#312e81;letter-spacing:-.4px}
-#dsseCopy textarea{width:100%;height:168px;padding:8px;font-family:inherit;font-size:12px;font-weight:700;line-height:1.5;
+#dsseCopy textarea{width:100%;height:210px;max-height:40vh;padding:8px;font-family:inherit;font-size:12px;font-weight:700;line-height:1.5;
   color:#1e1b4b;background:#fbfcff;border:1.5px solid #c7d2fe;border-radius:10px;resize:none}
+#dsseCopy .dsse-cp-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+#dsseCopy .dsse-cp-seg button{min-height:34px;padding:0 4px;font-size:11px;color:#475569;background:#f7f8ff;border-color:#cbd5e1}
+#dsseCopy .dsse-cp-seg button.on{color:#fff;background:linear-gradient(180deg,#4338ca,#312e81);border-color:#1e1b4b;box-shadow:0 2px 0 #1e1b4b}
 #dsseCopy .dsse-cp-row{display:grid;grid-template-columns:1fr 1fr;gap:5px}
 #dsseCopy button{min-height:42px;font-family:inherit;font-size:12px;font-weight:900;letter-spacing:-.4px;border-radius:11px;
   cursor:pointer;border:1.5px solid #c7d2fe;background:#fff;color:#312e81}
@@ -73535,7 +73570,9 @@ html[data-pg-theme] #dsseSheet .dsse-g-edit input{ background:#fff !important; c
 @media (max-width:364px){
   #tab-draw .dsse-bar-tx strong{font-size:12px}
   #tab-draw .dsse-bar-badge{font-size:9.5px;max-width:40%}
-  #dsseSheet .dsse-h{font-size:9.5px;min-height:29px}
+  #dsseSheet .dsse-crs-tag{width:42px}
+  #dsseSheet .dsse-crs-tag b{font-size:9.5px}
+  #dsseSheet .dsse-h{font-size:9.5px;min-height:31px}
   #dsseSheet .dsse-presets button{font-size:9.5px}
   #dsseSheet .dsse-lb span{font-size:9px}
   #dsseSheet .dsse-result{gap:5px}
@@ -73559,13 +73596,17 @@ html[data-pg-theme] #dsseSheet .dsse-g-edit input{ background:#fff !important; c
   </div>
 </div>
 
-<div id="dsseCopy" role="dialog" aria-modal="true" aria-label="카톡 복사">
+<div id="dsseCopy" role="dialog" aria-modal="true" aria-label="카톡 복사 미리보기">
   <div class="dsse-veil" onclick="DS1.copyClose()"></div>
   <div class="dsse-cp">
-    <b>💬 카톡 단톡방에 붙여넣을 글</b>
+    <b id="dsseCopyTitle">📋 세미 복사 미리보기 (가벼운 칸형)</b>
+    <div class="dsse-cp-seg" id="dsseCopySeg" role="tablist" aria-label="카톡 복사 문구 종류">
+      <button type="button" class="on" data-kind="semi" role="tab" aria-selected="true" onclick="DS1.copyPreview('semi')">📋 세미형</button>
+      <button type="button" data-kind="official" role="tab" aria-selected="false" onclick="DS1.copyPreview('official')">📜 공식형</button>
+    </div>
     <textarea id="dsseCopyText" readonly></textarea>
     <div class="dsse-cp-row">
-      <button type="button" class="em" onclick="DS1.copyRetry()">다시 복사하기</button>
+      <button type="button" class="em" onclick="DS1.copyRetry()">이 글로 복사</button>
       <button type="button" onclick="DS1.copyClose()">닫기</button>
     </div>
   </div>
@@ -73586,21 +73627,24 @@ html[data-pg-theme] #dsseSheet .dsse-g-edit input{ background:#fff !important; c
 
       <!-- ① 코스 & 홀 -->
       <section class="dsse-sec">
-        <div class="dsse-sec-hd"><i>①</i><b>코스 &amp; 홀 지정·배분</b><span id="dsseHoleSum">—</span></div>
-        <div class="dsse-chips" id="dsseCourses"></div>
+        <div class="dsse-sec-hd"><i>①</i><b>코스 &amp; 홀 선택</b><span id="dsseHoleSum">—</span></div>
         <div class="dsse-presets">
           <button type="button" onclick="DS1.holes('all')">전체 선택</button>
           <button type="button" onclick="DS1.holes('odd')">홀수 홀만</button>
           <button type="button" onclick="DS1.holes('even')">짝수 홀만</button>
-          <button type="button" onclick="DS1.holes('clear')">초기화</button>
+          <button type="button" class="off" onclick="DS1.holes('clear')">전체 끄기</button>
         </div>
         <div id="dsseHoles" class="dsse-holes"></div>
-        <p class="dsse-hint" id="dsseHoleHint">코스를 누르면 그 코스 9홀이 한 번에 켜집니다. 홀을 톡톡 눌러 하나씩 빼세요.</p>
+        <p class="dsse-hint" id="dsseHoleHint">A~D 네 코스를 모두 펼쳐 두었습니다. 왼쪽 [A 전체]를 누르면 그 코스 9홀이 한 번에 켜지고, 홀 번호를 톡톡 눌러 하나씩 켜고 끕니다.</p>
       </section>
 
       <!-- ② 당일 명단 -->
       <section class="dsse-sec">
         <div class="dsse-sec-hd"><i>②</i><b>당일 출석 명단 · 취소/추가</b><span id="dsseRosterSum">0명</span></div>
+        <div class="dsse-bulk" id="dsseRosterBulk">
+          <button type="button" class="off" onclick="DS1.rosterAllOff()"><b>전체 끄기</b><small>(전원 불참)</small></button>
+          <button type="button" onclick="DS1.rosterReset()"><b>↺ 초기화</b><small>전원 참석으로</small></button>
+        </div>
         <div class="dsse-load">
           <button type="button" class="dsse-lb" onclick="DS1.pickPhoto()"><b>📷</b><span>사진·캡쳐 OCR</span></button>
           <button type="button" class="dsse-lb" onclick="DS1.paste()"><b>📋</b><span>카톡·문자 붙여넣기</span></button>
@@ -73656,8 +73700,9 @@ html[data-pg-theme] #dsseSheet .dsse-g-edit input{ background:#fff !important; c
         </div>
         <div id="dsseResult" class="dsse-result"></div>
         <div class="dsse-share" id="dsseShare" hidden>
-          <button type="button" class="dsse-b em" onclick="DS1.copyKakao()"><b>💬</b> 카톡 복사</button>
-          <button type="button" class="dsse-b" onclick="DS1.saveImage()"><b>🖼️</b> 이미지 저장</button>
+          <button type="button" class="dsse-b em" onclick="DS1.copyKakao('semi')"><b>📋</b> 세미 복사<small>(가벼운 칸형)</small></button>
+          <button type="button" class="dsse-b" onclick="DS1.copyKakao('official')"><b>📜</b> 공식 복사<small>(정모 틀)</small></button>
+          <button type="button" class="dsse-b dsse-wide" onclick="DS1.saveImage()"><b>🖼️</b> 이미지 저장</button>
         </div>
       </section>
 
@@ -73697,6 +73742,7 @@ html[data-pg-theme] #dsseSheet .dsse-g-edit input{ background:#fff !important; c
     busy: false
   };
   var PK = { open: false, sel: {}, members: [] };
+  var COPY = { kind: "semi" };   /* 카톡 복사 미리보기 종류 — semi(가벼운 칸형) / official(정모 틀) */
 
   function $(id) { return document.getElementById(id); }
   function esc(v) {
@@ -73754,6 +73800,7 @@ html[data-pg-theme] #dsseSheet .dsse-g-edit input{ background:#fff !important; c
         D.seq = Number(o.seq) || D.roster.length;
       }
       if (!Object.keys(D.holes).length) defaultHoles();
+      syncCourses();
       /* 예전 저장본에 취소 표시가 없으면 살아 있는 것으로 */
       D.roster.forEach(function (r) { if (typeof r.out !== "boolean") r.out = false; if (typeof r.nb !== "boolean") r.nb = false; });
     } catch (e) { defaultHoles(); }
@@ -73767,31 +73814,40 @@ html[data-pg-theme] #dsseSheet .dsse-g-edit input{ background:#fff !important; c
   }
 
   /* ── ① 코스 & 홀 ─────────────────────────────────────── */
+  /* ── ① 코스 & 홀 ─────────────────────────────────────── */
+  function courseCount(c) {
+    var n = 0;
+    for (var i = 1; i <= 9; i++) if (D.holes[c + i]) n++;
+    return n;
+  }
+  function syncCourses() {
+    CRS.forEach(function (c) { D.courses[c] = courseCount(c) > 0; });
+  }
   function paintCourses() {
+    /* v1.58b : 코스별 [A 전체] 단추는 홀 판 안에 함께 그려서 항상 펼쳐 둔다 */
     var box = $("dsseCourses");
     if (!box) return;
-    box.innerHTML = CRS.map(function (c) {
-      var on = !!D.courses[c], n = 0;
-      for (var i = 1; i <= 9; i++) if (D.holes[c + i]) n++;
-      return '<button type="button" class="dsse-chip' + (on ? " on" : "") + '" onclick="DS1.course(\'' + c + '\')"' +
-        ' aria-pressed="' + (on ? "true" : "false") + '">' + c + '코스 <i>' + n + '/9</i></button>';
-    }).join("");
+    box.innerHTML = "";
   }
   function paintHoles() {
     var box = $("dsseHoles");
     if (!box) return;
     var lines = [];
     CRS.forEach(function (c) {
-      if (!D.courses[c]) return;
+      var n = courseCount(c), allOn = n === 9;
       var cells = [];
       for (var i = 1; i <= 9; i++) {
         var h = c + i;
         cells.push('<button type="button" class="dsse-h' + (D.holes[h] ? " on" : "") + '"' +
           ' onclick="DS1.hole(\'' + h + '\')" aria-pressed="' + (D.holes[h] ? "true" : "false") + '">' + i + "</button>");
       }
-      lines.push('<div class="dsse-crs-line"><span class="dsse-crs-tag">' + c + '</span><div class="dsse-hrow">' + cells.join("") + "</div></div>");
+      lines.push('<div class="dsse-crs-line">' +
+        '<button type="button" class="dsse-crs-tag' + (allOn ? " on" : (n ? " some" : "")) + '"' +
+        ' onclick="DS1.course(\'' + c + '\')" aria-pressed="' + (allOn ? "true" : "false") + '"' +
+        ' title="' + c + '코스 9홀 한 번에 켜기/끄기"><b>' + c + ' 전체</b><i>' + n + '/9</i></button>' +
+        '<div class="dsse-hrow">' + cells.join("") + "</div></div>");
     });
-    box.innerHTML = lines.length ? lines.join("") : '<span class="dsse-empty">코스를 하나 이상 골라 주세요 (A~D).</span>';
+    box.innerHTML = lines.join("");
     var hs = selectedHoles();
     var sum = $("dsseHoleSum");
     if (sum) sum.textContent = hs.length ? hs.length + "홀 · " + holeSpan(hs) : "홀 미선택";
@@ -73799,8 +73855,8 @@ html[data-pg-theme] #dsseSheet .dsse-g-edit input{ background:#fff !important; c
     if (hint) {
       var g = plannedGroups();
       var stale = !!(D.draw && D.draw.holes && D.draw.holes.join(",") !== hs.join(","));
-      if (!hs.length) hint.textContent = "⚠️ 홀을 1개 이상 켜야 조편성이 됩니다.";
-      else if (g > hs.length) hint.textContent = "선택 " + hs.length + "홀 · " + g + "조 → 홀보다 조가 많아 일부 홀에 2조가 서고, 뒷팀은 앞팀이 비킨 뒤 출발합니다.";
+      if (!hs.length) hint.textContent = "⚠️ 홀을 1개 이상 켜야 조편성이 됩니다. 왼쪽 [A 전체]나 홀 번호를 눌러 켜세요.";
+      else if (g > hs.length) hint.textContent = "선택 " + hs.length + "홀 · " + g + "조 → 홀보다 조가 많아 일부 홀에 2조가 서고(같은 홀은 A1 → A1-1), 뒷팀은 앞팀이 비킨 뒤 출발합니다.";
       else if (!g) hint.textContent = "선택 " + hs.length + "홀 — ②에서 인원을 넣으면 조마다 홀이 차례로 붙습니다.";
       else hint.textContent = "선택 " + hs.length + "홀 · " + g + "조 → 앞 조부터 한 홀씩 차례로 출발합니다.";
       if (stale) hint.textContent += " (지금 조편성표는 이전 홀 기준 — 다시 짜면 반영)";
@@ -73817,26 +73873,34 @@ html[data-pg-theme] #dsseSheet .dsse-g-edit input{ background:#fff !important; c
   function selectedHoles() {
     var out = [];
     CRS.forEach(function (c) {
-      if (!D.courses[c]) return;
       for (var i = 1; i <= 9; i++) if (D.holes[c + i]) out.push(c + i);
     });
     return out;
   }
   function courseOf(c) {
-    D.courses[c] = !D.courses[c];
+    if (CRS.indexOf(c) < 0) return;
+    var allOn = courseCount(c) === 9;
     for (var i = 1; i <= 9; i++) {
-      if (D.courses[c]) D.holes[c + i] = true;
-      else delete D.holes[c + i];
+      if (allOn) delete D.holes[c + i];
+      else D.holes[c + i] = true;
     }
+    syncCourses();
     save(); paintCourses(); paintHoles(); vibe(7);
   }
-  function hole(h) { if (D.holes[h]) delete D.holes[h]; else D.holes[h] = true; save(); paintCourses(); paintHoles(); vibe(6); }
+  function hole(h) {
+    if (!/^[A-D][1-9]$/.test(h)) return;
+    if (D.holes[h]) delete D.holes[h]; else D.holes[h] = true;
+    syncCourses();
+    save(); paintCourses(); paintHoles(); vibe(6);
+  }
   function holes(kind) {
-    if (kind === "clear") { D.holes = {}; CRS.forEach(function (c) { D.courses[c] = false; }); }
-    else {
-      if (!CRS.some(function (c) { return D.courses[c]; })) D.courses.A = true;
-      CRS.forEach(function (c) {
-        if (!D.courses[c]) return;
+    if (kind === "clear" || kind === "none") {
+      D.holes = {};
+      CRS.forEach(function (c) { D.courses[c] = false; });
+    } else {
+      var targets = CRS.filter(function (c) { return courseCount(c) > 0; });
+      if (!targets.length) targets = ["A"];
+      targets.forEach(function (c) {
         for (var i = 1; i <= 9; i++) {
           var h = c + i;
           if (kind === "all") D.holes[h] = true;
@@ -73844,6 +73908,7 @@ html[data-pg-theme] #dsseSheet .dsse-g-edit input{ background:#fff !important; c
           else if (kind === "even") { if (i % 2) delete D.holes[h]; else D.holes[h] = true; }
         }
       });
+      syncCourses();
     }
     save(); paintCourses(); paintHoles(); vibe(7);
   }
@@ -73918,7 +73983,9 @@ html[data-pg-theme] #dsseSheet .dsse-g-edit input{ background:#fff !important; c
     var box = $("dsseRoster");
     if (!box) return;
     var on = activeList(), off = D.roster.filter(function (r) { return r.out; });
-    box.innerHTML = on.length ? on.map(chipHtml).join("") : '<span class="dsse-empty">아직 없습니다 — 위 세 단추로 이름을 불러오거나 아래에 직접 더하세요.</span>';
+    box.innerHTML = on.length ? on.map(chipHtml).join("") : '<span class="dsse-empty">' +
+      (off.length ? "오늘 참석자가 아직 없습니다 — 아래 취소됨 명단에서 오늘 오신 분만 톡톡 눌러 켜세요."
+                  : "아직 없습니다 — 위 세 단추로 이름을 불러오거나 아래에 직접 더하세요.") + "</span>";
     var sum = $("dsseRosterSum");
     if (sum) sum.textContent = on.length + "명" + (off.length ? " · 취소 " + off.length : "");
     var f = $("dsseOutFold");
@@ -73957,6 +74024,33 @@ html[data-pg-theme] #dsseSheet .dsse-g-edit input{ background:#fff !important; c
     save(); paintRoster(); paintResult();
   }
   function outFold() { D.outFold = !D.outFold; save(); paintRoster(); vibe(6); }
+  /* v1.58b : 인원이 적을 때 두 번의 탭으로 — 전원 불참 뒤 취소됨 명단을 펼쳐 오늘 오신 분만 되켜기 */
+  function rosterAllOff() {
+    if (!D.roster.length) { toast("먼저 참석자 명단을 만들어 주세요."); return; }
+    var on = activeList().length;
+    if (!on) { D.outFold = true; paintRoster(); toast("이미 전원 불참 상태입니다 — 취소됨 명단에서 오늘 오신 분만 켜세요."); return; }
+    D.roster.forEach(function (r) { r.out = true; });
+    D.outFold = true;
+    if (D.draw) { D.draw = null; D.pending = []; }
+    D.edit = null;
+    save(); paintRoster(); paintResult(); paintBar(); vibe(10);
+    toast("전원 불참으로 껐습니다 — 아래 취소됨 명단에서 오늘 오신 분만 톡톡 눌러 다시 켜세요.");
+  }
+  function rosterReset() {
+    if (!D.roster.length) { toast("먼저 참석자 명단을 만들어 주세요."); return; }
+    var off = D.roster.filter(function (r) { return r.out; }).length;
+    if (!off) { toast("이미 전원 참석 상태입니다."); return; }
+    D.roster.forEach(function (r) { r.out = false; });
+    D.outFold = false;
+    if (D.draw) {
+      D.roster.forEach(function (r) {
+        var inDraw = D.draw.groups.some(function (g) { return g.members.some(function (m) { return m.id === r.id; }); });
+        if (!inDraw && D.pending.indexOf(r.id) < 0) D.pending.push(r.id);
+      });
+    }
+    save(); paintRoster(); paintResult(); paintBar(); vibe(10);
+    toast("↺ 출석을 초기화해 전원 참석으로 되돌렸습니다 (" + D.roster.length + "명).");
+  }
   function addLate() {
     var inp = $("dsseAddText");
     var txt = inp ? inp.value : "";
@@ -74547,7 +74641,8 @@ html[data-pg-theme] #dsseSheet .dsse-g-edit input{ background:#fff !important; c
   function holeOf(g, i) { return g.hole || ("A" + ((i % 9) + 1)); }
   function holeLabelOf(g, i) { return holeOf(g, i) + "홀" + (g.shared ? "·뒷팀" : ""); }
   /* 정모 buildKakaoText() 공식 틀 — 제목 · 날짜 · 조별 한 줄 · 멘트 · 서명 */
-  function kakaoText() {
+  /* 정모 buildKakaoText() 공식 틀 — 제목 · 날짜 · 조별 한 줄 · 멘트 · 서명 (그대로) */
+  function officialKakaoText() {
     var d = D.draw;
     if (!d || !d.groups.length) return "";
     var n = d.groups.reduce(function (s, g) { return s + g.members.length; }, 0);
@@ -74567,14 +74662,70 @@ html[data-pg-theme] #dsseSheet .dsse-g-edit input{ background:#fff !important; c
     lines.push("✍️ " + metaOf("director"));
     return lines.join("\n");
   }
-  function copyKakao() {
-    var text = kakaoText();
+  /* 같은 출발 홀에 복수 조가 서면 A1 → A1-1 → A1-2 로 빠르게 구분 */
+  function slotLabels(groups) {
+    var seen = {}, out = [];
+    (groups || []).forEach(function (g, i) {
+      var h = holeOf(g, i);
+      var n = seen[h] || 0;
+      seen[h] = n + 1;
+      out.push(n ? (h + "-" + n) : h);
+    });
+    return out;
+  }
+  /* 세미형 — 가벼운 칸형. 조마다 왼쪽 칸 선(▍)으로 묶고, 같은 홀 복수 조는 A1 / A1-1 로 표기 */
+  function semiKakaoText() {
+    var d = D.draw;
+    if (!d || !d.groups.length) return "";
+    var n = d.groups.reduce(function (s, g) { return s + g.members.length; }, 0);
+    var free = d.groups.reduce(function (s, g) { return s + Math.max(0, CAP - g.members.length); }, 0);
+    var lines = [];
+    lines.push("⛳ " + metaOf("title"));
+    lines.push("📅 " + korDateFull(d.date) + " · 총 " + n + "명 · " + d.groups.length + "조" + (free ? " · 여유 " + free + "자리" : ""));
+    lines.push("────────────────");
+    var slots = slotLabels(d.groups);
+    d.groups.forEach(function (g, i) {
+      var f = CAP - g.members.length;
+      lines.push("▍" + slots[i] + " 출발 · " + (i + 1) + "조" + (f > 0 ? " · 예비 " + f : ""));
+      lines.push("▍" + g.members.map(function (m) { return m.name; }).join(" · "));
+      if (g.note) lines.push("▍📝 " + g.note);
+      if (i < d.groups.length - 1) lines.push("");
+    });
+    lines.push("────────────────");
+    lines.push("📢 " + metaOf("note"));
+    lines.push("✍️ " + metaOf("director"));
+    return lines.join("\n");
+  }
+  function kakaoText(kind) {
+    return kind === "semi" ? semiKakaoText() : officialKakaoText();
+  }
+  function paintCopyPreview(kind, text) {
+    var k = kind === "official" ? "official" : "semi";
+    COPY.kind = k;
+    var t = $("dsseCopyTitle");
+    if (t) t.textContent = k === "semi" ? "📋 세미 복사 미리보기 (가벼운 칸형)" : "📜 공식 복사 미리보기 (정모 틀)";
+    var ta = $("dsseCopyText");
+    if (ta) ta.value = (typeof text === "string") ? text : kakaoText(k);
+    var seg = $("dsseCopySeg");
+    if (seg) Array.prototype.forEach.call(seg.querySelectorAll("button"), function (b) {
+      var on = b.getAttribute("data-kind") === k;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+  }
+  function copyPreview(kind) {
+    paintCopyPreview(kind);
+    if (D.draw && D.draw.groups.length) vibe(5);
+  }
+  function copyKakao(kind) {
+    var k = (kind === "official" || kind === "semi") ? kind : (COPY.kind || "semi");
+    var text = kakaoText(k);
     if (!text) { toast("먼저 조편성을 해 주세요."); return; }
-    var ta = $("dsseCopyText"), box = $("dsseCopy");
-    if (ta) ta.value = text;
+    paintCopyPreview(k, text);
+    var box = $("dsseCopy");
     if (box) box.classList.add("on");
-    var done = function () { toast("💬 카톡에 붙여넣을 글을 복사했습니다."); };
-    var fail = function () { toast("아래 상자에서 [다시 복사하기]를 눌러 주세요."); };
+    var done = function () { toast(k === "semi" ? "📋 세미 복사 — 카톡에 붙여넣으세요." : "📜 공식 복사 — 카톡에 붙여넣으세요."); };
+    var fail = function () { toast("아래 상자에서 [이 글로 복사]를 눌러 주세요."); };
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(done).catch(function () { fallback(text) ? done() : fail(); });
@@ -74596,7 +74747,7 @@ html[data-pg-theme] #dsseSheet .dsse-g-edit input{ background:#fff !important; c
     var ta = $("dsseCopyText");
     if (!ta) return;
     ta.focus(); ta.select(); ta.setSelectionRange(0, 99999);
-    if (fallback(ta.value)) toast("복사 완료 — 카톡에 붙여넣기 하세요.");
+    if (fallback(ta.value)) toast((COPY.kind === "official" ? "📜 공식" : "📋 세미") + " 복사 완료 — 카톡에 붙여넣기 하세요.");
     else toast("글상자 안을 길게 눌러 '전체 선택 → 복사'를 이용해 주세요.");
   }
   function copyClose() { var b = $("dsseCopy"); if (b) b.classList.remove("on"); }
@@ -74822,8 +74973,9 @@ html[data-pg-theme] #dsseSheet .dsse-g-edit input{ background:#fff !important; c
     reserve: reserve, drawNow: drawNow, fillSeats: fillSeats,
     rules: rules, metaTyping: metaTyping,
     noteOpen: noteOpen, noteSave: noteSave, noteClear: noteClear,
-    copyKakao: copyKakao, copyRetry: copyRetry, copyClose: copyClose, saveImage: saveImage,
-    kakaoText: kakaoText,
+    rosterAllOff: rosterAllOff, rosterReset: rosterReset,
+    copyKakao: copyKakao, copyPreview: copyPreview, copyRetry: copyRetry, copyClose: copyClose, saveImage: saveImage,
+    kakaoText: kakaoText, semiKakaoText: semiKakaoText, officialKakaoText: officialKakaoText,
     _state: function () { return D; }
   };
 
