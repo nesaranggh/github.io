@@ -359,6 +359,23 @@
       + [💾 PNG 저장][🎞️ GIF 저장] 보조 단추. 모든 단추·입력창 44px 이상, 가로 넘침 0(390×844).
    ⑥ 기존 9가지 모양·14프리셋·서식 편집기(글자별 글꼴·색)·바탕색 9종·카톡 글·PNG/GIF·공유·원본 이미지 토글·
       감사 엽서 2종·저장 데이터는 그대로. state.notice 에 매거진 필드 6개만 더했습니다. v2.07 / sw v208 -->
+<!-- v2.41 : 🎯 실기 합격 트레이너 · 📊 공모 성적표 · 📋 배치 일지 — 2026-12-17
+     ① 12 자격증 여섯 번째 칸 「🎯 실기 합격 트레이너」 — 기존 다섯 칸(요강·일정/필기 전략/두문자·퀴즈/구술·실기/
+        만화·리듬송)은 그대로 두고, 그 아래 한 줄 띠로 붙였습니다(390px에서 여섯 칸을 한 줄에 넣으면 글자가 겹침).
+        · 18홀 60타 페이스 계산기 — A·B 각 9홀(파3 4·파4 4·파5 1 = 33, 합계 66) 홀별 타수 → 누적·목표 대비 여유/초과·
+          남은 홀 평균 필요 타수 실시간, 홀마다 버디/파/보기, [60타 배분 채우기]·[전부 파로]·[지우기]·[저장]
+        · 체력 2종 — 외발 10cm 20초 균형 타이머(좌/우·일시정지·비프음) + 15kg 덤벨 1분 카운터(남20·여15 자동 판정)
+        · 이론 35문항(객관식 20 즉시 채점·해설 / 단답약술 10 / 기술형 5 모범답안 자기채점)
+        · 심판역할 서술 20문항(상황 → 판정·근거·조치 3문장 + ○△×) · 4주 합격 진도표(자동 체크)
+        · 저장 키 pg_cert_trainer_v1 하나만 새로 씁니다.
+     ② 9 학교 맨 아래 두 카드 —
+        · 📊 공모 성적표(어르신스포츠강좌 수행기관) — 참여자·출석 구분 자동 집계 · 체력 사전/사후 개인 변화율과 전체
+          평균 향상률 · 대회·시상 → 심사항목 순서 평가보고서 + 인쇄/PDF + .doc (pg_school_contest_v1)
+        · 📋 배치 일지(지자체·시니어클럽) — 배치표·월 60시간 달성률 · 30초 강습일지 + 안전점검 4 · 참여자 카드 →
+          월 보고서 표 + 인쇄/PDF + .xls/.doc (pg_school_dispatch_v1)
+        · 학교 바로가기에 07 공모 성적표 · 08 배치 일지 단추 추가.
+     ③ 1 명단·3 조편성·4 성적·10 예약·11 투어, 학교 탭 기존 기능(3D 스튜디오·교실 TV·XR 파크룸·파크핏·QR 교재·
+        수료증·OX 퀴즈)은 손대지 않았습니다. 범용 index.html 도 그대로. v2.41 / sw v245 -->
 <!-- v2.40 : 🏅 13호 명품 모범 구장 = 광주 서봉 파크골프장(황룡강 둔치 36홀) — 2026-12-17
      ① 광산구 코스안내·golfrail(2026-11-23)·hobby40s(2024-03) 36홀 파·거리 일치(A 648·B 630·C 676·D 668 = 2,622m 파132)로 홀별 8요소 수치 공략 36홀 전부(상투어 0건) + 야디지 SVG·홈 미니 야디지
      ② 자체 제작 현장감 일러스트 5장(assets/gwangju_seobong, seobong_hero/a/b/c/d.jpg 1280×720) · 유튜브 oembed 확인 9편(A·B·C·D 코스별 실전)
@@ -11527,6 +11544,341 @@ body.pg-cert-on .ai-fab { display: none; }
 }
 
 </style>
+<style id="pgV241">
+/* =====================================================================
+   v2.41 : 🎯 12 자격증 '실기 합격 트레이너' · 9 학교 '공모 성적표·배치 일지'
+   ① 12 자격증 6번째 서브탭 — 18홀 60타 페이스 · 체력 2종 타이머 ·
+      이론 35문항 · 심판 서술 20문항 · 4주 진도표 (pg_cert_trainer_v1)
+   ② 9 학교 — 지자체 어르신스포츠강좌 '공모 성적표' (pg_school_contest_v1)
+   ③ 9 학교 — 지자체·시니어클럽 '배치 일지' (pg_school_dispatch_v1)
+   저장 키는 새 셋만 쓰고, 기존 키(state·성적·안전)는 읽지도 쓰지도 않는다.
+   ===================================================================== */
+
+/* ---------- 12 자격증 : 기존 5칸은 그대로, 6번째는 아래 한 줄 띠 ---------- */
+.crt-subtab.v24-wide {
+  grid-column: 1 / -1; flex-direction: row; gap: 8px; min-height: 40px; padding: 6px 12px 6px 10px;
+  border: 1.5px dashed #c8a45c; border-radius: 11px;
+  background: linear-gradient(180deg, #fffdf6, #f8eed8);
+}
+.crt-subtab.v24-wide > i { font-size: 15px; }
+.crt-subtab.v24-wide > span { font-size: 12px; letter-spacing: -.4px; white-space: nowrap; }
+.crt-subtab.v24-wide > em { font-size: 9px; letter-spacing: -.2px; margin-left: auto; padding-right: 2px; }
+.crt-subtab.v24-wide.on { border-style: solid; background: linear-gradient(180deg, #8c5812 0%, #6b430e 58%, #4a2c0a 100%); }
+@media (max-width: 430px) {
+  .crt-subtab > span { font-size: 9.6px; letter-spacing: -.55px; }
+  .crt-subtab > em { font-size: 7.4px; letter-spacing: -.3px; }
+  .crt-subtab.v24-wide > span { font-size: 11.5px; }
+}
+#tab-cert .crt-card, #tab-cert .crt-subpane, #tab-cert .crt-lab { scroll-margin-top: 244px; }
+
+/* ---------- 공통 : 숫자 입력 · 요약 칩 ---------- */
+.etr-num, .cst-in, .dsp-in {
+  width: 100%; box-sizing: border-box; min-height: 38px; padding: 6px 8px;
+  border: 1.5px solid #ddc9a1; border-radius: 9px; background: #fffdf8;
+  font-family: inherit; font-size: 15px; font-weight: 800; color: #3a2408;
+  text-align: center; -webkit-appearance: none; appearance: none;
+}
+.cst-in, .dsp-in { text-align: left; font-size: 14px; }
+.etr-num:focus, .cst-in:focus, .dsp-in:focus { outline: 2px solid #b37418; outline-offset: 1px; border-color: #b37418; }
+input[type="number"].etr-num::-webkit-outer-spin-button,
+input[type="number"].etr-num::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
+.v24-chips { display: flex; flex-wrap: wrap; gap: 5px; margin: 7px 0 0; }
+.v24-chip {
+  display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 999px;
+  font-size: 10.5px; font-weight: 900; letter-spacing: -.2px;
+  background: #f8f3e6; border: 1px solid #e6d5b0; color: #6b5d45;
+}
+.v24-chip b { font-size: 12px; color: #4a2c0a; }
+.v24-chip.ok { background: #eef3de; border-color: #b9c99a; color: #3d4f1c; }
+.v24-chip.warn { background: #fdeeea; border-color: #e8b3ab; color: #8a1f18; }
+.v24-chip.gold { background: linear-gradient(180deg,#fdf1cf,#eed79b); border-color: #d8b45a; color: #3a2408; }
+
+.v24-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  min-height: 44px; padding: 0 12px; border-radius: 11px; cursor: pointer;
+  font-family: inherit; font-size: 13px; font-weight: 900; letter-spacing: -.3px;
+  border: 1.5px solid #c9ab6d; background: linear-gradient(180deg,#fffdf6,#f6e9cc); color: #4a2c0a;
+  box-shadow: 0 2px 0 #ddc9a1;
+}
+.v24-btn:active { transform: translateY(1px); box-shadow: none; }
+.v24-btn.pri { border-color: #8c5812; background: linear-gradient(180deg,#b37418,#7a4a0c); color: #fff8e2; box-shadow: 0 2px 0 #4a2c0a; }
+.v24-btn.ok { border-color: #6f8a3a; background: linear-gradient(180deg,#f2f7e6,#dfeaC9); color: #3d4f1c; box-shadow: 0 2px 0 #b9c99a; }
+.v24-btn.dark { border-color: #2b1906; background: linear-gradient(180deg,#4a2c0a,#2b1906); color: #f7e7bd; box-shadow: 0 2px 0 #1a0f02; }
+.v24-btn.sm { min-height: 34px; font-size: 11.5px; padding: 0 9px; border-radius: 9px; }
+.v24-btn:disabled { opacity: .45; box-shadow: none; }
+.v24-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.v24-row > .v24-btn { flex: 1 1 0; min-width: 88px; }
+
+/* =====================================================================
+   ① 실기 합격 트레이너
+   ===================================================================== */
+.etr-hero {
+  display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center;
+  margin: 0 0 10px; padding: 11px 12px; border-radius: 14px;
+  border: 1.5px solid #d8b45a;
+  background: radial-gradient(120% 140% at 0% 0%, rgba(216,180,90,.22), rgba(216,180,90,0) 60%),
+              linear-gradient(140deg,#2b1906,#4a2c0a 62%,#6b430e);
+  color: #f7e7bd; box-shadow: 0 5px 16px rgba(43,25,6,.3);
+}
+.etr-hero b { display: block; font-size: 14px; letter-spacing: -.4px; color: #fff8e2; }
+.etr-hero span { display: block; margin-top: 3px; font-size: 11px; line-height: 1.5; color: #e0c795; }
+.etr-hero .etr-seal {
+  width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center;
+  background: linear-gradient(180deg,#fff8e0,#e6c274); color: #3a2408;
+  font-size: 20px; border: 2px solid #fff3d4; box-shadow: inset 0 -3px 6px rgba(140,88,18,.35);
+}
+
+/* 18홀 페이스 */
+.etr-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; padding: 4px;
+  border-radius: 12px; background: #f1e7d2; border: 1px solid #e2d0a9; margin-bottom: 8px; }
+.etr-seg button {
+  min-height: 40px; border-radius: 9px; border: 1px solid transparent; background: transparent;
+  font-family: inherit; font-size: 12.5px; font-weight: 900; color: #6b5a3c; cursor: pointer;
+}
+.etr-seg button.on { background: linear-gradient(180deg,#8c5812,#4a2c0a); color: #fff8e2; border-color: #3a2408; }
+
+.etr-scoreboard {
+  display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 6px; margin: 0 0 9px;
+}
+.etr-sb {
+  padding: 8px 6px; border-radius: 12px; text-align: center;
+  border: 1.5px solid #e2d0a9; background: linear-gradient(180deg,#fffdf6,#f8f0dc);
+}
+.etr-sb em { display: block; font-style: normal; font-size: 9.5px; font-weight: 900; color: #8a7550; letter-spacing: -.2px; }
+.etr-sb b { display: block; margin-top: 2px; font-size: 22px; font-weight: 900; color: #3a2408; letter-spacing: -1px; line-height: 1.1; }
+.etr-sb b small { font-size: 10px; font-weight: 800; color: #8a7550; margin-left: 1px; }
+.etr-sb.good { border-color: #b9c99a; background: linear-gradient(180deg,#f7fbf0,#e9f1e3); }
+.etr-sb.good b { color: #2f5d22; }
+.etr-sb.bad { border-color: #e8b3ab; background: linear-gradient(180deg,#fff8f6,#fdeeea); }
+.etr-sb.bad b { color: #8a1f18; }
+
+.etr-holes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.etr-hole {
+  position: relative; padding: 6px 6px 7px; border-radius: 11px;
+  border: 1.5px solid #e6d5b0; background: #fffdf8;
+}
+.etr-hole.p3 { border-left: 4px solid #9bbf74; }
+.etr-hole.p4 { border-left: 4px solid #6f9fc4; }
+.etr-hole.p5 { border-left: 4px solid #c98a4b; }
+.etr-hole .etr-hole-hd { display: flex; align-items: baseline; justify-content: space-between; gap: 3px; margin-bottom: 3px; }
+.etr-hole .etr-hole-hd b { font-size: 12px; font-weight: 900; color: #4a2c0a; }
+.etr-hole .etr-hole-hd em { font-style: normal; font-size: 9.5px; font-weight: 900; color: #8a7550; }
+.etr-hole .etr-hole-pace { margin-top: 3px; font-size: 9.5px; font-weight: 900; text-align: center; color: #8a7550; }
+.etr-hole .etr-hole-pace.plus { color: #2f5d22; }
+.etr-hole .etr-hole-pace.minus { color: #a8382c; }
+.etr-pace-note { margin: 8px 0 0; padding: 9px 10px; border-radius: 11px; font-size: 12px; line-height: 1.55;
+  background: #fbf5e7; border: 1px dashed #d8b45a; color: #5f4d33; word-break: keep-all; }
+.etr-pace-note b { color: #8c5812; }
+
+/* 체력 타이머 2종 */
+.etr-fit { display: grid; gap: 9px; }
+.etr-fitcard { padding: 10px 10px 11px; border-radius: 13px; border: 1.5px solid #e2d0a9;
+  background: linear-gradient(180deg,#fffdf6,#faf2e0); }
+.etr-fitcard > .etr-fit-hd { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+.etr-fitcard > .etr-fit-hd b { font-size: 13px; font-weight: 900; color: #3a2408; letter-spacing: -.3px; }
+.etr-fitcard > .etr-fit-hd .v24-chip { margin-left: auto; }
+.etr-fitcard p { margin: 0 0 6px; font-size: 11.5px; line-height: 1.5; color: #6f5f47; word-break: keep-all; }
+.etr-clockwrap { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: center; }
+.etr-clock {
+  min-width: 104px; padding: 6px 8px; border-radius: 12px; text-align: center;
+  background: #2b1906; color: #ffe6a3; border: 2px solid #8c5812;
+  box-shadow: inset 0 0 12px rgba(216,180,90,.25);
+}
+.etr-clock b { display: block; font-size: 30px; font-weight: 900; letter-spacing: -1.5px; line-height: 1.05;
+  font-variant-numeric: tabular-nums; }
+.etr-clock em { display: block; font-style: normal; font-size: 9.5px; font-weight: 900; color: #d8b45a; letter-spacing: .3px; }
+.etr-clock.done { border-color: #9bbf74; color: #eaf7d8; }
+.etr-bar { height: 12px; border-radius: 999px; background: #eadfc6; overflow: hidden; border: 1px solid #ddc9a1; }
+.etr-bar > i { display: block; height: 100%; width: 0%; border-radius: 999px;
+  background: linear-gradient(90deg,#c9a44c,#8c5812); transition: width .18s linear; }
+.etr-bar > i.ok { background: linear-gradient(90deg,#8fbf62,#3f7a2c); }
+.etr-foot { font-size: 10.5px; font-weight: 800; color: #8a7550; margin-top: 5px; text-align: center; }
+
+.etr-bigcount { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; margin-top: 8px; }
+.etr-plus {
+  min-height: 74px; border-radius: 14px; border: 2px solid #6f8a3a; cursor: pointer;
+  background: linear-gradient(180deg,#f4f9e8,#d9e8c1); color: #2f5d22;
+  font-family: inherit; font-size: 26px; font-weight: 900; letter-spacing: -.5px;
+  box-shadow: 0 4px 0 #b9c99a;
+}
+.etr-plus:active { transform: translateY(2px); box-shadow: 0 1px 0 #b9c99a; }
+.etr-cnt { min-width: 92px; text-align: center; padding: 4px; }
+.etr-cnt b { display: block; font-size: 34px; font-weight: 900; color: #3a2408; letter-spacing: -1.5px; line-height: 1.05; }
+.etr-cnt em { display: block; font-style: normal; font-size: 10px; font-weight: 900; color: #8a7550; }
+.etr-sex { display: flex; gap: 5px; margin: 2px 0 7px; }
+.etr-sex button { flex: 1; min-height: 36px; border-radius: 9px; border: 1.5px solid #ddc9a1; background: #fffdf6;
+  font-family: inherit; font-size: 12px; font-weight: 900; color: #6b5a3c; cursor: pointer; }
+.etr-sex button.on { background: linear-gradient(180deg,#8c5812,#4a2c0a); color: #fff8e2; border-color: #3a2408; }
+
+/* 문제은행 */
+.etr-qbar { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 5px; padding: 4px;
+  border-radius: 12px; background: #f1e7d2; border: 1px solid #e2d0a9; margin-bottom: 9px; }
+.etr-qbar button { min-height: 40px; border-radius: 9px; border: 1px solid transparent; background: transparent;
+  font-family: inherit; font-size: 11.5px; font-weight: 900; color: #6b5a3c; cursor: pointer; letter-spacing: -.3px; }
+.etr-qbar button.on { background: linear-gradient(180deg,#8c5812,#4a2c0a); color: #fff8e2; border-color: #3a2408; }
+.etr-qsum { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; margin-bottom: 8px; }
+.etr-q { padding: 10px; border-radius: 12px; border: 1.5px solid #e6d5b0; background: #fffdf8;
+  margin-bottom: 8px; }
+.etr-q .etr-q-hd { display: flex; gap: 6px; align-items: baseline; margin-bottom: 5px; }
+.etr-q .etr-q-no { flex: 0 0 auto; display: inline-grid; place-items: center; width: 22px; height: 22px;
+  border-radius: 7px; background: #4a2c0a; color: #f7e7bd; font-size: 11px; font-weight: 900; }
+.etr-q .etr-q-tx { font-size: 13px; font-weight: 800; line-height: 1.5; color: #2b2114; word-break: keep-all; }
+.etr-opt { display: block; width: 100%; text-align: left; min-height: 42px; margin-top: 5px; padding: 8px 10px;
+  border-radius: 10px; border: 1.5px solid #e0d0ae; background: #fffdf6; cursor: pointer;
+  font-family: inherit; font-size: 12.5px; font-weight: 700; color: #3e3324; line-height: 1.45;
+  word-break: keep-all; }
+.etr-opt:active { transform: translateY(1px); }
+.etr-opt.right { border-color: #6f8a3a; background: #eef5e2; color: #2f5d22; font-weight: 900; }
+.etr-opt.wrong { border-color: #d0897f; background: #fdeeea; color: #8a1f18; }
+.etr-opt:disabled { cursor: default; }
+.etr-ex { margin-top: 7px; padding: 8px 9px; border-radius: 9px; font-size: 11.5px; line-height: 1.55;
+  background: #f7f1e2; border-left: 3px solid #d8b45a; color: #5f4d33; word-break: keep-all; }
+.etr-ex b { color: #8c5812; }
+.etr-sa { margin-top: 6px; padding: 9px 10px; border-radius: 9px; font-size: 12px; line-height: 1.6;
+  background: #f7fbef; border: 1px solid #c9d9ae; color: #33501f; word-break: keep-all; }
+.etr-sa b { color: #2f5d22; }
+.etr-sa .etr-sa-k { display: block; margin-top: 4px; font-size: 10.5px; font-weight: 900; color: #6b8a4a; }
+.etr-grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-top: 6px; }
+.etr-grade button { min-height: 38px; border-radius: 9px; border: 1.5px solid #ddc9a1; background: #fffdf6;
+  font-family: inherit; font-size: 12px; font-weight: 900; color: #6b5a3c; cursor: pointer; }
+.etr-grade button.on[data-g="o"] { background: #eef5e2; border-color: #6f8a3a; color: #2f5d22; }
+.etr-grade button.on[data-g="t"] { background: #fdf4d8; border-color: #c9a44c; color: #7a4a0c; }
+.etr-grade button.on[data-g="x"] { background: #fdeeea; border-color: #d0897f; color: #8a1f18; }
+
+/* 심판 서술 */
+.etr-rf { padding: 10px; border-radius: 12px; border: 1.5px solid #e6d5b0; background: #fffdf8; margin-bottom: 8px; }
+.etr-rf .etr-rf-sit { display: flex; gap: 6px; align-items: baseline; }
+.etr-rf .etr-rf-sit .etr-q-no { background: #6b2a1e; color: #ffe6d8; }
+.etr-rf .etr-rf-tx { font-size: 12.5px; font-weight: 800; line-height: 1.5; color: #2b2114; word-break: keep-all; }
+.etr-rf .etr-rf-body { margin-top: 7px; }
+.etr-rf .etr-rf-body p { margin: 0 0 4px; font-size: 12px; line-height: 1.6; color: #33501f; word-break: keep-all; }
+.etr-rf .etr-rf-body p b { color: #1f4012; }
+.etr-rf .etr-rf-body ol { margin: 0; padding-left: 17px; }
+.etr-rf .etr-rf-body li { font-size: 12px; line-height: 1.6; color: #33501f; margin-bottom: 2px; word-break: keep-all; }
+.etr-3s { margin-top: 5px; font-size: 10px; font-weight: 900; color: #8a7550; letter-spacing: -.1px; }
+
+/* 4주 진도표 */
+.etr-weeks { display: grid; gap: 7px; }
+.etr-week { border-radius: 12px; border: 1.5px solid #e2d0a9; background: #fffdf8; overflow: hidden; }
+.etr-week > .etr-w-hd { display: flex; align-items: center; gap: 6px; padding: 8px 9px;
+  background: linear-gradient(180deg,#f8f0dc,#f1e7d2); }
+.etr-week > .etr-w-hd b { font-size: 12.5px; font-weight: 900; color: #4a2c0a; }
+.etr-week > .etr-w-hd em { font-style: normal; font-size: 10.5px; font-weight: 800; color: #8a7550; margin-left: auto; }
+.etr-week > .etr-w-b { padding: 7px 9px 9px; display: grid; gap: 5px; }
+.etr-wk-item { display: flex; align-items: flex-start; gap: 6px; width: 100%; min-height: 38px; padding: 6px 8px;
+  border-radius: 9px; border: 1.5px solid #e6d5b0; background: #fffdf6; cursor: pointer;
+  font-family: inherit; font-size: 12px; font-weight: 700; color: #5f4d33; text-align: left; line-height: 1.45;
+  word-break: keep-all; }
+.etr-wk-item i { flex: 0 0 auto; display: inline-grid; place-items: center; width: 17px; height: 17px;
+  border-radius: 5px; border: 1.5px solid #c9ab6d; background: #fff; color: transparent; font-size: 11px; font-style: normal; }
+.etr-wk-item.on { background: #f2f7e6; border-color: #9bbf74; color: #33501f; font-weight: 800; }
+.etr-wk-item.on i { background: #6f8a3a; border-color: #4d6a24; color: #fff; }
+.etr-wprog { display: flex; align-items: center; gap: 6px; margin-top: 7px; }
+.etr-wprog .etr-bar { flex: 1; }
+.etr-wprog b { font-size: 11.5px; font-weight: 900; color: #4a2c0a; }
+
+/* =====================================================================
+   ② 공모 성적표 · ③ 배치 일지 — 9 학교 탭 카드
+   ===================================================================== */
+.cst-card, .dsp-card { position: relative; }
+.cst-card .cst-badge, .dsp-card .dsp-badge {
+  font-size: 9.5px; font-weight: 900; padding: 2.5px 7px; border-radius: 999px;
+  background: #e8f0fb; border: 1px solid #b9cbe6; color: #1e4a7a; white-space: nowrap;
+}
+.cst-hint, .dsp-hint { margin: -2px 0 9px; font-size: 12px; line-height: 1.55; color: #55645a; word-break: keep-all; }
+.cst-step, .dsp-step { display: flex; align-items: center; gap: 6px; margin: 12px 0 7px;
+  font-size: 12.5px; font-weight: 900; color: #14532d; letter-spacing: -.2px; }
+.cst-step > b, .dsp-step > b { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 6px;
+  background: #14532d; color: #fff; font-size: 11px; }
+.cst-step > span, .dsp-step > span { margin-left: auto; font-size: 10.5px; font-weight: 800; color: #55645a; }
+.cst-grid2, .dsp-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.cst-grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.cst-f, .dsp-f { display: block; margin-bottom: 6px; }
+.cst-f > label, .dsp-f > label { display: block; margin-bottom: 3px; font-size: 10.5px; font-weight: 900; color: #4b5a50; }
+.cst-f.wide { grid-column: 1 / -1; }
+
+.cst-table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+.cst-table th, .cst-table td { border: 1px solid #dfe4d8; padding: 3px; text-align: center; vertical-align: middle; }
+.cst-table th { background: #f1f5ec; font-size: 10px; font-weight: 900; color: #3f5145; line-height: 1.25; }
+.cst-table td.cst-name-cell { min-width: 72px; padding: 2px; }
+.cst-table .cst-in { min-height: 34px; font-size: 13px; padding: 4px 5px; }
+.cst-table .cst-in.tiny { text-align: center; font-size: 13px; font-weight: 800; }
+.cst-table .cst-del { min-height: 30px; width: 30px; border-radius: 8px; border: 1.5px solid #e8b3ab;
+  background: #fdeeea; color: #8a1f18; font-weight: 900; font-size: 13px; cursor: pointer; }
+.cst-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 2px; }
+.cst-tablewrap { margin-top: 6px; }
+.cst-tot { margin-top: 8px; }
+.cst-sum { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px; margin-top: 7px; }
+.cst-sumcell { padding: 6px 7px; border-radius: 9px; background: #f1f5ec; border: 1px solid #d7e2cc;
+  font-size: 10.5px; font-weight: 900; color: #3f5145; line-height: 1.35; }
+.cst-sumcell b { display: block; margin-top: 1px; font-size: 15px; color: #14532d; letter-spacing: -.5px; }
+.cst-grouprow { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.cst-grouprow .v24-chip { background: #eef3e8; border-color: #cfdcc2; color: #3f5145; }
+
+.dsp-list { display: grid; gap: 5px; margin-top: 6px; }
+.dsp-item { display: grid; grid-template-columns: 1fr auto; gap: 6px; align-items: center;
+  padding: 7px 8px; border-radius: 10px; border: 1px solid #d7e2cc; background: #f8fbf5; }
+.dsp-item b { font-size: 12px; font-weight: 900; color: #1f3a2b; }
+.dsp-item span { display: block; font-size: 10.5px; font-weight: 800; color: #55645a; margin-top: 1px; }
+.dsp-item .dsp-hrs { font-size: 12.5px; font-weight: 900; color: #14532d; text-align: right; white-space: nowrap; }
+.dsp-item .dsp-hrs em { display: block; font-style: normal; font-size: 9.5px; color: #7a8a7f; font-weight: 800; }
+.dsp-item.out { background: #fff8f6; border-color: #f0cfc7; }
+.dsp-item.out .dsp-hrs { color: #a8382c; }
+.dsp-del { min-height: 28px; width: 28px; border-radius: 8px; border: 1.5px solid #e8b3ab;
+  background: #fdeeea; color: #8a1f18; font-weight: 900; font-size: 12px; cursor: pointer; }
+.dsp-chk { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-top: 5px; }
+.dsp-chk button { display: flex; align-items: center; gap: 5px; min-height: 40px; padding: 6px 8px;
+  border-radius: 9px; border: 1.5px solid #d7e2cc; background: #fff; cursor: pointer; text-align: left;
+  font-family: inherit; font-size: 11.5px; font-weight: 800; color: #4b5a50; line-height: 1.3; }
+.dsp-chk button i { flex: 0 0 auto; display: inline-grid; place-items: center; width: 16px; height: 16px;
+  border-radius: 5px; border: 1.5px solid #b7c8a8; background: #fff; color: transparent; font-style: normal; font-size: 10px; }
+.dsp-chk button.on { background: #eef5e2; border-color: #7ba24a; color: #2f5d22; font-weight: 900; }
+.dsp-chk button.on i { background: #5f8a2e; border-color: #41631c; color: #fff; }
+.dsp-prog { display: flex; align-items: center; gap: 6px; margin-top: 5px; }
+.dsp-prog .etr-bar { flex: 1; }
+.dsp-prog b { font-size: 11px; font-weight: 900; color: #14532d; }
+
+.dsp-report, .cst-report { margin-top: 8px; padding: 10px; border-radius: 11px; border: 1.5px solid #cfdcc2;
+  background: #fff; font-size: 12px; line-height: 1.55; color: #24342b; }
+.dsp-report h4, .cst-report h4 { margin: 0 0 5px; font-size: 13px; font-weight: 900; color: #14532d; }
+.dsp-report h5, .cst-report h5 { margin: 9px 0 3px; font-size: 11.5px; font-weight: 900; color: #1e4a7a; }
+.dsp-report table, .cst-report table { width: 100%; border-collapse: collapse; font-size: 11px; margin-top: 3px; }
+.dsp-report th, .dsp-report td, .cst-report th, .cst-report td { border: 1px solid #dfe4d8; padding: 3px 4px; text-align: center; }
+.dsp-report th, .cst-report th { background: #f1f5ec; font-weight: 900; }
+.cst-report .cst-rp-lead { font-size: 11.5px; color: #4b5a50; }
+.cst-report ol { margin: 3px 0 0; padding-left: 17px; }
+.cst-report li { font-size: 11.5px; margin-bottom: 2px; }
+.v24-empty { padding: 12px 10px; text-align: center; border-radius: 10px; border: 1px dashed #cfdcc2;
+  background: #f8fbf5; font-size: 11.5px; font-weight: 800; color: #7a8a7f; }
+
+/* 인쇄 — 보고서만 */
+@media print {
+  #v241PrintRoot { display: none; }
+  body.v241-print-on > * { display: none !important; }
+  body.v241-print-on > #v241PrintRoot { display: block !important; }
+  #v241PrintRoot { font-size: 11pt; color: #000; }
+  #v241PrintRoot h3 { font-size: 15pt; margin: 0 0 6pt; }
+  #v241PrintRoot h4 { font-size: 12pt; margin: 10pt 0 3pt; }
+  #v241PrintRoot table { width: 100%; border-collapse: collapse; font-size: 9.5pt; }
+  #v241PrintRoot th, #v241PrintRoot td { border: 1px solid #444; padding: 3pt 4pt; text-align: center; }
+  #v241PrintRoot th { background: #eee; }
+  #v241PrintRoot p { margin: 0 0 3pt; line-height: 1.5; word-break: keep-all; }
+  #v241PrintRoot td, #v241PrintRoot th { word-break: keep-all; }
+}
+
+/* 이름 칸 줄바꿈 방지 · 숫자 스피너 숨김 · 개인별 변화율 */
+input[type="number"].cst-in::-webkit-outer-spin-button,
+input[type="number"].cst-in::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.cst-in, .dsp-in { -moz-appearance: textfield; }
+#cstFitBody td:first-child, .cst-report table td:first-child { white-space: nowrap; font-weight: 800; }
+.cst-perlist { margin-top: 7px; display: grid; gap: 3px; }
+.cst-perline { display: flex; gap: 6px; align-items: baseline; padding: 5px 8px; border-radius: 8px;
+  background: #f8fbf5; border: 1px solid #e2ebd8; font-size: 11px; color: #3f5145; }
+.cst-perline b { flex: 0 0 auto; min-width: 54px; font-size: 11.5px; color: #1f3a2b; }
+.cst-perline span { font-weight: 800; color: #2f6b3f; }
+
+</style>
 
 </head>
 <body>
@@ -11559,7 +11911,7 @@ body.pg-cert-on .ai-fab { display: none; }
   <div class="header-top">
     <img class="brand-logo" src="icons/icon-pro-header.png?v=182" alt="파크골프 AI 프로 — 골드 월계관 마스터스 메달리언" width="40" height="40" decoding="async">
     <div class="title" id="headerTitle">파크골프 경기위원장 조편성</div>
-    <span class="badge-ver">v2.40</span>
+    <span class="badge-ver">v2.41</span>
   </div>
   <div class="sub-status" id="headerStatus">참석 0명 · 선택 홀 0개 · 직전 이력 없음</div>
 </div>
@@ -11614,7 +11966,7 @@ body.pg-cert-on .ai-fab { display: none; }
         </div>
         <div class="mbr-board-hd">
           <span class="mbr-kick">Autumn Sports Day · Blue vs White</span>
-          <span class="mbr-vol" id="mbrVol">v2.40</span>
+          <span class="mbr-vol" id="mbrVol">v2.41</span>
         </div>
         <!-- v1.52b : 🎒 초등학교 가을 운동회 간판 — 만국기 줄 · 청팀/백팀 간판 글씨 · 석회 트랙선 · 단풍잎·호루라기 (전부 인라인 SVG) -->
         <h2 class="mbr-sign" aria-label="클럽하우스 출석·출전 명단">
@@ -13378,6 +13730,137 @@ body.pg-cert-on .ai-fab { display: none; }
       <p class="hint">협회 경기규칙 10문항입니다. 틀려도 벌타 없으니 편하게 눌러 보세요.</p>
       <div id="schQuizBox"></div>
     </div>
+    <!-- =================================================================
+         v2.41 : 📊 공모 성적표 · 📋 배치 일지
+         지자체 어르신스포츠강좌 수행기관 / 시니어클럽·지방체육회 운영 도구
+         저장 키 pg_school_contest_v1 · pg_school_dispatch_v1 (이 폰에만)
+         ================================================================= -->
+    <div class="aca-lab"><b>6</b>기관 운영 — 공모 성적표 &amp; 배치 일지</div>
+
+    <div class="card cst-card" id="cstCard">
+      <div class="card-title">
+        <span>📊 공모 성적표</span>
+        <span class="cst-badge">v2.41 신규</span>
+      </div>
+      <p class="cst-hint">어르신스포츠강좌 <b>수행기관·지방체육회</b>가 매년 다시 만드는 실적표입니다. 참여자·출석·체력 사전·사후·마지막 회차 대회를 넣으면 <b>심사항목 순서 그대로</b> 평가보고서 한 장이 나옵니다. (국민체력100 항목 형식 · 이 폰에만 저장)</p>
+
+      <div class="cst-step"><b>1</b>사업 기본 정보<span id="cstSaveTag"></span></div>
+      <div class="cst-grid2">
+        <label class="cst-f wide"><span>기관명</span><input class="cst-in" id="cstOrg" maxlength="40" placeholder="예: ○○시체육회" oninput="cstInfo()"></label>
+        <label class="cst-f wide"><span>사업·강좌명</span><input class="cst-in" id="cstBiz" maxlength="50" placeholder="예: 2027 어르신 파크골프 교실" oninput="cstInfo()"></label>
+        <label class="cst-f"><span>시작일</span><input class="cst-in" type="date" id="cstFrom" onchange="cstInfo()"></label>
+        <label class="cst-f"><span>종료일</span><input class="cst-in" type="date" id="cstTo" onchange="cstInfo()"></label>
+        <label class="cst-f"><span>총 회차</span><input class="cst-in" type="number" inputmode="numeric" min="1" max="200" id="cstSess" value="24" oninput="cstInfo()"></label>
+        <label class="cst-f"><span>보조지도자(전기·중기 노인)</span><input class="cst-in" type="number" inputmode="numeric" min="0" max="30" id="cstSubs" value="2" oninput="cstInfo()"></label>
+      </div>
+
+      <div class="cst-step"><b>2</b>참여자 등록 · 출석<span id="cstCntTag">0명</span></div>
+      <div class="cst-tablewrap">
+        <table class="cst-table" aria-label="참여자 명단과 출석">
+          <thead><tr><th style="width:26px;">#</th><th>이름</th><th style="width:86px;">구분</th><th style="width:52px;">출석</th><th style="width:30px;"></th></tr></thead>
+          <tbody id="cstBody"></tbody>
+        </table>
+      </div>
+      <div class="v24-row">
+        <button type="button" class="v24-btn sm pri" onclick="cstAdd()">＋ 참여자 추가</button>
+        <button type="button" class="v24-btn sm" onclick="cstSample()">🙋 샘플 8명</button>
+        <button type="button" class="v24-btn sm" onclick="cstClearPeople()">🧹 명단 비우기</button>
+      </div>
+      <div class="cst-sum" id="cstStats"></div>
+      <div class="cst-grouprow" id="cstGroups"></div>
+
+      <div class="cst-step"><b>3</b>체력 측정 — 사전 / 사후<span id="cstFitTag"></span></div>
+      <div class="cst-tablewrap">
+        <table class="cst-table" aria-label="체력 측정 사전 사후">
+          <thead><tr><th>이름</th><th>악력(kg)</th><th>의자 일어서기(회)</th><th>2분 걷기(회)</th></tr></thead>
+          <tbody id="cstFitBody"></tbody>
+        </table>
+      </div>
+      <p class="etr-foot" style="text-align:left;color:#55645a;margin-top:5px;">※ 칸은 <b>사전 → 사후</b> 순서입니다. 사전·사후를 모두 넣은 사람만 평균에 들어갑니다.</p>
+      <div class="cst-sum" id="cstFitStats"></div>
+      <div class="cst-perlist" id="cstFitPer"></div>
+
+      <div class="cst-step"><b>4</b>마지막 회차 대회 · 시상</div>
+      <div class="cst-grid2">
+        <label class="cst-f"><span>대회일</span><input class="cst-in" type="date" id="cstCdate" onchange="cstInfo()"></label>
+        <label class="cst-f"><span>참가 인원</span><input class="cst-in" type="number" inputmode="numeric" min="0" max="999" id="cstCpart" oninput="cstInfo()"></label>
+        <label class="cst-f wide"><span>장소</span><input class="cst-in" id="cstCplace" maxlength="40" placeholder="예: ○○파크골프장 A·B코스" oninput="cstInfo()"></label>
+        <label class="cst-f wide"><span>종목·방식</span><input class="cst-in" id="cstCevent" maxlength="60" placeholder="예: 18홀 개인전(신페리오)" oninput="cstInfo()"></label>
+        <label class="cst-f wide"><span>시상</span><input class="cst-in" id="cstCaward" maxlength="80" placeholder="예: 1위 김○○ 58타 · 2위 …" oninput="cstInfo()"></label>
+      </div>
+
+      <div class="cst-step"><b>5</b>평가보고서 — 심사항목 순서</div>
+      <div class="v24-row">
+        <button type="button" class="v24-btn pri" onclick="cstReport()">📋 보고서 만들기</button>
+        <button type="button" class="v24-btn sm" onclick="cstPrint()">🖨️ 인쇄 · PDF</button>
+        <button type="button" class="v24-btn sm" onclick="cstDoc()">📝 .doc 저장</button>
+      </div>
+      <div class="cst-report" id="cstRep"><h4>아직 보고서가 없습니다</h4><p class="cst-rp-lead">위 1~4를 채우고 <b>[📋 보고서 만들기]</b>를 누르면 사업개요 → 인원 → 체력변화 → 대회결과 → 보조지도자 실적 순서로 한 장이 만들어집니다.</p></div>
+    </div>
+
+    <div class="card dsp-card" id="dspCard">
+      <div class="card-title">
+        <span>📋 배치 일지</span>
+        <span class="dsp-badge">v2.41 신규</span>
+      </div>
+      <p class="dsp-hint">지자체·시니어클럽이 매달 증명해야 하는 것은 <b>“누가, 어디서, 몇 시간, 몇 명에게, 무엇을 가르쳤나”</b>입니다. 배치표 · 30초 강습일지 · 월 보고서를 한곳에서. (월 60시간 = 일 3시간 기준)</p>
+
+      <div class="dsp-step"><b>1</b>지도자 · 배치 월<span id="dspMonthTag"></span></div>
+      <div class="dsp-grid2">
+        <label class="dsp-f"><span>지도자명</span><input class="dsp-in" id="dspName" maxlength="20" placeholder="예: 홍길동" oninput="dspInfo()"></label>
+        <label class="dsp-f"><span>배치 월</span><input class="dsp-in" type="month" id="dspMonth" onchange="dspInfo()"></label>
+      </div>
+
+      <div class="dsp-step"><b>2</b>배치표 · 근무시간<span id="dspHrTag"></span></div>
+      <div class="dsp-grid2">
+        <label class="dsp-f"><span>날짜</span><input class="dsp-in" type="date" id="dspDate"></label>
+        <label class="dsp-f"><span>시설</span>
+          <select class="dsp-in" id="dspPlace">
+            <option value="경로당">경로당</option>
+            <option value="주간보호소">주간보호소</option>
+            <option value="양로원">양로원</option>
+            <option value="파크골프장">파크골프장</option>
+            <option value="복지관">복지관</option>
+          </select>
+        </label>
+        <label class="dsp-f"><span>시작 (09~18시)</span><input class="dsp-in" type="time" id="dspFrom" min="09:00" max="18:00" value="09:00"></label>
+        <label class="dsp-f"><span>종료 (09~18시)</span><input class="dsp-in" type="time" id="dspTo" min="09:00" max="18:00" value="12:00"></label>
+      </div>
+      <div class="v24-row"><button type="button" class="v24-btn pri" onclick="dspAddRow()">＋ 배치 한 줄 추가</button></div>
+      <div class="dsp-list" id="dspList"></div>
+      <div class="cst-sum" id="dspStats"></div>
+
+      <div class="dsp-step"><b>3</b>30초 강습일지 · 안전점검 4<span id="dspLogTag"></span></div>
+      <div class="dsp-grid2">
+        <label class="dsp-f"><span>날짜</span><input class="dsp-in" type="date" id="dspLogDate"></label>
+        <label class="dsp-f"><span>참여 인원</span><input class="dsp-in" type="number" inputmode="numeric" min="0" max="200" id="dspLogPeople" placeholder="예: 12"></label>
+        <label class="dsp-f wide"><span>오늘의 주제</span><input class="dsp-in" id="dspLogTopic" maxlength="46" placeholder="예: 어프로치 25m 굴려 보내기"></label>
+      </div>
+      <div class="dsp-chk" id="dspChecks"></div>
+      <div class="dsp-prog"><b id="dspChkPct">0 / 4</b><div class="etr-bar"><i id="dspChkBar"></i></div></div>
+      <div class="v24-row"><button type="button" class="v24-btn pri" onclick="dspSaveLog()">💾 오늘 일지 저장</button></div>
+      <div class="dsp-list" id="dspLogs"></div>
+
+      <div class="dsp-step"><b>4</b>참여자 카드<span id="dspPcTag"></span></div>
+      <div class="dsp-grid2">
+        <label class="dsp-f"><span>이름</span><input class="dsp-in" id="dspPcName" maxlength="16" placeholder="예: 김복순"></label>
+        <label class="dsp-f"><span>구분</span>
+          <select class="dsp-in" id="dspPcLevel"><option value="초보">초보</option><option value="경력">경력</option></select>
+        </label>
+        <label class="dsp-f wide"><span>첫 라운드 기록 (선택)</span><input class="dsp-in" id="dspPcRound" maxlength="30" placeholder="예: 9홀 48타"></label>
+      </div>
+      <div class="v24-row"><button type="button" class="v24-btn sm pri" onclick="dspAddPerson()">＋ 참여자 카드 추가</button></div>
+      <div class="dsp-list" id="dspCards"></div>
+
+      <div class="dsp-step"><b>5</b>지자체 제출용 월 보고서</div>
+      <div class="v24-row">
+        <button type="button" class="v24-btn pri" onclick="dspReport()">📋 월 보고서 만들기</button>
+        <button type="button" class="v24-btn sm" onclick="dspPrint()">🖨️ 인쇄 · PDF</button>
+        <button type="button" class="v24-btn sm" onclick="dspXls()">📊 .xls 저장</button>
+        <button type="button" class="v24-btn sm" onclick="dspDoc()">📝 .doc 저장</button>
+      </div>
+      <div class="dsp-report" id="dspRep"><h4>아직 보고서가 없습니다</h4><p>배치표와 강습일지를 채우고 <b>[📋 월 보고서 만들기]</b>를 누르면 근태·시간 합계·참여자 수·안전점검 완료율이 표 한 장으로 정리됩니다.</p></div>
+    </div>
   </div>
 
   <!-- TAB 10: 📅 전국 파크골프 예약 허브 (v1.52 · 전국 623곳 · 6분류 + 참고용(3자) 105곳) -->
@@ -13453,6 +13936,9 @@ body.pg-cert-on .ai-fab { display: none; }
       </button>
       <button type="button" class="crt-subtab" role="tab" id="crtSubTabFun" data-sub="fun" aria-controls="crtSubFun" aria-selected="false" tabindex="-1" onclick="crtSub('fun')">
         <i>😂</i><span>만화·리듬송</span><em>웹툰 9+반 컷</em>
+      </button>
+      <button type="button" class="crt-subtab v24-wide" role="tab" id="crtSubTabTrainer" data-sub="trainer" aria-controls="crtSubTrainer" aria-selected="false" tabindex="-1" onclick="crtSub('trainer')" aria-label="실기 합격 트레이너">
+        <i>🎯</i><span>실기 합격 트레이너</span><em>60타·체력</em>
       </button>
     </nav>
 
@@ -14193,6 +14679,140 @@ body.pg-cert-on .ai-fab { display: none; }
         <button type="button" onclick="crtSub('guide')"><b>다음</b><span>📋 요강·일정으로 돌아가기</span><i>→</i></button>
       </div>
       </section>
+
+    <!-- =================================================================
+         v2.41 : 🎯 실기 합격 트레이너 — 6번째 서브탭 (12 자격증)
+         18홀 60타 페이스 · 체력 2종 타이머 · 이론 35문항 · 심판 서술 20문항 · 4주 진도표
+         저장 키 pg_cert_trainer_v1 (이 폰에만)
+         ================================================================= -->
+    <section class="crt-subpane" id="crtSubTrainer" role="tabpanel" aria-labelledby="crtSubTabTrainer" hidden tabindex="0">
+      <div class="crt-lead">
+        <div class="crt-lead-hd"><b>🎯 실기 합격 트레이너</b><em>18홀 60타 · 체력 2종 · 35+20문항</em></div>
+        <p>심판 3급은 <b>네 부문을 모두</b> 넘어야 합니다 — <b>실기 18홀 60타</b> · <b>체력 2종</b>(한 발 20초·15kg 덤벨 1분) · <b>이론 35문항</b> · <b>심판역할 서술 20문항</b>. 한 부문도 미루지 말고 <b>4주 동안 네 칸을 함께</b> 채우세요.</p>
+        <div class="crt-lead-chips"><span>60타 페이스</span><span>체력 2종</span><span>이론 35</span><span>서술 20</span><span>4주 진도</span></div>
+      </div>
+
+      <div class="etr-hero">
+        <div>
+          <b>4주 뒤, 네 부문 전부</b>
+          <span>매일 10분 — ① 홀마다 타수 적기 ② 균형 20초 ③ 덤벨 1분 ④ 문제 5개. 기록은 이 폰에만 남습니다.</span>
+        </div>
+        <div class="etr-seal" aria-hidden="true">🎯</div>
+      </div>
+
+      <div class="crt-lab"><b>1</b>18홀 60타 페이스 계산기<span class="crt-lab-note">A·B 각 9홀 파33 · 합계 파66</span></div>
+      <section class="crt-card">
+        <div class="crt-card-hd"><b>홀마다 내 타수를 넣으면 바로 계산</b><span class="crt-badge y26">60타 이하</span></div>
+        <p class="crt-card-sub">A·B 18홀은 <b>파66</b>(파3 8홀 24 + 파4 8홀 32 + 파5 2홀 10)입니다. 60타는 <b>6언더파</b>. 아직 안 친 홀은 비워 두세요 — <b>남은 홀에 필요한 평균 타수</b>가 실시간으로 바뀝니다.</p>
+        <div class="etr-seg" role="tablist" aria-label="목표 타수">
+          <button type="button" class="on" data-tg="60" role="tab" aria-selected="true" onclick="etrTarget(60)">🎯 60타 이하 (기본)</button>
+          <button type="button" data-tg="57" role="tab" aria-selected="false" onclick="etrTarget(57)">🥇 57타 (국가 1급)</button>
+        </div>
+        <div class="etr-scoreboard" id="etrSum" aria-live="polite"></div>
+        <div class="etr-holes" id="etrHoles"></div>
+        <p class="etr-pace-note" id="etrNote">타수를 넣으면 남은 홀에 필요한 평균 타수를 알려 드립니다.</p>
+        <div class="v24-row">
+          <button type="button" class="v24-btn sm" onclick="etrFillPlan()">✨ 60타 배분 채우기</button>
+          <button type="button" class="v24-btn sm" onclick="etrFillPar()">⛳ 전부 파로</button>
+          <button type="button" class="v24-btn sm" onclick="etrClearHoles()">🧹 지우기</button>
+          <button type="button" class="v24-btn sm pri" onclick="etrSavePace()">💾 저장</button>
+        </div>
+        <p class="etr-foot" id="etrPaceFoot">※ 57타는 국가 1급 실기 기준(2차 자료)입니다. 응시 등급의 그해 공고로 확인하세요.</p>
+      </section>
+
+      <div class="crt-lab"><b>2</b>체력 2종 실전 타이머<span class="crt-lab-note">외발서기 20초 · 덤벨 1분</span></div>
+      <section class="crt-card">
+        <div class="crt-card-hd"><b>심판 3급 체력 — 두 종목 모두</b><span class="crt-badge y26">양발·남20/여15</span></div>
+        <div class="etr-fit">
+          <div class="etr-fitcard">
+            <div class="etr-fit-hd">
+              <b>① 한 발씩 10cm 들고 20초 균형</b>
+              <span class="v24-chip" id="etrBalChip">좌 0 · 우 0</span>
+            </div>
+            <p>한 발을 <b>10cm</b> 들어 <b>20초</b> 버티면 합격. 좌발 → 우발 차례로 재고, 발이 땅에 닿으면 그 회차는 실패입니다.</p>
+            <div class="etr-clockwrap">
+              <div class="etr-clock" id="etrBalClock"><b id="etrBalTime">20.0</b><em id="etrBalLab">READY · 좌발</em></div>
+              <div>
+                <div class="etr-bar"><i id="etrBalBar"></i></div>
+                <div class="v24-row" style="margin-top:6px;">
+                  <button type="button" class="v24-btn sm pri" id="etrBalStart" onclick="etrBalToggle()">▶ 시작</button>
+                  <button type="button" class="v24-btn sm" onclick="etrBalReset()">↺ 초기화</button>
+                  <button type="button" class="v24-btn sm dark" onclick="etrBalSwitch()">🔁 좌↔우</button>
+                </div>
+              </div>
+            </div>
+            <p class="etr-foot" id="etrBalNote">시작을 누르면 3·2·1 비프음이 울리고 20초를 셉니다. 폰이 꺼져도 시각 기준으로 계산합니다.</p>
+          </div>
+
+          <div class="etr-fitcard">
+            <div class="etr-fit-hd">
+              <b>② 15kg 덤벨 안고 1분 앉았다 일어서기</b>
+              <span class="v24-chip" id="etrDumChip">0회</span>
+            </div>
+            <p>가슴에 <b>15kg</b>을 안고 <b>60초</b> 동안 앉았다 일어섭니다. <b>남 20회 · 여 15회</b>가 합격선 — 무릎이 아프면 의자 높이를 올려 시작하세요.</p>
+            <div class="etr-sex" role="group" aria-label="성별 합격선">
+              <button type="button" class="on" data-sex="m" onclick="etrSex('m')">👨 남 · 20회</button>
+              <button type="button" data-sex="f" onclick="etrSex('f')">👩 여 · 15회</button>
+            </div>
+            <div class="etr-clockwrap">
+              <div class="etr-clock" id="etrDumClock"><b id="etrDumTime">60.0</b><em id="etrDumLab">READY</em></div>
+              <div>
+                <div class="etr-bar"><i id="etrDumBar"></i></div>
+                <div class="v24-row" style="margin-top:6px;">
+                  <button type="button" class="v24-btn sm pri" id="etrDumStart" onclick="etrDumToggle()">▶ 시작</button>
+                  <button type="button" class="v24-btn sm" onclick="etrDumReset()">↺ 초기화</button>
+                </div>
+              </div>
+            </div>
+            <div class="etr-bigcount">
+              <button type="button" class="etr-plus" onclick="etrDumCount(1)" aria-label="한 회 늘리기">＋ 1회</button>
+              <div class="etr-cnt"><b id="etrDumCnt">0</b><em id="etrDumNeed">합격까지 20회</em></div>
+            </div>
+            <div class="v24-row"><button type="button" class="v24-btn sm" onclick="etrDumCount(-1)">− 잘못 눌렀어요</button></div>
+            <p class="etr-foot" id="etrDumNote">60초가 끝나면 자동 판정합니다. 기록은 저장하면 4주 진도표에 반영됩니다.</p>
+          </div>
+        </div>
+        <div class="v24-row"><button type="button" class="v24-btn pri" onclick="etrSaveFit()">💾 오늘 체력 기록 저장</button></div>
+      </section>
+
+      <div class="crt-lab"><b>3</b>이론 문제은행 35문항<span class="crt-lab-note">객관식 20 · 단답약술 10 · 기술형 5</span></div>
+      <section class="crt-card">
+        <div class="crt-card-hd"><b>실제 배점 그대로 — 35문항</b><span class="crt-badge y26">60점 합격</span></div>
+        <p class="crt-card-sub">객관식은 누르면 <b>바로 채점</b>되고 해설이 붙습니다. 단답·기술형은 <b>모범답안을 펼쳐</b> 스스로 채점하세요. 규정·벌타·용어·에티켓·안전에서 골고루 냈습니다.</p>
+        <div class="etr-qbar" role="tablist" aria-label="문제 유형">
+          <button type="button" class="on" data-qt="mc" role="tab" aria-selected="true" onclick="etrQTab('mc')">객관식 20</button>
+          <button type="button" data-qt="sa" role="tab" aria-selected="false" onclick="etrQTab('sa')">단답·약술 10</button>
+          <button type="button" data-qt="tech" role="tab" aria-selected="false" onclick="etrQTab('tech')">기술형 5</button>
+        </div>
+        <div class="etr-qsum" id="etrQSum"></div>
+        <div id="etrQList"></div>
+        <div class="v24-row">
+          <button type="button" class="v24-btn sm" onclick="etrQReset()">↺ 처음부터</button>
+          <button type="button" class="v24-btn sm" onclick="etrQShuffle()">🎲 순서 섞기</button>
+        </div>
+      </section>
+
+      <div class="crt-lab"><b>4</b>심판역할 서술형 20문항<span class="crt-lab-note">상황 → 판정 · 조치 3문장</span></div>
+      <section class="crt-card">
+        <div class="crt-card-hd"><b>경기 상황을 받으면 3문장으로</b><span class="crt-badge y26">20문항 60점</span></div>
+        <p class="crt-card-sub">심판역할 평가는 <b>판정 → 근거 → 후속 조치</b> 세 문장이면 충분합니다. 먼저 말해 보고, 모범답안을 펼쳐 <b>○ / △ / ×</b>로 채점하세요.</p>
+        <div class="etr-qsum" id="etrRfSum"></div>
+        <div id="etrRfList"></div>
+      </section>
+
+      <div class="crt-lab"><b>5</b>4주 합격 진도표<span class="crt-lab-note">실기 · 체력 · 이론 · 서술</span></div>
+      <section class="crt-card">
+        <div class="crt-card-hd"><b>네 칸을 함께 채우는 4주</b><span class="crt-badge ok">이 폰에만 저장</span></div>
+        <p class="crt-card-sub">한 주에 네 칸을 하나씩. 체크는 직접 눌러도 되고, 위에서 기록을 저장하면 <b>그 주의 칸이 자동으로</b> 채워집니다.</p>
+        <div class="etr-weeks" id="etrWeeks"></div>
+        <div class="etr-wprog"><b id="etrWPct">0%</b><div class="etr-bar"><i id="etrWBar"></i></div></div>
+        <div class="v24-row"><button type="button" class="v24-btn sm" onclick="etrWeekReset()">↺ 진도표 초기화</button></div>
+      </section>
+
+      <div class="crt-next">
+        <button type="button" onclick="crtSub('guide')"><b>다음</b><span>📋 요강·일정으로 돌아가기</span><i>→</i></button>
+      </div>
+    </section>
 
     <!-- v2.15 : 출처·저장 안내 — 서브탭과 무관하게 늘 보이는 바닥글 -->
     <div class="crt-footwrap">
@@ -62055,7 +62675,9 @@ function acaPaintKeys() {
     '<button class="aca-key" data-k="xrp" onclick="acaGoKey(\'xrp\')"><span class="n">03</span><span class="em">🏛️</span><span class="l">XR 파크룸</span><span class="s">출석 ' + att + '명 · 웜업 · 4단계</span></button>' +
     '<button class="aca-key" data-k="pf" onclick="acaGoKey(\'pf\')"><span class="n">04</span><span class="em">📊</span><span class="l">파크핏 리포트</span><span class="s">1·4주 지표 · PNG</span></button>' +
     '<button class="aca-key" data-k="qr" onclick="acaGoKey(\'qr\')"><span class="n">05</span><span class="em">🏫</span><span class="l">QR 복습 교재</span><span class="s">수업 끝 QR 한 장</span></button>' +
-    '<button class="aca-key gold" data-k="cert" onclick="acaGoKey(\'cert\')"><span class="n">06</span><span class="em">🏅</span><span class="l">4주 수료증</span><span class="s">안전 스탬프 ' + stamp + '/4주</span></button>';
+    '<button class="aca-key gold" data-k="cert" onclick="acaGoKey(\'cert\')"><span class="n">06</span><span class="em">🏅</span><span class="l">4주 수료증</span><span class="s">안전 스탬프 ' + stamp + '/4주</span></button>' +
+    '<button class="aca-key" data-k="cst" onclick="acaGoKey(\'cst\')"><span class="n">07</span><span class="em">📊</span><span class="l">공모 성적표</span><span class="s">체력 향상률 · 평가보고서</span></button>' +
+    '<button class="aca-key" data-k="dsp" onclick="acaGoKey(\'dsp\')"><span class="n">08</span><span class="em">📋</span><span class="l">배치 일지</span><span class="s">월 60시간 · 월 보고서</span></button>';
 }
 function acaScrollFlash(id) {
   var el = document.getElementById(id);
@@ -62090,6 +62712,8 @@ function acaGoKey(k) {
   }
   if (k === "qr") { acaScrollFlash("qrKitCard"); return; }
   if (k === "cert") { acaCert(); return; }
+  if (k === "cst") { acaScrollFlash("cstCard"); return; }
+  if (k === "dsp") { acaScrollFlash("dspCard"); return; }
 }
 function acaGoAct(go) {
   acaVibe();
@@ -63838,9 +64462,9 @@ try { hstRender(); } catch (e) {}
   /* ---------------------------------------------------------------- ⓪ v2.15 : 5개 서브탭
      한 번에 한 칸만 보인다. 칸을 옮길 때 그 칸의 스크롤 위치를 기억하고,
      처음 여는 칸은 서브탭 바 바로 아래에서 시작해 머리글·탭줄에 가리지 않는다. */
-  var SUB_ID = { guide: "crtSubGuide", paper: "crtSubPaper", drill: "crtSubDrill", exam: "crtSubExam", fun: "crtSubFun" };
-  var SUB_ORDER = ["guide", "paper", "drill", "exam", "fun"];
-  var subNow = "guide", subY = { guide: 0, paper: 0, drill: 0, exam: 0, fun: 0 }, subSeen = { guide: true };
+  var SUB_ID = { guide: "crtSubGuide", paper: "crtSubPaper", drill: "crtSubDrill", exam: "crtSubExam", fun: "crtSubFun", trainer: "crtSubTrainer" };
+  var SUB_ORDER = ["guide", "paper", "drill", "exam", "fun", "trainer"];
+  var subNow = "guide", subY = { guide: 0, paper: 0, drill: 0, exam: 0, fun: 0, trainer: 0 }, subSeen = { guide: true };
 
   function scrollY() { return window.pageYOffset || document.documentElement.scrollTop || 0; }
   function subStickyTop() {
@@ -63885,6 +64509,7 @@ try { hstRender(); } catch (e) {}
     subSeen[key] = true;
     subNow = key;
     subPaint(key);
+    if (key === "trainer") { try { if (window.etrOnOpen) window.etrOnOpen(); } catch (e) {} }
     subTabsVar();
     if (skipScroll) return;
     var bar = $("crtSubtabs");
@@ -63906,7 +64531,7 @@ try { hstRender(); } catch (e) {}
     if (!bar || !e) return;
     var idx = SUB_ORDER.indexOf(subNow);
     if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
-      var next = e.key === "ArrowRight" ? (idx + 1) % 5 : (idx + 4) % 5;
+      var next = e.key === "ArrowRight" ? (idx + 1) % SUB_ORDER.length : (idx + SUB_ORDER.length - 1) % SUB_ORDER.length;
       e.preventDefault();
       window.crtSub(SUB_ORDER[next]);
       var nb = bar.querySelector('.crt-subtab[data-sub="' + SUB_ORDER[next] + '"]');
@@ -64965,12 +65590,14 @@ try { hstRender(); } catch (e) {}
     }
     var tv = $("crtTempoVal"); if (tv) tv.textContent = CERT.tempo + " BPM";
     SONG.bpm = CERT.tempo;
+    try { if (window.etrOnOpen) window.etrOnOpen(); } catch (e) {}
   };
   window.crtStopAll = function () {
     try { clearInterval(CM.timer); } catch (e) {}
     if (SONG.playing) songStop(false);
     if (OT.running) crtOralStop(true);
     stopSpeech();
+    try { if (window.etrStopAll) window.etrStopAll(); } catch (e) {}
   };
 
   window.addEventListener("resize", function () { subTabsVar(); });
@@ -70128,7 +70755,7 @@ html[data-pg-theme="h9"] .pgt-prev{ border-width:2px; }
       </section>
     </div>
     <div class="pgt-sheet-ft">
-      <span class="ver">© 2026 파크골프슈퍼마니아 · v2.40</span>
+      <span class="ver">© 2026 파크골프슈퍼마니아 · v2.41</span>
       <button type="button" class="pgt-ok" onclick="pgThemeInfoClose()">확인했습니다</button>
     </div>
   </div>
@@ -74238,5 +74865,1241 @@ html[data-pg-theme] #dsseSheet .dsse-g-edit input{ background:#fff !important; c
 })();
 </script>
 
+<script id="pgV241js">
+/* =====================================================================
+   v2.41 : 실기 합격 트레이너 · 공모 성적표 · 배치 일지
+   - 저장 키: pg_cert_trainer_v1 · pg_school_contest_v1 · pg_school_dispatch_v1
+   - 기존 state(parkgolf_draw_v1_state 등)는 읽지도 쓰지도 않는다.
+   - prompt() 를 쓰지 않는다. 모든 입력은 화면 안 입력칸.
+   ===================================================================== */
+(function () {
+  "use strict";
+
+  var $ = function (id) { return document.getElementById(id); };
+  function toast(m) {
+    try { if (typeof window.showToast === "function") { window.showToast(m); return; } } catch (e) {}
+    try { console.log("[v2.41] " + m); } catch (e) {}
+  }
+  function LGet(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
+  function LSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function todayIso() { var d = new Date(); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+  function num(v) { var n = parseFloat(String(v).replace(/[^0-9.\-]/g, "")); return isFinite(n) ? n : null; }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  /* ---------- 아주 작은 비프음 (Web Audio) ---------- */
+  var AC = null;
+  function beep(freq, dur, vol) {
+    try {
+      if (!window.AudioContext && !window.webkitAudioContext) return;
+      var C = window.AudioContext || window.webkitAudioContext;
+      if (!AC) AC = new C();
+      if (AC.state === "suspended") { try { AC.resume(); } catch (e) {} }
+      var o = AC.createOscillator(), g = AC.createGain();
+      o.type = "sine"; o.frequency.value = freq;
+      g.gain.value = vol || 0.07;
+      o.connect(g); g.connect(AC.destination);
+      o.start(); o.stop(AC.currentTime + (dur || 0.09));
+    } catch (e) {}
+  }
+
+  /* ---------- 파일 저장 · 인쇄 ---------- */
+  function saveText(name, text, mime) {
+    try {
+      var blob = new Blob([text], { type: mime || "text/plain;charset=utf-8" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url; a.download = name; a.rel = "noopener";
+      a.style.cssText = "position:fixed;left:-9999px;top:0";
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { try { a.remove(); URL.revokeObjectURL(url); } catch (e) {} }, 6000);
+      return true;
+    } catch (e) { return false; }
+  }
+  function wordDoc(title, inner) {
+    return "\ufeff<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word'>" +
+      "<head><meta charset='utf-8'><title>" + esc(title) + "</title>" +
+      "<style>body{font-family:'맑은 고딕',sans-serif;font-size:11pt;line-height:1.5}h3{font-size:15pt}h4{font-size:12pt;margin:12pt 0 4pt}" +
+      "table{border-collapse:collapse;width:100%;font-size:9.5pt}th,td{border:1px solid #444;padding:3pt 4pt;text-align:center}th{background:#eee}</style>" +
+      "</head><body>" + inner + "</body></html>";
+  }
+  function printHtml(title, inner) {
+    var root = $("v241PrintRoot");
+    if (!root) {
+      root = document.createElement("div");
+      root.id = "v241PrintRoot";
+      document.body.appendChild(root);
+    }
+    var body = String(inner).replace(/^\s*<h4[^>]*>[\s\S]*?<\/h4>/, "");
+    root.innerHTML = "<h3>" + esc(title) + "</h3>" + body;
+    document.body.classList.add("v241-print-on");
+    setTimeout(function () {
+      try { window.print(); } catch (e) { toast("이 브라우저에서는 인쇄 창을 열 수 없습니다."); }
+      setTimeout(function () { document.body.classList.remove("v241-print-on"); }, 60000);
+    }, 140);
+  }
+  try {
+    window.addEventListener("afterprint", function () { document.body.classList.remove("v241-print-on"); });
+  } catch (e) {}
+
+  /* =====================================================================
+     ① 실기 합격 트레이너
+     ===================================================================== */
+  var PAR = [3, 4, 4, 3, 5, 4, 3, 4, 3];       /* 9홀 = 파3 4 · 파4 4 · 파5 1 = 33 */
+  var COURSES = ["A", "B"];
+  var T = LGet("pg_cert_trainer_v1", null);
+  if (!T || typeof T !== "object") T = {};
+  if (!T.pace || typeof T.pace !== "object") T.pace = { target: 60, A: [], B: [] };
+  if (!Array.isArray(T.pace.A)) T.pace.A = [];
+  if (!Array.isArray(T.pace.B)) T.pace.B = [];
+  if (!T.fit) T.fit = { balL: false, balR: false, dum: 0, sex: "m", at: "" };
+  if (!T.q) T.q = { mc: {}, sa: {}, tech: {} };
+  if (!T.rf) T.rf = {};
+  if (!Array.isArray(T.weeks)) T.weeks = [];
+  function tsave() { LSet("pg_cert_trainer_v1", T); }
+
+  /* ---------- 18홀 페이스 ---------- */
+  var HP = {};   /* 홀별 파 누적 */
+  function etrTarget(tg) {
+    T.pace.target = (tg === 57) ? 57 : 60;
+    var bar = document.querySelectorAll(".etr-seg button");
+    for (var i = 0; i < bar.length; i++) {
+      var on = String(bar[i].getAttribute("data-tg")) === String(T.pace.target);
+      bar[i].classList.toggle("on", on);
+      bar[i].setAttribute("aria-selected", on ? "true" : "false");
+    }
+    tsave(); etrCalc();
+  }
+  function etrHolesPaint() {
+    var box = $("etrHoles");
+    if (!box) return;
+    var html = "";
+    COURSES.forEach(function (c) {
+      html += '<div class="v24-chips" style="grid-column:1/-1;margin:2px 0 0;"><span class="v24-chip gold">' + c + ' 코스 · 1~9홀 · 파33</span></div>';
+      for (var h = 0; h < 9; h++) {
+        var par = PAR[h], v = T.pace[c][h];
+        html += '<div class="etr-hole p' + par + '">' +
+          '<div class="etr-hole-hd"><b>' + (h + 1) + '</b><em>파' + par + '</em></div>' +
+          '<input class="etr-num" type="number" inputmode="numeric" min="0" max="15" step="1" ' +
+          'value="' + (v == null ? "" : v) + '" data-c="' + c + '" data-h="' + h + '" oninput="etrHole(this)" ' +
+          'aria-label="' + c + '코스 ' + (h + 1) + '번 홀 타수">' +
+          '<div class="etr-hole-pace" id="etrHP' + c + h + '"></div></div>';
+      }
+    });
+    box.innerHTML = html;
+  }
+  window.etrHole = function (el) {
+    var c = el.getAttribute("data-c"), h = +el.getAttribute("data-h");
+    var n = num(el.value);
+    if (n != null && n < 0) n = 0;
+    if (n != null && n > 15) n = 15;
+    T.pace[c][h] = (n == null) ? null : n;
+    tsave(); etrCalc();
+  };
+  function etrCalc() {
+    var target = T.pace.target || 60;
+    var sum = 0, played = 0, left = 0, parLeft = 0;
+    COURSES.forEach(function (c) {
+      for (var h = 0; h < 9; h++) {
+        var v = T.pace[c][h];
+        if (v == null) { left++; parLeft += PAR[h]; }
+        else { sum += v; played++; }
+      }
+    });
+    var diff = target - sum;
+    var need = left > 0 ? (target - sum) / left : null;
+    var box = $("etrSum");
+    if (box) {
+      var dcls = (played === 0) ? "" : (diff >= 0 ? "good" : "bad");
+      var dtxt = (played === 0) ? "—" : (diff >= 0 ? "+" + diff : String(diff));
+      box.innerHTML =
+        '<div class="etr-sb"><em>현재 누적</em><b>' + (played ? sum : "—") + '<small>/ ' + played + '홀</small></b></div>' +
+        '<div class="etr-sb ' + dcls + '"><em>목표 ' + target + '타 대비</em><b>' + dtxt + '<small>타</small></b></div>' +
+        '<div class="etr-sb"><em>남은 홀 평균</em><b>' + (need == null ? "—" : need.toFixed(1)) + '<small>타</small></b></div>';
+    }
+    COURSES.forEach(function (c) {
+      var cum = 0, cpar = 0, started = false;
+      for (var h = 0; h < 9; h++) {
+        var el = $("etrHP" + c + h);
+        var v = T.pace[c][h];
+        if (v == null) { if (el) { el.textContent = ""; el.className = "etr-hole-pace"; } continue; }
+        started = true; cum += v; cpar += PAR[h];
+        var d = v - PAR[h];
+        var txt = d === 0 ? "파" : (d === -1 ? "버디" : (d === -2 ? "이글" : (d === 1 ? "보기" : (d === 2 ? "더블" : (d > 0 ? "+" + d : d + "타")))));
+        if (el) {
+          el.textContent = txt;
+          el.className = "etr-hole-pace " + (d < 0 ? "plus" : (d > 0 ? "minus" : ""));
+          el.title = c + (h + 1) + "번 홀 누적 " + cum + "타 · 파 누적 " + cpar;
+        }
+      }
+      if (!started) { /* 비어 있음 */ }
+    });
+    var note = $("etrNote");
+    if (note) {
+      if (played === 0) {
+        note.innerHTML = "타수를 넣으면 <b>남은 홀에 필요한 평균 타수</b>를 알려 드립니다. 아직 안 친 홀은 비워 두세요.";
+      } else if (left === 0) {
+        if (sum <= target) note.innerHTML = "🎉 <b>18홀 " + sum + "타</b> — 목표 " + target + "타 이하 달성입니다. 이 페이스를 시험날 그대로.";
+        else note.innerHTML = "18홀 <b>" + sum + "타</b> — 목표보다 <b>" + (sum - target) + "타 초과</b>. 3퍼트·OB를 먼저 줄이면 " + (sum - target) + "타는 금방 돌아옵니다.";
+      } else {
+        var t = "남은 <b>" + left + "홀(파" + parLeft + ")</b>에서 홀당 <b>" + need.toFixed(1) + "타</b>씩 치면 " + target + "타. ";
+        if (diff < 0) t += "지금 <b>" + (-diff) + "타 초과</b> — 남은 홀에서 만회해야 합니다.";
+        else t += "지금 여유 <b>+" + diff + "타</b> — 파보다 " + ((parLeft / left) - need).toFixed(1) + "타 적게 치는 셈입니다.";
+        note.innerHTML = t;
+      }
+    }
+  }
+  window.etrFillPar = function () {
+    COURSES.forEach(function (c) { for (var h = 0; h < 9; h++) T.pace[c][h] = PAR[h]; });
+    tsave(); etrHolesPaint(); etrCalc(); beep(660);
+    toast("18홀을 모두 파(66타)로 채웠습니다. 이제 잘 친 홀만 버디로 바꿔 보세요.");
+  };
+  window.etrFillPlan = function () {
+    var target = T.pace.target || 60;
+    var deficit = 66 - target;
+    var list = [];
+    COURSES.forEach(function (c) {
+      for (var h = 0; h < 9; h++) list.push({ c: c, h: h, par: PAR[h] });
+    });
+    /* 파3 → 파5 → 파4 순으로 1타씩 깎아 목표에 맞춘다 */
+    list.sort(function (a, b) {
+      var r = function (p) { return p === 3 ? 0 : (p === 5 ? 1 : 2); };
+      return r(a.par) - r(b.par);
+    });
+    list.forEach(function (x) { T.pace[x.c][x.h] = PAR[x.h]; });
+    for (var i = 0; i < list.length && deficit > 0; i++) {
+      var x = list[i];
+      if (PAR[x.h] > 2) { T.pace[x.c][x.h] = PAR[x.h] - 1; deficit--; }
+    }
+    tsave(); etrHolesPaint(); etrCalc(); beep(720);
+    toast(target + "타 배분을 채웠습니다 — 파3에서 먼저 1타씩 깎는 안입니다. 내 실력대로 고쳐 보세요.");
+  };
+  window.etrClearHoles = function () {
+    COURSES.forEach(function (c) { T.pace[c] = []; });
+    tsave(); etrHolesPaint(); etrCalc(); toast("홀 타수를 지웠습니다.");
+  };
+  window.etrSavePace = function () {
+    var played = 0, sum = 0;
+    COURSES.forEach(function (c) { for (var h = 0; h < 9; h++) { if (T.pace[c][h] != null) { played++; sum += T.pace[c][h]; } } });
+    T.pace.at = todayIso();
+    tsave(); beep(880);
+    if (played === 0) { toast("아직 적은 타수가 없습니다 — 한 홀부터 넣어 보세요."); return; }
+    etrAutoTick("pac");
+    toast("💾 18홀 " + played + "홀 · " + sum + "타 저장 — 4주 진도표에 반영했습니다.");
+  };
+
+  /* ---------- 체력 ① 균형 20초 ---------- */
+  var BAL = { foot: "L", left: 20000, t0: 0, run: false, iv: 0, lastSec: 99, doneFlash: false };
+  function balPaint() {
+    var ms = BAL.left;
+    var t = $("etrBalTime"), lab = $("etrBalLab"), bar = $("etrBalBar"), ck = $("etrBalClock");
+    if (t) t.textContent = (Math.max(0, ms) / 1000).toFixed(1);
+    if (lab) lab.textContent = (BAL.run ? "측정 중" : (ms >= 20000 ? "READY" : "일시정지")) + " · " + (BAL.foot === "L" ? "좌발" : "우발");
+    if (bar) {
+      var p = Math.min(100, Math.max(0, (1 - ms / 20000) * 100));
+      bar.style.width = p + "%";
+      bar.className = ms <= 0 ? "ok" : "";
+    }
+    if (ck) ck.classList.toggle("done", ms <= 0);
+    var btn = $("etrBalStart");
+    if (btn) btn.textContent = BAL.run ? "⏸ 일시정지" : (ms >= 20000 ? "▶ 시작" : "▶ 계속");
+    balChip();
+  }
+  function balChip() {
+    var c = $("etrBalChip");
+    if (!c) return;
+    var live = BAL.left <= 0 ? BAL.foot : "";
+    var l = (T.fit.balL || live === "L") ? "✓" : "—";
+    var r = (T.fit.balR || live === "R") ? "✓" : "—";
+    if (BAL.run && BAL.foot === "L") l = Math.ceil(BAL.left / 1000) + "초";
+    if (BAL.run && BAL.foot === "R") r = Math.ceil(BAL.left / 1000) + "초";
+    c.textContent = "좌 " + l + " · 우 " + r;
+    c.className = "v24-chip" + ((T.fit.balL && T.fit.balR) ? " ok" : "");
+  }
+  function balTick() {
+    BAL.left = 20000 - (Date.now() - BAL.t0);
+    var sec = Math.ceil(BAL.left / 1000);
+    if (sec !== BAL.lastSec) {
+      BAL.lastSec = sec;
+      if (sec === 3 || sec === 2 || sec === 1) beep(720, 0.07);
+    }
+    if (BAL.left <= 0) { balDone(); return; }
+    balPaint();
+  }
+  function balDone() {
+    clearInterval(BAL.iv); BAL.iv = 0; BAL.run = false; BAL.left = 0;
+    beep(980, 0.12); setTimeout(function () { beep(1320, 0.16); }, 150);
+    balPaint();
+    var n = $("etrBalNote");
+    if (n) n.innerHTML = "✅ " + (BAL.foot === "L" ? "좌발" : "우발") + " 20초 완료 — 발이 땅에 닿지 않았으면 합격입니다. [좌↔우]로 다른 발도 재 보세요.";
+  }
+  window.etrBalToggle = function () {
+    if (BAL.run) {
+      BAL.run = false; clearInterval(BAL.iv); BAL.iv = 0;
+      BAL.left = 20000 - (Date.now() - BAL.t0);
+      balPaint(); toast("일시정지 — 다시 누르면 이어서 셉니다."); return;
+    }
+    if (BAL.left <= 0) BAL.left = 20000;
+    BAL.t0 = Date.now() - (20000 - BAL.left);
+    BAL.lastSec = 99;
+    BAL.run = true;
+    beep(520, 0.06);
+    clearInterval(BAL.iv);
+    BAL.iv = setInterval(balTick, 90);
+    balPaint();
+  };
+  window.etrBalReset = function () {
+    clearInterval(BAL.iv); BAL.iv = 0; BAL.run = false; BAL.left = 20000; BAL.lastSec = 99;
+    balPaint();
+    var n = $("etrBalNote");
+    if (n) n.innerHTML = "시작을 누르면 3·2·1 비프음이 울리고 20초를 셉니다. 폰이 꺼져도 시각 기준으로 계산합니다.";
+  };
+  window.etrBalSwitch = function () {
+    BAL.foot = BAL.foot === "L" ? "R" : "L";
+    window.etrBalReset();
+    toast((BAL.foot === "L" ? "좌발" : "우발") + " 차례입니다 — 한 발을 10cm 들어 20초.");
+  };
+
+  /* ---------- 체력 ② 덤벨 1분 ---------- */
+  var DUM = { left: 60000, t0: 0, run: false, iv: 0, cnt: 0, judge: "" };
+  function dumTarget() { return T.fit.sex === "f" ? 15 : 20; }
+  function dumPaint() {
+    var t = $("etrDumTime"), lab = $("etrDumLab"), bar = $("etrDumBar"), ck = $("etrDumClock");
+    if (t) t.textContent = (Math.max(0, DUM.left) / 1000).toFixed(1);
+    if (lab) lab.textContent = DUM.run ? "측정 중" : (DUM.left >= 60000 ? "READY" : (DUM.judge || "일시정지"));
+    if (bar) {
+      var p = Math.min(100, Math.max(0, (1 - DUM.left / 60000) * 100));
+      bar.style.width = p + "%";
+      bar.className = DUM.judge === "통과" ? "ok" : "";
+    }
+    if (ck) ck.classList.toggle("done", !!DUM.judge);
+    var btn = $("etrDumStart");
+    if (btn) btn.textContent = DUM.run ? "⏸ 일시정지" : (DUM.left >= 60000 ? "▶ 시작" : "▶ 계속");
+    var c = $("etrDumCnt"); if (c) c.textContent = DUM.cnt;
+    var need = $("etrDumNeed");
+    if (need) {
+      var tg = dumTarget(), gap = tg - DUM.cnt;
+      need.textContent = gap > 0 ? ("합격까지 " + gap + "회") : (DUM.judge === "통과" ? "✅ 합격선 통과" : "합격선 " + tg + "회 넘었습니다");
+    }
+    var chip = $("etrDumChip");
+    if (chip) {
+      chip.textContent = DUM.cnt + " / " + dumTarget() + "회";
+      chip.className = "v24-chip" + (DUM.cnt >= dumTarget() ? " ok" : "");
+    }
+    var sx = document.querySelectorAll(".etr-sex button");
+    for (var i = 0; i < sx.length; i++) sx[i].classList.toggle("on", sx[i].getAttribute("data-sex") === T.fit.sex);
+  }
+  function dumTick() {
+    DUM.left = 60000 - (Date.now() - DUM.t0);
+    if (DUM.left <= 0) { dumDone(); return; }
+    dumPaint();
+  }
+  function dumDone() {
+    clearInterval(DUM.iv); DUM.iv = 0; DUM.run = false; DUM.left = 0;
+    var tg = dumTarget();
+    DUM.judge = DUM.cnt >= tg ? "통과" : "미달";
+    beep(DUM.cnt >= tg ? 1320 : 420, 0.18);
+    dumPaint();
+    var n = $("etrDumNote");
+    if (n) {
+      n.innerHTML = DUM.cnt >= tg
+        ? "✅ 60초 · <b>" + DUM.cnt + "회</b> — " + (T.fit.sex === "f" ? "여 15회" : "남 20회") + " 합격선 통과입니다. [오늘 체력 기록 저장]을 눌러 두세요."
+        : "60초 · <b>" + DUM.cnt + "회</b> — 합격선 " + tg + "회에 " + (tg - DUM.cnt) + "회 모자랍니다. 2주 더 하면 채워집니다.";
+    }
+  }
+  window.etrDumToggle = function () {
+    if (DUM.run) {
+      DUM.run = false; clearInterval(DUM.iv); DUM.iv = 0;
+      DUM.left = 60000 - (Date.now() - DUM.t0);
+      dumPaint(); return;
+    }
+    if (DUM.left <= 0) { DUM.left = 60000; DUM.judge = ""; }
+    DUM.t0 = Date.now() - (60000 - DUM.left);
+    DUM.run = true; beep(520, 0.06);
+    clearInterval(DUM.iv); DUM.iv = setInterval(dumTick, 100);
+    dumPaint();
+  };
+  window.etrDumReset = function () {
+    clearInterval(DUM.iv); DUM.iv = 0; DUM.run = false; DUM.left = 60000; DUM.judge = ""; DUM.cnt = 0;
+    dumPaint();
+    var n = $("etrDumNote");
+    if (n) n.innerHTML = "60초가 끝나면 자동 판정합니다. 기록은 저장하면 4주 진도표에 반영됩니다.";
+  };
+  window.etrDumCount = function (d) {
+    DUM.cnt = Math.max(0, DUM.cnt + d);
+    if (d > 0) beep(620, 0.05, 0.05);
+    dumPaint();
+  };
+  window.etrSex = function (s) { T.fit.sex = s === "f" ? "f" : "m"; tsave(); dumPaint(); };
+  window.etrSaveFit = function () {
+    /* 현재 회차 결과 반영 — 이번에 잰 발이 20초를 넘겼으면 합격으로 */
+    if (BAL.left <= 0) { if (BAL.foot === "L") T.fit.balL = true; else T.fit.balR = true; }
+    if (DUM.cnt > (T.fit.dum || 0)) T.fit.dum = DUM.cnt;
+    T.fit.at = todayIso();
+    tsave(); beep(880);
+    var pass = T.fit.balL && T.fit.balR && (T.fit.dum >= dumTarget());
+    if (pass) etrAutoTick("fit");
+    balChip(); dumPaint();
+    toast(pass
+      ? "💾 체력 2종 모두 합격선입니다 — 4주 진도표 체력 칸을 채웠습니다."
+      : "💾 저장했습니다. 좌발 " + (T.fit.balL ? "✓" : "—") + " · 우발 " + (T.fit.balR ? "✓" : "—") + " · 덤벨 " + T.fit.dum + "회");
+  };
+  window.etrOnOpen = function () {
+    etrHolesPaint(); etrCalc(); balPaint(); dumPaint();
+    etrQPaint(); etrRfPaint(); etrWeekPaint();
+    document.documentElement.style.setProperty("--etr", "1");
+  };
+  window.etrStopAll = function () {
+    try { clearInterval(BAL.iv); BAL.iv = 0; BAL.run = false; BAL.left = 20000; } catch (e) {}
+    try { clearInterval(DUM.iv); DUM.iv = 0; DUM.run = false; DUM.left = 60000; } catch (e) {}
+  };
+
+  /* ---------- 이론 35문항 ---------- */
+  var MC = [
+    { q: "파크골프 9홀의 기준타수(파)는?", o: ["33타", "36타", "45타", "66타"], a: 0, ex: "파3 4개(12) + 파4 4개(16) + 파5 1개(5) = 33타. 18홀은 두 배인 66타입니다." },
+    { q: "OB(아웃오브바운즈)의 벌타는?", o: ["벌타 없음", "1타", "2타", "4타"], a: 2, ex: "파크골프는 OB·분실·언플레이어블·워터해저드 모두 2벌타로 통일되어 있습니다." },
+    { q: "OB 처리 때 거리를 재는 기준점은?", o: ["공이 멈춘 곳", "공이 마지막으로 경계를 벗어난 지점", "티잉그라운드", "홀컵에서 가장 먼 페어웨이"], a: 1, ex: "‘마·양·이·홀’ — 마지막으로 경계를 벗어난 지점에서 양팔을 벌려 좌우 2클럽, 홀컵에 가깝지 않게 드롭합니다." },
+    { q: "언플레이어블(칠 수 없음)을 선언했을 때 기준점은?", o: ["공이 경계를 벗어난 지점", "공이 정지해 있던 지점", "홀컵", "그린 가장자리"], a: 1, ex: "‘있던 자리’가 기준입니다. 그 지점에서 깃대를 보고 선 자세로 좌우 2클럽 이내, 홀컵에 가깝지 않게 드롭합니다." },
+    { q: "분실구를 찾을 수 있는 시간은?", o: ["1분", "2분", "3분", "5분"], a: 2, ex: "‘3·2·2’ — 3분 찾고, 2벌타, 추정 지점에서 2클럽 이내가 원칙입니다." },
+    { q: "분실구 처리로 맞는 것은?", o: ["찾은 곳에서 그대로 친다", "추정 지점에서 2클럽 이내 · 2벌타", "티에서 다시 치고 1벌타", "그 홀은 실격"], a: 1, ex: "분실구는 2벌타 후 추정 지점에서 2클럽 이내에 드롭합니다. 예비공이 없으면 실격입니다." },
+    { q: "비가 온 뒤 생긴 물웅덩이(캐주얼 워터)에 공이 멈췄다.", o: ["2벌타", "무벌타로 구제받는다", "실격", "그 자리에서만 친다"], a: 1, ex: "‘원래 물은 벌, 비 온 물은 공짜’ — 캐주얼 워터·수리지·배수구는 무벌타 구제입니다." },
+    { q: "연못(워터해저드)에 공이 빠졌다.", o: ["무벌타 구제", "1벌타", "2벌타", "실격"], a: 2, ex: "연못·수로는 구제가 없고, 칠 수 없으면 2벌타 후 마지막으로 경계를 넘은 지점 기준으로 드롭합니다." },
+    { q: "파크골프 클럽의 규격으로 맞는 것은?", o: ["길이 86cm 이하 · 무게 600g 이하", "길이 100cm · 무게 1kg", "길이 90cm · 무게 500g", "규격 제한 없음"], a: 0, ex: "‘86·600·6·80’ — 클럽 86cm·600g 이하, 공 지름 6cm·무게 80~95g입니다." },
+    { q: "파크골프 공의 규격은?", o: ["지름 6cm · 무게 80~95g", "지름 4cm · 무게 60g", "지름 8cm · 무게 100g", "규격 제한 없음"], a: 0, ex: "지름 6cm, 무게 80~95g의 플라스틱 공입니다. 대회는 협회 공인인증품목인지 따로 확인하세요." },
+    { q: "티샷은 어떻게 하는 것이 맞는가?", o: ["페어웨이에 내려놓고 친다", "티 위에 올려놓고 친다", "그린 위에 놓고 친다", "손에서 떨어뜨려 친다"], a: 1, ex: "티샷은 티 위에서 칩니다. 발이 티잉그라운드 밖으로 나가지 않도록 주의합니다." },
+    { q: "그린에서 깃대는?", o: ["반드시 뽑는다", "그대로 두고 친다", "옆에 눕힌다", "뽑지 않으면 2벌타"], a: 1, ex: "파크골프는 그린에서도 깃대를 뽑지 않고 그대로 둔 채 퍼팅합니다." },
+    { q: "스코어를 실제보다 1타 적게 기록했다.", o: ["그대로 인정", "2벌타", "실격", "재시합"], a: 2, ex: "적게 적으면 실격, 많게 적으면 그대로 인정되어 손해입니다. 카드 확인·서명이 그래서 중요합니다." },
+    { q: "경기 당일 코스에서 연습 스트로크를 했다.", o: ["연습벌타 2타", "실격", "주의만 받는다", "문제없다"], a: 1, ex: "당일 코스 연습은 실격입니다. 대회 전에는 지정된 연습장만 이용하세요." },
+    { q: "한 번의 스트로크에서 클럽이 공에 두 번 닿았다.", o: ["무벌타", "1타 가산", "2벌타", "실격"], a: 2, ex: "1회 스트로크 중 클럽이 공에 2회 이상 닿으면 2벌타입니다." },
+    { q: "벙커에서 공을 맞히지 못하고 모래만 쳤다(헛스윙).", o: ["2벌타", "무벌타 — 스트로크가 아니다", "1벌타", "실격"], a: 1, ex: "모래만 치면 스트로크가 아니어서 무벌타입니다. 반대로 손이나 클럽으로 모래를 만지면 2벌타입니다." },
+    { q: "‘러프(rough)’의 뜻은?", o: ["티를 놓는 구역", "페어웨이 옆의 거친 잔디 구역", "그린 한가운데", "모래 벙커"], a: 1, ex: "페어웨이 밖의 거친 잔디 구역입니다. 공이 러프로 가면 비거리가 약 20% 줄어듭니다." },
+    { q: "스윙 전에 가장 먼저 확인할 안전 수칙은?", o: ["주변 사람과의 거리", "스코어 확인", "클럽 닦기", "모자 착용"], a: 0, ex: "스윙 전 안전거리 확인이 첫 번째입니다. 동반자 전원이 샷을 마치기 전에는 앞으로 나가지 않습니다." },
+    { q: "앞 조가 느려 우리 조가 밀렸다. 에티켓으로 맞는 것은?", o: ["큰 소리로 재촉한다", "앞 조를 지나쳐 먼저 친다", "기다리며 준비하고 양해를 구한다", "다른 홀로 옮겨 친다"], a: 2, ex: "기다리는 동안 다음 샷을 준비하고, 지나가야 할 때는 먼저 양해를 구합니다. 다른 홀 진입도 마찬가지입니다." },
+    { q: "홀컵의 내경과 그린 지름 기준은?", o: ["150mm · 3m", "200mm · 5m 이상", "108mm · 10m", "250mm · 2m"], a: 1, ex: "홀컵 내경 200mm, 그린 지름 5m 이상, 깃대 높이 2m 이상이 파크골프 시설 기준입니다." }
+  ];
+  var SA = [
+    { q: "파크골프가 시작된 나라와 즐기는 방식을 한 줄로 쓰시오.", a: "2000년대 초 일본에서 시작된 뉴스포츠로, 클럽 1개와 공 1개로 9홀(또는 18홀)을 걸으며 겨루는 생활체육입니다.", k: "일본 · 2000년대 초 · 클럽 1개·공 1개 · 걷기" },
+    { q: "9홀 코스의 구성을 파·홀 수·거리로 쓰시오.", a: "파3 4개(40~60m) + 파4 4개(60~100m) + 파5 1개(100~150m)로 9홀 33타, 1코스 500~790m입니다.", k: "파3 4 · 파4 4 · 파5 1 · 33타" },
+    { q: "OB·분실구·언플레이어블의 처리 차이를 기준점 중심으로 설명하시오.", a: "OB는 마지막으로 경계를 벗어난 지점, 언플레이어블은 공이 정지해 있던 지점이 기준이며, 분실구는 3분 안에 찾지 못하면 추정 지점이 기준입니다. 셋 모두 2벌타이고, 기준점에서 홀컵에 가깝지 않게 2클럽 이내에 드롭합니다.", k: "OB=나간 곳 · 언플=있던 곳 · 분실=추정 지점 · 모두 2벌타" },
+    { q: "2벌타가 되는 경우를 5가지 쓰시오.", a: "OB, 분실구, 언플레이어블, 워터해저드, 벙커·볼마커 등 마크 위반이 모두 2벌타입니다. 한 번의 스트로크에서 클럽이 공에 두 번 닿은 경우도 2벌타입니다.", k: "OB·분실·언플·워터·마크 위반 / 2회 접촉" },
+    { q: "실격이 되는 경우를 5가지 쓰시오.", a: "스코어를 적게 적기, 컵인 없이 다음 홀로 넘어가기, 예비공 없이 라운드, 경기 당일 코스 연습, 클럽 교체·부속물 사용, 벌타 면제 합의, 요강 위반(지각·판정 불복)입니다.", k: "적게 적기 · 컵인 없이 이동 · 예비공 없음 · 당일 연습 · 합의" },
+    { q: "파크골프 에티켓 5원칙을 쓰시오.", a: "스윙 전 안전거리 확인, 동반자 전원 샷 완료 전 앞으로 나가지 않기, 공이 사람 쪽으로 갈 때 큰 소리로 경고하기, 다른 홀에 들어갈 때 양해 구하기, 정숙·퍼팅라인·그림자 지키기입니다.", k: "안전거리 · 앞으로 나가지 않기 · 경고 · 양해 · 퍼팅라인" },
+    { q: "티잉그라운드·페어웨이·러프·벙커·OB를 각각 한 줄로 설명하시오.", a: "티잉그라운드는 티샷을 하는 출발 구역, 페어웨이는 정돈된 잔디 구역, 러프는 그 옆의 거친 잔디, 벙커는 모래 함정, OB는 코스 경계 밖입니다.", k: "출발 구역 · 정돈 잔디 · 거친 잔디 · 모래 · 경계 밖" },
+    { q: "클럽·공의 규격과 대회 전 확인 사항을 쓰시오.", a: "클럽은 길이 86cm·무게 600g 이하, 공은 지름 6cm·무게 80~95g입니다. 대회에서는 협회 공인인증품목인지, 예비공 2개와 볼마커를 갖췄는지 미리 확인합니다.", k: "86cm·600g / 6cm·80~95g / 공인인증 · 예비공" },
+    { q: "파크골프의 운동 효과 3가지와 안전 주의 2가지를 쓰시오.", a: "걷기·균형·유연성·심폐 기능 향상과 사회적 교류에 좋습니다. 다만 준비운동과 정리운동을 생략하지 말고, 어지럼·가슴 통증·식은땀이 나오면 즉시 멈추고 앉혀야 합니다.", k: "걷기·균형·심폐·교류 / 준비운동 · 이상 신호" },
+    { q: "스코어카드 작성과 확인·서명 절차를 쓰시오.", a: "홀마다 타수를 적고 벌타를 빠뜨리지 않으며, 홀아웃 때 동반자에게 이름과 타수를 말해 확인합니다. 라운드 뒤 카드 전체를 검토해 서명하고 제출하며, 적게 적으면 실격입니다.", k: "홀별 기록 · 벌타 포함 · 확인 · 서명" }
+  ];
+  var TECH = [
+    { q: "티샷 동작을 어드레스 → 테이크백 → 임팩트 → 피니시 4단계로 설명하시오.", a: "어드레스에서는 어깨너비 스탠스로 공을 왼발 뒤꿈치 선에 두고 그립 압력을 악수 정도로 유지합니다. 테이크백은 어깨 회전으로 채를 9시 방향까지 보내고, 임팩트에서는 머리와 어깨 축을 고정한 채 페이스가 목표를 직각으로 봅니다. 피니시는 배꼽이 목표를 향하도록 끝까지 돌려 균형을 잡습니다.", k: "스탠스·그립 → 어깨 회전 → 축 고정 → 피니시 균형" },
+    { q: "그린까지 25m 어프로치를 3단계로 설계하시오.", a: "먼저 그린 앞 러프와 경사를 보고 공이 굴러갈 거리를 계산해 착지점을 정합니다. 다음으로 짧은 클럽을 골라 어깨 진자로 굴려 보내는 스윙을 합니다. 마지막으로 1m 안에 세우는 것을 목표로 하고, 남으면 퍼팅으로 마무리합니다.", k: "착지점 계산 → 굴려 보내기 → 1m 안" },
+    { q: "2m 퍼팅의 라인 읽기와 스트로크 방법을 설명하시오.", a: "홀컵 뒤에서 라인의 경사와 잔디 결을 보고, 공 뒤에서 목표점을 정합니다. 손목을 쓰지 않고 어깨 진자로 백스윙과 팔로우를 같은 크기로 움직입니다. 임팩트 후에도 머리를 들지 않고, 공이 굴러간 뒤에 결과를 확인합니다.", k: "경사·결 읽기 → 어깨 진자 → 머리 고정" },
+    { q: "60대 초보 3명을 30분간 지도하는 수업을 설계하시오.", a: "처음 5분은 발목·허리·어깨 동적 스트레칭과 안전거리 확인으로 시작합니다. 15분은 그립과 스탠스, 어깨 진자 스윙을 한 동작씩 시범 후 개별 교정합니다. 마지막 10분은 5m 퍼팅 목표 놀이로 마무리하고, 한 사람당 칭찬 한마디와 숙제 하나를 남깁니다.", k: "5분 안전·웜업 → 15분 기본 동작 → 10분 놀이·피드백" },
+    { q: "한파에 라운드할 때 준비 5가지를 쓰시오.", a: "겹겹이 입어 근육 온도를 지키고, 평소보다 긴 10분 웜업으로 허리와 어깨를 풉니다. 장갑과 모자, 따뜻한 물을 준비하고, 얼어 미끄러운 지점은 피해 스윙합니다. 라운드 뒤에는 바로 정리운동과 따뜻한 옷으로 체온을 유지합니다.", k: "겹겹이 · 긴 웜업 · 장갑·모자 · 미끄럼 주의 · 정리운동" }
+  ];
+  var RF = [
+    { s: "티샷한 공이 OB 말뚝 밖으로 나가 멈췄다.", a: ["OB입니다. 2벌타입니다.", "기준은 공이 멈춘 곳이 아니라 마지막으로 경계를 벗어난 지점입니다.", "그 지점에서 홀컵에 가깝지 않게 좌우 2클럽 이내에 드롭하고 다음 샷을 합니다."] },
+    { s: "공이 OB로 나갔는데 경계 근처에서도 찾지 못했다.", a: ["OB와 분실이 겹쳐도 같은 공이므로 2벌타 한 번입니다.", "두 규정이 모두 2벌타라 4벌타로 더하지 않습니다.", "마지막으로 경계를 벗어난 지점에서 2클럽 이내에 드롭합니다."] },
+    { s: "러프로 간 공을 3분 넘게 찾아도 없다.", a: ["분실구로 2벌타입니다.", "3분이 지나면 더 찾지 않고 추정 지점이 기준이 됩니다.", "추정 지점에서 홀컵에 가깝지 않게 2클럽 이내에 드롭합니다."] },
+    { s: "나무뿌리에 공이 걸려 자세를 잡을 수 없다.", a: ["언플레이어블을 선언하고 2벌타를 받습니다.", "기준은 공이 정지해 있던 지점입니다.", "그 지점에서 깃대를 보고 선 자세로 좌우 2클럽 이내, 홀컵에 가깝지 않게 드롭합니다."] },
+    { s: "공이 연못(워터해저드)에 빠졌다.", a: ["워터해저드로 2벌타입니다.", "연못·수로는 무벌타 구제가 없습니다.", "마지막으로 경계를 넘은 지점에서 2클럽 이내, 홀컵에 가깝지 않게 드롭합니다."] },
+    { s: "비 온 뒤 물웅덩이에 공이 멈췄다.", a: ["캐주얼 워터로 무벌타 구제입니다.", "원래 있던 물은 벌, 비로 생긴 물은 벌이 없습니다.", "가장 가까운 구제 지점에 공을 놓고 그대로 칩니다."] },
+    { s: "볼마커 없이 공을 집어 들었다.", a: ["마크 위반으로 2벌타입니다.", "그린에서는 볼마커나 마크로 자리를 표시한 뒤 집어야 합니다.", "공을 원래 자리에 놓고 표시한 뒤 플레이를 이어 갑니다."] },
+    { s: "홀컵 2클럽 이내 공을 ‘들어간 셈’으로 집고 다음 홀에서 티샷했다.", a: ["컵인 없이 다음 홀로 넘어갔으므로 실격입니다.", "집는 것만으로는 2벌타이지만 홀을 넘어가면 실격으로 바뀝니다.", "스코어카드에 그 사실을 적고 경기위원에게 즉시 알립니다."] },
+    { s: "벙커에서 연습스윙 중 클럽이 모래에 닿았다.", a: ["모래를 만졌으므로 2벌타입니다.", "벙커에서는 연습스윙이라도 클럽이 모래에 닿으면 안 됩니다.", "벌타를 기록하고 공은 그 자리에서 이어 칩니다."] },
+    { s: "어드레스 중 클럽헤드가 공에 닿아 공이 움직였다.", a: ["1타를 더해 스트로크로 인정합니다.", "규칙 위반이 아니라 접촉으로 공이 움직인 경우입니다.", "공을 원래 자리에 놓고 같은 스트로크를 이어 갑니다."] },
+    { s: "티샷 전 연습스윙에서 클럽이 공에 살짝 맞아 공이 티에서 떨어졌다.", a: ["벌타 없이 다시 티에 올려 칩니다.", "무의식적 접촉은 스트로크가 아닙니다.", "티샷 전이므로 공을 티에 다시 올리고 플레이합니다."] },
+    { s: "한 번의 스트로크에서 클럽이 공에 두 번 닿았다.", a: ["2벌타입니다.", "1회 스트로크 중 클럽이 공에 2회 이상 닿으면 2벌타입니다.", "벌타를 기록하고 공이 멈춘 곳에서 다음 샷을 합니다."] },
+    { s: "개인전에서 동반자에게 “이 홀은 짧게 쳐”라고 말했다.", a: ["개인전에서는 조언이 금지됩니다.", "포섬처럼 같은 팀으로 치는 경기에서만 작전 조언이 허용됩니다.", "주의를 주고, 벌타 여부는 그 대회 요강과 로컬룰로 처리합니다."] },
+    { s: "스코어카드에 실제보다 1타 적게 적혀 있었다.", a: ["적게 적었으므로 실격입니다.", "많게 적은 것은 그대로 인정되어 손해지만, 적게 적는 것은 실격입니다.", "제출 전 카드 검토와 서명 절차를 다시 안내합니다."] },
+    { s: "스코어카드에 실제보다 1타 많게 적혀 있었다.", a: ["적은 그대로 인정합니다.", "규정은 많게 적은 것을 실격으로 보지 않습니다.", "선수에게 손해라는 점을 알리고 카드를 그대로 확정합니다."] },
+    { s: "경기 시작 전 코스에서 퍼팅 연습을 했다.", a: ["당일 코스 연습으로 실격입니다.", "경기 당일 사용 코스에서의 연습 스트로크는 금지입니다.", "경기위원에게 알리고, 연습은 지정된 연습장만 쓰도록 안내합니다."] },
+    { s: "앞 조가 느려 10분 넘게 밀리자 우리 조가 앞 조를 지나쳐 쳤다.", a: ["에티켓 위반입니다. 앞 조를 지나쳐 치면 안 됩니다.", "지연은 기다리며 다음 샷을 준비하고, 필요하면 경기위원에게 알립니다.", "주의를 주고, 반복되면 요강에 따라 경고합니다."] },
+    { s: "동반자의 공이 사람 쪽으로 굴러 온다.", a: ["안전이 먼저입니다. 큰 소리로 ‘볼!’ 하고 경고합니다.", "맞을 수 있으면 몸을 피하고 플레이를 잠시 멈춥니다.", "사람이 다친 경우 즉시 응급조치와 함께 경기를 중단합니다."] },
+    { s: "다른 홀에서 넘어온 공이 그린에 멈췄다. 우리 홀 선수가 그 공을 쳤다.", a: ["남의 공을 쳤으므로 2벌타입니다.", "자기 공인지 확인하는 것이 선수의 의무입니다.", "원래 공 주인에게 알리고, 자기 공은 원래 자리에서 플레이합니다."] },
+    { s: "판정에 불복한 선수가 큰 소리로 항의하며 경기를 거부한다.", a: ["판정 불복은 요강 위반으로 실격 사유가 될 수 있습니다.", "심판은 근거 조항을 차분히 설명하고 판정을 유지합니다.", "계속 거부하면 경기위원에게 보고해 요강에 따라 처리합니다."] }
+  ];
+
+  var QORD = MC.map(function (_, i) { return i; });
+  var QTAB = "mc";
+  window.etrQTab = function (k) {
+    QTAB = (k === "sa" || k === "tech") ? k : "mc";
+    var btns = document.querySelectorAll(".etr-qbar button");
+    for (var i = 0; i < btns.length; i++) {
+      var on = btns[i].getAttribute("data-qt") === QTAB;
+      btns[i].classList.toggle("on", on);
+      btns[i].setAttribute("aria-selected", on ? "true" : "false");
+    }
+    etrQList();
+  };
+  function qScore() {
+    var mc = 0, n = 0, sa = 0, san = 0, te = 0, ten = 0;
+    for (var i = 0; i < MC.length; i++) { if (T.q.mc[i] != null) { n++; if (T.q.mc[i] === MC[i].a) mc++; } }
+    for (var j = 0; j < SA.length; j++) { var g = T.q.sa[j]; if (g && g.g) { san++; sa += (g.g === "o" ? 1 : (g.g === "t" ? 0.5 : 0)); } }
+    for (var k = 0; k < TECH.length; k++) { var h = T.q.tech[k]; if (h && h.g) { ten++; te += (h.g === "o" ? 1 : (h.g === "t" ? 0.5 : 0)); } }
+    return { mc: mc, n: n, sa: sa, san: san, te: te, ten: ten, total: MC.length + SA.length + TECH.length };
+  }
+  function etrQSumPaint() {
+    var s = qScore(), box = $("etrQSum");
+    if (!box) return;
+    var got = s.mc + s.sa + s.te;
+    var pct = Math.round((got / s.total) * 100);
+    var done = s.n + s.san + s.ten;
+    box.innerHTML =
+      '<span class="v24-chip">객관식 <b>' + s.mc + '/' + MC.length + '</b></span>' +
+      '<span class="v24-chip">단답·기술 <b>' + (s.sa + s.te).toFixed(1) + '/' + (SA.length + TECH.length) + '</b></span>' +
+      '<span class="v24-chip ' + (pct >= 60 ? 'ok' : '') + '">환산 <b>' + pct + '점</b> / 100</span>' +
+      '<span class="v24-chip' + (done === 0 ? "" : "") + '">푼 문항 <b>' + done + '</b>/35</span>';
+  }
+  function etrQList() {
+    var box = $("etrQList");
+    if (!box) return;
+    var html = "", i, o, val, cls;
+    if (QTAB === "mc") {
+      for (var n = 0; n < QORD.length; n++) {
+        i = QORD[n];
+        var q = MC[i], picked = T.q.mc[i];
+        html += '<div class="etr-q"><div class="etr-q-hd"><span class="etr-q-no">' + (n + 1) + '</span><span class="etr-q-tx">' + esc(q.q) + '</span></div>';
+        for (o = 0; o < q.o.length; o++) {
+          cls = "";
+          if (picked != null) {
+            if (o === q.a) cls = " right";
+            else if (o === picked) cls = " wrong";
+          }
+          html += '<button type="button" class="etr-opt' + cls + '" ' + (picked != null ? "disabled" : "") +
+            ' onclick="etrMcPick(' + i + ',' + o + ')">' + String.fromCharCode(65 + o) + '. ' + esc(q.o[o]) + '</button>';
+        }
+        if (picked != null) {
+          html += '<div class="etr-ex"><b>' + (picked === q.a ? "✅ 정답" : "❌ 오답 — 정답 " + String.fromCharCode(65 + q.a)) + '</b> · ' + esc(q.ex) + '</div>';
+        }
+        html += '</div>';
+      }
+    } else {
+      var arr = QTAB === "sa" ? SA : TECH;
+      var store = QTAB === "sa" ? T.q.sa : T.q.tech;
+      for (i = 0; i < arr.length; i++) {
+        var it = arr[i], st = store[i] || {};
+        val = i + 1;
+        html += '<div class="etr-q"><div class="etr-q-hd"><span class="etr-q-no">' + val + '</span><span class="etr-q-tx">' + esc(it.q) + '</span></div>';
+        html += '<div class="v24-row" style="margin-top:6px;"><button type="button" class="v24-btn sm" onclick="etrReveal(\'' + QTAB + '\',' + i + ')">' + (st.open ? "▲ 모범답안 접기" : "▼ 모범답안 보기") + '</button></div>';
+        if (st.open) {
+          html += '<div class="etr-sa"><b>모범답안</b> ' + esc(it.a) + '<span class="etr-sa-k">핵심 키워드: ' + esc(it.k) + '</span></div>';
+        }
+        html += '<div class="etr-grade">' +
+          '<button type="button" class="' + (st.g === "o" ? "on" : "") + '" data-g="o" onclick="etrGrade(\'' + QTAB + '\',' + i + ',\'o\')">○ 맞음</button>' +
+          '<button type="button" class="' + (st.g === "t" ? "on" : "") + '" data-g="t" onclick="etrGrade(\'' + QTAB + '\',' + i + ',\'t\')">△ 부분</button>' +
+          '<button type="button" class="' + (st.g === "x" ? "on" : "") + '" data-g="x" onclick="etrGrade(\'' + QTAB + '\',' + i + ',\'x\')">× 틀림</button>' +
+          '</div></div>';
+      }
+    }
+    box.innerHTML = html;
+    etrQSumPaint();
+  }
+  window.etrMcPick = function (i, o) {
+    if (T.q.mc[i] != null) return;
+    T.q.mc[i] = o;
+    tsave();
+    beep(o === MC[i].a ? 880 : 380, 0.09, 0.05);
+    etrQList();
+    var s = qScore();
+    if (s.n === MC.length && s.mc >= 12) etrAutoTick("q");
+  };
+  window.etrReveal = function (tab, i) {
+    var store = tab === "sa" ? T.q.sa : T.q.tech;
+    store[i] = store[i] || {};
+    store[i].open = !store[i].open;
+    tsave(); etrQList();
+  };
+  window.etrGrade = function (tab, i, g) {
+    var store = tab === "sa" ? T.q.sa : T.q.tech;
+    store[i] = store[i] || {};
+    store[i].g = (store[i].g === g) ? "" : g;
+    tsave(); etrQList();
+    var s = qScore();
+    if (s.san >= 5 || s.ten >= 2) etrAutoTick("q");
+  };
+  window.etrQReset = function () {
+    T.q = { mc: {}, sa: {}, tech: {} };
+    tsave(); etrQList(); toast("문제 풀이를 처음부터 시작합니다.");
+  };
+  window.etrQShuffle = function () {
+    for (var i = QORD.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1)), t = QORD[i]; QORD[i] = QORD[j]; QORD[j] = t;
+    }
+    etrQTab("mc"); beep(700, 0.06);
+    toast("객관식 20문항 순서를 섞었습니다.");
+  };
+  function etrQPaint() { etrQTab(QTAB); }
+
+  /* ---------- 심판역할 서술 20 ---------- */
+  function etrRfScore() {
+    var n = 0, sc = 0;
+    for (var i = 0; i < RF.length; i++) {
+      var g = T.rf[i];
+      if (g && g.g) { n++; sc += (g.g === "o" ? 1 : (g.g === "t" ? 0.5 : 0)); }
+    }
+    return { n: n, sc: sc };
+  }
+  function etrRfPaint() {
+    var box = $("etrRfList"), sum = $("etrRfSum");
+    if (!box) return;
+    var s = etrRfScore();
+    var pct = Math.round((s.sc / RF.length) * 100);
+    if (sum) {
+      sum.innerHTML = '<span class="v24-chip">채점 <b>' + s.n + '/' + RF.length + '</b></span>' +
+        '<span class="v24-chip ' + (pct >= 60 ? 'ok' : '') + '">환산 <b>' + pct + '점</b> / 100</span>' +
+        '<span class="v24-chip">○ 1점 · △ 0.5점</span>';
+    }
+    var html = "";
+    RF.forEach(function (it, i) {
+      var st = T.rf[i] || {};
+      html += '<div class="etr-rf"><div class="etr-rf-sit"><span class="etr-q-no">' + (i + 1) + '</span><span class="etr-rf-tx">' + esc(it.s) + '</span></div>' +
+        '<div class="v24-row" style="margin-top:6px;"><button type="button" class="v24-btn sm" onclick="etrRfReveal(' + i + ')">' + (st.open ? "▲ 모범답안 접기" : "▼ 모범답안 보기") + '</button></div>';
+      if (st.open) {
+        html += '<div class="etr-rf-body"><span class="etr-3s">판정 → 근거 → 조치</span><ol>' +
+          it.a.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + '</ol></div>';
+      }
+      html += '<div class="etr-grade">' +
+        '<button type="button" class="' + (st.g === "o" ? "on" : "") + '" data-g="o" onclick="etrRfGrade(' + i + ',\'o\')">○</button>' +
+        '<button type="button" class="' + (st.g === "t" ? "on" : "") + '" data-g="t" onclick="etrRfGrade(' + i + ',\'t\')">△</button>' +
+        '<button type="button" class="' + (st.g === "x" ? "on" : "") + '" data-g="x" onclick="etrRfGrade(' + i + ',\'x\')">×</button>' +
+        '</div></div>';
+    });
+    box.innerHTML = html;
+  }
+  window.etrRfReveal = function (i) {
+    T.rf[i] = T.rf[i] || {};
+    T.rf[i].open = !T.rf[i].open;
+    tsave(); etrRfPaint();
+  };
+  window.etrRfGrade = function (i, g) {
+    T.rf[i] = T.rf[i] || {};
+    T.rf[i].g = (T.rf[i].g === g) ? "" : g;
+    tsave(); etrRfPaint();
+    if (etrRfScore().n >= 5) etrAutoTick("rf");
+  };
+
+  /* ---------- 4주 진도표 ---------- */
+  var WEEKS = [
+    { t: "1주차", s: "기준선 만들기", items: [
+      { k: "pac", l: "18홀 A·B 타수를 적어 기준선 확인" },
+      { k: "fit", l: "체력 2종 측정 — 균형 20초 · 덤벨 1분" },
+      { k: "q", l: "이론 객관식 20문항 1회독" },
+      { k: "rf", l: "심판 서술 1~5번 소리 내어 답하기" }] },
+    { t: "2주차", s: "3퍼트·OB 줄이기", items: [
+      { k: "pac", l: "18홀 다시 — 3퍼트 몇 개인지 세기" },
+      { k: "fit", l: "균형 좌·우 각 3회, 덤벨 2세트" },
+      { k: "q", l: "단답·약술 10문항 모범답안과 비교" },
+      { k: "rf", l: "심판 서술 6~10번 답하기" }] },
+    { t: "3주차", s: "60타 페이스 익히기", items: [
+      { k: "pac", l: "60타 배분대로 한 라운드 — 차이 기록" },
+      { k: "fit", l: "합격선(남 20·여 15) 도달 확인" },
+      { k: "q", l: "기술형 5문항 답해 보기" },
+      { k: "rf", l: "심판 서술 11~15번 답하기" }] },
+    { t: "4주차", s: "시험 리허설", items: [
+      { k: "pac", l: "18홀 60타 이하 달성" },
+      { k: "fit", l: "체력 2종 최종 측정 · 저장" },
+      { k: "q", l: "35문항 환산 60점 이상" },
+      { k: "rf", l: "심판 서술 16~20번 · 60점 이상" }] }
+  ];
+  function etrWeekPaint() {
+    var box = $("etrWeeks");
+    if (!box) return;
+    var html = "", total = 0, on = 0;
+    WEEKS.forEach(function (w, wi) {
+      var cnt = 0;
+      var inner = "";
+      w.items.forEach(function (it, ii) {
+        var idx = wi * 4 + ii, v = !!T.weeks[idx];
+        if (v) cnt++;
+        total++; if (v) on++;
+        inner += '<button type="button" class="etr-wk-item' + (v ? " on" : "") + '" onclick="etrWeekToggle(' + idx + ')" aria-pressed="' + (v ? "true" : "false") + '"><i>✓</i><span>' + esc(it.l) + '</span></button>';
+      });
+      html += '<div class="etr-week"><div class="etr-w-hd"><b>' + w.t + '</b><em>' + esc(w.s) + ' · ' + cnt + '/4</em></div><div class="etr-w-b">' + inner + '</div></div>';
+    });
+    box.innerHTML = html;
+    var pct = total ? Math.round((on / total) * 100) : 0;
+    var p = $("etrWPct"), b = $("etrWBar");
+    if (p) p.textContent = pct + "%";
+    if (b) { b.style.width = pct + "%"; b.className = pct >= 100 ? "ok" : ""; }
+  }
+  window.etrWeekToggle = function (idx) {
+    T.weeks[idx] = !T.weeks[idx];
+    tsave(); etrWeekPaint();
+    if (T.weeks[idx]) beep(760, 0.05, 0.05);
+  };
+  window.etrWeekReset = function () {
+    T.weeks = [];
+    tsave(); etrWeekPaint(); toast("4주 진도표를 처음으로 되돌렸습니다.");
+  };
+  function etrAutoTick(kind) {
+    for (var i = 0; i < 16; i++) {
+      var wi = Math.floor(i / 4), ii = i % 4;
+      if (WEEKS[wi].items[ii].k === kind && !T.weeks[i]) {
+        T.weeks[i] = true; tsave(); etrWeekPaint();
+        toast("4주 진도표 " + WEEKS[wi].t + " · " + WEEKS[wi].items[ii].l.slice(0, 18) + "… 체크했습니다.");
+        return;
+      }
+    }
+  }
+
+  /* =====================================================================
+     ② 공모 성적표 — 지자체 어르신스포츠강좌 수행기관
+     ===================================================================== */
+  var C = LGet("pg_school_contest_v1", null);
+  if (!C || typeof C !== "object") C = {};
+  if (!Array.isArray(C.people)) C.people = [];
+  if (!C.contest) C.contest = {};
+  if (C.sess == null) C.sess = 24;
+  if (C.subs == null) C.subs = 2;
+  function csave() { LSet("pg_school_contest_v1", C); }
+
+  var GROUPS = [["65", "65세 이상"], ["5064", "50~64세"], ["vuln", "취약계층"]];
+  function gLabel(g) { for (var i = 0; i < GROUPS.length; i++) if (GROUPS[i][0] === g) return GROUPS[i][1]; return "65세 이상"; }
+  function pct(a, b) { return b > 0 ? Math.round((a / b) * 1000) / 10 : 0; }
+
+  window.cstInfo = function () {
+    C.org = ($("cstOrg") || {}).value || "";
+    C.biz = ($("cstBiz") || {}).value || "";
+    C.from = ($("cstFrom") || {}).value || "";
+    C.to = ($("cstTo") || {}).value || "";
+    var s = num(($("cstSess") || {}).value); C.sess = (s == null || s < 1) ? 1 : Math.round(s);
+    var sb = num(($("cstSubs") || {}).value); C.subs = (sb == null || sb < 0) ? 0 : Math.round(sb);
+    C.contest.date = ($("cstCdate") || {}).value || "";
+    C.contest.part = num(($("cstCpart") || {}).value);
+    C.contest.place = ($("cstCplace") || {}).value || "";
+    C.contest.event = ($("cstCevent") || {}).value || "";
+    C.contest.award = ($("cstCaward") || {}).value || "";
+    csave(); cstStats();
+  };
+  function cstAdd() {
+    C.people.push({ n: "", g: "65", att: 0, gp: null, ga: null, cp: null, ca: null, wp: null, wa: null });
+    csave(); cstPaint(true);
+  }
+  window.cstAdd = cstAdd;
+  window.cstSample = function () {
+    var base = [
+      ["김영희", "65", 22, 18.4, 20.1, 11, 15, 62, 74],
+      ["박정자", "65", 20, 16.8, 18.0, 9, 13, 55, 66],
+      ["이만수", "65", 19, 27.5, 28.2, 12, 16, 70, 79],
+      ["최복순", "vuln", 18, 15.2, 16.5, 8, 11, 48, 60],
+      ["정길동", "5064", 23, 32.1, 33.0, 15, 19, 84, 92],
+      ["한순분", "65", 21, 17.0, 18.9, 10, 14, 58, 71],
+      ["오말순", "vuln", 17, 14.1, 15.0, 7, 10, 44, 55],
+      ["윤석원", "5064", 22, 30.4, 31.8, 14, 18, 80, 90]
+    ];
+    base.forEach(function (b) {
+      C.people.push({ n: b[0], g: b[1], att: b[2], gp: b[3], ga: b[4], cp: b[5], ca: b[6], wp: b[7], wa: b[8] });
+    });
+    csave(); cstPaint(true); toast("샘플 8명을 넣었습니다 — 이름·수치를 우리 반 것으로 바꿔 주세요.");
+  };
+  var cstClearArm = 0;
+  window.cstClearPeople = function () {
+    if (!C.people.length) { toast("지울 명단이 없습니다."); return; }
+    if (Date.now() - cstClearArm > 4000) {
+      cstClearArm = Date.now();
+      toast("한 번 더 누르면 참여자 " + C.people.length + "명이 지워집니다(4초 안에).");
+      return;
+    }
+    cstClearArm = 0;
+    C.people = []; csave(); cstPaint(true); toast("명단을 비웠습니다.");
+  };
+  window.cstEdit = function (i, f, v) {
+    var p = C.people[i];
+    if (!p) return;
+    if (f === "att" || f === "gp" || f === "ga" || f === "cp" || f === "ca" || f === "wp" || f === "wa") {
+      var n = num(v);
+      p[f] = (n == null) ? null : n;
+    } else p[f] = v;
+    csave();
+    if (f === "n") { var el = $("cstFitName" + i); if (el) el.textContent = v || "(이름 없음)"; }
+    cstStats();
+  };
+  window.cstDel = function (i) {
+    C.people.splice(i, 1);
+    csave(); cstPaint(true);
+  };
+  function cstPaint(redraw) {
+    if (redraw) cstRows();
+    cstStats();
+  }
+  function cstRows() {
+    var b = $("cstBody"), fb = $("cstFitBody");
+    if (!b || !fb) return;
+    if (!C.people.length) {
+      b.innerHTML = '<tr><td colspan="5" style="padding:10px;color:#7a8a7f;font-weight:800;">참여자를 추가하거나 [🙋 샘플 8명]을 눌러 보세요.</td></tr>';
+      fb.innerHTML = '<tr><td colspan="4" style="padding:10px;color:#7a8a7f;font-weight:800;">명단을 먼저 만들어 주세요.</td></tr>';
+      return;
+    }
+    var h = "", f = "";
+    C.people.forEach(function (p, i) {
+      h += '<tr><td>' + (i + 1) + '</td>' +
+        '<td class="cst-name-cell"><input class="cst-in" maxlength="14" value="' + esc(p.n) + '" placeholder="이름" aria-label="' + (i + 1) + '번 참여자 이름" oninput="cstEdit(' + i + ',\'n\',this.value)"></td>' +
+        '<td><select class="cst-in tiny" aria-label="' + (i + 1) + '번 구분" onchange="cstEdit(' + i + ',\'g\',this.value)">' +
+        GROUPS.map(function (g) { return '<option value="' + g[0] + '"' + (p.g === g[0] ? " selected" : "") + '>' + g[1] + '</option>'; }).join("") +
+        '</select></td>' +
+        '<td><input class="cst-in tiny" type="number" inputmode="numeric" min="0" max="200" value="' + (p.att == null ? "" : p.att) + '" aria-label="' + (i + 1) + '번 출석 회차" oninput="cstEdit(' + i + ',\'att\',this.value)"></td>' +
+        '<td><button type="button" class="cst-del" onclick="cstDel(' + i + ')" aria-label="' + (i + 1) + '번 삭제">✕</button></td></tr>';
+
+      f += '<tr><td id="cstFitName' + i + '" style="font-weight:800;font-size:11.5px;">' + esc(p.n || "(이름 없음)") + '</td>' +
+        pairCell(i, "gp", "ga", p, "악력") + pairCell(i, "cp", "ca", p, "의자") + pairCell(i, "wp", "wa", p, "걷기") + '</tr>';
+    });
+    b.innerHTML = h; fb.innerHTML = f;
+  }
+  function pairCell(i, k1, k2, p, lab) {
+    return '<td><div style="display:flex;gap:2px;justify-content:center;">' +
+      '<input class="cst-in tiny" type="number" inputmode="decimal" min="0" max="999" step="0.1" style="width:44px;padding:3px 2px;" value="' + (p[k1] == null ? "" : p[k1]) + '" placeholder="전" aria-label="' + lab + ' 사전 ' + (i + 1) + '" oninput="cstEdit(' + i + ',\'' + k1 + '\',this.value)">' +
+      '<input class="cst-in tiny" type="number" inputmode="decimal" min="0" max="999" step="0.1" style="width:44px;padding:3px 2px;" value="' + (p[k2] == null ? "" : p[k2]) + '" placeholder="후" aria-label="' + lab + ' 사후 ' + (i + 1) + '" oninput="cstEdit(' + i + ',\'' + k2 + '\',this.value)">' +
+      '</div></td>';
+  }
+  function cstAgg() {
+    var sess = C.sess || 1;
+    var tot = C.people.length;
+    var g = { "65": 0, "5064": 0, "vuln": 0 };
+    var attSum = 0, attN = 0;
+    C.people.forEach(function (p) {
+      if (g[p.g] != null) g[p.g]++;
+      if (p.att != null) { attSum += p.att; attN++; }
+    });
+    var fitN = 0, gi = 0, gc = 0, gw = 0, per = [];
+    C.people.forEach(function (p) {
+      var d1 = (p.gp != null && p.ga != null && +p.gp > 0) ? ((+p.ga - +p.gp) / +p.gp) * 100 : null;
+      var d2 = (p.cp != null && p.ca != null && +p.cp > 0) ? ((+p.ca - +p.cp) / +p.cp) * 100 : null;
+      var d3 = (p.wp != null && p.wa != null && +p.wp > 0) ? ((+p.wa - +p.wp) / +p.wp) * 100 : null;
+      per.push({ d1: d1, d2: d2, d3: d3 });
+      if (d1 != null) gi += d1;
+      if (d2 != null) gc += d2;
+      if (d3 != null) gw += d3;
+      if (d1 != null || d2 != null || d3 != null) fitN++;
+    });
+    function avgOf(k) {
+      var s = 0, n = 0;
+      per.forEach(function (x) { if (x[k] != null) { s += x[k]; n++; } });
+      return { v: n ? s / n : null, n: n };
+    }
+    var a1 = avgOf("d1"), a2 = avgOf("d2"), a3 = avgOf("d3");
+    var any = [a1.v, a2.v, a3.v].filter(function (v) { return v != null; });
+    var overall = any.length ? any.reduce(function (a, b) { return a + b; }, 0) / any.length : null;
+    return {
+      tot: tot, g: g, sess: sess,
+      attAvg: attN ? attSum / attN : null,
+      attRate: attN ? (attSum / attN / sess) * 100 : null,
+      fitN: fitN, g1: a1, g2: a2, g3: a3, overall: overall, per: per
+    };
+  }
+  function cstStats() {
+    var box = $("cstStats"), gb = $("cstGroups"), fb = $("cstFitStats");
+    var tag = $("cstCntTag");
+    if (tag) tag.textContent = C.people.length + "명";
+    if (!box) return;
+    var a = cstAgg();
+    var gp = function (n) { return a.tot ? pct(n, a.tot) + "%" : "0%"; };
+    box.innerHTML =
+      '<div class="cst-sumcell">참여 인원<b>' + a.tot + '명</b></div>' +
+      '<div class="cst-sumcell">평균 출석률<b>' + (a.attRate == null ? "—" : a.attRate.toFixed(1) + "%") + '</b></div>' +
+      '<div class="cst-sumcell">65세 이상<b>' + a.g["65"] + '명 · ' + gp(a.g["65"]) + '</b></div>' +
+      '<div class="cst-sumcell">50~64세 / 취약<b>' + a.g["5064"] + '명 / ' + a.g.vuln + '명</b></div>';
+    if (gb) {
+      gb.innerHTML = GROUPS.map(function (g) {
+        return '<span class="v24-chip">' + g[1] + ' <b>' + a.g[g[0]] + '명</b> · ' + gp(a.g[g[0]]) + '</span>';
+      }).join("") + '<span class="v24-chip gold">총 회차 <b>' + C.sess + '</b>회</span>' +
+        '<span class="v24-chip">보조지도자 <b>' + C.subs + '</b>명</span>';
+    }
+    if (fb) {
+      var f1 = a.g1.v, f2 = a.g2.v, f3 = a.g3.v;
+      fb.innerHTML =
+        '<div class="cst-sumcell">악력 평균 향상<b>' + (f1 == null ? "—" : (f1 >= 0 ? "+" : "") + f1.toFixed(1) + "%") + '</b></div>' +
+        '<div class="cst-sumcell">의자 일어서기<b>' + (f2 == null ? "—" : (f2 >= 0 ? "+" : "") + f2.toFixed(1) + "%") + '</b></div>' +
+        '<div class="cst-sumcell">2분 걷기<b>' + (f3 == null ? "—" : (f3 >= 0 ? "+" : "") + f3.toFixed(1) + "%") + '</b></div>' +
+        '<div class="cst-sumcell">전체 평균 향상률<b>' + (a.overall == null ? "—" : (a.overall >= 0 ? "+" : "") + a.overall.toFixed(1) + "%") + '</b></div>';
+    }
+    var ft = $("cstFitTag");
+    if (ft) ft.textContent = a.fitN + "명 반영";
+    var perBox = $("cstFitPer");
+    if (perBox) {
+      var lines = "";
+      C.people.forEach(function (p, i) {
+        var d = a.per[i] || {};
+        var bits = [];
+        var fmt = function (v, lab, unit) { if (v == null) return ""; return lab + " " + (v >= 0 ? "+" : "") + v.toFixed(1) + "%"; };
+        bits.push(fmt(d.d1, "악력")); bits.push(fmt(d.d2, "의자")); bits.push(fmt(d.d3, "걷기"));
+        bits = bits.filter(function (x) { return x; });
+        if (!bits.length) return;
+        lines += '<div class="cst-perline"><b>' + esc(p.n || "(이름 없음)") + '</b><span>' + bits.join(" · ") + '</span></div>';
+      });
+      perBox.innerHTML = lines || '<div class="v24-empty">사전·사후를 모두 넣으면 사람마다 변화율이 여기에 나옵니다.</div>';
+    }
+  }
+  function cstReportHtml() {
+    var a = cstAgg(), c = C.contest || {};
+    var gp = function (n) { return a.tot ? pct(n, a.tot) : 0; };
+    var h = "";
+    h += '<h4>' + esc(C.biz || "어르신 파크골프 강좌") + ' — 사업 평가보고서</h4>';
+    h += '<p class="cst-rp-lead">' + esc(C.org || "○○기관") + ' · ' +
+      esc(C.from || "—") + " ~ " + esc(C.to || "—") + ' · 총 ' + C.sess + '회차 · 참여 ' + a.tot + '명' + '</p>';
+
+    h += '<h5>1. 사업 개요</h5><table><tbody>' +
+      '<tr><th style="width:92px;">기관</th><td>' + esc(C.org || "—") + '</td></tr>' +
+      '<tr><th>사업명</th><td>' + esc(C.biz || "—") + '</td></tr>' +
+      '<tr><th>운영 기간</th><td>' + esc(C.from || "—") + " ~ " + esc(C.to || "—") + ' (' + C.sess + '회차)</td></tr>' +
+      '<tr><th>종목</th><td>파크골프 (생활체육 교실)</td></tr></tbody></table>';
+
+    var attCell = '<td rowspan="' + (GROUPS.length + 1) + '" style="vertical-align:middle;font-weight:800;">' + (a.attRate == null ? "—" : a.attRate.toFixed(1) + "%") + '</td>';
+    h += '<h5>2. 참여 인원 · 출석</h5><table><thead><tr><th>구분</th><th>인원(명)</th><th>비율</th><th>평균 출석률</th></tr></thead><tbody>' +
+      GROUPS.map(function (g, gi) {
+        return '<tr><td>' + g[1] + '</td><td>' + a.g[g[0]] + '</td><td>' + gp(a.g[g[0]]) + '%</td>' + (gi === 0 ? attCell : "") + '</tr>';
+      }).join("") +
+      '<tr><td><b>합계</b></td><td><b>' + a.tot + '</b></td><td><b>100%</b></td></tr></tbody></table>' +
+      '<p class="cst-rp-lead" style="margin-top:4px;">출석률 = 평균 출석 회차 ÷ 총 ' + C.sess + '회차. 보조지도자 ' + C.subs + '명(전기·중기 노인).</p>';
+
+    h += '<h5>3. 체력 변화 (사전 → 사후)</h5>';
+    if (a.fitN) {
+      h += '<table><thead><tr><th>이름</th><th>악력(kg)</th><th>의자(회)</th><th>2분 걷기(회)</th></tr></thead><tbody>';
+      C.people.forEach(function (p, i) {
+        var d = a.per[i] || {};
+        var fmt = function (k1, k2, dk) {
+          if (p[k1] == null && p[k2] == null) return "—";
+          return (p[k1] == null ? "—" : p[k1]) + " → " + (p[k2] == null ? "—" : p[k2]) +
+            (d[dk] == null ? "" : ' <em style="font-style:normal;font-weight:800;">(' + (d[dk] >= 0 ? "+" : "") + d[dk].toFixed(1) + '%)</em>');
+        };
+        h += '<tr><td>' + esc(p.n || "-") + '</td><td>' + fmt("gp", "ga", "d1") + '</td><td>' + fmt("cp", "ca", "d2") + '</td><td>' + fmt("wp", "wa", "d3") + '</td></tr>';
+      });
+      h += '</tbody></table>';
+      h += '<table style="margin-top:5px;"><thead><tr><th>지표</th><th>대상 인원</th><th>평균 향상률</th></tr></thead><tbody>' +
+        '<tr><td>악력</td><td>' + a.g1.n + '명</td><td>' + (a.g1.v == null ? "—" : (a.g1.v >= 0 ? "+" : "") + a.g1.v.toFixed(1) + "%") + '</td></tr>' +
+        '<tr><td>의자 일어서기</td><td>' + a.g2.n + '명</td><td>' + (a.g2.v == null ? "—" : (a.g2.v >= 0 ? "+" : "") + a.g2.v.toFixed(1) + "%") + '</td></tr>' +
+        '<tr><td>2분 걷기</td><td>' + a.g3.n + '명</td><td>' + (a.g3.v == null ? "—" : (a.g3.v >= 0 ? "+" : "") + a.g3.v.toFixed(1) + "%") + '</td></tr>' +
+        '<tr><th>전체 평균</th><th>' + a.fitN + '명</th><th>' + (a.overall == null ? "—" : (a.overall >= 0 ? "+" : "") + a.overall.toFixed(1) + "%") + '</th></tr></tbody></table>';
+    } else {
+      h += '<p class="cst-rp-lead">체력 사전·사후를 넣으면 개인별 변화율과 전체 평균이 여기에 들어갑니다.</p>';
+    }
+
+    h += '<h5>4. 마지막 회차 대회 결과</h5><table><tbody>' +
+      '<tr><th style="width:92px;">일시</th><td>' + esc(c.date || "—") + '</td></tr>' +
+      '<tr><th>장소</th><td>' + esc(c.place || "—") + '</td></tr>' +
+      '<tr><th>참가 인원</th><td>' + (c.part == null ? "—" : c.part + "명") + '</td></tr>' +
+      '<tr><th>종목·방식</th><td>' + esc(c.event || "—") + '</td></tr>' +
+      '<tr><th>시상</th><td>' + esc(c.award || "—") + '</td></tr></tbody></table>';
+
+    h += '<h5>5. 보조지도자 활용 실적</h5><table><thead><tr><th>구분</th><th>인원</th><th>역할</th><th>참여 회차</th></tr></thead><tbody>' +
+      '<tr><td>전기·중기 노인</td><td>' + C.subs + '명</td><td>보조지도(안전·자세 교정)</td><td>총 ' + C.sess + '회</td></tr></tbody></table>';
+
+    h += '<h5>정량 지표 요약</h5><p class="cst-rp-lead">참여 <b>' + a.tot + '명</b> · 평균 출석률 <b>' + (a.attRate == null ? "—" : a.attRate.toFixed(1) + "%") + '</b> · 체력 전체 평균 <b>' +
+      (a.overall == null ? "—" : (a.overall >= 0 ? "+" : "") + a.overall.toFixed(1) + "%") + '</b> · 대회 참가 <b>' + (c.part == null ? "—" : c.part + "명") + '</b></p>';
+    h += '<p class="cst-rp-lead" style="margin-top:6px;color:#7a8a7f;">※ 이 보고서는 앱에 입력한 값만으로 만들었습니다. 제출 전 기관 실적으로 확인하세요.</p>';
+    return h;
+  }
+  window.cstReport = function () {
+    var box = $("cstRep");
+    if (!box) return;
+    if (!C.people.length) { toast("참여자 명단을 먼저 만들어 주세요."); return; }
+    box.innerHTML = cstReportHtml();
+    beep(880, 0.09);
+    toast("📋 평가보고서를 만들었습니다 — 심사항목 순서대로 정리했습니다.");
+  };
+  window.cstPrint = function () {
+    var box = $("cstRep");
+    if (!box || box.querySelector("h4") == null || !C.people.length) { toast("먼저 [📋 보고서 만들기]를 눌러 주세요."); return; }
+    printHtml((C.biz || "어르신 파크골프 강좌") + " 평가보고서", box.innerHTML);
+  };
+  window.cstDoc = function () {
+    if (!C.people.length) { toast("참여자 명단을 먼저 만들어 주세요."); return; }
+    var inner = cstReportHtml();
+    var ok = saveText("공모성적표_" + (C.org || "기관") + "_" + todayIso().replace(/-/g, "") + ".doc",
+      wordDoc("평가보고서", inner), "application/msword;charset=utf-8");
+    toast(ok ? "📝 워드·한글(.doc)로 저장했습니다 — 다운로드 폴더에서 열어 보세요." : "저장이 막혔습니다 — 브라우저 다운로드 설정을 확인해 주세요.");
+  };
+
+  /* =====================================================================
+     ③ 배치 일지 — 지자체·시니어클럽 지도자 배치
+     ===================================================================== */
+  var D = LGet("pg_school_dispatch_v1", null);
+  if (!D || typeof D !== "object") D = {};
+  if (!Array.isArray(D.rows)) D.rows = [];
+  if (!Array.isArray(D.logs)) D.logs = [];
+  if (!Array.isArray(D.cards)) D.cards = [];
+  if (!D.month) D.month = todayIso().slice(0, 7);
+  function dsave() { LSet("pg_school_dispatch_v1", D); }
+  var CHECKS = ["미끄럼 확인", "타석 간격", "채 사용 거리", "준비운동"];
+  var dchk = [false, false, false, false];
+
+  function hm2min(t) {
+    var m = String(t || "").match(/^(\d{1,2}):(\d{2})$/);
+    if (!m) return null;
+    return (+m[1]) * 60 + (+m[2]);
+  }
+  function rowHrs(r) {
+    var a = hm2min(r.f), b = hm2min(r.t);
+    if (a == null || b == null || b <= a) return 0;
+    return (b - a) / 60;
+  }
+  function inWindow(r) {
+    var a = hm2min(r.f), b = hm2min(r.t);
+    return a != null && b != null && a >= 540 && b <= 1080 && b > a;
+  }
+  window.dspInfo = function () {
+    D.name = ($("dspName") || {}).value || "";
+    var m = ($("dspMonth") || {}).value || "";
+    if (/^\d{4}-\d{2}$/.test(m)) D.month = m;
+    dsave(); dspStats(); dspList();
+  };
+  window.dspAddRow = function () {
+    var d = ($("dspDate") || {}).value || "";
+    var f = ($("dspFrom") || {}).value || "";
+    var t = ($("dspTo") || {}).value || "";
+    var p = ($("dspPlace") || {}).value || "경로당";
+    if (!d) { toast("날짜를 먼저 골라 주세요."); return; }
+    var a = hm2min(f), b = hm2min(t);
+    if (a == null || b == null) { toast("시작·종료 시간을 넣어 주세요."); return; }
+    if (b <= a) { toast("종료가 시작보다 빠릅니다 — 시간을 다시 확인해 주세요."); return; }
+    if (a < 540 || b > 1080) { toast("배치 시간은 09:00~18:00 안이어야 합니다. (지자체 운영 기준)"); return; }
+    D.rows.push({ d: d, p: p, f: f, t: t });
+    D.rows.sort(function (x, y) { return (x.d + x.f) < (y.d + y.f) ? -1 : 1; });
+    if (!D.month || D.month !== d.slice(0, 7)) { D.month = d.slice(0, 7); var mi = $("dspMonth"); if (mi) mi.value = D.month; }
+    dsave(); dspList(); dspStats(); beep(700, 0.06);
+    toast("배치 한 줄을 넣었습니다 — " + d + " " + f + "~" + t + " (" + rowHrs({ f: f, t: t }).toFixed(1) + "시간)");
+  };
+  window.dspDel = function (i) {
+    D.rows.splice(i, 1); dsave(); dspList(); dspStats();
+  };
+  function monthRows() {
+    return D.rows.filter(function (r) { return String(r.d || "").slice(0, 7) === D.month; });
+  }
+  function dspList() {
+    var box = $("dspList");
+    if (!box) return;
+    var rs = monthRows();
+    if (!rs.length) {
+      box.innerHTML = '<div class="v24-empty">' + D.month + ' 배치가 아직 없습니다 — 날짜·시설·시간을 넣고 [＋ 배치 한 줄 추가]를 누르세요.</div>';
+      return;
+    }
+    var html = "";
+    rs.forEach(function (r) {
+      var idx = D.rows.indexOf(r);
+      var h = rowHrs(r), ok = inWindow(r);
+      html += '<div class="dsp-item' + (ok ? "" : " out") + '"><div><b>' + esc(r.d) + ' · ' + esc(r.p) + '</b>' +
+        '<span>' + esc(r.f) + ' ~ ' + esc(r.t) + (ok ? "" : " · 09~18시 밖") + '</span></div>' +
+        '<div style="display:flex;align-items:center;gap:5px;"><span class="dsp-hrs">' + h.toFixed(1) + 'h<em>' + (esc(D.name) || "지도자") + '</em></span>' +
+        '<button type="button" class="dsp-del" onclick="dspDel(' + idx + ')" aria-label="삭제">✕</button></div></div>';
+    });
+    box.innerHTML = html;
+  }
+  function dspStats() {
+    var box = $("dspStats"), tag = $("dspHrTag");
+    if (!box) return;
+    var rs = monthRows(), tot = 0, days = {}, out = 0;
+    rs.forEach(function (r) { tot += rowHrs(r); days[r.d] = 1; if (!inWindow(r)) out++; });
+    var dn = Object.keys(days).length;
+    var rate = Math.round((tot / 60) * 1000) / 10;
+    if (tag) tag.textContent = tot.toFixed(1) + " / 60시간 · " + rate + "%";
+    var mt = $("dspMonthTag"); if (mt) mt.textContent = D.month;
+    box.innerHTML =
+      '<div class="cst-sumcell">근무일수<b>' + dn + '일</b></div>' +
+      '<div class="cst-sumcell">월 누적 시간<b>' + tot.toFixed(1) + '시간</b></div>' +
+      '<div class="cst-sumcell">60시간 달성률<b>' + rate + '%</b></div>' +
+      '<div class="cst-sumcell">남은 시간<b>' + Math.max(0, 60 - tot).toFixed(1) + '시간</b></div>' +
+      (out ? '<div class="cst-sumcell" style="grid-column:1/-1;background:#fdeeea;border-color:#e8b3ab;color:#8a1f18;">09~18시 밖 기록 <b>' + out + '건</b> — 지자체 기준으로 고쳐 주세요</div>' : "");
+  }
+  function dspChecksPaint() {
+    var box = $("dspChecks");
+    if (!box) return;
+    box.innerHTML = CHECKS.map(function (c, i) {
+      return '<button type="button" class="' + (dchk[i] ? "on" : "") + '" onclick="dspChk(' + i + ')" aria-pressed="' + (dchk[i] ? "true" : "false") + '"><i>✓</i><span>' + c + '</span></button>';
+    }).join("");
+    var n = dchk.filter(Boolean).length;
+    var p = $("dspChkPct"), b = $("dspChkBar");
+    if (p) p.textContent = n + " / 4";
+    if (b) { b.style.width = (n / 4) * 100 + "%"; b.className = n === 4 ? "ok" : ""; }
+  }
+  window.dspChk = function (i) {
+    dchk[i] = !dchk[i];
+    beep(dchk[i] ? 760 : 480, 0.04, 0.04);
+    dspChecksPaint();
+  };
+  window.dspSaveLog = function () {
+    var d = ($("dspLogDate") || {}).value || "";
+    var tp = ($("dspLogTopic") || {}).value || "";
+    var pp = num(($("dspLogPeople") || {}).value);
+    if (!d) { toast("강습 날짜를 넣어 주세요."); return; }
+    if (!tp) { toast("오늘의 주제를 한 줄 넣어 주세요."); return; }
+    D.logs.unshift({ d: d, t: tp, p: (pp == null ? null : pp), c: dchk.slice() });
+    if (D.logs.length > 60) D.logs.length = 60;
+    if (d.slice(0, 7) !== D.month) { D.month = d.slice(0, 7); var mi = $("dspMonth"); if (mi) mi.value = D.month; }
+    dsave(); dspLogsPaint(); dspStats(); dspList();
+    beep(880, 0.08);
+    var n = dchk.filter(Boolean).length;
+    toast("💾 강습일지를 저장했습니다 — 안전점검 " + n + "/4.");
+    if (n === 4) { dchk = [false, false, false, false]; dspChecksPaint(); var t = $("dspLogTopic"); if (t) t.value = ""; var q = $("dspLogPeople"); if (q) q.value = ""; }
+  };
+  function dspLogsPaint() {
+    var box = $("dspLogs"), tag = $("dspLogTag");
+    if (!box) return;
+    var ls = D.logs.filter(function (l) { return String(l.d || "").slice(0, 7) === D.month; });
+    if (tag) tag.textContent = ls.length + "건";
+    if (!ls.length) {
+      box.innerHTML = '<div class="v24-empty">' + D.month + ' 강습일지가 없습니다 — 주제·인원·안전 4항목을 30초에 넣어 보세요.</div>';
+      return;
+    }
+    var html = "";
+    ls.slice(0, 8).forEach(function (l) {
+      var n = (l.c || []).filter(Boolean).length;
+      var idx = D.logs.indexOf(l);
+      html += '<div class="dsp-item"><div><b>' + esc(l.d) + ' · ' + esc(l.t) + '</b>' +
+        '<span>참여 ' + (l.p == null ? "—" : l.p + "명") + ' · 안전점검 ' + n + '/4</span></div>' +
+        '<div style="display:flex;align-items:center;gap:5px;"><span class="dsp-hrs">' + (n === 4 ? "✅" : "⚠️") + '<em>' + n + '/4</em></span>' +
+        '<button type="button" class="dsp-del" onclick="dspDelLog(' + idx + ')" aria-label="일지 삭제">✕</button></div></div>';
+    });
+    box.innerHTML = html;
+  }
+  window.dspDelLog = function (i) { D.logs.splice(i, 1); dsave(); dspLogsPaint(); };
+  window.dspAddPerson = function () {
+    var n = ($("dspPcName") || {}).value || "";
+    if (!n) { toast("참여자 이름을 넣어 주세요."); return; }
+    var lv = ($("dspPcLevel") || {}).value || "초보";
+    var r = ($("dspPcRound") || {}).value || "";
+    D.cards.push({ n: n, l: lv, r: r, done: false });
+    dsave(); dspCardsPaint();
+    var el = $("dspPcName"); if (el) el.value = "";
+    var er = $("dspPcRound"); if (er) er.value = "";
+    beep(700, 0.05);
+  };
+  window.dspDoneToggle = function (i) {
+    if (!D.cards[i]) return;
+    D.cards[i].done = !D.cards[i].done;
+    dsave(); dspCardsPaint();
+  };
+  window.dspDelPerson = function (i) { D.cards.splice(i, 1); dsave(); dspCardsPaint(); };
+  function dspCardsPaint() {
+    var box = $("dspCards"), tag = $("dspPcTag");
+    if (!box) return;
+    if (tag) tag.textContent = D.cards.length + "명";
+    if (!D.cards.length) {
+      box.innerHTML = '<div class="v24-empty">참여자 카드가 없습니다 — 이름과 초보/경력을 넣고 추가하세요.</div>';
+      return;
+    }
+    var html = "";
+    D.cards.forEach(function (c, i) {
+      html += '<div class="dsp-item"><div><b>' + esc(c.n) + ' · ' + esc(c.l) + '</b><span>' +
+        (c.r ? esc(c.r) : "첫 라운드 기록 없음") + ' · 4주 수료 ' + (c.done ? "완료" : "미완료") + '</span></div>' +
+        '<div style="display:flex;align-items:center;gap:5px;">' +
+        '<button type="button" class="v24-btn sm' + (c.done ? " ok" : "") + '" onclick="dspDoneToggle(' + i + ')">' + (c.done ? "✓ 수료" : "4주 수료") + '</button>' +
+        '<button type="button" class="dsp-del" onclick="dspDelPerson(' + i + ')" aria-label="삭제">✕</button></div></div>';
+    });
+    box.innerHTML = html;
+  }
+  function dspReportHtml() {
+    var rs = monthRows(), tot = 0, days = {}, ppSum = 0, ppN = 0, chkOK = 0, chkT = 0;
+    rs.forEach(function (r) { tot += rowHrs(r); days[r.d] = 1; });
+    var ls = D.logs.filter(function (l) { return String(l.d || "").slice(0, 7) === D.month; });
+    ls.forEach(function (l) {
+      if (l.p != null) { ppSum += l.p; ppN++; }
+      chkT++; if ((l.c || []).filter(Boolean).length === 4) chkOK++;
+    });
+    var h = "";
+    h += '<h4>' + D.month + ' 지도자 배치·운영 월 보고서</h4>';
+    h += '<p>지도자 <b>' + esc(D.name || "—") + '</b> · 배치 월 <b>' + D.month + '</b></p>';
+    h += '<h5>1. 근태 · 근무시간</h5>';
+    if (rs.length) {
+      h += '<table><thead><tr><th>날짜</th><th>시설</th><th>시작</th><th>종료</th><th>시간</th></tr></thead><tbody>';
+      rs.forEach(function (r) {
+        h += '<tr><td>' + esc(r.d) + '</td><td>' + esc(r.p) + '</td><td>' + esc(r.f) + '</td><td>' + esc(r.t) + '</td><td>' + rowHrs(r).toFixed(1) + '</td></tr>';
+      });
+      h += '<tr><th colspan="4">합계 (' + Object.keys(days).length + '일)</th><th>' + tot.toFixed(1) + '시간</th></tr>';
+      h += '</tbody></table>';
+      h += '<p>월 60시간 기준 달성률 <b>' + (Math.round((tot / 60) * 1000) / 10) + '%</b> · 남은 시간 <b>' + Math.max(0, 60 - tot).toFixed(1) + '시간</b></p>';
+    } else {
+      h += '<p>이 달 배치 기록이 없습니다.</p>';
+    }
+    h += '<h5>2. 강습일지 · 안전점검</h5><table><tbody>' +
+      '<tr><th style="width:120px;">강습일지</th><td>' + ls.length + '건</td></tr>' +
+      '<tr><th>평균 참여 인원</th><td>' + (ppN ? (ppSum / ppN).toFixed(1) + '명' : '—') + '</td></tr>' +
+      '<tr><th>안전점검 완료율</th><td>' + (chkT ? Math.round((chkOK / chkT) * 100) + '% (4/4 작성 ' + chkOK + '/' + chkT + '건)' : '—') + '</td></tr></tbody></table>';
+    if (ls.length) {
+      h += '<table style="margin-top:5px;"><thead><tr><th>날짜</th><th>주제</th><th>인원</th><th>안전</th></tr></thead><tbody>';
+      ls.forEach(function (l) {
+        h += '<tr><td>' + esc(l.d) + '</td><td>' + esc(l.t) + '</td><td>' + (l.p == null ? "—" : l.p) + '</td><td>' + (l.c || []).filter(Boolean).length + '/4</td></tr>';
+      });
+      h += '</tbody></table>';
+    }
+    h += '<h5>3. 참여자 현황</h5>';
+    if (D.cards.length) {
+      var ch = D.cards.filter(function (c) { return c.l === "초보"; }).length;
+      var dn = D.cards.filter(function (c) { return c.done; }).length;
+      h += '<table><tbody><tr><th style="width:120px;">카드 등록</th><td>' + D.cards.length + '명 (초보 ' + ch + ' · 경력 ' + (D.cards.length - ch) + ')</td></tr>' +
+        '<tr><th>4주 수료</th><td>' + dn + '명</td></tr></tbody></table>';
+      h += '<table style="margin-top:5px;"><thead><tr><th>이름</th><th>구분</th><th>첫 라운드</th><th>4주 수료</th></tr></thead><tbody>';
+      D.cards.forEach(function (c) {
+        h += '<tr><td>' + esc(c.n) + '</td><td>' + esc(c.l) + '</td><td>' + esc(c.r || "—") + '</td><td>' + (c.done ? "완료" : "미완료") + '</td></tr>';
+      });
+      h += '</tbody></table>';
+    } else {
+      h += '<p>참여자 카드가 없습니다.</p>';
+    }
+    h += '<p style="margin-top:6px;color:#777;">※ 앱에 입력한 기록만으로 만들었습니다. 제출 전 실제 근무 확인서와 대조하세요.</p>';
+    return h;
+  }
+  window.dspReport = function () {
+    var box = $("dspRep");
+    if (!box) return;
+    box.innerHTML = dspReportHtml();
+    beep(880, 0.09);
+    toast("📋 월 보고서를 만들었습니다.");
+  };
+  window.dspPrint = function () {
+    var box = $("dspRep");
+    if (!box || !D.rows.length) { toast("배치표를 먼저 넣어 주세요."); return; }
+    printHtml(D.month + " 배치·운영 월 보고서", box.innerHTML);
+  };
+  window.dspDoc = function () {
+    if (!D.rows.length) { toast("배치표를 먼저 넣어 주세요."); return; }
+    var ok = saveText("배치일지_" + (D.name || "지도자") + "_" + D.month.replace("-", "") + ".doc",
+      wordDoc(D.month + " 배치·운영 월 보고서", dspReportHtml()), "application/msword;charset=utf-8");
+    toast(ok ? "📝 워드·한글(.doc)로 저장했습니다." : "저장이 막혔습니다 — 다운로드 설정을 확인해 주세요.");
+  };
+  window.dspXls = function () {
+    if (!D.rows.length) { toast("배치표를 먼저 넣어 주세요."); return; }
+    var inner = dspReportHtml();
+    var html = "<html xmlns:x='urn:schemas-microsoft-com:office:excel'><head><meta charset='utf-8'>" +
+      "<style>td,th{border:1px solid #999;padding:3px;text-align:center;font-size:10pt}th{background:#eee}</style></head><body>" + inner + "</body></html>";
+    var ok = saveText("배치일지_" + (D.name || "지도자") + "_" + D.month.replace("-", "") + ".xls",
+      "\ufeff" + html, "application/vnd.ms-excel;charset=utf-8");
+    toast(ok ? "📊 엑셀(.xls)로 저장했습니다 — 한셀·엑셀에서 열립니다." : "저장이 막혔습니다 — 다운로드 설정을 확인해 주세요.");
+  };
+
+  /* =====================================================================
+     부팅 — 화면 값 복원
+     ===================================================================== */
+  function boot() {
+    /* 공모 성적표 */
+    if ($("cstOrg")) $("cstOrg").value = C.org || "";
+    if ($("cstBiz")) $("cstBiz").value = C.biz || "";
+    if ($("cstFrom")) $("cstFrom").value = C.from || "";
+    if ($("cstTo")) $("cstTo").value = C.to || "";
+    if ($("cstSess")) $("cstSess").value = C.sess;
+    if ($("cstSubs")) $("cstSubs").value = C.subs;
+    if ($("cstCdate")) $("cstCdate").value = (C.contest || {}).date || "";
+    if ($("cstCpart")) $("cstCpart").value = (C.contest || {}).part == null ? "" : C.contest.part;
+    if ($("cstCplace")) $("cstCplace").value = (C.contest || {}).place || "";
+    if ($("cstCevent")) $("cstCevent").value = (C.contest || {}).event || "";
+    if ($("cstCaward")) $("cstCaward").value = (C.contest || {}).award || "";
+    cstRows(); cstStats();
+
+    /* 배치 일지 */
+    if ($("dspName")) $("dspName").value = D.name || "";
+    if ($("dspMonth")) $("dspMonth").value = D.month;
+    if ($("dspDate")) $("dspDate").value = todayIso();
+    if ($("dspLogDate")) $("dspLogDate").value = todayIso();
+    dspList(); dspStats(); dspChecksPaint(); dspLogsPaint(); dspCardsPaint();
+
+    /* 실기 트레이너 */
+    if ($("etrHoles")) { etrHolesPaint(); etrTarget(T.pace.target || 60); etrHolesPaint(); etrCalc(); }
+    balPaint(); dumPaint(); etrQList(); etrRfPaint(); etrWeekPaint();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+
+</script>
 </body>
 </html>
