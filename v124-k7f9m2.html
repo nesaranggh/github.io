@@ -1,4 +1,19 @@
 <!DOCTYPE html>
+<!-- v2.46 : 🖥️ 스크린 매니저 데스크 · 📋 개막 90일 작전판 · 🪪 내 실기 여권 — 2026-12-18
+     ① 9 학교 「🖥️ 스크린 매니저 데스크」 — 실내 스크린 매장 데스크 3화면 + 월말 운영 요약 1쪽
+        · ① 예약·타석 : 시간·타석 예약, 30초 상태 토글(예약→입장→노쇼), 타석 현황판, 같은 타석·같은 시간 중복 막기
+        · ② 회원·정산 : 회원권 잔여·만료, 이용료·할인(경로·수급·회원권)·결제 구분, 일계 자동 집계
+        · ③ 인수인계   : 30초 4점검 + 특이사항(음성 입력 지원 시) + 교대 일지
+        · ④ 월말 요약  : 영업일·이용률·가장 붐빈 시간대·이용료 합계·회원권 사용·점검 이력을 한 장으로 (인쇄/복사/JSON)
+     ② 9 학교 「📋 개막 90일 작전판」 — 공공·위탁 구장 개막 첫 90일
+        · 4주 입문 교실 체크리스트(16항목) · 9홀 미니대회 조 나누기·운영표 · 매주 안전 4점검(13주)
+        · 악천후 단축 판정(비·기온·바람·노면) + 요강에 넣을 문구 · 90일 성과보고 (인쇄/복사/JSON)
+     ③ 12 자격증 「🪪 내 실기 여권」 — 일곱 번째 칸
+        · 18홀 연습 기록 3회(평균·최고·최저) · 체력 2종(한 발 서기 20초·덤벨 1분) · 스윙 점수 · 4주 출석
+        · QR 한 장(앱 안 QR 생성기, 인터넷 불필요) · 그림(PNG)·인쇄·복사·공유·JSON 저장
+        · 카드와 화면에 「※ 본 기록 카드는 개인 연습·출석 확인용이며, 협회·기관의 공인 자격증이 아닙니다.」
+     · 새 저장 키 3개(pg_screen_desk_v1 · pg_open90_v1 · pg_cert_passport_v1)만 씁니다.
+       기존 저장 키·자료·주소·다른 탭 화면은 한 글자도 건드리지 않았습니다. v2.46 / sw v250 -->
 <!-- v2.45 : 🎯 특별 순위 네 가지 · 🏁 어제의 나와 맞대결 — 2026-12-17 (벤치마킹 1단계)
      ① 4 성적 맨 아래 「🎯 특별 순위 — 한 번 더 줄 세우기」 판(접었다 펴는 한 칸).
         · 🏅 팀 합산      — 팀(조·클럽)별 <b>팀 전체 합계 / 상위 3명 / 1인 평균</b>으로 겨루기. 조 이름은 3 조편성 그대로.
@@ -12277,6 +12292,147 @@ input[type="number"].cst-in::-webkit-inner-spin-button { -webkit-appearance: non
 }
 
 </style>
+
+<style id="v246Css">
+/* =====================================================================
+   v2.46 : 🖥️ 스크린 매니저 데스크 · 📋 개막 90일 작전판 · 🪪 내 실기 여권
+   — 새 저장 키 3개만 씁니다. 기존 화면·저장 키·자료는 건드리지 않습니다.
+   ===================================================================== */
+.sdk-card, .op9-card, .pp-card { position: relative; }
+.sdk-badge, .op9-badge, .pp-badge {
+  font-size: 9.5px; font-weight: 900; padding: 2.5px 7px; border-radius: 999px;
+  background: #eaf2ff; border: 1px solid #b9cbe6; color: #1e4a7a; white-space: nowrap;
+}
+.op9-badge { background: #fdf1df; border-color: #e2c290; color: #8a4a0c; }
+.pp-badge { background: #f3eee0; border-color: #d8c48c; color: #6b4f12; }
+select.cst-in {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8'><path d='M1 1l5 5 5-5' fill='none' stroke='%237a6a4a' stroke-width='2' stroke-linecap='round'/></svg>");
+  background-repeat: no-repeat; background-position: right 8px center; padding-right: 24px; text-overflow: ellipsis;
+}
+/* ── 단추 줄 — 두 칸 그리드로 고르게, 글자가 줄바꿈되지 않게 ── */
+.v246-acts { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 6px; margin-top: 8px; }
+.v246-acts .v24-btn { min-width: 0; width: 100%; padding: 0 6px; font-size: 11.5px; white-space: nowrap; }
+.v246-acts .wide { grid-column: 1 / -1; }
+@media (max-width: 360px) { .v246-acts .v24-btn { font-size: 10.5px; letter-spacing: -.5px; } }
+.sdk-memo { min-height: 74px; resize: vertical; line-height: 1.5; font-size: 13px; }
+
+/* ══════════ ① 스크린 매니저 데스크 ══════════ */
+.sdk-tabs { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 3px; margin: 10px 0 8px; padding: 4px;
+  border-radius: 13px; border: 1.5px solid #b9cbe6; background: linear-gradient(180deg,#f8fbff,#e9f2fb); }
+.sdk-tabs button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  min-height: 46px; padding: 4px 2px; border: 1px solid transparent; border-radius: 10px; background: transparent;
+  color: #2a4d6b; font-family: inherit; font-size: 11.5px; font-weight: 900; letter-spacing: -.4px; cursor: pointer;
+  -webkit-tap-highlight-color: transparent; }
+.sdk-tabs button > i { font-style: normal; font-size: 9.5px; font-weight: 800; opacity: .7; }
+.sdk-tabs button.on { color: #fff; border-color: #123f5c;
+  background: linear-gradient(180deg,#226f9c,#14496b); box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 2px 6px rgba(14,50,75,.24); }
+.sdk-pane[hidden] { display: none !important; }
+.sdk-baygrid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 5px; margin-top: 6px; }
+.sdk-bay { padding: 6px 8px; border-radius: 10px; border: 1.5px solid #d3e0ec; background: #f8fbff; }
+.sdk-bay > b { display: block; font-size: 12.5px; font-weight: 900; color: #123f5c; }
+.sdk-bay > span { display: block; margin-top: 1px; font-size: 10px; font-weight: 800; color: #6b8199; }
+.sdk-bay > em { display: block; margin-top: 2px; font-style: normal; font-size: 11px; font-weight: 900; color: #1f6f9c; line-height: 1.25; }
+.sdk-bay.on { background: #eef8ff; border-color: #7db0d4; }
+.sdk-bay.full { background: #fff5ee; border-color: #e7ab8a; }
+.sdk-bay.full > em { color: #a8542c; }
+.sdk-list { display: grid; gap: 5px; margin-top: 6px; }
+.sdk-item { display: grid; grid-template-columns: auto 1fr auto; gap: 7px; align-items: center;
+  padding: 7px 8px; border-radius: 10px; border: 1px solid #d5e1ec; background: #f8fbff; }
+.sdk-item .tk { font-size: 12.5px; font-weight: 900; color: #123f5c; white-space: nowrap; }
+.sdk-item .tk em { display: block; font-style: normal; font-size: 9.5px; font-weight: 800; color: #6b8199; }
+.sdk-item b { font-size: 12.5px; font-weight: 900; color: #1c2f3f; }
+.sdk-item span { display: block; margin-top: 1px; font-size: 10.5px; font-weight: 800; color: #5f7488; }
+.sdk-item .end { display: flex; align-items: center; gap: 4px; }
+.sdk-st { min-height: 32px; padding: 0 9px; border-radius: 999px; border: 1.5px solid #b9cbe6; background: #fff;
+  font-family: inherit; font-size: 10.5px; font-weight: 900; color: #2a4d6b; cursor: pointer; white-space: nowrap; }
+.sdk-st.in { background: #e7f7ee; border-color: #7bc49a; color: #116b3d; }
+.sdk-st.no { background: #fdecea; border-color: #e2a49c; color: #9b2c22; }
+.sdk-tip { margin: 7px 0 0; font-size: 10.5px; font-weight: 800; color: #5f7488; line-height: 1.5; word-break: keep-all; }
+.sdk-calc { margin-top: 6px; padding: 8px 10px; border-radius: 10px; border: 1.5px solid #b9cbe6; background: #eef8ff;
+  font-size: 13px; font-weight: 900; color: #123f5c; text-align: center; }
+.sdk-calc em { font-style: normal; font-size: 11px; font-weight: 800; color: #5f7488; }
+.sdk-who { font-size: 10px !important; }
+
+/* ══════════ ② 개막 90일 작전판 ══════════ */
+.op9-card .cst-step > b { background: #9a5a12; }
+.op9-card .cst-step { color: #7a4a12; }
+.op9-week { margin-bottom: 6px; padding: 7px 8px; border-radius: 11px; border: 1.5px solid #ecdcc2; background: #fffdf7; }
+.op9-week > h5 { display: flex; align-items: center; gap: 6px; margin: 0 0 5px; font-size: 12px; font-weight: 900; color: #7a4a12; }
+.op9-week > h5 em { margin-left: auto; font-style: normal; font-size: 9.5px; font-weight: 800; color: #a98a5c; }
+.op9-card .dsp-chk button.on { background: #fdf3e0; border-color: #d79a3a; color: #7a4a12; }
+.op9-card .dsp-chk button.on i { background: #c07b1c; border-color: #8a5810; }
+.op9-card .etr-bar i { background: linear-gradient(90deg,#e0a94a,#b8730f); }
+.op9-card .dsp-prog b { color: #7a4a12; }
+.op9-wgrid { display: grid; grid-template-columns: repeat(7, minmax(0,1fr)); gap: 3px; margin-top: 7px; }
+.op9-wcell { padding: 4px 0; border-radius: 7px; border: 1px solid #ecdcC2; background: #fffdf7; text-align: center;
+  font-size: 8.5px; font-weight: 900; color: #a98a5c; }
+.op9-wcell b { display: block; font-size: 10.5px; color: #7a4a12; line-height: 1.2; }
+.op9-wcell.done { background: #fdf0d8; border-color: #d79a3a; color: #7a4a12; }
+.op9-wx { margin-top: 7px; padding: 10px; border-radius: 11px; border: 2px solid #cdd8c6; background: #f8fbf5; }
+.op9-wx > b { display: block; font-size: 15px; font-weight: 900; color: #14532d; letter-spacing: -.4px; }
+.op9-wx.lv2 { border-color: #e0b27a; background: #fff9f0; }
+.op9-wx.lv2 > b { color: #8a4a0c; }
+.op9-wx.lv3 { border-color: #e2a49c; background: #fdeeec; }
+.op9-wx.lv3 > b { color: #9b2c22; }
+.op9-wx ul { margin: 5px 0 0; padding-left: 16px; }
+.op9-wx li { font-size: 11.5px; font-weight: 800; color: #3f5145; line-height: 1.5; margin-bottom: 2px; word-break: keep-all; }
+.op9-wx .op9-say { margin-top: 6px; padding: 6px 8px; border-radius: 8px; border: 1px dashed #b7c8a8; background: #fff;
+  font-size: 11px; font-weight: 800; color: #3f5145; line-height: 1.5; word-break: keep-all; }
+.op9-rules { margin-top: 8px; padding: 7px 9px; border-radius: 10px; border: 1.5px solid #ecdcc2; background: #fffdf7; }
+.op9-rules > summary { font-size: 11.5px; font-weight: 900; color: #7a4a12; cursor: pointer; }
+.op9-rules table { margin-top: 6px; }
+.op9-rules td, .op9-rules th { font-size: 10px !important; line-height: 1.35; }
+.op9-rules td:nth-child(2) { text-align: left; }
+
+/* ══════════ ③ 내 실기 여권 ══════════ */
+/* 12 자격증 — 넓은 서브탭 두 칸(실기 합격 트레이너 · 내 실기 여권)을 한 줄에 */
+.crt-subwide { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 3px; }
+.crt-subwide > .crt-subtab.v24-wide { grid-column: auto; min-height: 38px; padding: 5px 6px; gap: 5px; }
+.crt-subwide > .crt-subtab.v24-wide > span { font-size: 11px; }
+.crt-subwide > .crt-subtab.v24-wide > em { display: none; }
+@media (max-width: 360px) {
+  .crt-subwide > .crt-subtab.v24-wide > span { font-size: 10px; letter-spacing: -.6px; }
+}
+.pp-card .cst-step > b { background: #6b4f12; }
+.pp-card .cst-step { color: #6b4f12; }
+.pp-check { margin-top: 6px; display: grid; gap: 4px; }
+.pp-check .pp-mark { display: flex; align-items: center; gap: 6px; padding: 6px 8px; border-radius: 9px;
+  border: 1px solid #e2dcc6; background: #fbf8ef; font-size: 11.5px; font-weight: 900; color: #4a422c; }
+.pp-check .pp-mark i { display: inline-grid; place-items: center; width: 17px; height: 17px; border-radius: 50%;
+  background: #8a7a3a; color: #fff; font-style: normal; font-size: 10px; flex: 0 0 auto; }
+.pp-check .pp-mark.ok { border-color: #9ec48d; background: #f1f8ec; color: #2f5d22; }
+.pp-check .pp-mark.ok i { background: #4f8a2e; }
+.pp-check .pp-mark.no { border-color: #e2a49c; background: #fdeeec; color: #9b2c22; }
+.pp-check .pp-mark.no i { background: #b3402f; }
+.pp-cardbox { margin-top: 8px; padding: 12px; border-radius: 14px; border: 2px solid #c9b072;
+  background: linear-gradient(180deg,#fffdf6,#fbf4e4); }
+.pp-cardbox > h4 { margin: 0; font-size: 13px; font-weight: 900; color: #6b4f12; }
+.pp-cardbox > p { margin: 4px 0 0; font-size: 11.5px; color: #6b5a2a; line-height: 1.5; word-break: keep-all; }
+.pp-hd { display: flex; align-items: baseline; gap: 6px; border-bottom: 2px solid #c9b072; padding-bottom: 6px; }
+.pp-hd b { font-size: 15px; font-weight: 900; color: #4a3708; letter-spacing: -.5px; }
+.pp-hd span { margin-left: auto; font-size: 9.5px; font-weight: 900; color: #8a7a3a; }
+.pp-name { display: flex; align-items: baseline; gap: 6px; margin-top: 8px; }
+.pp-name b { font-size: 20px; font-weight: 900; color: #2b2416; letter-spacing: -1px; }
+.pp-name span { font-size: 11px; font-weight: 800; color: #8a7a3a; }
+.pp-qr { display: flex; justify-content: center; margin: 10px 0 8px; }
+.pp-qr > div { padding: 8px; border-radius: 10px; background: #fff; border: 1.5px solid #d8c48c; }
+.pp-qr svg { display: block; width: 168px; height: 168px; }
+.pp-rows { display: grid; gap: 2px; }
+.pp-row { display: flex; gap: 8px; align-items: baseline; padding: 3px 0; border-bottom: 1px dashed #e2d3b0; }
+.pp-row > b { flex: 0 0 78px; font-size: 10px; font-weight: 900; color: #8a6a2a; letter-spacing: -.2px; }
+.pp-row > span { font-size: 12px; font-weight: 900; color: #2b2416; word-break: keep-all; }
+.pp-disc { margin-top: 9px; padding: 8px; border-radius: 9px; border: 1.5px solid #c9563f; background: #fdf0ec;
+  font-size: 10.5px; font-weight: 900; color: #8a2f1b; line-height: 1.5; word-break: keep-all; }
+.pp-foot { margin: 9px 0 0; padding: 8px 10px; border-radius: 10px; border: 1.5px solid #c9563f; background: #fdf0ec;
+  font-size: 11.5px; font-weight: 900; color: #8a2f1b; line-height: 1.5; text-align: center; word-break: keep-all; }
+.pp-payload { margin-top: 8px; padding: 7px 8px; border-radius: 8px; border: 1px dashed #c9b072; background: #fff;
+  font-family: ui-monospace, monospace; font-size: 10px; font-weight: 700; color: #4a3708; word-break: break-all; line-height: 1.45; }
+@media (max-width: 360px) {
+  .sdk-tabs button { font-size: 10.5px; }
+  .sdk-item .tk { font-size: 11.5px; }
+  .op9-wcell { font-size: 8px; }
+}
+</style>
 </head>
 <body>
 <script>/* v2.36 : 앱을 다시 열어도 저장된 9홀 테마로 첫 화면부터 (pg_app_theme_v1 → h1~h9) */try{var _pt=localStorage.getItem("pg_app_theme_v1");var _al={classic:"h1",cherry:"h2",masters:"h8",autumn:"h4",winter:"h7"};if(_pt&&_al[_pt])_pt=_al[_pt];if(_pt&&/^h[2-9]$/.test(_pt)){document.documentElement.setAttribute("data-pg-theme",_pt);var _mc={h2:"#8e1145",h3:"#0b4f68",h4:"#7c2d12",h5:"#2c4058",h6:"#f4efe2",h7:"#0d1526",h8:"#0f3d28",h9:"#2563eb"};var _m=document.querySelector('meta[name="theme-color"]');if(_m&&_mc[_pt])_m.setAttribute("content",_mc[_pt]);}}catch(e){}</script>
@@ -12308,7 +12464,7 @@ input[type="number"].cst-in::-webkit-inner-spin-button { -webkit-appearance: non
   <div class="header-top">
     <img class="brand-logo" src="icons/icon-pro-header.png?v=182" alt="파크골프 AI 프로 — 골드 월계관 마스터스 메달리언" width="40" height="40" decoding="async">
     <div class="title" id="headerTitle">파크골프 경기위원장 조편성</div>
-    <span class="badge-ver">v2.45</span>
+    <span class="badge-ver">v2.46</span>
   </div>
   <div class="sub-status" id="headerStatus">참석 0명 · 선택 홀 0개 · 직전 이력 없음</div>
 </div>
@@ -12363,7 +12519,7 @@ input[type="number"].cst-in::-webkit-inner-spin-button { -webkit-appearance: non
         </div>
         <div class="mbr-board-hd">
           <span class="mbr-kick">Autumn Sports Day · Blue vs White</span>
-          <span class="mbr-vol" id="mbrVol">v2.45</span>
+          <span class="mbr-vol" id="mbrVol">v2.46</span>
         </div>
         <!-- v1.52b : 🎒 초등학교 가을 운동회 간판 — 만국기 줄 · 청팀/백팀 간판 글씨 · 석회 트랙선 · 단풍잎·호루라기 (전부 인라인 SVG) -->
         <h2 class="mbr-sign" aria-label="클럽하우스 출석·출전 명단">
@@ -14260,6 +14416,238 @@ input[type="number"].cst-in::-webkit-inner-spin-button { -webkit-appearance: non
     </div>
   </div>
 
+    <!-- =================================================================
+         v2.46 : 🖥️ 스크린 매니저 데스크 · 📋 개막 90일 작전판 (9 학교)
+         · 스크린 매장 데스크 3화면 + 월말 운영 요약 1쪽 — 저장 키 pg_screen_desk_v1
+         · 개막 90일 운영 세트(4주 교실·9홀 미니대회·안전 4점검·성과보고) — pg_open90_v1
+         모두 이 폰에만 저장하고, 인터넷 없이 그대로 동작합니다.
+         ================================================================= -->
+    <div class="aca-lab"><b>7</b>매장·개막 운영 — 스크린 데스크 &amp; 개막 90일</div>
+
+    <div class="card sdk-card" id="sdkCard">
+      <div class="card-title">
+        <span>🖥️ 스크린 매니저 데스크</span>
+        <span class="sdk-badge">v2.46 신규</span>
+      </div>
+      <p class="cst-hint">실내 스크린 매장 <b>데스크 3화면</b>입니다 — ① 예약·타석 ② 회원·이용료 정산 ③ 인수인계 일지, 그리고 ④ <b>월말 운영 요약 1쪽</b>. 하루 3시간 교대로 근무자가 바뀌어도 예약이 겹치거나 정산이 빠지지 않도록 큰 글씨로 맞췄습니다. (오늘 날짜 기준 · 이 폰에만 저장)</p>
+
+      <div class="sdk-tabs" role="tablist" aria-label="매장 데스크 화면">
+        <button type="button" class="on" data-sdk="book" role="tab" aria-selected="true" onclick="sdkTab('book')"><i>①</i>예약·타석</button>
+        <button type="button" data-sdk="pay" role="tab" aria-selected="false" onclick="sdkTab('pay')"><i>②</i>회원·정산</button>
+        <button type="button" data-sdk="hand" role="tab" aria-selected="false" onclick="sdkTab('hand')"><i>③</i>인수인계</button>
+        <button type="button" data-sdk="mon" role="tab" aria-selected="false" onclick="sdkTab('mon')"><i>④</i>월말 요약</button>
+      </div>
+
+      <div class="sdk-pane" id="sdkPaneBook" role="tabpanel">
+        <div class="cst-step"><b>1</b>오늘 운영<span id="sdkDayTag"></span></div>
+        <div class="cst-grid2">
+          <label class="cst-f"><span>날짜</span><input class="cst-in" type="date" id="sdkDate" onchange="sdkDay()"></label>
+          <label class="cst-f"><span>타석 수</span>
+            <select class="cst-in" id="sdkBays" onchange="sdkCfg()">
+              <option value="2">2타석</option><option value="3">3타석</option><option value="4">4타석</option>
+              <option value="5">5타석</option><option value="6" selected>6타석</option><option value="8">8타석</option>
+              <option value="10">10타석</option><option value="12">12타석</option>
+            </select>
+          </label>
+          <label class="cst-f"><span>영업 시작</span><input class="cst-in" type="time" id="sdkOpen" value="09:00" onchange="sdkCfg()"></label>
+          <label class="cst-f"><span>영업 종료</span><input class="cst-in" type="time" id="sdkClose" value="21:00" onchange="sdkCfg()"></label>
+        </div>
+        <div class="cst-sum" id="sdkBkSum"></div>
+
+        <div class="cst-step"><b>2</b>예약 넣기<span id="sdkFeeTag"></span></div>
+        <div class="cst-grid2">
+          <label class="cst-f"><span>시간</span><select class="cst-in" id="sdkT"></select></label>
+          <label class="cst-f"><span>타석</span><select class="cst-in" id="sdkBay"></select></label>
+          <label class="cst-f"><span>예약자 이름</span><input class="cst-in" id="sdkName" maxlength="16" placeholder="예: 김복순"></label>
+          <label class="cst-f"><span>인원</span>
+            <select class="cst-in" id="sdkCnt"><option value="1">1명</option><option value="2">2명</option><option value="3">3명</option><option value="4">4명</option></select>
+          </label>
+          <label class="cst-f"><span>구분</span>
+            <select class="cst-in" id="sdkKind" onchange="sdkFeeShow()">
+              <option value="일반">일반</option><option value="경로">경로(65세↑)</option><option value="수급">수급자</option><option value="회원권">회원권</option>
+            </select>
+          </label>
+          <label class="cst-f"><span>결제</span>
+            <select class="cst-in" id="sdkPay"><option>현금</option><option selected>카드</option><option>계좌</option><option>미결</option></select>
+          </label>
+        </div>
+        <div class="v246-acts">
+          <button type="button" class="v24-btn pri" onclick="sdkAddBk()">＋ 예약 등록</button>
+          <button type="button" class="v24-btn sm" onclick="sdkSample()">🙋 예시 6건</button>
+        </div>
+
+        <div class="cst-step"><b>3</b>타석 현황판<span id="sdkNowTag"></span></div>
+        <div class="sdk-baygrid" id="sdkBayGrid"></div>
+
+        <div class="cst-step"><b>4</b>오늘 예약 목록<span id="sdkBkTag">0건</span></div>
+        <div class="sdk-list" id="sdkBkList"></div>
+        <p class="sdk-tip">상태 단추를 누를 때마다 <b>예약 → 입장 → 노쇼</b>로 바뀝니다. 30초 체크인은 여기서 끝내세요.</p>
+      </div>
+
+      <div class="sdk-pane" id="sdkPanePay" role="tabpanel" hidden>
+        <div class="cst-step"><b>1</b>회원 등록<span id="sdkMemTag">0명</span></div>
+        <div class="cst-grid2">
+          <label class="cst-f"><span>이름</span><input class="cst-in" id="sdkMemName" maxlength="16" placeholder="예: 박정자"></label>
+          <label class="cst-f"><span>회원권(회)</span><input class="cst-in" type="number" id="sdkMemPass" min="0" max="200" value="10" inputmode="numeric"></label>
+          <label class="cst-f wide"><span>만료일</span><input class="cst-in" type="date" id="sdkMemExp"></label>
+        </div>
+        <div class="v24-row"><button type="button" class="v24-btn sm pri" onclick="sdkAddMem()">＋ 회원 등록</button></div>
+        <div class="sdk-list" id="sdkMemList"></div>
+
+        <div class="cst-step"><b>2</b>방문 정산<span id="sdkPayTag">0건</span></div>
+        <div class="cst-grid2">
+          <label class="cst-f"><span>회원</span><select class="cst-in" id="sdkPayWho"></select></label>
+          <label class="cst-f"><span>이용료(원)</span><input class="cst-in" type="number" id="sdkFeeIn" value="12000" min="0" max="200000" inputmode="numeric" oninput="sdkPayCalc()"></label>
+          <label class="cst-f"><span>할인</span>
+            <select class="cst-in" id="sdkDc" onchange="sdkPayCalc()">
+              <option value="0">없음</option><option value="2000">경로 2,000원</option><option value="4000">수급자 4,000원</option><option value="pass">회원권 1회 차감</option>
+            </select>
+          </label>
+          <label class="cst-f"><span>결제</span>
+            <select class="cst-in" id="sdkPayHow"><option>현금</option><option selected>카드</option><option>계좌</option></select>
+          </label>
+        </div>
+        <div class="sdk-calc" id="sdkPayCalcBox">실수령 12,000원</div>
+        <div class="v24-row"><button type="button" class="v24-btn pri" onclick="sdkAddPay()">＋ 정산 등록</button></div>
+        <div class="sdk-list" id="sdkPayList"></div>
+
+        <div class="cst-step"><b>3</b>오늘 일계<span id="sdkPayDay"></span></div>
+        <div class="cst-sum" id="sdkPaySum"></div>
+      </div>
+
+      <div class="sdk-pane" id="sdkPaneHand" role="tabpanel" hidden>
+        <div class="cst-step"><b>1</b>교대 근무자<span id="sdkHandTag"></span></div>
+        <div class="cst-grid2">
+          <label class="cst-f"><span>근무자</span><input class="cst-in" id="sdkWho" maxlength="16" placeholder="예: 오전 김복순"></label>
+          <label class="cst-f"><span>인계 시각</span><input class="cst-in" type="time" id="sdkHandTime"></label>
+        </div>
+        <div class="cst-step"><b>2</b>30초 4점검</div>
+        <div class="dsp-chk" id="sdkChk"></div>
+        <div class="dsp-prog"><b id="sdkChkPct">0 / 4</b><div class="etr-bar"><i id="sdkChkBar"></i></div></div>
+        <div class="cst-step"><b>3</b>특이사항</div>
+        <textarea class="cst-in sdk-memo" id="sdkMemo" rows="3" maxlength="300" placeholder="예: 3번 타석 센서가 늦게 반응 — 오후 점검 요청"></textarea>
+        <div class="v246-acts">
+          <button type="button" class="v24-btn pri wide" onclick="sdkSaveHand()">💾 일지 저장</button>
+          <button type="button" class="v24-btn sm" id="sdkVoiceBtn" onclick="sdkVoice()" hidden>🎤 음성으로 적기</button>
+        </div>
+        <div class="cst-step"><b>4</b>오늘 인수인계 일지<span id="sdkHandCnt">0건</span></div>
+        <div class="sdk-list" id="sdkHandList"></div>
+      </div>
+
+      <div class="sdk-pane" id="sdkPaneMon" role="tabpanel" hidden>
+        <div class="cst-step"><b>1</b>요약할 달<span id="sdkMonTag"></span></div>
+        <div class="cst-grid2">
+          <label class="cst-f wide"><span>월</span><input class="cst-in" type="month" id="sdkMonth" onchange="sdkMonthMake()"></label>
+        </div>
+        <div class="v246-acts">
+          <button type="button" class="v24-btn pri wide" onclick="sdkMonthMake()">📋 운영 요약 만들기</button>
+          <button type="button" class="v24-btn sm" onclick="sdkMonthPrint()">🖨️ 인쇄 · PDF</button>
+          <button type="button" class="v24-btn sm" onclick="sdkMonthCopy()">📋 텍스트 복사</button>
+          <button type="button" class="v24-btn sm" onclick="sdkMonthShare()">📤 공유</button>
+          <button type="button" class="v24-btn sm" onclick="sdkMonthJson()">💾 JSON 저장</button>
+        </div>
+        <div class="cst-report" id="sdkRep"><h4>아직 요약이 없습니다</h4><p class="cst-rp-lead">[📋 운영 요약 만들기]를 누르면 그 달의 <b>영업일·이용률·회원권 사용·이용료 합계·점검 이력</b>이 한 장으로 정리됩니다. 종이로 인쇄하거나 기관 보고에 그대로 붙이세요.</p></div>
+        <div class="v246-acts">
+          <button type="button" class="v24-btn sm" onclick="sdkJson()">💾 전체 JSON 저장</button>
+          <button type="button" class="v24-btn sm" onclick="sdkJsonOpen()">📂 JSON 불러오기</button>
+        </div>
+        <input type="file" id="sdkJsonFile" accept="application/json,.json" hidden onchange="sdkJsonLoad(this)">
+        <p class="sdk-tip">교대 전에 <b>[💾 이 폰 기록 전체 JSON]</b>으로 한 번 백업해 두면, 다른 폰·태블릿에서도 <b>[📂 JSON 불러오기]</b>로 그대로 이어 쓸 수 있습니다.</p>
+      </div>
+    </div>
+
+    <div class="card op9-card" id="op9Card">
+      <div class="card-title">
+        <span>📋 개막 90일 작전판</span>
+        <span class="op9-badge">v2.46 신규</span>
+      </div>
+      <p class="cst-hint">공공·위탁 구장이 <b>개막 첫 90일</b>에 증명해야 하는 것은 “몇 명이 왔고, 몇 회 했고, 무슨 대회를 열었나”입니다. ① 4주 입문 교실 ② 9홀 미니대회 ③ 매주 안전 4점검·악천후 단축 ④ 90일 성과보고를 한 판에 모았습니다. (이 폰에만 저장)</p>
+
+      <div class="cst-step"><b>1</b>개막 기본 정보<span id="op9MetaTag"></span></div>
+      <div class="cst-grid2">
+        <label class="cst-f"><span>기관·구장</span><input class="cst-in" id="op9Place" maxlength="30" placeholder="예: ○○구 파크골프장" oninput="op9Meta()"></label>
+        <label class="cst-f"><span>개막일</span><input class="cst-in" type="date" id="op9Open" onchange="op9Meta()"></label>
+        <label class="cst-f"><span>홀 수</span>
+          <select class="cst-in" id="op9Holes" onchange="op9Meta()"><option value="9">9홀</option><option value="18">18홀</option><option value="27">27홀</option><option value="36">36홀</option></select>
+        </label>
+        <label class="cst-f"><span>담당</span><input class="cst-in" id="op9Lead" maxlength="20" placeholder="예: 운영팀장" oninput="op9Meta()"></label>
+      </div>
+
+      <div class="cst-step"><b>2</b>4주 입문 교실 체크리스트<span id="op9ClsTag">0 / 16</span></div>
+      <div id="op9Cls"></div>
+      <div class="dsp-prog"><b id="op9ClsPct">0%</b><div class="etr-bar"><i id="op9ClsBar"></i></div></div>
+      <div class="cst-grid2">
+        <label class="cst-f"><span>모집 인원</span><input class="cst-in" type="number" id="op9Apply" min="0" max="500" placeholder="예: 30" inputmode="numeric" oninput="op9Meta()"></label>
+        <label class="cst-f"><span>수료 인원</span><input class="cst-in" type="number" id="op9Grads" min="0" max="500" placeholder="예: 24" inputmode="numeric" oninput="op9Meta()"></label>
+      </div>
+
+      <div class="cst-step"><b>3</b>9홀 미니대회 운영표<span id="op9TourTag"></span></div>
+      <div class="cst-grid2">
+        <label class="cst-f"><span>대회명</span><input class="cst-in" id="op9TName" maxlength="34" placeholder="예: 제1회 입문 교실 수료 기념전"></label>
+        <label class="cst-f"><span>대회일</span><input class="cst-in" type="date" id="op9TDate"></label>
+        <label class="cst-f"><span>장소</span><input class="cst-in" id="op9TPlace" maxlength="26" placeholder="예: A코스 1~9홀"></label>
+        <label class="cst-f"><span>시상</span><input class="cst-in" id="op9TAward" maxlength="26" value="1~3위 · 메달"></label>
+      </div>
+      <label class="cst-f"><span>참가자 이름 — 줄바꿈 또는 쉼표로 구분</span>
+        <textarea class="cst-in sdk-memo" id="op9TNames" rows="3" maxlength="1200" placeholder="김복순, 박정자, 오말순, 이정례 …"></textarea>
+      </label>
+      <div class="v246-acts">
+        <button type="button" class="v24-btn pri wide" onclick="op9Draw()">🎲 조 나누기</button>
+        <button type="button" class="v24-btn sm" onclick="op9TourMake()">📋 운영표 만들기</button>
+        <button type="button" class="v24-btn sm" onclick="op9TourCopy()">📋 텍스트 복사</button>
+        <button type="button" class="v24-btn sm wide" onclick="op9TourPrint()">🖨️ 인쇄 · PDF</button>
+      </div>
+      <div class="cst-report" id="op9TourOut"><h4>아직 운영표가 없습니다</h4><p class="cst-rp-lead">참가자 이름을 넣고 <b>[🎲 조 나누기]</b> → <b>[📋 운영표 만들기]</b>를 누르면 조·출발 홀·시상이 한 장으로 나옵니다. 4명 기준으로 나누고 3인조가 생기면 그 조를 먼저 출발시킵니다.</p></div>
+
+      <div class="cst-step"><b>4</b>매주 안전 4점검<span id="op9SafeTag"></span></div>
+      <div class="cst-grid2">
+        <label class="cst-f"><span>주차</span><select class="cst-in" id="op9Week" onchange="op9WeekSel()"></select></label>
+        <label class="cst-f"><span>점검일</span><input class="cst-in" type="date" id="op9SafeDate"></label>
+      </div>
+      <div class="dsp-chk" id="op9SafeChk"></div>
+      <div class="v24-row"><button type="button" class="v24-btn sm pri" onclick="op9SafeSave()">💾 이번 주 점검 저장</button></div>
+      <div class="op9-wgrid" id="op9WGrid"></div>
+
+      <div class="cst-step"><b>5</b>악천후 단축 판정<span id="op9WxTag"></span></div>
+      <div class="cst-grid2">
+        <label class="cst-f"><span>비</span>
+          <select class="cst-in" id="op9Rain" onchange="op9Wx()"><option value="none">없음</option><option value="drizzle">이슬비</option><option value="mid">보통 비</option><option value="heavy">강한 비</option></select>
+        </label>
+        <label class="cst-f"><span>기온(℃)</span><input class="cst-in" type="number" id="op9Temp" min="-20" max="40" value="12" inputmode="numeric" oninput="op9Wx()"></label>
+        <label class="cst-f"><span>바람</span>
+          <select class="cst-in" id="op9Wind" onchange="op9Wx()"><option value="calm">잔잔</option><option value="strong">강함</option><option value="very">매우 강함</option></select>
+        </label>
+        <label class="cst-f"><span>노면</span>
+          <select class="cst-in" id="op9Surf" onchange="op9Wx()"><option value="dry">건조</option><option value="wet">젖음</option><option value="ice">결빙</option></select>
+        </label>
+      </div>
+      <div class="op9-wx" id="op9WxOut"></div>
+      <details class="op9-rules">
+        <summary>📖 악천후 단축 기준표 — 그대로 인쇄해 붙이세요</summary>
+        <table class="cst-table" aria-label="악천후 단축 기준표">
+          <thead><tr><th style="width:74px;">조건</th><th>기준</th><th style="width:92px;">조치</th></tr></thead>
+          <tbody>
+            <tr><td>비</td><td>30분 이상 계속 / 그린에 물이 고임</td><td>18홀 → 9홀<br>4그룹 → 2그룹</td></tr>
+            <tr><td>기온</td><td>0℃ 이하 또는 체감 −5℃ 이하</td><td>18홀 → 9홀<br>준비·정리 운동 10분</td></tr>
+            <tr><td>바람</td><td>순간풍속 10m/s 이상</td><td>9홀 단축<br>15m/s 이상 중지</td></tr>
+            <tr><td>노면</td><td>적설·결빙·매트 미끄럼</td><td>중지 (실내 전환)</td></tr>
+            <tr><td>공기</td><td>미세먼지 매우 나쁨</td><td>실내 교실로 전환</td></tr>
+          </tbody>
+        </table>
+        <p class="sdk-tip">단축은 <b>경기 전에 공지</b>하고, 시작 뒤 줄일 때는 <b>진행 홀까지의 기록만 인정</b>한다는 문구를 요강에 미리 넣어 두세요.</p>
+      </details>
+
+      <div class="cst-step"><b>6</b>90일 운영 성과보고<span id="op9RepTag"></span></div>
+      <div class="v246-acts">
+        <button type="button" class="v24-btn pri wide" onclick="op9Report()">📋 성과보고 만들기</button>
+        <button type="button" class="v24-btn sm" onclick="op9Print()">🖨️ 인쇄 · PDF</button>
+        <button type="button" class="v24-btn sm" onclick="op9Copy()">📋 텍스트 복사</button>
+        <button type="button" class="v24-btn sm" onclick="op9Share()">📤 공유</button>
+        <button type="button" class="v24-btn sm" onclick="op9Json()">💾 JSON 저장</button>
+      </div>
+      <div class="cst-report" id="op9Rep"><h4>아직 보고서가 없습니다</h4><p class="cst-rp-lead">위 ①~⑤를 채우고 <b>[📋 성과보고 만들기]</b>를 누르면 개막 정보 → 4주 교실 → 미니대회 → 안전 점검 → 악천후 판정 순서로 한 장이 만들어집니다.</p></div>
+    </div>
+
   <!-- TAB 10: 📅 전국 파크골프 예약 허브 (v1.52 · 전국 623곳 · 6분류 + 참고용(3자) 105곳) -->
   <div id="tab-hub" class="panel">
     <iframe id="pgHubFrame" class="pg-hub-frame" title="전국 파크골프 예약 허브 — 전국 623개 구장 이용 방식 6분류(온라인·전화·현장 선착순·기타·예약 불가·민간)"></iframe>
@@ -14334,9 +14722,15 @@ input[type="number"].cst-in::-webkit-inner-spin-button { -webkit-appearance: non
       <button type="button" class="crt-subtab" role="tab" id="crtSubTabFun" data-sub="fun" aria-controls="crtSubFun" aria-selected="false" tabindex="-1" onclick="crtSub('fun')">
         <i>😂</i><span>만화·리듬송</span><em>웹툰 9+반 컷</em>
       </button>
+      <div class="crt-subwide">
       <button type="button" class="crt-subtab v24-wide" role="tab" id="crtSubTabTrainer" data-sub="trainer" aria-controls="crtSubTrainer" aria-selected="false" tabindex="-1" onclick="crtSub('trainer')" aria-label="실기 합격 트레이너">
         <i>🎯</i><span>실기 합격 트레이너</span><em>60타·체력</em>
       </button>
+      <!-- v2.46 : 🪪 내 실기 여권 — 일곱 번째 칸 -->
+      <button type="button" class="crt-subtab v24-wide" role="tab" id="crtSubTabPassport" data-sub="passport" aria-controls="crtSubPassport" aria-selected="false" tabindex="-1" onclick="crtSub('passport')" aria-label="내 실기 여권">
+        <i>🪪</i><span>내 실기 여권</span><em>QR 한 장</em>
+      </button>
+      </div>
     </nav>
 
     <!-- v2.15 서브탭 · 📋 요강·일정 -->
@@ -15209,6 +15603,89 @@ input[type="number"].cst-in::-webkit-inner-spin-button { -webkit-appearance: non
       <div class="crt-next">
         <button type="button" onclick="crtSub('guide')"><b>다음</b><span>📋 요강·일정으로 돌아가기</span><i>→</i></button>
       </div>
+    </section>
+
+    <!-- =================================================================
+         v2.46 : 🪪 내 실기 여권 — 7번째 서브탭 (12 자격증)
+         18홀 연습 기록 3회 · 체력 2종 · 스윙 점검 · 4주 출석 → QR 카드
+         저장 키 pg_cert_passport_v1 (이 폰에만)
+         ※ 공인 자격증이 아닌 개인 연습 기록임을 카드와 화면에 함께 적습니다.
+         ================================================================= -->
+    <section class="crt-subpane" id="crtSubPassport" role="tabpanel" aria-labelledby="crtSubTabPassport" hidden tabindex="0">
+      <div class="crt-lead">
+        <div class="crt-lead-hd"><b>🪪 내 실기 여권</b><em>18홀 3회 · 체력 2종 · QR 한 장</em></div>
+        <p>자격증은 넘치는데 <b>“이 사람이 18홀을 몇 타에 쳤고, 체력 검사를 통과했는지”</b>를 보여 줄 기록은 드뭅니다. 연습 기록 <b>3회</b> · 체력 <b>2종</b> · 스윙 점수 · <b>4주 출석</b>을 모아 <b>QR 한 장</b>으로 만드세요. 강사 지원·실기 응시 전 자기 점검에 그대로 씁니다.</p>
+        <div class="crt-lead-chips"><span>18홀 3회</span><span>체력 2종</span><span>스윙 점수</span><span>4주 출석</span><span>QR·그림 저장</span></div>
+      </div>
+
+      <div class="card pp-card" id="ppCard">
+        <div class="card-title">
+          <span>🪪 내 실기 여권</span>
+          <span class="pp-badge">v2.46 신규</span>
+        </div>
+        <p class="cst-hint">숫자를 넣으면 <b>평균·최고·최저</b>와 <b>기준 통과 여부</b>를 바로 셈해 카드에 담습니다. 카드의 QR은 <b>인터넷 없이 이 폰에서</b> 만들고, 그림(PNG)으로 저장해 카톡·인쇄에 그대로 쓸 수 있습니다.</p>
+
+        <div class="cst-step"><b>1</b>이름·발급일<span id="ppNameTag"></span></div>
+        <div class="cst-grid2">
+          <label class="cst-f"><span>이름</span><input class="cst-in" id="ppName" maxlength="16" placeholder="예: 김복순" oninput="ppInfo()"></label>
+          <label class="cst-f"><span>소속(선택)</span><input class="cst-in" id="ppClub" maxlength="20" placeholder="예: ○○클럽" oninput="ppInfo()"></label>
+          <label class="cst-f wide"><span>발급일</span><input class="cst-in" type="date" id="ppIssue" onchange="ppInfo()"></label>
+        </div>
+
+        <div class="cst-step"><b>2</b>18홀 연습 기록<span id="ppRoundTag">0 / 3회</span></div>
+        <div class="cst-grid2">
+          <label class="cst-f"><span>날짜</span><input class="cst-in" type="date" id="ppRd"></label>
+          <label class="cst-f"><span>타수</span><input class="cst-in" type="number" id="ppRscore" min="30" max="200" placeholder="예: 62" inputmode="numeric"></label>
+          <label class="cst-f"><span>장소</span><input class="cst-in" id="ppRplace" maxlength="20" placeholder="예: A코스 18홀"></label>
+          <label class="cst-f"><span>백카운트</span>
+            <select class="cst-in" id="ppRbc"><option value="0">적용 안 함</option><option value="1">적용</option></select>
+          </label>
+        </div>
+        <div class="v24-row">
+          <button type="button" class="v24-btn sm pri" onclick="ppAddRound()">＋ 기록 넣기</button>
+          <button type="button" class="v24-btn sm" id="ppClearBtn" onclick="ppRoundClear()">🧹 기록 비우기</button>
+        </div>
+        <div class="sdk-list" id="ppRounds"></div>
+        <div class="cst-sum" id="ppRoundSum"></div>
+
+        <div class="cst-step"><b>3</b>체력 2종 기록<span id="ppFitTag"></span></div>
+        <div class="cst-grid2">
+          <label class="cst-f"><span>한 발 서기 — 왼발(초)</span><input class="cst-in" type="number" id="ppStandL" min="0" max="120" placeholder="20" inputmode="numeric" oninput="ppFit()"></label>
+          <label class="cst-f"><span>한 발 서기 — 오른발(초)</span><input class="cst-in" type="number" id="ppStandR" min="0" max="120" placeholder="20" inputmode="numeric" oninput="ppFit()"></label>
+          <label class="cst-f"><span>덤벨 무게(kg)</span><input class="cst-in" type="number" id="ppDumKg" min="1" max="40" value="15" inputmode="numeric" oninput="ppFit()"></label>
+          <label class="cst-f"><span>1분 앉았다 일어서기(회)</span><input class="cst-in" type="number" id="ppSquat" min="0" max="60" placeholder="12" inputmode="numeric" oninput="ppFit()"></label>
+          <label class="cst-f wide"><span>측정일</span><input class="cst-in" type="date" id="ppFitDate" onchange="ppFit()"></label>
+        </div>
+        <div class="pp-check" id="ppFitOut"></div>
+
+        <div class="cst-step"><b>4</b>스윙 점검<span id="ppSwingTag"></span></div>
+        <div class="cst-grid2">
+          <label class="cst-f"><span>스윙 점수(0~100)</span><input class="cst-in" type="number" id="ppSwing" min="0" max="100" placeholder="예: 82" inputmode="numeric" oninput="ppSwingCalc()"></label>
+          <label class="cst-f"><span>측정일</span><input class="cst-in" type="date" id="ppSwingDate" onchange="ppSwingCalc()"></label>
+          <label class="cst-f wide"><span>한 줄 메모</span><input class="cst-in" id="ppSwingMemo" maxlength="40" placeholder="예: 손목 힘을 빼니 방향이 좋아짐" oninput="ppSwingCalc()"></label>
+        </div>
+        <div class="pp-check" id="ppSwingOut"></div>
+
+        <div class="cst-step"><b>5</b>4주 출석<span id="ppWeekTag">0 / 4주</span></div>
+        <div class="dsp-chk" id="ppWeeks"></div>
+
+        <div class="cst-step"><b>6</b>여권 카드 · QR<span id="ppCardTag"></span></div>
+        <div class="v246-acts">
+          <button type="button" class="v24-btn pri wide" onclick="ppMake()">🪪 여권 카드 만들기</button>
+          <button type="button" class="v24-btn sm" onclick="ppPng()">🖼️ 그림(PNG) 저장</button>
+          <button type="button" class="v24-btn sm" onclick="ppCopy()">📋 텍스트 복사</button>
+          <button type="button" class="v24-btn sm" onclick="ppPrint()">🖨️ 인쇄 · PDF</button>
+          <button type="button" class="v24-btn sm" onclick="ppShare()">📤 공유</button>
+          <button type="button" class="v24-btn sm wide" onclick="ppJson()">💾 JSON 저장</button>
+        </div>
+        <div id="ppCardBox" class="pp-cardbox">
+          <h4>아직 카드가 없습니다</h4>
+          <p>위 1~5를 채우고 <b>[🪪 여권 카드 만들기]</b>를 누르면 이름·평균 타수·체력·스윙 점수·4주 출석이 QR 한 장에 담깁니다.</p>
+        </div>
+        <p class="pp-foot">※ 본 기록 카드는 개인 연습·출석 확인용이며, 협회·기관의 공인 자격증이 아닙니다.</p>
+      </div>
+
+      <p class="pp-foot">※ 본 기록 카드는 개인 연습·출석 확인용이며, 협회·기관의 공인 자격증이 아닙니다.</p>
     </section>
 
     <!-- v2.15 : 출처·저장 안내 — 서브탭과 무관하게 늘 보이는 바닥글 -->
@@ -63091,7 +63568,9 @@ function acaPaintKeys() {
     '<button class="aca-key" data-k="qr" onclick="acaGoKey(\'qr\')"><span class="n">05</span><span class="em">🏫</span><span class="l">QR 복습 교재</span><span class="s">수업 끝 QR 한 장</span></button>' +
     '<button class="aca-key gold" data-k="cert" onclick="acaGoKey(\'cert\')"><span class="n">06</span><span class="em">🏅</span><span class="l">4주 수료증</span><span class="s">안전 스탬프 ' + stamp + '/4주</span></button>' +
     '<button class="aca-key" data-k="cst" onclick="acaGoKey(\'cst\')"><span class="n">07</span><span class="em">📊</span><span class="l">공모 성적표</span><span class="s">체력 향상률 · 평가보고서</span></button>' +
-    '<button class="aca-key" data-k="dsp" onclick="acaGoKey(\'dsp\')"><span class="n">08</span><span class="em">📋</span><span class="l">배치 일지</span><span class="s">월 60시간 · 월 보고서</span></button>';
+    '<button class="aca-key" data-k="dsp" onclick="acaGoKey(\'dsp\')"><span class="n">08</span><span class="em">📋</span><span class="l">배치 일지</span><span class="s">월 60시간 · 월 보고서</span></button>' +
+    '<button class="aca-key" data-k="sdk" onclick="acaGoKey(\'sdk\')"><span class="n">09</span><span class="em">🖥️</span><span class="l">스크린 데스크</span><span class="s">예약·정산·인수인계</span></button>' +
+    '<button class="aca-key" data-k="op9" onclick="acaGoKey(\'op9\')"><span class="n">10</span><span class="em">📋</span><span class="l">개막 90일</span><span class="s">4주 교실·미니대회·안전</span></button>';
 }
 function acaScrollFlash(id) {
   var el = document.getElementById(id);
@@ -63128,6 +63607,8 @@ function acaGoKey(k) {
   if (k === "cert") { acaCert(); return; }
   if (k === "cst") { acaScrollFlash("cstCard"); return; }
   if (k === "dsp") { acaScrollFlash("dspCard"); return; }
+  if (k === "sdk") { acaScrollFlash("sdkCard"); return; }
+  if (k === "op9") { acaScrollFlash("op9Card"); return; }
 }
 function acaGoAct(go) {
   acaVibe();
@@ -64876,9 +65357,9 @@ try { hstRender(); } catch (e) {}
   /* ---------------------------------------------------------------- ⓪ v2.15 : 5개 서브탭
      한 번에 한 칸만 보인다. 칸을 옮길 때 그 칸의 스크롤 위치를 기억하고,
      처음 여는 칸은 서브탭 바 바로 아래에서 시작해 머리글·탭줄에 가리지 않는다. */
-  var SUB_ID = { guide: "crtSubGuide", paper: "crtSubPaper", drill: "crtSubDrill", exam: "crtSubExam", fun: "crtSubFun", trainer: "crtSubTrainer" };
-  var SUB_ORDER = ["guide", "paper", "drill", "exam", "fun", "trainer"];
-  var subNow = "guide", subY = { guide: 0, paper: 0, drill: 0, exam: 0, fun: 0, trainer: 0 }, subSeen = { guide: true };
+  var SUB_ID = { guide: "crtSubGuide", paper: "crtSubPaper", drill: "crtSubDrill", exam: "crtSubExam", fun: "crtSubFun", trainer: "crtSubTrainer", passport: "crtSubPassport" };
+  var SUB_ORDER = ["guide", "paper", "drill", "exam", "fun", "trainer", "passport"];
+  var subNow = "guide", subY = { guide: 0, paper: 0, drill: 0, exam: 0, fun: 0, trainer: 0, passport: 0 }, subSeen = { guide: true };
 
   function scrollY() { return window.pageYOffset || document.documentElement.scrollTop || 0; }
   function subStickyTop() {
@@ -71727,7 +72208,7 @@ html[data-pg-theme="h9"] .pgt-prev{ border-width:2px; }
       </section>
     </div>
     <div class="pgt-sheet-ft">
-      <span class="ver">© 2026 파크골프슈퍼마니아 · v2.45</span>
+      <span class="ver">© 2026 파크골프슈퍼마니아 · v2.46</span>
       <button type="button" class="pgt-ok" onclick="pgThemeInfoClose()">확인했습니다</button>
     </div>
   </div>
@@ -78349,6 +78830,1316 @@ html[data-pg-theme] #dsseSheet .dsse-g-edit input{ background:#fff !important; c
   window.pgSpecialRefresh = function () { try { refreshAll(); } catch (e) {} };
 })();
 
+</script>
+
+<script id="v246Js">
+/* =====================================================================
+   v2.46 : 🖥️ 스크린 매니저 데스크 · 📋 개막 90일 작전판 · 🪪 내 실기 여권
+   ---------------------------------------------------------------------
+   ① 9 학교 — 스크린 매니저 데스크 (pg_screen_desk_v1)
+      · ① 예약·타석 : 시간·타석 예약, 30초 상태 토글(예약→입장→노쇼), 타석 현황판
+      · ② 회원·정산 : 회원권 잔여·만료, 이용료·할인·결제, 일계 자동 집계
+      · ③ 인수인계   : 4점검 + 특이사항 + 교대 일지
+      · ④ 월말 요약  : 이용률·회원권 사용·이용료 합계·점검 이력 1쪽 (인쇄/복사/JSON)
+   ② 9 학교 — 개막 90일 작전판 (pg_open90_v1)
+      · 4주 입문 교실 체크리스트 · 9홀 미니대회 조 나누기·운영표 · 매주 안전 4점검
+      · 악천후 단축 판정 · 90일 성과보고 (인쇄/복사/JSON)
+   ③ 12 자격증 — 내 실기 여권 (pg_cert_passport_v1)
+      · 18홀 3회 · 체력 2종 · 스윙 점수 · 4주 출석 → QR 카드 · PNG · 인쇄
+   ---------------------------------------------------------------------
+   · 새 저장 키 3개만 씁니다. 기존 state·성적·명단·테마 키는 읽지도 쓰지도 않습니다.
+   · prompt()·alert() 를 쓰지 않습니다. 모든 입력은 화면 안 입력칸입니다.
+   · QR 은 앱에 이미 들어 있는 QRCodeGen 을 그대로 씁니다(인터넷 불필요).
+   ===================================================================== */
+(function () {
+  "use strict";
+
+  /* ---------------------------------------------------------------- 공통 */
+  function $(id) { return document.getElementById(id); }
+  function toast(m) {
+    try { if (typeof window.showToast === "function") { window.showToast(m); return; } } catch (e) {}
+    try { console.log("[v2.46] " + m); } catch (e) {}
+  }
+  function LG(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
+  function LS(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { toast("이 브라우저에는 저장할 수 없습니다."); return false; } }
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function isoOf(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+  function todayStr() { return isoOf(new Date()); }
+  function num(v) { var x = parseFloat(String(v == null ? "" : v).replace(/[^0-9.\-]/g, "")); return isFinite(x) ? x : 0; }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function won(v) { return String(Math.round(num(v))).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+  function nowHHMM() { var d = new Date(); return pad(d.getHours()) + ":" + pad(d.getMinutes()); }
+  function addDays(isoStr, days) {
+    var p = String(isoStr || "").split("-");
+    if (p.length < 3) return "";
+    var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    d.setDate(d.getDate() + days);
+    return isoOf(d);
+  }
+  function copyText(txt, okMsg) {
+    var msg = okMsg || "복사했습니다 — 카톡·메모에 붙여 넣으세요.";
+    function fallback() {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = txt; ta.setAttribute("readonly", "");
+        ta.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0";
+        document.body.appendChild(ta); ta.select();
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        ta.remove();
+        toast(ok ? msg : "복사할 수 없습니다 — 화면의 글을 길게 눌러 선택해 주세요.");
+      } catch (e) { toast("복사할 수 없습니다 — 화면의 글을 길게 눌러 선택해 주세요."); }
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(function () { toast(msg); }, fallback);
+        return;
+      }
+    } catch (e) {}
+    fallback();
+  }
+  function saveBlob(name, blob) {
+    try {
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url; a.download = name; a.rel = "noopener";
+      a.style.cssText = "position:fixed;left:-9999px;top:0";
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { try { a.remove(); URL.revokeObjectURL(url); } catch (e) {} }, 8000);
+      return true;
+    } catch (e) { return false; }
+  }
+  function saveFile(name, text, mime) {
+    try { return saveBlob(name, new Blob([text], { type: mime || "text/plain;charset=utf-8" })); } catch (e) { return false; }
+  }
+  function shareText(title, text) {
+    try {
+      if (navigator.share) { navigator.share({ title: title, text: text }).catch(function () { copyText(text, "공유 대신 복사했습니다."); }); return; }
+    } catch (e) {}
+    copyText(text, "공유 기능이 없어 복사했습니다 — 붙여 넣으세요.");
+  }
+  function printDoc(title, inner) {
+    var root = $("v241PrintRoot");
+    if (!root) { root = document.createElement("div"); root.id = "v241PrintRoot"; document.body.appendChild(root); }
+    var body = String(inner).replace(/^\s*<h4[^>]*>[\s\S]*?<\/h4>/, "");
+    root.innerHTML = "<h3>" + esc(title) + "</h3>" + body;
+    document.body.classList.add("v241-print-on");
+    setTimeout(function () {
+      try { window.print(); } catch (e) { toast("이 브라우저에서는 인쇄 창을 열 수 없습니다."); }
+      setTimeout(function () { document.body.classList.remove("v241-print-on"); }, 60000);
+    }, 140);
+  }
+  function stripTags(html) {
+    return String(html)
+      .replace(/<br\s*\/?>/gi, "\n")
+      .replace(/<\/(tr|h4|h5|p|li|div)>/gi, "\n")
+      .replace(/<\/t[dh]>/gi, " | ")
+      .replace(/<[^>]+>/g, "")
+      .replace(/[ \t]+\n/g, "\n")
+      .replace(/\n{3,}/g, "\n\n")
+      .replace(/[ \t]{2,}/g, " ")
+      .trim();
+  }
+  function closest(el, sel) {
+    while (el && el !== document.body) { if (el.matches && el.matches(sel)) return el; el = el.parentNode; }
+    return null;
+  }
+
+  /* =====================================================================
+     ① 🖥️ 스크린 매니저 데스크
+     ===================================================================== */
+  var SDK_KEY = "pg_screen_desk_v1";
+  var SD = LG(SDK_KEY, null);
+  if (!SD || typeof SD !== "object") SD = {};
+  if (!SD.cfg || typeof SD.cfg !== "object") SD.cfg = { open: "09:00", close: "21:00", bays: 6, fee: 12000 };
+  if (!Array.isArray(SD.members)) SD.members = [];
+  if (!SD.days || typeof SD.days !== "object") SD.days = {};
+  var SDK_CHK = [{ k: "bay", t: "타석·매트" }, { k: "dev", t: "기기·센서" }, { k: "safe", t: "통로·안전" }, { k: "etc", t: "비품·정리" }];
+  var sdkChk = { bay: false, dev: false, safe: false, etc: false };
+
+  function sdkSave() { return LS(SDK_KEY, SD); }
+  function toMin(s) { var p = String(s || "").split(":"); return num(p[0]) * 60 + num(p[1]); }
+  function minStr(v) { v = Math.max(0, Math.round(v)); return pad(Math.floor(v / 60) % 24) + ":" + pad(v % 60); }
+  function sdkSlots() {
+    var a = toMin(SD.cfg.open || "09:00"), b = toMin(SD.cfg.close || "21:00");
+    if (b <= a) b = a + 180;
+    var out = [];
+    for (var t = a; t < b; t += 30) out.push(minStr(t));
+    return out;
+  }
+  function sdkDayKey() { var el = $("sdkDate"); return (el && el.value) ? el.value : todayStr(); }
+  function sdkCur() {
+    var k = sdkDayKey();
+    if (!SD.days[k] || typeof SD.days[k] !== "object") SD.days[k] = { bk: [], pay: [], hand: [] };
+    var d = SD.days[k];
+    if (!Array.isArray(d.bk)) d.bk = [];
+    if (!Array.isArray(d.pay)) d.pay = [];
+    if (!Array.isArray(d.hand)) d.hand = [];
+    return d;
+  }
+  function sdkKindFee(kind) {
+    var base = num(SD.cfg.fee) || 12000;
+    if (kind === "회원권") return 0;
+    if (kind === "경로") return Math.max(0, base - 2000);
+    if (kind === "수급") return Math.max(0, base - 4000);
+    return base;
+  }
+
+  window.sdkTab = function (k) {
+    var panes = { book: "sdkPaneBook", pay: "sdkPanePay", hand: "sdkPaneHand", mon: "sdkPaneMon" };
+    Object.keys(panes).forEach(function (key) {
+      var p = $(panes[key]); if (p) p.hidden = (key !== k);
+      var b = document.querySelector('.sdk-tabs button[data-sdk="' + key + '"]');
+      if (b) { b.classList.toggle("on", key === k); b.setAttribute("aria-selected", key === k ? "true" : "false"); }
+    });
+    if (k === "mon") sdkMonthMake();
+    if (k === "pay") sdkPaintPay();
+    if (k === "hand") sdkPaintHand();
+    if (k === "book") sdkPaintBook();
+  };
+
+  window.sdkCfg = function () {
+    SD.cfg.open = $("sdkOpen").value || "09:00";
+    SD.cfg.close = $("sdkClose").value || "21:00";
+    SD.cfg.bays = Math.max(2, Math.min(12, num($("sdkBays").value) || 6));
+    sdkSave(); sdkPaintBook();
+  };
+  window.sdkDay = function () { sdkSave(); sdkPaintBook(); sdkPaintPay(); sdkPaintHand(); };
+
+  function sdkFillInputs() {
+    var t = $("sdkT"), b = $("sdkBay");
+    var slots = sdkSlots();
+    if (t && t.getAttribute("data-sig") !== slots.join(",")) {
+      var cur = t.value;
+      t.innerHTML = slots.map(function (s) { return "<option>" + s + "</option>"; }).join("");
+      if (slots.indexOf(cur) >= 0) t.value = cur;
+      t.setAttribute("data-sig", slots.join(","));
+    }
+    var bays = Math.max(2, Math.min(12, num(SD.cfg.bays) || 6));
+    if (b && b.getAttribute("data-sig") !== String(bays)) {
+      var cb = b.value, html = "";
+      for (var i = 1; i <= bays; i++) html += '<option value="' + i + '">' + i + "번 타석</option>";
+      b.innerHTML = html;
+      if (num(cb) >= 1 && num(cb) <= bays) b.value = String(cb);
+      b.setAttribute("data-sig", String(bays));
+    }
+  }
+  window.sdkFeeShow = function () {
+    var kind = $("sdkKind") ? $("sdkKind").value : "일반";
+    var tag = $("sdkFeeTag");
+    if (tag) tag.textContent = kind + " " + won(sdkKindFee(kind)) + "원 · 기본 " + won(SD.cfg.fee) + "원";
+  };
+
+  function sdkPaintBay() {
+    var box = $("sdkBayGrid"); if (!box) return;
+    var d = sdkCur();
+    var bays = Math.max(2, Math.min(12, num(SD.cfg.bays) || 6));
+    var nowMin = new Date().getHours() * 60 + new Date().getMinutes();
+    var nowSlot = minStr(Math.floor(nowMin / 30) * 30);
+    var html = "";
+    for (var b = 1; b <= bays; b++) {
+      var list = [];
+      for (var i = 0; i < d.bk.length; i++) { if (num(d.bk[i].bay) === b) list.push(d.bk[i]); }
+      list.sort(function (x, y) { return toMin(x.t) - toMin(y.t); });
+      var next = null;
+      for (var j = 0; j < list.length; j++) { if (toMin(list[j].t) >= nowMin) { next = list[j]; break; } }
+      var cls = "sdk-bay";
+      if (next) cls += (next.t === nowSlot ? " full" : " on");
+      html += '<div class="' + cls + '"><b>' + b + "번 타석</b><span>오늘 " + list.length + "건</span><em>" +
+        (next ? esc(next.t) + " · " + esc(next.name) : "비어 있음") + "</em></div>";
+    }
+    box.innerHTML = html;
+    var tag = $("sdkNowTag"); if (tag) tag.textContent = "지금 " + nowSlot + " 기준";
+  }
+
+  function sdkPaintBook() {
+    sdkFillInputs();
+    sdkFeeShow();
+    var d = sdkCur();
+    var st = { "예약": 0, "입장": 0, "노쇼": 0 }, fee = 0;
+    d.bk.forEach(function (x) { st[x.st] = (st[x.st] || 0) + 1; if (x.st !== "노쇼") fee += num(x.fee); });
+    var sum = $("sdkBkSum");
+    if (sum) {
+      sum.innerHTML =
+        '<div class="cst-sumcell">예약<b>' + st["예약"] + "건</b></div>" +
+        '<div class="cst-sumcell">입장<b>' + st["입장"] + "명</b></div>" +
+        '<div class="cst-sumcell">노쇼<b>' + st["노쇼"] + "건</b></div>" +
+        '<div class="cst-sumcell">예상 이용료<b>' + won(fee) + "원</b></div>";
+    }
+    var tag = $("sdkBkTag"); if (tag) tag.textContent = d.bk.length + "건";
+    var dayTag = $("sdkDayTag"); if (dayTag) dayTag.textContent = sdkDayKey() + " · " + (SD.cfg.open || "09:00") + "~" + (SD.cfg.close || "21:00");
+    sdkPaintBay();
+    var list = $("sdkBkList");
+    if (!list) return;
+    if (!d.bk.length) {
+      list.innerHTML = '<div class="v24-empty">오늘 예약이 없습니다 — 위에서 [＋ 예약 등록]을 눌러 주세요.</div>';
+      return;
+    }
+    var arr = d.bk.slice().sort(function (x, y) { return (toMin(x.t) - toMin(y.t)) || (num(x.bay) - num(y.bay)); });
+    list.innerHTML = arr.map(function (x) {
+      var cls = x.st === "입장" ? "sdk-st in" : (x.st === "노쇼" ? "sdk-st no" : "sdk-st");
+      return '<div class="sdk-item">' +
+        '<div class="tk">' + esc(x.t) + "<em>" + num(x.bay) + "번 타석</em></div>" +
+        "<div><b>" + esc(x.name) + " · " + num(x.cnt) + "명</b><span>" + esc(x.kind) + " · " + esc(x.pay) + " · " + won(x.fee) + "원</span></div>" +
+        '<div class="end"><button type="button" class="' + cls + '" onclick="sdkCycle(\'' + x.id + '\')" aria-label="상태 바꾸기">' + esc(x.st) + "</button>" +
+        '<button type="button" class="dsp-del" onclick="sdkDelBk(\'' + x.id + '\')" aria-label="예약 지우기">×</button></div>' +
+        "</div>";
+    }).join("");
+  }
+
+  window.sdkAddBk = function () {
+    var d = sdkCur();
+    var nameEl = $("sdkName");
+    var name = (nameEl.value || "").trim();
+    if (!name) { toast("예약자 이름을 먼저 적어 주세요."); return; }
+    var t = $("sdkT").value, bay = num($("sdkBay").value), cnt = num($("sdkCnt").value) || 1;
+    for (var i = 0; i < d.bk.length; i++) {
+      if (d.bk[i].t === t && num(d.bk[i].bay) === bay && d.bk[i].st !== "노쇼") {
+        toast("그 타석 그 시간에는 이미 예약이 있습니다 — 목록을 확인하세요.");
+        return;
+      }
+    }
+    var kind = $("sdkKind").value;
+    d.bk.push({
+      id: "b" + Date.now() + "_" + Math.floor(Math.random() * 900 + 100),
+      t: t, bay: bay, name: name, cnt: cnt, kind: kind,
+      pay: $("sdkPay").value, st: "예약", fee: sdkKindFee(kind)
+    });
+    sdkSave(); sdkPaintBook();
+    nameEl.value = "";
+    toast("✓ " + t + " · " + bay + "번 타석 · " + name + " 예약을 넣었습니다.");
+  };
+  window.sdkCycle = function (id) {
+    var d = sdkCur();
+    for (var i = 0; i < d.bk.length; i++) {
+      if (d.bk[i].id === id) {
+        d.bk[i].st = d.bk[i].st === "예약" ? "입장" : (d.bk[i].st === "입장" ? "노쇼" : "예약");
+        break;
+      }
+    }
+    sdkSave(); sdkPaintBook();
+  };
+  window.sdkDelBk = function (id) {
+    var d = sdkCur();
+    d.bk = d.bk.filter(function (x) { return x.id !== id; });
+    sdkSave(); sdkPaintBook();
+  };
+  window.sdkSample = function () {
+    var d = sdkCur(); var slots = sdkSlots();
+    var S = [["김복순", 1, "경로"], ["박정자", 2, "일반"], ["오말순", 3, "수급"], ["이정례", 2, "일반"], ["한순덕", 1, "경로"], ["최금자", 4, "회원권"]];
+    var added = 0;
+    for (var i = 0; i < S.length; i++) {
+      var t = slots[Math.min(slots.length - 1, i + 1)], bay = S[i][1], dup = false;
+      for (var j = 0; j < d.bk.length; j++) { if (d.bk[j].t === t && num(d.bk[j].bay) === bay) { dup = true; break; } }
+      if (dup) continue;
+      d.bk.push({ id: "b" + Date.now() + "_s" + i, t: t, bay: bay, name: S[i][0], cnt: 2, kind: S[i][2], pay: (i % 2 ? "카드" : "현금"), st: "예약", fee: sdkKindFee(S[i][2]) });
+      added++;
+    }
+    sdkSave(); sdkPaintBook();
+    toast(added ? "예시 예약 " + added + "건을 넣었습니다." : "예시를 넣을 빈 시간대가 없습니다.");
+  };
+
+  /* ---------- ② 회원·정산 ---------- */
+  function sdkPaintMembers() {
+    var sel = $("sdkPayWho");
+    if (sel) {
+      var cur = sel.value;
+      var html = '<option value="">비회원</option>';
+      SD.members.forEach(function (m, i) { html += '<option value="' + i + '">' + esc(m.name) + " · 잔여 " + num(m.pass) + "회</option>"; });
+      sel.innerHTML = html;
+      if (cur !== "" && SD.members[num(cur)]) sel.value = cur;
+    }
+    var mem = $("sdkMemList");
+    if (mem) {
+      mem.innerHTML = SD.members.length ? SD.members.map(function (m, i) {
+        var out = !!(m.exp && m.exp < todayStr());
+        return '<div class="sdk-item">' +
+          '<div class="tk">' + esc(m.name) + "<em>" + (out ? "만료" : "회원") + "</em></div>" +
+          "<div><b>잔여 " + num(m.pass) + "회</b><span>만료 " + (m.exp ? esc(m.exp) : "—") + "</span></div>" +
+          '<div class="end"><button type="button" class="sdk-st' + ((out || num(m.pass) <= 0) ? " no" : "") + '" onclick="sdkMemMinus(' + i + ')" aria-label="한 회 차감">−1회</button>' +
+          '<button type="button" class="dsp-del" onclick="sdkMemDel(' + i + ')" aria-label="회원 지우기">×</button></div>' +
+          "</div>";
+      }).join("") : '<div class="v24-empty">등록된 회원이 없습니다 — 위에서 회원권과 함께 등록하세요.</div>';
+    }
+    var mt = $("sdkMemTag"); if (mt) mt.textContent = SD.members.length + "명";
+  }
+  window.sdkAddMem = function () {
+    var nm = (($("sdkMemName").value || "")).trim();
+    if (!nm) { toast("회원 이름을 적어 주세요."); return; }
+    SD.members.push({ name: nm, pass: Math.max(0, num($("sdkMemPass").value)), exp: $("sdkMemExp").value || "" });
+    sdkSave(); sdkPaintMembers();
+    $("sdkMemName").value = "";
+    toast("회원으로 등록했습니다.");
+  };
+  window.sdkMemMinus = function (i) {
+    var m = SD.members[i]; if (!m) return;
+    if (num(m.pass) <= 0) { toast("잔여 회원권이 없습니다 — 충전해 주세요."); return; }
+    m.pass = num(m.pass) - 1; sdkSave(); sdkPaintMembers();
+    toast(m.name + " 회원권 1회 차감 — 잔여 " + m.pass + "회");
+  };
+  window.sdkMemDel = function (i) {
+    var m = SD.members[i]; if (!m) return;
+    SD.members.splice(i, 1); sdkSave(); sdkPaintMembers();
+    toast(m.name + " 회원을 명단에서 지웠습니다.");
+  };
+  window.sdkPayCalc = function () {
+    var feeEl = $("sdkFeeIn");
+    var fee = feeEl ? num(feeEl.value) : num(SD.cfg.fee);
+    if (feeEl && fee > 0) { SD.cfg.fee = fee; sdkSave(); sdkFeeShow(); }
+    var dcSel = $("sdkDc") ? $("sdkDc").value : "0";
+    var dc = dcSel === "pass" ? fee : num(dcSel);
+    var net = dcSel === "pass" ? 0 : Math.max(0, fee - dc);
+    var box = $("sdkPayCalcBox");
+    if (box) {
+      box.innerHTML = "실수령 <b>" + won(net) + "원</b> <em>" +
+        (dcSel === "pass" ? "(회원권 1회 차감)" : (dc ? "(할인 " + won(dc) + "원)" : "")) + "</em>";
+    }
+  };
+  window.sdkAddPay = function () {
+    var d = sdkCur();
+    var sel = $("sdkPayWho");
+    var whoIdx = sel ? sel.value : "";
+    var fee = num($("sdkFeeIn").value);
+    var dcSel = $("sdkDc").value;
+    var passUse = false;
+    if (dcSel === "pass") {
+      if (whoIdx === "") { toast("회원권은 먼저 등록한 회원을 골라야 합니다."); return; }
+      var m = SD.members[num(whoIdx)];
+      if (!m) { toast("그 회원을 찾을 수 없습니다."); return; }
+      if (num(m.pass) <= 0) { toast(m.name + " 회원권 잔여가 없습니다 — 충전 후 등록하세요."); return; }
+      m.pass = num(m.pass) - 1;
+      passUse = true;
+    }
+    var dc = passUse ? fee : num(dcSel);
+    var net = passUse ? 0 : Math.max(0, fee - dc);
+    d.pay.push({
+      id: "p" + Date.now() + "_" + Math.floor(Math.random() * 900 + 100),
+      who: whoIdx === "" ? "비회원" : SD.members[num(whoIdx)].name,
+      fee: fee, dc: dc, net: net, how: $("sdkPayHow").value, pass: passUse, at: nowHHMM()
+    });
+    sdkSave(); sdkPaintPay();
+    toast("✓ " + (whoIdx === "" ? "비회원" : SD.members[num(whoIdx)].name) + " " + won(net) + "원 정산을 넣었습니다.");
+  };
+  window.sdkDelPay = function (id) {
+    var d = sdkCur();
+    d.pay = d.pay.filter(function (x) { return x.id !== id; });
+    sdkSave(); sdkPaintPay();
+  };
+  function sdkPaintPay() {
+    sdkPaintMembers();
+    var d = sdkCur();
+    var list = $("sdkPayList");
+    if (list) {
+      list.innerHTML = d.pay.length ? d.pay.map(function (x) {
+        return '<div class="sdk-item">' +
+          '<div class="tk">' + esc(x.how) + "<em>" + esc(x.at || "") + "</em></div>" +
+          "<div><b>" + esc(x.who) + " · " + won(x.net) + "원</b><span>이용료 " + won(x.fee) + (x.pass ? " · 회원권 1회" : (num(x.dc) ? " · 할인 " + won(x.dc) + "원" : "")) + "</span></div>" +
+          '<div class="end"><button type="button" class="dsp-del" onclick="sdkDelPay(\'' + x.id + '\')" aria-label="정산 지우기">×</button></div>' +
+          "</div>";
+      }).join("") : '<div class="v24-empty">오늘 정산 기록이 없습니다.</div>';
+    }
+    var gross = 0, disc = 0, net = 0, how = { "현금": 0, "카드": 0, "계좌": 0 };
+    d.pay.forEach(function (x) { gross += num(x.fee); disc += num(x.dc); net += num(x.net); how[x.how] = (how[x.how] || 0) + num(x.net); });
+    var sum = $("sdkPaySum");
+    if (sum) {
+      sum.innerHTML =
+        '<div class="cst-sumcell">정산<b>' + d.pay.length + "건</b></div>" +
+        '<div class="cst-sumcell">실수령 합계<b>' + won(net) + "원</b></div>" +
+        '<div class="cst-sumcell">할인 합계<b>' + won(disc) + "원</b></div>" +
+        '<div class="cst-sumcell">현금 / 카드 / 계좌<b>' + won(how["현금"]) + " / " + won(how["카드"]) + " / " + won(how["계좌"]) + "</b></div>";
+    }
+    var tag = $("sdkPayTag"); if (tag) tag.textContent = d.pay.length + "건";
+    var dt = $("sdkPayDay"); if (dt) dt.textContent = sdkDayKey() + " 합계";
+    sdkPayCalc();
+  }
+
+  /* ---------- ③ 인수인계 ---------- */
+  function sdkPaintHand() {
+    var box = $("sdkChk");
+    if (box) {
+      box.innerHTML = SDK_CHK.map(function (c) {
+        return '<button type="button" class="' + (sdkChk[c.k] ? "on" : "") + '" onclick="sdkChkToggle(\'' + c.k + '\')"><i>✓</i>' + c.t + "</button>";
+      }).join("");
+    }
+    var cnt = 0;
+    SDK_CHK.forEach(function (c) { if (sdkChk[c.k]) cnt++; });
+    var pct = $("sdkChkPct"); if (pct) pct.textContent = cnt + " / 4";
+    var bar = $("sdkChkBar"); if (bar) bar.style.width = Math.round(cnt / 4 * 100) + "%";
+    var d = sdkCur();
+    var list = $("sdkHandList");
+    if (list) {
+      list.innerHTML = d.hand.length ? d.hand.slice().reverse().map(function (h) {
+        return '<div class="sdk-item">' +
+          '<div class="tk">' + esc(h.at || "") + "<em>" + esc(h.who || "근무자") + "</em></div>" +
+          "<div><b>" + ((h.chk || []).length >= 4 ? "4점검 완료" : "점검 " + (h.chk || []).length + "/4") + "</b><span>" + esc(h.memo || "특이사항 없음") + "</span></div>" +
+          '<div class="end"><button type="button" class="dsp-del" onclick="sdkDelHand(\'' + h.id + '\')" aria-label="일지 지우기">×</button></div>' +
+          "</div>";
+      }).join("") : '<div class="v24-empty">오늘 인수인계 일지가 없습니다.</div>';
+    }
+    var tag = $("sdkHandCnt"); if (tag) tag.textContent = d.hand.length + "건";
+    var ht = $("sdkHandTag"); if (ht) ht.textContent = "오늘 " + d.hand.length + "건";
+  }
+  window.sdkChkToggle = function (k) {
+    sdkChk[k] = !sdkChk[k];
+    sdkPaintHand();
+    try { if (typeof window.vibe === "function") window.vibe(8); } catch (e) {}
+  };
+  window.sdkSaveHand = function () {
+    var d = sdkCur();
+    var memo = (($("sdkMemo").value || "")).trim();
+    var keys = [];
+    SDK_CHK.forEach(function (c) { if (sdkChk[c.k]) keys.push(c.t); });
+    if (!keys.length && !memo) { toast("4점검을 하나 이상 체크하거나 특이사항을 적어 주세요."); return; }
+    d.hand.push({
+      id: "h" + Date.now(),
+      at: ($("sdkHandTime").value || nowHHMM()),
+      who: (($("sdkWho").value || "")).trim(),
+      chk: keys, memo: memo
+    });
+    sdkSave(); sdkPaintHand();
+    sdkChk = { bay: false, dev: false, safe: false, etc: false };
+    $("sdkMemo").value = "";
+    sdkPaintHand();
+    toast("💾 인수인계 일지를 저장했습니다 — 다음 근무자가 그대로 봅니다.");
+  };
+  window.sdkDelHand = function (id) {
+    var d = sdkCur();
+    d.hand = d.hand.filter(function (x) { return x.id !== id; });
+    sdkSave(); sdkPaintHand();
+  };
+  window.sdkVoice = function () {
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) { toast("이 브라우저는 음성 입력을 지원하지 않습니다 — 글로 적어 주세요."); return; }
+    try {
+      var rec = new SR();
+      rec.lang = "ko-KR"; rec.interimResults = false; rec.maxAlternatives = 1;
+      rec.onresult = function (e) {
+        var txt = "";
+        for (var i = 0; i < e.results.length; i++) txt += e.results[i][0].transcript + " ";
+        var m = $("sdkMemo");
+        if (m) m.value = (m.value ? m.value + " " : "") + txt.trim();
+        toast("🎤 음성으로 적었습니다 — 확인하고 저장하세요.");
+      };
+      rec.onerror = function () { toast("음성을 듣지 못했습니다 — 글로 적어 주세요."); };
+      rec.start();
+      toast("🎤 말씀하세요…");
+    } catch (e) { toast("음성 입력을 열 수 없습니다."); }
+  };
+
+  /* ---------- ④ 월말 요약 ---------- */
+  function sdkMonthOf() { var el = $("sdkMonth"); return (el && el.value) ? el.value : todayStr().slice(0, 7); }
+  function sdkMonthData(ym) {
+    var keys = Object.keys(SD.days).filter(function (k) { return k.indexOf(ym) === 0; }).sort();
+    var r = {
+      ym: ym, days: keys.length, bk: 0, inN: 0, no: 0, gross: 0, disc: 0, net: 0,
+      how: { "현금": 0, "카드": 0, "계좌": 0 }, hand: 0, chkFull: 0, memUse: 0, payN: 0,
+      hour: {}, bays: Math.max(2, Math.min(12, num(SD.cfg.bays) || 6)), slots: sdkSlots().length, members: SD.members.length
+    };
+    keys.forEach(function (k) {
+      var d = SD.days[k] || {};
+      (d.bk || []).forEach(function (x) {
+        r.bk++;
+        if (x.st === "입장") r.inN++;
+        if (x.st === "노쇼") r.no++;
+        r.gross += num(x.fee);
+        var h = String(x.t || "").slice(0, 2);
+        if (h) r.hour[h] = (r.hour[h] || 0) + 1;
+      });
+      (d.pay || []).forEach(function (x) {
+        r.payN++;
+        r.disc += num(x.dc);
+        r.net += num(x.net);
+        r.how[x.how] = (r.how[x.how] || 0) + num(x.net);
+        if (x.pass) r.memUse++;
+      });
+      (d.hand || []).forEach(function (h) { r.hand++; if ((h.chk || []).length >= 4) r.chkFull++; });
+    });
+    r.rate = r.days ? Math.round(r.bk / (r.days * r.bays * Math.max(1, r.slots)) * 100) : 0;
+    var best = 0, peak = "—";
+    Object.keys(r.hour).forEach(function (h) { if (r.hour[h] > best) { best = r.hour[h]; peak = h + "시대(" + r.hour[h] + "건)"; } });
+    r.peak = peak;
+    return r;
+  }
+  function sdkMonthText(ym) {
+    var r = sdkMonthData(ym);
+    var lines = [];
+    lines.push("[스크린 매장 운영 요약] " + ym.replace("-", "년 ") + "월");
+    lines.push("· 기록한 영업일 " + r.days + "일 · 타석 " + r.bays + "개 · 30분 " + r.slots + "칸");
+    lines.push("· 예약 " + r.bk + "건 (입장 " + r.inN + " · 노쇼 " + r.no + ") · 타석 이용률 " + r.rate + "%");
+    lines.push("· 가장 붐빈 시간대 " + r.peak);
+    lines.push("· 이용료 합계 " + won(r.gross) + "원 · 할인 " + won(r.disc) + "원 · 실수령 " + won(r.net) + "원");
+    lines.push("· 결제별 현금 " + won(r.how["현금"] || 0) + " / 카드 " + won(r.how["카드"] || 0) + " / 계좌 " + won(r.how["계좌"] || 0) + "원");
+    lines.push("· 회원 " + r.members + "명 · 회원권 사용 " + r.memUse + "회 · 정산 " + r.payN + "건");
+    lines.push("· 인수인계 일지 " + r.hand + "건 (4점검 완료 " + r.chkFull + "건)");
+    lines.push("· 작성 " + todayStr() + " · 이 폰에 쌓인 기록 기준");
+    return lines.join("\n");
+  }
+  function sdkMonthHtml(ym) {
+    var r = sdkMonthData(ym);
+    return "<h4>스크린 매장 운영 요약 — " + esc(ym.replace("-", "년 ")) + "월</h4>" +
+      "<p>기록한 영업일 <b>" + r.days + "일</b> · 타석 <b>" + r.bays + "개</b> · 하루 30분 <b>" + r.slots + "칸</b></p>" +
+      "<table><tr><th>예약</th><th>입장</th><th>노쇼</th><th>타석 이용률</th><th>가장 붐빈 시간대</th></tr>" +
+      "<tr><td>" + r.bk + "건</td><td>" + r.inN + "명</td><td>" + r.no + "건</td><td>" + r.rate + "%</td><td>" + esc(r.peak) + "</td></tr></table>" +
+      "<h5>이용료</h5>" +
+      "<table><tr><th>이용료 합계</th><th>할인</th><th>실수령</th><th>현금</th><th>카드</th><th>계좌</th></tr>" +
+      "<tr><td>" + won(r.gross) + "원</td><td>" + won(r.disc) + "원</td><td>" + won(r.net) + "원</td><td>" +
+      won(r.how["현금"] || 0) + "원</td><td>" + won(r.how["카드"] || 0) + "원</td><td>" + won(r.how["계좌"] || 0) + "원</td></tr></table>" +
+      "<h5>회원·점검</h5>" +
+      "<p>회원 <b>" + r.members + "명</b> · 회원권 사용 <b>" + r.memUse + "회</b> · 정산 <b>" + r.payN + "건</b></p>" +
+      "<p>인수인계 일지 <b>" + r.hand + "건</b> · 4점검 완료 <b>" + r.chkFull + "건</b></p>" +
+      "<p style='font-size:10.5px;'>작성 " + todayStr() + " · 이 폰에 쌓인 기록 기준입니다.</p>";
+  }
+  window.sdkMonthPaint = function () {
+    var ym = sdkMonthOf();
+    var keys = Object.keys(SD.days).filter(function (k) { return k.indexOf(ym) === 0; });
+    var tag = $("sdkMonTag");
+    if (tag) tag.textContent = ym.replace("-", "년 ") + "월 · 기록 " + keys.length + "일";
+  };
+  window.sdkMonthMake = function () {
+    var ym = sdkMonthOf();
+    var rep = $("sdkRep");
+    if (rep) rep.innerHTML = sdkMonthHtml(ym);
+    sdkMonthPaint();
+  };
+  window.sdkMonthCopy = function () {
+    copyText(sdkMonthText(sdkMonthOf()), "월말 운영 요약을 복사했습니다 — 보고서에 붙여 넣으세요.");
+  };
+  window.sdkMonthShare = function () {
+    shareText("스크린 매장 운영 요약", sdkMonthText(sdkMonthOf()));
+  };
+  window.sdkMonthPrint = function () {
+    printDoc("스크린 매장 운영 요약 — " + sdkMonthOf(), sdkMonthHtml(sdkMonthOf()));
+  };
+  window.sdkMonthJson = function () {
+    var ym = sdkMonthOf();
+    var r = sdkMonthData(ym);
+    saveFile("스크린매장_운영요약_" + ym + ".json", JSON.stringify({ kind: "screen-desk-month", ym: ym, summary: r, text: sdkMonthText(ym) }, null, 1), "application/json");
+    toast("💾 " + ym + " 운영 요약 JSON을 저장했습니다.");
+  };
+  window.sdkJson = function () {
+    saveFile("스크린매장_기록_" + todayStr() + ".json", JSON.stringify(SD, null, 1), "application/json");
+    toast("💾 이 폰의 매장 기록 전체를 JSON으로 저장했습니다.");
+  };
+  window.sdkJsonOpen = function () { var f = $("sdkJsonFile"); if (f) f.click(); };
+  window.sdkJsonLoad = function (input) {
+    var f = input && input.files && input.files[0];
+    if (!f) return;
+    var rd = new FileReader();
+    rd.onload = function () {
+      try {
+        var obj = JSON.parse(String(rd.result || "{}"));
+        if (!obj || typeof obj !== "object" || !obj.days) throw new Error("bad");
+        var added = 0, over = 0;
+        Object.keys(obj.days).forEach(function (k) {
+          if (SD.days[k]) over++; else added++;
+          SD.days[k] = obj.days[k];
+        });
+        if (Array.isArray(obj.members) && obj.members.length && !SD.members.length) SD.members = obj.members;
+        if (obj.cfg && typeof obj.cfg === "object") SD.cfg = obj.cfg;
+        sdkSave(); sdkSyncFields(); sdkPaintBook(); sdkPaintPay(); sdkPaintHand(); sdkMonthMake();
+        toast("불러왔습니다 — 새 날짜 " + added + "일, 덮어쓴 날짜 " + over + "일.");
+      } catch (e) { toast("이 파일은 매장 기록 JSON이 아닙니다."); }
+      try { input.value = ""; } catch (e) {}
+    };
+    rd.readAsText(f);
+  };
+
+  /* ---------- 데스크 부팅 ---------- */
+  function sdkSyncFields() {
+    if ($("sdkDate") && !$("sdkDate").value) $("sdkDate").value = todayStr();
+    if ($("sdkOpen")) $("sdkOpen").value = SD.cfg.open || "09:00";
+    if ($("sdkClose")) $("sdkClose").value = SD.cfg.close || "21:00";
+    if ($("sdkBays")) $("sdkBays").value = String(Math.max(2, Math.min(12, num(SD.cfg.bays) || 6)));
+    if ($("sdkFeeIn") && !num($("sdkFeeIn").value)) $("sdkFeeIn").value = String(num(SD.cfg.fee) || 12000);
+    if ($("sdkHandTime") && !$("sdkHandTime").value) $("sdkHandTime").value = nowHHMM();
+    if ($("sdkMonth") && !$("sdkMonth").value) $("sdkMonth").value = todayStr().slice(0, 7);
+  }
+  function sdkBoot() {
+    if (!$("sdkCard")) return;
+    sdkSyncFields();
+    if ($("sdkVoiceBtn") && (window.SpeechRecognition || window.webkitSpeechRecognition)) $("sdkVoiceBtn").hidden = false;
+    sdkPaintBook(); sdkPaintPay(); sdkPaintHand(); sdkMonthMake();
+  }
+
+  /* =====================================================================
+     ② 📋 개막 90일 작전판
+     ===================================================================== */
+  var OP9_KEY = "pg_open90_v1";
+  var O = LG(OP9_KEY, null);
+  if (!O || typeof O !== "object") O = {};
+  if (!O.meta || typeof O.meta !== "object") O.meta = { place: "", open: "", holes: "18", lead: "", apply: "", grads: "" };
+  if (!O.cls || typeof O.cls !== "object") O.cls = {};
+  if (!O.tour || typeof O.tour !== "object") O.tour = { name: "", date: "", place: "", award: "1~3위 · 메달", names: "", draw: null };
+  if (!O.safe || typeof O.safe !== "object") O.safe = { week: 1, w: {} };
+  if (!O.safe.w || typeof O.safe.w !== "object") O.safe.w = {};
+  if (!O.wx || typeof O.wx !== "object") O.wx = { rain: "none", temp: 12, wind: "calm", surf: "dry" };
+  var OP9_DRAW = O.tour.draw || null;
+  var OP9_TEXT = "";
+  var OP9_CLS = [
+    { t: "1주 · 모집", items: ["모집 공고문 게시", "신청 접수·명단 정리", "4주 일정·준비물 안내", "안전·복장 안내문 배포"] },
+    { t: "2주 · 기초", items: ["그립·자세 점검", "퍼팅 10m 목표", "규칙·에티켓 10분", "출석 확인·결석 연락"] },
+    { t: "3주 · 응용", items: ["어프로치 25m", "스윙 리듬·호흡", "코스 예습(9홀)", "준비·정리 운동"] },
+    { t: "4주 · 마무리", items: ["9홀 라운드 진행", "기록 확인·개인 피드백", "수료증 전달", "다음 반·동호회 안내"] }
+  ];
+  var OP9_SAFE = ["코스(그린·페어웨이)", "매트·티잉 구역", "장비·기록 기기", "기상·안전 안내"];
+  function op9Save() { return LS(OP9_KEY, O); }
+
+  window.op9Meta = function () {
+    O.meta.place = ($("op9Place").value || "").trim();
+    O.meta.open = $("op9Open").value || "";
+    O.meta.holes = $("op9Holes").value || "18";
+    O.meta.lead = ($("op9Lead").value || "").trim();
+    O.meta.apply = $("op9Apply").value;
+    O.meta.grads = $("op9Grads").value;
+    op9Save();
+    var tag = $("op9MetaTag");
+    if (tag) tag.textContent = O.meta.open ? (O.meta.open + " 개막 · " + O.meta.holes + "홀") : "개막일을 적어 주세요";
+  };
+
+  function op9PaintCls() {
+    var box = $("op9Cls"); if (!box) return;
+    var done = 0, total = 0, html = "";
+    OP9_CLS.forEach(function (w, wi) {
+      var items = w.items.map(function (t, ii) {
+        var key = "c" + (wi + 1) + "-" + ii;
+        total++;
+        var on = !!O.cls[key];
+        if (on) done++;
+        return '<button type="button" class="' + (on ? "on" : "") + '" onclick="op9ClsToggle(\'' + key + '\')"><i>✓</i>' + esc(t) + "</button>";
+      }).join("");
+      html += '<div class="op9-week"><h5>' + esc(w.t) + "<em>" + w.items.length + "항목</em></h5><div class=\"dsp-chk\">" + items + "</div></div>";
+    });
+    box.innerHTML = html;
+    var pct = Math.round(done / total * 100);
+    var a = $("op9ClsTag"); if (a) a.textContent = done + " / " + total;
+    var b = $("op9ClsPct"); if (b) b.textContent = pct + "%";
+    var c = $("op9ClsBar"); if (c) c.style.width = pct + "%";
+  }
+  window.op9ClsToggle = function (key) {
+    O.cls[key] = !O.cls[key];
+    op9Save(); op9PaintCls();
+    try { if (typeof window.vibe === "function") window.vibe(8); } catch (e) {}
+  };
+
+  function op9SafeArr(w) {
+    var a = O.safe.w["w" + w];
+    if (!Array.isArray(a)) a = [false, false, false, false];
+    return a;
+  }
+  function op9SafeWeek() { return Math.max(1, Math.min(13, num($("op9Week") ? $("op9Week").value : 1) || 1)); }
+  function op9PaintSafe() {
+    var w = op9SafeWeek();
+    var arr = op9SafeArr(w);
+    var box = $("op9SafeChk");
+    if (box) {
+      box.innerHTML = OP9_SAFE.map(function (t, i) {
+        return '<button type="button" class="' + (arr[i] ? "on" : "") + '" onclick="op9SafeToggle(' + i + ')"><i>✓</i>' + esc(t) + "</button>";
+      }).join("");
+    }
+    var g = $("op9WGrid"), html = "", full = 0;
+    for (var i = 1; i <= 13; i++) {
+      var a = op9SafeArr(i), c = 0;
+      a.forEach(function (v) { if (v) c++; });
+      if (c >= 4) full++;
+      html += '<div class="op9-wcell' + (c >= 4 ? " done" : "") + '"><b>' + i + "주</b>" + c + "/4</div>";
+    }
+    if (g) g.innerHTML = html;
+    var tag = $("op9SafeTag"); if (tag) tag.textContent = "4점검 완료 " + full + "주 / 13주";
+  }
+  window.op9SafeToggle = function (i) {
+    var w = op9SafeWeek();
+    var arr = op9SafeArr(w).slice();
+    arr[i] = !arr[i];
+    O.safe.w["w" + w] = arr;
+    O.safe.date = $("op9SafeDate") ? ($("op9SafeDate").value || "") : "";
+    op9Save(); op9PaintSafe();
+  };
+  window.op9WeekSel = function () {
+    O.safe.week = op9SafeWeek();
+    op9Save(); op9PaintSafe();
+  };
+  window.op9SafeSave = function () {
+    var w = op9SafeWeek();
+    O.safe.week = w;
+    O.safe.date = $("op9SafeDate") ? ($("op9SafeDate").value || "") : "";
+    op9Save(); op9PaintSafe();
+    var arr = op9SafeArr(w), c = 0;
+    arr.forEach(function (v) { if (v) c++; });
+    toast(c >= 4 ? "💾 " + w + "주차 4점검을 모두 채워 저장했습니다." : "💾 " + w + "주차 점검 " + c + "/4 를 저장했습니다.");
+  };
+
+  function op9WxLevel() {
+    var rain = O.wx.rain, temp = num(O.wx.temp), wind = O.wx.wind, surf = O.wx.surf;
+    var out = { level: "정상 운영", cls: "", why: [], say: "" };
+    if (surf === "ice") {
+      out.level = "오늘은 중지"; out.cls = "lv3";
+      out.why.push("그린·매트가 얼어 미끄러집니다 — 낙상 위험이 커 어떤 홀도 진행하지 않습니다.");
+    } else if (wind === "very") {
+      out.level = "중지 검토"; out.cls = "lv3";
+      out.why.push("바람이 매우 강해 공이 멈추지 않습니다 — 기록이 의미를 잃고 안전사고 위험이 큽니다.");
+    } else if (temp <= -5) {
+      out.level = "중지 검토"; out.cls = "lv3";
+      out.why.push("한파(−5℃ 이하) — 손·관절 부상과 저체온 위험이 큽니다.");
+    } else if (rain === "heavy") {
+      out.level = "9홀 단축 · 2그룹"; out.cls = "lv2";
+      out.why.push("강한 비 — 18홀을 9홀로 줄이고 4그룹을 2그룹으로 묶습니다.");
+      out.why.push("비가 더 세지면 바로 중지하고 실내로 옮깁니다.");
+    } else if (rain === "mid" || temp <= 0 || wind === "strong") {
+      out.level = "9홀 단축 · 2그룹"; out.cls = "lv2";
+      if (rain === "mid") out.why.push("보통 비가 계속되고 있습니다 — 18홀을 9홀로 줄입니다.");
+      if (temp <= 0) out.why.push("기온이 0℃ 이하입니다 — 그린이 얼 수 있어 홀 수를 줄입니다.");
+      if (wind === "strong") out.why.push("바람이 강합니다 — 4그룹을 2그룹으로 묶어 대기 시간을 줄입니다.");
+    } else if (rain === "drizzle" || surf === "wet" || temp <= 5) {
+      out.level = "18홀 유지 · 2그룹"; out.cls = "";
+      if (rain === "drizzle") out.why.push("이슬비 — 홀 수는 유지하되 2그룹으로 진행합니다.");
+      if (surf === "wet") out.why.push("노면이 젖어 있습니다 — 미끄럼 주의 안내를 먼저 합니다.");
+      if (temp <= 5) out.why.push("기온이 낮습니다 — 준비·정리 운동을 10분으로 늘립니다.");
+    } else {
+      out.why.push("비·바람·기온·노면이 모두 기준 안입니다.");
+    }
+    if (out.level.indexOf("중지") >= 0) out.say = "안전을 위해 오늘 경기는 중지합니다. 다음 일정은 별도로 공지합니다.";
+    else if (out.level.indexOf("9홀") === 0) out.say = "기상 상황에 따라 18홀을 9홀로 단축하고 2그룹으로 진행합니다. 기록은 진행한 홀까지 인정합니다.";
+    else if (out.level.indexOf("18홀") === 0) out.say = "기상 상황에 따라 18홀은 그대로 진행하되 2그룹으로 운영합니다.";
+    else out.say = "정상 운영합니다. 18홀 4그룹으로 진행합니다.";
+    return out;
+  }
+  window.op9Wx = function () {
+    if (!$("op9Rain")) return;
+    O.wx = { rain: $("op9Rain").value, temp: num($("op9Temp").value), wind: $("op9Wind").value, surf: $("op9Surf").value };
+    op9Save();
+    var r = op9WxLevel();
+    var box = $("op9WxOut");
+    if (box) {
+      box.className = "op9-wx" + (r.cls ? " " + r.cls : "");
+      box.innerHTML = "<b>" + esc(r.level) + "</b><ul>" +
+        r.why.map(function (w) { return "<li>" + esc(w) + "</li>"; }).join("") +
+        '</ul><div class="op9-say">요강에 넣을 문구 — ' + esc(r.say) + "</div>";
+    }
+    var tag = $("op9WxTag");
+    if (tag) tag.textContent = "판정 " + r.level;
+  };
+
+  window.op9Draw = function () {
+    var raw = ($("op9TNames").value || "").replace(/\r/g, "");
+    var names = raw.split(/[\n,、·\/]+/).map(function (s) { return s.replace(/\s+/g, " ").trim(); }).filter(function (s) { return s.length > 0; });
+    if (names.length < 3) { toast("참가자 이름을 3명 이상 적어 주세요 — 줄바꿈이나 쉼표로 나눕니다."); return; }
+    var arr = names.slice();
+    for (var i = arr.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+    }
+    var g = Math.ceil(arr.length / 4);
+    var groups = [];
+    for (var k = 0; k < g; k++) groups.push({ names: [], start: 1 });
+    for (var q = 0; q < arr.length; q++) groups[q % g].names.push(arr[q]);
+    groups.sort(function (a, b) { return a.names.length - b.names.length; });
+    groups.forEach(function (gr, idx) { gr.start = ((idx * 3) % 9) + 1; });
+    OP9_DRAW = { groups: groups, n: arr.length, at: todayStr() };
+    O.tour.draw = OP9_DRAW;
+    O.tour.names = raw;
+    OP9_TEXT = "";
+    op9Save();
+    op9PaintTour();
+    toast("🎲 " + arr.length + "명을 " + g + "개 조로 나눴습니다 — 3인조 조부터 출발합니다.");
+  };
+  function op9PaintTour() {
+    var tag = $("op9TourTag");
+    if (!OP9_DRAW) { if (tag) tag.textContent = "조를 아직 나누지 않았습니다"; return; }
+    if (tag) tag.textContent = OP9_DRAW.n + "명 · " + OP9_DRAW.groups.length + "조";
+    var out = $("op9TourOut");
+    if (!out) return;
+    var rows = OP9_DRAW.groups.map(function (g, i) {
+      return "<tr><td>" + (i + 1) + "조</td><td>" + esc(g.names.join(" · ")) + "</td><td>" + g.start + "번 홀</td><td>" + g.names.length + "명</td></tr>";
+    }).join("");
+    out.innerHTML = "<h4>조 편성 — " + OP9_DRAW.n + "명 · " + OP9_DRAW.groups.length + "조</h4>" +
+      "<table><tr><th>조</th><th>이름</th><th>출발</th><th>인원</th></tr>" + rows + "</table>" +
+      "<p style='font-size:11px;'>3인조 조를 먼저 출발시키면 뒤 조가 기다리지 않습니다. [📋 운영표 만들기]를 누르면 대회 요강까지 한 장으로 나옵니다.</p>";
+  }
+  function op9TourText() {
+    var t = [];
+    t.push("[9홀 미니대회 운영표]");
+    if ($("op9TName").value) t.push("· 대회명: " + $("op9TName").value);
+    if ($("op9TDate").value) t.push("· 일시: " + $("op9TDate").value);
+    if ($("op9TPlace").value) t.push("· 장소: " + $("op9TPlace").value);
+    t.push("· 종목: 9홀 개인 스트로크 (동타는 백카운트)");
+    if ($("op9TAward").value) t.push("· 시상: " + $("op9TAward").value);
+    if (OP9_DRAW) {
+      t.push("· 참가 " + OP9_DRAW.n + "명 · " + OP9_DRAW.groups.length + "조");
+      OP9_DRAW.groups.forEach(function (g, i) {
+        t.push("  " + (i + 1) + "조 (" + g.names.length + "명 · " + g.start + "번 홀 출발): " + g.names.join(", "));
+      });
+    }
+    t.push("· 안전: 시작 전 4점검(코스·매트·장비·기상)을 확인하고, 악천후 시 9홀 단축·2그룹으로 바꿉니다.");
+    t.push("· 진행: 1조 출발 " + ($("op9TDate") && $("op9TDate").value ? $("op9TDate").value : "대회일") + " — 조별 3분 간격 출발");
+    t.push("· 기록: 진행한 홀까지 인정, 허위 기록은 실격");
+    return t.join("\n");
+  }
+  function op9TourHtml() {
+    var h = "<h4>9홀 미니대회 운영표</h4>";
+    h += "<p><b>" + esc($("op9TName").value || "9홀 미니대회") + "</b> · " + esc($("op9TDate").value || "일정 미정") + " · " + esc($("op9TPlace").value || "장소 미정") + "</p>";
+    h += "<p>9홀 개인 스트로크 · 동타는 백카운트 · 시상 " + esc($("op9TAward").value || "1~3위") + "</p>";
+    if (OP9_DRAW) {
+      h += "<table><tr><th>조</th><th>이름</th><th>출발</th><th>인원</th></tr>" +
+        OP9_DRAW.groups.map(function (g, i) {
+          return "<tr><td>" + (i + 1) + "조</td><td>" + esc(g.names.join(" · ")) + "</td><td>" + g.start + "번 홀</td><td>" + g.names.length + "명</td></tr>";
+        }).join("") + "</table>";
+    }
+    h += "<p>안전: 시작 전 4점검(코스·매트·장비·기상) · 악천후 시 9홀 단축·2그룹 전환</p>";
+    h += "<p>기록: 진행한 홀까지 인정 · 허위 기록은 실격</p>";
+    return h;
+  }
+  window.op9TourMake = function () {
+    if (!OP9_DRAW) { toast("먼저 [🎲 조 나누기]를 눌러 주세요."); return; }
+    OP9_TEXT = op9TourText();
+    var out = $("op9TourOut");
+    if (out) out.innerHTML = op9TourHtml();
+    toast("📋 운영표를 만들었습니다 — 인쇄하거나 복사해 쓰세요.");
+  };
+  window.op9TourCopy = function () {
+    if (!OP9_DRAW) { toast("먼저 [🎲 조 나누기]를 눌러 주세요."); return; }
+    copyText(op9TourText(), "9홀 미니대회 운영표를 복사했습니다.");
+  };
+  window.op9TourPrint = function () {
+    if (!OP9_DRAW) { toast("먼저 [🎲 조 나누기]를 눌러 주세요."); return; }
+    printDoc("9홀 미니대회 운영표", op9TourHtml());
+  };
+
+  function op9ReportData() {
+    var done = 0, total = 0;
+    OP9_CLS.forEach(function (w, wi) {
+      w.items.forEach(function (t, ii) { total++; if (O.cls["c" + (wi + 1) + "-" + ii]) done++; });
+    });
+    var full = 0;
+    for (var i = 1; i <= 13; i++) {
+      var a = op9SafeArr(i), c = 0;
+      a.forEach(function (v) { if (v) c++; });
+      if (c >= 4) full++;
+    }
+    var wx = op9WxLevel();
+    return {
+      clsDone: done, clsTotal: total, clsPct: Math.round(done / total * 100),
+      safeFull: full, wx: wx,
+      n: OP9_DRAW ? OP9_DRAW.n : 0, groups: OP9_DRAW ? OP9_DRAW.groups.length : 0,
+      from: O.meta.open || "", to: O.meta.open ? addDays(O.meta.open, 89) : ""
+    };
+  }
+  function op9ReportHtml() {
+    var r = op9ReportData();
+    var h = "<h4>개막 90일 운영 성과보고</h4>";
+    h += "<p>구장 <b>" + esc(O.meta.place || "—") + "</b> · 담당 " + esc(O.meta.lead || "—") + " · " + esc(O.meta.holes || "18") + "홀</p>";
+    h += "<p>기간 " + esc(r.from || "미정") + " ~ " + esc(r.to || "미정") + " (개막 90일)</p>";
+    h += "<h5>① 4주 입문 교실</h5><p>준비 항목 <b>" + r.clsDone + " / " + r.clsTotal + " (" + r.clsPct + "%)</b> · 모집 " +
+      esc(O.meta.apply || "—") + "명 · 수료 <b>" + esc(O.meta.grads || "—") + "명</b></p>";
+    h += "<h5>② 9홀 미니대회</h5><p>참가 <b>" + r.n + "명</b> · <b>" + r.groups + "조</b> · 시상 " + esc($("op9TAward") ? ($("op9TAward").value || "1~3위") : "1~3위") + "</p>";
+    h += "<h5>③ 안전 4점검</h5><p>4점검을 모두 채운 주 <b>" + r.safeFull + " / 13주</b></p>";
+    h += "<h5>④ 악천후 판정</h5><p>현재 기준 <b>" + esc(r.wx.level) + "</b> — " + esc(r.wx.why[0] || "") + "</p>";
+    h += "<p style='font-size:10.5px;'>작성 " + todayStr() + " · 이 폰에 적은 기록 기준입니다. 수치는 현장 확인 뒤 확정하세요.</p>";
+    return h;
+  }
+  function op9ReportText() {
+    var r = op9ReportData();
+    var t = [];
+    t.push("[개막 90일 운영 성과보고]");
+    t.push("· 구장: " + (O.meta.place || "—") + " / 담당 " + (O.meta.lead || "—") + " / " + (O.meta.holes || "18") + "홀");
+    t.push("· 기간: " + (r.from || "미정") + " ~ " + (r.to || "미정") + " (개막 90일)");
+    t.push("· 4주 입문 교실: 준비 " + r.clsDone + "/" + r.clsTotal + " (" + r.clsPct + "%) · 모집 " + (O.meta.apply || "—") + "명 · 수료 " + (O.meta.grads || "—") + "명");
+    t.push("· 9홀 미니대회: 참가 " + r.n + "명 · " + r.groups + "조");
+    t.push("· 안전 4점검: 4점검 완료 " + r.safeFull + "/13주");
+    t.push("· 악천후 판정: " + r.wx.level + " — " + (r.wx.why[0] || ""));
+    t.push("· 작성 " + todayStr());
+    return t.join("\n");
+  }
+  window.op9Report = function () {
+    var rep = $("op9Rep");
+    if (rep) rep.innerHTML = op9ReportHtml();
+    var tag = $("op9RepTag"); if (tag) tag.textContent = "작성 " + todayStr();
+    toast("📋 성과보고를 만들었습니다 — 인쇄하거나 복사해 제출하세요.");
+  };
+  window.op9Copy = function () { copyText(op9ReportText(), "90일 성과보고를 복사했습니다."); };
+  window.op9Share = function () { shareText("개막 90일 운영 성과보고", op9ReportText()); };
+  window.op9Print = function () { printDoc("개막 90일 운영 성과보고", op9ReportHtml()); };
+  window.op9Json = function () {
+    saveFile("개막90일_작전판_" + todayStr() + ".json", JSON.stringify({ kind: "open-90", meta: O.meta, cls: O.cls, tour: O.tour, safe: O.safe, wx: O.wx, report: op9ReportData(), text: op9ReportText() }, null, 1), "application/json");
+    toast("💾 개막 90일 작전판을 JSON으로 저장했습니다.");
+  };
+
+  function op9Boot() {
+    if (!$("op9Card")) return;
+    /* 13주차 선택칸 */
+    var wk = $("op9Week");
+    if (wk && !wk.options.length) {
+      var html = "";
+      for (var i = 1; i <= 13; i++) html += '<option value="' + i + '">' + i + "주차</option>";
+      wk.innerHTML = html;
+    }
+    if ($("op9Place")) $("op9Place").value = O.meta.place || "";
+    if ($("op9Open")) $("op9Open").value = O.meta.open || "";
+    if ($("op9Holes")) $("op9Holes").value = O.meta.holes || "18";
+    if ($("op9Lead")) $("op9Lead").value = O.meta.lead || "";
+    if ($("op9Apply")) $("op9Apply").value = O.meta.apply || "";
+    if ($("op9Grads")) $("op9Grads").value = O.meta.grads || "";
+    if ($("op9TName")) $("op9TName").value = O.tour.name || "";
+    if ($("op9TDate")) $("op9TDate").value = O.tour.date || "";
+    if ($("op9TPlace")) $("op9TPlace").value = O.tour.place || "";
+    if ($("op9TAward")) $("op9TAward").value = O.tour.award || "1~3위 · 메달";
+    if ($("op9TNames") && O.tour.names) $("op9TNames").value = O.tour.names;
+    if (wk) wk.value = String(num(O.safe.week) || 1);
+    if ($("op9SafeDate")) $("op9SafeDate").value = O.safe.date || "";
+    if ($("op9Rain")) $("op9Rain").value = O.wx.rain || "none";
+    if ($("op9Temp")) $("op9Temp").value = String(num(O.wx.temp));
+    if ($("op9Wind")) $("op9Wind").value = O.wx.wind || "calm";
+    if ($("op9Surf")) $("op9Surf").value = O.wx.surf || "dry";
+    op9Meta(); op9PaintCls(); op9PaintSafe(); op9Wx(); op9PaintTour();
+    /* 대회 입력칸은 적는 대로 이 폰에 남긴다 */
+    ["op9TName", "op9TDate", "op9TPlace", "op9TAward"].forEach(function (id) {
+      var el = $(id);
+      if (!el) return;
+      el.addEventListener("change", window.op9TourSave);
+      el.addEventListener("input", window.op9TourSave);
+    });
+  }
+  window.op9TourSave = function () {
+    if (!O.tour) O.tour = {};
+    O.tour.name = $("op9TName") ? $("op9TName").value : "";
+    O.tour.date = $("op9TDate") ? $("op9TDate").value : "";
+    O.tour.place = $("op9TPlace") ? $("op9TPlace").value : "";
+    O.tour.award = $("op9TAward") ? $("op9TAward").value : "";
+    op9Save();
+  };
+
+  /* =====================================================================
+     ③ 🪪 내 실기 여권
+     ===================================================================== */
+  var PP_KEY = "pg_cert_passport_v1";
+  var P = LG(PP_KEY, null);
+  if (!P || typeof P !== "object") P = {};
+  if (!Array.isArray(P.rounds)) P.rounds = [];
+  if (!P.fit || typeof P.fit !== "object") P.fit = { l: "", r: "", kg: 15, squat: "", date: "" };
+  if (!P.swing || typeof P.swing !== "object") P.swing = { score: "", date: "", memo: "" };
+  if (!Array.isArray(P.weeks)) P.weeks = [false, false, false, false];
+  if (!P.name) P.name = "";
+  if (!P.club) P.club = "";
+  if (!P.issue) P.issue = todayStr();
+  var PP_LAST = null;
+  function ppSave() { return LS(PP_KEY, P); }
+  function byDate(a, b) { return String(a.d || "") < String(b.d || "") ? -1 : (String(a.d) > String(b.d) ? 1 : 0); }
+  function ppStats() {
+    var rs = P.rounds.slice().sort(byDate);
+    var last = rs.slice(-3);
+    var scores = last.map(function (x) { return num(x.score); }).filter(function (v) { return v > 0; });
+    var sum = 0;
+    scores.forEach(function (v) { sum += v; });
+    return {
+      n: scores.length, scores: scores,
+      avg: scores.length ? sum / scores.length : 0,
+      best: scores.length ? Math.min.apply(null, scores) : 0,
+      worst: scores.length ? Math.max.apply(null, scores) : 0,
+      weeks: P.weeks.filter(Boolean).length
+    };
+  }
+  function ppGrade(v) {
+    if (v >= 85) return "아주 좋음";
+    if (v >= 70) return "좋음";
+    if (v >= 55) return "보통";
+    if (v > 0) return "보완 필요";
+    return "—";
+  }
+  window.ppInfo = function () {
+    if (!$("ppName")) return;
+    P.name = ($("ppName").value || "").trim();
+    P.club = ($("ppClub").value || "").trim();
+    P.issue = $("ppIssue").value || todayStr();
+    ppSave();
+    var tag = $("ppNameTag");
+    if (tag) tag.textContent = P.name ? (P.name + " · 발급 " + P.issue) : "이름을 적어 주세요";
+    if (PP_LAST) { PP_LAST = null; }
+  };
+  window.ppAddRound = function () {
+    var sc = num($("ppRscore").value);
+    if (!sc || sc < 30 || sc > 200) { toast("18홀 타수를 30~200 사이로 적어 주세요."); return; }
+    P.rounds.push({
+      d: $("ppRd").value || todayStr(),
+      place: ($("ppRplace").value || "").trim(),
+      score: sc,
+      bc: $("ppRbc").value === "1"
+    });
+    P.rounds.sort(byDate);
+    if (P.rounds.length > 9) P.rounds = P.rounds.slice(-9);
+    ppSave(); ppPaintRounds();
+    $("ppRscore").value = "";
+    toast("✓ " + sc + "타 기록을 넣었습니다 — 최근 3회로 평균을 셉니다.");
+  };
+  window.ppRoundClear = function () {
+    var btn = $("ppClearBtn");
+    if (btn && btn.getAttribute("data-armed") !== "1") {
+      btn.setAttribute("data-armed", "1");
+      btn.textContent = "정말 비울까요? 한 번 더";
+      toast("한 번 더 누르면 연습 기록이 모두 지워집니다.");
+      setTimeout(function () { try { btn.setAttribute("data-armed", "0"); btn.textContent = "🧹 기록 비우기"; } catch (e) {} }, 6000);
+      return;
+    }
+    P.rounds = [];
+    ppSave(); ppPaintRounds();
+    if (btn) { btn.setAttribute("data-armed", "0"); btn.textContent = "🧹 기록 비우기"; }
+    toast("연습 기록을 비웠습니다.");
+  };
+  window.ppDelRound = function (i) {
+    P.rounds.splice(i, 1); ppSave(); ppPaintRounds();
+  };
+  function ppPaintRounds() {
+    var list = $("ppRounds");
+    if (list) {
+      list.innerHTML = P.rounds.length ? P.rounds.slice().reverse().map(function (x) {
+        var idx = P.rounds.indexOf(x);
+        return '<div class="sdk-item">' +
+          '<div class="tk">' + esc(x.d || "—") + "<em>" + esc(x.place || "장소 미기재") + "</em></div>" +
+          "<div><b>" + num(x.score) + "타</b><span>" + (x.bc ? "백카운트 적용" : "백카운트 없음") + "</span></div>" +
+          '<div class="end"><button type="button" class="dsp-del" onclick="ppDelRound(' + idx + ')" aria-label="기록 지우기">×</button></div>' +
+          "</div>";
+      }).join("") : '<div class="v24-empty">18홀 기록이 없습니다 — 타수를 넣고 [＋ 기록 넣기]를 누르세요.</div>';
+    }
+    var st = ppStats();
+    var sum = $("ppRoundSum");
+    if (sum) {
+      sum.innerHTML =
+        '<div class="cst-sumcell">최근 3회<b>' + st.scores.join(" · ") + "타</b></div>" +
+        '<div class="cst-sumcell">평균<b>' + (st.n ? st.avg.toFixed(1) : "—") + "타</b></div>" +
+        '<div class="cst-sumcell">최고<b>' + (st.n ? st.best + "타" : "—") + "</b></div>" +
+        '<div class="cst-sumcell">최저<b>' + (st.n ? st.worst + "타" : "—") + "</b></div>";
+    }
+    var tag = $("ppRoundTag");
+    if (tag) tag.textContent = st.n + " / 3회" + (P.rounds.length > 3 ? " (" + P.rounds.length + "회 기록)" : "");
+  }
+  window.ppFit = function () {
+    P.fit = {
+      l: $("ppStandL").value, r: $("ppStandR").value,
+      kg: num($("ppDumKg").value) || 15,
+      squat: $("ppSquat").value, date: $("ppFitDate").value || ""
+    };
+    ppSave(); ppPaintFit();
+  };
+  function ppPaintFit() {
+    var l = num(P.fit.l), r = num(P.fit.r), sq = num(P.fit.squat), kg = num(P.fit.kg) || 15;
+    var box = $("ppFitOut");
+    if (!box) return;
+    if (!l && !r && !sq) {
+      box.innerHTML = '<div class="pp-mark">아직 체력 기록이 없습니다 — 한 발 서기(초)와 앉았다 일어서기(회)를 적어 주세요.</div>';
+    } else {
+      var ok1 = l >= 20 && r >= 20;
+      var ok2 = sq >= 12;
+      box.innerHTML =
+        '<div class="pp-mark ' + (ok1 ? "ok" : "no") + '"><i>' + (ok1 ? "✓" : "!") + "</i>한 발 서기 20초 — 왼발 " + l + "초 · 오른발 " + r + "초 " + (ok1 ? "(기준 통과)" : "(20초에 못 미침)") + "</div>" +
+        '<div class="pp-mark ' + (ok2 ? "ok" : "no") + '"><i>' + (ok2 ? "✓" : "!") + "</i>덤벨 " + kg + "kg 1분 앉았다 일어서기 " + sq + "회 " + (ok2 ? "(기준 통과)" : "(12회에 못 미침)") + "</div>";
+    }
+    var tag = $("ppFitTag");
+    if (tag) tag.textContent = P.fit.date ? ("측정 " + P.fit.date) : "측정일 미기재";
+  }
+  window.ppSwingCalc = function () {
+    P.swing = {
+      score: $("ppSwing").value, date: $("ppSwingDate").value || "",
+      memo: ($("ppSwingMemo").value || "").trim()
+    };
+    ppSave(); ppPaintSwing();
+  };
+  function ppPaintSwing() {
+    var v = num(P.swing.score);
+    var box = $("ppSwingOut");
+    if (!box) return;
+    if (!v) {
+      box.innerHTML = '<div class="pp-mark">아직 스윙 점수가 없습니다 — 3D 스튜디오 점수를 그대로 옮겨 적으세요.</div>';
+    } else {
+      box.innerHTML = '<div class="pp-mark ' + (v >= 70 ? "ok" : (v >= 55 ? "" : "no")) + '"><i>' + (v >= 70 ? "✓" : "·") + "</i>스윙 " + v + "점 · " + ppGrade(v) + (P.swing.memo ? " — " + esc(P.swing.memo) : "") + "</div>";
+    }
+    var tag = $("ppSwingTag");
+    if (tag) tag.textContent = P.swing.date ? ("측정 " + P.swing.date) : "측정일 미기재";
+  }
+  function ppPaintWeeks() {
+    var box = $("ppWeeks");
+    if (box) {
+      box.innerHTML = P.weeks.map(function (v, i) {
+        return '<button type="button" class="' + (v ? "on" : "") + '" onclick="ppWeekToggle(' + i + ')"><i>✓</i>' + (i + 1) + "주차 출석</button>";
+      }).join("");
+    }
+    var n = P.weeks.filter(Boolean).length;
+    var tag = $("ppWeekTag");
+    if (tag) tag.textContent = n + " / 4주 (" + Math.round(n / 4 * 100) + "%)";
+  }
+  window.ppWeekToggle = function (i) {
+    P.weeks[i] = !P.weeks[i];
+    ppSave(); ppPaintWeeks();
+  };
+  function ppPayload() {
+    var st = ppStats();
+    var l = num(P.fit.l), r = num(P.fit.r), sq = num(P.fit.squat), kg = num(P.fit.kg) || 15, sw = num(P.swing.score);
+    return "PGPP1|" + (P.name || "-") + "|" + (P.club || "-") + "|" + (P.issue || "-") + "|" +
+      (st.scores.length ? st.scores.join("-") : "-") + "|" + l + "/" + r + "|" + kg + "x" + sq + "|" + sw + "|" + st.weeks + "/4";
+  }
+  function ppRowList() {
+    var st = ppStats();
+    var l = num(P.fit.l), r = num(P.fit.r), sq = num(P.fit.squat), kg = num(P.fit.kg) || 15, sw = num(P.swing.score);
+    var rows = [];
+    rows.push(["18홀 기록", st.scores.length ? st.scores.join(" · ") + "타" : "기록 없음"]);
+    rows.push(["평균 / 최고 / 최저", st.n ? st.avg.toFixed(1) + " / " + st.best + " / " + st.worst + "타" : "—"]);
+    rows.push(["체력 — 한 발 서기", (l || r) ? ("왼 " + l + "초 · 오른 " + r + "초") : "기록 없음"]);
+    rows.push(["체력 — 덤벨", sq ? (kg + "kg × " + sq + "회") : "기록 없음"]);
+    rows.push(["스윙 점수", sw ? (sw + "점 (" + ppGrade(sw) + ")") : "기록 없음"]);
+    rows.push(["4주 출석", st.weeks + " / 4주 (" + Math.round(st.weeks / 4 * 100) + "%)"]);
+    return rows;
+  }
+  window.ppMake = function () {
+    if (!P.name) { toast("이름을 먼저 적어 주세요."); return; }
+    var payload = ppPayload();
+    var qr = null, svg = "";
+    try {
+      if (window.QRCodeGen) {
+        qr = window.QRCodeGen.encode(payload, "M");
+        if (qr) svg = window.QRCodeGen.svgFrom(qr).replace(/aria-label="[^"]*"/, 'aria-label="내 실기 여권 QR"');
+      }
+    } catch (e) { qr = null; }
+    if (!svg) svg = '<div style="font-size:11px;color:#9b2c22;font-weight:900;text-align:center;">QR을 만들지 못했습니다</div>';
+    var rows = ppRowList().map(function (r) {
+      return '<div class="pp-row"><b>' + esc(r[0]) + "</b><span>" + esc(r[1]) + "</span></div>";
+    }).join("");
+    var html =
+      '<div class="pp-hd"><b>실기 여권</b><span>나의 연습 기록 카드</span></div>' +
+      '<div class="pp-name"><b>' + esc(P.name) + "</b><span>" + (P.club ? esc(P.club) + " · " : "") + "발급 " + esc(P.issue || todayStr()) + "</span></div>" +
+      '<div class="pp-qr"><div>' + svg + "</div></div>" +
+      '<div class="pp-rows">' + rows + "</div>" +
+      '<div class="pp-disc">※ 본 기록 카드는 개인 연습·출석 확인용이며, 협회·기관의 공인 자격증이 아닙니다.</div>' +
+      '<div class="pp-payload">QR에 담긴 내용 — ' + esc(payload) + "</div>";
+    var box = $("ppCardBox");
+    if (box) box.innerHTML = html;
+    PP_LAST = { qr: qr, payload: payload };
+    var tag = $("ppCardTag"); if (tag) tag.textContent = "QR 준비 완료";
+    toast("🪪 여권 카드를 만들었습니다 — QR에 기록이 담겼습니다.");
+  };
+  function ppTextOut() {
+    var st = ppStats();
+    var t = [];
+    t.push("[내 실기 여권] " + (P.name || "이름 없음") + (P.club ? " · " + P.club : ""));
+    t.push("· 발급일: " + (P.issue || todayStr()));
+    t.push("· 18홀 기록(최근 3회): " + (st.scores.length ? st.scores.join(" · ") + "타" : "기록 없음"));
+    t.push("· 평균 / 최고 / 최저: " + (st.n ? st.avg.toFixed(1) + " / " + st.best + " / " + st.worst + "타" : "—"));
+    t.push("· 체력 — 한 발 서기: 왼발 " + num(P.fit.l) + "초 · 오른발 " + num(P.fit.r) + "초 (기준 20초)");
+    t.push("· 체력 — 덤벨 " + (num(P.fit.kg) || 15) + "kg 1분 앉았다 일어서기: " + num(P.fit.squat) + "회 (기준 12회)");
+    t.push("· 스윙 점수: " + (num(P.swing.score) ? num(P.swing.score) + "점 (" + ppGrade(num(P.swing.score)) + ")" : "기록 없음") + (P.swing.memo ? " — " + P.swing.memo : ""));
+    t.push("· 4주 출석: " + st.weeks + " / 4주");
+    t.push("· QR 내용: " + ppPayload());
+    t.push("※ 본 기록 카드는 개인 연습·출석 확인용이며, 협회·기관의 공인 자격증이 아닙니다.");
+    return t.join("\n");
+  }
+  window.ppCopy = function () { copyText(ppTextOut(), "실기 여권 기록을 복사했습니다."); };
+  window.ppShare = function () { shareText("내 실기 여권", ppTextOut()); };
+  window.ppPrint = function () {
+    var rows = ppRowList().map(function (r) {
+      return '<tr><th style="width:34%;text-align:left;">' + esc(r[0]) + "</th><td style=\"text-align:left;\">" + esc(r[1]) + "</td></tr>";
+    }).join("");
+    printDoc("내 실기 여권", "<h4>" + esc(P.name || "") + " — " + esc(P.issue || "") + "</h4><table>" + rows + "</table>" +
+      "<p style='font-weight:900;'>※ 본 기록 카드는 개인 연습·출석 확인용이며, 협회·기관의 공인 자격증이 아닙니다.</p>");
+  };
+  window.ppJson = function () {
+    saveFile("실기여권_" + (P.name || "나") + "_" + todayStr() + ".json", JSON.stringify({ kind: "practice-passport", data: P, qr: ppPayload(), rows: ppRowList() }, null, 1), "application/json");
+    toast("💾 실기 여권을 JSON으로 저장했습니다.");
+  };
+  function ppWrapText(g, text, x, y, maxW, lh) {
+    var line = "";
+    for (var i = 0; i < text.length; i++) {
+      var test = line + text.charAt(i);
+      if (g.measureText(test).width > maxW && line) { g.fillText(line, x, y); line = text.charAt(i); y += lh; }
+      else line = test;
+    }
+    if (line) g.fillText(line, x, y);
+    return y;
+  }
+  window.ppPng = function () {
+    if (!PP_LAST) { ppMake(); if (!PP_LAST) return; }
+    var W = 760, H = 1060;
+    var c = document.createElement("canvas");
+    c.width = W; c.height = H;
+    var g = c.getContext("2d");
+    if (!g) { toast("이 브라우저에서는 그림을 만들 수 없습니다."); return; }
+    g.fillStyle = "#fffdf6"; g.fillRect(0, 0, W, H);
+    g.strokeStyle = "#c9b072"; g.lineWidth = 6; g.strokeRect(18, 18, W - 36, H - 36);
+    g.textAlign = "left"; g.textBaseline = "alphabetic";
+    g.fillStyle = "#2b2416"; g.font = "900 34px 'Noto Sans CJK KR','Malgun Gothic',sans-serif";
+    g.fillText("실기 여권", 48, 88);
+    g.fillStyle = "#8a7a3a"; g.font = "900 21px 'Noto Sans CJK KR','Malgun Gothic',sans-serif";
+    g.fillText("나의 연습 기록 카드", 300, 88);
+    g.strokeStyle = "#c9b072"; g.lineWidth = 3;
+    g.beginPath(); g.moveTo(48, 108); g.lineTo(W - 48, 108); g.stroke();
+    g.fillStyle = "#2b2416"; g.font = "900 44px 'Noto Sans CJK KR','Malgun Gothic',sans-serif";
+    g.fillText(P.name || "", 48, 172);
+    g.fillStyle = "#8a7a3a"; g.font = "800 19px 'Noto Sans CJK KR','Malgun Gothic',sans-serif";
+    g.fillText((P.club ? P.club + " · " : "") + "발급 " + (P.issue || ""), 48, 206);
+    var qr = PP_LAST.qr;
+    if (qr) {
+      var qs = 292, x0 = (W - qs) / 2, y0 = 234, m = qs / qr.size;
+      g.fillStyle = "#ffffff"; g.fillRect(x0 - 14, y0 - 14, qs + 28, qs + 28);
+      g.strokeStyle = "#d8c48c"; g.lineWidth = 2; g.strokeRect(x0 - 14, y0 - 14, qs + 28, qs + 28);
+      g.fillStyle = "#000000";
+      for (var y = 0; y < qr.size; y++) {
+        for (var x = 0; x < qr.size; x++) {
+          if (qr.modules[y][x]) g.fillRect(x0 + x * m, y0 + y * m, Math.ceil(m), Math.ceil(m));
+        }
+      }
+    }
+    var rows = ppRowList();
+    var yy = 604;
+    rows.forEach(function (r) {
+      g.fillStyle = "#8a6a2a"; g.font = "900 19px 'Noto Sans CJK KR','Malgun Gothic',sans-serif";
+      g.fillText(r[0], 52, yy);
+      g.fillStyle = "#2b2416"; g.font = "900 22px 'Noto Sans CJK KR','Malgun Gothic',sans-serif";
+      ppWrapText(g, r[1], 240, yy, W - 300, 26);
+      yy += 38;
+    });
+    var dy = yy + 12;
+    g.fillStyle = "#fdf0ec"; g.fillRect(40, dy, W - 80, 88);
+    g.strokeStyle = "#c9563f"; g.lineWidth = 2; g.strokeRect(40, dy, W - 80, 88);
+    g.fillStyle = "#8a2f1b"; g.font = "900 18px 'Noto Sans CJK KR','Malgun Gothic',sans-serif";
+    g.fillText("※ 본 기록 카드는 개인 연습·출석 확인용이며,", 56, dy + 34);
+    g.fillText("협회·기관의 공인 자격증이 아닙니다.", 56, dy + 64);
+    try {
+      c.toBlob(function (b) {
+        if (b) {
+          saveBlob("실기여권_" + (P.name || "나") + "_" + todayStr() + ".png", b);
+          toast("🖼️ 여권 카드 그림(PNG)을 저장했습니다.");
+        } else toast("그림을 만들지 못했습니다.");
+      }, "image/png");
+    } catch (e) { toast("이 브라우저에서는 그림을 저장할 수 없습니다."); }
+  };
+  function ppBoot() {
+    if (!$("ppCard")) return;
+    if ($("ppName")) $("ppName").value = P.name || "";
+    if ($("ppClub")) $("ppClub").value = P.club || "";
+    if ($("ppIssue")) $("ppIssue").value = P.issue || todayStr();
+    if ($("ppStandL")) $("ppStandL").value = P.fit.l === undefined ? "" : P.fit.l;
+    if ($("ppStandR")) $("ppStandR").value = P.fit.r === undefined ? "" : P.fit.r;
+    if ($("ppDumKg")) $("ppDumKg").value = String(num(P.fit.kg) || 15);
+    if ($("ppSquat")) $("ppSquat").value = P.fit.squat === undefined ? "" : P.fit.squat;
+    if ($("ppFitDate")) $("ppFitDate").value = P.fit.date || "";
+    if ($("ppSwing")) $("ppSwing").value = P.swing.score === undefined ? "" : P.swing.score;
+    if ($("ppSwingDate")) $("ppSwingDate").value = P.swing.date || "";
+    if ($("ppSwingMemo")) $("ppSwingMemo").value = P.swing.memo || "";
+    ppInfo(); ppPaintRounds(); ppPaintFit(); ppPaintSwing(); ppPaintWeeks();
+  }
+  window.ppBoot = ppBoot;
+
+  /* =====================================================================
+     부팅 — 있는 카드만 그립니다.
+     ===================================================================== */
+  function boot() {
+    try { sdkBoot(); } catch (e) { try { console.log("[v2.46] sdk " + e); } catch (e2) {} }
+    try { op9Boot(); } catch (e) { try { console.log("[v2.46] op9 " + e); } catch (e2) {} }
+    try { ppBoot(); } catch (e) { try { console.log("[v2.46] pp " + e); } catch (e2) {} }
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () { setTimeout(boot, 120); });
+  } else {
+    setTimeout(boot, 120);
+  }
+})();
 </script>
 </body>
 </html>
