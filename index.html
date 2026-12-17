@@ -25635,6 +25635,8 @@ body.marker-mode #pgEasyPill, body.marker-mode #pgEasy{ display:none !important;
         if (old2 && old2.parentNode) old2.parentNode.removeChild(old2);
         var nmEl = btn.querySelector(".dhq-p-nm");
         if (!nmEl) continue;
+        /* v1.60b : 조 카드가 이미 자기 신입 배지를 그렸으면(중복 방지) 하나만 남긴다 */
+        if (btn.querySelector(".dhq-p-bd .nb-sp")) continue;
         var nm2 = String(nmEl.textContent || "").trim();
         if (!nm2 || !isNb(nm2)) continue;
         var s2 = document.createElement("span");
