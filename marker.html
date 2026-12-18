@@ -5,16 +5,17 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#1e3a8a">
-<title>파크골프 기록원·심판 스코어카드 v1.42</title>
+<title>파크골프 기록원·심판 스코어카드 v1.43</title>
+<!-- v1.43 : 👁️ 눈 감고 타수 입력 — ③ 홀별 입력 위에 [👁️ 눈 감고 타수 입력] 버튼을 달아, 화면 넓은 영역 전체가 +1타 탭존인 보조 입력 화면을 엽니다. −1 취소 버튼 별도 · 탭할 때 navigator.vibrate 진동 · 켜 두면 지금 타수를 우리말 수로 읽어 줍니다("일흔두 타" · speechSynthesis ko-KR) · 이전/다음 홀 이동. 기존 mkTap·mkSet·mkStrokes·mkAfter 저장 구조는 그대로입니다. 기록원 전용 SW 캐시를 v143으로 올렸습니다(sw-marker.js). -->
 <!-- v1.42 : 📱 두 손가락 핀치 줌 허용 — 기록 입력 중에도 화면을 확대·축소할 수 있게 viewport의 maximum-scale=1.0·user-scalable=no 제한을 풀어 "width=device-width, initial-scale=1.0, viewport-fit=cover"로 바꿨습니다(비밀병기·범용·예약 허브와 동일). 로고·디자인·기능·JS·저장 데이터는 그대로, 기록원 전용 SW 캐시를 v142로 올렸습니다. -->
 <!-- v1.41 : 📱 가로 회전·반응형 — 폰을 가로로 돌려도(845×390)·폴더블을 펼쳐도(768px+) 세로 한 줄에 갇히지 않게 다듬었습니다. ① 앱 매니페스트 회전 잠금 해제(manifest-marker.json orientation portrait→any) ② 640px 이상에서 본문이 560→980px로 넓어지고, 선수 4명 타수 카드가 2열(2×2)로 펼쳐지며, 스코어카드 표의 칸과 글자가 커져 18·27·36홀 표가 스크롤 없이 한눈에 들어옵니다 ③ 폰 가로 낮은 화면(max-height 520px)에서는 헤더를 납작하게 해 입력 자리를 살렸습니다 ④ 세로 화면(390×844) 디자인·여백·기능·JS·저장 데이터·카드 PNG는 그대로입니다. 기록원 전용 SW 캐시는 v141로 올렸습니다. -->
 <!-- v1.40 : 🌗 헤더 좌→우 그라데이션 — 코발트 스코어보드 바탕을 왼쪽 깊은 네이비·코발트(#0f1f4d~#1d4ed8)에서 오른쪽 맑은 스카이 블루(#3b82f6~#93c5fd)로 90deg로 점점 옅어지게 다듬었습니다. 스코어카드 모눈·메탈 리벳·클립보드 클립·6px 4색 리본은 그대로이고, 오른쪽 버전 배지는 다크 네이비 칩이라 밝아진 오른쪽 바탕에서도 또렷합니다. 기능·JS·저장 데이터·주소·카드 PNG는 그대로입니다. SW 캐시는 v140, manifest·아이콘 쿼리는 ?v=140로 올렸습니다. -->
 <!-- v1.39 : 🏁 공식 스포츠 스코어보드 × 클립보드 그리드 & 4색 리본 — 코발트·딥 네이비 헤더 위에 정밀한 스코어카드 모눈(그리드) 텍스처와 하이라이트를 깔고, 헤더 테두리 안쪽에 메탈 리벳 4개와 상단 중앙 클립보드 클립을 달았습니다. 헤더 아래 빨강·노랑·초록·파랑 4색 코스 리본은 6px로 두껍게, 버전 배지는 스코어보드 전광판 칩처럼 바꿨습니다. 공식 카드 PNG 캔버스 헤더에도 같은 4색 리본을 넣어 화면과 인쇄물이 한 몸처럼 보입니다. 기능·JS·저장 데이터·주소는 그대로입니다. SW 캐시는 v139, manifest 쿼리는 ?v=139로 올렸습니다. -->
 <!-- v1.38 : 🎨 접속 화면 개성화 — 선명한 코발트 블루 & 4색 코스 바(현장 공식 스코어보드). 초록 헤더를 #0f172a→#1e3a8a→#2563eb 그라데이션으로 바꾸고 헤더 아래에 클립보드 아이콘의 4색 깃발(빨강·노랑·초록·파랑) 3px 컬러 바를 넣었습니다. 헤더에 기록원 클립보드 아이콘을 달고, 대표 강조색(초록→코발트)과 배경(#eff6ff)도 조정해 야외 햇빛에서 더 선명합니다. 기능·JS·저장 데이터·주소는 그대로입니다. -->
 <!-- v1.37 : 🎨 앱 아이콘 교체 — '조편성 클립보드 & 4색 깃발' 아이콘(512·192 풀블리드)으로 바꿨습니다. 아이콘·manifest 쿼리 ?v=137, 전용 SW 캐시 parkgolf-marker-2026-12-07-v137로 을렸습니다. -->
-<link rel="manifest" href="manifest-marker.json?v=142">
-<link rel="icon" type="image/png" sizes="512x512" href="icon-marker.png?v=142">
-<link rel="apple-touch-icon" sizes="512x512" href="icon-marker.png?v=142">
+<link rel="manifest" href="manifest-marker.json?v=143">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-marker.png?v=143">
+<link rel="apple-touch-icon" sizes="512x512" href="icon-marker.png?v=143">
 <style>
   :root {
     /* v1.38 : 코발트 블루 — 야외 시인성 우선 스코어보드 */
@@ -546,14 +547,66 @@
     .hdr-v { top: 9px; right: 10px; font-size: 10px; padding: 2px 8px; }
   }
 </style>
+<style id="v251mCss">
+/* =====================================================================
+   기록원·심판 스코어카드 v1.43 — 👁️ 눈 감고 타수 입력 (＋1타 큰 탭존 · 진동 · 음성)
+   · 화면 넓은 영역 전체가 +1타 탭존, −1 취소 버튼 별도
+   · 탭할 때 navigator.vibrate 진동, 켜 두면 현재 타수를 우리말 수로 읽어 줌("일흔두 타")
+   ===================================================================== */
+.pgmk-blindbtn {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  width: 100%; min-height: 50px; margin: 8px 0 4px; padding: 7px 10px; border-radius: 13px;
+  border: 1.8px solid #1d4ed8; background: #eff6ff; color: #1e3a8a; cursor: pointer;
+  font-family: inherit; font-size: 13.5px; font-weight: 900; letter-spacing: -0.4px;
+  -webkit-tap-highlight-color: transparent;
+}
+.pgmk-blindbtn small { font-size: 10.5px; font-weight: 800; color: #1d4ed8; opacity: .85; }
+.pgmk-blindbtn:active { transform: translateY(1px); background: #dbeafe; }
+
+.pgmk-ov {
+  position: fixed; inset: 0; z-index: 99995; display: none; flex-direction: column;
+  background: radial-gradient(120% 100% at 50% 0%, #1e3a8a 0%, #0f172a 60%, #020617 100%);
+  color: #f8fafc; padding: 10px 12px calc(12px + env(safe-area-inset-bottom));
+}
+.pgmk-ov.open { display: flex; }
+body.pgmk-on { overflow: hidden !important; }
+.pgmk-top { display: flex; align-items: center; gap: 8px; }
+.pgmk-title { flex: 1 1 auto; font-size: 16px; font-weight: 900; color: #fde68a; letter-spacing: -0.5px; }
+.pgmk-x { border: 1.5px solid #64748b; background: rgba(255, 255, 255, .08); color: #e2e8f0; font-family: inherit; font-weight: 900; border-radius: 10px; padding: 8px 12px; font-size: 12px; cursor: pointer; }
+.pgmk-holeline { display: flex; align-items: center; gap: 6px; margin-top: 8px; }
+.pgmk-hole { flex: 1 1 auto; min-width: 0; text-align: center; font-size: 13px; font-weight: 900; color: #bfdbfe; background: rgba(37, 99, 235, .35); border: 1.5px solid #60a5fa; border-radius: 10px; padding: 8px 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pgmk-mv { flex: 0 0 auto; min-height: 42px; padding: 6px 9px; border-radius: 10px; border: 1.5px solid #64748b; background: rgba(255, 255, 255, .06); color: #e2e8f0; font-family: inherit; font-size: 12px; font-weight: 900; cursor: pointer; white-space: nowrap; }
+.pgmk-players { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-top: 8px; }
+.pgmk-pl { min-height: 42px; border-radius: 10px; border: 1.5px solid #64748b; background: rgba(255, 255, 255, .06); color: #cbd5e1; font-family: inherit; font-size: 11.5px; font-weight: 900; cursor: pointer; padding: 4px 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pgmk-pl.on { background: #2563eb; border-color: #93c5fd; color: #fff; }
+.pgmk-num { text-align: center; margin-top: 4px; line-height: 1; }
+.pgmk-num b { font-size: 70px; font-weight: 900; color: #fef08a; letter-spacing: -2px; }
+.pgmk-num span { font-size: 20px; font-weight: 900; color: #fde68a; margin-left: 4px; }
+.pgmk-zone {
+  flex: 1 1 auto; min-height: 150px; width: 100%; margin-top: 8px; border-radius: 22px;
+  border: 2.5px solid #fde047; background: linear-gradient(180deg, rgba(37, 99, 235, .55), rgba(29, 78, 216, .25));
+  color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation; font-family: inherit;
+}
+.pgmk-zone span { font-size: 54px; font-weight: 900; color: #fef08a; letter-spacing: -2px; text-shadow: 0 2px 0 rgba(0, 0, 0, .35); }
+.pgmk-zone small { font-size: 12.5px; font-weight: 800; color: #dbeafe; padding: 0 10px; word-break: keep-all; }
+.pgmk-zone:active { transform: scale(.992); background: linear-gradient(180deg, rgba(37, 99, 235, .82), rgba(29, 78, 216, .45)); }
+.pgmk-bottom { display: flex; gap: 8px; margin-top: 8px; }
+.pgmk-minus { flex: 1 1 0; min-height: 56px; border-radius: 14px; border: 1.8px solid #f87171; background: rgba(248, 113, 113, .14); color: #fecaca; font-family: inherit; font-size: 17px; font-weight: 900; cursor: pointer; }
+.pgmk-voice { flex: 1.35 1 0; min-height: 56px; border-radius: 14px; border: 1.8px solid #34d399; background: rgba(52, 211, 153, .15); color: #a7f3d0; font-family: inherit; font-size: 13.5px; font-weight: 900; cursor: pointer; }
+.pgmk-voice:not(.on) { border-color: #64748b; color: #94a3b8; background: transparent; }
+.pgmk-note { margin: 8px 0 0; text-align: center; font-size: 10.5px; font-weight: 800; color: #93c5fd; line-height: 1.45; }
+
+</style>
 </head>
 <body>
 
 <header class="hdr">
   <div class="clip" aria-hidden="true"></div>
-  <div class="hdr-t"><img class="hdr-logo" src="icon-marker-192.png?v=142" alt="파크골프 기록원 클립보드 아이콘" width="32" height="32" decoding="async">기록원·심판 스코어카드</div>
+  <div class="hdr-t"><img class="hdr-logo" src="icon-marker-192.png?v=143" alt="파크골프 기록원 클립보드 아이콘" width="32" height="32" decoding="async">기록원·심판 스코어카드</div>
   <div class="hdr-s" id="hdrSub">대회명과 조를 적고 홀마다 타수를 찍으세요.</div>
-  <div class="hdr-v">v1.42</div>
+  <div class="hdr-v">v1.43</div>
 </header>
 
 <main>
@@ -2043,7 +2096,7 @@ function mkBuildPng() {
   g.fillStyle = "#94a3b8";
   g.font = "800 18px " + MK_FONT;
   g.textAlign = "center";
-  g.fillText("기록원·심판 전용 스코어카드 v1.42 · " + (mkKoreanDate(MK.d) || MK.d), W / 2, canvas.height - 12);
+  g.fillText("기록원·심판 전용 스코어카드 v1.43 · " + (mkKoreanDate(MK.d) || MK.d), W / 2, canvas.height - 12);
   return canvas;
 }
 function mkSavePng() {
@@ -2208,6 +2261,213 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) {
     } catch (e) {}
   });
 }
+</script>
+<script id="v251mJs">
+/* =====================================================================
+   기록원·심판 스코어카드 v1.43 : 👁️ 눈 감고 타수 입력 (＋1타 큰 탭존)
+   ---------------------------------------------------------------------
+   ① 화면 넓은 영역 전체가 +1타 탭존(#pgmkZone) · −1 취소 버튼은 따로
+   ② 탭할 때 navigator.vibrate 진동 피드백
+   ③ 켜 두면 지금 타수를 우리말 수로 읽어 줌 — 예: "일흔두 타" (speechSynthesis ko-KR)
+   · 기존 mkTap·mkSet·mkStrokes·mkAfter 저장 구조는 그대로 재사용합니다.
+   · 타사 서비스명·상표·고유 용어 0건 — 우리말 새 이름.
+   ===================================================================== */
+(function () {
+  "use strict";
+  if (window.__pgmkBlindInstalled) return;
+  window.__pgmkBlindInstalled = true;
+
+  var B = { open: false, pi: 0, voiceOn: true };
+
+  function $(id) { return document.getElementById(id); }
+  function esc(v) {
+    return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) {
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
+    });
+  }
+  function vibe(ms) { try { if (navigator.vibrate) navigator.vibrate(ms || 8); } catch (e) {} }
+
+  function koNum(n) {
+    n = Number(n) || 0;
+    if (n < 0 || n > 99) return String(n);
+    if (n === 0) return "영";
+    var tens = ["", "열", "스물", "서른", "마흔", "쉰", "예순", "일흔", "여든", "아흔"];
+    var ones = ["", "한", "두", "세", "네", "다섯", "여섯", "일곱", "여덟", "아홉"];
+    return tens[Math.floor(n / 10)] + ones[n % 10];
+  }
+  window.pgmkKoNum = koNum;
+
+  function speakText(text) {
+    try {
+      if (!window.speechSynthesis || typeof window.SpeechSynthesisUtterance !== "function") return false;
+      var u = new window.SpeechSynthesisUtterance(text);
+      u.lang = "ko-KR"; u.rate = 1.04; u.pitch = 1.0;
+      try {
+        var vs = window.speechSynthesis.getVoices() || [];
+        for (var i = 0; i < vs.length; i++) { if (/^ko/i.test(vs[i].lang || "")) { u.voice = vs[i]; break; } }
+      } catch (e) {}
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+      window.speechSynthesis.speak(u);
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function curKey() { try { return mkCurKey(); } catch (e) { return ""; } }
+  function curVal() {
+    try {
+      var key = curKey();
+      if (!key || !MK || !MK.players || !MK.players[B.pi]) return null;
+      return mkStrokes(MK.players[B.pi], key);
+    } catch (e) { return null; }
+  }
+  function playerName(pi) {
+    try { return String((MK.players[pi] || {}).name || "").trim() || ("선수" + (pi + 1)); } catch (e) { return "선수" + (pi + 1); }
+  }
+
+  /* ---------- ③ 홀별 입력 영역에 버튼 달기 ---------- */
+  function ensureBtn() {
+    if ($("pgmkBlindBtn")) return;
+    var b = $("holeBanner");
+    if (!b || !b.parentNode) return;
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.id = "pgmkBlindBtn"; btn.className = "pgmk-blindbtn";
+    btn.setAttribute("onclick", "pgmkBlindOpen()");
+    btn.innerHTML = "👁️ 눈 감고 타수 입력 <small>화면 안 보고 ＋1타 · 진동 · 음성으로 현재 타수</small>";
+    b.parentNode.insertBefore(btn, b.nextSibling);
+  }
+
+  function ensureOverlay() {
+    if ($("pgmkOverlay")) return;
+    var ov = document.createElement("div");
+    ov.id = "pgmkOverlay"; ov.className = "pgmk-ov"; ov.setAttribute("aria-hidden", "true");
+    ov.innerHTML =
+      '<div class="pgmk-top">' +
+        '<div class="pgmk-title">👁️ 눈 감고 타수 입력</div>' +
+        '<button type="button" class="pgmk-x" id="pgmkCloseBtn" onclick="pgmkBlindClose()">✕ 닫기</button>' +
+      '</div>' +
+      '<div class="pgmk-holeline">' +
+        '<button type="button" class="pgmk-mv" onclick="pgmkBlindMove(-1)">◀ 이전 홀</button>' +
+        '<div class="pgmk-hole" id="pgmkHole">A코스 1번 홀 · Par 3</div>' +
+        '<button type="button" class="pgmk-mv" onclick="pgmkBlindMove(1)">다음 홀 ▶</button>' +
+      '</div>' +
+      '<div class="pgmk-players" id="pgmkPlayers"></div>' +
+      '<div class="pgmk-num"><b id="pgmkNum">–</b><span>타</span></div>' +
+      '<button type="button" class="pgmk-zone" id="pgmkZone" onclick="pgmkBlindPlus()">' +
+        '<span>＋1타</span><small>화면 아무 곳이나 눌러도 한 타 올라갑니다</small>' +
+      '</button>' +
+      '<div class="pgmk-bottom">' +
+        '<button type="button" class="pgmk-minus" id="pgmkMinus" onclick="pgmkBlindMinus()">−1 취소</button>' +
+        '<button type="button" class="pgmk-voice on" id="pgmkVoice" onclick="pgmkBlindToggleVoice()" aria-pressed="true">🔊 현재 타수 읽기 ON</button>' +
+      '</div>' +
+      '<p class="pgmk-note">탭할 때마다 진동이 울리고, 켜 두면 지금 타수를 우리말 수로 읽어 줍니다 — 예: 일흔두 타</p>';
+    document.body.appendChild(ov);
+  }
+
+  function paint() {
+    var holeEl = $("pgmkHole");
+    if (holeEl) {
+      var key = curKey();
+      var par = 3;
+      try { par = key ? mkPar(key) : 3; } catch (e) {}
+      holeEl.textContent = (MK.curC + "코스 " + MK.curH + "번 홀 · Par " + par);
+    }
+    var box = $("pgmkPlayers");
+    if (box) {
+      var h = "";
+      for (var i = 0; i < 4; i++) {
+        h += '<button type="button" class="pgmk-pl' + (i === B.pi ? " on" : "") + '" data-pi="' + i + '" onclick="pgmkBlindPick(' + i + ')">' + esc(playerName(i)) + '</button>';
+      }
+      box.innerHTML = h;
+    }
+    var n = $("pgmkNum");
+    if (n) { var v = curVal(); n.textContent = (v == null) ? "–" : String(v); }
+    var vb = $("pgmkVoice");
+    if (vb) {
+      vb.classList.toggle("on", B.voiceOn);
+      vb.setAttribute("aria-pressed", B.voiceOn ? "true" : "false");
+      vb.textContent = B.voiceOn ? "🔊 현재 타수 읽기 ON" : "🔇 현재 타수 읽기 OFF";
+    }
+  }
+
+  window.pgmkBlindOpen = function () {
+    ensureOverlay();
+    B.open = true;
+    var ov = $("pgmkOverlay");
+    if (ov) { ov.classList.add("open"); ov.setAttribute("aria-hidden", "false"); }
+    document.body.classList.add("pgmk-on");
+    try {
+      var used = mkUsedPlayers();
+      if (used.length && used.indexOf(B.pi) < 0) B.pi = used[0];
+    } catch (e) {}
+    paint();
+    vibe(10);
+  };
+
+  window.pgmkBlindClose = function () {
+    B.open = false;
+    var ov = $("pgmkOverlay");
+    if (ov) { ov.classList.remove("open"); ov.setAttribute("aria-hidden", "true"); }
+    document.body.classList.remove("pgmk-on");
+  };
+
+  window.pgmkBlindPick = function (pi) {
+    B.pi = Math.max(0, Math.min(3, Number(pi) || 0));
+    paint();
+    vibe(7);
+  };
+
+  window.pgmkBlindPlus = function () {
+    var key = curKey();
+    if (!key) return;
+    try { mkTap(B.pi, 1); } catch (e) { return; }
+    vibe(14);
+    var v = curVal();
+    if (B.voiceOn && v != null) speakText(koNum(v) + " 타");
+    paint();
+  };
+
+  window.pgmkBlindMinus = function () {
+    var key = curKey();
+    if (!key) return;
+    var v = curVal();
+    if (v == null) return;
+    try {
+      if (v <= 1) {
+        var e = mkEntry(B.pi, key);
+        e.v = "";
+        mkAfter();
+        if (B.voiceOn) speakText("취소했습니다");
+      } else {
+        mkSet(B.pi, v - 1);
+        if (B.voiceOn) speakText(koNum(v - 1) + " 타");
+      }
+    } catch (err) { return; }
+    vibe(10);
+    paint();
+  };
+
+  window.pgmkBlindMove = function (d) {
+    try { mkMove(d); } catch (e) {}
+    paint();
+    vibe(7);
+  };
+
+  window.pgmkBlindToggleVoice = function () {
+    B.voiceOn = !B.voiceOn;
+    paint();
+    vibe(8);
+  };
+
+  window.pgmkBlindState = function () {
+    return { open: B.open, pi: B.pi, voiceOn: B.voiceOn, value: curVal(), hole: (MK.curC + MK.curH), name: playerName(B.pi) };
+  };
+
+  function boot() { try { ensureBtn(); } catch (e) {} }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { setTimeout(boot, 200); });
+  else setTimeout(boot, 200);
+  setInterval(function () { if (!B.open) { try { ensureBtn(); } catch (e) {} } }, 1200);
+})();
+
 </script>
 </body>
 </html>

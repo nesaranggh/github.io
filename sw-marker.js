@@ -1,12 +1,13 @@
-/* 파크골프 기록원 · 심판 스코어카드 — 전용 Service Worker (v1.42 · 2026-12-09)
+/* 파크골프 기록원 · 심판 스코어카드 — 전용 Service Worker (v1.43 · 2026-12-19)
    기록원 앱(marker.html)만 독립적으로 관리합니다.
-   - 캐시: parkgolf-marker-2026-12-09-v142 (marker.html, manifest-marker.json, icon-marker.png, icon-marker-192.png 네 개만)
+   - 캐시: parkgolf-marker-2026-12-19-v143 (marker.html, manifest-marker.json, icon-marker.png, icon-marker-192.png 네 개만)
+   - v1.43 : 👁️ 눈 감고 타수 입력(＋1타 큰 탭존 · 진동 · 음성) — 캐시 이름을 올려 새 화면을 바로 받습니다.
    - v1.42 : 📱 두 손가락 핀치 줌 허용(viewport 확대·축소 제한 해제) — 캐시 이름을 올려 새 화면을 바로 받습니다.
    - 다른 앱(비밀병기·범용·예약 허브)의 파일과 캐시에는 손대지 않습니다.
    - 전략: 네트워크 우선(network-first). 항상 최신 파일을 먼저 받고,
            인터넷이 없을 때만 캐시로 대신합니다. (오래된 버전이 눌러앉지 않음) */
 
-var MK_CACHE = "parkgolf-marker-2026-12-09-v142";
+var MK_CACHE = "parkgolf-marker-2026-12-19-v143";
 var MK_CACHE_PREFIX = "parkgolf-marker-";
 var MK_FILES = ["./marker.html", "./manifest-marker.json", "./icon-marker.png", "./icon-marker-192.png"];
 

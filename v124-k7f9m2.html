@@ -6,6 +6,18 @@
         5H 스위스 에디토리얼 · 6H 파크일보 1면 · 7H 달빛 라운딩 · 8H 마스터즈 명판 · 9H 팝 아트 포스터
      ④ 버튼 ID·클릭·동적 카운트·저장 키 그대로 · 외부 이미지 0. v2.48 / sw v252 -->
 <!DOCTYPE html>
+<!-- v2.51 : 🏆 시즌 리그 · 📺 관전 전광판 + 실시간 성우 중계 · 👁️ 눈 감고 타수 입력 — 2026-12-19 (벤치마킹 4단계 최종 완결)
+     ① 🏆 시즌 리그 (4 성적 안 「🏆 시즌」 판) — 6 기록(state.history)의 이번 시즌 라운드로
+        정규 예선(18홀 환산 평균) → 상위 8명 결선(시즌 베스트 18홀 환산) → 명예의 전당(결선 1~3위) 사다리 표.
+        · 🔄 재도전 라운드 — 결선 마지노선(8위 평균) 기준선과 탈락자 재도전 현황
+        · ⛳ 구장 대항전 — 라운드 장소(구장)별 팀 대결(그 구장 베스트 3명 합계)
+        · 연령부 토글 ~67년생부 / 68년생~부 + 🎂 출생연도 기록(state.memberBirth · 기존 상태 키에 함께 저장)
+     ② 📺 관전 전광판 + 실시간 성우 중계 (4 성적) — 교실 TV·대형 화면용 큰 글씨 실시간 순위표.
+        순위(순서)가 실제로 바뀐 경우에만 speechSynthesis(ko-KR)로 "현재 1위 ○○ 님, 64타. 2위 …" 낭독.
+     ③ 👁️ 눈 감고 타수 입력 (4 성적 · 6 기록) — 화면 넓은 영역 전체가 +1타 탭존, −1 취소 버튼 별도,
+        navigator.vibrate 진동, 현재 타수를 우리말 수로 읽어 주기("일흔두 타") 토글.
+     · 기존 저장 키(parkgolf_draw_v1_state)·자료·주소·다른 탭 화면은 건드리지 않았습니다(덧붙이기만).
+     · 타사 서비스명·상표·고유 용어를 빌려오지 않고 우리말 이름으로만 새로 만들었습니다. v2.51 / sw v255 -->
 <!-- v2.50 : 🎖️ 회원 6단계 등급 배지 · 🏆 이 구장 챔피언 · 🎯 9 학교 4주 과제 도장 · 🛡️ 3 조편성 안전장치 2종 — 2026-12-19 (벤치마킹 3단계)
      ① 🎖️ 회원 6단계 등급 — 6 기록(state.history)의 누적 라운드 횟수·18홀 환산 평균 타수로
         6단계 순우리말 등급(씨앗 → 첫걸음 → 단골 → 숙련 → 고수 → 명인)을 매깁니다.
@@ -12847,6 +12859,293 @@ select.cst-in:not(.tiny) {
 }
 
 </style>
+<style id="v251Css">
+/* =====================================================================
+   v2.51(비밀병기) / v1.66b(범용) — 벤치마킹 4단계 (최종 완결)
+   ① 🏆 시즌 리그 — 4 성적 안 「🏆 시즌」 판: 정규 예선 → 상위 8명 결선 → 명예의 전당 사다리,
+      🔄 재도전 라운드(탈락자 전용), ⛳ 구장 대항전, 연령부(~67년생부 / 68년생~부) 토글
+   ② 📺 관전 전광판 + 실시간 성우 중계 (4 성적)
+   ③ 👁️ 눈 감고 타수 입력 +1타 큰 탭존 (4 성적 · 6 기록)
+   모든 이름은 우리말 새 이름 — 타사 서비스명·상표·고유 용어 0건.
+   ===================================================================== */
+
+/* ---------- 4 성적 머리 — 시즌 리그 버튼(세 번째 칸, 한 줄 전체) ---------- */
+#pgslPaneBtn { grid-column: 1 / -1; }
+.pgsl-pb-sub { font-weight: 800; font-size: 11.5px; }
+
+/* 빠른 도구 두 칸 — 관전 전광판 · 눈 감고 타수 입력 */
+.pgsl-quick { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin: 0 0 10px; }
+.pgsl-qb {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  min-height: 56px; padding: 8px 5px; border-radius: 13px; border: 1.6px solid #cbd5e1;
+  background: #fff; color: #0f172a; cursor: pointer; font-family: inherit;
+  -webkit-tap-highlight-color: transparent; word-break: keep-all;
+}
+.pgsl-qb b { font-size: 13px; font-weight: 900; letter-spacing: -0.4px; }
+.pgsl-qb small { font-size: 10.5px; font-weight: 800; color: #64748b; }
+.pgsl-qb:active { transform: translateY(1px); background: #f1f5f9; }
+
+/* 6 기록 탭 — 눈 감고 타수 입력 바로 열기 */
+.pgbl-histbtn {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  width: 100%; min-height: 54px; margin: 8px 0 4px; padding: 8px 10px; border-radius: 13px;
+  border: 1.8px solid #0d9488; background: #ecfeff; color: #0f766e; cursor: pointer;
+  font-family: inherit; font-size: 13px; font-weight: 900; letter-spacing: -0.4px;
+}
+.pgbl-histbtn small { font-size: 10.5px; font-weight: 800; color: #0f766e; opacity: .8; }
+.pgbl-histbtn:active { transform: translateY(1px); }
+
+/* ---------- 🏆 시즌 리그 판 ---------- */
+.pgsl-pane { margin-top: 2px; }
+.pgsl-hero {
+  background: linear-gradient(135deg, #0b1f17 0%, #14532d 55%, #1d6b3c 100%);
+  border: 2px solid #d4af37; border-radius: 18px; padding: 15px 14px 13px; color: #f8fafc;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, .28);
+}
+.pgsl-kick { font-size: 10px; font-weight: 900; letter-spacing: 2px; color: #fde68a; text-transform: uppercase; }
+.pgsl-h1 { margin: 4px 0 6px; font-size: 24px; font-weight: 900; letter-spacing: -1px; color: #fff; line-height: 1.15; }
+.pgsl-sub { margin: 0; font-size: 12.5px; font-weight: 700; line-height: 1.55; color: #d1fae5; word-break: keep-all; }
+.pgsl-steps { display: flex; gap: 6px; margin-top: 10px; }
+.pgsl-steps i {
+  flex: 1 1 0; text-align: center; font-style: normal; font-size: 10.5px; font-weight: 900;
+  background: rgba(255, 255, 255, .1); border: 1px solid rgba(253, 230, 138, .45);
+  border-radius: 10px; padding: 6px 2px; color: #fef3c7; white-space: nowrap; letter-spacing: -0.4px;
+}
+.pgsl-steps b {
+  display: inline-block; width: 15px; height: 15px; line-height: 15px; border-radius: 50%;
+  background: #d4af37; color: #1a2e1a; font-size: 9.5px; margin-right: 3px; text-align: center;
+}
+
+.pgsl-views { display: flex; gap: 6px; margin-top: 10px; }
+.pgsl-views button {
+  flex: 1 1 0; min-height: 42px; padding: 6px 4px; border-radius: 12px; border: 1.6px solid #cbd5e1;
+  background: #fff; color: #334155; font-family: inherit; font-size: 11.5px; font-weight: 900;
+  letter-spacing: -0.5px; cursor: pointer; word-break: keep-all; line-height: 1.25;
+}
+.pgsl-views button.on { background: #14532d; color: #fff; border-color: #d4af37; box-shadow: 0 4px 10px rgba(20, 83, 45, .28); }
+.pgsl-views button:active { transform: translateY(1px); }
+
+.pgsl-agerow { margin-top: 9px; }
+.pgsl-agelab { display: block; font-size: 10.5px; font-weight: 900; color: #64748b; letter-spacing: .5px; margin: 0 0 4px 2px; }
+.pgsl-ages { display: flex; gap: 5px; }
+.pgsl-ages button {
+  flex: 1 1 0; min-height: 38px; padding: 5px 2px; border-radius: 999px; border: 1.5px solid #cbd5e1;
+  background: #fff; color: #334155; font-family: inherit; font-size: 11.5px; font-weight: 900;
+  letter-spacing: -0.5px; white-space: nowrap; cursor: pointer;
+}
+.pgsl-ages button.on { background: #b45309; color: #fff; border-color: #b45309; }
+.pgsl-ages button:active { transform: translateY(1px); }
+
+.pgsl-birthrow { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-top: 8px; }
+.pgsl-birthbtn {
+  display: inline-flex; align-items: center; gap: 5px; min-height: 38px; padding: 6px 10px;
+  border-radius: 10px; border: 1.5px solid #94a3b8; background: #f8fafc; color: #1e293b;
+  font-family: inherit; font-size: 12px; font-weight: 900; cursor: pointer;
+}
+.pgsl-birthbtn i { font-style: normal; font-size: 10.5px; font-weight: 900; color: #b45309; background: #fef3c7; border-radius: 999px; padding: 1px 6px; }
+.pgsl-birthhint { flex: 1 1 150px; font-size: 10.5px; font-weight: 700; color: #64748b; line-height: 1.4; word-break: keep-all; }
+.pgsl-birthbox { margin-top: 8px; background: #fff; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 10px; }
+.pgsl-bh { font-size: 12.5px; font-weight: 900; color: #0f172a; margin-bottom: 7px; }
+.pgsl-bh em { font-style: normal; font-size: 10.5px; font-weight: 700; color: #64748b; margin-left: 4px; }
+.pgsl-bgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+.pgsl-bi { display: flex; align-items: center; gap: 5px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 5px 7px; min-width: 0; }
+.pgsl-bi span { flex: 1 1 auto; min-width: 0; font-size: 12px; font-weight: 900; color: #1e293b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pgsl-bi input { flex: 0 0 54px; width: 54px; height: 34px; border: 1.5px solid #cbd5e1; border-radius: 8px; text-align: center; font-size: 14px; font-weight: 900; color: #0f172a; background: #fff; font-family: inherit; padding: 0 2px; }
+.pgsl-bi input:focus { outline: 2px solid #2563eb; border-color: #2563eb; }
+.pgsl-bnote { margin: 8px 0 0; font-size: 10.5px; font-weight: 700; color: #64748b; line-height: 1.5; word-break: keep-all; }
+
+/* 명예의 전당 */
+.pgsl-hall { margin-top: 11px; background: linear-gradient(160deg, #1c1917 0%, #3b2f12 70%, #5b4315 100%); border: 1.5px solid #d4af37; border-radius: 16px; padding: 11px 10px; color: #fef3c7; }
+.pgsl-hall-hd { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; margin-bottom: 8px; }
+.pgsl-hall-hd span { font-size: 14px; font-weight: 900; color: #fde68a; letter-spacing: -0.5px; }
+.pgsl-hall-hd em { font-style: normal; font-size: 10.5px; font-weight: 800; color: #d6d3d1; }
+.pgsl-hall-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.pgsl-hallcard { background: rgba(255, 255, 255, .08); border: 1px solid rgba(253, 230, 138, .45); border-radius: 12px; padding: 8px 4px 7px; text-align: center; min-width: 0; }
+.pgsl-hallcard.c1 { background: linear-gradient(180deg, rgba(250, 204, 21, .28), rgba(255, 255, 255, .06)); border-color: #fde047; box-shadow: 0 0 0 1px rgba(253, 224, 71, .35) inset; }
+.pgsl-hallcard .cr { display: block; font-size: 20px; line-height: 1.1; }
+.pgsl-hallcard b { display: block; font-size: 13.5px; font-weight: 900; color: #fff; letter-spacing: -0.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pgsl-hallcard i { display: block; font-style: normal; font-size: 10px; font-weight: 800; color: #fde68a; line-height: 1.35; word-break: keep-all; }
+.pgsl-hallcard small { display: block; font-size: 9.5px; font-weight: 700; color: #e7e5e4; margin-top: 2px; line-height: 1.35; word-break: keep-all; }
+.pgsl-hallcard u { display: inline-block; text-decoration: none; font-size: 9.5px; font-weight: 800; color: #fca5a5; margin-top: 2px; }
+.pgsl-hall-none { margin: 0; font-size: 11.5px; font-weight: 800; color: #e7e5e4; line-height: 1.5; }
+
+/* 사다리 표 */
+.pgsl-lad { margin-top: 11px; }
+.pgsl-sec-hd { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; margin: 12px 2px 2px; }
+.pgsl-sec-hd span { font-size: 15px; font-weight: 900; color: #0f172a; letter-spacing: -0.6px; }
+.pgsl-sec-hd em { font-style: normal; font-size: 10.5px; font-weight: 800; color: #64748b; }
+.pgsl-lrow {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 5px;
+  background: #fff; border: 1.4px solid #e2e8f0; border-radius: 12px; padding: 7px 8px; margin-top: 6px;
+  box-shadow: 0 2px 5px rgba(15, 23, 42, .05);
+}
+.pgsl-lrow.out { background: #f8fafc; }
+.pgsl-lrow.hofrow { border-color: #f59e0b; background: linear-gradient(90deg, #fffbeb, #ffffff 70%); }
+.pgsl-rank { flex: 0 0 40px; text-align: center; background: #0f172a; color: #fde68a; border-radius: 10px; padding: 4px 0 3px; }
+.pgsl-rank small { display: block; font-size: 9px; font-weight: 800; color: #cbd5e1; line-height: 1.1; }
+.pgsl-rank b { display: block; font-size: 17px; font-weight: 900; line-height: 1.1; }
+.pgsl-lrow.out .pgsl-rank { background: #64748b; color: #e2e8f0; }
+.pgsl-who { flex: 1 1 112px; min-width: 0; }
+.pgsl-who b { display: block; font-size: 14px; font-weight: 900; color: #0f172a; letter-spacing: -0.4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pgsl-who span { display: block; font-size: 10px; font-weight: 700; color: #64748b; line-height: 1.35; }
+.pgsl-arrow { flex: 0 0 auto; font-size: 12px; font-weight: 900; color: #94a3b8; }
+.pgsl-final { flex: 0 0 auto; border-radius: 10px; padding: 4px 7px; text-align: center; line-height: 1.15; }
+.pgsl-final small { display: block; font-size: 8.5px; font-weight: 800; opacity: .8; }
+.pgsl-final b { display: block; font-size: 12.5px; font-weight: 900; white-space: nowrap; }
+.pgsl-final span { display: block; font-size: 9px; font-weight: 800; opacity: .85; white-space: nowrap; }
+.pgsl-final.ok { background: #dcfce7; color: #14532d; border: 1px solid #86efac; }
+.pgsl-final.out { background: #f1f5f9; color: #64748b; border: 1px solid #cbd5e1; }
+.pgsl-hof { flex: 0 0 auto; border-radius: 999px; padding: 4px 8px; font-size: 10px; font-weight: 900; white-space: nowrap; }
+.pgsl-hof.in { background: linear-gradient(135deg, #b45309, #f59e0b); color: #fff; border: 1px solid #fde047; }
+.pgsl-hof.none { background: #f8fafc; color: #cbd5e1; border: 1px dashed #cbd5e1; }
+.pgsl-cut { text-align: center; font-size: 10.5px; font-weight: 900; color: #b45309; margin: 7px 0 2px; position: relative; }
+.pgsl-cut span { background: #fef3c7; border: 1px dashed #f59e0b; border-radius: 999px; padding: 2px 10px; display: inline-block; }
+.pgsl-note { margin: 9px 0 0; font-size: 11px; font-weight: 700; line-height: 1.55; color: #475569; background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 10px; padding: 8px 10px; word-break: keep-all; }
+.pgsl-exnote { margin: 7px 0 0; font-size: 10.5px; font-weight: 800; color: #b45309; line-height: 1.5; word-break: keep-all; }
+
+/* 재도전 라운드 */
+.pgsl-rrow {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 5px;
+  background: #fff; border: 1.4px solid #e2e8f0; border-radius: 12px; padding: 7px 8px; margin-top: 6px;
+}
+.pgsl-rrow .rn { flex: 0 0 28px; height: 28px; line-height: 28px; text-align: center; border-radius: 50%; background: #b45309; color: #fff; font-size: 13px; font-weight: 900; }
+.pgsl-rrow .who { flex: 1 1 104px; min-width: 0; }
+.pgsl-rrow .who b { display: block; font-size: 14px; font-weight: 900; color: #0f172a; }
+.pgsl-rrow .who span { display: block; font-size: 10px; font-weight: 700; color: #64748b; }
+.pgsl-rrow .rt { flex: 0 0 auto; text-align: right; }
+.pgsl-rrow .rt small { display: block; font-size: 8.5px; font-weight: 800; color: #94a3b8; }
+.pgsl-rrow .rt b { display: block; font-size: 14px; font-weight: 900; color: #0f172a; }
+.pgsl-tag { flex: 0 0 100%; font-size: 10px; font-weight: 900; border-radius: 8px; padding: 3px 7px; text-align: center; }
+.pgsl-tag.ok { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+.pgsl-tag.wait { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+
+/* 구장 대항전 */
+.pgsl-brow {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 5px;
+  background: #fff; border: 1.4px solid #e2e8f0; border-radius: 12px; padding: 8px; margin-top: 6px;
+}
+.pgsl-brow.r1 { border-color: #f59e0b; background: linear-gradient(90deg, #fffbeb, #ffffff 70%); }
+.pgsl-brow .rn { flex: 0 0 30px; height: 30px; line-height: 30px; text-align: center; border-radius: 50%; background: #14532d; color: #fde68a; font-size: 14px; font-weight: 900; }
+.pgsl-brow .bp { flex: 1 1 120px; min-width: 0; }
+.pgsl-brow .bp b { display: block; font-size: 13.5px; font-weight: 900; color: #0f172a; line-height: 1.3; word-break: keep-all; }
+.pgsl-brow .bp span { display: block; font-size: 10px; font-weight: 700; color: #64748b; }
+.pgsl-brow .bscore { flex: 0 0 auto; text-align: right; }
+.pgsl-brow .bscore small { display: block; font-size: 8.5px; font-weight: 800; color: #94a3b8; }
+.pgsl-brow .bscore b { display: block; font-size: 16px; font-weight: 900; color: #14532d; }
+.pgsl-brow .bteam { flex: 0 0 100%; font-size: 10.5px; font-weight: 800; color: #334155; background: #f1f5f9; border-radius: 8px; padding: 4px 7px; line-height: 1.45; word-break: keep-all; }
+
+/* 빈 상태 */
+.pgsl-empty { margin-top: 11px; background: #fff; border: 1.5px dashed #cbd5e1; border-radius: 14px; padding: 18px 14px; text-align: center; }
+.pgsl-emp-ic { font-size: 30px; }
+.pgsl-empty b { display: block; margin-top: 6px; font-size: 14px; font-weight: 900; color: #0f172a; }
+.pgsl-empty p { margin: 6px 0 0; font-size: 11.5px; font-weight: 700; color: #64748b; line-height: 1.55; word-break: keep-all; }
+
+/* =====================================================================
+   📺 관전 전광판 — 교실 TV·대형 화면용 큰 글씨 실시간 순위표
+   ===================================================================== */
+.pgsp-ov {
+  position: fixed; inset: 0; z-index: 99990; display: none; flex-direction: column;
+  background: radial-gradient(120% 90% at 50% 0%, #0b3b26 0%, #04160e 55%, #020a06 100%);
+  color: #f8fafc; padding: 12px 12px calc(10px + env(safe-area-inset-bottom));
+  overflow: auto; -webkit-overflow-scrolling: touch;
+}
+.pgsp-ov.open { display: flex; }
+body.pgsp-on { overflow: hidden !important; }
+.pgsp-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.pgsp-live { display: inline-flex; align-items: center; gap: 6px; background: #dc2626; color: #fff; font-weight: 900; font-size: 13px; padding: 4px 10px; border-radius: 999px; letter-spacing: 1.5px; }
+.pgsp-live i { width: 8px; height: 8px; border-radius: 50%; background: #fff; animation: pgspBlink 1s infinite; }
+@keyframes pgspBlink { 0%, 100% { opacity: 1; } 50% { opacity: .22; } }
+.pgsp-evtxt { flex: 1 1 110px; min-width: 0; }
+.pgsp-evtxt b { display: block; font-size: 15px; font-weight: 900; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pgsp-evtxt span { display: block; font-size: 10.5px; font-weight: 800; color: #86efac; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pgsp-btns { display: flex; gap: 5px; flex: 0 0 auto; margin-left: auto; }
+@media (max-width: 560px) {
+  .pgsp-top { row-gap: 7px; }
+  .pgsp-evtxt { order: 3; flex: 1 1 100%; }
+  .pgsp-evtxt b { font-size: 17px; }
+}
+.pgsp-vbtn { border: 1.5px solid #86efac; background: rgba(134, 239, 172, .14); color: #bbf7d0; font-family: inherit; font-weight: 900; font-size: 11px; border-radius: 10px; padding: 7px 8px; cursor: pointer; white-space: nowrap; }
+.pgsp-vbtn i { font-style: normal; color: #fde68a; }
+.pgsp-vbtn:not(.on) { border-color: #64748b; color: #94a3b8; background: transparent; }
+.pgsp-x { border: 1.5px solid #475569; background: rgba(255, 255, 255, .08); color: #e2e8f0; font-family: inherit; font-weight: 900; font-size: 11px; border-radius: 10px; padding: 7px 9px; cursor: pointer; white-space: nowrap; }
+
+.pgsp-podium { display: grid; grid-template-columns: 1fr 1.18fr 1fr; gap: 6px; align-items: end; margin-top: 12px; }
+.pgsp-pod { background: rgba(255, 255, 255, .06); border: 1.5px solid rgba(212, 175, 55, .45); border-radius: 14px; padding: 8px 3px 7px; text-align: center; min-width: 0; }
+.pgsp-pod.p1 { order: 2; border-color: #fde047; background: linear-gradient(180deg, rgba(250, 204, 21, .24), rgba(255, 255, 255, .05)); padding: 12px 3px 10px; }
+.pgsp-pod.p2 { order: 1; }
+.pgsp-pod.p3 { order: 3; }
+.pgsp-pod.empty { opacity: .55; }
+.pgsp-pod-rk { display: block; font-size: 11.5px; font-weight: 900; color: #fde68a; }
+.pgsp-pod-nm { display: block; font-size: 17px; font-weight: 900; color: #fff; line-height: 1.2; letter-spacing: -0.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pgsp-pod-tot { display: block; font-size: 30px; font-weight: 900; color: #fef08a; line-height: 1.05; letter-spacing: -1px; }
+.pgsp-pod.p1 .pgsp-pod-tot { font-size: 36px; }
+.pgsp-pod-tot small { font-size: 12px; font-weight: 900; margin-left: 1px; }
+
+.pgsp-list { margin-top: 10px; }
+.pgsp-row { display: flex; align-items: center; gap: 7px; padding: 8px 8px; border-bottom: 1px solid rgba(134, 239, 172, .18); border-radius: 8px; }
+.pgsp-row.top1 { background: rgba(250, 204, 21, .14); }
+.pgsp-row.top2 { background: rgba(226, 232, 240, .08); }
+.pgsp-row.top3 { background: rgba(251, 146, 60, .1); }
+.pgsp-rk { flex: 0 0 42px; text-align: center; font-size: 18px; font-weight: 900; color: #fde68a; }
+.pgsp-nm { flex: 1 1 auto; min-width: 0; font-size: 20px; font-weight: 900; color: #fff; letter-spacing: -0.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pgsp-tot { flex: 0 0 auto; font-size: 26px; font-weight: 900; color: #fef08a; letter-spacing: -1px; }
+.pgsp-tot small { font-size: 11px; font-weight: 900; margin-left: 1px; }
+.pgsp-diff { flex: 0 0 42px; text-align: right; font-style: normal; font-weight: 900; font-size: 14px; }
+.pgsp-diff.under { color: #f87171; }
+.pgsp-diff.even { color: #e2e8f0; }
+.pgsp-diff.over { color: #93c5fd; }
+.pgsp-empty { text-align: center; font-size: 13px; font-weight: 800; color: #86efac; padding: 20px 8px; line-height: 1.6; }
+.pgsp-foot { margin-top: auto; padding-top: 10px; text-align: center; font-size: 10.5px; font-weight: 800; color: #86efac; line-height: 1.4; }
+
+@media (min-width: 640px) {
+  .pgsp-pod-nm { font-size: 28px; }
+  .pgsp-pod-tot { font-size: 44px; }
+  .pgsp-pod.p1 .pgsp-pod-tot { font-size: 56px; }
+  .pgsp-nm { font-size: 30px; }
+  .pgsp-tot { font-size: 38px; }
+  .pgsp-rk { font-size: 24px; flex-basis: 52px; }
+}
+
+/* =====================================================================
+   👁️ 눈 감고 타수 입력 — 화면 넓은 영역 전체가 +1타 탭존
+   ===================================================================== */
+.pgbl-ov {
+  position: fixed; inset: 0; z-index: 99995; display: none; flex-direction: column;
+  background: radial-gradient(120% 100% at 50% 0%, #1e3a8a 0%, #0f172a 60%, #020617 100%);
+  color: #f8fafc; padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+}
+.pgbl-ov.open { display: flex; }
+body.pgbl-on { overflow: hidden !important; }
+.pgbl-top { display: flex; align-items: center; gap: 8px; }
+.pgbl-title { flex: 1 1 auto; font-size: 16px; font-weight: 900; color: #fde68a; letter-spacing: -0.5px; }
+.pgbl-x { border: 1.5px solid #64748b; background: rgba(255, 255, 255, .08); color: #e2e8f0; font-family: inherit; font-weight: 900; border-radius: 10px; padding: 8px 12px; font-size: 12px; cursor: pointer; }
+.pgbl-pick { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; align-items: center; }
+#pgblPlayer { flex: 1 1 140px; min-width: 0; min-height: 44px; border-radius: 10px; border: 1.5px solid #60a5fa; background: #0b1a3a; color: #fff; font-family: inherit; font-size: 15px; font-weight: 900; padding: 6px 8px; }
+.pgbl-fields { display: flex; gap: 5px; }
+.pgbl-field { min-width: 42px; min-height: 42px; border-radius: 10px; border: 1.5px solid #64748b; background: rgba(255, 255, 255, .06); color: #cbd5e1; font-family: inherit; font-weight: 900; font-size: 13px; padding: 4px 8px; cursor: pointer; }
+.pgbl-field.on { background: #2563eb; border-color: #93c5fd; color: #fff; }
+.pgbl-now { text-align: center; margin-top: 6px; }
+.pgbl-who { font-size: 13px; font-weight: 800; color: #93c5fd; }
+.pgbl-num { line-height: 1; margin-top: 2px; }
+.pgbl-num b { font-size: 72px; font-weight: 900; color: #fef08a; letter-spacing: -2px; }
+.pgbl-num span { font-size: 20px; font-weight: 900; color: #fde68a; margin-left: 4px; }
+.pgbl-zone {
+  flex: 1 1 auto; min-height: 150px; width: 100%; margin-top: 8px; border-radius: 22px;
+  border: 2.5px solid #fde047; background: linear-gradient(180deg, rgba(37, 99, 235, .55), rgba(29, 78, 216, .25));
+  color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation; font-family: inherit;
+}
+.pgbl-zone span { font-size: 54px; font-weight: 900; color: #fef08a; letter-spacing: -2px; text-shadow: 0 2px 0 rgba(0, 0, 0, .35); }
+.pgbl-zone small { font-size: 12.5px; font-weight: 800; color: #dbeafe; padding: 0 10px; word-break: keep-all; }
+.pgbl-zone:active { transform: scale(.992); background: linear-gradient(180deg, rgba(37, 99, 235, .82), rgba(29, 78, 216, .45)); }
+.pgbl-bottom { display: flex; gap: 8px; margin-top: 8px; }
+.pgbl-minus { flex: 1 1 0; min-height: 56px; border-radius: 14px; border: 1.8px solid #f87171; background: rgba(248, 113, 113, .14); color: #fecaca; font-family: inherit; font-size: 17px; font-weight: 900; cursor: pointer; }
+.pgbl-voice { flex: 1.35 1 0; min-height: 56px; border-radius: 14px; border: 1.8px solid #34d399; background: rgba(52, 211, 153, .15); color: #a7f3d0; font-family: inherit; font-size: 13.5px; font-weight: 900; cursor: pointer; }
+.pgbl-voice:not(.on) { border-color: #64748b; color: #94a3b8; background: transparent; }
+.pgbl-note { margin: 8px 0 0; text-align: center; font-size: 10.5px; font-weight: 800; color: #93c5fd; line-height: 1.45; }
+
+</style>
 </head>
 <body>
 <script>/* v2.36 : 앱을 다시 열어도 저장된 9홀 테마로 첫 화면부터 (pg_app_theme_v1 → h1~h9) */try{var _pt=localStorage.getItem("pg_app_theme_v1");var _al={classic:"h1",cherry:"h2",masters:"h8",autumn:"h4",winter:"h7"};if(_pt&&_al[_pt])_pt=_al[_pt];if(_pt&&/^h[2-9]$/.test(_pt)){document.documentElement.setAttribute("data-pg-theme",_pt);var _mc={h2:"#5c3144",h3:"#0f4e58",h4:"#a8492a",h5:"#ffffff",h6:"#f7f2e4",h7:"#101b30",h8:"#0f3d2a",h9:"#27356b"};var _m=document.querySelector('meta[name="theme-color"]');if(_m&&_mc[_pt])_m.setAttribute("content",_mc[_pt]);}}catch(e){}</script>
@@ -12878,7 +13177,7 @@ select.cst-in:not(.tiny) {
   <div class="header-top">
     <img class="brand-logo" src="icons/icon-pro-header.png?v=182" alt="파크골프 AI 프로 — 골드 월계관 마스터스 메달리언" width="40" height="40" decoding="async">
     <div class="title" id="headerTitle">파크골프 경기위원장 조편성</div>
-    <span class="badge-ver">v2.50</span>
+    <span class="badge-ver">v2.51</span>
   </div>
   <div class="sub-status" id="headerStatus">참석 0명 · 선택 홀 0개 · 직전 이력 없음</div>
 </div>
@@ -12933,7 +13232,7 @@ select.cst-in:not(.tiny) {
         </div>
         <div class="mbr-board-hd">
           <span class="mbr-kick">CLUBHOUSE · CLASSIC GREEN</span>
-          <span class="mbr-vol" id="mbrVol">v2.50</span>
+          <span class="mbr-vol" id="mbrVol">v2.51</span>
         </div>
         <!-- v1.52b : 🎒 초등학교 가을 운동회 간판 — 만국기 줄 · 청팀/백팀 간판 글씨 · 석회 트랙선 · 단풍잎·호루라기 (전부 인라인 SVG) -->
         <h2 class="mbr-sign" aria-label="클럽하우스 출석·출전 명단">
@@ -72621,7 +72920,7 @@ html[data-pg-theme="h9"] .pgt-prev{ border-width:2px; }
       </section>
     </div>
     <div class="pgt-sheet-ft">
-      <span class="ver">© 2026 파크골프슈퍼마니아 · v2.50</span>
+      <span class="ver">© 2026 파크골프슈퍼마니아 · v2.51</span>
       <button type="button" class="pgt-ok" onclick="pgThemeInfoClose()">확인했습니다</button>
     </div>
   </div>
@@ -82990,6 +83289,892 @@ html[data-pg-theme="h9"] .card-title { letter-spacing: 0; }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { setTimeout(boot, 300); });
   else setTimeout(boot, 300);
   setInterval(function () { try { refresh(); } catch (e) {} }, 1000);
+})();
+
+</script>
+<script id="v251Js">
+/* =====================================================================
+   v2.51(비밀병기) / v1.66b(범용) : 벤치마킹 4단계 (최종 완결)
+   ---------------------------------------------------------------------
+   ① 🏆 시즌 리그 (4 성적 안 「🏆 시즌」 판)
+      · 6 기록(state.history)의 이번 시즌 라운드를 모아
+        정규 예선(18홀 환산 평균 타수) → 상위 8명 결선(시즌 베스트 18홀 환산) → 명예의 전당(결선 1~3위)
+        사다리 표를 자동으로 매깁니다.
+      · 🔄 재도전 라운드 — 예선 탈락자 전용. 결선 마지노선(8위)의 예선 평균을 기준선으로
+        탈락자 중 시즌 베스트 순위와 재도전 가능 여부를 보여 줍니다.
+      · ⛳ 구장 대항전 — 라운드 장소(구장)별 팀 대결. 그 구장에서의 회원 베스트 3명 합계로 순위.
+      · 연령부 토글 — ~67년생부 / 68년생~부 (출생연도 기록 있는 회원 기준) · 🎂 출생연도 기록칸
+        (state.memberBirth · 기존 parkgolf_draw_v1_state 안에 함께 저장 · 새 저장 키 없음)
+   ② 📺 관전 전광판 + 실시간 성우 중계 (4 성적)
+      · 교실 TV·대형 화면용 큰 글씨 실시간 순위표. 순위(순서)가 실제로 바뀐 경우에만
+        speechSynthesis(ko-KR)로 "현재 1위 ○○○ 님, 64타. 2위 …" 를 읽어 줍니다(중복 도배 방지).
+   ③ 👁️ 눈 감고 타수 입력 (4 성적 · 6 기록 · marker.html 쪽은 별도 블록)
+      · 화면 넓은 영역 전체가 +1타 탭존, 별도 −1 취소 버튼, navigator.vibrate 진동,
+        현재 타수를 우리말 수로 읽어 주기("일흔두 타") 토글.
+   ---------------------------------------------------------------------
+   · 기존 저장 키·자료·다른 탭 화면은 건드리지 않았습니다(덧붙이기만).
+   · 타사 서비스명·상표·고유 용어를 빌려오지 않고 우리말 이름으로만 새로 만들었습니다.
+   ===================================================================== */
+(function () {
+  "use strict";
+  if (window.__pgSeasonInstalled) return;
+  window.__pgSeasonInstalled = true;
+
+  var CAP = 8;   /* 결선 진출 상위 N명 */
+
+  function $(id) { return document.getElementById(id); }
+  function st() { try { return (typeof state !== "undefined" && state) ? state : null; } catch (e) { return null; } }
+  function esc(v) {
+    return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) {
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
+    });
+  }
+  function toast(m) { try { showToast(m); } catch (e) {} }
+  function vibe(ms) { try { if (navigator.vibrate) navigator.vibrate(ms || 8); } catch (e) {} }
+  function num(v) { if (v === "" || v == null) return null; var n = parseInt(v, 10); return isNaN(n) ? null : n; }
+  function r1(v) { return Math.round(v * 10) / 10; }
+  function fmt1(v) { if (v == null) return "—"; var x = r1(v); return (Math.abs(x - Math.round(x)) < 0.05) ? String(Math.round(x)) : x.toFixed(1); }
+  function saveNow() { try { if (typeof saveState === "function") saveState(); } catch (e) {} }
+  function wrapFn(name, hook) {
+    if (typeof window[name] !== "function" || window["__pgSeasonWrap_" + name]) return;
+    window["__pgSeasonWrap_" + name] = true;
+    var orig = window[name];
+    window[name] = function () {
+      var r = orig.apply(this, arguments);
+      try { hook(); } catch (e) {}
+      return r;
+    };
+  }
+
+  /* =====================================================================
+     1. 시즌 자료 — 6 기록(state.history) 읽기
+     ===================================================================== */
+  function histList() { var s = st(); return (s && Array.isArray(s.history)) ? s.history : []; }
+
+  function hScoreTotal(sc) {
+    if (!sc) return null;
+    var d = num(sc.totalDirect);
+    if (d != null) return d;
+    var sum = 0, any = false;
+    ["a", "b", "c", "d"].forEach(function (k) { var n = num(sc[k]); if (n != null) { sum += n; any = true; } });
+    return any ? sum : null;
+  }
+  function hScoreHoles(sc, h) {
+    if (num(sc.totalDirect) != null) {
+      var hh = h ? Number(h.holes) : 0;
+      return (hh > 0 && hh <= 90) ? hh : 18;
+    }
+    var f = 0;
+    ["a", "b", "c", "d"].forEach(function (k) { if (num(sc[k]) != null) f++; });
+    if (f) return f * 9;
+    var hh2 = h ? Number(h.holes) : 0;
+    return (hh2 > 0 && hh2 <= 90) ? hh2 : 18;
+  }
+  function yearOf(h) { var m = /^(\d{4})/.exec(String((h && h.iso) || "")); return m ? Number(m[1]) : 0; }
+  function seasonYears() {
+    var ys = {};
+    histList().forEach(function (h) { var y = yearOf(h); if (y) ys[y] = 1; });
+    return Object.keys(ys).map(Number).sort(function (a, b) { return b - a; });
+  }
+  function seasonYear() {
+    var ys = seasonYears(), cy = new Date().getFullYear();
+    if (!ys.length) return cy;
+    if (ys.indexOf(cy) >= 0) return cy;
+    return ys[0];
+  }
+
+  /* ---------- 출생연도 (state.memberBirth) ---------- */
+  function birthMap() { var s = st(); if (!s) return {}; if (!s.memberBirth || typeof s.memberBirth !== "object") s.memberBirth = {}; return s.memberBirth; }
+  function birthOf(name) {
+    var y = birthMap()[name];
+    var n = parseInt(String(y == null ? "" : y).replace(/[^0-9]/g, ""), 10);
+    return (n >= 1900 && n <= 2024) ? n : null;
+  }
+  function ageGroupOf(name) { var b = birthOf(name); if (b == null) return ""; return b <= 1967 ? "a" : "b"; }
+  function allNames() {
+    var s = st(), set = {}, out = [];
+    function add(n) { n = String(n == null ? "" : n).trim(); if (n && !set[n]) { set[n] = 1; out.push(n); } }
+    (s && Array.isArray(s.members) ? s.members : []).forEach(function (m) { if (m) add(m.name); });
+    histList().forEach(function (h) { ((h && h.scores) || []).forEach(function (sc) { if (sc) add(sc.name); }); });
+    return out;
+  }
+
+  /* =====================================================================
+     2. 시즌 계산 — 예선 · 결선 · 명예의 전당 · 재도전 · 구장 대항전
+     ===================================================================== */
+  function buildSeason(ageFilter) {
+    var year = seasonYear();
+    var entries = histList().filter(function (h) { return h && yearOf(h) === year; });
+    var stats = {}, roundCount = 0;
+
+    entries.forEach(function (h) {
+      if (!Array.isArray(h.scores)) return;
+      var any = false;
+      h.scores.forEach(function (sc) {
+        if (!sc || !sc.name) return;
+        var nm = String(sc.name).trim();
+        if (!nm) return;
+        var t = hScoreTotal(sc); if (t == null) return;
+        var holes = hScoreHoles(sc, h); if (!(holes > 0)) return;
+        var v18 = t * 18 / holes;
+        var o = stats[nm] || (stats[nm] = { name: nm, rounds: 0, sum: 0, best: null, bestInfo: null });
+        o.rounds++; o.sum += v18; any = true;
+        if (o.best == null || v18 < o.best - 1e-9) {
+          o.best = v18;
+          o.bestInfo = { v18: v18, total: t, holes: holes, iso: h.iso || "", place: h.place || "", title: h.title || "" };
+        }
+      });
+      if (any) roundCount++;
+    });
+
+    var list = Object.keys(stats).map(function (k) { var o = stats[k]; o.avg18 = o.rounds ? o.sum / o.rounds : null; o.birth = birthOf(o.name); return o; });
+    var excluded = 0;
+    if (ageFilter === "a" || ageFilter === "b") {
+      list = list.filter(function (o) {
+        var g = ageGroupOf(o.name);
+        if (g === ageFilter) return true;
+        if (!g) excluded++;
+        return false;
+      });
+    }
+    list.sort(function (a, b) {
+      return (a.avg18 - b.avg18) || (a.best - b.best) || (b.rounds - a.rounds) || String(a.name).localeCompare(String(b.name), "ko");
+    });
+    list.forEach(function (o, i) { o.qualRank = i + 1; o.qualified = i < CAP; o.finalRank = 0; o.hof = false; });
+
+    var finalists = list.filter(function (o) { return o.qualified; });
+    finalists.sort(function (a, b) {
+      return (a.best - b.best) || (a.avg18 - b.avg18) || (b.rounds - a.rounds) || String(a.name).localeCompare(String(b.name), "ko");
+    });
+    finalists.forEach(function (o, i) { o.finalRank = i + 1; o.hof = i < 3; });
+
+    var cutAvg = (list.length > CAP) ? list[CAP - 1].avg18 : null;
+    var target = null;
+    if (cutAvg != null) target = Math.ceil(cutAvg - 1e-9) - 1;   /* 8위 평균을 이기려면 이 타수 이하 */
+
+    var eliminated = list.filter(function (o) { return !o.qualified; });
+    eliminated.sort(function (a, b) {
+      return (a.best - b.best) || (a.avg18 - b.avg18) || String(a.name).localeCompare(String(b.name), "ko");
+    });
+    eliminated.forEach(function (o, i) {
+      o.retryRank = i + 1;
+      o.retryOk = (target != null && o.best <= target + 1e-9);
+    });
+
+    /* ⛳ 구장 대항전 — 라운드 장소(place)별 팀 */
+    var teams = {}, noPlaceRounds = 0;
+    entries.forEach(function (h) {
+      if (!Array.isArray(h.scores)) return;
+      var place = String(h.place == null ? "" : h.place).trim();
+      var any = false;
+      var t = place ? (teams[place] || (teams[place] = { place: place, rounds: 0, members: {} })) : null;
+      h.scores.forEach(function (sc) {
+        if (!sc || !sc.name) return;
+        var nm = String(sc.name).trim();
+        if (!nm) return;
+        if (ageFilter === "a" || ageFilter === "b") { if (ageGroupOf(nm) !== ageFilter) return; }
+        var tot = hScoreTotal(sc); if (tot == null) return;
+        var holes = hScoreHoles(sc, h); if (!(holes > 0)) return;
+        var v18 = tot * 18 / holes;
+        any = true;
+        if (!t) return;
+        var m = t.members[nm];
+        if (!m || v18 < m.v18 - 1e-9) t.members[nm] = { name: nm, v18: v18, total: tot, holes: holes, iso: h.iso || "" };
+      });
+      if (any) { if (t) t.rounds++; else noPlaceRounds++; }
+    });
+    var battle = Object.keys(teams).map(function (k) {
+      var t = teams[k];
+      var mems = Object.keys(t.members).map(function (n) { return t.members[n]; })
+        .sort(function (a, b) { return (a.v18 - b.v18) || String(a.name).localeCompare(String(b.name), "ko"); });
+      var top = mems.slice(0, 3);
+      var score = top.reduce(function (a, m) { return a + m.v18; }, 0);
+      return { place: t.place, rounds: t.rounds, count: mems.length, top: top, score: r1(score) };
+    }).filter(function (t) { return t.count > 0; });
+    battle.sort(function (a, b) {
+      return (a.score - b.score) || (b.count - a.count) || (b.rounds - a.rounds) || String(a.place).localeCompare(String(b.place), "ko");
+    });
+    battle.forEach(function (t, i) { t.rank = i + 1; });
+
+    return {
+      year: year, cap: CAP, roundCount: roundCount, list: list, finalists: finalists,
+      eliminated: eliminated, excluded: excluded, cutAvg: cutAvg, target: target,
+      battle: battle, noPlaceRounds: noPlaceRounds
+    };
+  }
+
+  /* =====================================================================
+     3. 화면 만들기 — 4 성적 안 「🏆 시즌 리그」 판 · 빠른 도구 · 6 기록 버튼
+     ===================================================================== */
+  function ensureUI() {
+    if ($("pgslPane")) return;
+    var bar = document.querySelector("#tab-score .score-pane-bar");
+    if (bar && !$("pgslPaneBtn")) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "score-pane-btn pgsl-panebtn"; b.id = "pgslPaneBtn";
+      b.setAttribute("onclick", "pgSlOpen()");
+      b.innerHTML = '🏆 시즌 리그 <span class="spb-new">NEW</span><br><span class="pgsl-pb-sub">(정규 예선 → 결선 → 명예의 전당)</span>';
+      bar.appendChild(b);
+
+      var qb = document.createElement("div");
+      qb.id = "pgslQuickBar"; qb.className = "pgsl-quick";
+      qb.innerHTML =
+        '<button type="button" class="pgsl-qb" id="pgspOpenBtn" onclick="pgSpOpen()"><b>📺 관전 전광판</b><small>큰 화면 실시간 순위 · 성우 중계</small></button>' +
+        '<button type="button" class="pgsl-qb" id="pgblOpenBtn" onclick="pgBlOpen()"><b>👁️ 눈 감고 타수 입력</b><small>＋1타 큰 탭존 · 진동 · 음성</small></button>';
+      bar.parentNode.insertBefore(qb, bar.nextSibling);
+    }
+    var rec = $("scorePaneRec");
+    if (rec && !$("pgslPane")) {
+      var p = document.createElement("div");
+      p.id = "pgslPane"; p.className = "pgsl-pane"; p.style.display = "none";
+      p.innerHTML =
+        '<div class="pgsl-hero">' +
+          '<div class="pgsl-kick">Park Golf · Season League</div>' +
+          '<h2 class="pgsl-h1">🏆 <span id="pgslYear"></span> 시즌 리그</h2>' +
+          '<p class="pgsl-sub">6 기록(시즌 아카이브)에 쌓인 라운드로 <b>정규 예선 → 상위 8명 결선 → 명예의 전당</b> 사다리를 자동으로 매깁니다.</p>' +
+          '<div class="pgsl-steps"><i><b>1</b>정규 예선</i><i><b>2</b>결선 (상위 8명)</i><i><b>3</b>명예의 전당</i></div>' +
+        '</div>' +
+        '<div class="pgsl-views" id="pgslViews">' +
+          '<button type="button" data-v="ladder" class="on" onclick="pgSlView(\'ladder\')">🏆 시즌 사다리</button>' +
+          '<button type="button" data-v="retry" onclick="pgSlView(\'retry\')">🔄 재도전 라운드</button>' +
+          '<button type="button" data-v="course" onclick="pgSlView(\'course\')">⛳ 구장 대항전</button>' +
+        '</div>' +
+        '<div class="pgsl-agerow">' +
+          '<span class="pgsl-agelab">연령부로 나눠 보기</span>' +
+          '<div class="pgsl-ages" id="pgslAges">' +
+            '<button type="button" data-a="all" class="on" onclick="pgSlAge(\'all\')">전체</button>' +
+            '<button type="button" data-a="a" onclick="pgSlAge(\'a\')">~67년생부</button>' +
+            '<button type="button" data-a="b" onclick="pgSlAge(\'b\')">68년생~부</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="pgsl-birthrow">' +
+          '<button type="button" class="pgsl-birthbtn" id="pgslBirthBtn" onclick="pgSlToggleBirth()">🎂 출생연도 기록 <i id="pgslBirthCnt">0/0</i></button>' +
+          '<span class="pgsl-birthhint">출생연도를 넣으면 ~67년생부 / 68년생~부로 나눠 볼 수 있습니다.</span>' +
+        '</div>' +
+        '<div class="pgsl-birthbox" id="pgslBirthBox" style="display:none;"></div>' +
+        '<div id="pgslBody"></div>';
+      rec.parentNode.insertBefore(p, rec.nextSibling);
+    }
+    var hs = $("hstSaveBtn");
+    if (hs && hs.parentNode && !$("pgblHistBtn")) {
+      var hb = document.createElement("button");
+      hb.type = "button"; hb.id = "pgblHistBtn"; hb.className = "pgbl-histbtn";
+      hb.setAttribute("onclick", "pgBlOpen()");
+      hb.innerHTML = "👁️ 눈 감고 타수 입력 <small>이번 라운드 타수를 화면 안 보고 ＋1탭으로 · 진동 · 음성</small>";
+      hs.parentNode.insertBefore(hb, hs.nextSibling);
+    }
+  }
+
+  function stateOf() {
+    var s = st() || {};
+    var view = (s.seasonView === "retry" || s.seasonView === "course") ? s.seasonView : "ladder";
+    var age = (s.seasonAge === "a" || s.seasonAge === "b") ? s.seasonAge : "all";
+    return { view: view, age: age };
+  }
+
+  function medalOf(rank) { return rank === 1 ? "🥇" : rank === 2 ? "🥈" : rank === 3 ? "🥉" : "🏅"; }
+
+  function emptySeasonHtml(d, age) {
+    if (d.excluded && age !== "all") {
+      return '<div class="pgsl-empty"><div class="pgsl-emp-ic">🎂</div><b>이 연령부에 해당하는 회원이 아직 없습니다</b>' +
+        '<p>[전체]로 돌아가 보거나 <b>[🎂 출생연도 기록]</b>에서 출생연도를 넣어 주세요. 출생연도가 기록된 회원만 연령부에 들어갑니다.</p></div>';
+    }
+    return '<div class="pgsl-empty"><div class="pgsl-emp-ic">🏆</div><b>' + d.year + ' 시즌에 아직 라운드 기록이 없습니다</b>' +
+      '<p>4 성적에서 타수를 넣고 6 기록의 <b>[＋ 이번 라운드를 아카이브에 저장]</b>을 누르면, 그때부터 이번 시즌 예선 → 결선 → 명예의 전당 사다리가 자동으로 열립니다.</p></div>';
+  }
+
+  function exNoteHtml(d, age) {
+    if (!d.excluded || age === "all") return "";
+    return '<p class="pgsl-exnote">🎂 출생연도가 기록되지 않은 회원 ' + d.excluded + '명은 이 연령부에서 빠졌습니다 — [전체]에서 보입니다.</p>';
+  }
+
+  function ladderHtml(d, age) {
+    var h = "";
+    var hofs = d.finalists.filter(function (o) { return o.hof; });
+    h += '<div class="pgsl-hall" id="pgslHall">' +
+      '<div class="pgsl-hall-hd"><span>🏛️ 명예의 전당</span><em>' + d.year + ' 시즌 결선 1~3위</em></div>';
+    if (hofs.length) {
+      h += '<div class="pgsl-hall-cards">' + hofs.map(function (o) {
+        return '<div class="pgsl-hallcard c' + o.finalRank + '">' +
+          '<span class="cr">' + medalOf(o.finalRank) + '</span>' +
+          '<b>' + esc(o.name) + '</b>' +
+          '<i>결선 ' + o.finalRank + '위 · 베스트 ' + fmt1(o.best) + '타</i>' +
+          '<small>예선 ' + o.qualRank + '위 · 평균 ' + fmt1(o.avg18) + '타 · ' + o.rounds + '라운드</small>' +
+          (o.birth ? '<u>' + o.birth + '년생</u>' : '') +
+        '</div>';
+      }).join("") + '</div>';
+    } else {
+      h += '<p class="pgsl-hall-none">결선 진출자가 아직 없습니다.</p>';
+    }
+    h += '</div>';
+
+    h += '<div class="pgsl-sec-hd"><span>🪜 정규 예선 → 결선 → 명예의 전당</span><em>평균 타수가 낮을수록 위</em></div>';
+    h += '<div class="pgsl-lad" id="pgslLadder">';
+    d.list.forEach(function (o) {
+      h += '<div class="pgsl-lrow' + (o.qualified ? " q" : " out") + (o.hof ? " hofrow" : "") + '" data-name="' + esc(o.name) + '">' +
+        '<div class="pgsl-rank"><small>예선</small><b>' + o.qualRank + '</b></div>' +
+        '<div class="pgsl-who"><b>' + esc(o.name) + '</b><span>' + (o.birth ? o.birth + '년생 · ' : '') + o.rounds + '라운드 · 평균 ' + fmt1(o.avg18) + '타 · 베스트 ' + fmt1(o.best) + '타</span></div>' +
+        '<div class="pgsl-arrow">→</div>' +
+        (o.qualified
+          ? '<div class="pgsl-final ok"><small>결선</small><b>' + medalOf(o.finalRank) + ' ' + o.finalRank + '위</b><span>베스트 ' + fmt1(o.best) + '타</span></div>'
+          : '<div class="pgsl-final out"><small>결선</small><b>탈락</b><span>' + o.qualRank + '위 · 재도전 라운드</span></div>') +
+        '<div class="pgsl-arrow">→</div>' +
+        (o.hof ? '<div class="pgsl-hof in">🏆 명예의 전당</div>' : '<div class="pgsl-hof none">—</div>') +
+      '</div>';
+      if (o.qualRank === CAP && d.list.length > CAP) {
+        h += '<div class="pgsl-cut"><span>✂️ 결선 진출 마지노선 — 상위 ' + CAP + '명 (' + d.year + ' 시즌)</span></div>';
+      }
+    });
+    h += '</div>';
+    h += '<p class="pgsl-note"><b>규칙</b> — <b>정규 예선</b>은 이번 시즌 모든 아카이브 라운드를 18홀 환산으로 맞춘 평균 타수 순위입니다(36·27홀은 18홀 환산). 상위 <b>' + CAP + '명</b>이 <b>결선</b>에 올라가 시즌 <b>베스트 18홀 환산 타수</b>로 다시 겨루고(동타면 예선 평균), 결선 1~3위가 <b>명예의 전당</b>에 오릅니다. 결선 밖으로 밀린 회원은 <b>🔄 재도전 라운드</b>에서 한 번 더 기회를 잡습니다.</p>';
+    h += exNoteHtml(d, age);
+    return h;
+  }
+
+  function retryHtml(d, age) {
+    var h = '<div class="pgsl-sec-hd"><span>🔄 재도전 라운드</span><em>탈락자에게 다시 한 번 기회</em></div>';
+    if (!d.eliminated.length) {
+      var why = d.roundCount === 0 ? "이번 시즌 라운드 기록이 아직 없습니다."
+        : ("이번 시즌 출전 " + d.list.length + "명 모두 상위 " + CAP + "명 안에 들어 결선에 올랐습니다 — 탈락자가 없어 재도전 라운드가 열리지 않습니다.");
+      h += '<div class="pgsl-empty"><div class="pgsl-emp-ic">🔄</div><b>재도전 라운드가 아직 없습니다</b><p>' + why + '</p></div>';
+      h += exNoteHtml(d, age);
+      return h;
+    }
+    h += '<p class="pgsl-note">정규 예선 <b>상위 ' + CAP + '명</b> 밖으로 밀린 회원의 무대입니다. 결선 마지노선(예선 ' + CAP + '위)의 평균은 <b>' + fmt1(d.cutAvg) + '타</b> — 다음 라운드에서 <b>18홀 환산 ' + d.target + '타 이하</b>를 내면 결선에 다시 합류합니다. 아래 순위는 탈락자 중 <b>시즌 베스트 18홀 환산</b> 순입니다.</p>';
+    h += '<div id="pgslRetryList">';
+    d.eliminated.forEach(function (o) {
+      var gap = r1(o.best - d.target);
+      h += '<div class="pgsl-rrow" data-name="' + esc(o.name) + '">' +
+        '<span class="rn">' + o.retryRank + '</span>' +
+        '<div class="who"><b>' + esc(o.name) + '</b><span>예선 ' + o.qualRank + '위 · 평균 ' + fmt1(o.avg18) + '타 · ' + o.rounds + '라운드' + (o.birth ? ' · ' + o.birth + '년생' : '') + '</span></div>' +
+        '<div class="rt"><small>베스트</small><b>' + fmt1(o.best) + '타</b></div>' +
+        (o.retryOk
+          ? '<span class="pgsl-tag ok">🔥 재도전 성공 기록 보유 — 기준선 ' + d.target + '타 이하 달성</span>'
+          : '<span class="pgsl-tag wait">목표 ' + d.target + '타 이하 · 지금 ' + fmt1(o.best) + '타 (+' + gap + ')</span>') +
+      '</div>';
+    });
+    h += '</div>';
+    h += '<p class="pgsl-note"><b>재도전 라운드 안내</b> — 탈락자 중 베스트 기록이 기준선(' + d.target + '타) 이하인 회원이 결선 재합류 후보가 됩니다. 기준선은 예선 ' + CAP + '위의 평균 ' + fmt1(d.cutAvg) + '타를 이기기 위한 18홀 환산 타수입니다.</p>';
+    h += exNoteHtml(d, age);
+    return h;
+  }
+
+  function battleHtml(d, age) {
+    var h = '<div class="pgsl-sec-hd"><span>⛳ 구장 대항전</span><em>구장별 팀 대결</em></div>';
+    if (!d.battle.length) {
+      h += '<div class="pgsl-empty"><div class="pgsl-emp-ic">⛳</div><b>구장 대항전에 들어갈 구장 기록이 없습니다</b>' +
+        '<p>6 기록에 저장된 라운드의 <b>장소(구장)</b>가 있는 라운드만 구장 대항전에 들어갑니다. 4 성적 화면 배경 구장을 정하면 라운드를 저장할 때 구장 이름이 함께 남습니다.</p></div>';
+      h += exNoteHtml(d, age);
+      return h;
+    }
+    h += '<p class="pgsl-note"><b>규칙</b> — 라운드가 열린 <b>구장</b>이 한 팀입니다. 그 구장에서 각 회원이 낸 가장 좋은 18홀 환산 타수 가운데 <b>상위 3명</b>의 합계로 순위를 매기며, 합계가 낮은 구장이 이깁니다(동점이면 참여 인원·라운드 수).</p>';
+    h += '<div id="pgslBattleList">';
+    d.battle.forEach(function (t) {
+      h += '<div class="pgsl-brow' + (t.rank === 1 ? ' r1' : '') + '" data-place="' + esc(t.place) + '">' +
+        '<span class="rn">' + t.rank + '</span>' +
+        '<div class="bp"><b>' + esc(t.place) + '</b><span>라운드 ' + t.rounds + '회 · 참여 ' + t.count + '명</span></div>' +
+        '<div class="bscore"><small>베스트 3명 합계</small><b>' + fmt1(t.score) + '타</b></div>' +
+        '<div class="bteam">' + t.top.map(function (m) { return esc(m.name) + ' ' + fmt1(m.v18) + '타'; }).join(' · ') + '</div>' +
+      '</div>';
+    });
+    h += '</div>';
+    if (d.noPlaceRounds) h += '<p class="pgsl-note">구장(장소)이 비어 있는 라운드 ' + d.noPlaceRounds + '회는 구장 대항전에서 빠졌습니다.</p>';
+    h += exNoteHtml(d, age);
+    return h;
+  }
+
+  function renderBody() {
+    ensureUI();
+    var sy = $("pgslYear"); if (sy) sy.textContent = String(seasonYear());
+    var box = $("pgslBody"); if (!box) return;
+    var cfg = stateOf();
+    document.querySelectorAll("#pgslViews button").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-v") === cfg.view); });
+    document.querySelectorAll("#pgslAges button").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-a") === cfg.age); });
+    var bcnt = $("pgslBirthCnt");
+    if (bcnt) {
+      var names = allNames();
+      var have = names.filter(function (n) { return birthOf(n) != null; }).length;
+      bcnt.textContent = have + "/" + names.length;
+    }
+    var d = buildSeason(cfg.age);
+    if (!d.list.length) { box.innerHTML = emptySeasonHtml(d, cfg.age); return; }
+    if (cfg.view === "retry") box.innerHTML = retryHtml(d, cfg.age);
+    else if (cfg.view === "course") box.innerHTML = battleHtml(d, cfg.age);
+    else box.innerHTML = ladderHtml(d, cfg.age);
+  }
+
+  /* ---------- 열기 · 보기 · 연령부 · 출생연도 ---------- */
+  window.pgSlOpen = function () {
+    ensureUI();
+    var man = $("scorePaneManual"), rec = $("scorePaneRec"), pane = $("pgslPane");
+    if (!pane) return;
+    if (man) man.style.display = "none";
+    if (rec) rec.style.display = "none";
+    pane.style.display = "block";
+    var bm = $("scorePaneBtnManual"), br = $("scorePaneBtnRec"), bs = $("pgslPaneBtn");
+    if (bm) bm.classList.remove("active");
+    if (br) br.classList.remove("active");
+    if (bs) bs.classList.add("active");
+    renderBody();
+    vibe(8);
+  };
+
+  window.pgSlView = function (v) {
+    var s = st(); if (!s) return;
+    if (v !== "retry" && v !== "course") v = "ladder";
+    s.seasonView = v; saveNow();
+    renderBody();
+    vibe(7);
+  };
+
+  window.pgSlAge = function (a) {
+    var s = st(); if (!s) return;
+    if (a !== "a" && a !== "b") a = "all";
+    s.seasonAge = a; saveNow();
+    renderBody();
+    vibe(7);
+    toast(a === "a" ? "🎂 ~67년생부로 나눠 봅니다 (1967년생까지)"
+      : a === "b" ? "🎂 68년생~부로 나눠 봅니다 (1968년생부터)"
+      : "🎂 전체 회원으로 봅니다");
+  };
+
+  function buildBirthBox() {
+    var box = $("pgslBirthBox"); if (!box) return;
+    var names = allNames(), bm = birthMap();
+    box.innerHTML =
+      '<div class="pgsl-bh">🎂 출생연도 기록 <em>4자리 숫자만 넣으면 바로 반영됩니다</em></div>' +
+      '<div class="pgsl-bgrid">' + names.map(function (n) {
+        return '<label class="pgsl-bi"><span>' + esc(n) + '</span>' +
+          '<input type="tel" inputmode="numeric" maxlength="4" placeholder="1962" data-n="' + esc(n) + '" value="' + esc(bm[n] || "") + '" oninput="pgSlBirthInput(this)"></label>';
+      }).join("") + '</div>' +
+      '<p class="pgsl-bnote">기준: <b>~67년생부</b> = 1967년생까지 · <b>68년생~부</b> = 1968년생부터. 출생연도는 이 폰(브라우저)에만 저장되며, 기록이 없는 회원은 [전체]에서만 보입니다.</p>';
+  }
+
+  window.pgSlToggleBirth = function () {
+    var box = $("pgslBirthBox"); if (!box) return;
+    var open = box.style.display === "none";
+    if (open) buildBirthBox();
+    box.style.display = open ? "block" : "none";
+    vibe(7);
+  };
+
+  var birthTimer = null;
+  window.pgSlBirthInput = function (el) {
+    if (!el) return;
+    var name = el.getAttribute("data-n") || "";
+    if (!name) return;
+    var v = String(el.value == null ? "" : el.value).replace(/[^0-9]/g, "").slice(0, 4);
+    if (el.value !== v) el.value = v;
+    var bm = birthMap();
+    if (v) bm[name] = v; else delete bm[name];
+    saveNow();
+    if (birthTimer) clearTimeout(birthTimer);
+    birthTimer = setTimeout(function () { try { renderBody(); } catch (e) {} }, 160);
+  };
+
+  function seasonSig() {
+    var s = st(); if (!s) return "";
+    var cfg = stateOf();
+    var hist = Array.isArray(s.history) ? s.history : [];
+    var parts = [cfg.view, cfg.age, seasonYear(), hist.length];
+    hist.forEach(function (h) { parts.push(h && h.place ? h.place : "", h && Array.isArray(h.scores) ? h.scores.length : 0); });
+    parts.push(JSON.stringify(s.memberBirth || {}));
+    return parts.join("|");
+  }
+
+  /* ---------- 기존 흐름 감싸기 ---------- */
+  wrapFn("switchScorePane", function () {
+    var pane = $("pgslPane"); if (pane) pane.style.display = "none";
+    var bs = $("pgslPaneBtn"); if (bs) bs.classList.remove("active");
+  });
+  wrapFn("hstRender", function () { if ($("pgslPane")) renderBody(); });
+  wrapFn("saveState", function () { if ($("pgslPane")) renderBody(); });
+  if (typeof window.switchTab === "function" && !window.__pgSeasonSwTab) {
+    window.__pgSeasonSwTab = true;
+    var __st = window.switchTab;
+    window.switchTab = function (name) {
+      var r = __st.apply(this, arguments);
+      try { if (name === "score") ensureUI(); if ($("pgslPane")) renderBody(); } catch (e) {}
+      return r;
+    };
+  }
+
+  /* ---------- 부팅 · 주기 점검 ---------- */
+  var lastSig = "";
+  function paint() {
+    try { ensureUI(); } catch (e) {}
+    var pane = $("pgslPane");
+    if (pane && pane.style.display !== "none") {
+      var sig = seasonSig();
+      if (sig !== lastSig) { lastSig = sig; renderBody(); }
+    } else { lastSig = ""; }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { setTimeout(paint, 300); });
+  else setTimeout(paint, 300);
+  setInterval(function () { try { paint(); } catch (e) {} }, 1000);
+
+  /* ---------- 확인용 ---------- */
+  window.pgSlData = function (age) {
+    var cfg = stateOf();
+    var a = (age === "a" || age === "b") ? age : (age === "all" ? "all" : cfg.age);
+    var d = buildSeason(a);
+    return {
+      year: d.year, cap: d.cap, roundCount: d.roundCount, excluded: d.excluded,
+      cutAvg: d.cutAvg == null ? null : r1(d.cutAvg), target: d.target,
+      list: d.list.map(function (o) {
+        return { name: o.name, birth: o.birth, rounds: o.rounds, avg18: r1(o.avg18), best18: r1(o.best),
+          qualRank: o.qualRank, qualified: o.qualified, finalRank: o.finalRank, hof: o.hof };
+      }),
+      retry: d.eliminated.map(function (o) { return { name: o.name, retryRank: o.retryRank, best18: r1(o.best), avg18: r1(o.avg18), qualRank: o.qualRank, ok: o.retryOk }; }),
+      battle: d.battle.map(function (t) {
+        return { rank: t.rank, place: t.place, rounds: t.rounds, count: t.count, score: t.score,
+          top: t.top.map(function (m) { return { name: m.name, v18: r1(m.v18) }; }) };
+      }),
+      view: cfg.view, age: cfg.age
+    };
+  };
+
+  /* =====================================================================
+     4. 우리말 수 읽기 (1~99) — "72" → "일흔두"
+     ===================================================================== */
+  function koNum(n) {
+    n = Number(n) || 0;
+    if (n < 0 || n > 99) return String(n);
+    if (n === 0) return "영";
+    var tens = ["", "열", "스물", "서른", "마흔", "쉰", "예순", "일흔", "여든", "아흔"];
+    var ones = ["", "한", "두", "세", "네", "다섯", "여섯", "일곱", "여덟", "아홉"];
+    var t = Math.floor(n / 10), o = n % 10;
+    return tens[t] + ones[o];
+  }
+  window.pgKoNum = koNum;
+
+  function speakText(text) {
+    try {
+      if (!window.speechSynthesis || typeof window.SpeechSynthesisUtterance !== "function") return false;
+      var u = new window.SpeechSynthesisUtterance(text);
+      u.lang = "ko-KR"; u.rate = 1.04; u.pitch = 1.0;
+      try {
+        var vs = window.speechSynthesis.getVoices() || [];
+        for (var i = 0; i < vs.length; i++) { if (/^ko/i.test(vs[i].lang || "")) { u.voice = vs[i]; break; } }
+      } catch (e) {}
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+      window.speechSynthesis.speak(u);
+      return true;
+    } catch (e) { return false; }
+  }
+
+  /* =====================================================================
+     5. 📺 관전 전광판 + 실시간 성우 중계
+     ===================================================================== */
+  var SP = { open: false, voiceOn: true, lastOrder: null, lastSpoken: "", spokeCount: 0, announceTimer: null, poll: null };
+
+  function ensureSpOverlay() {
+    if ($("pgspOverlay")) return;
+    var ov = document.createElement("div");
+    ov.id = "pgspOverlay"; ov.className = "pgsp-ov"; ov.setAttribute("aria-hidden", "true");
+    ov.innerHTML =
+      '<div class="pgsp-top">' +
+        '<div class="pgsp-live"><i></i>LIVE</div>' +
+        '<div class="pgsp-evtxt"><b id="pgspEv">파크골프 친선 라운딩</b><span id="pgspMeta"></span></div>' +
+        '<div class="pgsp-btns">' +
+          '<button type="button" class="pgsp-vbtn on" id="pgspVoiceBtn" onclick="pgSpToggleVoice()" aria-pressed="true">🔊 성우 중계 <i id="pgspVoiceSt">ON</i></button>' +
+          '<button type="button" class="pgsp-x" id="pgspCloseBtn" onclick="pgSpClose()">✕ 닫기</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="pgsp-podium" id="pgspPodium"></div>' +
+      '<div class="pgsp-list" id="pgspList"></div>' +
+      '<div class="pgsp-foot" id="pgspFoot">순위가 바뀌면 성우가 바로 읽어 줍니다 · 교실 TV·대형 화면용 큰 글씨</div>';
+    document.body.appendChild(ov);
+  }
+
+  function rankedNow() {
+    try { return (typeof getComputedRankings === "function") ? getComputedRankings() : []; } catch (e) { return []; }
+  }
+
+  function spRender(ranked) {
+    var s = st() || {};
+    var ev = $("pgspEv"), meta = $("pgspMeta");
+    if (ev) ev.textContent = String(s.eventTitle || "").trim() || "파크골프 친선 라운딩";
+    if (meta) {
+      var dt = "";
+      try { if (typeof formatKoreanDate === "function") dt = formatKoreanDate(s.eventDate); } catch (e) {}
+      meta.textContent = dt + " · " + (s.scoreMode === "course" ? "A·B·C·D 코스별" : "총 타수") + " · " + ranked.length + "명 집계";
+    }
+    var pod = $("pgspPodium"), list = $("pgspList");
+    if (pod) {
+      var h = "";
+      [1, 2, 3].forEach(function (pl) {
+        var r = ranked[pl - 1];
+        var ic = pl === 1 ? "🥇" : pl === 2 ? "🥈" : "🥉";
+        if (r) h += '<div class="pgsp-pod p' + pl + '"><span class="pgsp-pod-rk">' + ic + ' ' + pl + '위</span><b class="pgsp-pod-nm">' + esc(r.name) + '</b><span class="pgsp-pod-tot">' + r.total + '<small>타</small></span></div>';
+        else h += '<div class="pgsp-pod p' + pl + ' empty"><span class="pgsp-pod-rk">' + ic + ' ' + pl + '위</span><b class="pgsp-pod-nm">기록 대기</b><span class="pgsp-pod-tot">–</span></div>';
+      });
+      pod.innerHTML = h;
+    }
+    if (list) {
+      list.innerHTML = ranked.length ? ranked.map(function (r) {
+        var d = null;
+        try { if (typeof scbEntryDiff === "function") d = scbEntryDiff(r); } catch (e) {}
+        var dd = (d == null) ? "" : '<i class="pgsp-diff ' + (d < 0 ? "under" : d === 0 ? "even" : "over") + '">' + (d === 0 ? "E" : (d < 0 ? "−" : "+") + Math.abs(d)) + '</i>';
+        var ic = r.rank === 1 ? "🥇" : r.rank === 2 ? "🥈" : r.rank === 3 ? "🥉" : String(r.rank);
+        return '<div class="pgsp-row' + (r.rank <= 3 ? ' top' + r.rank : '') + '">' +
+          '<span class="pgsp-rk">' + ic + '</span>' +
+          '<b class="pgsp-nm">' + esc(r.name) + '</b>' +
+          '<span class="pgsp-tot">' + r.total + '<small>타</small></span>' + dd +
+          '</div>';
+      }).join("") : '<p class="pgsp-empty">아직 입력된 타수가 없습니다 — 타수를 넣으면 큰 전광판에 순위가 바로 뜹니다.</p>';
+    }
+  }
+
+  function announceText(ranked) {
+    if (!ranked || !ranked.length) return "";
+    var top = ranked.slice(0, 3);
+    var parts = top.map(function (r) { return r.rank + "위 " + r.name + " 님, " + r.total + "타"; });
+    return "현재 " + parts.join(". ") + "입니다.";
+  }
+
+  function spUpdate(announce) {
+    if (!SP.open) return;
+    var ranked = rankedNow();
+    spRender(ranked);
+    var order = ranked.map(function (r) { return r.name; }).join("|");
+    if (SP.lastOrder === null) { SP.lastOrder = order; return; }
+    if (order !== SP.lastOrder) {
+      SP.lastOrder = order;
+      if (announce && SP.voiceOn) {
+        if (SP.announceTimer) clearTimeout(SP.announceTimer);
+        SP.announceTimer = setTimeout(function () {
+          SP.announceTimer = null;
+          if (!SP.open || !SP.voiceOn) return;
+          var cur = rankedNow();
+          var txt = announceText(cur);
+          if (!txt || txt === SP.lastSpoken) return;
+          if (speakText(txt)) { SP.lastSpoken = txt; SP.spokeCount++; }
+        }, 550);
+      }
+    }
+  }
+
+  window.pgSpOpen = function () {
+    ensureSpOverlay();
+    SP.open = true;
+    SP.lastOrder = null;
+    if (SP.announceTimer) { clearTimeout(SP.announceTimer); SP.announceTimer = null; }
+    var ov = $("pgspOverlay");
+    if (ov) { ov.classList.add("open"); ov.setAttribute("aria-hidden", "false"); }
+    document.body.classList.add("pgsp-on");
+    var vbtn = $("pgspVoiceBtn"), vst = $("pgspVoiceSt");
+    if (vbtn) { vbtn.classList.toggle("on", SP.voiceOn); vbtn.setAttribute("aria-pressed", SP.voiceOn ? "true" : "false"); }
+    if (vst) vst.textContent = SP.voiceOn ? "ON" : "OFF";
+    var ranked = rankedNow();
+    spRender(ranked);
+    SP.lastOrder = ranked.map(function (r) { return r.name; }).join("|");
+    if (!SP.poll) SP.poll = setInterval(function () { try { spUpdate(true); } catch (e) {} }, 500);
+    vibe(10);
+  };
+
+  window.pgSpClose = function () {
+    SP.open = false;
+    if (SP.announceTimer) { clearTimeout(SP.announceTimer); SP.announceTimer = null; }
+    var ov = $("pgspOverlay");
+    if (ov) { ov.classList.remove("open"); ov.setAttribute("aria-hidden", "true"); }
+    document.body.classList.remove("pgsp-on");
+    try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+  };
+
+  window.pgSpToggleVoice = function () {
+    SP.voiceOn = !SP.voiceOn;
+    var b = $("pgspVoiceBtn"), stt = $("pgspVoiceSt");
+    if (b) { b.classList.toggle("on", SP.voiceOn); b.setAttribute("aria-pressed", SP.voiceOn ? "true" : "false"); }
+    if (stt) stt.textContent = SP.voiceOn ? "ON" : "OFF";
+    if (!SP.voiceOn) {
+      if (SP.announceTimer) { clearTimeout(SP.announceTimer); SP.announceTimer = null; }
+      try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+    }
+    vibe(8);
+  };
+
+  wrapFn("scbLiveRefresh", function () { if (SP.open) spUpdate(true); });
+
+  window.pgSpState = function () {
+    return { open: SP.open, voiceOn: SP.voiceOn, lastOrder: SP.lastOrder, lastSpoken: SP.lastSpoken, spokeCount: SP.spokeCount };
+  };
+
+  /* =====================================================================
+     6. 👁️ 눈 감고 타수 입력 — +1타 큰 탭존
+     ===================================================================== */
+  var BL = { open: false, idx: -1, field: "", voiceOn: true };
+
+  function blScores() { var s = st(); return (s && Array.isArray(s.scores)) ? s.scores : []; }
+  function blFieldLabel(f) { return f === "totalDirect" ? "총 타수" : (String(f).toUpperCase() + "코스"); }
+  function blRead(idx, field) {
+    var sc = blScores()[idx];
+    if (!sc) return null;
+    return num(sc[field]);
+  }
+
+  function ensureBlOverlay() {
+    if ($("pgblOverlay")) return;
+    var ov = document.createElement("div");
+    ov.id = "pgblOverlay"; ov.className = "pgbl-ov"; ov.setAttribute("aria-hidden", "true");
+    ov.innerHTML =
+      '<div class="pgbl-top">' +
+        '<div class="pgbl-title">👁️ 눈 감고 타수 입력</div>' +
+        '<button type="button" class="pgbl-x" id="pgblCloseBtn" onclick="pgBlClose()">✕ 닫기</button>' +
+      '</div>' +
+      '<div class="pgbl-pick">' +
+        '<select id="pgblPlayer" onchange="pgBlPickPlayer(this.value)"></select>' +
+        '<div class="pgbl-fields" id="pgblFields"></div>' +
+      '</div>' +
+      '<div class="pgbl-now">' +
+        '<div class="pgbl-who" id="pgblWho">선수를 고르면 여기에 표시됩니다</div>' +
+        '<div class="pgbl-num"><b id="pgblNum">–</b><span>타</span></div>' +
+      '</div>' +
+      '<button type="button" class="pgbl-zone" id="pgblZone" onclick="pgBlPlus()">' +
+        '<span>＋1타</span><small>화면 아무 곳이나 눌러도 한 타 올라갑니다</small>' +
+      '</button>' +
+      '<div class="pgbl-bottom">' +
+        '<button type="button" class="pgbl-minus" id="pgblMinus" onclick="pgBlMinus()">−1 취소</button>' +
+        '<button type="button" class="pgbl-voice on" id="pgblVoice" onclick="pgBlToggleVoice()" aria-pressed="true">🔊 현재 타수 읽기 ON</button>' +
+      '</div>' +
+      '<p class="pgbl-note">탭할 때마다 진동이 울리고, 켜 두면 지금 타수를 우리말 수로 읽어 줍니다 — 예: 일흔두 타</p>';
+    document.body.appendChild(ov);
+  }
+
+  function blBuildPlayers() {
+    var sel = $("pgblPlayer"); if (!sel) return;
+    var list = blScores();
+    if (!list.length) {
+      sel.innerHTML = '<option value="-1">선수 없음 — 4 성적에서 명단 불러오기</option>';
+      BL.idx = -1;
+      return;
+    }
+    sel.innerHTML = list.map(function (sc, i) {
+      var g = (sc.groupLabel && sc.groupLabel !== "-") ? " (" + sc.groupLabel + ")" : "";
+      return '<option value="' + i + '">' + esc(sc.name) + g + '</option>';
+    }).join("");
+    if (BL.idx < 0 || BL.idx >= list.length) BL.idx = 0;
+    sel.value = String(BL.idx);
+  }
+
+  function blBuildFields() {
+    var box = $("pgblFields"); if (!box) return;
+    var s = st() || {};
+    var mode = s.scoreMode === "total" ? "total" : "course";
+    if (mode === "total") {
+      if (BL.field !== "totalDirect") BL.field = "totalDirect";
+      box.innerHTML = '<button type="button" class="pgbl-field' + (BL.field === "totalDirect" ? " on" : "") + '" data-f="totalDirect" onclick="pgBlPickField(\'totalDirect\')">총 타수</button>';
+    } else {
+      if (["a", "b", "c", "d"].indexOf(BL.field) < 0) BL.field = "a";
+      box.innerHTML = ["a", "b", "c", "d"].map(function (f) {
+        return '<button type="button" class="pgbl-field' + (BL.field === f ? " on" : "") + '" data-f="' + f + '" onclick="pgBlPickField(\'' + f + '\')">' + f.toUpperCase() + '</button>';
+      }).join("");
+    }
+  }
+
+  function blPaint() {
+    var sel = $("pgblPlayer");
+    if (sel && BL.idx >= 0) sel.value = String(BL.idx);
+    var sc = blScores()[BL.idx];
+    var who = $("pgblWho"), nm = $("pgblNum");
+    if (who) who.textContent = sc ? (sc.name + " · " + blFieldLabel(BL.field)) : "선수가 없습니다 — 4 성적에서 [📥 조편성 명단 불러오기]를 먼저 눌러 주세요";
+    var v = sc ? blRead(BL.idx, BL.field) : null;
+    if (nm) nm.textContent = (v == null) ? "–" : String(v);
+    document.querySelectorAll("#pgblFields .pgbl-field").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-f") === BL.field); });
+    var vb = $("pgblVoice");
+    if (vb) {
+      vb.classList.toggle("on", BL.voiceOn);
+      vb.setAttribute("aria-pressed", BL.voiceOn ? "true" : "false");
+      vb.textContent = BL.voiceOn ? "🔊 현재 타수 읽기 ON" : "🔇 현재 타수 읽기 OFF";
+    }
+  }
+
+  function blWrite(val) {
+    var idx = BL.idx, f = BL.field;
+    if (idx < 0 || !blScores()[idx] || !f) return;
+    try {
+      if (typeof onScoreValChange === "function") onScoreValChange(idx, f, String(val));
+      else blScores()[idx][f] = String(val);
+    } catch (e) { try { blScores()[idx][f] = String(val); } catch (e2) {} }
+    var el = $("scbVal-" + idx);
+    if (el) el.value = String(val);
+    blPaint();
+  }
+
+  window.pgBlOpen = function () {
+    ensureBlOverlay();
+    var s = st(); if (!s) return;
+    if (!Array.isArray(s.scores)) s.scores = [];
+    BL.open = true;
+    var ov = $("pgblOverlay");
+    if (ov) { ov.classList.add("open"); ov.setAttribute("aria-hidden", "false"); }
+    document.body.classList.add("pgbl-on");
+    var curCourse = "a";
+    try { if (typeof scbInit === "function") { scbInit(); if (typeof SC !== "undefined" && SC && SC.course) curCourse = String(SC.course).toLowerCase(); } } catch (e) {}
+    var mode = s.scoreMode === "total" ? "total" : "course";
+    if (BL.field === "" || (mode === "course" && ["a", "b", "c", "d"].indexOf(BL.field) < 0) || (mode === "total" && BL.field !== "totalDirect")) {
+      BL.field = (mode === "course") ? curCourse : "totalDirect";
+    }
+    blBuildPlayers();
+    blBuildFields();
+    blPaint();
+    vibe(10);
+  };
+
+  window.pgBlClose = function () {
+    BL.open = false;
+    var ov = $("pgblOverlay");
+    if (ov) { ov.classList.remove("open"); ov.setAttribute("aria-hidden", "true"); }
+    document.body.classList.remove("pgbl-on");
+    try { if (typeof renderScoreInputs === "function") renderScoreInputs(); } catch (e) {}
+  };
+
+  window.pgBlPickPlayer = function (v) {
+    BL.idx = parseInt(v, 10);
+    if (isNaN(BL.idx)) BL.idx = -1;
+    blPaint();
+    vibe(7);
+  };
+
+  window.pgBlPickField = function (f) {
+    BL.field = String(f || "");
+    blPaint();
+    vibe(7);
+  };
+
+  window.pgBlPlus = function () {
+    if (BL.idx < 0 || !blScores()[BL.idx]) { toast("4 성적에서 [📥 조편성 명단 불러오기]를 먼저 눌러 주세요."); return; }
+    var cur = blRead(BL.idx, BL.field);
+    var n = (cur == null ? 0 : cur) + 1;
+    if (n > 999) n = 999;
+    blWrite(n);
+    vibe(14);
+    if (BL.voiceOn) speakText(koNum(n) + " 타");
+  };
+
+  window.pgBlMinus = function () {
+    if (BL.idx < 0 || !blScores()[BL.idx]) return;
+    var cur = blRead(BL.idx, BL.field);
+    if (cur == null) return;
+    var n = cur - 1;
+    blWrite(n <= 0 ? "" : n);
+    vibe(10);
+    if (BL.voiceOn) speakText(n > 0 ? (koNum(n) + " 타") : "취소했습니다");
+  };
+
+  window.pgBlToggleVoice = function () {
+    BL.voiceOn = !BL.voiceOn;
+    blPaint();
+    vibe(8);
+  };
+
+  window.pgBlState = function () {
+    var sc = blScores()[BL.idx];
+    return {
+      open: BL.open, idx: BL.idx, field: BL.field, voiceOn: BL.voiceOn,
+      value: blRead(BL.idx, BL.field), name: sc ? sc.name : ""
+    };
+  };
 })();
 
 </script>
