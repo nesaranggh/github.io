@@ -81380,9 +81380,9 @@ html[data-pg-theme="h9"] .card-title { letter-spacing: 0; }
     var q = "'" + slug + "','" + ck + "'," + hn;
     return '<div class="yd-tip' + (v ? " has" : "") + '" id="ydTip-' + id + '">' +
       '<div class="yd-tip-row">' +
-        '<span class="yd-tip-lbl">🗒️ 한 줄 팁</span>' +
+        '<span class="yd-tip-lbl">🗒️ 우리 조 한 줄 팁</span>' +
         '<input type="text" class="yd-tip-in" id="ydTipIn-' + id + '" maxlength="' + MAXLEN + '" autocomplete="off" ' +
-          'placeholder="우리 조 한 줄 팁 — 예: 오른쪽 벙커 피해 왼쪽 라인" value="' + esc(v) + '" ' +
+          'placeholder="예: 오른쪽 벙커 피해 왼쪽 라인" value="' + esc(v) + '" ' +
           'onkeydown="if(event.key===&#39;Enter&#39;){event.preventDefault();pgTipSave(' + esc(q) + ');}">' +
         '<button type="button" class="yd-tip-btn" id="ydTipBtn-' + id + '" onclick="pgTipSave(' + esc(q) + ')">' + (v ? "고침" : "저장") + '</button>' +
       '</div>' +
