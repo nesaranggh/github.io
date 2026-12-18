@@ -1,3 +1,18 @@
+<!-- v2.54 : 💬 말로 신청 · ♿ 무장애 파크골프 코스 가이드 · ⛳ 퍼팅 5공 챌린지 — 2026-12-19 (오늘의 아이디어 3종)
+     ① 💬 말로 신청 — 큰 글씨 음성·전화 접수 시뮬레이터 (9 학교)
+        · ① 회차 말하기/고르기 — Web Speech API(ko-KR) 음성 입력 + 큰 버튼 3개 + 말한 문장 글로 넣어 찾기
+        · ② 이름·생년월일 확인(6/8자리 정규화) · ③ 최종 확인 한 번 더 읽어 주기(speechSynthesis) · ④ 확정 문자(SMS) + QR 출석표 미리보기
+        · 직원 대시보드 접수 목록(접수→확정→출석→취소, localStorage pg_talk_apply_v1) · 원음 저장 대신 항목별 요약만 저장 · 개인정보 최소 수집
+     ② ♿ 무장애 파크골프 코스 가이드 (8 공략 상단) — 전북 고창 54홀 '장애인 우선 이용형' 흐름
+        · 무장애 18홀 체크리스트 6항목(휠체어 티잉 매트·평탄 그린·3홀마다 휴게·AED·경사/미끄럼·대안 티) — 홀별 저장(pg_access_guide_v1)
+        · 9홀 추천 루트 3종(좌식·입문·표준) + 동행 도우미 매칭 메모(저장·복사)
+     ③ ⛳ 퍼팅 5공 챌린지 (9 학교 · 12 자격증 「내 실기 여권」 퍼팅 항목 연동)
+        · 2m·3m·5m 거리 선택 → 5공 결과(성공·짧음·김·좌·우) → 0~100 퍼팅 점수·출발선 편차·거리 오차·성공률 자동 산출
+        · 동호회 월간 기록(달별 횟수·최고·평균) · 개선폭(이전 대비) · 내 실기 여권 putt 항목 자동 반영(pg_putt5_v1)
+        · 한계 고지: 2~5m 퍼팅 연습용 · 의료·진단 행위 아님 · 기기 안에서만 처리 · 필드·스크린·매트 절대 비교 금지
+     ④ 9 학교 패널 닫힘 위치 보정 — v2.46 '7 매장·개막 운영' 카드가 패널 밖(모든 탭에 노출)이던 div 닫힘을 9 학교 안으로 되돌림
+     · 새 저장 키 3개(pg_talk_apply_v1 · pg_access_guide_v1 · pg_putt5_v1)만 추가. 기존 저장 키·9색 테마·12개 탭 기능 그대로.
+     · 타사 서비스명·상표·고유 용어 0건(일반 우리말 명칭만). v2.54 / sw v259 -->
 <!-- v2.48 : 🎨 9색 테마 서체·색감·구조 전면 재창조 — 2026-12-18
      ① 눈이 편한 조화 배색 — 9색 테마의 형광·원색 눈부심을 걷어내고 주조색·보조색·포인트색을 전면 재조정
      ② 한자 한자 혼을 담은 서체 공예 — Noto Serif KR · Gowun Batang · Song Myung · Do Hyeon · Jua ·
@@ -13193,7 +13208,7 @@ body.pgbl-on { overflow: hidden !important; }
   <div class="header-top">
     <img class="brand-logo" src="icons/icon-pro-header.png?v=182" alt="파크골프 AI 프로 — 골드 월계관 마스터스 메달리언" width="40" height="40" decoding="async">
     <div class="title" id="headerTitle">파크골프 경기위원장 조편성</div>
-    <span class="badge-ver">v2.53</span>
+    <span class="badge-ver">v2.54</span>
   </div>
   <div class="sub-status" id="headerStatus">참석 0명 · 선택 홀 0개 · 직전 이력 없음</div>
 </div>
@@ -13248,7 +13263,7 @@ body.pgbl-on { overflow: hidden !important; }
         </div>
         <div class="mbr-board-hd">
           <span class="mbr-kick">CLUBHOUSE · CLASSIC GREEN</span>
-          <span class="mbr-vol" id="mbrVol">v2.53</span>
+          <span class="mbr-vol" id="mbrVol">v2.54</span>
         </div>
         <!-- v1.52b : 🎒 초등학교 가을 운동회 간판 — 만국기 줄 · 청팀/백팀 간판 글씨 · 석회 트랙선 · 단풍잎·호루라기 (전부 인라인 SVG) -->
                 <h2 class="mbr-sign" aria-label="클럽하우스 출석·출전 명단">
@@ -14448,6 +14463,41 @@ body.pgbl-on { overflow: hidden !important; }
 
     <!-- ③ 서브탭 1 : 🗺️ 야디지·코스 — 코스 탭 · 1H~9H 퀵 점프 · 홀별 야디지 카드 -->
     <section class="stg-subpane" id="stgPaneMap" role="tabpanel" aria-label="야디지·코스">
+      <!-- v2.54 : ♿ 무장애 파크골프 코스 가이드 — 전북 고창 54홀 '장애인 우선 이용형' 흐름 (저장 키 pg_access_guide_v1) -->
+      <div class="card acc-card" id="accCard">
+        <div class="card-title">
+          <span>♿ 무장애 파크골프 코스 가이드</span>
+          <span class="acc-badge">v2.54 신규</span>
+        </div>
+        <p class="cst-hint">전북 고창 <b>54홀 ‘장애인 우선 이용형’</b> 흐름에 맞춘 <b>무장애 18홀 점검표</b>입니다. 휠체어 티잉 매트·평탄 그린·3홀마다 휴게·AED·경사/미끄럼·대안 티 6가지를 홀마다 확인하고, <b>9홀 추천 루트 3종(좌식·입문·표준)</b>과 <b>동행 도우미 매칭 메모</b>를 함께 남기세요. (이 폰에만 저장)</p>
+
+        <div class="cst-step"><b>1</b>무장애 18홀 점검<span id="accHoleTag">1번 홀</span></div>
+        <div class="acc-holes" id="accHoles" role="group" aria-label="점검할 홀 번호 1~18"></div>
+        <div class="dsp-chk acc-chk" id="accChk"></div>
+        <div class="dsp-prog"><b id="accPct">0 / 18홀 · 0 / 108항목</b><div class="etr-bar"><i id="accBar"></i></div></div>
+
+        <div class="cst-step"><b>2</b>9홀 추천 루트 3종 (좌식·입문·표준)<span id="accRouteTag">아직 고르지 않음</span></div>
+        <div class="acc-routes" id="accRoutes"></div>
+        <div class="acc-routeout" id="accRouteOut"></div>
+
+        <div class="cst-step"><b>3</b>동행 도우미 매칭 메모<span id="accBuddyTag">메모 없음</span></div>
+        <div class="cst-grid2">
+          <label class="cst-f"><span>도우미 이름</span><input class="cst-in" id="accBuddyName" maxlength="16" placeholder="예: 홍길동" autocomplete="off"></label>
+          <label class="cst-f"><span>연락처 끝 4자리</span><input class="cst-in" id="accBuddyPhone" maxlength="4" inputmode="numeric" placeholder="예: 4821" autocomplete="off"></label>
+          <label class="cst-f"><span>동행 날짜</span><input class="cst-in" type="date" id="accBuddyDate"></label>
+          <label class="cst-f"><span>동행 유형</span>
+            <select class="cst-in" id="accBuddyKind">
+              <option>휠체어 동행</option><option>보행 보조 동행</option><option>어르신 동행</option><option>가족 동행</option>
+            </select>
+          </label>
+          <label class="cst-f wide"><span>메모</span><textarea class="cst-in" id="accBuddyMemo" rows="2" maxlength="160" placeholder="예: 오전 10시 정문 휠체어 대여, 3홀 쉼터에서 약 복용"></textarea></label>
+        </div>
+        <div class="v246-acts">
+          <button type="button" class="v24-btn pri" onclick="accBuddySave()">💾 매칭 메모 저장</button>
+          <button type="button" class="v24-btn sm" onclick="accBuddyCopy()">📋 메모 복사</button>
+        </div>
+        <p class="sdk-tip">※ 휠체어 대여·화장실·AED 위치·경사 구간은 방문 전에 구장에 전화로 확인하세요. 루트 홀 번호는 18홀 묶음 기준 예시 틀입니다 — 구장 코스표에 맞춰 바꿔 쓰세요.</p>
+      </div>
       <div class="stg-lc">
         <div class="stg-lc-hd"><b id="stgLeadName">—</b><em id="stgLeadTag"></em></div>
         <p id="stgLeadLine">구장을 고르면 그 구장의 코스 탭과 1번 홀부터 마지막 홀까지의 야디지가 여기 펼쳐집니다.</p>
@@ -15096,7 +15146,6 @@ body.pgbl-on { overflow: hidden !important; }
       </div>
       <div class="dsp-report" id="dspRep"><h4>아직 보고서가 없습니다</h4><p>배치표와 강습일지를 채우고 <b>[📋 월 보고서 만들기]</b>를 누르면 근태·시간 합계·참여자 수·안전점검 완료율이 표 한 장으로 정리됩니다.</p></div>
     </div>
-  </div>
 
     <!-- =================================================================
          v2.46 : 🖥️ 스크린 매니저 데스크 · 📋 개막 90일 작전판 (9 학교)
@@ -15328,6 +15377,125 @@ body.pgbl-on { overflow: hidden !important; }
         <button type="button" class="v24-btn sm" onclick="op9Json()">💾 JSON 저장</button>
       </div>
       <div class="cst-report" id="op9Rep"><h4>아직 보고서가 없습니다</h4><p class="cst-rp-lead">위 ①~⑤를 채우고 <b>[📋 성과보고 만들기]</b>를 누르면 개막 정보 → 4주 교실 → 미니대회 → 안전 점검 → 악천후 판정 순서로 한 장이 만들어집니다.</p></div>
+    <!-- =================================================================
+         v2.54 : 💬 말로 신청 — 큰 글씨 음성·전화 접수 시뮬레이터 (9 학교)
+         · ① 회차 말하기/고르기(Web Speech API + 큰 버튼 3개) → ② 이름·생년월일 확인
+           → ③ 최종 확인 한 번 더 읽어 주기(speechSynthesis) → ④ 확정 문자(SMS)·QR 출석표 미리보기
+           + 직원 대시보드 접수 목록(localStorage pg_talk_apply_v1 · 이 폰에만)
+         · 원음 저장 대신 항목별 요약만 저장 · 개인정보 최소 수집(이름·생년월일·끝 4자리).
+         ================================================================= -->
+    <div class="aca-lab"><b>8</b>말로 신청 — 큰 글씨 음성·전화 접수</div>
+    <div class="card tk-card" id="talkCard">
+      <div class="card-title">
+        <span>💬 말로 신청 — 큰 글씨 음성·전화 접수</span>
+        <span class="tk-badge">v2.54 신규</span>
+      </div>
+      <p class="cst-hint">전화 한 통으로 <b>“토요일 오전 10시 파크골프 기초 신청”</b>처럼 말하면, 가능한 회차를 <b>천천히 읽어 주고</b> → 이름·생년월일 확인 → <b>최종 확인을 한 번 더 읽어 준 뒤</b> → 확정 문자(SMS)와 QR 출석표를 만들어 주는 4단계를 그대로 체험합니다. (이 폰에만 저장)</p>
+
+      <div class="tk-steps" id="tkSteps" role="tablist" aria-label="말로 신청 4단계"></div>
+
+      <div class="tk-pane on" id="tkPane1">
+        <button type="button" class="tk-mic" id="tkMicBtn" onclick="tkVoice()">🎤 말로 신청 — “토요일 오전 10시 파크골프 기초”</button>
+        <div class="tk-heard" id="tkHeard" role="status" aria-live="polite">🎤 큰 단추를 누르고 말하거나, 아래 세 회차 중 하나를 눌러 주세요.</div>
+        <div class="tk-sayrow">
+          <input class="cst-in" id="tkSayIn" maxlength="60" placeholder="또는 말할 문장을 적어 넣기 (예: 다음 토요일 오전 10시)" aria-label="말할 문장 적어 넣기">
+          <button type="button" class="v24-btn sm" onclick="tkSayApply()">찾기</button>
+        </div>
+        <div class="cst-step"><b>1</b>가능한 회차 — 말하거나 큰 단추로<span id="tkSessTag">3개</span></div>
+        <div class="tk-sessions" id="tkSessions"></div>
+        <div class="tk-row2">
+          <button type="button" class="tk-bigbtn ghost" onclick="tkReadSessions()">🔊 회차 다시 듣기</button>
+          <button type="button" class="tk-bigbtn green" id="tkNext1" onclick="tkStep1Next()">다음 — 이름 확인 →</button>
+        </div>
+      </div>
+
+      <div class="tk-pane" id="tkPane2">
+        <div class="cst-step"><b>2</b>이름·생년월일 확인<span id="tkInfoTag">최소 수집</span></div>
+        <div class="cst-grid2">
+          <label class="cst-f"><span>이름</span><input class="cst-in" id="tkName" maxlength="16" placeholder="예: 김복순" autocomplete="off"></label>
+          <label class="cst-f"><span>생년월일 (6자리 또는 8자리)</span><input class="cst-in" id="tkBirth" maxlength="10" inputmode="numeric" placeholder="예: 580312" autocomplete="off"></label>
+          <label class="cst-f wide"><span>휴대폰 끝 4자리 (선택 — 확정 문자 확인용)</span><input class="cst-in" id="tkPhone" maxlength="4" inputmode="numeric" placeholder="예: 4821" autocomplete="off"></label>
+        </div>
+        <p class="tk-mini" id="tkPrivacyNote">📌 원음 저장 대신 항목별 요약만 저장 · 개인정보 최소 수집 — 이름·생년월일·끝 4자리만 받고 주민등록번호·주소·계좌번호는 받지 않습니다. 통화 내용(원음)은 저장하지 않습니다.</p>
+        <div class="tk-row2">
+          <button type="button" class="tk-bigbtn ghost" onclick="tkBack(1)">← 이전</button>
+          <button type="button" class="tk-bigbtn green" id="tkNext2" onclick="tkStep2Next()">다음 — 최종 확인 →</button>
+        </div>
+      </div>
+
+      <div class="tk-pane" id="tkPane3">
+        <div class="cst-step"><b>3</b>최종 확인 — 한 번 더 읽어 주기<span id="tkConfirmTag">확인</span></div>
+        <div class="tk-confirm" id="tkConfirm"></div>
+        <div class="tk-heard" id="tkHeard3" role="status" aria-live="polite">🔊 [최종 확인 다시 읽어 주기]를 누르면 이름·회차를 천천히 다시 읽어 드립니다.</div>
+        <button type="button" class="tk-bigbtn ghost" onclick="tkReadConfirm()">🔊 최종 확인 다시 읽어 주기</button>
+        <div class="tk-row2">
+          <button type="button" class="tk-bigbtn ghost" onclick="tkBack(1)">↩ 다시 고르기</button>
+          <button type="button" class="tk-bigbtn green" id="tkConfirmBtn" onclick="tkConfirm()" title="이 회차로 접수합니다">✅ 네, 맞습니다</button>
+        </div>
+      </div>
+
+      <div class="tk-pane" id="tkPane4">
+        <div class="cst-step"><b>4</b>확정 문자(SMS) · QR 출석표 미리보기<span id="tkDoneTag"></span></div>
+        <div class="tk-sms" id="tkSms"></div>
+        <div class="tk-qr" id="tkQr"></div>
+        <div class="tk-row2">
+          <button type="button" class="tk-bigbtn ghost" onclick="tkCopySms()">📋 문자 내용 복사</button>
+          <button type="button" class="tk-bigbtn green" id="tkNewBtn" onclick="tkNew()">🆕 새 접수 시작</button>
+        </div>
+      </div>
+
+      <div class="tk-dash">
+        <div class="tk-dash-hd">🗂️ 직원 대시보드 — 접수 목록<em id="tkDashTag">0건</em></div>
+        <div class="tk-dash-sum" id="tkDashSum"></div>
+        <div class="tk-list" id="tkDashList"></div>
+        <p class="sdk-tip">상태 단추를 누르면 접수 → 확정 → 출석으로 바뀝니다. [취소]는 취소↔접수, [×]는 목록에서 지웁니다. 저장 키는 pg_talk_apply_v1(이 폰에만)이며 원음은 저장하지 않습니다.</p>
+      </div>
+    </div>
+
+    <!-- =================================================================
+         v2.54 : ⛳ 퍼팅 5공 챌린지 (9 학교) — 12 자격증 「내 실기 여권」 퍼팅 항목 연동
+         · 2m·3m·5m 거리 선택 → 5공 결과(성공·짧음·김·좌·우) → 0~100 퍼팅 점수·
+           출발선 편차·거리 오차·성공률 자동 산출 · 동호회 월간 기록·개선폭(이전 대비)
+         · 저장 키 pg_putt5_v1 · 여권(pg_cert_passport_v1) putt 항목으로 자동 반영
+         · 한계 고지: 2~5m 연습용 · 의료·진단 아님 · 기기 안에서만 처리 · 절대 비교 금지
+         ================================================================= -->
+    <div class="aca-lab"><b>9</b>연습 — 퍼팅 5공 챌린지</div>
+    <div class="card pt5-card" id="puttCard">
+      <div class="card-title">
+        <span>⛳ 퍼팅 5공 챌린지</span>
+        <span class="pt5-badge">v2.54 신규</span>
+      </div>
+      <p class="cst-hint">2m·3m·5m 중 하나를 골라 공 5개를 차례로 굴리고, 공마다 결과를 누르면 <b>0~100 퍼팅 점수</b>·<b>출발선 편차</b>·<b>거리 오차</b>·<b>성공률</b>을 저절로 셈합니다. <b>동호회 월간 기록·개선폭(이전 대비)</b>을 남기고 <b>12 자격증 「내 실기 여권」</b> 퍼팅 점수로 바로 넘깁니다. (이 폰에만 저장)</p>
+
+      <div class="cst-step"><b>1</b>거리 선택<span id="pt5DistTag">2m · 5공</span></div>
+      <div class="pt5-dists" id="pt5Dists" role="group" aria-label="퍼팅 거리 선택">
+        <button type="button" class="pt5-dist on" data-d="2" onclick="pt5Dist(2)"><b>2m</b><span>짧은 퍼트</span></button>
+        <button type="button" class="pt5-dist" data-d="3" onclick="pt5Dist(3)"><b>3m</b><span>기본 퍼트</span></button>
+        <button type="button" class="pt5-dist" data-d="5" onclick="pt5Dist(5)"><b>5m</b><span>긴 퍼트</span></button>
+      </div>
+
+      <div class="cst-step"><b>2</b>5공 결과 누르기<span id="pt5BallTag">1번 공 차례</span></div>
+      <div class="pt5-balls" id="pt5Balls" role="group" aria-label="5개 공 결과"></div>
+      <div class="pt5-marks" id="pt5Marks" role="group" aria-label="공 결과 고르기">
+        <button type="button" class="pt5-mk ok" data-m="성공" onclick="pt5Mark('성공')" title="홀인" aria-label="성공 — 홀인">성공<br>✓</button>
+        <button type="button" class="pt5-mk short" data-m="짧음" onclick="pt5Mark('짧음')" title="거리 부족" aria-label="짧음 — 거리 부족">짧음<br>↓</button>
+        <button type="button" class="pt5-mk long" data-m="김" onclick="pt5Mark('김')" title="거리 넘침" aria-label="김 — 거리 넘침">김<br>↑</button>
+        <button type="button" class="pt5-mk left" data-m="좌" onclick="pt5Mark('좌')" title="왼쪽 편차" aria-label="좌 — 왼쪽 편차">좌<br>←</button>
+        <button type="button" class="pt5-mk right" data-m="우" onclick="pt5Mark('우')" title="오른쪽 편차" aria-label="우 — 오른쪽 편차">우<br>→</button>
+      </div>
+      <div class="pt5-out" id="pt5Out" aria-live="polite"></div>
+      <div class="v246-acts">
+        <button type="button" class="v24-btn pri" onclick="pt5Save()">💾 이번 5공 기록 저장</button>
+        <button type="button" class="v24-btn sm" onclick="pt5Reset()">🔄 5공 다시</button>
+      </div>
+      <div class="pt5-pass" id="pt5Pass"></div>
+
+      <div class="cst-step"><b>3</b>동호회 월간 기록 · 개선폭<span id="pt5MonthTag"></span></div>
+      <div id="pt5Month"></div>
+      <div class="pt5-list" id="pt5List"></div>
+      <p class="pt5-note" id="pt5Note">※ 2~5m 퍼팅 연습용이며 의료·진단 행위가 아닙니다. 촬영·기록은 기기 안에서만 처리되며 필드·스크린·매트 간 절대 비교하지 않습니다.</p>
+    </div>
+
     </div>
 
   <!-- TAB 10: 📅 전국 파크골프 예약 허브 (v1.52 · 전국 623곳 · 6분류 + 참고용(3자) 105곳) -->
@@ -16347,6 +16515,10 @@ body.pgbl-on { overflow: hidden !important; }
           <label class="cst-f wide"><span>한 줄 메모</span><input class="cst-in" id="ppSwingMemo" maxlength="40" placeholder="예: 손목 힘을 빼니 방향이 좋아짐" oninput="ppSwingCalc()"></label>
         </div>
         <div class="pp-check" id="ppSwingOut"></div>
+        <div class="pp-puttbox">
+          <div class="pp-putt-hd"><b>⛳ 퍼팅 5공 챌린지 점수</b><span id="ppPuttTag">기록 없음</span></div>
+          <div class="pp-check" id="ppPuttOut"></div>
+        </div>
 
         <div class="cst-step"><b>5</b>4주 출석<span id="ppWeekTag">0 / 4주</span></div>
         <div class="dsp-chk" id="ppWeeks"></div>
@@ -65918,7 +66090,9 @@ function acaPaintKeys() {
     '<button class="aca-key" data-k="cst" onclick="acaGoKey(\'cst\')"><span class="n">07</span><span class="em">📊</span><span class="l">공모 성적표</span><span class="s">체력 향상률 · 평가보고서</span></button>' +
     '<button class="aca-key" data-k="dsp" onclick="acaGoKey(\'dsp\')"><span class="n">08</span><span class="em">📋</span><span class="l">배치 일지</span><span class="s">월 60시간 · 월 보고서</span></button>' +
     '<button class="aca-key" data-k="sdk" onclick="acaGoKey(\'sdk\')"><span class="n">09</span><span class="em">🖥️</span><span class="l">스크린 데스크</span><span class="s">예약·정산·인수인계</span></button>' +
-    '<button class="aca-key" data-k="op9" onclick="acaGoKey(\'op9\')"><span class="n">10</span><span class="em">📋</span><span class="l">개막 90일</span><span class="s">4주 교실·미니대회·안전</span></button>';
+    '<button class="aca-key" data-k="op9" onclick="acaGoKey(\'op9\')"><span class="n">10</span><span class="em">📋</span><span class="l">개막 90일</span><span class="s">4주 교실·미니대회·안전</span></button>' +
+    '<button class="aca-key" data-k="talk" onclick="acaGoKey(\'talk\')"><span class="n">11</span><span class="em">💬</span><span class="l">말로 신청</span><span class="s">음성·전화 접수 4단계</span></button>' +
+    '<button class="aca-key" data-k="putt" onclick="acaGoKey(\'putt\')"><span class="n">12</span><span class="em">⛳</span><span class="l">퍼팅 5공 챌린지</span><span class="s">0~100점 · 월간 기록</span></button>';
 }
 function acaScrollFlash(id) {
   var el = document.getElementById(id);
@@ -65957,6 +66131,8 @@ function acaGoKey(k) {
   if (k === "dsp") { acaScrollFlash("dspCard"); return; }
   if (k === "sdk") { acaScrollFlash("sdkCard"); return; }
   if (k === "op9") { acaScrollFlash("op9Card"); return; }
+  if (k === "talk") { acaScrollFlash("talkCard"); return; }
+  if (k === "putt") { acaScrollFlash("puttCard"); return; }
 }
 function acaGoAct(go) {
   acaVibe();
@@ -75034,7 +75210,7 @@ html[data-pg-theme="h8"] .field-label{ color:#14533A !important; }
       </section>
     </div>
     <div class="pgt-sheet-ft">
-      <span class="ver">© 2026 파크골프슈퍼마니아 · v2.53</span>
+      <span class="ver">© 2026 파크골프슈퍼마니아 · v2.54</span>
       <button type="button" class="pgt-ok" onclick="pgThemeInfoClose()">확인했습니다</button>
     </div>
   </div>
@@ -82659,6 +82835,7 @@ html[data-pg-theme] #dsseSheet .dsse-g-edit input{ background:#fff !important; c
   if (!P.fit || typeof P.fit !== "object") P.fit = { l: "", r: "", kg: 15, squat: "", date: "" };
   if (!P.swing || typeof P.swing !== "object") P.swing = { score: "", date: "", memo: "" };
   if (!Array.isArray(P.weeks)) P.weeks = [false, false, false, false];
+  if (!P.putt || typeof P.putt !== "object") P.putt = { score: "", dist: "", made: "", date: "" };
   if (!P.name) P.name = "";
   if (!P.club) P.club = "";
   if (!P.issue) P.issue = todayStr();
@@ -82814,7 +82991,7 @@ html[data-pg-theme] #dsseSheet .dsse-g-edit input{ background:#fff !important; c
     var st = ppStats();
     var l = num(P.fit.l), r = num(P.fit.r), sq = num(P.fit.squat), kg = num(P.fit.kg) || 15, sw = num(P.swing.score);
     return "PGPP1|" + (P.name || "-") + "|" + (P.club || "-") + "|" + (P.issue || "-") + "|" +
-      (st.scores.length ? st.scores.join("-") : "-") + "|" + l + "/" + r + "|" + kg + "x" + sq + "|" + sw + "|" + st.weeks + "/4";
+      (st.scores.length ? st.scores.join("-") : "-") + "|" + l + "/" + r + "|" + kg + "x" + sq + "|" + sw + "|" + st.weeks + "/4|" + (num(P.putt.score) || 0) + "P" + (P.putt.dist || "-");
   }
   function ppRowList() {
     var st = ppStats();
@@ -82826,6 +83003,7 @@ html[data-pg-theme] #dsseSheet .dsse-g-edit input{ background:#fff !important; c
     rows.push(["체력 — 덤벨", sq ? (kg + "kg × " + sq + "회") : "기록 없음"]);
     rows.push(["스윙 점수", sw ? (sw + "점 (" + ppGrade(sw) + ")") : "기록 없음"]);
     rows.push(["4주 출석", st.weeks + " / 4주 (" + Math.round(st.weeks / 4 * 100) + "%)"]);
+    rows.push(["퍼팅 5공 챌린지", num(P.putt.score) ? (num(P.putt.score) + "점 · " + (P.putt.dist || "-") + "m · 성공 " + num(P.putt.made) + "/5") : "기록 없음"]);
     return rows;
   }
   window.ppMake = function () {
@@ -82866,6 +83044,7 @@ html[data-pg-theme] #dsseSheet .dsse-g-edit input{ background:#fff !important; c
     t.push("· 체력 — 덤벨 " + (num(P.fit.kg) || 15) + "kg 1분 앉았다 일어서기: " + num(P.fit.squat) + "회 (기준 12회)");
     t.push("· 스윙 점수: " + (num(P.swing.score) ? num(P.swing.score) + "점 (" + ppGrade(num(P.swing.score)) + ")" : "기록 없음") + (P.swing.memo ? " — " + P.swing.memo : ""));
     t.push("· 4주 출석: " + st.weeks + " / 4주");
+    t.push("· 퍼팅 5공 챌린지: " + (num(P.putt.score) ? (num(P.putt.score) + "점 · " + (P.putt.dist || "-") + "m · 성공 " + num(P.putt.made) + "/5") : "기록 없음"));
     t.push("· QR 내용: " + ppPayload());
     t.push("※ 본 기록 카드는 개인 연습·출석 확인용이며, 협회·기관의 공인 자격증이 아닙니다.");
     return t.join("\n");
@@ -82949,8 +83128,31 @@ html[data-pg-theme] #dsseSheet .dsse-g-edit input{ background:#fff !important; c
       }, "image/png");
     } catch (e) { toast("이 브라우저에서는 그림을 저장할 수 없습니다."); }
   };
+  function ppPaintPutt() {
+    var box = $("ppPuttOut");
+    if (!box) return;
+    var v = num(P.putt.score);
+    if (!v) {
+      box.innerHTML = '<div class="pp-mark">아직 퍼팅 5공 챌린지 기록이 없습니다 — 9 학교 [⛳ 퍼팅 5공 챌린지]에서 기록하고 저장하면 여기 저절로 들어옵니다.</div>' +
+        '<div class="v24-row"><button type="button" class="v24-btn sm" onclick="ppGoPutt()">⛳ 퍼팅 5공 챌린지로 가기</button></div>';
+    } else {
+      box.innerHTML = '<div class="pp-mark ' + (v >= 70 ? "ok" : (v >= 55 ? "" : "no")) + '"><i>' + (v >= 70 ? "✓" : "·") + '</i>퍼팅 5공 ' + v + '점 · ' + esc(P.putt.dist || "-") + 'm · 성공 ' + num(P.putt.made) + '/5' + (P.putt.date ? " · " + esc(P.putt.date) : "") + '</div>' +
+        '<div class="v24-row"><button type="button" class="v24-btn sm" onclick="ppGoPutt()">⛳ 퍼팅 5공 챌린지로 가기</button></div>';
+    }
+    var tag = $("ppPuttTag");
+    if (tag) tag.textContent = v ? ("반영됨 · " + (P.putt.date || "")) : "기록 없음";
+  }
   function ppBoot() {
     if (!$("ppCard")) return;
+    try { var _pr = LG(PP_KEY, null); if (_pr && typeof _pr === "object") P = _pr; } catch (e0) {}
+    if (!Array.isArray(P.rounds)) P.rounds = [];
+    if (!P.fit || typeof P.fit !== "object") P.fit = { l: "", r: "", kg: 15, squat: "", date: "" };
+    if (!P.swing || typeof P.swing !== "object") P.swing = { score: "", date: "", memo: "" };
+    if (!Array.isArray(P.weeks)) P.weeks = [false, false, false, false];
+    if (!P.putt || typeof P.putt !== "object") P.putt = { score: "", dist: "", made: "", date: "" };
+    if (!P.name) P.name = "";
+    if (!P.club) P.club = "";
+    if (!P.issue) P.issue = todayStr();
     if ($("ppName")) $("ppName").value = P.name || "";
     if ($("ppClub")) $("ppClub").value = P.club || "";
     if ($("ppIssue")) $("ppIssue").value = P.issue || todayStr();
@@ -82962,7 +83164,7 @@ html[data-pg-theme] #dsseSheet .dsse-g-edit input{ background:#fff !important; c
     if ($("ppSwing")) $("ppSwing").value = P.swing.score === undefined ? "" : P.swing.score;
     if ($("ppSwingDate")) $("ppSwingDate").value = P.swing.date || "";
     if ($("ppSwingMemo")) $("ppSwingMemo").value = P.swing.memo || "";
-    ppInfo(); ppPaintRounds(); ppPaintFit(); ppPaintSwing(); ppPaintWeeks();
+    ppInfo(); ppPaintRounds(); ppPaintFit(); ppPaintSwing(); ppPaintWeeks(); ppPaintPutt();
   }
   window.ppBoot = ppBoot;
 
@@ -86450,6 +86652,906 @@ html[data-pg-theme="h9"] .card-title { letter-spacing: 0; }
   };
 })();
 
+</script>
+<style id="pgV254">
+/* =====================================================================
+   v2.54 : 💬 말로 신청 · ♿ 무장애 파크골프 코스 가이드 · ⛳ 퍼팅 5공 챌린지
+   2026-12-19 — 9 학교 / 8 공략 / 12 자격증(내 실기 여권 연동)
+   새 저장 키 3개만 씁니다(pg_talk_apply_v1 · pg_access_guide_v1 · pg_putt5_v1).
+   ===================================================================== */
+.tk-card, .acc-card, .pt5-card { position: relative; }
+.tk-badge, .acc-badge, .pt5-badge { font-size: 9.5px; font-weight: 900; padding: 2.5px 7px; border-radius: 999px;
+  background: #e8f0fb; border: 1px solid #b9cbe6; color: #1e4a7a; white-space: nowrap; flex: 0 0 auto; }
+.tk-card .cst-step, .acc-card .cst-step, .pt5-card .cst-step { color: #14532d; }
+.tk-card .cst-step > span, .acc-card .cst-step > span, .pt5-card .cst-step > span { white-space: nowrap; flex: 0 0 auto; }
+.tk-row2 .tk-bigbtn { font-size: 13px; }
+#tab-school .tk-st { min-height: 32px; }
+#tab-school .tk-x { min-height: 32px; }
+#tab-school .pt5-item .dsp-del { min-height: 30px; width: 30px; }
+.tk-steps { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 4px; margin: 4px 0 8px; }
+.tk-step { display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 52px; padding: 5px 2px;
+  border-radius: 10px; border: 1.5px solid #d7e2cc; background: #f8fbf5; cursor: pointer; font-family: inherit;
+  font-size: 9.6px; font-weight: 900; color: #4b5a50; line-height: 1.2; letter-spacing: -.3px; }
+.tk-step i { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%;
+  background: #dbe7d3; color: #3f5145; font-style: normal; font-size: 10px; }
+.tk-step.on { background: #eef5e2; border-color: #7ba24a; color: #2f5d22; }
+.tk-step.on i { background: #5f8a2e; color: #fff; }
+.tk-step.done i { background: #14532d; color: #fff; }
+.tk-pane { display: none; }
+.tk-pane.on { display: block; }
+.tk-mic { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 62px;
+  border-radius: 16px; border: 2px solid #14532d; background: linear-gradient(180deg,#1f7a47,#14532d);
+  color: #fff; font-family: inherit; font-size: 15px; font-weight: 900; letter-spacing: -.4px; cursor: pointer;
+  box-shadow: 0 4px 0 #0b3a1f; text-align: center; line-height: 1.3; padding: 6px 10px; }
+.tk-mic:active { transform: translateY(2px); box-shadow: none; }
+.tk-mic.rec { background: linear-gradient(180deg,#b3402f,#8a1f18); border-color: #6b1410; box-shadow: 0 4px 0 #4d0d0a; }
+.tk-heard { margin-top: 6px; padding: 7px 9px; border-radius: 10px; border: 1px dashed #b7c8a8; background: #fff;
+  font-size: 12px; font-weight: 800; color: #3f5145; line-height: 1.45; word-break: keep-all; }
+.tk-sayrow { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 5px; margin-top: 6px; }
+.tk-sayrow input { min-height: 38px; min-width: 0; }
+.tk-sessions { display: grid; gap: 6px; }
+.tk-sess { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 8px; align-items: center; width: 100%;
+  padding: 9px 10px; border-radius: 13px; border: 1.5px solid #d5e1ec; background: #f8fbff; cursor: pointer;
+  font-family: inherit; text-align: left; }
+.tk-sess .no { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%;
+  background: #dbeafe; color: #1e4a7a; font-size: 14px; font-weight: 900; }
+.tk-sess b { display: block; font-size: 15px; font-weight: 900; color: #123f5c; letter-spacing: -.4px; line-height: 1.25; word-break: keep-all; }
+.tk-sess span { display: block; margin-top: 2px; font-size: 11px; font-weight: 800; color: #5f7488; line-height: 1.3; }
+.tk-sess.on { background: #e7f7ee; border-color: #5faa7c; box-shadow: inset 0 0 0 1.5px #5faa7c; }
+.tk-sess.on .no { background: #14532d; color: #fff; }
+.tk-bigbtn { width: 100%; min-height: 50px; border-radius: 13px; border: 1.5px solid #8c5812;
+  background: linear-gradient(180deg,#b37418,#7a4a0c); color: #fff8e2; font-family: inherit; font-size: 14px;
+  font-weight: 900; cursor: pointer; box-shadow: 0 3px 0 #4a2c0a; margin-top: 8px; padding: 4px 8px; line-height: 1.3; }
+.tk-bigbtn:active { transform: translateY(2px); box-shadow: none; }
+.tk-bigbtn.ghost { background: #fffdf6; color: #4a2c0a; border-color: #c9ab6d; box-shadow: 0 3px 0 #ddc9a1; }
+.tk-bigbtn.green { border-color: #14532d; background: linear-gradient(180deg,#1f7a47,#14532d); box-shadow: 0 3px 0 #0b3a1f; color: #fff; }
+.tk-bigbtn[disabled] { opacity: .45; box-shadow: none; cursor: not-allowed; }
+.tk-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.tk-row2 .tk-bigbtn { margin-top: 8px; }
+.tk-confirm { padding: 10px 11px; border-radius: 13px; border: 2px solid #7ba24a; background: #f5fbf0;
+  font-size: 13px; font-weight: 800; color: #1f3a2b; line-height: 1.6; word-break: keep-all; }
+.tk-confirm .row { display: flex; justify-content: space-between; gap: 8px; padding: 3px 0; border-bottom: 1px dashed #cbdcc0; }
+.tk-confirm .row:last-child { border-bottom: 0; }
+.tk-confirm .row span { color: #55645a; font-weight: 800; flex: 0 0 auto; }
+.tk-confirm .row em { font-style: normal; font-weight: 900; color: #123f2b; text-align: right; }
+.tk-sms { margin-top: 8px; padding: 10px 11px; border-radius: 14px; background: #eef8ff; border: 1.5px solid #b9cbe6; }
+.tk-sms .from { font-size: 10px; font-weight: 900; color: #5f7488; margin-bottom: 4px; }
+.tk-sms .bubble { padding: 9px 10px; border-radius: 4px 14px 14px 14px; background: #fff; border: 1px solid #cfe0ef;
+  font-size: 12.5px; font-weight: 800; color: #1c2f3f; line-height: 1.55; word-break: keep-all; }
+.tk-qr { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 9px; align-items: center; margin-top: 8px;
+  padding: 9px; border-radius: 13px; border: 1.5px solid #d8b45a; background: #fffdf6; }
+.tk-qr .code { width: 104px; height: 104px; padding: 4px; border-radius: 8px; background: #fff; border: 1px solid #e6d5b0; }
+.tk-qr .code svg { display: block; width: 100%; height: 100%; }
+.tk-qr b { display: block; font-size: 13px; font-weight: 900; color: #4a2c0a; }
+.tk-qr span { display: block; margin-top: 3px; font-size: 10.5px; font-weight: 800; color: #7a6a4c; line-height: 1.45; word-break: keep-all; }
+.tk-mini { margin: 6px 0 0; padding: 7px 9px; border-radius: 9px; background: #fff8e8; border: 1px dashed #d8b45a;
+  font-size: 10.8px; font-weight: 800; color: #6b4f12; line-height: 1.5; word-break: keep-all; }
+.tk-dash { margin-top: 10px; padding: 9px; border-radius: 13px; border: 1.5px solid #cfdcc2; background: #f8fbf5; }
+.tk-dash-hd { display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 900; color: #14532d; }
+.tk-dash-hd em { margin-left: auto; font-style: normal; font-size: 10px; font-weight: 800; color: #55645a; }
+.tk-dash-sum { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+.tk-chip { display: inline-flex; align-items: center; gap: 3px; padding: 2px 7px; border-radius: 999px;
+  border: 1px solid #d7e2cc; background: #fff; font-size: 10px; font-weight: 900; color: #4b5a50; }
+.tk-chip b { font-size: 11px; color: #14532d; }
+.tk-list { display: grid; gap: 5px; margin-top: 6px; }
+.tk-item { display: block; padding: 7px 8px; border-radius: 10px; border: 1px solid #d7e2cc; background: #fff; }
+.tk-item b { font-size: 12.5px; font-weight: 900; color: #1f3a2b; }
+.tk-item span { display: block; margin-top: 1px; font-size: 10px; font-weight: 800; color: #55645a; line-height: 1.35; }
+.tk-item .acts { display: flex; align-items: center; gap: 4px; margin-top: 5px; justify-content: flex-end; flex-wrap: wrap; }
+.tk-st { min-height: 30px; padding: 0 8px; border-radius: 999px; border: 1.5px solid #b9cbe6; background: #fff;
+  font-family: inherit; font-size: 10px; font-weight: 900; color: #2a4d6b; cursor: pointer; white-space: nowrap; }
+.tk-st.st2 { background: #eef8ff; border-color: #7db0d4; color: #14532d; }
+.tk-st.st3 { background: #e7f7ee; border-color: #7bc49a; color: #116b3d; }
+.tk-st.canceled { background: #fdecea; border-color: #e2a49c; color: #9b2c22; }
+.tk-x { min-height: 28px; min-width: 28px; padding: 0 5px; border-radius: 8px; border: 1.5px solid #e8b3ab; background: #fdeeea;
+  color: #8a1f18; font-family: inherit; font-weight: 900; font-size: 11px; cursor: pointer; }
+
+/* ---------- 8 공략 : 무장애 파크골프 코스 가이드 ---------- */
+.acc-holes { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 4px; margin-top: 4px; }
+.acc-hole { position: relative; min-height: 38px; border-radius: 9px; border: 1.5px solid #d7e2cc; background: #fff;
+  font-family: inherit; font-size: 12.5px; font-weight: 900; color: #4b5a50; cursor: pointer; }
+.acc-hole.on { border-color: #14532d; background: #14532d; color: #fff; }
+.acc-hole.done { background: #eef5e2; border-color: #7ba24a; color: #2f5d22; }
+.acc-hole.on.done { background: #14532d; color: #fff; }
+.acc-hole.done::after { content: "✓"; position: absolute; top: 1px; right: 3px; font-size: 8px; color: #2f5d22; }
+.acc-hole.on.done::after { color: #ffe9a8; }
+.acc-chk { grid-template-columns: 1fr 1fr; }
+.acc-chk button { min-height: 46px; }
+.acc-routes { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 5px; }
+.acc-route { display: flex; flex-direction: column; align-items: center; gap: 1px; min-height: 66px; padding: 6px 3px;
+  border-radius: 11px; border: 1.5px solid #d5e1ec; background: #f8fbff; cursor: pointer; font-family: inherit;
+  text-align: center; }
+.acc-route b { font-size: 13px; font-weight: 900; color: #123f5c; }
+.acc-route span { font-size: 9.6px; font-weight: 800; color: #5f7488; line-height: 1.3; letter-spacing: -.3px; }
+.acc-route em { font-style: normal; font-size: 17px; line-height: 1; }
+.acc-route.on { background: #e7f7ee; border-color: #5faa7c; box-shadow: inset 0 0 0 1.5px #5faa7c; }
+.acc-route.on b { color: #14532d; }
+.acc-routeout { margin-top: 7px; padding: 9px 10px; border-radius: 12px; border: 1.5px solid #cfdcc2; background: #fff;
+  font-size: 11.5px; font-weight: 800; color: #24342b; line-height: 1.55; word-break: keep-all; }
+.acc-routeout h5 { margin: 0 0 4px; font-size: 12.5px; font-weight: 900; color: #14532d; }
+.acc-routeout .acc-rt-holes { display: flex; flex-wrap: wrap; gap: 4px; margin: 5px 0; }
+.acc-rt-h { display: inline-flex; align-items: center; gap: 2px; padding: 2px 7px; border-radius: 999px;
+  border: 1px solid #d7e2cc; background: #f8fbf5; font-size: 10.5px; font-weight: 900; color: #4b5a50; }
+.acc-rt-h.on { background: #eef5e2; border-color: #7ba24a; color: #2f5d22; }
+
+/* ---------- 9 학교 : 퍼팅 5공 챌린지 ---------- */
+.pt5-dists { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 5px; }
+.pt5-dist { min-height: 56px; border-radius: 12px; border: 1.5px solid #d7e2cc; background: #fff; cursor: pointer;
+  font-family: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; }
+.pt5-dist b { font-size: 19px; font-weight: 900; color: #14532d; letter-spacing: -1px; }
+.pt5-dist span { font-size: 9.6px; font-weight: 800; color: #6b7a70; }
+.pt5-dist.on { background: #14532d; border-color: #0b3a1f; box-shadow: 0 3px 0 #0b3a1f; }
+.pt5-dist.on b, .pt5-dist.on span { color: #fff8e2; }
+.pt5-balls { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 4px; margin-bottom: 6px; }
+.pt5-ball { min-height: 58px; padding: 4px 2px; border-radius: 11px; border: 1.5px solid #d7e2cc; background: #fff;
+  cursor: pointer; font-family: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; }
+.pt5-ball em { font-style: normal; font-size: 9px; font-weight: 900; color: #7a8a7f; }
+.pt5-ball b { font-size: 11px; font-weight: 900; color: #24342b; line-height: 1.15; }
+.pt5-ball i { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%;
+  background: #eef3e8; color: #55645a; font-style: normal; font-size: 10px; font-weight: 900; }
+.pt5-ball.on { border-color: #14532d; box-shadow: inset 0 0 0 1.5px #14532d; background: #f5fbf0; }
+.pt5-ball.good i { background: #5f8a2e; color: #fff; }
+.pt5-ball.bad i { background: #b3402f; color: #fff; }
+.pt5-ball.mid i { background: #c07b1c; color: #fff; }
+.pt5-marks { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 4px; }
+.pt5-mk { min-height: 46px; border-radius: 11px; border: 1.5px solid #d7e2cc; background: #fff; cursor: pointer;
+  font-family: inherit; font-size: 11px; font-weight: 900; color: #24342b; padding: 3px 1px; line-height: 1.15; }
+.pt5-mk.ok { border-color: #7ba24a; background: #eef5e2; color: #2f5d22; }
+.pt5-mk.short, .pt5-mk.long { border-color: #d9b06a; background: #fff7e8; color: #7a4a12; }
+.pt5-mk.left, .pt5-mk.right { border-color: #b9cbe6; background: #f3f8ff; color: #1e4a7a; }
+.pt5-out { margin-top: 8px; padding: 10px 11px; border-radius: 13px; border: 2px solid #cfdcc2; background: #f8fbf5;
+  font-size: 12px; font-weight: 800; color: #24342b; line-height: 1.5; }
+.pt5-out .big { display: flex; align-items: baseline; gap: 6px; margin-bottom: 6px; }
+.pt5-out .big b { font-size: 34px; font-weight: 900; color: #14532d; letter-spacing: -1.5px; line-height: 1; }
+.pt5-out .big span { font-size: 12px; font-weight: 900; color: #55645a; }
+.pt5-out .big em { margin-left: auto; font-style: normal; font-size: 10px; font-weight: 900; padding: 2px 8px;
+  border-radius: 999px; background: #eef5e2; color: #2f5d22; white-space: nowrap; }
+.pt5-metrics { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 5px; }
+.pt5-metric { padding: 6px 5px; border-radius: 9px; background: #fff; border: 1px solid #d7e2cc; text-align: center; }
+.pt5-metric em { display: block; font-style: normal; font-size: 9px; font-weight: 900; color: #6b7a70; letter-spacing: -.2px; }
+.pt5-metric b { display: block; margin-top: 2px; font-size: 12px; font-weight: 900; color: #14532d; line-height: 1.25; }
+.pt5-pass { margin-top: 7px; padding: 7px 9px; border-radius: 10px; border: 1px dashed #d8b45a; background: #fffdf6;
+  font-size: 11px; font-weight: 800; color: #6b4f12; line-height: 1.5; word-break: keep-all; }
+.pt5-note { margin: 10px 0 0; padding: 8px 10px; border-radius: 10px; border: 1.5px solid #e2a49c; background: #fdeeec;
+  font-size: 10.8px; font-weight: 900; color: #8a1f18; line-height: 1.55; word-break: keep-all; }
+.pt5-tbl { width: 100%; border-collapse: collapse; font-size: 10.5px; margin-top: 6px; }
+.pt5-tbl th, .pt5-tbl td { border: 1px solid #dfe4d8; padding: 4px 3px; text-align: center; }
+.pt5-tbl th { background: #f1f5ec; font-weight: 900; color: #3f5145; font-size: 9.8px; }
+.pt5-tbl td b { color: #14532d; }
+.pt5-monthsum { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 5px; margin-top: 6px; }
+.pt5-mscell { padding: 6px 4px; border-radius: 9px; background: #f1f5ec; border: 1px solid #d7e2cc; text-align: center;
+  font-size: 9.4px; font-weight: 900; color: #3f5145; line-height: 1.3; }
+.pt5-mscell b { display: block; margin-top: 2px; font-size: 14px; font-weight: 900; color: #14532d; letter-spacing: -.6px; }
+.pt5-mscell.up b { color: #1c6b3a; }
+.pt5-mscell.down b { color: #9b2c22; }
+.pt5-list { display: grid; gap: 5px; margin-top: 6px; }
+.pt5-item { display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: 7px; align-items: center;
+  padding: 6px 8px; border-radius: 10px; border: 1px solid #d7e2cc; background: #fff; }
+.pt5-item .tk { font-size: 11.5px; font-weight: 900; color: #14532d; white-space: nowrap; }
+.pt5-item .tk em { display: block; font-style: normal; font-size: 9px; font-weight: 800; color: #6b7a70; }
+.pt5-item b { font-size: 12.5px; font-weight: 900; color: #1f3a2b; }
+.pt5-item span { display: block; margin-top: 1px; font-size: 10px; font-weight: 800; color: #55645a; line-height: 1.35; }
+.pp-puttbox { margin-top: 8px; padding: 8px 9px; border-radius: 12px; border: 1.5px solid #e6d5b0; background: #fffdf6; }
+.pp-putt-hd { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 900; color: #6b4f12; }
+.pp-putt-hd span { margin-left: auto; font-size: 10px; font-weight: 800; color: #8a7a55; }
+
+@media (max-width: 360px) {
+  .tk-step { font-size: 8.6px; letter-spacing: -.5px; }
+  .tk-sess b { font-size: 13.5px; }
+  .pt5-mk { font-size: 10px; letter-spacing: -.5px; }
+  .pt5-mscell { font-size: 8.4px; }
+  .pt5-out .big b { font-size: 30px; }
+  .acc-route span { font-size: 8.8px; }
+  .acc-holes { gap: 3px; }
+  .acc-chk button { font-size: 10.4px; padding: 5px 5px; }
+}
+</style>
+<script id="pgV254Js">
+/* =====================================================================
+   v2.54 (2026-12-19) — 💬 말로 신청 · ♿ 무장애 파크골프 코스 가이드 · ⛳ 퍼팅 5공 챌린지
+   · 새 저장 키: pg_talk_apply_v1 · pg_access_guide_v1 · pg_putt5_v1
+   · 12 자격증 「내 실기 여권」(pg_cert_passport_v1)의 putt 항목으로 퍼팅 점수를 넘깁니다.
+   ===================================================================== */
+(function () {
+  "use strict";
+  function $(id) { return document.getElementById(id); }
+  function esc(v) { return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]; }); }
+  function toast(m) { try { if (typeof showToast === "function") showToast(m); } catch (e) {} }
+  function load(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
+  function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  function isoOf(d) { return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
+  function todayISO() { return isoOf(new Date()); }
+  var WD = ["일", "월", "화", "수", "목", "금", "토"];
+
+  /* ─────────────────────────────────────────────────────────────
+     ① 💬 말로 신청 — 전화·음성 접수 시뮬레이터 (9 학교)
+     ───────────────────────────────────────────────────────────── */
+  var TKEY = "pg_talk_apply_v1";
+  var TS = load(TKEY, null);
+  if (!TS || typeof TS !== "object") TS = {};
+  if (!Array.isArray(TS.apps)) TS.apps = [];
+  TS.step = Math.min(4, Math.max(1, TS.step | 0 || 1));
+  TS.sessId = TS.sessId || "";
+  TS.name = TS.name || "";
+  TS.birth = TS.birth || "";
+  TS.phone4 = TS.phone4 || "";
+  TS.apptId = TS.apptId || "";
+  TS.heard = TS.heard || "";
+  var tkLastSpoken = "";
+
+  function tkUpcoming(dow) {
+    var now = new Date();
+    var d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var delta = (dow - d.getDay() + 7) % 7; if (delta === 0) delta = 7;
+    d.setDate(d.getDate() + delta);
+    return d;
+  }
+  var TK_SAT = tkUpcoming(6), TK_SUN = tkUpcoming(0);
+  var TK_SESSIONS = [
+    { id: "sat10", date: TK_SAT, hour: 10, time: "오전 10시", title: "파크골프 기초반", round: "1회차", seats: 8 },
+    { id: "sat11", date: TK_SAT, hour: 11, time: "오전 11시", title: "파크골프 기초반", round: "2회차", seats: 3 },
+    { id: "sun10", date: TK_SUN, hour: 10, time: "오전 10시", title: "9홀 견학 체험", round: "체험", seats: 5 }
+  ];
+  function tkSess(id) { for (var i = 0; i < TK_SESSIONS.length; i++) if (TK_SESSIONS[i].id === id) return TK_SESSIONS[i]; return null; }
+  function tkDateLabel(d) { return (d.getMonth() + 1) + "월 " + d.getDate() + "일 (" + WD[d.getDay()] + ")"; }
+  function tkSessLabel(s) { return tkDateLabel(s.date) + " " + s.time + " · " + s.title + " " + s.round; }
+  function tkSessShort(s) { return tkDateLabel(s.date) + " " + s.time + " · " + s.title; }
+
+  function tkSpeak(text) {
+    tkLastSpoken = text;
+    try {
+      if (!window.speechSynthesis || typeof window.SpeechSynthesisUtterance !== "function") return false;
+      var u = new window.SpeechSynthesisUtterance(text);
+      u.lang = "ko-KR"; u.rate = 0.86; u.pitch = 1.0;
+      try {
+        var vs = window.speechSynthesis.getVoices() || [];
+        for (var i = 0; i < vs.length; i++) { if (/^ko/i.test(vs[i].lang || "")) { u.voice = vs[i]; break; } }
+      } catch (e) {}
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+      window.speechSynthesis.speak(u);
+      return true;
+    } catch (e) { return false; }
+  }
+  function tkReadSessions() {
+    var lines = ["가능한 회차가 " + TK_SESSIONS.length + "가지 있습니다."];
+    var ord = ["첫째", "둘째", "셋째"];
+    TK_SESSIONS.forEach(function (s, i) {
+      lines.push(ord[i] + ", " + tkDateLabel(s.date) + " " + s.time + ", " + s.title + " " + s.round + ", " + s.seats + "자리 남았습니다.");
+    });
+    lines.push("원하시는 회차를 말하거나 아래 큰 단추를 눌러 주세요.");
+    tkSpeak(lines.join(" "));
+    var h = $("tkHeard"); if (h) h.textContent = "🔊 가능한 회차를 천천히 읽어 드렸습니다 — 말하거나 큰 단추를 눌러 주세요.";
+  }
+
+  function tkParseSpeech(txt) {
+    var t = String(txt || "").replace(/\s+/g, "");
+    if (!t) return null;
+    var best = null, bestScore = 0;
+    var dm = t.match(/(\d{1,2})일/);
+    var dayNum = dm ? parseInt(dm[1], 10) : -1;
+    TK_SESSIONS.forEach(function (s) {
+      var sc = 0;
+      var isSat = s.id.indexOf("sat") === 0;
+      if (isSat && /토요일|토욜|토요|주말/.test(t)) sc += 3;
+      if (!isSat && /일요일|일욜|일요|내일모레/.test(t)) sc += 3;
+      if (/11시|열한시/.test(t) && s.hour === 11) sc += 3;
+      if (/10시|열시/.test(t) && s.hour === 10) sc += 3;
+      if (/오전|아침/.test(t)) sc += 1;
+      if (/기초|입문|교실/.test(t) && s.title.indexOf("기초") >= 0) sc += 2;
+      if (/견학|체험/.test(t) && s.title.indexOf("견학") >= 0) sc += 2;
+      if (/2회차|두번째|둘째/.test(t) && s.round === "2회차") sc += 2;
+      if (/1회차|첫번째|첫째/.test(t) && s.round === "1회차") sc += 2;
+      if (dayNum > 0 && dayNum === s.date.getDate()) sc += 4;
+      if (sc > bestScore) { bestScore = sc; best = s; }
+    });
+    if (!best || bestScore < 2) return null;
+    return best;
+  }
+
+  function tkSave() { save(TKEY, TS); }
+  function tkPaintSteps() {
+    var box = $("tkSteps"); if (!box) return;
+    var labels = ["회차 말하기", "이름·생년월일", "최종 확인", "문자·QR"];
+    var html = "";
+    for (var i = 1; i <= 4; i++) {
+      html += '<button type="button" class="tk-step' + (TS.step === i ? " on" : (TS.step > i ? " done" : "")) + '" data-step="' + i + '" onclick="tkGo(' + i + ')" aria-current="' + (TS.step === i ? "step" : "false") + '"><i>' + (TS.step > i ? "✓" : i) + '</i><span>' + labels[i - 1] + "</span></button>";
+    }
+    box.innerHTML = html;
+    [1, 2, 3, 4].forEach(function (n) { var p = $("tkPane" + n); if (p) p.classList.toggle("on", TS.step === n); });
+  }
+  function tkPaintSessions() {
+    var box = $("tkSessions"); if (!box) return;
+    box.innerHTML = TK_SESSIONS.map(function (s, i) {
+      return '<button type="button" class="tk-sess' + (TS.sessId === s.id ? " on" : "") + '" data-sess="' + s.id + '" onclick="tkPickSess(\'' + s.id + '\')" aria-pressed="' + (TS.sessId === s.id) + '">' +
+        '<span class="no">' + (i + 1) + '</span><span><b>' + tkDateLabel(s.date) + " " + s.time + " · " + s.title + " " + s.round + '</b><span>' + s.seats + "자리 남음 — 누르거나 말로 고르세요</span></span></button>";
+    }).join("");
+    var h = $("tkHeard"); if (h) h.textContent = TS.heard || "🎤 큰 단추를 누르고 말하거나, 아래 세 회차 중 하나를 눌러 주세요.";
+  }
+  window.tkPickSess = function (id) {
+    var s = tkSess(id); if (!s) return;
+    TS.sessId = id; TS.apptId = ""; tkSave(); tkPaintSessions();
+    var h = $("tkHeard"); if (h) h.textContent = "✔ " + tkSessLabel(s) + " 회차를 골랐습니다. 아래 [다음] 단추를 누르세요.";
+    try { if (navigator.vibrate) navigator.vibrate(8); } catch (e) {}
+  };
+  window.tkStep1Next = function () {
+    if (!TS.sessId) { toast("먼저 회차를 고르거나 말해 주세요."); return; }
+    tkGo(2);
+  };
+  window.tkVoice = function () {
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    var btn = $("tkMicBtn");
+    if (!SR) {
+      toast("이 브라우저는 음성 입력을 지원하지 않습니다 — 아래 칸에 문장을 적어 넣어 보세요.");
+      var inp = $("tkSayIn"); if (inp) { try { inp.focus(); } catch (e) {} }
+      return;
+    }
+    try {
+      var rec = new SR();
+      rec.lang = "ko-KR"; rec.interimResults = false; rec.maxAlternatives = 1;
+      if (btn) btn.classList.add("rec");
+      rec.onend = function () { if (btn) btn.classList.remove("rec"); };
+      rec.onerror = function () {
+        if (btn) btn.classList.remove("rec");
+        toast("음성을 듣지 못했습니다 — 아래 칸에 문장을 적어 넣어 보세요.");
+      };
+      rec.onresult = function (e) {
+        var txt = "";
+        for (var i = 0; i < e.results.length; i++) txt += e.results[i][0].transcript + " ";
+        window.tkApplySpeech(txt.trim());
+      };
+      rec.start();
+      var h = $("tkHeard"); if (h) h.textContent = "🎤 듣고 있습니다… “토요일 오전 10시 파크골프”처럼 말해 주세요.";
+    } catch (e) { if (btn) btn.classList.remove("rec"); toast("음성 입력을 열 수 없습니다."); }
+  };
+  window.tkApplySpeech = function (txt) {
+    TS.heard = "🎤 들은 말: “" + txt + "”";
+    var s = tkParseSpeech(txt);
+    if (s) {
+      TS.sessId = s.id; TS.apptId = "";
+      tkSave(); tkPaintSessions();
+      var h = $("tkHeard"); if (h) h.textContent = TS.heard + " → " + tkSessLabel(s) + " 회차로 찾았습니다. [다음]을 누르세요.";
+      tkSpeak("네, " + tkDateLabel(s.date) + " " + s.time + " " + s.title + " " + s.round + " 회차가 가능합니다.");
+    } else {
+      tkSave();
+      var h2 = $("tkHeard"); if (h2) h2.textContent = TS.heard + " → 회차를 찾지 못했습니다. “토요일 오전 10시”처럼 다시 말하거나 큰 단추를 눌러 주세요.";
+      toast("회차를 찾지 못했습니다 — 큰 단추에서 골라 주세요.");
+    }
+  };
+  window.tkSayApply = function () {
+    var inp = $("tkSayIn"); var txt = inp ? inp.value.trim() : "";
+    if (!txt) { toast("말할 문장을 적어 주세요 — 예: 토요일 오전 10시"); return; }
+    window.tkApplySpeech(txt);
+  };
+  window.tkReadSessions = tkReadSessions;
+
+  function tkNormBirth(s) {
+    var d = String(s || "").replace(/[^0-9]/g, "");
+    var y, m, dd;
+    if (d.length === 8) { y = parseInt(d.slice(0, 4), 10); m = parseInt(d.slice(4, 6), 10); dd = parseInt(d.slice(6, 8), 10); }
+    else if (d.length === 6) {
+      var yy = parseInt(d.slice(0, 2), 10);
+      y = yy > 30 ? 1900 + yy : 2000 + yy;
+      m = parseInt(d.slice(2, 4), 10); dd = parseInt(d.slice(4, 6), 10);
+    } else return "";
+    if (!(y >= 1900 && y <= 2026) || !(m >= 1 && m <= 12) || !(dd >= 1 && dd <= 31)) return "";
+    var test = new Date(y, m - 1, dd);
+    if (test.getMonth() !== m - 1 || test.getDate() !== dd) return "";
+    return y + "-" + pad2(m) + "-" + pad2(dd);
+  }
+  window.tkStep2Next = function () {
+    var nm = ($("tkName") ? $("tkName").value : "").trim();
+    var bt = tkNormBirth($("tkBirth") ? $("tkBirth").value : "");
+    var ph = ($("tkPhone") ? $("tkPhone").value : "").replace(/[^0-9]/g, "");
+    if (nm.length < 2) { toast("이름을 두 글자 이상 적어 주세요."); return; }
+    if (!bt) { toast("생년월일을 6자리(예: 580312) 또는 8자리로 적어 주세요."); return; }
+    TS.name = nm; TS.birth = bt; TS.phone4 = ph.slice(0, 4); TS.apptId = "";
+    tkSave(); tkPaintConfirm();
+    tkGo(3);
+  };
+  function tkPaintConfirm() {
+    var box = $("tkConfirm"); if (!box) return;
+    var s = tkSess(TS.sessId);
+    if (!s) { box.innerHTML = "<b>회차를 먼저 골라 주세요.</b>"; return; }
+    box.innerHTML =
+      '<div class="row"><span>이름</span><em>' + esc(TS.name) + "</em></div>" +
+      '<div class="row"><span>생년월일</span><em>' + esc(TS.birth) + "</em></div>" +
+      '<div class="row"><span>회차</span><em>' + esc(tkSessLabel(s)) + "</em></div>" +
+      '<div class="row"><span>접수 순위</span><em>1순위 접수</em></div>' +
+      '<div class="row"><span>문자 받을 번호</span><em>' + (TS.phone4 ? "끝 4자리 " + esc(TS.phone4) : "문자 미리보기만") + "</em></div>";
+  }
+  function tkReadConfirm() {
+    var s = tkSess(TS.sessId); if (!s) return;
+    var text = TS.name + "님, " + tkDateLabel(s.date) + " " + s.time + ", " + s.title + " " + s.round + ", 1순위 접수로 잡겠습니다. 맞으면 네, 맞습니다를 눌러 주세요. 확정 문자 보내드릴게요.";
+    tkSpeak(text);
+    var h = $("tkHeard3"); if (h) h.textContent = "🔊 " + text;
+  }
+  window.tkReadConfirm = tkReadConfirm;
+  window.tkBack = function (n) { tkGo(Math.max(1, Math.min(4, n | 0))); };
+  window.tkGo = function (n) {
+    n = parseInt(n, 10) || 1;
+    if (n <= TS.step && n >= 1) { if (n === 3) tkPaintConfirm(); TS.step = n; tkSave(); tkPaintSteps(); if (n === 4) tkPaintFinish(); return; }
+    if (n >= 2 && !TS.sessId) { toast("먼저 회차를 고르거나 말해 주세요."); return; }
+    if (n >= 3 && (!TS.name || !TS.birth)) { toast("이름과 생년월일을 먼저 확인해 주세요."); return; }
+    if (n === 4 && !TS.apptId) {
+      tkPaintConfirm(); TS.step = 3; tkSave(); tkPaintSteps();
+      toast("최종 확인을 한 번 더 누르면 접수가 확정됩니다.");
+      return;
+    }
+    if (n === 3) tkPaintConfirm();
+    TS.step = n; tkSave(); tkPaintSteps();
+    if (n === 3) tkReadConfirm();
+    if (n === 4) tkFinish();
+  };
+  window.tkConfirm = function () {
+    if (!TS.sessId || !TS.name || !TS.birth) { toast("회차·이름·생년월일을 먼저 확인해 주세요."); return; }
+    TS.step = 4; tkSave(); tkFinish(); tkPaintSteps();
+    toast("✅ 접수가 확정되었습니다 — 확정 문자와 QR 출석표를 만들었습니다.");
+  };
+  function tkFinish() {
+    var s = tkSess(TS.sessId); if (!s) return;
+    if (!TS.apptId || !TS.apps.some(function (a) { return a.id === TS.apptId; })) {
+      TS.apptId = "T" + Date.now().toString(36).toUpperCase();
+      TS.apps.push({
+        id: TS.apptId, name: TS.name, birth: TS.birth, phone4: TS.phone4, sessId: s.id,
+        created: todayISO(), status: "접수"
+      });
+      if (TS.apps.length > 30) TS.apps = TS.apps.slice(-30);
+      tkSave();
+    }
+    tkPaintFinish(); tkPaintDash();
+  }
+  function tkAppt() { for (var i = 0; i < TS.apps.length; i++) if (TS.apps[i].id === TS.apptId) return TS.apps[i]; return null; }
+  function tkSmsText(a) {
+    var s = tkSess(a.sessId) || TK_SESSIONS[0];
+    return "[○○ 파크골프 아카데미] " + a.name + "님, " + tkDateLabel(s.date) + " " + s.time + " " + s.title + " " + s.round + " 접수가 확정되었습니다. 접수번호 " + a.id + ". 오실 때 아래 QR 출석표를 보여 주세요.";
+  }
+  function tkPaintFinish() {
+    var a = tkAppt(); if (!a) return;
+    var sms = $("tkSms"); if (sms) {
+      sms.innerHTML = '<div class="from">📩 확정 문자(SMS) 미리보기 · 보내는 사람 ○○ 파크골프 아카데미</div><div class="bubble" id="tkSmsBody">' + esc(tkSmsText(a)) + "</div>";
+    }
+    var qrBox = $("tkQr"); if (qrBox) {
+      var payload = "PGTALK1|" + a.id + "|" + a.sessId + "|" + todayISO().replace(/-/g, "") + "|" + a.name;
+      var svg = "";
+      try {
+        if (window.QRCodeGen && window.QRCodeGen.encode) {
+          var q = window.QRCodeGen.encode(payload, "M");
+          if (q && window.QRCodeGen.svgFrom) svg = window.QRCodeGen.svgFrom(q);
+        }
+      } catch (e) { svg = ""; }
+      if (!svg) svg = '<div style="display:grid;place-items:center;height:100%;font-size:10px;font-weight:900;color:#8a7a55;text-align:center;">QR 없음<br>접수번호<br>' + esc(a.id) + "</div>";
+      qrBox.innerHTML = '<div class="code" id="tkQrCode" aria-label="QR 출석표">' + svg + "</div>" +
+        '<div><b>QR 출석표 미리보기</b><span>접수번호 <b>' + esc(a.id) + "</b><br>" + esc(a.name) + " · " + esc(tkSessShort(tkSess(a.sessId) || TK_SESSIONS[0])) + "<br>도착하셨을 때 직원이 이 QR을 스캔해 출석 처리합니다.</span></div>";
+    }
+    var tag = $("tkDoneTag"); if (tag) tag.textContent = "접수번호 " + a.id;
+  }
+  window.tkCopySms = function () {
+    var a = tkAppt(); if (!a) return;
+    var txt = tkSmsText(a);
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt); }
+      else {
+        var ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+      toast("📋 확정 문자 내용을 복사했습니다.");
+    } catch (e) { toast("복사하지 못했습니다."); }
+  };
+  window.tkNew = function () {
+    TS.step = 1; TS.sessId = ""; TS.name = ""; TS.birth = ""; TS.phone4 = ""; TS.apptId = ""; TS.heard = "";
+    tkSave();
+    if ($("tkName")) $("tkName").value = "";
+    if ($("tkBirth")) $("tkBirth").value = "";
+    if ($("tkPhone")) $("tkPhone").value = "";
+    if ($("tkSayIn")) $("tkSayIn").value = "";
+    tkPaintSteps(); tkPaintSessions(); tkPaintDash();
+    var r = $("talkCard"); if (r) { try { r.scrollIntoView({ block: "start", behavior: "smooth" }); } catch (e) {} }
+    toast("새 접수를 시작합니다 — 회차를 말하거나 눌러 주세요.");
+  };
+  var TK_STATUS = ["접수", "확정", "출석"];
+  window.tkNextStatus = function (id) {
+    var a = null; TS.apps.forEach(function (x) { if (x.id === id) a = x; });
+    if (!a) return;
+    if (a.status === "취소") { a.status = "접수"; }
+    else { var i = TK_STATUS.indexOf(a.status); a.status = TK_STATUS[(i + 1) % TK_STATUS.length]; }
+    tkSave(); tkPaintDash();
+  };
+  window.tkCancel = function (id) {
+    var a = null; TS.apps.forEach(function (x) { if (x.id === id) a = x; });
+    if (!a) return;
+    a.status = a.status === "취소" ? "접수" : "취소";
+    tkSave(); tkPaintDash();
+  };
+  window.tkDel = function (id) {
+    TS.apps = TS.apps.filter(function (x) { return x.id !== id; });
+    if (TS.apptId === id) TS.apptId = "";
+    tkSave(); tkPaintDash(); tkPaintSteps();
+  };
+  function tkPaintDash() {
+    var list = $("tkDashList"); if (!list) return;
+    var c = { "접수": 0, "확정": 0, "출석": 0, "취소": 0 };
+    TS.apps.forEach(function (a) { c[a.status] = (c[a.status] || 0) + 1; });
+    var sum = $("tkDashSum");
+    if (sum) sum.innerHTML = '<span class="tk-chip">전체 <b>' + TS.apps.length + '</b></span><span class="tk-chip">접수 <b>' + c["접수"] + '</b></span><span class="tk-chip">확정 <b>' + c["확정"] + '</b></span><span class="tk-chip">출석 <b>' + c["출석"] + '</b></span><span class="tk-chip">취소 <b>' + c["취소"] + "</b></span>";
+    var tag = $("tkDashTag"); if (tag) tag.textContent = TS.apps.length + "건";
+    if (!TS.apps.length) {
+      list.innerHTML = '<div class="v24-empty">아직 접수된 신청이 없습니다 — 위 4단계를 마치면 여기에 차곡차곡 쌓입니다.</div>';
+      return;
+    }
+    list.innerHTML = TS.apps.slice().reverse().map(function (a) {
+      var s = tkSess(a.sessId) || TK_SESSIONS[0];
+      var stc = a.status === "출석" ? " st3" : (a.status === "확정" ? " st2" : (a.status === "취소" ? " canceled" : ""));
+      return '<div class="tk-item" data-id="' + esc(a.id) + '">' +
+        '<div><b>' + esc(a.name) + ' <em style="font-style:normal;font-size:10px;color:#7a8a7f;">' + esc(a.id) + "</em></b><span>출생 " + esc(a.birth) + " · " + esc(tkSessShort(s)) + " · 신청 " + esc(a.created) + "</span></div>" +
+        '<div class="acts"><button type="button" class="tk-st' + stc + '" onclick="tkNextStatus(\'' + a.id + '\')" title="눌러서 접수→확정→출석">' + esc(a.status) + '</button>' +
+        '<button type="button" class="tk-x" onclick="tkCancel(\'' + a.id + '\')" aria-label="취소 전환" title="취소 전환">' + (a.status === "취소" ? "↺" : "취소") + "</button>" +
+        '<button type="button" class="tk-x" onclick="tkDel(\'' + a.id + '\')" aria-label="접수 지우기" title="지우기">×</button></div>' +
+        "</div>";
+    }).join("");
+  }
+  window.tkState = function () {
+    return { step: TS.step, sessId: TS.sessId, name: TS.name, birth: TS.birth, phone4: TS.phone4, apptId: TS.apptId, apps: TS.apps.slice(), lastSpoken: tkLastSpoken };
+  };
+
+  /* ─────────────────────────────────────────────────────────────
+     ② ♿ 무장애 파크골프 코스 가이드 (8 공략 상단)
+     ───────────────────────────────────────────────────────────── */
+  var AKEY = "pg_access_guide_v1";
+  var AG = load(AKEY, null);
+  if (!AG || typeof AG !== "object") AG = {};
+  AG.hole = (AG.hole | 0) >= 1 && (AG.hole | 0) <= 18 ? AG.hole | 0 : 1;
+  if (!AG.checks || typeof AG.checks !== "object") AG.checks = {};
+  for (var ah = 1; ah <= 18; ah++) {
+    if (!Array.isArray(AG.checks[ah]) || AG.checks[ah].length !== 6) AG.checks[ah] = [false, false, false, false, false, false];
+  }
+  AG.route = AG.route || "";
+  if (!AG.buddy || typeof AG.buddy !== "object") AG.buddy = { name: "", phone: "", date: "", memo: "", kind: "휠체어 동행" };
+  if (!AG.buddy.kind) AG.buddy.kind = "휠체어 동행";
+  var ACC_ITEMS = [
+    "휠체어 티잉 매트 — 티잉구역에 휠체어가 들어갈 매트와 회전 여유",
+    "평탄 그린 진입 — 단차·문턱 없는 평탄한 그린 입구",
+    "3홀마다 휴게 — 벤치·그늘·음수대가 3홀 안에 있음",
+    "AED·비상연락 — AED와 비상연락 위치를 확인",
+    "경사·미끄럼 표시 — 경사·미끄럼 구간 표시와 우회로",
+    "대안 티 — 홀 길이에 맞는 대안 티·쇼트 티"
+  ];
+  var ACC_ROUTES = [
+    { id: "seated", em: "🦽", name: "좌식 루트", sub: "휠체어·좌식 스윙", holes: [1, 2, 3, 4, 10, 11, 12, 13, 18], time: "약 70분", desc: "짧은 홀과 평탄한 그린 진입로만 고른 9홀. 3홀마다 휴게 지점을 둡니다." },
+    { id: "intro", em: "🚶", name: "입문 루트", sub: "보행 보조·첫 방문", holes: [1, 2, 3, 4, 5, 6, 7, 8, 9], time: "약 90분", desc: "완만한 앞 9홀. 대안 티를 쓰고 익숙해지면 표준 루트로 넘어갑니다." },
+    { id: "standard", em: "⛳", name: "표준 루트", sub: "동호인·동행", holes: [1, 2, 3, 7, 8, 9, 13, 14, 15], time: "약 100분", desc: "앞·뒤 코스에서 평탄한 9홀을 골라 18홀 코스의 절반을 경험합니다." }
+  ];
+  function accSave() { save(AKEY, AG); }
+  function accHoleDone(h) { return AG.checks[h].every(Boolean); }
+  function accRoute(id) { for (var i = 0; i < ACC_ROUTES.length; i++) if (ACC_ROUTES[i].id === id) return ACC_ROUTES[i]; return null; }
+  function accPaint() {
+    var holes = $("accHoles"); if (!holes) return;
+    var html = "";
+    for (var h = 1; h <= 18; h++) {
+      html += '<button type="button" class="acc-hole' + (AG.hole === h ? " on" : "") + (accHoleDone(h) ? " done" : "") + '" data-h="' + h + '" onclick="accPickHole(' + h + ')" aria-pressed="' + (AG.hole === h) + '" aria-label="' + h + '번 홀 점검">' + h + "</button>";
+    }
+    holes.innerHTML = html;
+    var chk = $("accChk");
+    if (chk) {
+      chk.innerHTML = ACC_ITEMS.map(function (t, i) {
+        var on = !!AG.checks[AG.hole][i];
+        return '<button type="button" class="' + (on ? "on" : "") + '" data-i="' + i + '" onclick="accToggle(' + i + ')" aria-pressed="' + on + '"><i>✓</i>' + esc(t) + "</button>";
+      }).join("");
+    }
+    var doneHoles = 0, doneItems = 0;
+    for (var k = 1; k <= 18; k++) {
+      if (accHoleDone(k)) doneHoles++;
+      AG.checks[k].forEach(function (v) { if (v) doneItems++; });
+    }
+    var pct = $("accPct"); if (pct) pct.textContent = doneHoles + " / 18홀 · " + doneItems + " / 108항목";
+    var bar = $("accBar"); if (bar) bar.style.width = Math.round(doneHoles / 18 * 100) + "%";
+    var tag = $("accHoleTag"); if (tag) tag.textContent = AG.hole + "번 홀 · " + AG.checks[AG.hole].filter(Boolean).length + " / 6";
+    var rb = $("accRoutes");
+    if (rb) {
+      rb.innerHTML = ACC_ROUTES.map(function (r) {
+        return '<button type="button" class="acc-route' + (AG.route === r.id ? " on" : "") + '" data-r="' + r.id + '" onclick="accPickRoute(\'' + r.id + '\')" aria-pressed="' + (AG.route === r.id) + '"><em>' + r.em + "</em><b>" + r.name + "</b><span>" + r.sub + "</span></button>";
+      }).join("");
+    }
+    var rtag = $("accRouteTag"); if (rtag) rtag.textContent = AG.route ? (accRoute(AG.route).name + " · 9홀") : "아직 고르지 않음";
+    var ro = $("accRouteOut");
+    if (ro) {
+      var r = accRoute(AG.route);
+      if (!r) ro.innerHTML = '<div class="v24-empty">세 루트 중 하나를 고르면 9홀 순서와 점검 현황이 여기 펼쳐집니다.</div>';
+      else {
+        var rh = r.holes.map(function (h) { var d = accHoleDone(h); return '<span class="acc-rt-h' + (d ? " on" : "") + '">' + (d ? "✓ " : "") + h + "홀</span>"; }).join("");
+        var cnt = r.holes.filter(accHoleDone).length;
+        ro.innerHTML = "<h5>" + r.em + " " + r.name + " — " + r.sub + " · " + r.time + "</h5>" +
+          '<div class="acc-rt-holes">' + rh + "</div>" +
+          esc(r.desc) + " 점검 완료 " + cnt + " / 9홀";
+      }
+    }
+    var bn = $("accBuddyName"), bp = $("accBuddyPhone"), bd = $("accBuddyDate"), bm = $("accBuddyMemo"), bk = $("accBuddyKind");
+    if (bn) bn.value = AG.buddy.name || "";
+    if (bp) bp.value = AG.buddy.phone || "";
+    if (bd) bd.value = AG.buddy.date || "";
+    if (bm) bm.value = AG.buddy.memo || "";
+    if (bk) { try { bk.value = AG.buddy.kind || "휠체어 동행"; } catch (e) {} }
+    var btag = $("accBuddyTag");
+    if (btag) btag.textContent = (AG.buddy.name || AG.buddy.memo) ? ("저장됨" + (AG.buddy.name ? " · " + AG.buddy.name : "") + (AG.buddy.date ? " · " + AG.buddy.date : "")) : "메모 없음";
+  }
+  window.accPickHole = function (h) { AG.hole = Math.min(18, Math.max(1, h | 0)); accSave(); accPaint(); };
+  window.accToggle = function (i) { AG.checks[AG.hole][i] = !AG.checks[AG.hole][i]; accSave(); accPaint(); };
+  window.accPickRoute = function (id) { AG.route = (AG.route === id ? "" : id); accSave(); accPaint(); };
+  window.accBuddySave = function () {
+    AG.buddy = {
+      name: ($("accBuddyName") ? $("accBuddyName").value : "").trim(),
+      phone: ($("accBuddyPhone") ? $("accBuddyPhone").value : "").replace(/[^0-9]/g, "").slice(0, 4),
+      date: ($("accBuddyDate") ? $("accBuddyDate").value : "") || "",
+      memo: ($("accBuddyMemo") ? $("accBuddyMemo").value : "").trim(),
+      kind: ($("accBuddyKind") ? $("accBuddyKind").value : "") || "휠체어 동행"
+    };
+    accSave(); accPaint();
+    toast("💾 동행 도우미 매칭 메모를 저장했습니다.");
+  };
+  window.accBuddyCopy = function () {
+    var r = accRoute(AG.route);
+    var doneHoles = 0; for (var k = 1; k <= 18; k++) if (accHoleDone(k)) doneHoles++;
+    var lines = [
+      "[무장애 파크골프 코스 가이드]",
+      "· 루트: " + (r ? (r.name + " (" + r.holes.join("→") + ") · " + r.time) : "미선택"),
+      "· 무장애 18홀 점검: " + doneHoles + " / 18홀 통과",
+      "· 동행 날짜: " + (AG.buddy.date || "미정") + " · 유형: " + (AG.buddy.kind || "휠체어 동행") + " · 도우미: " + (AG.buddy.name || "미정") + (AG.buddy.phone ? " (끝 4자리 " + AG.buddy.phone + ")" : ""),
+      "· 메모: " + (AG.buddy.memo || "없음"),
+      "※ 방문 전 휠체어 대여·화장실·AED 위치를 구장에 확인하세요."
+    ];
+    var txt = lines.join("\n");
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt);
+      else {
+        var ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+      toast("📋 동행 메모를 복사했습니다.");
+    } catch (e) { toast("복사하지 못했습니다."); }
+  };
+  window.accState = function () {
+    return { hole: AG.hole, checks: JSON.parse(JSON.stringify(AG.checks)), route: AG.route, buddy: JSON.parse(JSON.stringify(AG.buddy)) };
+  };
+
+  /* ─────────────────────────────────────────────────────────────
+     ③ ⛳ 퍼팅 5공 챌린지 (9 학교 + 12 자격증 내 실기 여권 연동)
+     ───────────────────────────────────────────────────────────── */
+  var P5KEY = "pg_putt5_v1";
+  var PT = load(P5KEY, null);
+  if (!PT || typeof PT !== "object") PT = {};
+  PT.dist = [2, 3, 5].indexOf(PT.dist | 0) >= 0 ? PT.dist | 0 : 2;
+  var P5_MARKS = ["성공", "짧음", "김", "좌", "우"];
+  PT.marks = (Array.isArray(PT.marks) && PT.marks.length === 5) ? PT.marks.map(function (m) { return P5_MARKS.indexOf(m) >= 0 ? m : null; }) : [null, null, null, null, null];
+  PT.records = Array.isArray(PT.records) ? PT.records : [];
+  function p5NextEmpty(from) {
+    for (var i = from; i < 5; i++) if (!PT.marks[i]) return i;
+    for (var j = 0; j < 5; j++) if (!PT.marks[j]) return j;
+    return 5;
+  }
+  PT.cur = (PT.cur | 0) >= 0 && (PT.cur | 0) <= 4 ? PT.cur | 0 : p5NextEmpty(0);
+  if (PT.marks[PT.cur]) PT.cur = p5NextEmpty(0);
+
+  function p5Done() { return PT.marks.every(Boolean); }
+  function p5Compute(marks) {
+    var c = { made: 0, short: 0, long: 0, left: 0, right: 0 };
+    marks.forEach(function (m) {
+      if (m === "성공") c.made++;
+      else if (m === "짧음") c.short++;
+      else if (m === "김") c.long++;
+      else if (m === "좌") c.left++;
+      else if (m === "우") c.right++;
+    });
+    var distErr = c.short + c.long, dirErr = c.left + c.right;
+    var score = Math.round(c.made * 12 + Math.max(0, 20 - distErr * 4) + Math.max(0, 20 - dirErr * 4));
+    return {
+      made: c.made, short: c.short, long: c.long, left: c.left, right: c.right,
+      distErr: distErr, dirErr: dirErr,
+      rate: Math.round(c.made / 5 * 100), score: score
+    };
+  }
+  function p5Grade(v) {
+    if (v == null) return "";
+    if (v >= 90) return "최고";
+    if (v >= 75) return "좋음";
+    if (v >= 60) return "보통";
+    if (v >= 40) return "보완";
+    return "첫걸음";
+  }
+  function p5SaveState() { save(P5KEY, PT); }
+  function p5MarkClass(m) { return m === "성공" ? "good" : ((m === "짧음" || m === "김") ? "mid" : (m ? "bad" : "")); }
+  function p5Paint() {
+    var root = $("pt5Dists"); if (!root) return;
+    root.querySelectorAll(".pt5-dist").forEach(function (b) { b.classList.toggle("on", parseInt(b.getAttribute("data-d"), 10) === PT.dist); });
+    var dtag = $("pt5DistTag"); if (dtag) dtag.textContent = PT.dist + "m · 5공";
+    var balls = $("pt5Balls");
+    if (balls) {
+      var bh = "";
+      for (var i = 0; i < 5; i++) {
+        var m = PT.marks[i] || "";
+        bh += '<button type="button" class="pt5-ball' + (PT.cur === i ? " on" : "") + " " + p5MarkClass(m) + '" data-b="' + i + '" onclick="pt5PickBall(' + i + ')" aria-label="' + (i + 1) + '번 공">' +
+          "<em>" + (i + 1) + "번 공</em><i>" + (m ? (m === "성공" ? "✓" : m === "짧음" ? "↓" : m === "김" ? "↑" : m === "좌" ? "←" : "→") : "·") + "</i><b>" + (m || "누르기") + "</b></button>";
+      }
+      balls.innerHTML = bh;
+    }
+    var btag = $("pt5BallTag");
+    if (btag) btag.textContent = p5Done() ? "5공 입력 완료" : (Math.min(5, PT.marks.filter(Boolean).length + 1)) + "번 공 차례";
+    var out = $("pt5Out"); if (!out) return;
+    var full = p5Done();
+    var showSt = null, mode = "진행 중", distShown = PT.dist;
+    if (full) { showSt = p5Compute(PT.marks); mode = "이번 5공"; }
+    else if (PT.records.length) {
+      var last = PT.records[PT.records.length - 1];
+      showSt = p5Compute(last.marks); showSt.score = last.score; mode = "최근 기록"; distShown = last.dist;
+    }
+    if (!showSt) {
+      out.innerHTML = '<div class="v24-empty">① 거리를 고르고 ② 1번 공부터 결과를 누르면 점수가 여기 나타납니다 — 지금 ' + PT.marks.filter(Boolean).length + ' / 5공.</div>';
+    } else {
+      var sc = showSt.score;
+      out.innerHTML =
+        '<div class="big"><b>' + sc + '</b><span>점 · ' + p5Grade(sc) + '</span><em>' + mode + ' · ' + distShown + 'm</em></div>' +
+        '<div class="pt5-metrics">' +
+          '<div class="pt5-metric"><em>성공률</em><b>' + showSt.made + ' / 5 · ' + showSt.rate + '%</b></div>' +
+          '<div class="pt5-metric"><em>출발선 편차</em><b>' + (showSt.dirErr ? ("좌 " + showSt.left + " · 우 " + showSt.right) : "없음") + '</b></div>' +
+          '<div class="pt5-metric"><em>거리 오차</em><b>' + (showSt.distErr ? ("짧음 " + showSt.short + " · 김 " + showSt.long) : "없음") + '</b></div>' +
+        '</div>';
+    }
+    p5PaintPass();
+    p5PaintMonth();
+  }
+  window.pt5Dist = function (d) {
+    d = parseInt(d, 10);
+    if ([2, 3, 5].indexOf(d) < 0) return;
+    if (PT.dist === d) return;
+    PT.dist = d; PT.marks = [null, null, null, null, null]; PT.cur = 0;
+    p5SaveState(); p5Paint();
+    toast("거리를 " + d + "m로 바꿨습니다 — 5공을 다시 기록합니다.");
+  };
+  window.pt5PickBall = function (i) { i = parseInt(i, 10); if (i < 0 || i > 4) return; PT.cur = i; p5SaveState(); p5Paint(); };
+  window.pt5Mark = function (m) {
+    if (P5_MARKS.indexOf(m) < 0) return;
+    if (PT.cur > 4) { toast("5공이 모두 기록되었습니다 — 공 번호를 눌러 고치거나 [🔄 5공 다시]를 누르세요."); return; }
+    PT.marks[PT.cur] = m;
+    PT.cur = p5NextEmpty(PT.cur + 1);
+    p5SaveState(); p5Paint();
+    try { if (navigator.vibrate) navigator.vibrate(7); } catch (e) {}
+    if (p5Done()) toast("5공 입력 완료 — " + p5Compute(PT.marks).score + "점. [💾 이번 5공 기록 저장]을 누르세요.");
+  };
+  window.pt5Reset = function () {
+    PT.marks = [null, null, null, null, null]; PT.cur = 0;
+    p5SaveState(); p5Paint();
+    toast("🔄 5공을 다시 칩니다 — 1번 공부터 결과를 눌러 주세요.");
+  };
+  function p5SyncPassport(rec) {
+    try {
+      var raw = load("pg_cert_passport_v1", null);
+      var P = (raw && typeof raw === "object") ? raw : {};
+      if (rec) P.putt = { score: rec.score, dist: rec.dist, made: rec.made, date: rec.date };
+      else P.putt = { score: "", dist: "", made: "", date: "" };
+      save("pg_cert_passport_v1", P);
+      try { if (typeof window.ppBoot === "function") window.ppBoot(); } catch (e) {}
+    } catch (e) {}
+  }
+  window.pt5Save = function () {
+    if (!p5Done()) { toast("5공을 모두 기록해 주세요 — 지금 " + PT.marks.filter(Boolean).length + " / 5공."); return; }
+    var st = p5Compute(PT.marks);
+    var rec = {
+      id: "P" + Date.now().toString(36).toUpperCase(), ts: Date.now(), date: todayISO(), month: todayISO().slice(0, 7),
+      dist: PT.dist, marks: PT.marks.slice(), score: st.score, made: st.made,
+      short: st.short, long: st.long, left: st.left, right: st.right
+    };
+    PT.records.push(rec);
+    if (PT.records.length > 60) PT.records = PT.records.slice(-60);
+    PT.marks = [null, null, null, null, null]; PT.cur = 0;
+    p5SaveState();
+    p5SyncPassport(rec);
+    p5Paint();
+    toast("💾 퍼팅 5공 기록을 저장했습니다 — " + rec.score + "점 · 내 실기 여권에 반영");
+  };
+  window.pt5Del = function (id) {
+    PT.records = PT.records.filter(function (x) { return x.id !== id; });
+    p5SaveState();
+    p5SyncPassport(PT.records.length ? PT.records[PT.records.length - 1] : null);
+    p5Paint();
+  };
+  function p5PaintPass() {
+    var box = $("pt5Pass"); if (!box) return;
+    var raw = load("pg_cert_passport_v1", null);
+    var putt = raw && raw.putt;
+    if (putt && putt.score) {
+      box.innerHTML = "🪪 <b>내 실기 여권</b> 퍼팅 항목에 <b>" + esc(putt.score) + "점</b> (" + esc(putt.dist) + "m · 성공 " + esc(putt.made) + "/5 · " + esc(putt.date || "") + ")이 반영되어 있습니다." +
+        '<div class="v24-row" style="margin-top:5px"><button type="button" class="v24-btn sm" onclick="pt5GoPassport()">🪪 12 자격증 · 내 실기 여권에서 보기</button></div>';
+    } else {
+      box.innerHTML = "🪪 아직 <b>내 실기 여권</b>에 퍼팅 기록이 없습니다 — [💾 이번 5공 기록 저장]을 누르면 자동으로 반영됩니다.";
+    }
+  }
+  window.pt5GoPassport = function () {
+    try { if (typeof switchTab === "function") switchTab("cert"); } catch (e) {}
+    try { if (typeof crtSub === "function") crtSub("passport"); } catch (e) {}
+    try { if (typeof window.ppBoot === "function") window.ppBoot(); } catch (e) {}
+  };
+  function p5PaintMonth() {
+    var box = $("pt5Month"); if (!box) return;
+    var ym = todayISO().slice(0, 7);
+    var mrecs = PT.records.filter(function (r) { return r.month === ym; });
+    var mtag = $("pt5MonthTag"); if (mtag) mtag.textContent = ym.replace("-", ".") + " · " + mrecs.length + "회";
+    if (!PT.records.length) {
+      box.innerHTML = '<div class="v24-empty">월간 기록이 없습니다 — 5공을 기록하고 저장하면 이번 달 평균·최고·개선폭이 쌓입니다.</div>';
+    } else {
+      var best = Math.max.apply(null, mrecs.map(function (r) { return r.score; }));
+      var avg = mrecs.length ? Math.round(mrecs.reduce(function (s, r) { return s + r.score; }, 0) / mrecs.length) : 0;
+      var latest = PT.records[PT.records.length - 1];
+      var prev = PT.records.length > 1 ? PT.records[PT.records.length - 2] : null;
+      var delta = prev ? (latest.score - prev.score) : null;
+      var dTxt = delta == null ? "—" : ((delta > 0 ? "+" : "") + delta + "점");
+      var dCls = delta == null ? "" : (delta > 0 ? " up" : (delta < 0 ? " down" : ""));
+      var m = {};
+      PT.records.forEach(function (r) { (m[r.month] = m[r.month] || []).push(r.score); });
+      var months = Object.keys(m).sort().reverse().slice(0, 4);
+      var rows = months.map(function (k) {
+        var a = m[k];
+        return "<tr><td>" + k.replace("-", ".") + "</td><td>" + a.length + "회</td><td><b>" + Math.max.apply(null, a) + "점</b></td><td>" + Math.round(a.reduce(function (s, v) { return s + v; }, 0) / a.length) + "점</td></tr>";
+      }).join("");
+      box.innerHTML =
+        '<div class="pt5-monthsum">' +
+          '<div class="pt5-mscell">이번 달<b>' + mrecs.length + '회</b></div>' +
+          '<div class="pt5-mscell">이번 달 최고<b>' + (mrecs.length ? best + "점" : "—") + '</b></div>' +
+          '<div class="pt5-mscell">이번 달 평균<b>' + (mrecs.length ? avg + "점" : "—") + '</b></div>' +
+          '<div class="pt5-mscell' + dCls + '">개선폭 (이전 대비)<b>' + dTxt + '</b></div>' +
+        '</div>' +
+        '<table class="pt5-tbl" aria-label="월간 퍼팅 기록"><thead><tr><th>달</th><th>횟수</th><th>최고</th><th>평균</th></tr></thead><tbody>' + rows + "</tbody></table>";
+    }
+    var list = $("pt5List"); if (!list) return;
+    if (!PT.records.length) { list.innerHTML = ""; return; }
+    list.innerHTML = PT.records.slice().reverse().slice(0, 8).map(function (r) {
+      var idx = PT.records.indexOf(r);
+      return '<div class="pt5-item" data-id="' + esc(r.id) + '">' +
+        '<div class="tk">' + esc(String(r.date || "").slice(5)) + "<em>" + esc(r.dist) + "m</em></div>" +
+        "<div><b>" + esc(r.score) + "점</b><span>성공 " + esc(r.made) + "/5 · 출발선 " + (r.left + r.right) + " · 거리 " + (r.short + r.long) + "</span></div>" +
+        '<div class="end"><button type="button" class="dsp-del" onclick="pt5Del(\'' + r.id + '\')" aria-label="기록 지우기">×</button></div>' +
+        "</div>";
+    }).join("");
+  }
+  window.pt5State = function () {
+    return { dist: PT.dist, marks: PT.marks.slice(), cur: PT.cur, records: PT.records.slice() };
+  };
+
+  /* ─────────────────────────────────────────────────────────────
+     뒤로가기·탭 이동 훅 — 여권을 열 때 퍼팅 항목을 다시 읽습니다.
+     ───────────────────────────────────────────────────────────── */
+  try {
+    if (typeof window.crtSub === "function" && !window.__pgV254CrtWrapped) {
+      window.__pgV254CrtWrapped = true;
+      var __crtSub254 = window.crtSub;
+      window.crtSub = function (key, skipScroll) {
+        var r = __crtSub254.apply(this, arguments);
+        if (key === "passport") { try { if (typeof window.ppBoot === "function") window.ppBoot(); } catch (e) {} }
+        return r;
+      };
+    }
+  } catch (e) {}
+
+  window.ppGoPutt = function () {
+    try {
+      if (typeof switchTab === "function") switchTab("school");
+      var el = $("puttCard");
+      if (el) {
+        try { el.scrollIntoView({ block: "center" }); } catch (e) {}
+        el.classList.add("aca-flash");
+        setTimeout(function () { try { el.classList.remove("aca-flash"); } catch (e) {} }, 1600);
+      }
+    } catch (e) {}
+  };
+
+  function bootV254() {
+    try { tkPaintSteps(); tkPaintSessions(); tkPaintDash(); if (TS.step === 3) tkPaintConfirm(); if (TS.step === 4) tkPaintFinish(); } catch (e) { try { console.log("[v2.54] talk " + e); } catch (e2) {} }
+    try { accPaint(); } catch (e) { try { console.log("[v2.54] acc " + e); } catch (e2) {} }
+    try { p5Paint(); } catch (e) { try { console.log("[v2.54] putt " + e); } catch (e2) {} }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { setTimeout(bootV254, 150); });
+  else setTimeout(bootV254, 150);
+})();
 </script>
 </body>
 </html>
