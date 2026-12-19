@@ -1,3 +1,8 @@
+<!-- v2.59 : ⚖️ 3D 구술 고사장 v1 (금빛 심사장) — 2026-12-19~20
+   ① 12 자격증 여덟 번째 서브탭 `⚖️ 3D 구술 고사장`(or3d_ 접두사) — oral-exam-bank.js(52문항·ALIAS·3인 코멘트) + oral3d.js(Three.js 0.160 절차형 3D 고사장·5단계·채점·결과지) 지연 로드.
+   ② 로비(수험번호/성명·분위기·답변 방식 3종·출제 범위·꼬리질문·소리·3D/2D) → ① 입실·인사 → ② 녹색(규정) 2장+빨간(지도방법) 2장 뽑기(뒷면·되돌리기·간단 뽑기 2D) → ③ 3인 판정관 낭독+꼬리질문 → ④ 3:00 단일 타이머·45초 큐·4구간 큐·카드/마이크 STT/자가채점 → ⑤ 3인 평점·70점 합격 판정·빠뜨린 키워드·모범답안(v4)·오답 노트.
+   ③ 저장: IndexedDB parkgolf_oral3d_v1(attempts·settings·notes) + localStorage 요약 미러. 기존 7개 서브탭·crtSub 무손상, CSS는 #tab-cert 스코프.
+   ④ v124-k7f9m2.html 만 버전을 올렸습니다(index.html·booking·tour·marker·comic 그대로). PG_CACHE 를 parkgolf-pro-2026-12-20-v264 로 올렸습니다. -->
 <!-- v2.58 : 😂 만화·리듬송 「우리 집 한 조」 제2화 「공이 혼자 움직였다」 탑재 — 2026-12-19
      · COMIC_EPS 제2화(미리보기 → 10컷: 9컷 + 반 컷) — 2번 홀 A적. 말렛 접촉 1타(제17조 1항) ·
        참새 국외자 원위치·무벌타(제20-1조 1항) · 경사로 혼자 굴러간 공(제20-1조 2항 · 제21-3조 3항).
@@ -13310,6 +13315,311 @@ body.pgbl-on { overflow: hidden !important; }
 }
 
 </style>
+</style>
+<style id="pgV259">
+/* ============================================================================
+   v2.59 : ⚖️ 3D 구술 고사장 (금빛 심사장) — 12 자격증 여덟 번째 서브탭
+   모든 규칙은 #tab-cert 아래로 한정합니다. 자막·타이머 ≥18px, 누르는 단추 ≥48px.
+   ========================================================================== */
+#tab-cert .crt-subwide > .crt-subtab.v24-wide.o3-wide-tab { grid-column: 1 / -1; min-height: 48px; border: 1.5px solid #b8963f;
+  background: linear-gradient(180deg,#fff6da 0%,#f3dd9f 55%,#e6c268 100%); box-shadow: 0 3px 0 #a9852f, 0 6px 14px -6px rgba(58,36,8,.35); }
+#tab-cert .crt-subwide > .crt-subtab.v24-wide.o3-wide-tab > span { font-size: 13px; font-weight: 900; }
+#tab-cert .crt-subwide > .crt-subtab.v24-wide.o3-wide-tab > em { display: inline; font-size: 10.5px; }
+#tab-cert .crt-subwide > .crt-subtab.v24-wide.o3-wide-tab.on { background: linear-gradient(180deg,#8c5812 0%,#6b430e 58%,#4a2c0a 100%); border-color: #d8b45a; }
+@media (max-width: 430px) { #tab-cert .crt-subwide > .crt-subtab.v24-wide.o3-wide-tab > span { font-size: 12px; } }
+
+#tab-cert .o3-banner { display: flex; flex-direction: column; gap: 8px; margin: 6px 0 4px; padding: 12px; border-radius: 16px;
+  border: 2px solid #b8963f; background: linear-gradient(135deg,#fff8e2 0%,#f7e7bd 52%,#e9cc7c 100%);
+  box-shadow: 0 5px 16px -8px rgba(58,36,8,.45), inset 0 1px 0 #fff; }
+#tab-cert .o3-banner-tx b { display: block; font-size: 16px; font-weight: 900; color: #3a2408; letter-spacing: -.4px; }
+#tab-cert .o3-banner-tx span { display: block; margin-top: 3px; font-size: 12px; font-weight: 800; color: #6b4a18; line-height: 1.45; }
+#tab-cert .o3-banner button { min-height: 52px; padding: 8px 12px; border-radius: 13px; cursor: pointer; font-family: inherit;
+  font-size: 15px; font-weight: 900; letter-spacing: -.3px; color: #fff8e2; border: 1.5px solid #4a2c0a;
+  background: linear-gradient(180deg,#8c5812 0%,#6b430e 58%,#4a2c0a 100%); box-shadow: 0 3px 0 #2b1906; }
+#tab-cert .o3-banner button:active { transform: translateY(1px); box-shadow: 0 1px 0 #2b1906; }
+
+/* 만화 컷 아래 연결 버튼 */
+#tab-cert .o3-comiclink { display: flex; flex-direction: column; gap: 5px; margin-top: 8px; padding: 8px 10px; border-radius: 12px;
+  background: linear-gradient(135deg,#fff8e2,#f3dd9f); border: 1.5px solid #b8963f; }
+#tab-cert .o3-comiclink span { font-size: 11px; font-weight: 800; color: #6b4a18; }
+#tab-cert .o3-comiclink button { min-height: 48px; padding: 6px 10px; border-radius: 11px; cursor: pointer; font-family: inherit;
+  font-size: 14px; font-weight: 900; color: #3a2408; border: 1.5px solid #8c5812; background: #fffaf0; }
+
+/* 이 패널은 등장 애니메이션(=transform)을 끕니다 — 안에 둔 fixed 모달이 화면 가운데에 뜨도록 */
+#tab-cert #crtSubOr3d.crt-subpane { animation: none; transform: none; }
+
+/* ---------- 공통 ---------- */
+#tab-cert .o3-root { min-height: 120px; }
+#tab-cert .o3-wrap [hidden] { display: none !important; }
+#tab-cert .o3-wrap { font-family: inherit; color: #2b2114; -webkit-tap-highlight-color: transparent; }
+#tab-cert .o3-wrap button { font-family: inherit; -webkit-tap-highlight-color: transparent; }
+#tab-cert .o3-loading { padding: 24px 12px; text-align: center; font-size: 15px; font-weight: 800; color: #6b4a18; }
+#tab-cert .o3-hero { display: flex; align-items: center; gap: 10px; padding: 12px; margin: 6px 0 10px; border-radius: 18px;
+  background: linear-gradient(135deg,#2b1906 0%,#4a2c0a 46%,#8c5812 100%); border: 2px solid #d8b45a;
+  box-shadow: 0 8px 20px -10px rgba(43,25,6,.7), inset 0 1px 0 rgba(255,255,255,.18); color: #fff6dc; }
+#tab-cert .o3-crest { flex: 0 0 auto; width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-size: 27px; background: radial-gradient(circle at 35% 30%,#f7e2a2,#c39a3e 70%,#8c5812); border: 2px solid #fff3d4;
+  box-shadow: 0 3px 10px rgba(0,0,0,.35), inset 0 1px 0 #fff; }
+#tab-cert .o3-hero-tx { min-width: 0; }
+#tab-cert .o3-hero-tx h3 { margin: 0; font-size: 21px; font-weight: 900; letter-spacing: -.7px; line-height: 1.2; color: #fff3d4; }
+#tab-cert .o3-hero-tx h3 em { display: inline-block; margin-left: 4px; font-style: normal; font-size: 12px; font-weight: 900; color: #3a2408;
+  background: #f3dd9f; padding: 2px 8px; border-radius: 999px; vertical-align: middle; }
+#tab-cert .o3-cap { margin: 4px 0 0; font-size: 11.5px; font-weight: 700; line-height: 1.45; color: #f3e2b8; }
+#tab-cert .o3-cap b { color: #ffe9a8; }
+
+/* ---------- 로비 ---------- */
+#tab-cert .o3-quickban { display: flex; flex-direction: column; gap: 6px; margin: 0 0 10px; padding: 12px; border-radius: 16px;
+  background: linear-gradient(135deg,#fff2cc,#f3d98b); border: 2px solid #b8963f; }
+#tab-cert .o3-quickban b { font-size: 14px; font-weight: 900; color: #3a2408; }
+#tab-cert .o3-quickban span { font-size: 13.5px; font-weight: 800; color: #4a2c0a; line-height: 1.45; }
+#tab-cert .o3-quickban small { font-size: 11.5px; font-weight: 700; color: #6b4a18; }
+#tab-cert .o3-rec { margin: 0 0 10px; padding: 10px 12px; border-radius: 12px; background: #fff8e2; border: 1.5px dashed #c8a45c;
+  font-size: 13.5px; font-weight: 800; color: #5b3d10; line-height: 1.5; }
+#tab-cert .o3-set { display: flex; flex-direction: column; gap: 9px; padding: 12px; border-radius: 16px; background: #fffaf0; border: 1.5px solid #e6d5b0; }
+#tab-cert .o3-row2 { display: grid; grid-template-columns: auto minmax(0,1fr) auto minmax(0,1fr); gap: 6px; align-items: center; }
+#tab-cert .o3-row2 label { font-size: 12.5px; font-weight: 900; color: #4a2c0a; white-space: nowrap; }
+#tab-cert .o3-row2 input { width: 100%; min-height: 48px; padding: 6px 10px; border-radius: 11px; border: 1.5px solid #d6bf90;
+  background: #fffdf8; font-family: inherit; font-size: 16px; font-weight: 800; color: #2b2114; }
+@media (max-width: 360px) { #tab-cert .o3-row2 { grid-template-columns: auto minmax(0,1fr); } #tab-cert .o3-row2 label:nth-of-type(2) { display: none; } }
+#tab-cert .o3-grp > b { display: block; font-size: 12.5px; font-weight: 900; color: #4a2c0a; margin-bottom: 4px; letter-spacing: -.2px; }
+#tab-cert .o3-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+#tab-cert .o3-chip { min-height: 48px; padding: 5px 11px; border-radius: 12px; cursor: pointer; border: 1.5px solid #d6bf90; background: #fffdf8;
+  font-size: 13px; font-weight: 800; color: #4a2c0a; letter-spacing: -.3px; }
+#tab-cert .o3-chip.on { background: linear-gradient(180deg,#8c5812,#5b3d10); border-color: #4a2c0a; color: #fff6dc; box-shadow: inset 0 1px 0 rgba(255,255,255,.25); }
+#tab-cert .o3-hint { display: block; font-size: 11px; font-weight: 700; color: #8a7550; line-height: 1.45; margin-top: 3px; }
+#tab-cert .o3-tip { margin: 8px 2px; font-size: 12px; font-weight: 700; color: #6b5a40; line-height: 1.5; }
+#tab-cert .o3-lobbyfoot { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 4px; }
+#tab-cert .o3-aist { font-size: 11px; font-weight: 800; color: #6b4a18; }
+#tab-cert .o3-records { margin-top: 10px; padding: 10px; border-radius: 14px; border: 1.5px solid #e6d5b0; background: #fffaf0; }
+#tab-cert .o3-rec-hd { font-size: 13px; font-weight: 900; color: #3a2408; margin: 4px 0 6px; }
+#tab-cert .o3-rec-hd small { font-size: 10.5px; font-weight: 700; color: #8a7550; }
+#tab-cert .o3-reclist { display: flex; flex-direction: column; gap: 4px; }
+#tab-cert .o3-recrow { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 10px; background: #fffdf8; border: 1px solid #e6d5b0; font-size: 12px; font-weight: 700; }
+#tab-cert .o3-recrow b { font-size: 15px; font-weight: 900; color: #8c5812; min-width: 44px; }
+#tab-cert .o3-recrow span { flex: 1; min-width: 0; color: #4a2c0a; }
+#tab-cert .o3-recrow em { font-style: normal; font-size: 11px; color: #8a7550; white-space: nowrap; }
+#tab-cert .o3-notes { margin: 4px 0 0; padding-left: 20px; font-size: 12.5px; color: #4a2c0a; font-weight: 800; line-height: 1.7; }
+#tab-cert .o3-notes small { font-weight: 700; color: #8a7550; }
+#tab-cert .o3-empty { font-size: 12px; font-weight: 700; color: #8a7550; padding: 4px 2px; }
+#tab-cert .o3-note { margin: 10px 2px 4px; font-size: 11px; font-weight: 700; color: #8a7550; line-height: 1.55; }
+
+/* ---------- 큰 단추 · 작은 단추 ---------- */
+#tab-cert .o3-big { display: block; width: 100%; min-height: 54px; padding: 8px 12px; border-radius: 14px; cursor: pointer; text-align: center;
+  font-size: 16.5px; font-weight: 900; letter-spacing: -.4px; color: #3a2408; border: 1.5px solid #b8963f; background: #fffaf0;
+  box-shadow: 0 3px 0 #d6bf90; line-height: 1.3; }
+#tab-cert .o3-big:active { transform: translateY(1px); box-shadow: 0 1px 0 #d6bf90; }
+#tab-cert .o3-big.gold { background: linear-gradient(180deg,#fbe9b0 0%,#e2bd5c 58%,#c39a3e 100%); border-color: #8c5812; color: #3a2408; box-shadow: 0 3px 0 #8c5812; }
+#tab-cert .o3-big.green { background: linear-gradient(180deg,#4fbf8a 0%,#23804f 60%,#1a5e3a 100%); border-color: #12452a; color: #fff6dc; box-shadow: 0 3px 0 #12452a; }
+#tab-cert .o3-big.red { background: linear-gradient(180deg,#d05a45 0%,#a13525 60%,#7d2519 100%); border-color: #5e1a12; color: #fff6dc; box-shadow: 0 3px 0 #5e1a12; }
+#tab-cert .o3-big:disabled { opacity: .42; cursor: default; }
+#tab-cert .o3-big.pulse { animation: o3pulse 1.05s ease-in-out infinite; }
+@keyframes o3pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.02); box-shadow: 0 3px 0 #8c5812, 0 0 0 4px rgba(216,180,90,.35); } }
+#tab-cert .o3-sbtn { min-height: 48px; padding: 6px 12px; border-radius: 12px; cursor: pointer; border: 1.5px solid #cdb689; background: #fffdf8;
+  font-size: 13.5px; font-weight: 800; color: #4a2c0a; }
+#tab-cert .o3-sbtn:disabled { opacity: .42; cursor: default; }
+
+/* ---------- 고사장 ---------- */
+#tab-cert .o3-stage { position: relative; display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
+#tab-cert .o3-viewbar { display: flex; gap: 5px; }
+#tab-cert .o3-viewbar button { flex: 1; min-height: 48px; padding: 4px 6px; border-radius: 12px; cursor: pointer; border: 1.5px solid #d6bf90;
+  background: #fffaf0; font-size: 12.5px; font-weight: 800; color: #4a2c0a; white-space: nowrap; }
+#tab-cert .o3-viewbar button.on { background: linear-gradient(180deg,#8c5812,#5b3d10); color: #fff6dc; border-color: #4a2c0a; }
+#tab-cert .o3-cvwrap { position: relative; width: 100%; border-radius: 16px; overflow: hidden; border: 2px solid #b8963f;
+  background: #2a1c10; box-shadow: 0 10px 24px -14px rgba(43,25,6,.75); }
+#tab-cert .o3-cvwrap canvas { display: block; width: 100%; height: 320px; touch-action: none; }
+#tab-cert .o3-timerbig { position: absolute; top: 8px; right: 8px; z-index: 4; min-width: 86px; padding: 3px 8px; text-align: center;
+  font-family: "DejaVu Sans Mono", Consolas, monospace; font-size: 26px; font-weight: 900; line-height: 1.15; color: #ffd9a0;
+  background: rgba(20,16,12,.86); border: 1.5px solid #d8b45a; border-radius: 12px; letter-spacing: .5px; }
+#tab-cert .o3-timerbig.low { color: #ffe14a; border-color: #ffe14a; }
+#tab-cert .o3-timerbig.warn { color: #ff6a4a; border-color: #ff6a4a; animation: o3blink .7s steps(2) infinite; }
+@keyframes o3blink { 50% { opacity: .45; } }
+#tab-cert .o3-prog { position: absolute; top: 8px; left: 8px; z-index: 4; max-width: 58%; padding: 5px 9px; border-radius: 10px;
+  background: rgba(20,16,12,.78); color: #f7e7bd; font-size: 12px; font-weight: 800; line-height: 1.35; }
+#tab-cert .o3-bubble { position: relative; padding: 8px 11px; border-radius: 13px; background: #fffaf0; border: 1.5px solid #d6bf90;
+  border-left: 8px solid #a9852f; box-shadow: 0 4px 12px -8px rgba(43,25,6,.5); }
+#tab-cert .o3-bubble b { display: block; font-size: 12.5px; font-weight: 900; color: #8c5812; margin-bottom: 1px; }
+#tab-cert .o3-bubble span { display: block; font-size: 18px; font-weight: 900; line-height: 1.36; color: #2b2114; letter-spacing: -.3px; word-break: keep-all; }
+#tab-cert .o3-cvnote { padding: 1px 4px 0; color: #8a7550; font-size: 10.5px; font-weight: 800; text-align: center; line-height: 1.4; }
+#tab-cert .o3-stamp { position: absolute; left: 50%; top: 42%; z-index: 6; transform: translate(-50%,-50%) rotate(-12deg) scale(2.1);
+  padding: 6px 20px; font-size: 46px; font-weight: 900; letter-spacing: 4px; color: #b3261e; border: 5px solid #b3261e; border-radius: 14px;
+  background: rgba(255,250,240,.86); opacity: 0; pointer-events: none; transition: opacity .25s ease, transform .32s cubic-bezier(.2,1.5,.4,1); }
+#tab-cert .o3-stamp.show { opacity: 1; transform: translate(-50%,-50%) rotate(-12deg) scale(1); }
+#tab-cert .o3-2d { position: absolute; inset: 0; z-index: 2; overflow: auto; padding: 46px 8px 8px; background: linear-gradient(180deg,#3a2410 0%,#5b3a1a 46%,#7a5226 100%); }
+#tab-cert .o3-2dnote { color: #fff3d4; font-size: 14px; font-weight: 800; text-align: center; padding: 8px; line-height: 1.5; }
+#tab-cert .o3-2dbins { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+#tab-cert .o3-2dbin { padding: 8px; border-radius: 12px; background: rgba(255,250,240,.1); border: 1.5px solid rgba(255,240,200,.4); }
+#tab-cert .o3-2dbin > b { display: block; font-size: 13px; font-weight: 900; color: #fff3d4; margin-bottom: 6px; }
+#tab-cert .o3-2dgrid { display: flex; flex-wrap: wrap; gap: 6px; }
+#tab-cert .o3-2dcard { width: 58px; height: 74px; border-radius: 8px; cursor: pointer; font-size: 26px; font-weight: 900; color: #f0d48a; border: 2px solid #f0d48a; }
+#tab-cert .o3-2dbin.reg .o3-2dcard { background: #1f6a44; }
+#tab-cert .o3-2dbin.gui .o3-2dcard { background: #8f2a1e; }
+#tab-cert .o3-2dbin em { font-size: 11px; color: #f3e2b8; font-weight: 700; }
+#tab-cert .o3-2ddrawn { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+#tab-cert .o3-2dpos { display: flex; flex-direction: column; gap: 2px; padding: 7px 8px; border-radius: 10px; text-align: left; border: 2px solid #f0d48a;
+  background: #fffaf0; color: #2b2114; font-family: inherit; }
+#tab-cert .o3-2dpos b { font-size: 11.5px; font-weight: 900; color: #8c5812; }
+#tab-cert .o3-2dpos span { font-size: 13.5px; font-weight: 800; line-height: 1.35; word-break: keep-all; }
+#tab-cert .o3-2dpos em { font-style: normal; font-size: 11px; font-weight: 800; color: #8a7550; }
+#tab-cert .o3-2dpos.reg { border-color: #2f8a57; } #tab-cert .o3-2dpos.gui { border-color: #c0392b; }
+#tab-cert .o3-2dpos.back { background: #1f6a44; color: #fff3d4; } #tab-cert .o3-2dpos.back span { font-size: 22px; text-align: center; }
+#tab-cert .o3-2dpos.next { cursor: pointer; min-height: 48px; box-shadow: 0 0 0 3px rgba(216,180,90,.5); }
+#tab-cert .o3-2dpos.empty { background: rgba(255,250,240,.12); color: #f3e2b8; border-style: dashed; }
+#tab-cert .o3-2dpos.empty b, #tab-cert .o3-2dpos.empty span { color: #f3e2b8; }
+
+#tab-cert .o3-cards-strip { display: flex; gap: 4px; }
+#tab-cert .o3-slot { flex: 1; min-width: 0; padding: 4px 6px; border-radius: 10px; border: 1.5px solid #e6d5b0; background: #fffdf8; line-height: 1.25; }
+#tab-cert .o3-slot b { display: block; font-size: 11px; font-weight: 900; color: #8c5812; }
+#tab-cert .o3-slot span { display: block; font-size: 10.5px; font-weight: 800; color: #4a2c0a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#tab-cert .o3-slot em { display: block; font-style: normal; font-size: 10px; font-weight: 800; color: #8a7550; }
+#tab-cert .o3-slot.reg { border-color: #8bc79a; background: #f1faf3; }
+#tab-cert .o3-slot.gui { border-color: #e0a097; background: #fdf3f1; }
+#tab-cert .o3-slot.live { border-color: #b8963f; background: #fff4d6; box-shadow: 0 0 0 2px rgba(216,180,90,.45); }
+#tab-cert .o3-slot.done { opacity: .8; }
+#tab-cert .o3-slot.done em { color: #1f6a44; }
+
+#tab-cert .o3-qhead { padding: 10px 12px; border-radius: 14px; background: #fffaf0; border: 1.5px solid #d6bf90; }
+#tab-cert .o3-qtag { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 900; color: #fff6dc; letter-spacing: -.2px; vertical-align: middle; }
+#tab-cert .o3-qtag.reg { background: #1f6a44; }
+#tab-cert .o3-qtag.gui { background: #8f2a1e; }
+#tab-cert .o3-qtx { margin: 6px 0 4px; font-size: 18px; font-weight: 900; line-height: 1.42; color: #2b1906; letter-spacing: -.3px; word-break: keep-all; }
+#tab-cert .o3-qmeta { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 11.5px; font-weight: 800; color: #7a6a52; }
+#tab-cert .o3-qcomic { margin-top: 4px; font-size: 11.5px; font-weight: 800; color: #8c5812; }
+
+#tab-cert .o3-timerbar { position: relative; height: 24px; border-radius: 999px; overflow: hidden; background: #eadfc6; border: 1.5px solid #d6bf90; }
+#tab-cert .o3-timerbar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg,#3f9c6a,#d8b45a); transition: width .2s linear; }
+#tab-cert .o3-timerbar span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 11.5px; font-weight: 900; color: #3a2408; }
+#tab-cert .o3-timerbar.over i { background: linear-gradient(90deg,#e59a2e,#d86a1e); }
+#tab-cert .o3-timerbar.over span { color: #8a3a00; }
+
+#tab-cert .o3-cue { display: flex; gap: 4px; }
+#tab-cert .o3-cue span { flex: 1; min-width: 0; text-align: center; padding: 5px 2px; border-radius: 9px; background: #f6efe0; border: 1.5px solid #e6d5b0;
+  font-size: 11px; font-weight: 800; color: #7a6a52; letter-spacing: -.3px; }
+#tab-cert .o3-cue span.on { background: linear-gradient(180deg,#8c5812,#5b3d10); border-color: #4a2c0a; color: #fff6dc; }
+#tab-cert .o3-cue span.past { background: #f7e7bd; border-color: #d8b45a; color: #6b430e; }
+
+#tab-cert .o3-answer { display: flex; flex-direction: column; gap: 6px; }
+#tab-cert .o3-modesw { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; font-size: 11px; font-weight: 900; color: #7a6a52; }
+#tab-cert .o3-modesw > span { margin-right: 2px; }
+#tab-cert .o3-mbtn { min-height: 48px; padding: 4px 10px; border-radius: 11px; cursor: pointer; border: 1.5px solid #d6bf90; background: #fffaf0;
+  font-size: 12.5px; font-weight: 800; color: #4a2c0a; }
+#tab-cert .o3-mbtn.on { background: #3a2408; border-color: #d8b45a; color: #f7e7bd; }
+#tab-cert .o3-picked { display: flex; flex-wrap: wrap; gap: 5px; min-height: 44px; padding: 7px; border-radius: 12px; background: #f6efe0; border: 1.5px dashed #c8a45c; }
+#tab-cert .o3-pk { display: inline-flex; align-items: center; gap: 6px; min-height: 48px; padding: 4px 10px 4px 6px; border-radius: 11px; cursor: pointer;
+  background: #fffaf0; border: 1.5px solid #8c5812; font-size: 13.5px; font-weight: 800; color: #2b2114; text-align: left; line-height: 1.3; }
+#tab-cert .o3-pk b { flex: 0 0 auto; width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+  background: #8c5812; color: #fff; font-size: 11px; font-weight: 900; }
+#tab-cert .o3-pk.rf { border-color: #b3261e; background: #fdeceb; color: #9d2c22; }
+#tab-cert .o3-pk.rf b { background: #b3261e; }
+#tab-cert .o3-ph { font-size: 12.5px; font-weight: 800; color: #8a7550; }
+#tab-cert .o3-chips2 { display: flex; flex-wrap: wrap; gap: 6px; }
+#tab-cert .o3-achip { min-height: 48px; max-width: 100%; padding: 6px 12px; border-radius: 12px; cursor: pointer; text-align: left;
+  background: #fffdf8; border: 1.5px solid #cdb689; font-size: 14px; font-weight: 800; color: #2b2114; line-height: 1.32; letter-spacing: -.2px; word-break: keep-all; }
+#tab-cert .o3-achip.sel { background: #f7e7bd; border-color: #6b430e; box-shadow: inset 0 0 0 1.5px #8c5812; }
+#tab-cert .o3-achip.sel.rf { background: #fdeceb; border-color: #b3261e; color: #9d2c22; }
+#tab-cert .o3-achip.ld { border-style: dashed; }
+#tab-cert .o3-unk { width: 100%; min-height: 48px; padding: 6px 12px; border-radius: 12px; cursor: pointer; border: 1.5px solid #d6bf90;
+  background: #f6efe0; font-size: 13px; font-weight: 800; color: #7a6a52; }
+#tab-cert .o3-unk.on { background: #3a2408; color: #f7e7bd; border-color: #d8b45a; }
+#tab-cert .o3-micbox { display: flex; flex-direction: column; gap: 6px; }
+#tab-cert .o3-transcript { min-height: 66px; padding: 8px 10px; border-radius: 12px; background: #14100c; color: #ffe9b8; font-size: 16px; font-weight: 700; line-height: 1.45; word-break: keep-all; }
+#tab-cert .o3-transcript i { font-style: normal; color: #b8a98a; }
+#tab-cert .o3-transcript .o3-ph { color: #9d8e74; font-size: 13px; }
+#tab-cert .o3-klights { display: flex; flex-wrap: wrap; gap: 5px; }
+#tab-cert .o3-klights > span { display: inline-block; padding: 4px 9px; border-radius: 999px; font-size: 12px; font-weight: 800; background: #f6efe0; color: #7a6a52; border: 1.5px solid #e6d5b0; }
+#tab-cert .o3-klights > span.on { background: #dff3e4; color: #14532d; border-color: #3f9c6a; }
+#tab-cert .o3-kchip { min-height: 48px; padding: 4px 10px; border-radius: 12px; cursor: pointer; background: #fffdf8; color: #5b4a34; border: 1.5px solid #d6bf90;
+  font-size: 12.5px; font-weight: 800; text-align: left; }
+#tab-cert .o3-kchip.on { background: #dff3e4; color: #14532d; border-color: #3f9c6a; }
+#tab-cert .o3-selfbox { padding: 10px; border-radius: 12px; background: #fffaf0; border: 1.5px solid #e6d5b0; }
+#tab-cert .o3-selflead { margin: 0 0 6px; font-size: 13px; font-weight: 800; color: #4a2c0a; line-height: 1.5; }
+#tab-cert .o3-selfchk > b { display: block; font-size: 13px; font-weight: 900; color: #3a2408; margin: 6px 0 5px; }
+#tab-cert .o3-selfgrid { display: grid; grid-template-columns: 1fr; gap: 5px; }
+#tab-cert .o3-selfit { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 6px 10px; border-radius: 12px; cursor: pointer; text-align: left;
+  background: #fffdf8; border: 1.5px solid #d6bf90; font-size: 14px; font-weight: 800; color: #3a2408; }
+#tab-cert .o3-selfit i { flex: 0 0 auto; width: 24px; height: 24px; border-radius: 7px; border: 2px solid #a9852f; background: #fff; display: inline-flex; align-items: center; justify-content: center; font-style: normal; color: transparent; font-weight: 900; }
+#tab-cert .o3-selfit.on { background: #eaf6ee; border-color: #3f9c6a; }
+#tab-cert .o3-selfit.on i { background: #2f8a57; border-color: #2f8a57; color: #fff; }
+
+#tab-cert .o3-actions { display: flex; flex-direction: column; gap: 6px; }
+#tab-cert .o3-enterbox { display: flex; flex-direction: column; gap: 2px; padding: 9px 11px; border-radius: 12px; background: #fffaf0; border: 1.5px solid #d6bf90; }
+#tab-cert .o3-enterbox b { font-size: 13.5px; font-weight: 900; color: #3a2408; }
+#tab-cert .o3-enterbox span { font-size: 12.5px; font-weight: 800; color: #6b5a40; line-height: 1.45; }
+#tab-cert .o3-drawbar { display: flex; flex-direction: column; gap: 6px; }
+#tab-cert .o3-subbar { display: flex; flex-wrap: wrap; gap: 6px; }
+#tab-cert .o3-subbar .o3-sbtn { flex: 1; }
+
+#tab-cert .o3-modal { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 14px;
+  background: rgba(30,18,6,.62); }
+#tab-cert .o3-modal-box { width: 100%; max-width: 430px; max-height: 86vh; overflow: auto; padding: 14px; border-radius: 16px; background: #fffaf0; border: 2px solid #d8b45a;
+  box-shadow: 0 18px 40px -12px rgba(0,0,0,.6); }
+#tab-cert .o3-modal-box > b { display: block; font-size: 15px; font-weight: 900; color: #8c5812; margin-bottom: 6px; }
+#tab-cert .o3-mtx { margin: 0 0 8px; font-size: 16px; font-weight: 800; line-height: 1.5; color: #2b2114; word-break: keep-all; }
+#tab-cert .o3-probeq { font-size: 19px; font-weight: 900; }
+#tab-cert .o3-probea { background: #f6efe0; border-radius: 10px; padding: 8px 10px; font-size: 14.5px; }
+#tab-cert .o3-mbtns { display: flex; flex-direction: column; gap: 6px; }
+
+/* ---------- 결과지 ---------- */
+#tab-cert .o3-resultwrap { margin-top: 4px; }
+#tab-cert .o3-rescard { padding: 12px; border-radius: 18px; background: #fffaf0; border: 2px solid #d8b45a;
+  box-shadow: 0 10px 24px -14px rgba(43,25,6,.55); }
+#tab-cert .o3-reshd { margin-bottom: 4px; }
+#tab-cert .o3-reshd b { display: block; font-size: 17px; font-weight: 900; color: #3a2408; letter-spacing: -.4px; }
+#tab-cert .o3-reshd span { display: block; margin-top: 2px; font-size: 11.5px; font-weight: 800; color: #7a6a52; }
+#tab-cert .o3-scorebox { margin-top: 8px; padding: 12px; border-radius: 14px; text-align: center; border: 2px solid #c7912a; background: #fff7e2; }
+#tab-cert .o3-scorebox.high, #tab-cert .o3-scorebox.pass { border-color: #2f8a57; background: #eef8ef; }
+#tab-cert .o3-scorebox.near { border-color: #c7912a; background: #fff7e2; }
+#tab-cert .o3-scorebox.fail { border-color: #b3261e; background: #fdeceb; }
+#tab-cert .o3-scoreline { display: flex; justify-content: space-between; gap: 6px; font-size: 12px; font-weight: 800; color: #6b5a40; }
+#tab-cert .o3-scorebig { margin: 2px 0 0; line-height: 1; }
+#tab-cert .o3-scorebig b { font-size: 56px; font-weight: 900; color: #2b1906; letter-spacing: -1px; }
+#tab-cert .o3-scorebig em { font-style: normal; font-size: 15px; font-weight: 900; color: #7a6a52; margin-left: 3px; }
+#tab-cert .o3-gradel { margin: 4px 0 8px; font-size: 19px; font-weight: 900; color: #2b1906; }
+#tab-cert .o3-judges { display: flex; gap: 6px; justify-content: center; }
+#tab-cert .o3-jbox { flex: 1; min-width: 0; padding: 6px 2px; border-radius: 12px; background: #fffaf0; border: 1.5px solid #d6bf90; }
+#tab-cert .o3-jbox b { display: block; font-size: 10px; font-weight: 900; color: #8c5812; }
+#tab-cert .o3-jbox em { display: block; font-style: normal; font-size: 22px; font-weight: 900; color: #2b1906; line-height: 1.15; }
+#tab-cert .o3-jbox span { display: block; font-size: 9.5px; font-weight: 800; color: #7a6a52; }
+#tab-cert .o3-areas { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 12px; margin-top: 8px; font-size: 12.5px; font-weight: 800; color: #4a2c0a; }
+#tab-cert .o3-verdict { margin-top: 8px; padding: 8px 10px; border-radius: 10px; background: #fffaf0; border: 1px dashed #c8a45c; font-size: 13px; font-weight: 800; color: #4a2c0a; line-height: 1.5; text-align: left; }
+#tab-cert .o3-rq { margin-top: 10px; padding: 10px; border-radius: 14px; border: 1.5px solid #e6d5b0; background: #fffdf8; }
+#tab-cert .o3-rq-hd { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+#tab-cert .o3-rq-hd > b { font-size: 15px; font-weight: 900; color: #2b1906; }
+#tab-cert .o3-rq-hd > em { margin-left: auto; font-style: normal; font-size: 19px; font-weight: 900; color: #3a2408; }
+#tab-cert .o3-rq-hd > em small { font-size: 11px; font-weight: 800; color: #7a6a52; }
+#tab-cert .o3-rq-q { margin: 6px 0; font-size: 14px; font-weight: 800; line-height: 1.5; color: #2b2114; word-break: keep-all; }
+#tab-cert .o3-rq-kw { display: flex; flex-wrap: wrap; gap: 5px; }
+#tab-cert .o3-rq-kw .hit { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px; background: #e7f5ea; color: #14532d; border: 1px solid #8bc79a; font-size: 12.5px; font-weight: 800; }
+#tab-cert .o3-rq-kw .miss { display: inline-flex; align-items: center; gap: 3px; min-height: 48px; padding: 4px 11px; border-radius: 999px; cursor: pointer;
+  background: #fdeceb; color: #9d2c22; border: 1.5px solid #d99a94; font-size: 12.5px; font-weight: 800; text-align: left; }
+#tab-cert .o3-rq-kw .miss small { font-size: 10px; font-weight: 800; opacity: .8; }
+#tab-cert .o3-rq-rf div { margin-top: 4px; padding: 6px 8px; border-radius: 8px; background: #fdeceb; color: #9d2c22; font-size: 12.5px; font-weight: 800; line-height: 1.45; }
+#tab-cert .o3-rq-time { margin-top: 6px; font-size: 11.5px; font-weight: 800; color: #7a6a52; }
+#tab-cert .o3-rq-model { margin-top: 4px; font-size: 13px; }
+#tab-cert .o3-rq-model summary { display: flex; align-items: center; min-height: 48px; cursor: pointer; font-weight: 900; color: #8c5812; list-style: none; }
+#tab-cert .o3-rq-model summary::-webkit-details-marker { display: none; }
+#tab-cert .o3-rq-model p { margin: 0 0 6px; padding: 8px 10px; border-radius: 10px; background: #f6efe0; color: #2b2114; font-size: 13.5px; font-weight: 700; line-height: 1.6; }
+#tab-cert .o3-rq-model ul { margin: 0 0 4px; padding-left: 18px; font-size: 12.5px; font-weight: 700; color: #4a2c0a; line-height: 1.6; }
+#tab-cert .o3-rq-cmt { margin-top: 6px; padding: 6px 9px; border-radius: 8px; background: #fff4d6; border-left: 5px solid #d8b45a; font-size: 13px; font-weight: 800; color: #4a2c0a; line-height: 1.45; }
+#tab-cert .o3-old { margin-top: 10px; padding: 6px 10px; border-radius: 12px; background: #f6efe0; font-size: 12.5px; font-weight: 700; color: #4a2c0a; }
+#tab-cert .o3-old summary { display: flex; align-items: center; min-height: 48px; cursor: pointer; font-weight: 900; color: #6b430e; }
+#tab-cert .o3-old p { margin: 2px 0 6px; line-height: 1.55; }
+#tab-cert .o3-resbtns { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
+
+@media (max-width: 360px) {
+  #tab-cert .o3-hero-tx h3 { font-size: 18px; }
+  #tab-cert .o3-timerbig { font-size: 24px; min-width: 82px; }
+  #tab-cert .o3-bubble span { font-size: 18px; }
+  #tab-cert .o3-qtx { font-size: 18px; }
+  #tab-cert .o3-chip { font-size: 12px; padding: 5px 8px; }
+  #tab-cert .o3-achip { font-size: 13px; padding: 6px 9px; }
+  #tab-cert .o3-viewbar button { font-size: 11px; padding: 4px 3px; }
+  #tab-cert .o3-scorebig b { font-size: 46px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #tab-cert .o3-wrap *, #tab-cert .o3-wrap *::before, #tab-cert .o3-wrap *::after { animation: none !important; transition: none !important; }
+}
+
+</style>
 </head>
 <body>
 <script>/* v2.57 : 앱을 다시 열어도 저장된 3트랙(🏛️ 공식 행사 표준 / 🏆 클래식 9홀 / 🎨 비시즌·감성) 테마로 첫 화면부터 (pg_app_theme_v1 · pg_app_track_v1) */try{var _pt=localStorage.getItem("pg_app_theme_v1");var _tr=localStorage.getItem("pg_app_track_v1");var _al={classic:"h1",cherry:"h2",masters:"h8",autumn:"h4",winter:"h7"};if(_pt&&_al[_pt])_pt=_al[_pt];var _mp={p1:"#1B4332",p2:"#1E293B",p3:"#22252A",p4:"#0F172A",p5:"#1E3A8A",p6:"#3E5C4A",p7:"#5A1626",p8:"#1C2536",p9:"#3A2A20"};var _mo={o1:"#0F3325",o2:"#101F38",o3:"#4A2E1C",o4:"#38452A",o5:"#4A1020",o6:"#1F4E47",o7:"#1F2327",o8:"#F6EFDF",o9:"#141517"};var _mh={h2:"#5A3143",h3:"#0C424D",h4:"#7F371C",h5:"#F9FBFD",h6:"#F6F0DE",h7:"#0B182C",h8:"#0E3B28",h9:"#24326A"};var _ok=/^[poh][1-9]$/.test(_pt||"");if(!_ok)_pt="";if(_tr!=="standard"&&_tr!=="official"&&_tr!=="emotive"){_tr=_pt?(/^p[1-9]$/.test(_pt)?"standard":(/^o[1-9]$/.test(_pt)?"official":"emotive")):"standard";}var _tp=_tr==="standard"?"p":(_tr==="official"?"o":"h");if(_pt&&(_tp!==_pt.charAt(0))){_pt="";}if(!_pt)_pt=_tr==="standard"?"p1":(_tr==="official"?"o1":"h1");document.documentElement.setAttribute("data-pg-track",_tr);if(_pt!=="h1")document.documentElement.setAttribute("data-pg-theme",_pt);var _mc=_tr==="standard"?_mp[_pt]:(_tr==="official"?_mo[_pt]:_mh[_pt]);var _m=document.querySelector('meta[name="theme-color"]');if(_m&&_mc)_m.setAttribute("content",_mc);}catch(e){}</script>
@@ -13341,7 +13651,7 @@ body.pgbl-on { overflow: hidden !important; }
   <div class="header-top">
     <img class="brand-logo" src="icons/icon-pro-header.png?v=182" alt="파크골프 AI 프로 — 골드 월계관 마스터스 메달리언" width="40" height="40" decoding="async">
     <div class="title" id="headerTitle">파크골프 경기위원장 조편성</div>
-    <span class="badge-ver">v2.58</span>
+    <span class="badge-ver">v2.59</span>
   </div>
   <div class="sub-status" id="headerStatus">참석 0명 · 선택 홀 0개 · 직전 이력 없음</div>
 </div>
@@ -13396,7 +13706,7 @@ body.pgbl-on { overflow: hidden !important; }
         </div>
         <div class="mbr-board-hd">
           <span class="mbr-kick">CLUBHOUSE · CLASSIC GREEN</span>
-          <span class="mbr-vol" id="mbrVol">v2.58</span>
+          <span class="mbr-vol" id="mbrVol">v2.59</span>
         </div>
         <!-- v1.52b : 🎒 초등학교 가을 운동회 간판 — 만국기 줄 · 청팀/백팀 간판 글씨 · 석회 트랙선 · 단풍잎·호루라기 (전부 인라인 SVG) -->
                 <h2 class="mbr-sign" aria-label="클럽하우스 출석·출전 명단">
@@ -15733,6 +16043,10 @@ body.pgbl-on { overflow: hidden !important; }
       <button type="button" class="crt-subtab v24-wide" role="tab" id="crtSubTabPassport" data-sub="passport" aria-controls="crtSubPassport" aria-selected="false" tabindex="-1" onclick="crtSub('passport')" aria-label="내 실기 여권">
         <i>🪪</i><span>내 실기 여권</span><em>QR 한 장</em>
       </button>
+      <!-- v2.59 : ⚖️ 3D 구술 고사장 — 여덟 번째 칸(넓은 금빛 단추) -->
+      <button type="button" class="crt-subtab v24-wide o3-wide-tab" role="tab" id="crtSubTabOr3d" data-sub="or3d" aria-controls="crtSubOr3d" aria-selected="false" tabindex="-1" onclick="crtSub('or3d')" aria-label="3D 구술 고사장">
+        <i>⚖️</i><span>3D 구술 고사장</span><em>3인·3분 판정관</em>
+      </button>
       </div>
     </nav>
 
@@ -16292,6 +16606,11 @@ body.pgbl-on { overflow: hidden !important; }
         <p><b>3분 구술</b>은 면접관이 묻고 타이머가 흐릅니다. <b>60타 실기</b>는 최근 타수로 남은 타수를 계산하고, 체크리스트 16으로 당일을 점검합니다.</p>
         <div class="crt-lead-chips"><span>3분 타이머</span><span>60타 계산</span><span>체크 16</span></div>
       </div>
+    <!-- v2.59 : ⚖️ 3D 구술 고사장 진입 배너 — 3인 판정관 앞에서 실전처럼 뽑아 말하기 -->
+    <div class="o3-banner" role="note">
+      <div class="o3-banner-tx"><b>⚖️ 3명 판정관 앞에서 실제로 뽑아 말해 보기</b><span>녹색 통(규정) 2장 + 빨간 통(지도방법) 2장 · 3:00 타이머 · 3인 평점 · 빠뜨린 키워드·모범답안까지</span></div>
+      <button type="button" onclick="or3dGo()" id="o3BannerBtn">⚖️ 3D 구술 고사장에서 실전처럼 뽑아 말하기 →</button>
+    </div>
     <div class="crt-lab"><b>1</b>AI 성우 3분 구술 모의면접<span class="crt-lab-note">면접관이 묻고, 시간이 흐릅니다</span></div>
     <section class="crt-card crt-oral">
       <div class="crt-oral-top">
@@ -16693,6 +17012,11 @@ body.pgbl-on { overflow: hidden !important; }
       </div>
 
       <p class="pp-foot">※ 본 기록 카드는 개인 연습·출석 확인용이며, 협회·기관의 공인 자격증이 아닙니다.</p>
+    </section>
+
+    <!-- v2.59 : ⚖️ 3D 구술 고사장 (여덟 번째 서브탭) — 안쪽은 oral3d.js 가 그립니다 -->
+    <section class="crt-subpane" id="crtSubOr3d" role="tabpanel" aria-labelledby="crtSubTabOr3d" hidden tabindex="0">
+      <div id="or3dRoot" class="o3-root"><div class="o3-loading">⚖️ 3D 구술 고사장을 준비하는 중…</div></div>
     </section>
 
     <!-- v2.15 : 출처·저장 안내 — 서브탭과 무관하게 늘 보이는 바닥글 -->
@@ -68054,9 +68378,9 @@ try { hstRender(); } catch (e) {}
   /* ---------------------------------------------------------------- ⓪ v2.15 : 5개 서브탭
      한 번에 한 칸만 보인다. 칸을 옮길 때 그 칸의 스크롤 위치를 기억하고,
      처음 여는 칸은 서브탭 바 바로 아래에서 시작해 머리글·탭줄에 가리지 않는다. */
-  var SUB_ID = { guide: "crtSubGuide", paper: "crtSubPaper", drill: "crtSubDrill", exam: "crtSubExam", fun: "crtSubFun", trainer: "crtSubTrainer", passport: "crtSubPassport" };
-  var SUB_ORDER = ["guide", "paper", "drill", "exam", "fun", "trainer", "passport"];
-  var subNow = "guide", subY = { guide: 0, paper: 0, drill: 0, exam: 0, fun: 0, trainer: 0, passport: 0 }, subSeen = { guide: true };
+  var SUB_ID = { guide: "crtSubGuide", paper: "crtSubPaper", drill: "crtSubDrill", exam: "crtSubExam", fun: "crtSubFun", trainer: "crtSubTrainer", passport: "crtSubPassport", or3d: "crtSubOr3d" };
+  var SUB_ORDER = ["guide", "paper", "drill", "exam", "fun", "trainer", "passport", "or3d"];
+  var subNow = "guide", subY = { guide: 0, paper: 0, drill: 0, exam: 0, fun: 0, trainer: 0, passport: 0, or3d: 0 }, subSeen = { guide: true };
 
   function scrollY() { return window.pageYOffset || document.documentElement.scrollTop || 0; }
   function subStickyTop() {
@@ -68627,6 +68951,7 @@ try { hstRender(); } catch (e) {}
           narr: "경계 근처에서는 <b>동반자 확인이 먼저</b>(제23조 3항). 넷이 다 봤다 — 공은 경계를 벗어났다." },
         { src: "assets/ep1_v28_c8.webp", w: 1024, h: 1024, motion: "stamp", sfx: null, note: "마 · 양 · 이 · 홀",
           span: 12, ar: 1.000, pos: "50% 50%", hero: true,
+          oralTip: { qid: "R-01", lab: "제1화 3컷 · OB 판정과 처치 — 마·양·이·홀", btn: "⚖️ 3D 판정관에게 45초로 답해 보기" },
           alt: "제8컷 — 특대 히어로. 잔디 위 작은 오렌지공 위로 붉은 인주 도장처럼 마·양·이·홀이 찍히고, 뒤로 팔을 벌려 거리를 재는 오비왕 실루엣",
           bubs: [
             { t: "…양은 왜 양이야?", x: 24, y: 74, w: 26, tail: "tr", rot: -6 }
@@ -68872,6 +69197,11 @@ try { hstRender(); } catch (e) {}
       if (c.cliffTip) {
         var t = c.cliffTip;
         html += '<div class="crt-cliff-tip"><span>' + t.lab + "</span><b>" + t.head + '</b><button type="button" onclick="event.stopPropagation();' + t.act + '">' + t.btn + "</button></div>";
+      }
+      /* v2.59 : 만화 컷 → 3D 구술 고사장 45초 스프린트 연결 */
+      if (c.oralTip) {
+        var ot = c.oralTip;
+        html += '<div class="o3-comiclink"><span>' + ot.lab + '</span><button type="button" onclick="event.stopPropagation();or3dGo(\'' + ot.qid + '\')">' + ot.btn + "</button></div>";
       }
       html += "</div></div>";
     }
@@ -76448,7 +76778,7 @@ html[data-pg-theme="h8"] .field-label{ color:#14533A !important; }
       </section>
     </div>
     <div class="pgt-sheet-ft">
-      <span class="ver">© 2026 파크골프슈퍼마니아 · v2.58</span>
+      <span class="ver">© 2026 파크골프슈퍼마니아 · v2.59</span>
       <button type="button" class="pgt-ok" onclick="pgThemeInfoClose()">확인했습니다</button>
     </div>
   </div>
@@ -89860,7 +90190,7 @@ html[data-pg-theme="p9"] .sg-p9{ display:flex; }
    ============================================================================ */
 (function () {
   "use strict";
-  var VER = "v2.58";                       /* 빌드할 때 v1.70b / v2.57 로 바꿔 넣는다 */
+  var VER = "v2.59";                       /* 빌드할 때 v1.70b / v2.57 로 바꿔 넣는다 */
   var K_STATE = "parkgolf_draw_v1_state";
   var K_SAFE = "parkgolf_safe_state_v1";
   var K_META = "parkgolf_safe_meta_v1";
@@ -90448,5 +90778,72 @@ html[data-pg-theme="p9"] .sg-p9{ display:flex; }
 })();
 </script>
 <!-- pg170:end -->
+<!-- pg259:start -->
+<!-- v2.59 : ⚖️ 3D 구술 고사장 v1 로더 — 서브탭을 처음 열 때 oral-exam-bank.js(52문항) → oral3d.js(3D 엔진) 를 한 번만 불러옵니다.
+     IndexedDB parkgolf_oral3d_v1 (attempts·settings·notes) + localStorage 요약 미러. index.html·booking·tour·marker·comic 은 그대로. -->
+<script>
+(function () {
+  "use strict";
+  if (window.__pgV259Loaded) return; window.__pgV259Loaded = true;
+  var loadP = null;
+  function loadScript(src) {
+    return new Promise(function (res) {
+      var sc = document.createElement("script"); sc.src = src; sc.async = false;
+      sc.onload = function () { res(true); }; sc.onerror = function () { res(false); };
+      (document.head || document.body).appendChild(sc);
+    });
+  }
+  function ensure() {
+    if (window.ORAL3D && window.ORAL3D_BANK) return Promise.resolve(true);
+    if (loadP) return loadP;
+    loadP = (window.ORAL3D_BANK ? Promise.resolve(true) : loadScript("./oral-exam-bank.js"))
+      .then(function (ok) { if (!ok) return false; return window.ORAL3D ? true : loadScript("./oral3d.js"); })
+      .then(function (ok) { if (!ok) loadP = null; return !!ok; })
+      .catch(function () { loadP = null; return false; });
+    return loadP;
+  }
+  window.__or3dEnsure = ensure;
+  window.or3dEnter = function (quickId) {
+    var qid = quickId || window.__or3dPendingQ || null;
+    window.__or3dPendingQ = null;
+    var root = document.getElementById("or3dRoot");
+    if (root && !window.ORAL3D && !root.getAttribute("data-loading")) {
+      root.setAttribute("data-loading", "1");
+      root.innerHTML = '<div class="o3-loading">⚖️ 3D 구술 고사장을 준비하는 중…</div>';
+    }
+    ensure().then(function (ok) {
+      if (root) root.removeAttribute("data-loading");
+      if (!ok) {
+        if (root) root.innerHTML = '<div class="o3-loading">3D 구술 고사장을 불러오지 못했습니다.<br>인터넷 연결을 확인한 뒤 다시 열어 주세요.<br><button type="button" class="o3-sbtn" onclick="window.or3dEnter()">↻ 다시 불러오기</button></div>';
+        return;
+      }
+      try { window.ORAL3D.open(qid); } catch (e) { try { console.log("[or3d] open " + e); } catch (e2) {} }
+    });
+  };
+  window.or3dGo = function (qid) {
+    window.__or3dPendingQ = qid || null;
+    try { if (typeof window.switchTab === "function") window.switchTab("cert"); } catch (e) {}
+    try { if (typeof window.crtSub === "function") window.crtSub("or3d"); else window.or3dEnter(qid || null); } catch (e2) { try { window.or3dEnter(qid || null); } catch (e3) {} }
+  };
+  window.or3dOpen = window.or3dGo;
+  /* crtSub 래퍼 — or3d 칸에 들어갈 때 로드·열기, 다른 칸으로 나갈 때 렌더·읽기 정지 */
+  try {
+    if (typeof window.crtSub === "function" && !window.__pgV259CrtWrapped) {
+      window.__pgV259CrtWrapped = true;
+      var __crtSub259 = window.crtSub;
+      window.crtSub = function (key, skipScroll) {
+        var wasOr3d = window.__pgV259CurKey === "or3d";
+        var r = __crtSub259.apply(this, arguments);
+        var now = key;
+        if (now === "or3d") { try { window.or3dEnter(); } catch (e) {} }
+        else if (wasOr3d) { try { if (window.ORAL3D && window.ORAL3D.onHide) window.ORAL3D.onHide(); } catch (e2) {} }
+        window.__pgV259CurKey = now;
+        return r;
+      };
+    }
+  } catch (e) {}
+})();
+</script>
+<!-- pg259:end -->
 </body>
 </html>

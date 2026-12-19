@@ -1,3 +1,9 @@
+/* v264 : 비밀병기 v2.59 — ⚖️ 3D 구술 고사장 v1 (금빛 심사장) 탑재.
+   ① 12 자격증 여덟 번째 서브탭 `⚖️ 3D 구술 고사장` — oral-exam-bank.js(52문항·ALIAS·3인 판정관 코멘트) + oral3d.js(Three.js 0.160 절차형 3D 고사장·5단계·채점·결과지) 지연 로드.
+   ② 로비 → ① 입실·인사 → ② 녹색(규정) 2장+빨간(지도방법) 2장 뽑기 → ③ 3인 낭독+꼬리질문 → ④ 3:00 타이머·카드/마이크 STT/자가채점 → ⑤ 3인 평점·70점 합격 판정·빠뜨린 키워드·모범답안(v4)·오답 노트.
+   ③ IndexedDB parkgolf_oral3d_v1(attempts·settings·notes) + localStorage 요약 미러. 기존 7개 서브탭·crtSub 무손상, CSS 는 #tab-cert 스코프.
+   ④ v124-k7f9m2.html 만 바꿨습니다(index.html·booking·tour·marker·comic 그대로). PG_CACHE 를 parkgolf-pro-2026-12-20-v264 로 올렸습니다.
+   oral-exam-bank.js · oral3d.js 를 PG_PRECACHE 에 넣어 오프라인에서도 3D 구술 고사장이 열리게 합니다. */
 /* v263 : 비밀병기 v2.58 — 😂 만화·리듬송 「우리 집 한 조」 제2화 「공이 혼자 움직였다」 탑재 + 단독 웹진 comic.html 배포.
    ① COMIC_EPS 제2화(미리보기 → 10컷: 9컷 + 반 컷) — 2번 홀 A적: 말렛 접촉 1타(제17조 1항) · 참새 국외자 원위치·무벌타(제20-1조 1항) ·
       경사로 혼자 굴러간 공(제20-1조 2항 · 제21-3조 3항) · 지식 카드 3장 · 함정 퀴즈 4문항 · 제3화 「3분 동안 마을이 멈춘다」 예고.
@@ -549,7 +555,7 @@
    전략: 네트워크 우선(network-first). 항상 최신 파일을 먼저 받고,
         인터넷이 없을 때만 캐시로 대신합니다. (오래된 버전이 눌러앉지 않음) */
 
-var PG_CACHE = "parkgolf-pro-2026-12-19-v263";
+var PG_CACHE = "parkgolf-pro-2026-12-20-v264";
 /* v190 : 비밀병기 v1.89 — ① [⛳ 8 공략] 성우 바·AI 캐디 [🎯 샷·상황별 듣기] 모두 성우 선택(6명 + AI/폰 엔진)을
    맨 위에 두고 그 바로 아래에 [⚡ 읽기 속도] 배속 칸을 붙였습니다(팟캐스트 1.01×·구장공략 1.0× 독립 유지).
    ② AI 캐디 위 탭을 세 칸 — [🎧 구장 전체듣기] [🎙️ 핵심요약(팟캐스트)] [🎯 샷·상황별 듣기].
@@ -587,7 +593,7 @@ var PG_CACHE = "parkgolf-pro-2026-12-19-v263";
    저장소 1GB 초과에 대응해 이 구장은 녹음 MP3를 만들지 않고, v1.83의 🤖 Supertonic 실시간 AI 성우·📱 폰 기본 성우가
    36홀 전체·티샷·어프로치·퍼팅·AI 캐디를 그 자리에서 읽습니다(STRATEGY_AUDIO_MAP 빈 목록 → 없는 MP3 요청 없음).
    현장감 일러스트 5장은 assets/uljin_wangpicheon/ 에서 같은 출처 GET 이라 자동 캐시됩니다. */
-var PG_PRECACHE = ["./icons/icon-pro-192.png", "./icons/icon-pro-header.png", "./icons/icon-draw-header.png", "./icons/icon-booking-header.png", "./notices/gathering_illust.webp", "./pg-tts.js?v=189", "./tour.html", "./tour_db.json", "./manifest-tour.json"];
+var PG_PRECACHE = ["./icons/icon-pro-192.png", "./icons/icon-pro-header.png", "./icons/icon-draw-header.png", "./icons/icon-booking-header.png", "./notices/gathering_illust.webp", "./pg-tts.js?v=189", "./tour.html", "./tour_db.json", "./manifest-tour.json", "./oral-exam-bank.js", "./oral3d.js"]; /* v264 : ⚖️ 3D 구술 고사장 지연 로드 모듈 2개 추가 */
 
 self.addEventListener("install", function (event) {
   self.skipWaiting();
