@@ -1,3 +1,9 @@
+/* v260 : 범용 v1.68b / 비밀병기 v2.55 — 🏆 투트랙 테마 (🏆 공식 시즌 9홀 신설 + 🎨 비시즌·감성 9홀 보존).
+   ① 테마 고르기 판 맨 위 [🏆 공식 시즌 9홀 ↔ 🎨 비시즌·감성 9홀] 스위치 — 같은 홀 번호로 즉시 전환(o5 ↔ h5).
+      저장 키 pg_app_theme_v1(o1~o9 | h1~h9) · pg_app_track_v1(official | emotive). 최초 방문 기본 o1, 예전 저장값 호환.
+   ② 공식 시즌 9홀(o1~o9) — 9홀 9서체(Noto Serif KR 900·Song Myung·Gowun Batang 700·Nanum Myeongjo 800·Diphylleia·
+      Hahmlet 700·Do Hyeon·Grandiflora One·Orbit) · 9간판 · 고대비 팔레트 · 투트랙 전환 스위치.
+   ③ index.html · v124-k7f9m2.html 만 바꿨습니다(booking·tour·marker 그대로). PG_CACHE 를 parkgolf-pro-2026-12-19-v260 로 올렸습니다. */
 /* v259 : 비밀병기 v2.54 — 💬 말로 신청 · ♿ 무장애 파크골프 코스 가이드 · ⛳ 퍼팅 5공 챌린지 (오늘의 아이디어 3종).
    ① 💬 말로 신청 (9 학교) — 4단계 음성·전화 접수 시뮬레이터: 회차 말하기/고르기(Web Speech API + 큰 버튼 3개) → 이름·생년월일 확인 →
       최종 확인 한 번 더 읽어 주기(speechSynthesis) → 확정 문자(SMS)·QR 출석표 미리보기 + 직원 대시보드 접수 목록(pg_talk_apply_v1).
@@ -526,7 +532,7 @@
    전략: 네트워크 우선(network-first). 항상 최신 파일을 먼저 받고,
         인터넷이 없을 때만 캐시로 대신합니다. (오래된 버전이 눌러앉지 않음) */
 
-var PG_CACHE = "parkgolf-pro-2026-12-19-v259";
+var PG_CACHE = "parkgolf-pro-2026-12-19-v260";
 /* v190 : 비밀병기 v1.89 — ① [⛳ 8 공략] 성우 바·AI 캐디 [🎯 샷·상황별 듣기] 모두 성우 선택(6명 + AI/폰 엔진)을
    맨 위에 두고 그 바로 아래에 [⚡ 읽기 속도] 배속 칸을 붙였습니다(팟캐스트 1.01×·구장공략 1.0× 독립 유지).
    ② AI 캐디 위 탭을 세 칸 — [🎧 구장 전체듣기] [🎙️ 핵심요약(팟캐스트)] [🎯 샷·상황별 듣기].
