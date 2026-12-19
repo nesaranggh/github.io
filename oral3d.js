@@ -290,8 +290,8 @@
     if (!b || !w || !t) return;
     if (text == null) { b.hidden = true; return; }
     var jd = JUDGES[j] || JUDGES[0];
-    w.textContent = jd.name; t.textContent = text; b.hidden = false;
-    b.style.borderColor = (j === 1 ? "#2f8a55" : j === 2 ? "#2f7fb8" : "#a9852f");
+    w.textContent = (j === "sys") ? "안내 음성" : jd.name; t.textContent = text; b.hidden = false;
+    b.style.borderColor = (j === "sys") ? "#8c5812" : (j === 1 ? "#2f8a55" : j === 2 ? "#2f7fb8" : "#a9852f");
   }
   function buildQuickSession(qid) {
     var q = QMAP[qid]; if (!q) return null;
@@ -856,37 +856,53 @@
     D.camera.aspect = w / h; D.camera.updateProjectionMatrix();
     D.W = w; D.H = h;
   }
+  function cardAt(e) {
+    if (!D.ok || !S.sess || !D.raycaster) return null;
+    var rect = D.canvas.getBoundingClientRect();
+    D.ndc.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+    D.ndc.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+    D.raycaster.setFromCamera(D.ndc, D.camera);
+    var hits = D.raycaster.intersectObjects(D.pickables, true);
+    if (!hits || !hits.length) return null;
+    var o = hits[0].object, card = null;
+    while (o && !card) { if (o.userData && o.userData.card) card = o.userData.card; o = o.parent; }
+    return card;
+  }
   function bindCanvas() {
     var cv = D.canvas; if (!cv || D.bound) return; D.bound = true;
     var down = null;
-    cv.addEventListener("pointerdown", function (e) { down = { x: e.clientX, y: e.clientY, t: performance.now(), yaw: D.yaw, pitch: D.pitch, moved: false }; try { cv.setPointerCapture(e.pointerId); } catch (e2) {} });
+    cv.addEventListener("pointerdown", function (e) {
+      var card = (D.view === "fp" && S.stage === "draw") ? cardAt(e) : null;
+      if (card && (!card.inBin || !card.group.visible)) card = null;
+      down = { x: e.clientX, y: e.clientY, t: performance.now(), yaw: D.yaw, pitch: D.pitch, moved: false, card: card };
+      try { cv.setPointerCapture(e.pointerId); } catch (e2) {}
+    });
     cv.addEventListener("pointermove", function (e) {
       if (!down) return;
       var dx = e.clientX - down.x, dy = e.clientY - down.y;
       if (Math.abs(dx) + Math.abs(dy) > 6) down.moved = true;
-      if (down.moved && D.view === "fp") {
+      if (down.moved && D.view === "fp" && !down.card) {
         D.yaw = clamp(down.yaw - dx * 0.0042, -0.40, 0.40);
         D.pitch = clamp(down.pitch - dy * 0.0032, -0.50, 0.12);
       }
     });
     cv.addEventListener("pointerup", function (e) {
       if (!down) return;
-      var wasTap = !down.moved && (performance.now() - down.t) < 600;
-      down = null;
+      var d = down; down = null;
+      if (d.card) {
+        var dx2 = Math.abs(e.clientX - d.x), dy2 = d.y - e.clientY;
+        /* 탭 또는 위로 끌어올리기(드래그 뽑기) */
+        if ((!d.moved && (performance.now() - d.t) < 600) || (dy2 > 22 && dx2 < 48)) doDraw(d.card.box, d.card.slot);
+        return;
+      }
+      var wasTap = !d.moved && (performance.now() - d.t) < 600;
       if (wasTap) tapCanvas(e);
     });
     cv.addEventListener("pointercancel", function () { down = null; });
   }
   function tapCanvas(e) {
     if (!D.ok || !S.sess) return;
-    var rect = D.canvas.getBoundingClientRect();
-    D.ndc.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-    D.ndc.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
-    D.raycaster.setFromCamera(D.ndc, D.camera);
-    var hits = D.raycaster.intersectObjects(D.pickables, true);
-    if (!hits || !hits.length) return;
-    var hit = hits[0], card = null, o = hit.object;
-    while (o && !card) { if (o.userData && o.userData.card) card = o.userData.card; o = o.parent; }
+    var card = cardAt(e);
     if (!card) return;
     if (card.inBin) { if (S.stage === "draw" && card.group.visible) doDraw(card.box, card.slot); }
     else if (typeof card.index === "number" && card.index >= 0) {
@@ -997,7 +1013,11 @@
     if (D.ok) { if (st === "greet") { for (var i = 0; i < D.examiners.length; i++) { D.examiners[i].nodAt = performance.now() + 260 + i * 120; D.examiners[i].nodPow = 0.7; } } }
   }
   function judgeNod(i, pow) { if (D.ok && D.examiners[i]) { D.examiners[i].nodAt = performance.now(); D.examiners[i].nodPow = pow || 0.5; } }
-  function judgeHit(i) { if (D.ok && D.examiners[i]) { D.examiners[i].nodAt = performance.now(); D.examiners[i].nodPow = 0.6; D.examiners[i].mouthUntil = performance.now() + 250; } }
+  function judgeHit(i) {
+    if (!D.ok || !D.examiners[i]) return;
+    var e = D.examiners[i]; e.nodAt = performance.now(); e.nodPow = 0.6; e.mouthUntil = performance.now() + 250;
+    if (D.jstate === "listen") { D.jstate = "hit"; setTimeout(function () { if (D.jstate === "hit") D.jstate = "listen"; }, 650); }
+  }
   function judgeCueCamera() { if (D.view === "speaker") D.jfocus = D.jfocus; }
   window.addEventListener("pagehide", stopSpeak);
 
@@ -1584,7 +1604,12 @@
     if (s.elapsed >= s.limit) { onTimeUp(); return; }
     setTimeout(tickTimer, 200);
   }
-  function announceWarn(txt) { bubble(0, txt); setJState("warn", 0); judgeSpeak(0, txt, function () { if (S.sess && S.sess.timerOn) setJState("listen", D.jfocus); }); if (D.ok) judgeNod(0, 0.4); vibe(12); }
+  function announceWarn(txt) {
+    bubble("sys", txt); setJState("warn", 0);
+    if (D.ok && D.examiners[0]) D.examiners[0].mouthUntil = performance.now() + Math.max(600, txt.length * 170);
+    speakLine(txt, "v2", moodMul(), function () { if (S.sess && S.sess.timerOn) setJState("listen", D.jfocus); });
+    if (D.ok) judgeNod(0, 0.4); vibe(12);
+  }
   function onTimeUp() {
     var s = S.sess; if (!s) return;
     stopTimer(); s.elapsed = s.limit;
@@ -1596,7 +1621,7 @@
       qi.answerSec = Math.max(0, s.limit - qi.revealAt); qi.done = true;
       qi.comp = tried ? computeComp(qi) : zeroComp(qi);
     }
-    bubble(0, LINES.timeup); judgeSpeak(0, LINES.timeup);
+    bubble("sys", LINES.timeup); if (D.ok && D.examiners[0]) D.examiners[0].mouthUntil = performance.now() + 1400; speakLine(LINES.timeup, "v2", moodMul());
     toast("⏱ 3분 종료 — 채점으로 넘어갑니다.");
     vibe([20, 40, 20]);
     setTimeout(function () { if (S.sess === s) finishExam(true); }, 900);
