@@ -1,3 +1,15 @@
+<!-- v1.70b : 📲 다른 폰으로 바로 옮기기 (QR · 코드 한 줄 복사) — 2026-12-19
+     ① 1 명단·6 기록의 [💾 전체 데이터 백업] / [📂 백업 불러오기] 바로 아래 [📲 다른 폰으로 옮기기] 버튼 →
+        시니어 친화적 모달: [📤 내보내기] [📥 가져오기] 두 탭.
+     ② 내보내기(예전 폰에서) — 💾 전체 데이터 백업과 같은 내용(payload: 명단·부부·규칙·성적·기록·설정)을
+        브라우저 내장 CompressionStream('deflate-raw') 로 압축해 Base64url 한 줄 코드(PG1:…, 미지원 환경 PG0:…)로.
+        · [📋 코드 한 줄 복사] — 클립보드 복사(카톡 ‘나에게 보내기’에 붙여넣기).
+        · QR코드 — 현재 페이지 URL + #pgimport=PG1:… 를 외부 CDN 없이 앱 내장 QRCodeGen 으로 <canvas> 에 그림.
+          링크가 QR 적정 한계(약 2,000자)를 넘으면 QR 대신 ‘코드 한 줄 복사’·‘JSON 파일 백업’ 안내.
+     ③ 가져오기(새 폰에서) — ① 새 폰 카메라로 QR을 찍어 #pgimport=PG1:… 로 앱이 열리면 확인 창을 띄워
+        [불러오기]를 누를 때만 복원(지금 자료는 안전 사본에 남김) → 복원 후 history.replaceState 로 해시 제거.
+        ② 모달 [📥 가져오기] 탭에 코드를 붙여넣고 [📥 코드로 바로 불러오기] → 압축 해제·JSON 검증 → 확인 창 → 복원.
+     · 기존 pg143Backup/pg143Import·3트랙 테마·저장 키·다른 탭 화면은 건드리지 않았습니다(덧붙이기만). v1.70b / sw v262 -->
 <!-- v1.69b : 🏛️ 공식 행사 (표준) 3트랙 구축 — 🏛️ 공식 행사(표준) 9홀 신설 + 🏆 클래식 9홀 · 🎨 비시즌·감성 9홀 그대로 보존 (2026-12-19)
      ① 3트랙(Three-Track) — [🏛️ 공식 행사 (표준) p1~p9] [🏆 클래식 9홀 o1~o9] [🎨 비시즌·감성 9홀 h1~h9].
         테마 고르기 판 맨 위 3트랙 스위치로 같은 홀 번호끼리(p5 ↔ o5 ↔ h5) 즉시 전환 — 기존 o1~o9 · h1~h9 는 픽셀 하나도 건드리지 않음.
@@ -6407,9 +6419,98 @@ body.pgbl-on { overflow: hidden !important; }
 .pgbl-note { margin: 8px 0 0; text-align: center; font-size: 10.5px; font-weight: 800; color: #93c5fd; line-height: 1.45; }
 
 </style>
+<style id="pg170Css">
+/* ══════════════════════════════════════════════════════════════
+   v1.70b(범용) / v2.57(비밀병기) — 📲 다른 폰으로 바로 옮기기
+   (QR코드 · 코드 한 줄 복사)
+   ══════════════════════════════════════════════════════════════ */
+
+/* 1 명단 · 6 기록 — 💾 전체 데이터 백업·📂 백업 불러오기 바로 아래의 이관 버튼 */
+.pgs-tools .pgs-b.pgmv-btn{ flex:1 1 100%; border-color:#1e3a8a;
+  background:linear-gradient(180deg,#3b82f6,#1d4ed8); color:#fff; box-shadow:0 3px 0 #1e3a8a; }
+.pgs-tools .pgs-b.pgmv-btn:active{ box-shadow:0 1px 0 #1e3a8a; }
+.pgs-tools .pgs-b.pgmv-btn small{ opacity:.92; }
+
+/* 모달 공통 */
+#pgMoveModal .modal-box{ max-width:560px; padding-bottom:14px; }
+#pgMoveModal .modal-title{ letter-spacing:-.5px; }
+.pgmv-note{ margin:0 0 8px; font-size:12.5px; font-weight:800; color:#4b6355; line-height:1.62; letter-spacing:-.3px; }
+.pgmv-note b{ color:#14532d; }
+
+/* 탭 두 개 — 내보내기 / 가져오기 */
+.pgmv-tabs{ display:flex; gap:7px; margin:2px 0 11px; }
+.pgmv-tab{ flex:1 1 0; min-width:0; min-height:56px; padding:5px 4px; border-radius:13px;
+  border:2px solid #cfe0cf; background:linear-gradient(180deg,#ffffff,#f3faf3); color:#2f5a41;
+  font-family:inherit; font-size:15px; font-weight:900; letter-spacing:-.4px; line-height:1.2;
+  cursor:pointer; box-shadow:0 2px 0 #dbe9db; }
+.pgmv-tab small{ display:block; font-size:10.5px; font-weight:800; opacity:.85; letter-spacing:-.2px; margin-top:2px; }
+.pgmv-tab.on{ border-color:#0f4725; background:linear-gradient(180deg,#22c55e,#15803d); color:#fff; box-shadow:0 3px 0 #0f4725; }
+.pgmv-tab:active{ transform:translateY(1px); }
+.pgmv-pane[hidden]{ display:none !important; }
+
+/* 내보내기 — 담을 내용 요약 */
+.pgmv-sum{ margin:0 0 8px; padding:9px 11px; border-radius:12px; border:1.5px solid #d7e7d7;
+  background:#f7fcf5; font-size:12.5px; font-weight:900; color:#2f5a41; line-height:1.6; letter-spacing:-.2px; }
+.pgmv-sum b{ color:#15803d; }
+
+/* QR코드 */
+.pgmv-qrwrap{ margin:6px 0 4px; text-align:center; }
+.pgmv-qrwrap[hidden]{ display:none !important; }
+.pgmv-qrwrap canvas{ display:block; width:100%; max-width:288px; height:auto; margin:0 auto;
+  border:1.5px solid #d5ded5; border-radius:12px; background:#fff; image-rendering:pixelated; }
+.pgmv-qrcap{ margin:6px 0 0; font-size:11px; font-weight:800; color:#6b8375; line-height:1.5; letter-spacing:-.2px; }
+
+/* QR 한계 초과 안내 */
+.pgmv-warn{ margin:8px 0 4px; padding:11px 12px; border-radius:12px; border:2px dashed #e0b483;
+  background:#fff9f0; font-size:12.5px; font-weight:900; color:#8a4b12; line-height:1.65; letter-spacing:-.2px; }
+.pgmv-warn[hidden]{ display:none !important; }
+.pgmv-warn b{ color:#7a3b0a; }
+
+/* 버튼 */
+.pgmv-btns{ display:flex; gap:7px; margin:8px 0 4px; }
+.pgmv-b{ flex:1 1 100%; min-height:56px; padding:5px 8px; border-radius:13px;
+  font-family:inherit; font-size:15px; font-weight:900; letter-spacing:-.4px; line-height:1.25; cursor:pointer; }
+.pgmv-b small{ display:block; font-size:10.5px; font-weight:800; opacity:.88; letter-spacing:-.2px; margin-top:2px; }
+.pgmv-b.blue{ border:2px solid #1e3a8a; background:linear-gradient(180deg,#3b82f6,#1d4ed8); color:#fff; box-shadow:0 4px 0 #1e3a8a; }
+.pgmv-b.green{ border:2px solid #0f4725; background:linear-gradient(180deg,#22c55e,#15803d); color:#fff; box-shadow:0 4px 0 #0f4725; }
+.pgmv-b:active{ transform:translateY(2px); box-shadow:none; }
+
+/* 한 줄 코드 상자 */
+.pgmv-code{ display:block; width:100%; box-sizing:border-box; margin:6px 0 0; padding:8px 9px;
+  border-radius:12px; border:2px solid #cfe0cf; background:#fffdf8; color:#243c2c;
+  font-family:ui-monospace,Menlo,Consolas,monospace; font-size:11px; font-weight:700;
+  line-height:1.5; word-break:break-all; resize:none; }
+#pgMoveCode{ height:78px; }
+#pgMoveInCode{ height:84px; font-size:12px; }
+
+/* 결과 안내 */
+.pgmv-err{ margin:7px 0 0; font-size:12px; font-weight:900; color:#b91c1c; line-height:1.55; letter-spacing:-.2px; min-height:1.1em; }
+.pgmv-err.ok{ color:#166534; }
+.pgmv-err.busy{ color:#4b6355; }
+
+/* 📲 이관 확인 창 */
+#pgMoveConfirm .modal-box{ max-width:460px; }
+.pgmv-cf-sum{ margin:0 0 8px; padding:12px 13px; border-radius:13px; border:2px solid #f0c36d;
+  background:#fffdf3; font-size:14px; font-weight:900; color:#7a5a25; line-height:1.65; letter-spacing:-.3px; }
+.pgmv-cf-sum b{ color:#8a4b12; }
+.pgmv-cf-btns{ display:flex; gap:7px; margin-top:11px; }
+.pgmv-cf-btns button{ flex:1 1 0; min-height:56px; border-radius:13px; font-family:inherit; font-size:15.5px;
+  font-weight:900; letter-spacing:-.4px; cursor:pointer; }
+.pgmv-cf-btns button.go{ border:2px solid #0f4725; background:linear-gradient(180deg,#22c55e,#15803d); color:#fff; box-shadow:0 4px 0 #0f4725; }
+.pgmv-cf-btns button.ghost{ border:2px solid #cbd5e1; background:#f8fafc; color:#475569; box-shadow:0 3px 0 #dbe2ea; }
+.pgmv-cf-btns button:active{ transform:translateY(2px); box-shadow:none; }
+
+/* 340px 아주 좁은 화면 보정 */
+@media (max-width: 359px){
+  .pgmv-tab{ font-size:13.5px; }
+  .pgmv-b{ font-size:14px; }
+  #pgMoveModal .modal-box{ padding:13px; }
+}
+
+</style>
 </head>
 <body>
-<script>/* v1.69b : 앱을 다시 열어도 저장된 3트랙(🏛️ 공식 행사 표준 / 🏆 클래식 9홀 / 🎨 비시즌·감성) 테마로 첫 화면부터 (pg_app_theme_v1 · pg_app_track_v1) */try{var _pt=localStorage.getItem("pg_app_theme_v1");var _tr=localStorage.getItem("pg_app_track_v1");var _al={classic:"h1",cherry:"h2",masters:"h8",autumn:"h4",winter:"h7"};if(_pt&&_al[_pt])_pt=_al[_pt];var _mp={p1:"#1B4332",p2:"#1E293B",p3:"#22252A",p4:"#0F172A",p5:"#1E3A8A",p6:"#3E5C4A",p7:"#5A1626",p8:"#1C2536",p9:"#3A2A20"};var _mo={o1:"#0F3325",o2:"#101F38",o3:"#4A2E1C",o4:"#38452A",o5:"#4A1020",o6:"#1F4E47",o7:"#1F2327",o8:"#F6EFDF",o9:"#141517"};var _mh={h2:"#5A3143",h3:"#0C424D",h4:"#7F371C",h5:"#F9FBFD",h6:"#F6F0DE",h7:"#0B182C",h8:"#0E3B28",h9:"#24326A"};var _ok=/^[poh][1-9]$/.test(_pt||"");if(!_ok)_pt="";if(_tr!=="standard"&&_tr!=="official"&&_tr!=="emotive"){_tr=_pt?(/^p[1-9]$/.test(_pt)?"standard":(/^o[1-9]$/.test(_pt)?"official":"emotive")):"standard";}var _tp=_tr==="standard"?"p":(_tr==="official"?"o":"h");if(_pt&&(_tp!==_pt.charAt(0))){_pt="";}if(!_pt)_pt=_tr==="standard"?"p1":(_tr==="official"?"o1":"h1");document.documentElement.setAttribute("data-pg-track",_tr);if(_pt!=="h1")document.documentElement.setAttribute("data-pg-theme",_pt);var _mc=_tr==="standard"?_mp[_pt]:(_tr==="official"?_mo[_pt]:_mh[_pt]);var _m=document.querySelector('meta[name="theme-color"]');if(_m&&_mc)_m.setAttribute("content",_mc);}catch(e){}</script>
+<script>/* v1.70b : 앱을 다시 열어도 저장된 3트랙(🏛️ 공식 행사 표준 / 🏆 클래식 9홀 / 🎨 비시즌·감성) 테마로 첫 화면부터 (pg_app_theme_v1 · pg_app_track_v1) */try{var _pt=localStorage.getItem("pg_app_theme_v1");var _tr=localStorage.getItem("pg_app_track_v1");var _al={classic:"h1",cherry:"h2",masters:"h8",autumn:"h4",winter:"h7"};if(_pt&&_al[_pt])_pt=_al[_pt];var _mp={p1:"#1B4332",p2:"#1E293B",p3:"#22252A",p4:"#0F172A",p5:"#1E3A8A",p6:"#3E5C4A",p7:"#5A1626",p8:"#1C2536",p9:"#3A2A20"};var _mo={o1:"#0F3325",o2:"#101F38",o3:"#4A2E1C",o4:"#38452A",o5:"#4A1020",o6:"#1F4E47",o7:"#1F2327",o8:"#F6EFDF",o9:"#141517"};var _mh={h2:"#5A3143",h3:"#0C424D",h4:"#7F371C",h5:"#F9FBFD",h6:"#F6F0DE",h7:"#0B182C",h8:"#0E3B28",h9:"#24326A"};var _ok=/^[poh][1-9]$/.test(_pt||"");if(!_ok)_pt="";if(_tr!=="standard"&&_tr!=="official"&&_tr!=="emotive"){_tr=_pt?(/^p[1-9]$/.test(_pt)?"standard":(/^o[1-9]$/.test(_pt)?"official":"emotive")):"standard";}var _tp=_tr==="standard"?"p":(_tr==="official"?"o":"h");if(_pt&&(_tp!==_pt.charAt(0))){_pt="";}if(!_pt)_pt=_tr==="standard"?"p1":(_tr==="official"?"o1":"h1");document.documentElement.setAttribute("data-pg-track",_tr);if(_pt!=="h1")document.documentElement.setAttribute("data-pg-theme",_pt);var _mc=_tr==="standard"?_mp[_pt]:(_tr==="official"?_mo[_pt]:_mh[_pt]);var _m=document.querySelector('meta[name="theme-color"]');if(_m&&_mc)_m.setAttribute("content",_mc);}catch(e){}</script>
 <div class="header">
   <!-- Decorative Park Golf Club, Ball & Flag SVG -->
   <svg class="header-bg-svg" viewBox="0 0 220 100" fill="none" aria-hidden="true">
@@ -6431,7 +6532,7 @@ body.pgbl-on { overflow: hidden !important; }
   <div class="header-top">
     <img class="brand-logo" src="icons/icon-draw-header.png?v=140b" alt="파크골프 경기위원장 앱 로고 — 잔디 위 원목 헤드와 4색 공" width="40" height="40" decoding="async">
     <div class="title" id="headerTitle">파크골프 경기위원장 조편성</div>
-    <span class="badge-ver">v1.69b</span>
+    <span class="badge-ver">v1.70b</span>
   </div>
   <div class="sub-status" id="headerStatus">참석 0명 · 선택 홀 0개 · 직전 이력 없음</div>
 </div>
@@ -6480,7 +6581,7 @@ body.pgbl-on { overflow: hidden !important; }
         </div>
         <div class="mbr-board-hd">
           <span class="mbr-kick">CLUBHOUSE · CLASSIC GREEN</span>
-          <span class="mbr-vol" id="mbrVol">v1.69b</span>
+          <span class="mbr-vol" id="mbrVol">v1.70b</span>
         </div>
         <!-- v1.52b : 🎒 초등학교 가을 운동회 간판 — 만국기 줄 · 청팀/백팀 간판 글씨 · 석회 트랙선 · 단풍잎·호루라기 (전부 인라인 SVG) -->
                 <h2 class="mbr-sign" aria-label="클럽하우스 출석·출전 명단">
@@ -25948,6 +26049,7 @@ body.marker-mode #pgEasyPill, body.marker-mode #pgEasy{ display:none !important;
         '<div class="pgs-tools">' +
           '<button type="button" class="pgs-b safe" onclick="pg143Backup()">💾 전체 데이터 백업<small>.json 파일 · 폰 다운로드 폴더</small></button>' +
           '<button type="button" class="pgs-b" onclick="pg143Import()">📂 백업 불러오기<small>백업 파일로 되돌리기</small></button>' +
+          '<button type="button" class="pgs-b pgmv-btn" onclick="pg170Open()">📲 다른 폰으로 옮기기<small>QR코드 · 코드 한 줄 복사로 바로 이사</small></button>' +
           '<button type="button" class="pgs-b" onclick="pg143PrintRoster()">🖨️ 비상용 명단·수기표<small>통신 먹통 대비 A4</small></button>' +
         '</div>' +
         '<p class="pgs-line" id="pgSafeLineMem"></p>' +
@@ -25959,6 +26061,7 @@ body.marker-mode #pgEasyPill, body.marker-mode #pgEasy{ display:none !important;
       return '<div class="pgs-tools" style="margin:9px 0 2px;">' +
           '<button type="button" class="pgs-b safe" onclick="pg143Backup()">💾 전체 데이터 백업<small>.json</small></button>' +
           '<button type="button" class="pgs-b" onclick="pg143Import()">📂 백업 불러오기<small>되돌리기</small></button>' +
+          '<button type="button" class="pgs-b pgmv-btn" onclick="pg170Open()">📲 다른 폰으로 옮기기<small>QR · 코드 한 줄</small></button>' +
           '<button type="button" class="pgs-b" onclick="pg143PrintPoster()">🖨️ 대자보용 성적표<small>A4 큰 글씨</small></button>' +
         '</div>' +
         '<p class="pgs-line" id="pgSafeLineHst"></p>' +
@@ -29188,7 +29291,7 @@ html[data-pg-theme="h8"] .field-label{ color:#14533A !important; }
       </section>
     </div>
     <div class="pgt-sheet-ft">
-      <span class="ver">© 2026 파크골프슈퍼마니아 · v1.69b</span>
+      <span class="ver">© 2026 파크골프슈퍼마니아 · v1.70b</span>
       <button type="button" class="pgt-ok" onclick="pgThemeInfoClose()">확인했습니다</button>
     </div>
   </div>
@@ -38530,5 +38633,678 @@ html[data-pg-theme="p9"] .sg-p9{ display:flex; }
 })();
 
 </script>
+<!-- pg170:start -->
+<!-- ============================================================================
+     v1.70b(범용) / v2.57(비밀병기) — 📲 다른 폰으로 바로 옮기기 (QR · 코드 한 줄 복사)
+     · 예전 폰에서: 명단·부부·규칙·성적·기록·설정을 통째로 담아 한 줄 코드(PG1:…)와 QR코드로.
+     · 새 폰에서 : 카메라로 QR을 찍어 #pgimport=… 로 열거나, 코드를 붙여넣어 확인 후 불러오기.
+     ============================================================================ -->
+<div class="modal-backdrop" id="pgMoveModal" role="dialog" aria-modal="true" aria-labelledby="pgMoveTitle">
+  <div class="modal-box">
+    <div class="modal-head">
+      <span class="modal-title" id="pgMoveTitle">📲 다른 폰으로 바로 옮기기</span>
+      <button type="button" class="btn btn-outline btn-sm" onclick="pg170Close()">닫기</button>
+    </div>
+    <div class="pgmv-tabs" role="tablist">
+      <button type="button" class="pgmv-tab on" id="pgMoveTabOut" role="tab" aria-selected="true" onclick="pg170Tab('out')">📤 내보내기<small>예전 폰에서 · QR·코드 한 줄</small></button>
+      <button type="button" class="pgmv-tab" id="pgMoveTabIn" role="tab" aria-selected="false" onclick="pg170Tab('in')">📥 가져오기<small>새 폰에서 · 코드 붙여넣기</small></button>
+    </div>
+
+    <!-- ① 내보내기 (예전 폰에서) -->
+    <div class="pgmv-pane" id="pgMovePaneOut">
+      <p class="pgmv-note">예전 폰에 있는 <b>명단 · 부부 · 규칙 · 성적 · 기록 · 설정</b>을 통째로 담아 <b>QR코드</b>와 <b>한 줄 코드</b>로 만듭니다. 새 폰 카메라로 QR을 찍거나, 코드를 복사해 카톡 ‘나에게 보내기’에 붙여넣어 보내면 됩니다.</p>
+      <p class="pgmv-sum" id="pgMoveOutSum">내보낼 자료를 준비하는 중…</p>
+      <div class="pgmv-qrwrap" id="pgMoveQrWrap">
+        <canvas id="pgMoveQr" width="300" height="300" aria-label="다른 폰 카메라로 찍는 이사 QR코드"></canvas>
+        <p class="pgmv-qrcap" id="pgMoveQrCap">다른 폰 카메라로 이 QR을 찍으면 앱이 열리며 확인 창이 뜹니다.</p>
+      </div>
+      <div class="pgmv-warn" id="pgMoveOutWarn" hidden></div>
+      <div class="pgmv-btns">
+        <button type="button" class="pgmv-b blue" id="pgMoveCopyBtn" onclick="pg170Copy()">📋 코드 한 줄 복사<small>카톡 ‘나에게 보내기’에 붙여넣기</small></button>
+      </div>
+      <textarea class="pgmv-code" id="pgMoveCode" readonly placeholder="코드가 이곳에 만들어집니다" aria-label="이관 코드 한 줄"></textarea>
+      <p class="pgmv-err" id="pgMoveOutMsg"></p>
+    </div>
+
+    <!-- ② 가져오기 (새 폰에서) -->
+    <div class="pgmv-pane" id="pgMovePaneIn" hidden>
+      <p class="pgmv-note">새 폰에서 이 앱을 연 뒤 <b>① 카메라로 QR코드 찍기</b> 또는 <b>② 예전 폰에서 받은 코드를 아래에 붙여넣고</b> <b>[📥 코드로 바로 불러오기]</b>를 누르세요. 불러오기 전에 꼭 한 번 더 확인합니다.</p>
+      <textarea class="pgmv-code" id="pgMoveInCode" placeholder="여기에 코드를 붙여넣으세요 (PG1:… 또는 PG0:…)" aria-label="받은 이관 코드 붙여넣기" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea>
+      <div class="pgmv-btns">
+        <button type="button" class="pgmv-b green" id="pgMoveInBtn" onclick="pg170DecodePasted()">📥 코드로 바로 불러오기<small>확인 창을 거쳐 새 폰에 되살립니다</small></button>
+      </div>
+      <p class="pgmv-err" id="pgMoveInMsg"></p>
+      <p class="pgmv-note" style="margin-top:8px;">※ 카톡에서 코드를 길게 눌러 <b>전체 복사</b>한 뒤 붙여넣으면 됩니다. 코드가 잘리지 않았는지 한 번에 복사해 주세요. QR은 새 폰 <b>카메라</b>로 찍으면 저절로 이 앱이 열립니다.</p>
+    </div>
+  </div>
+</div>
+
+<!-- 📲 이관 확인 창 — [불러오기]를 눌러야만 새 폰의 자료를 바꿉니다 -->
+<div class="modal-backdrop" id="pgMoveConfirm" role="dialog" aria-modal="true" aria-labelledby="pgMoveConfirmTitle">
+  <div class="modal-box">
+    <div class="modal-head">
+      <span class="modal-title" id="pgMoveConfirmTitle">📲 다른 폰에서 보낸 데이터</span>
+      <button type="button" class="btn btn-outline btn-sm" onclick="pg170ConfirmNo()">취소</button>
+    </div>
+    <p class="pgmv-cf-sum" id="pgMoveConfirmSum"></p>
+    <p class="pgmv-note" id="pgMoveConfirmNote"></p>
+    <div class="pgmv-cf-btns">
+      <button type="button" class="ghost" id="pgMoveConfirmNo" onclick="pg170ConfirmNo()">취소</button>
+      <button type="button" class="go" id="pgMoveConfirmGo" onclick="pg170ConfirmGo()">불러오기</button>
+    </div>
+  </div>
+</div>
+<script id="pg170Js">
+/* ============================================================================
+   v1.70b(범용) / v2.57(비밀병기) — 📲 다른 폰으로 바로 옮기기
+   (QR코드 · 코드 한 줄 복사 — 외부 CDN 없음 · 앱 내장 QRCodeGen 사용)
+
+   ① 내보내기 (예전 폰에서)
+      · 💾 전체 데이터 백업(pg143Backup)과 같은 내용(payload: app·kind·schema·version·
+        exportedAt·counts·state·store)을 JSON 으로 만들어
+        - 브라우저 내장 CompressionStream('deflate-raw') 로 압축 → Base64url  PG1:…
+        - 미지원 환경에서는 압축 없이 → Base64url                        PG0:…
+      · [📋 코드 한 줄 복사] — 클립보드로 복사(카톡 ‘나에게 보내기’에 붙여넣기용)
+      · [📷 QR코드] — 현재 페이지 URL + #pgimport=PG1:… 를 내장 QRCodeGen 으로 <canvas> 에 그림.
+        링크가 QR 적정 한계(약 2,000자)를 넘으면 — 전체 자료는 그대로 ‘코드 한 줄’에 두고,
+        QR 만 ‘명단·규칙·성적·기록 + 테마·성우 설정(core)’으로 추려 그린다.
+        그것도 한계를 넘으면(명단이 매우 큼) QR 대신 코드 한 줄 복사·JSON 백업을 안내.
+   ② 가져오기 (새 폰에서)
+      · QR코드를 새 폰 카메라로 찍어 #pgimport=PG1:… 로 앱이 열리면 → 확인 창 → [불러오기] 때만 복원
+      · 모달 [📥 가져오기] 탭에서 코드를 붙여넣고 [📥 코드로 바로 불러오기] → 확인 창 → [불러오기]
+      · 복원 전 지금 자료는 앱의 안전 사본(parkgolf_safe_state_v1)에 남기고, 복원 뒤 해시를 지운다.
+
+   · 기존 pg143Backup / pg143Import / 저장 키 / 탭 화면은 건드리지 않고 '덧붙이기'만 합니다.
+   ============================================================================ */
+(function () {
+  "use strict";
+  var VER = "v1.70b";                       /* 빌드할 때 v1.70b / v2.57 로 바꿔 넣는다 */
+  var K_STATE = "parkgolf_draw_v1_state";
+  var K_SAFE = "parkgolf_safe_state_v1";
+  var K_META = "parkgolf_safe_meta_v1";
+  var K_CLEARED = "parkgolf_user_cleared_v1";
+  var IDB_NAME = "parkgolf_idb_backup";
+  var QR_MAX = 2200;                            /* QR 링크 길이 한계(문자) — 약 2,000자 수준 */
+  var CODE_MAX = 200000;                        /* 붙여넣은 코드 최대 길이(문자) — 이상한 입력 방어 */
+
+  function $(id) { return document.getElementById(id); }
+  function lsGet(k, d) { try { var v = localStorage.getItem(k); return v == null ? d : v; } catch (e) { return d; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  function toast(m) { try { showToast(m); } catch (e) {} }
+  function vibe(ms) {
+    try {
+      if (!navigator.vibrate) return;
+      var ua = navigator.userActivation;
+      /* 손가락 터치 없이(QR 링크로 열리자마자) 부르면 브라우저가 막고 콘솔 오류를 남긴다 → 터치가 살아 있을 때만 */
+      if (ua && !ua.isActive) return;
+      navigator.vibrate(ms || 8);
+    } catch (e) {}
+  }
+  function esc(v) {
+    return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) {
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
+    });
+  }
+  function bad(code, msg) { var e = new Error(msg || code); e.pgCode = code; return e; }
+
+  /* ======================================================================
+     1. 이관 payload — pg143Backup(💾 전체 데이터 백업)과 같은 내용
+        (store 안의 state 중복만 덜어 내 한 줄 코드를 짧게 — validate() 가 그대로 읽는다)
+     ====================================================================== */
+  function storeKeys() {
+    var out = [];
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (!k) continue;
+        if (!/^(parkgolf|pg_)/.test(k)) continue;
+        if (k === K_SAFE || k === K_META) continue;
+        out.push(k);
+      }
+    } catch (e) {}
+    return out;
+  }
+  function readState() {
+    var st = null;
+    try { st = JSON.parse(lsGet(K_STATE, "null")); } catch (e) { st = null; }
+    if (!st || typeof st !== "object") st = { members: [], couples: [], history: [], scores: [] };
+    return st;
+  }
+  function countsOf(st) {
+    return {
+      members: Array.isArray(st.members) ? st.members.length : 0,
+      couples: Array.isArray(st.couples) ? st.couples.length : 0,
+      history: Array.isArray(st.history) ? st.history.length : 0,
+      scores: Array.isArray(st.scores) ? st.scores.length : 0
+    };
+  }
+  /* QR 이 너무 길어질 때만 QR 쪽에 담는 '핵심 설정' 키 — 테마(3트랙)·성우 배속·화면 설정(작은 값들) */
+  var CORE_KEYS = {
+    pg_app_theme_v1: 1, pg_app_track_v1: 1, pg_voice_speed_v1: 1, pg_voice_speed_v2: 1,
+    pg_easy_mode_v1: 1, pg_notice_sender_v1: 1, pg_score_tie_v1: 1, pg_score_onlymis_v1: 1,
+    pg_score_deck_v1: 1, pg_course_sel_v1: 1, pg_daily_onestep_v1: 1
+  };
+
+  /* mode: "full" = 💾 전체 데이터 백업과 같은 내용(모든 parkgolf/pg_ 키)
+           "core" = state + 핵심 설정 키만 (QR 링크가 길어질 때 QR 전용으로) */
+  function buildPayload(mode) {
+    var st = readState();
+    var store = {};
+    storeKeys().forEach(function (k) {
+      if (k === K_STATE) return;
+      if (mode === "core" && !CORE_KEYS[k]) return;
+      store[k] = lsGet(k, "");
+    });
+    return {
+      app: "parkgolf-pro",
+      kind: "full-data",
+      schema: 2,
+      version: VER,
+      exportedAt: new Date().toISOString(),
+      counts: countsOf(st),
+      state: st,
+      store: store
+    };
+  }
+
+  /* ======================================================================
+     2. 한글 음절 2바이트 팩 + Base64url
+        — JSON(UTF-8)의 한글 음절(3바이트)을 2바이트로 줄여 QR 링크를 짧게 한다.
+          0x00~0x7F        : ASCII 그대로
+          0x80~0xAB + 1B   : 한글 음절 U+AC00~U+D7A3 — (0x80 + idx>>8), idx&0xFF
+          0xAC + 2B        : 그 밖의 UTF-16 코드 유닛 그대로(이모지 서로게이트 포함)
+     ====================================================================== */
+  function packStr(str) {
+    var out = [];
+    for (var i = 0; i < str.length; i++) {
+      var c = str.charCodeAt(i);
+      if (c < 0x80) out.push(c);
+      else if (c >= 0xAC00 && c <= 0xD7A3) {
+        var k = c - 0xAC00;
+        out.push(0x80 + (k >> 8), k & 0xFF);
+      } else {
+        out.push(0xAC, (c >> 8) & 0xFF, c & 0xFF);
+      }
+    }
+    return new Uint8Array(out);
+  }
+  function unpackStr(u8) {
+    var s = "", i = 0, n = u8.length;
+    while (i < n) {
+      var b = u8[i];
+      if (b < 0x80) { s += String.fromCharCode(b); i++; }
+      else if (b <= 0xAB) {
+        if (i + 1 >= n) throw bad("pack");
+        s += String.fromCharCode(0xAC00 + ((b - 0x80) << 8) + u8[i + 1]);
+        i += 2;
+      } else if (b === 0xAC) {
+        if (i + 2 >= n) throw bad("pack");
+        s += String.fromCharCode((u8[i + 1] << 8) | u8[i + 2]);
+        i += 3;
+      } else throw bad("pack");
+    }
+    return s;
+  }
+  function b64uEnc(u8) {
+    var s = "", CH = 0x8000;
+    for (var i = 0; i < u8.length; i += CH) {
+      s += String.fromCharCode.apply(null, u8.subarray(i, Math.min(u8.length, i + CH)));
+    }
+    return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  function b64uDec(str) {
+    var s = String(str || "").replace(/-/g, "+").replace(/_/g, "/").replace(/\s+/g, "");
+    if (!/^[A-Za-z0-9+/]+=*$/.test(s)) throw bad("b64");
+    while (s.length % 4) s += "=";
+    var bin;
+    try { bin = atob(s); } catch (e) { throw bad("b64"); }
+    var out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function hasCS() {
+    try { return typeof CompressionStream === "function" && typeof DecompressionStream === "function" && typeof Response === "function"; }
+    catch (e) { return false; }
+  }
+  function deflateRaw(u8) {
+    return new Promise(function (res, rej) {
+      try {
+        var cs = new CompressionStream("deflate-raw");
+        new Response(new Blob([u8]).stream().pipeThrough(cs)).arrayBuffer()
+          .then(function (ab) { res(new Uint8Array(ab)); }, rej);
+      } catch (e) { rej(e); }
+    });
+  }
+  function inflateRaw(u8) {
+    return new Promise(function (res, rej) {
+      try {
+        var ds = new DecompressionStream("deflate-raw");
+        new Response(new Blob([u8]).stream().pipeThrough(ds)).arrayBuffer()
+          .then(function (ab) { res(new Uint8Array(ab)); }, rej);
+      } catch (e) { rej(e); }
+    });
+  }
+
+  /* JSON → (팩) → deflate-raw → Base64url  : PG1:…
+     CompressionStream 미지원이면 (팩) → Base64url : PG0:… */
+  function encodePayload(payload) {
+    var packed;
+    try { packed = packStr(JSON.stringify(payload)); }
+    catch (e) { return Promise.reject(bad("json")); }
+    if (!hasCS()) return Promise.resolve("PG0:" + b64uEnc(packed));
+    return deflateRaw(packed).then(function (d) {
+      return "PG1:" + b64uEnc(d);
+    }).catch(function () {
+      return "PG0:" + b64uEnc(packed);
+    });
+  }
+
+  /* 코드 문자열(PG1:… / PG0:… / URL 통째) → { state, store, counts, at, ver } */
+  function decodeCode(raw) {
+    var s = String(raw == null ? "" : raw).replace(/\s+/g, "");
+    if (!s) return Promise.reject(bad("empty"));
+    var m = s.match(/PG[01]:[A-Za-z0-9_\-]+/);
+    if (m) s = m[0];
+    if (!/^PG[01]:/.test(s)) return Promise.reject(bad("fmt"));
+    if (s.length > CODE_MAX) return Promise.reject(bad("big"));
+    var kind = s.slice(0, 3), body = s.slice(4);   /* "PG1:" 4글자 뒤가 본문 */
+    if (!body) return Promise.reject(bad("b64"));
+    var packed;
+    try { packed = b64uDec(body); } catch (e) { return Promise.reject(bad("b64")); }
+    if (!packed.length) return Promise.reject(bad("b64"));
+    var p = (kind === "PG1") ? inflateRaw(packed).catch(function () { throw bad("b64"); }) : Promise.resolve(packed);
+    return p.then(function (u8) {
+      var json, data;
+      try { json = unpackStr(u8); } catch (e) { throw bad("json"); }
+      try { data = JSON.parse(json); } catch (e) { throw bad("json"); }
+      var ok = validateData(data);
+      if (!ok) throw bad("shape");
+      return ok;
+    });
+  }
+
+  /* 받은 JSON 이 이 앱의 이관/백업 자료인지 확인하고 { state, store, counts, at, ver } 로 정리 */
+  function validateData(data) {
+    if (!data || typeof data !== "object") return null;
+    var store = (data.store && typeof data.store === "object") ? data.store : {};
+    var st = (data.state && typeof data.state === "object") ? data.state : null;
+    if (!st) {
+      /* store 안에만 state JSON 이 들어 있는 형식도 받아 준다 */
+      var raw = store[K_STATE];
+      if (raw) { try { st = JSON.parse(String(raw)); } catch (e) { st = null; } }
+    }
+    if (!st || typeof st !== "object") return null;
+    if (!Array.isArray(st.members) && !Array.isArray(st.couples) && !Array.isArray(st.history) && !Array.isArray(st.scores)) return null;
+    if (!Array.isArray(st.members)) st.members = [];
+    var store2 = {};
+    Object.keys(store).forEach(function (k) {
+      if (k === K_STATE) return;
+      if (!/^(parkgolf|pg_)/.test(k)) return;
+      if (k === K_SAFE || k === K_META) return;
+      store2[k] = String(store[k]);
+    });
+    var at = data.exportedAt || "";
+    if (typeof at === "number") at = new Date(at).toISOString();
+    return { state: st, store: store2, counts: countsOf(st), at: String(at), ver: String(data.version || "") };
+  }
+
+  /* ======================================================================
+     3. 복원 — [불러오기] 를 눌렀을 때만. 지금 자료는 안전 사본에 먼저 남긴다.
+     ====================================================================== */
+  function weightOf(o) {
+    if (!o || typeof o !== "object") return 0;
+    var w = 0;
+    if (Array.isArray(o.members)) w += o.members.length * 2;
+    if (Array.isArray(o.couples)) w += o.couples.length;
+    if (Array.isArray(o.history)) w += o.history.length * 3;
+    if (Array.isArray(o.scores)) w += o.scores.length;
+    return w;
+  }
+  function snapshotNow() {
+    try {
+      var curRaw = lsGet(K_STATE, "");
+      if (!curRaw) return false;
+      var o = JSON.parse(curRaw);
+      var w = weightOf(o);
+      if (w <= 0) return false;
+      lsSet(K_SAFE, curRaw);
+      lsSet(K_META, JSON.stringify({ at: Date.now(), w: w, ver: VER,
+        members: (o.members || []).length, history: (o.history || []).length }));
+      return true;
+    } catch (e) { return false; }
+  }
+  function restoreData(d) {
+    snapshotNow();                                   /* 지금 폰 자료 → 안전 사본 */
+    var st = d.state || {};
+    d.store && Object.keys(d.store).forEach(function (k) {
+      if (!/^(parkgolf|pg_)/.test(k)) return;
+      if (k === K_SAFE || k === K_META || k === K_STATE) return;
+      lsSet(k, String(d.store[k]));
+    });
+    lsSet(K_STATE, JSON.stringify(st));
+    if (weightOf(st) <= 0) {
+      /* 일부러 빈 자료를 불러온 경우 — 안전 사본·자동 백업이 옛 자료를 되살리지 않게 */
+      lsSet(K_CLEARED, String(Date.now()));
+      try { if (window.indexedDB) window.indexedDB.deleteDatabase(IDB_NAME); } catch (e) {}
+    } else {
+      lsDel(K_CLEARED);
+    }
+    return true;
+  }
+
+  /* ======================================================================
+     4. 화면 — 모달 · 탭 · QR 캔버스 · 복사 · 붙여넣기 · 확인 창 · 해시 진입
+     ====================================================================== */
+  var MOVE = { code: "", url: "", qrUrl: "", qr: null, qrMode: "", tab: "out", pending: null, seq: 0, busy: false };
+
+  function openModal(id) { var m = $(id); if (m) { m.classList.add("open"); m.setAttribute("aria-hidden", "false"); } }
+  function closeModal(id) { var m = $(id); if (m) { m.classList.remove("open"); m.setAttribute("aria-hidden", "true"); } }
+
+  function setOutMsg(msg, cls) { var el = $("pgMoveOutMsg"); if (el) { el.textContent = msg || ""; el.className = "pgmv-err" + (cls ? " " + cls : ""); } }
+  function setInMsg(msg, cls) { var el = $("pgMoveInMsg"); if (el) { el.textContent = msg || ""; el.className = "pgmv-err" + (cls ? " " + cls : ""); } }
+
+  function setTab(which) {
+    MOVE.tab = (which === "in") ? "in" : "out";
+    var a = $("pgMoveTabOut"), b = $("pgMoveTabIn");
+    if (a) { a.classList.toggle("on", MOVE.tab === "out"); a.setAttribute("aria-selected", MOVE.tab === "out" ? "true" : "false"); }
+    if (b) { b.classList.toggle("on", MOVE.tab === "in"); b.setAttribute("aria-selected", MOVE.tab === "in" ? "true" : "false"); }
+    var p1 = $("pgMovePaneOut"), p2 = $("pgMovePaneIn");
+    if (p1) p1.hidden = (MOVE.tab !== "out");
+    if (p2) p2.hidden = (MOVE.tab !== "in");
+    if (MOVE.tab === "out" && !MOVE.code && !MOVE.busy) refreshOut();
+  }
+
+  /* 현재 페이지 주소 + #pgimport=코드 */
+  function pageBase() {
+    var u = "";
+    try { u = String(location.href || ""); } catch (e) { u = ""; }
+    return u.split("#")[0].split("?")[0];
+  }
+  function transferUrl(code) { return pageBase() + "#pgimport=" + code; }
+
+  /* QR코드 — 앱 내장 QRCodeGen(외부 CDN 없음)으로 <canvas> 에 픽셀 그리기 */
+  function drawQr(url) {
+    var cv = $("pgMoveQr");
+    if (!cv || !cv.getContext) return false;
+    var G = window.QRCodeGen;
+    if (!G || typeof G.encode !== "function") return false;
+    var qr = null;
+    try { qr = G.encode(url, "L"); } catch (e) { qr = null; }   /* L = 최대 수용량(길어도 들어가게) */
+    if (!qr || !qr.modules || !qr.size) return false;
+    var quiet = 4, n = qr.size + quiet * 2, px = 4;             /* 모듈 1칸 = 4px (조용한 여백 4칸) */
+    cv.width = n * px; cv.height = n * px;
+    var ctx = cv.getContext("2d");
+    if (!ctx) return false;
+    ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, cv.width, cv.height);
+    ctx.fillStyle = "#000000";
+    for (var y = 0; y < qr.size; y++) {
+      for (var x = 0; x < qr.size; x++) {
+        if (qr.modules[y][x]) ctx.fillRect((x + quiet) * px, (y + quiet) * px, px, px);
+      }
+    }
+    MOVE.qr = qr;
+    var cap = $("pgMoveQrCap");
+    if (cap) cap.textContent = "다른 폰 카메라로 이 QR을 찍으면 앱이 열리며 확인 창이 뜹니다. (QR " + qr.size + "×" + qr.size + "칸)";
+    return true;
+  }
+
+  function paintOut(payload, code, qrUrl, qrMode) {
+    var c = payload.counts;
+    var sum = $("pgMoveOutSum");
+    if (sum) sum.innerHTML = "담을 내용 — 회원 <b>" + c.members + "명</b> · 부부 <b>" + c.couples + "쌍</b> · 기록 <b>" + c.history + "건</b> · 성적 <b>" + c.scores + "건</b><br>한 줄 코드 <b>" + code.length.toLocaleString() + "자</b>" +
+      (qrUrl ? " · QR 링크 <b>" + qrUrl.length.toLocaleString() + "자</b>" + (qrMode === "core" ? " (핵심)" : "") : "");
+    var ta = $("pgMoveCode");
+    if (ta) { ta.value = code; try { ta.scrollTop = 0; } catch (e) {} }
+    var warn = $("pgMoveOutWarn"), wrap = $("pgMoveQrWrap"), cap = $("pgMoveQrCap");
+    var qrOk = false;
+    if (qrUrl) { qrOk = drawQrSafe(qrUrl); }
+    if (!qrOk) {
+      MOVE.qr = null; MOVE.qrMode = "";
+      if (wrap) wrap.hidden = true;
+      if (warn) {
+        warn.hidden = false;
+        warn.innerHTML = "📏 명단이 커서 QR코드로 담기에는 길어요 — QR 대신 위 <b>‘📋 코드 한 줄 복사’</b>나 <b>‘💾 전체 데이터 백업’</b>을 이용해 주세요.<br>한 줄 코드는 <b>같은 내용 그대로</b>라 어느 쪽이든 새 폰 [📥 가져오기]에서 되살릴 수 있습니다.";
+      }
+    } else {
+      MOVE.qrMode = qrMode || "full";
+      if (warn) warn.hidden = true;
+      if (wrap) wrap.hidden = false;
+      if (cap) {
+        var sz = MOVE.qr ? (" · QR " + MOVE.qr.size + "×" + MOVE.qr.size + "칸") : "";
+        cap.textContent = (qrMode === "core")
+          ? "다른 폰 카메라로 이 QR을 찍으면 앱이 열리며 확인 창이 뜹니다. 이 QR에는 명단·규칙·성적·기록과 테마·성우 설정을 담았습니다 — 부가 기능의 세부 기록까지 전부 옮기려면 아래 [📋 코드 한 줄 복사]나 [💾 전체 데이터 백업]을 쓰세요." + sz
+          : "다른 폰 카메라로 이 QR을 찍으면 앱이 열리며 확인 창이 뜹니다." + sz;
+      }
+    }
+    setOutMsg(qrOk
+      ? "✅ 코드가 만들어졌습니다 — [📋 코드 한 줄 복사]를 누르거나, 새 폰 카메라로 QR을 찍어 주세요."
+      : "✅ 코드가 만들어졌습니다 — QR 대신 위 [📋 코드 한 줄 복사]를 눌러 새 폰으로 보내세요.", "ok");
+  }
+  function drawQrSafe(url) { try { return drawQr(url); } catch (e) { return false; } }
+
+  function refreshOut() {
+    var seq = ++MOVE.seq;
+    MOVE.busy = true; MOVE.code = ""; MOVE.url = ""; MOVE.qrUrl = ""; MOVE.qr = null; MOVE.qrMode = "";
+    var sum = $("pgMoveOutSum");
+    if (sum) sum.textContent = "내보낼 자료를 준비하는 중…";
+    setOutMsg("", "");
+    var ta = $("pgMoveCode"); if (ta) ta.value = "";
+    var warn = $("pgMoveOutWarn"); if (warn) warn.hidden = true;
+    var wrap = $("pgMoveQrWrap"); if (wrap) wrap.hidden = false;
+    var payloadFull;
+    try { payloadFull = buildPayload("full"); } catch (e) { MOVE.busy = false; if (sum) sum.textContent = "⚠️ 내보낼 자료를 읽지 못했습니다."; return; }
+    encodePayload(payloadFull).then(function (codeFull) {
+      if (seq !== MOVE.seq) return;                 /* 그사이 다시 열었으면 앞의 결과는 버린다 */
+      var urlFull = transferUrl(codeFull);
+      if (urlFull.length <= QR_MAX) {               /* 전체 백업 내용 그대로 QR에 들어간다 */
+        MOVE.busy = false; MOVE.code = codeFull; MOVE.url = urlFull; MOVE.qrUrl = urlFull;
+        paintOut(payloadFull, codeFull, urlFull, "full");
+        return null;
+      }
+      /* 전체 코드는 QR에 담기게 길어서 — QR 전용으로는 state + 핵심 설정만 담아 본다 */
+      var payloadCore;
+      try { payloadCore = buildPayload("core"); } catch (e) { payloadCore = payloadFull; }
+      return encodePayload(payloadCore).then(function (codeCore) {
+        if (seq !== MOVE.seq) return;
+        var urlCore = transferUrl(codeCore);
+        var useCore = urlCore.length <= QR_MAX;
+        MOVE.busy = false; MOVE.code = codeFull; MOVE.url = urlFull;
+        MOVE.qrUrl = useCore ? urlCore : "";
+        paintOut(payloadFull, codeFull, useCore ? urlCore : "", useCore ? "core" : "");
+      });
+    }).catch(function () {
+      if (seq !== MOVE.seq) return;
+      MOVE.busy = false;
+      if (sum) sum.textContent = "⚠️ 한 줄 코드를 만들지 못했습니다. 잠시 뒤 모달을 다시 열어 주세요.";
+    });
+  }
+
+  /* 📋 코드 한 줄 복사 */
+  function copyCode() {
+    if (!MOVE.code) { toast("아직 코드가 만들어지지 않았습니다. 잠시만 기다려 주세요."); return; }
+    var code = MOVE.code;
+    var done = function () {
+      vibe(10);
+      setOutMsg("✅ 코드 한 줄을 복사했습니다 — 카톡 ‘나에게 보내기’에 붙여넣어 새 폰으로 보내세요.", "ok");
+      toast("📋 코드 한 줄을 복사했습니다 — 카톡 ‘나에게 보내기’에 붙여넣어 보내세요.");
+    };
+    var fallback = function () {
+      var ta = $("pgMoveCode");
+      if (ta) { try { ta.focus(); ta.select(); ta.setSelectionRange(0, ta.value.length); } catch (e) {} }
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      if (ok) { done(); return; }
+      setOutMsg("⚠️ 자동 복사가 막혔습니다 — 아래 코드 상자를 길게 눌러 전체 선택한 뒤 복사해 주세요.", "");
+      toast("⚠️ 아래 코드 상자를 길게 눌러 전체 선택 → 복사해 주세요.");
+    };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(done, fallback);
+        return;
+      }
+    } catch (e) {}
+    fallback();
+  }
+
+  /* ======================================================================
+     5. 확인 창 — [불러오기] 를 눌러야만 새 폰의 자료를 바꾼다
+     ====================================================================== */
+  function whenText(at) {
+    if (!at) return "";
+    var d = null;
+    try { d = new Date(at); } catch (e) { d = null; }
+    if (!d || isNaN(d.getTime())) return "";
+    return (d.getMonth() + 1) + "월 " + d.getDate() + "일 " + ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2);
+  }
+  function showConfirm(d) {
+    MOVE.pending = d;
+    var c = d.counts;
+    var nowM = 0;
+    try { var cur = JSON.parse(lsGet(K_STATE, "null")); nowM = (cur && Array.isArray(cur.members)) ? cur.members.length : 0; } catch (e) { nowM = 0; }
+    var sum = $("pgMoveConfirmSum");
+    if (sum) sum.innerHTML = "다른 폰에서 보낸 데이터(회원 <b>" + c.members + "명</b> · 부부 <b>" + c.couples + "쌍</b> · 기록 <b>" + c.history + "건</b> · 성적 <b>" + c.scores + "건</b>)를 지금 불러올까요?";
+    var note = $("pgMoveConfirmNote");
+    var when = whenText(d.at);
+    if (note) note.innerHTML = (when ? "보낸 시각 — <b>" + esc(when) + "</b> · " : "") +
+      (nowM > 0
+        ? "지금 이 폰의 자료(회원 <b>" + nowM + "명</b>)는 이 새 자료로 바뀝니다. [취소]를 누르면 지금 자료가 그대로 남습니다."
+        : "지금 이 폰에는 저장된 자료가 없습니다.") +
+      " [불러오기]를 누르면 그대로 되살아나고 화면을 새로 엽니다.";
+    openModal("pgMoveConfirm");
+    vibe(8);
+  }
+  function confirmGo() {
+    if (!MOVE.pending) return;
+    var d = MOVE.pending;
+    MOVE.pending = null;
+    clearHash();
+    closeModal("pgMoveConfirm");
+    closeModal("pgMoveModal");
+    vibe(12);
+    try { restoreData(d); } catch (e) { toast("복원에 실패했습니다. 코드를 확인해 주세요."); return; }
+    var c = d.counts;
+    toast("📲 다른 폰의 자료를 불러왔습니다 — 회원 " + c.members + "명 · 기록 " + c.history + "건. 화면을 새로 엽니다.");
+    try { window.allowAppExit = true; } catch (e) {}
+    setTimeout(function () { try { location.reload(); } catch (e) {} }, 700);
+  }
+  function confirmNo() {
+    var hadHash = /^#pgimport=/i.test(String(location.hash || ""));
+    MOVE.pending = null;
+    closeModal("pgMoveConfirm");
+    clearHash();
+    setInMsg("취소했습니다 — 이 폰의 자료는 그대로입니다.", "busy");
+    if (hadHash) toast("취소했습니다 — 이 폰의 자료는 그대로입니다.");
+  }
+
+  function errText(err) {
+    var c = err && err.pgCode ? err.pgCode : "";
+    if (c === "empty") return "코드를 붙여넣어 주세요. (PG1:… 또는 PG0:… 으로 시작합니다)";
+    if (c === "fmt") return "⚠️ PG1: 또는 PG0: 으로 시작하는 이관 코드가 아닙니다. 코드 전체를 다시 복사해 주세요.";
+    if (c === "b64" || c === "pack" || c === "json") return "⚠️ 코드를 읽지 못했습니다 — 코드가 잘리지 않았는지 확인하고, 전체를 한 번에 다시 복사해 붙여넣어 주세요.";
+    if (c === "big") return "⚠️ 코드가 너무 깁니다 — 이 앱의 이관 코드인지 확인해 주세요.";
+    if (c === "shape") return "⚠️ 이 앱의 이관 코드가 아니거나 내용이 손상되었습니다.";
+    return "⚠️ 코드를 읽지 못했습니다. 코드 전체를 다시 복사해 붙여넣어 주세요.";
+  }
+
+  /* 코드 붙여넣기 → 압축 해제·JSON 검증 → 확인 창 */
+  function decodePasted() {
+    var ta = $("pgMoveInCode");
+    var raw = ta ? String(ta.value || "") : "";
+    if (!raw.replace(/\s+/g, "")) { setInMsg(errText(bad("empty")), ""); if (ta) { try { ta.focus(); } catch (e) {} } return; }
+    setInMsg("⏳ 코드를 읽는 중…", "busy");
+    decodeCode(raw).then(function (d) {
+      setInMsg("", "");
+      showConfirm(d);
+    }).catch(function (err) {
+      setInMsg(errText(err), "");
+      vibe(20);
+    });
+  }
+
+  /* ======================================================================
+     6. #pgimport=PG1:… 해시로 앱이 열렸을 때 — 확인 창을 띄우고 [불러오기] 때만 복원
+     ====================================================================== */
+  function readHashCode() {
+    var h = "";
+    try { h = String(location.hash || ""); } catch (e) { h = ""; }
+    if (!/^#pgimport=/i.test(h)) return "";
+    var raw = h.slice("#pgimport=".length);
+    try { raw = decodeURIComponent(raw); } catch (e) {}
+    return raw;
+  }
+  function clearHash() {
+    try {
+      if (/^#pgimport=/i.test(String(location.hash || ""))) history.replaceState(null, "", pageBase());
+    } catch (e) {
+      try { location.hash = ""; } catch (e2) {}
+    }
+  }
+  /* 같은 탭에서 주소 끝 #pgimport=… 만 바뀌어 들어오면 앱의 뒤로가기 가드(popstate)가
+     '앱 나가기 확인' 창을 띄워 놓는다 — 이 해시는 뒤로가기가 아니라 이관 링크이므로 그 창만 닫는다 */
+  function dropExitGuard() {
+    try {
+      if (!/^#pgimport=/i.test(String(location.hash || ""))) return;
+      var ex = document.getElementById("exitConfirmModal");
+      if (ex && ex.classList.contains("open")) ex.classList.remove("open");
+    } catch (e) {}
+  }
+  function checkHashEntry() {
+    var raw = readHashCode();
+    if (!raw) return false;
+    dropExitGuard();
+    setTimeout(dropExitGuard, 120);
+    setTab("in");
+    setInMsg("⏳ QR코드로 들어온 이관 자료를 읽는 중…", "busy");
+    decodeCode(raw).then(function (d) {
+      setInMsg("", "");
+      showConfirm(d);
+    }).catch(function (err) {
+      setInMsg(errText(err), "");
+      openModal("pgMoveModal");
+      clearHash();
+      vibe(20);
+    });
+    return true;
+  }
+
+  /* ======================================================================
+     7. 전역 노출 — 인라인 onclick 이 부르는 이름들
+     ====================================================================== */
+  window.pg170Open = function () {
+    vibe(8);
+    setTab("out");
+    openModal("pgMoveModal");
+    refreshOut();
+  };
+  window.pg170Close = function () { closeModal("pgMoveModal"); };
+  window.pg170Tab = function (w) { vibe(6); setTab(w); if (w === "in") { setTimeout(function () { var ta = $("pgMoveInCode"); if (ta && !ta.value) { try { ta.focus(); } catch (e) {} } }, 80); } };
+  window.pg170Copy = copyCode;
+  window.pg170DecodePasted = decodePasted;
+  window.pg170ConfirmGo = confirmGo;
+  window.pg170ConfirmNo = confirmNo;
+  window.pg170State = function () {
+    return { code: MOVE.code, url: MOVE.url, qrUrl: MOVE.qrUrl, codeLen: MOVE.code.length, urlLen: MOVE.url.length,
+      qrVersion: MOVE.qr ? MOVE.qr.version : 0, qrSize: MOVE.qr ? MOVE.qr.size : 0, qrMode: MOVE.qrMode || "",
+      tab: MOVE.tab, pending: !!MOVE.pending, busy: MOVE.busy };
+  };
+  /* 시험·보조용 — 인코딩/디코딩을 직접 부를 수 있게 */
+  window.pg170Encode = function (mode) { return encodePayload(buildPayload(mode === "core" ? "core" : "full")); };
+  window.pg170Decode = decodeCode;
+
+  function boot() {
+    try { checkHashEntry(); } catch (e) {}
+    try {
+      window.addEventListener("hashchange", function () {
+        try { if (/^#pgimport=/i.test(String(location.hash || "")) && !MOVE.pending) checkHashEntry(); } catch (e) {}
+      });
+    } catch (e) {}
+    /* 뒤로가기 가드가 해시를 #pg-app 으로 바꾸지 않도록 해시 진입 중에는 잠시 표시 */
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+</script>
+<!-- pg170:end -->
 </body>
 </html>
