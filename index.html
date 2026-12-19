@@ -1,3 +1,14 @@
+<!-- v1.69b : 🏛️ 공식 행사 (표준) 3트랙 구축 — 🏛️ 공식 행사(표준) 9홀 신설 + 🏆 클래식 9홀 · 🎨 비시즌·감성 9홀 그대로 보존 (2026-12-19)
+     ① 3트랙(Three-Track) — [🏛️ 공식 행사 (표준) p1~p9] [🏆 클래식 9홀 o1~o9] [🎨 비시즌·감성 9홀 h1~h9].
+        테마 고르기 판 맨 위 3트랙 스위치로 같은 홀 번호끼리(p5 ↔ o5 ↔ h5) 즉시 전환 — 기존 o1~o9 · h1~h9 는 픽셀 하나도 건드리지 않음.
+     ② 기본값 🏛️ 공식 행사 (표준) 1H(p1). 저장 pg_app_theme_v1(p1~p9|o1~o9|h1~h9) · pg_app_track_v1(standard|official|emotive),
+        기존 저장값(o1~o9·h1~h9·옛 별칭)은 그대로 이어받음.
+     ③ 표준 9홀(p1~p9) — 과한 장식·실험적 서체 없이 절제된 명조/고딕 · 여유로운 여백 · 안정적 행간 · 차분한 중후함.
+        1H 정기모임 표준(딥그린·아이보리·금빛 헤어라인) · 2H 대회본부 정석(딥네이비·퓨어화이트·실버 보더) · 3H 귀빈·초청전 품격(다크차콜·웜그레이·브론즈) ·
+        4H 야외·인쇄 고시인성(딥슬레이트·순백·굵은 구분선) · 5H 시도·협회 공식전(로얄블루·오프화이트·공문서 격자) · 6H 친선·교류전 온화(포레스트세이지·크림·원목 브라운) ·
+        7H 개막·시상식 격식(버건디와인·상아색·앤틱 골드) · 8H 실용 스코어보드형(미드나잇슬레이트·라이트그레이·2단 수치) · 9H 총회·연말 결산 정찬(에스프레소브라운·웜린넨·명조 위계).
+     ④ 공식 용어 — 표준 트랙에서는 1 명단 간판「출전 선수 명단」· 안내·요약(참가 인원·예정 조 수 …)과 3 조편성·복사 문구가 공식 표준 용어로 바뀌고,
+        다른 트랙으로 돌아오면 원래 문구 그대로. Google Fonts 에 Noto Sans KR 추가 · 타사 명칭 0 · WCAG 2.1 AA 이상. v1.69b / sw v261 -->
 <!-- v1.68b : 🏆 투트랙 테마 — 🏆 공식 시즌 9홀 신설 + 🎨 비시즌·감성 9홀 보존 (2026-12-19)
      ① 투트랙(Two-Track) — 기존 9개 테마(v1.67b)는 「🎨 비시즌·감성 9홀」로 그대로 보존하고, 이와 격을 달리하는
         「🏆 공식 시즌 9홀」(o1~o9)을 새로 신설. 테마 고르기 판 맨 위 [🏆 공식 시즌 9홀 ↔ 🎨 비시즌·감성 9홀] 스위치로
@@ -260,6 +271,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Diphylleia&family=Do+Hyeon&family=Gowun+Batang:wght@400;700&family=Grandiflora+One&family=Hahmlet:wght@400;500;600;700;800;900&family=IBM+Plex+Sans+KR:wght@200;300;400;500;600;700&family=Jua&family=Nanum+Brush+Script&family=Nanum+Myeongjo:wght@400;700;800&family=Nanum+Pen+Script&family=Noto+Serif+KR:wght@400;600;700;900&family=Orbit&family=Song+Myung&family=Yeon+Sung&display=swap" rel="stylesheet">
+<link id="pgNotoSansLink" rel="stylesheet" media="not all" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
 <style>
   :root {
     --bg: #f3f7f2;
@@ -6397,7 +6409,7 @@ body.pgbl-on { overflow: hidden !important; }
 </style>
 </head>
 <body>
-<script>/* v1.68b : 앱을 다시 열어도 저장된 투트랙(🏆 공식 시즌 / 🎨 비시즌·감성) 테마로 첫 화면부터 (pg_app_theme_v1 · pg_app_track_v1) */try{var _pt=localStorage.getItem("pg_app_theme_v1");var _tr=localStorage.getItem("pg_app_track_v1");var _al={classic:"h1",cherry:"h2",masters:"h8",autumn:"h4",winter:"h7"};if(_pt&&_al[_pt])_pt=_al[_pt];var _mo={o1:"#0F3325",o2:"#101F38",o3:"#4A2E1C",o4:"#38452A",o5:"#4A1020",o6:"#1F4E47",o7:"#1F2327",o8:"#F6EFDF",o9:"#141517"};var _mh={h2:"#5A3143",h3:"#0C424D",h4:"#7F371C",h5:"#F9FBFD",h6:"#F6F0DE",h7:"#0B182C",h8:"#0E3B28",h9:"#24326A"};var _ok=/^o[1-9]$/.test(_pt||"")||/^h[1-9]$/.test(_pt||"");if(!_ok)_pt="";if(_tr!=="official"&&_tr!=="emotive"){_tr=_pt?(/^o[1-9]$/.test(_pt)?"official":"emotive"):"official";}if(_pt&&((_tr==="official")!==(/^o[1-9]$/.test(_pt)))){_pt="";}if(!_pt)_pt=_tr==="official"?"o1":"h1";document.documentElement.setAttribute("data-pg-track",_tr);if(_pt!=="h1")document.documentElement.setAttribute("data-pg-theme",_pt);var _mc=_tr==="official"?_mo[_pt]:_mh[_pt];var _m=document.querySelector('meta[name="theme-color"]');if(_m&&_mc)_m.setAttribute("content",_mc);}catch(e){}</script>
+<script>/* v1.69b : 앱을 다시 열어도 저장된 3트랙(🏛️ 공식 행사 표준 / 🏆 클래식 9홀 / 🎨 비시즌·감성) 테마로 첫 화면부터 (pg_app_theme_v1 · pg_app_track_v1) */try{var _pt=localStorage.getItem("pg_app_theme_v1");var _tr=localStorage.getItem("pg_app_track_v1");var _al={classic:"h1",cherry:"h2",masters:"h8",autumn:"h4",winter:"h7"};if(_pt&&_al[_pt])_pt=_al[_pt];var _mp={p1:"#1B4332",p2:"#1E293B",p3:"#22252A",p4:"#0F172A",p5:"#1E3A8A",p6:"#3E5C4A",p7:"#5A1626",p8:"#1C2536",p9:"#3A2A20"};var _mo={o1:"#0F3325",o2:"#101F38",o3:"#4A2E1C",o4:"#38452A",o5:"#4A1020",o6:"#1F4E47",o7:"#1F2327",o8:"#F6EFDF",o9:"#141517"};var _mh={h2:"#5A3143",h3:"#0C424D",h4:"#7F371C",h5:"#F9FBFD",h6:"#F6F0DE",h7:"#0B182C",h8:"#0E3B28",h9:"#24326A"};var _ok=/^[poh][1-9]$/.test(_pt||"");if(!_ok)_pt="";if(_tr!=="standard"&&_tr!=="official"&&_tr!=="emotive"){_tr=_pt?(/^p[1-9]$/.test(_pt)?"standard":(/^o[1-9]$/.test(_pt)?"official":"emotive")):"standard";}var _tp=_tr==="standard"?"p":(_tr==="official"?"o":"h");if(_pt&&(_tp!==_pt.charAt(0))){_pt="";}if(!_pt)_pt=_tr==="standard"?"p1":(_tr==="official"?"o1":"h1");document.documentElement.setAttribute("data-pg-track",_tr);if(_pt!=="h1")document.documentElement.setAttribute("data-pg-theme",_pt);var _mc=_tr==="standard"?_mp[_pt]:(_tr==="official"?_mo[_pt]:_mh[_pt]);var _m=document.querySelector('meta[name="theme-color"]');if(_m&&_mc)_m.setAttribute("content",_mc);}catch(e){}</script>
 <div class="header">
   <!-- Decorative Park Golf Club, Ball & Flag SVG -->
   <svg class="header-bg-svg" viewBox="0 0 220 100" fill="none" aria-hidden="true">
@@ -6419,7 +6431,7 @@ body.pgbl-on { overflow: hidden !important; }
   <div class="header-top">
     <img class="brand-logo" src="icons/icon-draw-header.png?v=140b" alt="파크골프 경기위원장 앱 로고 — 잔디 위 원목 헤드와 4색 공" width="40" height="40" decoding="async">
     <div class="title" id="headerTitle">파크골프 경기위원장 조편성</div>
-    <span class="badge-ver">v1.68b</span>
+    <span class="badge-ver">v1.69b</span>
   </div>
   <div class="sub-status" id="headerStatus">참석 0명 · 선택 홀 0개 · 직전 이력 없음</div>
 </div>
@@ -6468,7 +6480,7 @@ body.pgbl-on { overflow: hidden !important; }
         </div>
         <div class="mbr-board-hd">
           <span class="mbr-kick">CLUBHOUSE · CLASSIC GREEN</span>
-          <span class="mbr-vol" id="mbrVol">v1.68b</span>
+          <span class="mbr-vol" id="mbrVol">v1.69b</span>
         </div>
         <!-- v1.52b : 🎒 초등학교 가을 운동회 간판 — 만국기 줄 · 청팀/백팀 간판 글씨 · 석회 트랙선 · 단풍잎·호루라기 (전부 인라인 SVG) -->
                 <h2 class="mbr-sign" aria-label="클럽하우스 출석·출전 명단">
@@ -6492,6 +6504,16 @@ body.pgbl-on { overflow: hidden !important; }
           <span class="sg-o7" aria-hidden="true"><b>슬레이트</b><em>스코어보드</em></span>
           <span class="sg-o8" aria-hidden="true">샴페인 마스터</span>
           <span class="sg-o9" aria-hidden="true"><b>그랜드</b> <em>파이널</em></span>
+          <!-- v1.69b : 🏛️ 공식 행사 (표준) 9홀 간판 — 대회·정기모임·공개석상 공용, 공식 표준 용어 (전부 장식, aria-hidden) -->
+          <span class="sg-p1" aria-hidden="true"><small>공식 행사 · 정기모임</small><b>출전 선수 명단</b></span>
+          <span class="sg-p2" aria-hidden="true"><small>공식 행사 · 대회 본부</small><b>출전 선수 명단</b></span>
+          <span class="sg-p3" aria-hidden="true"><small>공식 행사 · 귀빈 초청전</small><b>출전 선수 명단</b></span>
+          <span class="sg-p4" aria-hidden="true"><small>공식 행사 · 현장 인쇄용</small><b>출전 선수 명단</b></span>
+          <span class="sg-p5" aria-hidden="true"><small>공식 행사 · 시도 협회전</small><b>출전 선수 명단</b></span>
+          <span class="sg-p6" aria-hidden="true"><small>공식 행사 · 친선 교류전</small><b>출전 선수 명단</b></span>
+          <span class="sg-p7" aria-hidden="true"><small>공식 행사 · 개막 시상식</small><b>출전 선수 명단</b></span>
+          <span class="sg-p8" aria-hidden="true"><small>공식 행사 · 스코어보드</small><b>출전 선수 명단</b></span>
+          <span class="sg-p9" aria-hidden="true"><small>공식 행사 · 총회 결산</small><b>출전 선수 명단</b></span>
           <span class="sg-sub" aria-hidden="true">출석·출전 명단</span>
           <span class="sg-side" aria-hidden="true"></span>
           <span class="sg-mono" aria-hidden="true">클</span>
@@ -8121,7 +8143,7 @@ function updateHeaderStatus() {
   const titleText = (state.eventTitle || "").trim() || "파크골프 경기위원장 조편성";
   document.getElementById("headerTitle").textContent = titleText;
   document.getElementById("headerStatus").textContent =
-    `${formatKoreanDate(state.eventDate)} · 참석 ${activeCount}/${totalCount}명 · ${holeCount}홀 · ${prevNote}`;
+    `${formatKoreanDate(state.eventDate)} · ${(typeof window.pgIsStd === "function" && window.pgIsStd()) ? "참가" : "참석"} ${activeCount}/${totalCount}명 · ${holeCount}홀 · ${prevNote}`;
 }
 
 function parseNames(raw) {
@@ -8764,7 +8786,7 @@ function lateHintText() {
   const o = latePlanInfo();
   if (o.pref === "3") return "3명씩 — 3인조가 기본";
   if (!o.pct) return "4인 우선 · 남는 인원만 3명";
-  if (!o.n || !(state.members || []).some(m => m.active)) return "참석자를 먼저 켜 주세요";
+  if (!o.n || !(state.members || []).some(m => m.active)) return (typeof window.pgIsStd === "function" && window.pgIsStd()) ? "참가자를 먼저 선택해 주세요" : "참석자를 먼저 켜 주세요";
   if (o.applied) return "총 " + o.g + "조 중 " + o.b + "조 3인조 · 여유 " + o.b + "석";
   if (o.b) return o.n + "명 — 4인 기준(3인조 " + o.b + "조 · 여유 " + o.b + "석)";
   return o.n + "명 — 4인조로만 · 3인조 조합 없음";
@@ -8930,7 +8952,9 @@ function updateMemberCountLabel() {
   const activeCount = state.members.filter(m => m.active).length;
   // 신입 인원은 아래 신입 카드의 배지가 보여 줍니다. 여기서 글자를 늘리면
   // 모바일에서 제목이 한 줄 더 늘어나 칩을 누를 때 화면이 밀리므로 넣지 않습니다.
-  el.textContent = `전체 회원 / 오늘 참석 (${activeCount} / ${state.members.length}명)`;
+  el.textContent = (typeof window.pgIsStd === "function" && window.pgIsStd())
+    ? `전체 선수 / 참가 인원 (${activeCount} / ${state.members.length}명)`
+    : `전체 회원 / 오늘 참석 (${activeCount} / ${state.members.length}명)`;
 }
 
 /* 이름 칩을 누를 때 — 즉시 지정/해제 (여러 명 연속 터치 대응, 토스트 없이 배지로 피드백) */
@@ -9713,11 +9737,12 @@ function buildKakaoText() {
   const groups = state.currentDraw.groups;
   const total = groups.reduce((s, g) => s + g.members.length, 0);
   const multiWave = groups.some(g => g.wave > 1);
-  const titleStr = (state.eventTitle || "").trim() || "파크골프 조편성";
+  const _stdK = (typeof window.pgIsStd === "function" && window.pgIsStd());
+  const titleStr = (state.eventTitle || "").trim() || (_stdK ? "공식 행사 조편성" : "파크골프 조편성");
   const dateStr = formatKoreanDate(state.eventDate);
   const lines = [
     `⛳ [${titleStr}]`,
-    `📅 ${dateStr} (총 ${total}명 / ${groups.length}조)`,
+    `📅 ${dateStr} (${_stdK ? "참가" : "총"} ${total}명 / ${groups.length}조)`,
     `━━━━━━━━━━━━━━`
   ];
   groups.forEach((g, idx) => {
@@ -20267,7 +20292,7 @@ function dhqPaint() {
     if (board && live) {
       var ok = groups.length > 0;
       board.classList.toggle("live-ok", ok);
-      live.innerHTML = "<i></i>" + (ok ? ("편성 " + groups.length + "조") : "대기");
+      live.innerHTML = "<i></i>" + (ok ? (((typeof window.pgIsStd === "function" && window.pgIsStd()) ? "편성 완료 · " : "편성 ") + groups.length + "조") : "대기");
     }
     var nx = document.getElementById("dhqNext");
     if (nx) {
@@ -20605,10 +20630,11 @@ function mbrPaintMast() {
 
   var box = mbrEl("mbrStats");
   if (box) {
+    var _std = (typeof window.pgIsStd === "function" && window.pgIsStd());
     var cells = [
-      { v: total, l: "전체 회원", k: "" },
-      { v: on, l: "오늘 참석", k: "hot" },
-      { v: nb, l: "🌱 신입", k: "" },
+      { v: total, l: _std ? "전체 선수" : "전체 회원", k: "" },
+      { v: on, l: _std ? "참가 인원" : "오늘 참석", k: "hot" },
+      { v: nb, l: _std ? "신입 회원" : "🌱 신입", k: "" },
       { v: lead, l: "⭐ 조장", k: "" },
       { v: couples, l: "💑 부부", k: "" }
     ];
@@ -20624,11 +20650,21 @@ function mbrPaintMast() {
   var line = mbrEl("mbrToday");
   if (line) {
     if (!total) {
-      line.innerHTML = '아직 등록된 회원이 없습니다 — <b>💾 불러오기·저장</b> 타일에서 카톡 글·사진으로 등록하거나 <b>[샘플 24명]</b>으로 먼저 구경해 보세요.';
+      line.innerHTML = _std
+        ? '아직 등록된 선수가 없습니다 — <b>💾 불러오기·저장</b> 타일에서 명단을 등록하거나 <b>[샘플 24명]</b>으로 먼저 확인해 보세요.'
+        : '아직 등록된 회원이 없습니다 — <b>💾 불러오기·저장</b> 타일에서 카톡 글·사진으로 등록하거나 <b>[샘플 24명]</b>으로 먼저 구경해 보세요.';
     } else {
       var dateTxt = (typeof formatKoreanDate === "function" ? formatKoreanDate(state.eventDate) : "") || "오늘";
-      line.innerHTML = '<span>' + dateTxt + '</span> · 참석 <b>' + on + '</b>명 / ' + total + '명'
-        + (off ? ' · 불참 ' + off + '명' : ' · 전원 참석');
+      if (_std) {
+        var _gs = Number(state.groupPref) || 4;
+        var _est = on ? Math.ceil(on / _gs) : 0;
+        line.innerHTML = '<span>' + dateTxt + '</span> · 참가 <b>' + on + '</b>명 / ' + total + '명'
+          + (off ? ' · 미참가 ' + off + '명' : ' · 전원 참가')
+          + ' · 예정 조 수 <b>' + _est + '</b>조';
+      } else {
+        line.innerHTML = '<span>' + dateTxt + '</span> · 참석 <b>' + on + '</b>명 / ' + total + '명'
+          + (off ? ' · 불참 ' + off + '명' : ' · 전원 참석');
+      }
     }
   }
 }
@@ -20640,20 +20676,23 @@ function mbrPaintKeys() {
   var list = mbrList(), total = list.length;
   var on = list.filter(function (m) { return m.active; }).length;
   var off = Math.max(total - on, 0);
+  var _std = (typeof window.pgIsStd === "function" && window.pgIsStd());
   box.innerHTML =
     '<button type="button" class="mbr-key' + (total && off === 0 ? ' on' : '') + '" onclick="mbrAllOn()">'
-      + '<span class="t">✓ 전원 출석</span><span class="s">'
-      + (total ? (off ? '불참 ' + off + '명도 함께 켜기' : '이미 ' + total + '명 전원 참석') : '아직 등록된 회원이 없습니다')
+      + '<span class="t">' + (_std ? '✓ 전원 참가' : '✓ 전원 출석') + '</span><span class="s">'
+      + (total ? (off ? (_std ? '미참가 ' + off + '명도 함께 선택' : '불참 ' + off + '명도 함께 켜기') : (_std ? '이미 ' + total + '명 전원 참가' : '이미 ' + total + '명 전원 참석'))
+               : (_std ? '아직 등록된 선수가 없습니다' : '아직 등록된 회원이 없습니다'))
       + '</span></button>'
     + '<button type="button" class="mbr-key" onclick="mbrAllOff()">'
-      + '<span class="t">↺ 출석 초기화</span><span class="s">'
-      + (total ? (on ? '오늘 참석 ' + on + '명을 모두 끄기' : '이미 모두 꺼져 있습니다') : '출석을 처음부터 다시 고르기')
+      + '<span class="t">' + (_std ? '↺ 참가 초기화' : '↺ 출석 초기화') + '</span><span class="s">'
+      + (total ? (on ? (_std ? '참가 ' + on + '명을 모두 해제' : '오늘 참석 ' + on + '명을 모두 끄기') : (_std ? '이미 모두 해제되어 있습니다' : '이미 모두 꺼져 있습니다'))
+               : (_std ? '참가 여부를 처음부터 다시 표시' : '출석을 처음부터 다시 고르기'))
       + '</span></button>'
     + '<button type="button" class="mbr-key del wide" onclick="pgAskClearMembers()">'
       + '<span class="t">🗑️ 명단 비우기</span><span class="s">'
-      + (total ? '등록된 회원 ' + total + '명을 한 번에 지우기' : '지금은 명단이 비어 있습니다') + '</span></button>'
+      + (total ? (_std ? '등록된 선수 ' + total + '명을 한 번에 지우기' : '등록된 회원 ' + total + '명을 한 번에 지우기') : '지금은 명단이 비어 있습니다') + '</span></button>'
     + '<button type="button" class="mbr-key go wide" onclick="mbrGoDraw()">'
-      + '<span class="t">🎲 이 명단으로 조편성</span><span class="s">참석 ' + on + '명 · 3 조편성 탭으로 바로</span></button>';
+      + '<span class="t">🎲 이 명단으로 조편성</span><span class="s">' + (_std ? '참가 ' : '참석 ') + on + '명 · 3 조편성 탭으로 바로</span></button>';
 }
 
 /* ---------- ② 퀵 필터 · 바로 찾기 ---------- */
@@ -20674,7 +20713,7 @@ function mbrPaintFilters() {
     var n = list.filter(function (m) { return mbrMatch(m, f.k); }).length;
     var on = MBR_FILTER === f.k;
     return '<button type="button" class="mbr-fchip' + (on ? " on" : "") + '" onclick="mbrSetFilter(\'' + f.k + '\')" aria-pressed="' + (on ? "true" : "false") + '">'
-      + f.l + '<b>' + n + '</b></button>';
+      + (((typeof window.pgIsStd === "function" && window.pgIsStd()) && window.PG_STD_FILTER && window.PG_STD_FILTER[f.k]) ? window.PG_STD_FILTER[f.k] : f.l) + '<b>' + n + '</b></button>';
   }).join("");
 }
 function mbrSetFilter(k) {
@@ -20870,7 +20909,9 @@ function mbrPaintCard() {
 
   var h = "";
   h += '<button type="button" class="mbr-sheet-big' + (m.active ? "" : " off") + '" onclick="mbrSheetTick()" aria-pressed="' + (m.active ? "true" : "false") + '">'
-    + (m.active ? "✓ 오늘 참석 — 누르면 불참으로" : "○ 오늘 불참 — 누르면 참석으로") + '</button>';
+    + ((typeof window.pgIsStd === "function" && window.pgIsStd())
+        ? (m.active ? "✓ 오늘 참가 — 누르면 미참가로" : "○ 오늘 미참가 — 누르면 참가로")
+        : (m.active ? "✓ 오늘 참석 — 누르면 불참으로" : "○ 오늘 불참 — 누르면 참석으로")) + '</button>';
 
   h += '<div class="mbr-sec"><div class="mbr-sec-t">이름 (오타·호칭 고치기)</div>'
     + '<div class="mbr-fld"><input id="mbrNameInput" type="text" maxlength="10" value="' + escapeHtml(m.name) + '" enterkeyhint="done" aria-label="회원 이름">'
@@ -21248,9 +21289,10 @@ function rfrPaint() {
       : "지난 조와 겹쳐도 상관없이 편성";
   }
   var goSub = rfrEl("rfrGoSub");
+  var _stdR = (typeof window.pgIsStd === "function" && window.pgIsStd());
   if (goSub) goSub.textContent = n
-    ? ("참석 " + n + "명 · 예상 " + g + "조 · " + holes + "홀")
-    : "참석자를 먼저 켜 주세요";
+    ? ((_stdR ? "참가 " : "참석 ") + n + "명 · 예상 " + g + "조 · " + holes + "홀")
+    : (_stdR ? "참가자를 먼저 선택해 주세요" : "참석자를 먼저 켜 주세요");
 
   var hnote = rfrEl("rfrHoleNote");
   if (hnote) hnote.textContent = holes + "홀 선택";
@@ -22148,7 +22190,7 @@ function rfPaintHub() {
     b.setAttribute("aria-expanded", on ? "true" : "false");
   });
   var qs = rfEl("rfQuickSummary");
-  if (qs) qs.textContent = "참석 " + c.on + " · 신입 " + c.nb;
+  if (qs) qs.textContent = ((typeof window.pgIsStd === "function" && window.pgIsStd()) ? "참가 " : "참석 ") + c.on + " · 신입 " + c.nb;
 }
 function rfSecBox(sec) {
   return rfEl("rfSec" + sec.charAt(0).toUpperCase() + sec.slice(1));
@@ -27710,6 +27752,435 @@ html:not([data-pg-theme]) #pgtPick .pgt-track[aria-pressed="true"] small{ color:
 }
 
 
+/* ══════════════════════════════════════════════════════════════════════
+   v1.69b(범용) / v2.56(비밀병기) — 🏛️ 공식 행사(표준) 9홀 (3트랙 · 표준 트랙 · p1~p9)
+   대회·정기모임·공개석상 공용 — html[data-pg-theme="p1"~"p9"] 값이면 앱 전체가 이 팔레트로 갈아입습니다.
+   원칙: 과한 장식·실험적 서체 없이 여유로운 여백 · 안정적 행간 · 절제된 명조/고딕 조화 · 차분한 중후함.
+         WCAG 2.1 AA(4.5:1 이상) 전 항목 준수 · 바탕 60 / 구조 30 / 포인트 10 · 기존 o1~o9 · h1~h9 는 그대로 보존.
+   ══════════════════════════════════════════════════════════════════════ */
+
+
+html[data-pg-theme="p1"]{
+  --pg-bg: linear-gradient(180deg, #FCFBF8 0%, #FAF9F5 55%, #F3F1E9 100%);
+  --ink:#17251E; --muted:#4A5A51;
+  --pg-ink:#17251E; --pg-muted:#4A5A51;
+  --pg-surface:#FFFFFF; --pg-surface-2:#F4F2EC; --pg-surface-3:#FFFFFF;
+  --pg-surface-ink:#17251E; --pg-surface-muted:#4A5A51;
+  --pg-line:#DDD8CB;
+  --pg-accent:#1B4332; --pg-accent-deep:#143728; --pg-accent-ink:#FAF9F5;
+  --pg-accent-soft:#E3EAE1; --pg-glow:#C5A572;
+  --pg-warm-soft:#F2EBD9; --pg-warm-ink:#6A5127;
+  --pg-rose-soft:#F3E4DE; --pg-rose-ink:#7A3423;
+  --pg-header-bg: linear-gradient(180deg, #1B4332 0%, #16382A 100%);
+  --pg-header-ink:#FAF9F5; --pg-header-sub:#D5DED2; --pg-header-border:#C5A572;
+  --pg-header-rule:linear-gradient(90deg, rgba(0,0,0,0) 0%, #C5A572 22%, #FAF9F5 50%, #C5A572 78%, rgba(0,0,0,0) 100%);
+  --pg-header-shadow:0 4px 14px rgba(10,16,24,.20);
+  --pg-badge-bg:linear-gradient(180deg,#F6EFDD 0%, #E9DCBB 100%);
+  --pg-badge-ink:#1B3327; --pg-badge-edge:#D9C89F;
+  --pg-tabs-bg:linear-gradient(180deg,#F5F3EC 0%, #F5F3EC 100%);
+  --pg-tab-bg:#FFFFFF; --pg-tab-ink:#1B4332; --pg-tab-line:#D8D3C4;
+  --pg-tab-on-bg:linear-gradient(135deg,#143728 0%, #1B4332 100%); --pg-tab-on-ink:#FAF9F5;
+  --pg-tab-on-line:#C5A572; --pg-tab-on-glow:rgba(20,55,40,.22);
+  --pg-bar:linear-gradient(180deg,#1B4332 0%, #143728 100%);
+  --pg-tab2-ink:#E7DFC5; --pg-tab2-on-bg:linear-gradient(180deg,#F6F1DF 0%, #EDE4CB 100%); --pg-tab2-on-ink:#143728;
+  --pg-tab2-on-line:#C5A572;
+  --pg-radius-card:10px; --pg-radius-btn:8px; --pg-radius-chip:999px; --pg-radius-tab:8px;
+  --pg-card-border:1px solid #DDD8CB;
+  --pg-card-shadow:0 2px 10px rgba(18,48,31,.07);
+  --pg-btn-shadow:0 1px 0 #CFC8B4; --pg-btn-shadow-on:0 1px 0 #CFC8B4;
+  --pg-font-title:'Noto Serif KR', 'Nanum Myeongjo', serif; --pg-font-head:'Noto Serif KR', 'Nanum Myeongjo', serif;
+  --pg-dhq-bg: linear-gradient(160deg,#FCFBF8 0%, #F1EFE6 100%);
+  --pg-dhq-ink:#17251E; --pg-dhq-line:#D8D3C4;
+  --pg-dhq-accent:linear-gradient(180deg,#245340 0%, #1B4332 100%); --pg-dhq-accent-ink:#FAF9F5;
+  --pg-dhq-accent-deep:#143728; --pg-dhq-shadow:0 4px 14px rgba(18,48,31,.09), inset 0 1px 0 #fff;
+  --pg-foot-bg:linear-gradient(180deg, rgba(255,255,255,0), rgba(226,223,210,.85));
+  --pg-foot-ink:#4F5A52; --pg-foot-strong:#22352B; --pg-foot-line:#D8D3C4;
+  --pg-band:rgba(10,30,20,.50);
+  --bg:#F4F2EC; --card:#FFFFFF; --line:#DDD8CB; --ink:#17251E; --muted:#4A5A51;
+  --green:#1B4332; --green-dark:#143728; --green-soft:#E3EAE1;
+  --amber:#6A5127; --amber-soft:#F2EBD9; --rose:#7A3423; --rose-soft:#F3E4DE;
+  --blue:#1B4332; --blue-soft:#E3EAE1; --radius:10px; --shadow:0 2px 10px rgba(18,48,31,.07);
+  --pg-page-emph:#143728; --pg-glow-ink:#2A2310; --pg-dhq-btn-bg:rgba(20,55,40,.05); --pg-title-shadow:0 1px 4px rgba(4,20,12,.42);
+}
+
+html[data-pg-theme="p2"]{
+  --pg-bg: linear-gradient(180deg, #FFFFFF 0%, #FDFEFF 50%, #F6F8FB 100%);
+  --ink:#0F172A; --muted:#475569;
+  --pg-ink:#0F172A; --pg-muted:#475569;
+  --pg-surface:#FFFFFF; --pg-surface-2:#F1F5F9; --pg-surface-3:#FFFFFF;
+  --pg-surface-ink:#0F172A; --pg-surface-muted:#475569;
+  --pg-line:#CBD5E1;
+  --pg-accent:#1E293B; --pg-accent-deep:#0F1B2E; --pg-accent-ink:#FFFFFF;
+  --pg-accent-soft:#E2E8F0; --pg-glow:#CBD5E1;
+  --pg-warm-soft:#F4ECD8; --pg-warm-ink:#6B4F1E;
+  --pg-rose-soft:#F3E1D8; --pg-rose-ink:#7A3222;
+  --pg-header-bg: linear-gradient(180deg, #1E293B 0%, #172234 100%);
+  --pg-header-ink:#FFFFFF; --pg-header-sub:#C7D2E1; --pg-header-border:#CBD5E1;
+  --pg-header-rule:linear-gradient(90deg, rgba(0,0,0,0) 0%, #CBD5E1 22%, #FFFFFF 50%, #CBD5E1 78%, rgba(0,0,0,0) 100%);
+  --pg-header-shadow:0 4px 14px rgba(10,16,24,.20);
+  --pg-badge-bg:linear-gradient(180deg,#E8EDF4 0%, #CBD5E1 100%);
+  --pg-badge-ink:#0F172A; --pg-badge-edge:#B6C2D3;
+  --pg-tabs-bg:linear-gradient(180deg,#F1F5F9 0%, #F1F5F9 100%);
+  --pg-tab-bg:#FFFFFF; --pg-tab-ink:#1E293B; --pg-tab-line:#CBD5E1;
+  --pg-tab-on-bg:linear-gradient(135deg,#1E293B 0%, #172234 100%); --pg-tab-on-ink:#FFFFFF;
+  --pg-tab-on-line:#CBD5E1; --pg-tab-on-glow:rgba(30,41,59,.20);
+  --pg-bar:linear-gradient(180deg,#1E293B 0%, #172234 100%);
+  --pg-tab2-ink:#E2E8F0; --pg-tab2-on-bg:linear-gradient(180deg,#F1F5F9 0%, #E2E8F0 100%); --pg-tab2-on-ink:#0F1B2E;
+  --pg-tab2-on-line:#CBD5E1;
+  --pg-radius-card:8px; --pg-radius-btn:8px; --pg-radius-chip:999px; --pg-radius-tab:8px;
+  --pg-card-border:1px solid #CBD5E1;
+  --pg-card-shadow:0 2px 10px rgba(15,23,42,.06);
+  --pg-btn-shadow:0 1px 0 #B6C2D3; --pg-btn-shadow-on:0 1px 0 #B6C2D3;
+  --pg-font-title:'Noto Serif KR', 'Nanum Myeongjo', serif; --pg-font-head:'Noto Serif KR', 'Nanum Myeongjo', serif;
+  --pg-dhq-bg: linear-gradient(160deg,#FFFFFF 0%, #F1F5F9 100%);
+  --pg-dhq-ink:#0F172A; --pg-dhq-line:#CBD5E1;
+  --pg-dhq-accent:linear-gradient(180deg,#2A3A52 0%, #1E293B 100%); --pg-dhq-accent-ink:#FFFFFF;
+  --pg-dhq-accent-deep:#1E293B; --pg-dhq-shadow:0 3px 12px rgba(15,23,42,.10), inset 0 1px 0 #fff;
+  --pg-foot-bg:linear-gradient(180deg, rgba(255,255,255,0), rgba(226,232,240,.9));
+  --pg-foot-ink:#475569; --pg-foot-strong:#1E293B; --pg-foot-line:#CBD5E1;
+  --pg-band:rgba(15,23,42,.55);
+  --bg:#F1F5F9; --card:#FFFFFF; --line:#CBD5E1; --ink:#0F172A; --muted:#475569;
+  --green:#1E293B; --green-dark:#0F1B2E; --green-soft:#E2E8F0;
+  --amber:#6B4F1E; --amber-soft:#F4ECD8; --rose:#7A3222; --rose-soft:#F3E1D8;
+  --blue:#1E293B; --blue-soft:#E2E8F0; --radius:8px; --shadow:0 2px 10px rgba(15,23,42,.06);
+  --pg-page-emph:#0F1B2E; --pg-glow-ink:#0F172A; --pg-dhq-btn-bg:rgba(15,23,42,.04); --pg-title-shadow:0 1px 4px rgba(2,8,20,.5);
+}
+
+html[data-pg-theme="p3"]{
+  --pg-bg: linear-gradient(180deg, #FAF9F6 0%, #F7F6F2 55%, #EFEEE8 100%);
+  --ink:#1C1E21; --muted:#565A60;
+  --pg-ink:#1C1E21; --pg-muted:#565A60;
+  --pg-surface:#FFFFFF; --pg-surface-2:#F1EFEA; --pg-surface-3:#FFFFFF;
+  --pg-surface-ink:#1C1E21; --pg-surface-muted:#565A60;
+  --pg-line:#DDD8CE;
+  --pg-accent:#22252A; --pg-accent-deep:#14161A; --pg-accent-ink:#F7F6F2;
+  --pg-accent-soft:#E7E0D3; --pg-glow:#8C6D46;
+  --pg-warm-soft:#F3EBDD; --pg-warm-ink:#6E5326;
+  --pg-rose-soft:#F0E0DA; --pg-rose-ink:#7A3222;
+  --pg-header-bg: linear-gradient(180deg, #22252A 0%, #1A1C20 100%);
+  --pg-header-ink:#F7F6F2; --pg-header-sub:#CFCBC2; --pg-header-border:#8C6D46;
+  --pg-header-rule:linear-gradient(90deg, rgba(0,0,0,0) 0%, #8C6D46 22%, #F7F6F2 50%, #8C6D46 78%, rgba(0,0,0,0) 100%);
+  --pg-header-shadow:0 4px 14px rgba(10,16,24,.20);
+  --pg-badge-bg:linear-gradient(180deg,#F1E7D6 0%, #DCC9A8 100%);
+  --pg-badge-ink:#22252A; --pg-badge-edge:#C9B08A;
+  --pg-tabs-bg:linear-gradient(180deg,#F1EFEA 0%, #F1EFEA 100%);
+  --pg-tab-bg:#FFFFFF; --pg-tab-ink:#22252A; --pg-tab-line:#DDD8CE;
+  --pg-tab-on-bg:linear-gradient(135deg,#22252A 0%, #14161A 100%); --pg-tab-on-ink:#F7F6F2;
+  --pg-tab-on-line:#8C6D46; --pg-tab-on-glow:rgba(34,37,42,.20);
+  --pg-bar:linear-gradient(180deg,#22252A 0%, #14161A 100%);
+  --pg-tab2-ink:#E4D9C4; --pg-tab2-on-bg:linear-gradient(180deg,#F3EADB 0%, #E8DAC4 100%); --pg-tab2-on-ink:#14161A;
+  --pg-tab2-on-line:#8C6D46;
+  --pg-radius-card:8px; --pg-radius-btn:8px; --pg-radius-chip:999px; --pg-radius-tab:8px;
+  --pg-card-border:1px solid #DDD8CE;
+  --pg-card-shadow:0 2px 10px rgba(34,37,42,.06);
+  --pg-btn-shadow:0 1px 0 #C9C1B2; --pg-btn-shadow-on:0 1px 0 #C9C1B2;
+  --pg-font-title:'Noto Serif KR', 'Nanum Myeongjo', serif; --pg-font-head:'Noto Serif KR', 'Nanum Myeongjo', serif;
+  --pg-dhq-bg: linear-gradient(160deg,#FAF9F6 0%, #EFEEE8 100%);
+  --pg-dhq-ink:#1C1E21; --pg-dhq-line:#DDD8CE;
+  --pg-dhq-accent:linear-gradient(180deg,#30343A 0%, #22252A 100%); --pg-dhq-accent-ink:#F7F6F2;
+  --pg-dhq-accent-deep:#22252A; --pg-dhq-shadow:0 3px 12px rgba(34,37,42,.10), inset 0 1px 0 #fff;
+  --pg-foot-bg:linear-gradient(180deg, rgba(255,255,255,0), rgba(226,223,214,.88));
+  --pg-foot-ink:#565A60; --pg-foot-strong:#22252A; --pg-foot-line:#DDD8CE;
+  --pg-band:rgba(20,22,26,.55);
+  --bg:#F1EFEA; --card:#FFFFFF; --line:#DDD8CE; --ink:#1C1E21; --muted:#565A60;
+  --green:#22252A; --green-dark:#14161A; --green-soft:#E7E0D3;
+  --amber:#6E5326; --amber-soft:#F3EBDD; --rose:#7A3222; --rose-soft:#F0E0DA;
+  --blue:#22252A; --blue-soft:#E7E0D3; --radius:8px; --shadow:0 2px 10px rgba(34,37,42,.06);
+  --pg-page-emph:#14161A; --pg-glow-ink:#FFFFFF; --pg-dhq-btn-bg:rgba(34,37,42,.04); --pg-title-shadow:0 1px 4px rgba(0,0,0,.45);
+}
+
+html[data-pg-theme="p4"]{
+  --pg-bg: linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 60%, #F8FAFC 100%);
+  --ink:#0F172A; --muted:#3F4A5C;
+  --pg-ink:#0F172A; --pg-muted:#3F4A5C;
+  --pg-surface:#FFFFFF; --pg-surface-2:#F1F5F9; --pg-surface-3:#FFFFFF;
+  --pg-surface-ink:#0F172A; --pg-surface-muted:#3F4A5C;
+  --pg-line:#94A3B8;
+  --pg-accent:#0F172A; --pg-accent-deep:#0B1220; --pg-accent-ink:#FFFFFF;
+  --pg-accent-soft:#E8EDF4; --pg-glow:#CBD5E1;
+  --pg-warm-soft:#FEF3C7; --pg-warm-ink:#6B4F1E;
+  --pg-rose-soft:#FEE2E2; --pg-rose-ink:#7F1D1D;
+  --pg-header-bg: linear-gradient(180deg, #0F172A 0%, #0B1220 100%);
+  --pg-header-ink:#FFFFFF; --pg-header-sub:#D7DEEA; --pg-header-border:#FFFFFF;
+  --pg-header-rule:linear-gradient(90deg, rgba(0,0,0,0) 0%, #FFFFFF 22%, #FFFFFF 50%, #FFFFFF 78%, rgba(0,0,0,0) 100%);
+  --pg-header-shadow:0 4px 14px rgba(10,16,24,.20);
+  --pg-badge-bg:linear-gradient(180deg,#E2E8F0 0%, #CBD5E1 100%);
+  --pg-badge-ink:#0F172A; --pg-badge-edge:#94A3B8;
+  --pg-tabs-bg:linear-gradient(180deg,#F1F5F9 0%, #F1F5F9 100%);
+  --pg-tab-bg:#FFFFFF; --pg-tab-ink:#0F172A; --pg-tab-line:#94A3B8;
+  --pg-tab-on-bg:linear-gradient(135deg,#0F172A 0%, #0B1220 100%); --pg-tab-on-ink:#FFFFFF;
+  --pg-tab-on-line:#0F172A; --pg-tab-on-glow:rgba(15,23,42,.20);
+  --pg-bar:linear-gradient(180deg,#0F172A 0%, #0B1220 100%);
+  --pg-tab2-ink:#E2E8F0; --pg-tab2-on-bg:linear-gradient(180deg,#FFFFFF 0%, #E2E8F0 100%); --pg-tab2-on-ink:#0F172A;
+  --pg-tab2-on-line:#FFFFFF;
+  --pg-radius-card:6px; --pg-radius-btn:6px; --pg-radius-chip:999px; --pg-radius-tab:6px;
+  --pg-card-border:2px solid #334155;
+  --pg-card-shadow:0 2px 8px rgba(15,23,42,.10);
+  --pg-btn-shadow:0 2px 0 #94A3B8; --pg-btn-shadow-on:0 1px 0 #94A3B8;
+  --pg-font-title:'Noto Sans KR', sans-serif; --pg-font-head:'Noto Sans KR', sans-serif;
+  --pg-dhq-bg: linear-gradient(160deg,#FFFFFF 0%, #F1F5F9 100%);
+  --pg-dhq-ink:#0F172A; --pg-dhq-line:#94A3B8;
+  --pg-dhq-accent:linear-gradient(180deg,#1E293B 0%, #0F172A 100%); --pg-dhq-accent-ink:#FFFFFF;
+  --pg-dhq-accent-deep:#0F172A; --pg-dhq-shadow:0 3px 12px rgba(15,23,42,.12), inset 0 1px 0 #fff;
+  --pg-foot-bg:linear-gradient(180deg, rgba(255,255,255,0), rgba(226,232,240,.92));
+  --pg-foot-ink:#3F4A5C; --pg-foot-strong:#0F172A; --pg-foot-line:#94A3B8;
+  --pg-band:rgba(15,23,42,.62);
+  --bg:#F1F5F9; --card:#FFFFFF; --line:#94A3B8; --ink:#0F172A; --muted:#3F4A5C;
+  --green:#0F172A; --green-dark:#0B1220; --green-soft:#E8EDF4;
+  --amber:#6B4F1E; --amber-soft:#FEF3C7; --rose:#7F1D1D; --rose-soft:#FEE2E2;
+  --blue:#0F172A; --blue-soft:#E8EDF4; --radius:6px; --shadow:0 2px 8px rgba(15,23,42,.10);
+  --pg-page-emph:#0F172A; --pg-glow-ink:#0F172A; --pg-dhq-btn-bg:rgba(15,23,42,.05); --pg-title-shadow:0 1px 4px rgba(0,0,0,.55);
+}
+
+html[data-pg-theme="p5"]{
+  --pg-bg: linear-gradient(180deg, #FDFDFB 0%, #FBFBF7 55%, #F4F4EE 100%);
+  --ink:#111827; --muted:#47505E;
+  --pg-ink:#111827; --pg-muted:#47505E;
+  --pg-surface:#FFFFFF; --pg-surface-2:#F0F1F5; --pg-surface-3:#FFFFFF;
+  --pg-surface-ink:#111827; --pg-surface-muted:#47505E;
+  --pg-line:#C8CEDC;
+  --pg-accent:#1E3A8A; --pg-accent-deep:#172E6E; --pg-accent-ink:#FFFFFF;
+  --pg-accent-soft:#E3E8F5; --pg-glow:#B7C4E2;
+  --pg-warm-soft:#F4ECD8; --pg-warm-ink:#6B4F1E;
+  --pg-rose-soft:#F3E1D8; --pg-rose-ink:#7A3222;
+  --pg-header-bg: linear-gradient(180deg, #1E3A8A 0%, #1A3278 100%);
+  --pg-header-ink:#FFFFFF; --pg-header-sub:#D3DCF2; --pg-header-border:#B7C4E2;
+  --pg-header-rule:linear-gradient(90deg, rgba(0,0,0,0) 0%, #B7C4E2 22%, #FFFFFF 50%, #B7C4E2 78%, rgba(0,0,0,0) 100%);
+  --pg-header-shadow:0 4px 14px rgba(10,16,24,.20);
+  --pg-badge-bg:linear-gradient(180deg,#E7ECF8 0%, #C9D3EA 100%);
+  --pg-badge-ink:#172E6E; --pg-badge-edge:#A9B8D9;
+  --pg-tabs-bg:linear-gradient(180deg,#F0F1F5 0%, #F0F1F5 100%);
+  --pg-tab-bg:#FFFFFF; --pg-tab-ink:#1E3A8A; --pg-tab-line:#C8CEDC;
+  --pg-tab-on-bg:linear-gradient(135deg,#1E3A8A 0%, #172E6E 100%); --pg-tab-on-ink:#FFFFFF;
+  --pg-tab-on-line:#B7C4E2; --pg-tab-on-glow:rgba(30,58,138,.20);
+  --pg-bar:linear-gradient(180deg,#1E3A8A 0%, #172E6E 100%);
+  --pg-tab2-ink:#D9E1F5; --pg-tab2-on-bg:linear-gradient(180deg,#FFFFFF 0%, #E3E8F5 100%); --pg-tab2-on-ink:#172E6E;
+  --pg-tab2-on-line:#B7C4E2;
+  --pg-radius-card:4px; --pg-radius-btn:4px; --pg-radius-chip:999px; --pg-radius-tab:4px;
+  --pg-card-border:1px solid #C8CEDC;
+  --pg-card-shadow:0 2px 8px rgba(23,46,110,.07);
+  --pg-btn-shadow:0 1px 0 #A9B8D9; --pg-btn-shadow-on:0 1px 0 #A9B8D9;
+  --pg-font-title:'Noto Serif KR', 'Nanum Myeongjo', serif; --pg-font-head:'Noto Serif KR', 'Nanum Myeongjo', serif;
+  --pg-dhq-bg: linear-gradient(160deg,#FFFFFF 0%, #F0F3FA 100%);
+  --pg-dhq-ink:#111827; --pg-dhq-line:#C8CEDC;
+  --pg-dhq-accent:linear-gradient(180deg,#2A4CA8 0%, #1E3A8A 100%); --pg-dhq-accent-ink:#FFFFFF;
+  --pg-dhq-accent-deep:#1E3A8A; --pg-dhq-shadow:0 3px 12px rgba(23,46,110,.10), inset 0 1px 0 #fff;
+  --pg-foot-bg:linear-gradient(180deg, rgba(255,255,255,0), rgba(226,230,242,.9));
+  --pg-foot-ink:#47505E; --pg-foot-strong:#1E3A8A; --pg-foot-line:#C8CEDC;
+  --pg-band:rgba(17,33,86,.55);
+  --bg:#F0F1F5; --card:#FFFFFF; --line:#C8CEDC; --ink:#111827; --muted:#47505E;
+  --green:#1E3A8A; --green-dark:#172E6E; --green-soft:#E3E8F5;
+  --amber:#6B4F1E; --amber-soft:#F4ECD8; --rose:#7A3222; --rose-soft:#F3E1D8;
+  --blue:#1E3A8A; --blue-soft:#E3E8F5; --radius:4px; --shadow:0 2px 8px rgba(23,46,110,.07);
+  --pg-page-emph:#172E6E; --pg-glow-ink:#172E6E; --pg-dhq-btn-bg:rgba(23,46,110,.04); --pg-title-shadow:0 1px 4px rgba(4,12,40,.5);
+}
+
+html[data-pg-theme="p6"]{
+  --pg-bg: linear-gradient(180deg, #FCF9F1 0%, #FBF7EE 55%, #F4EEE0 100%);
+  --ink:#24302A; --muted:#55604D;
+  --pg-ink:#24302A; --pg-muted:#55604D;
+  --pg-surface:#FFFDF8; --pg-surface-2:#F3EDDF; --pg-surface-3:#FFFEFB;
+  --pg-surface-ink:#24302A; --pg-surface-muted:#55604D;
+  --pg-line:#D9D0BD;
+  --pg-accent:#3E5C4A; --pg-accent-deep:#2C4536; --pg-accent-ink:#FFFDF7;
+  --pg-accent-soft:#E4EBE0; --pg-glow:#C9A87A;
+  --pg-warm-soft:#F3E9D8; --pg-warm-ink:#6B4A22;
+  --pg-rose-soft:#F2E2D8; --pg-rose-ink:#7A3A22;
+  --pg-header-bg: linear-gradient(180deg, #3E5C4A 0%, #35503F 100%);
+  --pg-header-ink:#FFFDF7; --pg-header-sub:#DCE6DA; --pg-header-border:#C9B79A;
+  --pg-header-rule:linear-gradient(90deg, rgba(0,0,0,0) 0%, #C9B79A 22%, #FFFDF7 50%, #C9B79A 78%, rgba(0,0,0,0) 100%);
+  --pg-header-shadow:0 4px 14px rgba(10,16,24,.20);
+  --pg-badge-bg:linear-gradient(180deg,#F1E8D4 0%, #E0D2B4 100%);
+  --pg-badge-ink:#2C4536; --pg-badge-edge:#CDBB9B;
+  --pg-tabs-bg:linear-gradient(180deg,#F3EDDF 0%, #F3EDDF 100%);
+  --pg-tab-bg:#FFFDF8; --pg-tab-ink:#2C4536; --pg-tab-line:#D9D0BD;
+  --pg-tab-on-bg:linear-gradient(135deg,#2C4536 0%, #3E5C4A 100%); --pg-tab-on-ink:#FFFDF7;
+  --pg-tab-on-line:#C9A87A; --pg-tab-on-glow:rgba(44,69,54,.20);
+  --pg-bar:linear-gradient(180deg,#3E5C4A 0%, #2C4536 100%);
+  --pg-tab2-ink:#EDE3CE; --pg-tab2-on-bg:linear-gradient(180deg,#F6EFDF 0%, #EADFC6 100%); --pg-tab2-on-ink:#2C4536;
+  --pg-tab2-on-line:#C9A87A;
+  --pg-radius-card:14px; --pg-radius-btn:10px; --pg-radius-chip:999px; --pg-radius-tab:10px;
+  --pg-card-border:1px solid #D9D0BD;
+  --pg-card-shadow:0 2px 10px rgba(44,69,54,.08);
+  --pg-btn-shadow:0 1px 0 #C7BBA4; --pg-btn-shadow-on:0 1px 0 #C7BBA4;
+  --pg-font-title:'Gowun Batang', 'Noto Serif KR', serif; --pg-font-head:'Gowun Batang', 'Noto Serif KR', serif;
+  --pg-dhq-bg: linear-gradient(160deg,#FCF9F1 0%, #F1EADC 100%);
+  --pg-dhq-ink:#24302A; --pg-dhq-line:#D9D0BD;
+  --pg-dhq-accent:linear-gradient(180deg,#4A6B57 0%, #3E5C4A 100%); --pg-dhq-accent-ink:#FFFDF7;
+  --pg-dhq-accent-deep:#2C4536; --pg-dhq-shadow:0 3px 12px rgba(44,69,54,.10), inset 0 1px 0 #fff;
+  --pg-foot-bg:linear-gradient(180deg, rgba(255,255,255,0), rgba(228,220,203,.88));
+  --pg-foot-ink:#55604D; --pg-foot-strong:#2C4536; --pg-foot-line:#D9D0BD;
+  --pg-band:rgba(26,44,32,.5);
+  --bg:#F3EDDF; --card:#FFFDF8; --line:#D9D0BD; --ink:#24302A; --muted:#55604D;
+  --green:#3E5C4A; --green-dark:#2C4536; --green-soft:#E4EBE0;
+  --amber:#6B4A22; --amber-soft:#F3E9D8; --rose:#7A3A22; --rose-soft:#F2E2D8;
+  --blue:#3E5C4A; --blue-soft:#E4EBE0; --radius:14px; --shadow:0 2px 10px rgba(44,69,54,.08);
+  --pg-page-emph:#2C4536; --pg-glow-ink:#3A2A14; --pg-dhq-btn-bg:rgba(44,69,54,.04); --pg-title-shadow:0 1px 4px rgba(14,30,20,.45);
+}
+
+html[data-pg-theme="p7"]{
+  --pg-bg: linear-gradient(180deg, #FCF8EE 0%, #FBF7EC 55%, #F4EEDF 100%);
+  --ink:#2A1A1C; --muted:#5A4B4B;
+  --pg-ink:#2A1A1C; --pg-muted:#5A4B4B;
+  --pg-surface:#FFFDF6; --pg-surface-2:#F4EDDD; --pg-surface-3:#FFFEFA;
+  --pg-surface-ink:#2A1A1C; --pg-surface-muted:#5A4B4B;
+  --pg-line:#DCCFB4;
+  --pg-accent:#5A1626; --pg-accent-deep:#43101C; --pg-accent-ink:#FBF5E6;
+  --pg-accent-soft:#EFE3D3; --pg-glow:#B08D4C;
+  --pg-warm-soft:#F3E8D6; --pg-warm-ink:#6B4F1E;
+  --pg-rose-soft:#F1E0D8; --pg-rose-ink:#7A2A28;
+  --pg-header-bg: linear-gradient(180deg, #5A1626 0%, #48101D 100%);
+  --pg-header-ink:#FBF5E6; --pg-header-sub:#E6CFC2; --pg-header-border:#B08D4C;
+  --pg-header-rule:linear-gradient(90deg, rgba(0,0,0,0) 0%, #B08D4C 22%, #FBF5E6 50%, #B08D4C 78%, rgba(0,0,0,0) 100%);
+  --pg-header-shadow:0 4px 14px rgba(10,16,24,.20);
+  --pg-badge-bg:linear-gradient(180deg,#F3E7CC 0%, #DFC89A 100%);
+  --pg-badge-ink:#43101C; --pg-badge-edge:#CDB078;
+  --pg-tabs-bg:linear-gradient(180deg,#F4EDDD 0%, #F4EDDD 100%);
+  --pg-tab-bg:#FFFDF6; --pg-tab-ink:#5A1626; --pg-tab-line:#DCCFB4;
+  --pg-tab-on-bg:linear-gradient(135deg,#43101C 0%, #5A1626 100%); --pg-tab-on-ink:#FBF5E6;
+  --pg-tab-on-line:#B08D4C; --pg-tab-on-glow:rgba(67,16,28,.22);
+  --pg-bar:linear-gradient(180deg,#5A1626 0%, #43101C 100%);
+  --pg-tab2-ink:#EAD9BE; --pg-tab2-on-bg:linear-gradient(180deg,#F4ECD9 0%, #E8DABE 100%); --pg-tab2-on-ink:#43101C;
+  --pg-tab2-on-line:#B08D4C;
+  --pg-radius-card:6px; --pg-radius-btn:6px; --pg-radius-chip:999px; --pg-radius-tab:6px;
+  --pg-card-border:1px solid #DCCFB4;
+  --pg-card-shadow:0 2px 10px rgba(67,16,28,.08);
+  --pg-btn-shadow:0 1px 0 #C9B78F; --pg-btn-shadow-on:0 1px 0 #C9B78F;
+  --pg-font-title:'Noto Serif KR', 'Nanum Myeongjo', serif; --pg-font-head:'Noto Serif KR', 'Nanum Myeongjo', serif;
+  --pg-dhq-bg: linear-gradient(160deg,#FCF8EE 0%, #F2EADA 100%);
+  --pg-dhq-ink:#2A1A1C; --pg-dhq-line:#DCCFB4;
+  --pg-dhq-accent:linear-gradient(180deg,#6E1D30 0%, #5A1626 100%); --pg-dhq-accent-ink:#FBF5E6;
+  --pg-dhq-accent-deep:#43101C; --pg-dhq-shadow:0 3px 12px rgba(67,16,28,.12), inset 0 1px 0 #fff;
+  --pg-foot-bg:linear-gradient(180deg, rgba(255,255,255,0), rgba(230,221,201,.9));
+  --pg-foot-ink:#5A4B4B; --pg-foot-strong:#43101C; --pg-foot-line:#DCCFB4;
+  --pg-band:rgba(40,10,18,.55);
+  --bg:#F4EDDD; --card:#FFFDF6; --line:#DCCFB4; --ink:#2A1A1C; --muted:#5A4B4B;
+  --green:#5A1626; --green-dark:#43101C; --green-soft:#EFE3D3;
+  --amber:#6B4F1E; --amber-soft:#F3E8D6; --rose:#7A2A28; --rose-soft:#F1E0D8;
+  --blue:#5A1626; --blue-soft:#EFE3D3; --radius:6px; --shadow:0 2px 10px rgba(67,16,28,.08);
+  --pg-page-emph:#43101C; --pg-glow-ink:#22180A; --pg-dhq-btn-bg:rgba(67,16,28,.04); --pg-title-shadow:0 1px 4px rgba(30,4,10,.5);
+}
+
+html[data-pg-theme="p8"]{
+  --pg-bg: linear-gradient(180deg, #F2F4F8 0%, #EEF1F5 55%, #E7EBF1 100%);
+  --ink:#0F172A; --muted:#475569;
+  --pg-ink:#0F172A; --pg-muted:#475569;
+  --pg-surface:#FFFFFF; --pg-surface-2:#E9EDF3; --pg-surface-3:#FFFFFF;
+  --pg-surface-ink:#0F172A; --pg-surface-muted:#475569;
+  --pg-line:#C3CCD9;
+  --pg-accent:#1C2536; --pg-accent-deep:#101724; --pg-accent-ink:#F1F5F9;
+  --pg-accent-soft:#DCE3EC; --pg-glow:#94A3B8;
+  --pg-warm-soft:#F4ECD8; --pg-warm-ink:#6B4F1E;
+  --pg-rose-soft:#F3E1D8; --pg-rose-ink:#7A3222;
+  --pg-header-bg: linear-gradient(180deg, #1C2536 0%, #151C2A 100%);
+  --pg-header-ink:#F1F5F9; --pg-header-sub:#B9C4D6; --pg-header-border:#94A3B8;
+  --pg-header-rule:linear-gradient(90deg, rgba(0,0,0,0) 0%, #94A3B8 22%, #F1F5F9 50%, #94A3B8 78%, rgba(0,0,0,0) 100%);
+  --pg-header-shadow:0 4px 14px rgba(10,16,24,.20);
+  --pg-badge-bg:linear-gradient(180deg,#DDE3EC 0%, #BEC8D6 100%);
+  --pg-badge-ink:#101724; --pg-badge-edge:#A6B2C3;
+  --pg-tabs-bg:linear-gradient(180deg,#E9EDF3 0%, #E9EDF3 100%);
+  --pg-tab-bg:#FFFFFF; --pg-tab-ink:#1C2536; --pg-tab-line:#C3CCD9;
+  --pg-tab-on-bg:linear-gradient(135deg,#1C2536 0%, #101724 100%); --pg-tab-on-ink:#F1F5F9;
+  --pg-tab-on-line:#94A3B8; --pg-tab-on-glow:rgba(16,23,36,.22);
+  --pg-bar:linear-gradient(180deg,#1C2536 0%, #101724 100%);
+  --pg-tab2-ink:#C9D2E0; --pg-tab2-on-bg:linear-gradient(180deg,#F1F5F9 0%, #DDE3EC 100%); --pg-tab2-on-ink:#101724;
+  --pg-tab2-on-line:#94A3B8;
+  --pg-radius-card:6px; --pg-radius-btn:6px; --pg-radius-chip:999px; --pg-radius-tab:6px;
+  --pg-card-border:1px solid #C3CCD9;
+  --pg-card-shadow:0 2px 8px rgba(16,23,36,.08);
+  --pg-btn-shadow:0 1px 0 #A6B2C3; --pg-btn-shadow-on:0 1px 0 #A6B2C3;
+  --pg-font-title:'Noto Sans KR', sans-serif; --pg-font-head:'Noto Sans KR', sans-serif;
+  --pg-dhq-bg: linear-gradient(160deg,#FFFFFF 0%, #E9EDF3 100%);
+  --pg-dhq-ink:#0F172A; --pg-dhq-line:#C3CCD9;
+  --pg-dhq-accent:linear-gradient(180deg,#2A364C 0%, #1C2536 100%); --pg-dhq-accent-ink:#F1F5F9;
+  --pg-dhq-accent-deep:#1C2536; --pg-dhq-shadow:0 3px 12px rgba(16,23,36,.12), inset 0 1px 0 #fff;
+  --pg-foot-bg:linear-gradient(180deg, rgba(255,255,255,0), rgba(214,221,231,.9));
+  --pg-foot-ink:#475569; --pg-foot-strong:#101724; --pg-foot-line:#C3CCD9;
+  --pg-band:rgba(16,23,36,.58);
+  --bg:#E9EDF3; --card:#FFFFFF; --line:#C3CCD9; --ink:#0F172A; --muted:#475569;
+  --green:#1C2536; --green-dark:#101724; --green-soft:#DCE3EC;
+  --amber:#6B4F1E; --amber-soft:#F4ECD8; --rose:#7A3222; --rose-soft:#F3E1D8;
+  --blue:#1C2536; --blue-soft:#DCE3EC; --radius:6px; --shadow:0 2px 8px rgba(16,23,36,.08);
+  --pg-page-emph:#101724; --pg-glow-ink:#0F172A; --pg-dhq-btn-bg:rgba(16,23,36,.05); --pg-title-shadow:0 1px 4px rgba(0,0,0,.5);
+}
+
+html[data-pg-theme="p9"]{
+  --pg-bg: linear-gradient(180deg, #FBF8F1 0%, #F8F4EC 55%, #F1EADC 100%);
+  --ink:#2A211A; --muted:#5E5246;
+  --pg-ink:#2A211A; --pg-muted:#5E5246;
+  --pg-surface:#FFFDF9; --pg-surface-2:#F2EBDD; --pg-surface-3:#FFFEFA;
+  --pg-surface-ink:#2A211A; --pg-surface-muted:#5E5246;
+  --pg-line:#D9CEBC;
+  --pg-accent:#3A2A20; --pg-accent-deep:#2A1E16; --pg-accent-ink:#FBF7EF;
+  --pg-accent-soft:#E9E0D2; --pg-glow:#B59C7A;
+  --pg-warm-soft:#F2E7D4; --pg-warm-ink:#6B4A1E;
+  --pg-rose-soft:#F0E0D8; --pg-rose-ink:#7A3222;
+  --pg-header-bg: linear-gradient(180deg, #3A2A20 0%, #2E2118 100%);
+  --pg-header-ink:#FBF7EF; --pg-header-sub:#D9CCBC; --pg-header-border:#B59C7A;
+  --pg-header-rule:linear-gradient(90deg, rgba(0,0,0,0) 0%, #B59C7A 22%, #FBF7EF 50%, #B59C7A 78%, rgba(0,0,0,0) 100%);
+  --pg-header-shadow:0 4px 14px rgba(10,16,24,.20);
+  --pg-badge-bg:linear-gradient(180deg,#F1E7D4 0%, #DECDB2 100%);
+  --pg-badge-ink:#2A1E16; --pg-badge-edge:#CCB896;
+  --pg-tabs-bg:linear-gradient(180deg,#F2EBDD 0%, #F2EBDD 100%);
+  --pg-tab-bg:#FFFDF9; --pg-tab-ink:#3A2A20; --pg-tab-line:#D9CEBC;
+  --pg-tab-on-bg:linear-gradient(135deg,#2A1E16 0%, #3A2A20 100%); --pg-tab-on-ink:#FBF7EF;
+  --pg-tab-on-line:#B59C7A; --pg-tab-on-glow:rgba(42,30,22,.22);
+  --pg-bar:linear-gradient(180deg,#3A2A20 0%, #2A1E16 100%);
+  --pg-tab2-ink:#E9DCC8; --pg-tab2-on-bg:linear-gradient(180deg,#F5EEE0 0%, #EADFCA 100%); --pg-tab2-on-ink:#2A1E16;
+  --pg-tab2-on-line:#B59C7A;
+  --pg-radius-card:12px; --pg-radius-btn:8px; --pg-radius-chip:999px; --pg-radius-tab:8px;
+  --pg-card-border:1px solid #D9CEBC;
+  --pg-card-shadow:0 2px 12px rgba(42,30,22,.08);
+  --pg-btn-shadow:0 1px 0 #C5B9A3; --pg-btn-shadow-on:0 1px 0 #C5B9A3;
+  --pg-font-title:'Noto Serif KR', 'Nanum Myeongjo', serif; --pg-font-head:'Noto Serif KR', 'Nanum Myeongjo', serif;
+  --pg-dhq-bg: linear-gradient(160deg,#FBF8F1 0%, #F0E8D8 100%);
+  --pg-dhq-ink:#2A211A; --pg-dhq-line:#D9CEBC;
+  --pg-dhq-accent:linear-gradient(180deg,#4A372A 0%, #3A2A20 100%); --pg-dhq-accent-ink:#FBF7EF;
+  --pg-dhq-accent-deep:#2A1E16; --pg-dhq-shadow:0 3px 12px rgba(42,30,22,.10), inset 0 1px 0 #fff;
+  --pg-foot-bg:linear-gradient(180deg, rgba(255,255,255,0), rgba(228,219,201,.9));
+  --pg-foot-ink:#5E5246; --pg-foot-strong:#2A1E16; --pg-foot-line:#D9CEBC;
+  --pg-band:rgba(30,20,12,.52);
+  --bg:#F2EBDD; --card:#FFFDF9; --line:#D9CEBC; --ink:#2A211A; --muted:#5E5246;
+  --green:#3A2A20; --green-dark:#2A1E16; --green-soft:#E9E0D2;
+  --amber:#6B4A1E; --amber-soft:#F2E7D4; --rose:#7A3222; --rose-soft:#F0E0D8;
+  --blue:#3A2A20; --blue-soft:#E9E0D2; --radius:12px; --shadow:0 2px 12px rgba(42,30,22,.08);
+  --pg-page-emph:#2A1E16; --pg-glow-ink:#241A0E; --pg-dhq-btn-bg:rgba(42,30,22,.04); --pg-title-shadow:0 1px 4px rgba(20,10,4,.5);
+}
+
+
+/* ── v1.69b : 표준 트랙 본문 글꼴 — Noto Sans KR (표준 트랙일 때만 불러옵니다. 다른 트랙은 기존 글꼴 그대로) ── */
+html[data-pg-theme^="p"] body, html[data-pg-theme^="p"] button, html[data-pg-theme^="p"] input,
+html[data-pg-theme^="p"] select, html[data-pg-theme^="p"] textarea{
+  font-family:'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+}
+
+/* ── v1.69b : 🏛️ ↔ 🏆 ↔ 🎨 3트랙 전환 스위치 (테마 고르기 판 안) ── */
+#pgtPick .pgt-tracks{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; margin:0 0 9px; }
+#pgtPick .pgt-track{ display:flex; flex-direction:column; align-items:flex-start; gap:2px; min-width:0; padding:7px 8px 8px;
+  border-radius:10px; border:2px solid #d7e7d7; background:#fff; color:#1d3a29; font-family:inherit; text-align:left;
+  cursor:pointer; box-shadow:0 2px 0 #e6eee6; transition:transform .08s ease, box-shadow .12s ease; }
+#pgtPick .pgt-track:active{ transform:translateY(1px); box-shadow:0 1px 0 #e6eee6; }
+#pgtPick .pgt-track b{ display:block; font-size:11px; font-weight:900; letter-spacing:-.5px; line-height:1.2; white-space:nowrap; }
+#pgtPick .pgt-track small{ display:block; font-size:8.6px; font-weight:800; letter-spacing:-.25px; color:#6b8377; line-height:1.25; white-space:nowrap; }
+#pgtPick .pgt-track[aria-pressed="true"]{ border-color:#15803d; background:linear-gradient(180deg,#f2fdf4,#e6f7ea); box-shadow:0 2px 0 #cfe7d6; }
+#pgtPick .pgt-track[aria-pressed="true"] small{ color:#15803d; }
+html[data-pg-theme] #pgtPick .pgt-track{ background:var(--pg-surface) !important; border-color:var(--pg-line) !important; color:var(--pg-surface-ink) !important;
+  border-radius:var(--pg-radius-btn) !important; box-shadow:var(--pg-btn-shadow) !important; }
+html[data-pg-theme] #pgtPick .pgt-track small{ color:var(--pg-surface-muted) !important; }
+html[data-pg-theme] #pgtPick .pgt-track[aria-pressed="true"]{ border-color:var(--pg-accent) !important; background:var(--pg-accent-soft) !important; }
+html[data-pg-theme] #pgtPick .pgt-track[aria-pressed="true"] small{ color:var(--pg-accent-deep) !important; }
+html:not([data-pg-theme]) #pgtPick .pgt-track{ background:var(--pg-surface) !important; border-color:var(--pg-line) !important; color:var(--pg-surface-ink) !important;
+  border-radius:var(--pg-radius-btn) !important; box-shadow:var(--pg-btn-shadow) !important; }
+html:not([data-pg-theme]) #pgtPick .pgt-track small{ color:var(--pg-surface-muted) !important; }
+html:not([data-pg-theme]) #pgtPick .pgt-track[aria-pressed="true"]{ border-color:var(--pg-accent) !important; background:var(--pg-accent-soft) !important; }
+html:not([data-pg-theme]) #pgtPick .pgt-track[aria-pressed="true"] small{ color:var(--pg-accent-deep) !important; }
+@media (max-width:359px){
+  #pgtPick .pgt-tracks{ gap:4px; }
+  #pgtPick .pgt-track{ padding:6px 6px 7px; }
+  #pgtPick .pgt-track b{ font-size:9.8px; letter-spacing:-.6px; }
+  #pgtPick .pgt-track small{ font-size:7.8px; letter-spacing:-.4px; }
+}
+
 /* ══════════ 탭 줄 (범용 — 알약 탭) : 모양·색 모두 테마로 ══════════ */
 html[data-pg-theme] .tabs{
   background:var(--pg-tabs-bg) !important;
@@ -28717,27 +29188,48 @@ html[data-pg-theme="h8"] .field-label{ color:#14533A !important; }
       </section>
     </div>
     <div class="pgt-sheet-ft">
-      <span class="ver">© 2026 파크골프슈퍼마니아 · v1.68b</span>
+      <span class="ver">© 2026 파크골프슈퍼마니아 · v1.69b</span>
       <button type="button" class="pgt-ok" onclick="pgThemeInfoClose()">확인했습니다</button>
     </div>
   </div>
 </div>
 
 <script>
-/* v1.68b(범용) / v2.55(비밀병기) — ⛳ 9홀 9색 앱 테마 + 🏆↔🎨 투트랙(Two-Track) + © 파크골프슈퍼마니아 저작권·이용안내 (동작부)
+/* v1.69b(범용) / v2.56(비밀병기) — ⛳ 9홀 9색 앱 테마 + 🏛️↔🏆↔🎨 3트랙(Three-Track) + © 파크골프슈퍼마니아 저작권·이용안내 (동작부)
    · 1 course = 9 holes — 테마를 고르면 앱 머리(TOP) · 카드·단추·테두리·글꼴(MIDDLE) · 탭·맨 아래 바탕(BOTTOM)이
      통째로 갈아입습니다. 3 조편성(DRAFT HQ)은 어느 테마에서도 그 테마의 옷을 입습니다.
-   · 🏆 공식 시즌 9홀(o1~o9) ↔ 🎨 비시즌·감성 9홀(h1~h9) 두 트랙. 테마 고르기 판 맨 위 스위치로
-     트랙을 바꾸면 같은 홀 번호(o5 ↔ h5)로 1H~9H 버튼 이름·색상이 즉시 갈아입습니다.
-   · 저장 키: pg_app_theme_v1 (o1~o9 | h1~h9) · pg_app_track_v1 (official | emotive).
-     최초 방문 기본값은 🏆 공식 시즌 9홀 1H(o1). 예전에 저장된 h1~h9·classic/cherry/masters/autumn/winter 는
-     🎨 비시즌·감성 트랙의 그 홀로 그대로 이어받습니다(기존 저장값 호환).
+   · 🏛️ 공식 행사 (표준)(p1~p9) ↔ 🏆 클래식 9홀(o1~o9) ↔ 🎨 비시즌·감성 9홀(h1~h9) 세 트랙.
+     테마 고르기 판 맨 위 3트랙 스위치로 바꾸면 같은 홀 번호(p5 ↔ o5 ↔ h5)로 1H~9H 버튼 이름·색상이 즉시 갈아입습니다.
+   · 🏛️ 공식 행사(표준) 트랙에서는 1 명단 · 3 조편성 · 복사 문구가 공식 표준 용어로 바뀝니다
+     (출전 선수 명단 · 공식 행사·정기모임 · 참가 인원 · 예정 조 수 · 선정 기준 …). 다른 트랙으로 돌아오면 원래 문구 그대로.
+   · 저장 키: pg_app_theme_v1 (p1~p9 | o1~o9 | h1~h9) · pg_app_track_v1 (standard | official | emotive).
+     최초 방문 기본값은 🏛️ 공식 행사 (표준) 1H(p1). 예전에 저장된 o1~o9·h1~h9·classic/cherry/masters/autumn/winter 는
+     그 트랙의 그 홀로 그대로 이어받습니다(기존 저장값 호환).
    · 기존 탭·기능·저장 키·데이터는 건드리지 않습니다. */
 (function () {
   "use strict";
   var LS_THEME = "pg_app_theme_v1";
   var LS_TRACK = "pg_app_track_v1";
   var THEMES = [
+    /* ── 🏛️ 공식 행사 (표준) 9홀 — 대회·정기모임·공개석상 공용 · 공식 표준 용어 · p1~p9 ── */
+    { id: "p1", tr: "standard", no: "1H", emo: "🏛️", name: "정기모임 표준", sub: "딥그린·아이보리·금빛 헤어라인 · Noto Serif KR", meta: "#1B4332",
+      pv: { h: "#1B4332", s: "#FAF9F5", a: "#C5A572", r: "8px", b: "1px solid #C5A572" } },
+    { id: "p2", tr: "standard", no: "2H", emo: "🏢", name: "대회본부 정석", sub: "딥네이비·퓨어화이트·실버 보더 · Noto Serif KR", meta: "#1E293B",
+      pv: { h: "#1E293B", s: "#FFFFFF", a: "#CBD5E1", r: "6px", b: "1px solid #CBD5E1" } },
+    { id: "p3", tr: "standard", no: "3H", emo: "🎩", name: "귀빈·초청전 품격", sub: "다크차콜·웜그레이·브론즈 · Noto Serif KR", meta: "#22252A",
+      pv: { h: "#22252A", s: "#F7F6F2", a: "#8C6D46", r: "6px", b: "1px solid #8C6D46" } },
+    { id: "p4", tr: "standard", no: "4H", emo: "☀️", name: "야외·인쇄 고시인성", sub: "딥슬레이트·순백·굵은 구분선 · Noto Sans KR", meta: "#0F172A",
+      pv: { h: "#0F172A", s: "#FFFFFF", a: "#0F172A", r: "4px", b: "2px solid #0F172A" } },
+    { id: "p5", tr: "standard", no: "5H", emo: "🏳️", name: "시도·협회 공식전", sub: "로얄블루·오프화이트·공문서 격자 · Noto Serif KR", meta: "#1E3A8A",
+      pv: { h: "#1E3A8A", s: "#FBFBF7", a: "#B7C4E2", r: "3px", b: "1px solid #B7C4E2" } },
+    { id: "p6", tr: "standard", no: "6H", emo: "🤝", name: "친선·교류전 온화", sub: "포레스트세이지·크림·원목 브라운 · Gowun Batang", meta: "#3E5C4A",
+      pv: { h: "#3E5C4A", s: "#FBF7EE", a: "#C9A87A", r: "10px", b: "1px solid #C9A87A" } },
+    { id: "p7", tr: "standard", no: "7H", emo: "🏆", name: "개막·시상식 격식", sub: "버건디와인·상아색·앤틱 골드 라인 · Noto Serif KR", meta: "#5A1626",
+      pv: { h: "#5A1626", s: "#FBF7EC", a: "#B08D4C", r: "6px", b: "1px solid #B08D4C" } },
+    { id: "p8", tr: "standard", no: "8H", emo: "📊", name: "실용 스코어보드형", sub: "미드나잇슬레이트·라이트그레이·2단 수치 · Noto Sans KR", meta: "#1C2536",
+      pv: { h: "#1C2536", s: "#EEF1F5", a: "#94A3B8", r: "4px", b: "1px solid #94A3B8" } },
+    { id: "p9", tr: "standard", no: "9H", emo: "🥂", name: "총회·연말 결산 정찬", sub: "에스프레소브라운·웜린넨·여백과 명조 위계 · Noto Serif KR", meta: "#3A2A20",
+      pv: { h: "#3A2A20", s: "#F8F4EC", a: "#B59C7A", r: "8px", b: "1px solid #B59C7A" } },
     /* ── 🏆 공식 시즌 9홀 — 클래식·공식·실전 행사용 · 공개석상 시합용 ── */
     { id: "o1", tr: "official", no: "1H", emo: "🏛", name: "클래식 클럽하우스", sub: "숲녹색·아이보리·금선 현판 · Noto Serif KR", meta: "#0F3325",
       pv: { h: "#0F3325", s: "#F6F1E3", a: "#C9A85E", r: "8px", b: "1px solid #C9A85E" } },
@@ -28782,6 +29274,15 @@ html[data-pg-theme="h8"] .field-label{ color:#14533A !important; }
   var renderedTrack = null;
   THEMES.forEach(function (t) { MAP[t.id] = t; });
   var KICK = {
+    p1: 'OFFICIAL 1H<span class="k-opt"> · 정기모임 표준</span>',
+    p2: 'OFFICIAL 2H<span class="k-opt"> · 대회본부 정석</span>',
+    p3: 'OFFICIAL 3H<span class="k-opt"> · 귀빈·초청전</span>',
+    p4: 'OFFICIAL 4H<span class="k-opt"> · 야외·인쇄 고시인성</span>',
+    p5: 'OFFICIAL 5H<span class="k-opt"> · 시도·협회 공식전</span>',
+    p6: 'OFFICIAL 6H<span class="k-opt"> · 친선·교류전</span>',
+    p7: 'OFFICIAL 7H<span class="k-opt"> · 개막·시상식</span>',
+    p8: 'OFFICIAL 8H<span class="k-opt"> · 스코어보드</span>',
+    p9: 'OFFICIAL 9H<span class="k-opt"> · 총회·연말 결산</span>',
     o1: 'CLASSIC CLUBHOUSE<span class="k-opt"> · 공식 시즌</span> 1H',
     o2: 'ROYAL NAVY BLAZER<span class="k-opt"> · 공식 대진표</span> 2H',
     o3: "WALNUT BOARDROOM · 3H",
@@ -28802,10 +29303,15 @@ html[data-pg-theme="h8"] .field-label{ color:#14533A !important; }
     h9: "POP ART EDITORIAL · No. 09"
   };
   var TRACKS = {
+    standard: {
+      id: "standard", label: "🏛️ 공식 행사 (표준)", sub: "대회·정모 공용 9홀", pill: "🏛️ 테마",
+      head: "🏛️ 공식 행사 (표준) — 대회·정기모임 공용 9홀",
+      note: "공식 행사 표준 1H~9H · 공식 표준 용어 · 고른 테마는 이 폰에 기억됩니다 · 다시 누르면 접힙니다 · 인쇄물은 테마와 상관없이 흰 바탕·검정 글씨"
+    },
     official: {
-      id: "official", label: "🏆 공식 시즌 9홀", sub: "클래식·공식·실전 행사용", pill: "🏆 테마",
-      head: "🏆 공식 시즌 9홀 — 클래식·공식·실전 행사용",
-      note: "공식 시즌 1H~9H · 고른 테마는 이 폰에 기억됩니다 · 다시 누르면 접힙니다 · 인쇄물은 테마와 상관없이 흰 바탕·검정 글씨"
+      id: "official", label: "🏆 클래식 9홀", sub: "공식 시즌 9홀", pill: "🏆 테마",
+      head: "🏆 클래식 9홀 — 공식 시즌 9홀",
+      note: "클래식 1H~9H · 고른 테마는 이 폰에 기억됩니다 · 다시 누르면 접힙니다 · 인쇄물은 테마와 상관없이 흰 바탕·검정 글씨"
     },
     emotive: {
       id: "emotive", label: "🎨 비시즌·감성 9홀", sub: "개성·실험·감성 테마", pill: "🎨 테마",
@@ -28815,8 +29321,8 @@ html[data-pg-theme="h8"] .field-label{ color:#14533A !important; }
   };
 
   function $(id) { return document.getElementById(id); }
-  function trackOf(id) { return /^o[1-9]$/.test(String(id || "")) ? "official" : "emotive"; }
-  function firstOf(track) { return track === "official" ? "o1" : "h1"; }
+  function trackOf(id) { id = String(id || ""); return /^p[1-9]$/.test(id) ? "standard" : (/^o[1-9]$/.test(id) ? "official" : "emotive"); }
+  function firstOf(track) { return track === "standard" ? "p1" : (track === "official" ? "o1" : "h1"); }
   function norm(v) {
     var s = String(v == null ? "" : v);
     if (ALIAS[s]) s = ALIAS[s];
@@ -28834,9 +29340,9 @@ html[data-pg-theme="h8"] .field-label{ color:#14533A !important; }
     var raw = lsGet(LS_THEME, null);
     var id = raw == null ? null : norm(raw);
     var tr = lsGet(LS_TRACK, null);
-    if (tr !== "official" && tr !== "emotive") {
-      /* 트랙 키가 없을 때: 예전 저장값(h1~h9·옛 별칭)은 그 트랙으로 이어받고, 저장값이 없으면 공식 1H */
-      tr = id ? trackOf(id) : "official";
+    if (tr !== "standard" && tr !== "official" && tr !== "emotive") {
+      /* 트랙 키가 없을 때: 예전 저장값(o1~o9·h1~h9·옛 별칭)은 그 트랙으로 이어받고, 저장값이 없으면 공식 행사 표준 1H(p1) */
+      tr = id ? trackOf(id) : "standard";
     }
     if (!id || trackOf(id) !== tr) id = firstOf(tr);
     return { track: tr, id: id };
@@ -28845,7 +29351,7 @@ html[data-pg-theme="h8"] .field-label{ color:#14533A !important; }
   /* ---------- 1. 테마 적용 ---------- */
   function curTheme() { return state().id; }
   function applyTheme(id, persist) {
-    id = norm(id) || "o1";
+    id = norm(id) || "p1";
     var track = trackOf(id);
     var root = document.documentElement;
     root.setAttribute("data-pg-track", track);
@@ -28859,14 +29365,15 @@ html[data-pg-theme="h8"] .field-label{ color:#14533A !important; }
     var m = document.querySelector('meta[name="theme-color"]');
     if (m) m.setAttribute("content", MAP[id].meta);
     if (persist) { lsSet(LS_THEME, id); lsSet(LS_TRACK, track); }
+    applyTerms(track === "standard");
     paintTheme(id);
   }
   function paintTheme(id) {
-    var t = MAP[id] || MAP.o1;
+    var t = MAP[id] || MAP.p1;
     var track = trackOf(t.id);
     var tr = TRACKS[track];
     var kick = document.querySelector("#mbrMast .mbr-kick");
-    if (kick) kick.innerHTML = (KICK[t.id] || KICK.o1);
+    if (kick) kick.innerHTML = (KICK[t.id] || KICK.p1);
     var dot = document.querySelector("#pgtPill .pgt-dot");
     if (dot) dot.style.background = "linear-gradient(135deg," + t.pv.h + " 0 55%," + t.pv.a + " 55% 100%)";
     var now = $("pgtNow");
@@ -28890,21 +29397,25 @@ html[data-pg-theme="h8"] .field-label{ color:#14533A !important; }
     if (pill) pill.setAttribute("aria-label", tr.pill + " 바꾸기 — 지금 " + t.no + " " + t.emo + " " + t.name);
   }
   function pickTheme(id) {
-    id = norm(id) || "o1";
+    id = norm(id) || "p1";
     var t = MAP[id];
     applyTheme(id, true);
     if (renderedTrack !== trackOf(id)) renderGrid(trackOf(id));
+    refreshTerms();
     paintTheme(id);
     try { if (navigator.vibrate) navigator.vibrate(10); } catch (e) {}
     note("⛳ " + t.no + " " + t.emo + " " + t.name + " — 앱 전체가 갈아입었습니다 (이 폰에 기억)");
   }
   function pickTrack(track) {
-    track = (track === "emotive") ? "emotive" : "official";
+    track = (track === "emotive" || track === "official") ? track : "standard";
     var cur = state();
     var no = cur.id.charAt(1);
-    var id = (track === "official" ? "o" : "h") + no;
+    var pre = track === "standard" ? "p" : (track === "official" ? "o" : "h");
+    var id = pre + no;
+    if (!MAP[id]) id = firstOf(track);
     applyTheme(id, true);
     renderGrid(track);
+    refreshTerms();
     paintTheme(id);
     try { if (navigator.vibrate) navigator.vibrate(10); } catch (e) {}
     note(TRACKS[track].label + " · " + MAP[id].no + " " + MAP[id].emo + " " + MAP[id].name + " — 이 폰에 기억");
@@ -28944,7 +29455,7 @@ html[data-pg-theme="h8"] .field-label{ color:#14533A !important; }
       pill.id = "pgtPill";
       pill.setAttribute("aria-expanded", "false");
       pill.setAttribute("aria-controls", "pgtPick");
-      pill.innerHTML = '<i class="pgt-dot"></i><span id="pgtPillTxt">🏆 테마</span><b class="pgt-caret">▼</b>';
+      pill.innerHTML = '<i class="pgt-dot"></i><span id="pgtPillTxt">🏛️ 테마</span><b class="pgt-caret">▼</b>';
       pill.onclick = function () { togglePick(); };
       bar.appendChild(pill);
     }
@@ -28954,13 +29465,14 @@ html[data-pg-theme="h8"] .field-label{ color:#14533A !important; }
       pick.id = "pgtPick";
       pick.className = "pgt-pick";
       pick.innerHTML =
-        '<div class="pgt-hd"><b id="pgtHead">🏆 공식 시즌 9홀 — 클래식·공식·실전 행사용</b><span class="pgt-now" id="pgtNow">지금 · 1H 🏛 클래식 클럽하우스</span></div>' +
-        '<div class="pgt-tracks" role="group" aria-label="테마 트랙 전환 — 공식 시즌 9홀 ↔ 비시즌·감성 9홀">' +
-          '<button type="button" class="pgt-track" data-tr="official" onclick="pgThemeTrack(\'official\')" aria-pressed="true"><b>🏆 공식 시즌 9홀</b><small>클래식·공식·실전 행사용</small></button>' +
-          '<button type="button" class="pgt-track" data-tr="emotive" onclick="pgThemeTrack(\'emotive\')" aria-pressed="false"><b>🎨 비시즌·감성 9홀</b><small>개성·실험·감성 테마</small></button>' +
+        '<div class="pgt-hd"><b id="pgtHead">🏛️ 공식 행사 (표준) — 대회·정기모임 공용 9홀</b><span class="pgt-now" id="pgtNow">지금 · 1H 🏛️ 정기모임 표준</span></div>' +
+        '<div class="pgt-tracks" role="group" aria-label="테마 트랙 전환 — 공식 행사 (표준) ↔ 클래식 9홀 ↔ 비시즌·감성 9홀">' +
+          '<button type="button" class="pgt-track" data-tr="standard" onclick="pgThemeTrack(\'standard\')" aria-pressed="true" aria-label="🏛️ 공식 행사 (표준) — 대회·정기모임 공용 9홀"><b>🏛️ 공식 행사</b><small>(표준) 대회·정모</small></button>' +
+          '<button type="button" class="pgt-track" data-tr="official" onclick="pgThemeTrack(\'official\')" aria-pressed="false" aria-label="🏆 클래식 9홀 — 공식 시즌 9홀"><b>🏆 클래식 9홀</b><small>공식 시즌</small></button>' +
+          '<button type="button" class="pgt-track" data-tr="emotive" onclick="pgThemeTrack(\'emotive\')" aria-pressed="false" aria-label="🎨 비시즌·감성 9홀 — 개성·실험·감성 테마"><b>🎨 비시즌·감성</b><small>9홀 · 개성 테마</small></button>' +
         '</div>' +
         '<div class="pgt-score" id="pgtGrid"></div>' +
-        '<p class="pgt-note" id="pgtNote">공식 시즌 1H~9H · 고른 테마는 이 폰에 기억됩니다 · 다시 누르면 접힙니다 · 인쇄물은 테마와 상관없이 흰 바탕·검정 글씨</p>';
+        '<p class="pgt-note" id="pgtNote">공식 행사 표준 1H~9H · 공식 표준 용어 · 고른 테마는 이 폰에 기억됩니다 · 다시 누르면 접힙니다 · 인쇄물은 테마와 상관없이 흰 바탕·검정 글씨</p>';
       bar.parentNode.insertBefore(pick, bar.nextSibling);
     }
     var st = state();
@@ -28993,6 +29505,74 @@ html[data-pg-theme="h8"] .field-label{ color:#14533A !important; }
     }
   }
 
+  /* ---------- 3b. 🏛️ 공식 행사(표준) 공식 용어 — p1~p9 일 때만 (다른 트랙은 원래 문구 그대로) ---------- */
+  var TERMS = [
+    /* 1 명단 간판·안내 */
+    { q: "#mbrMast .mbr-board-sub", h: "출전 선수 명단입니다. 이름을 눌러 <b>참가 여부</b>를 표시하면 이 명단이 그대로 <b>공식 조편성</b>의 기준이 됩니다." },
+    { q: "#mbrPathAttend", h: "<b>①</b>참가 확인" },
+    { q: "#mbrPathFilter", h: "<b>②</b>명단 검색" },
+    { q: "#mbrMast .mbr-statlab", h: "참가 인원 현황 <em>이 폰에만 저장</em>" },
+    { q: "#rfSecAttend .mbr-lab", h: '<b>1</b>출전 선수 명단<button type="button" class="mbr-mini" onclick="mbrCopyRoster()">📋 명단 복사</button><button type="button" class="mbr-mini" onclick="toggleAllMembers()">전체 선택/해제</button>' },
+    { q: "#mbrHub .mbr-tile[data-sec=\"attend\"] .t", h: "참가 확인·추가" },
+    { q: ".mbr-deckhint", h: '왼쪽 <b>참가</b> 칸 = 참가 여부(누를 때마다 선택/해제). 오른쪽 <b>🌱신입 · ⭐조장</b> 표시는 카드를 열지 않고 바로 바꾸고, <b>이름</b>을 누르면 선수 정보 카드가 열립니다.' },
+    /* 3 조편성 */
+    { q: "#dhqBoard .dhq-tag", h: "OFFICIAL HQ" },
+    { q: "#dhqBoard .dhq-name", h: "공식 조편성 본부" },
+    { q: "#dhqBoard .dhq-quick .tx strong", h: "선수 명단·신입·부부 수정" },
+    { q: "#dhqBoard .dhq-quick .tx em", h: "이 화면에서 수정 후 바로 재편성" },
+    { q: "#dhqBoard .dhq-go-txt", h: "조편성 실행<em>선정 기준에 따라 자동 편성</em>" },
+    { q: "#dhqTgNewbie span", h: "신입 균등 배분" },
+    { q: "#dhqTgPrev span", h: "이전 조 회피" },
+    { q: ".dhq-dock .dhq-key", h: "<b>💬</b>조편성 글 복사" },
+    { q: "#pgThumbBar .pg-tb-row[data-for=\"members\"] .pg-tb-b.main span", h: "오늘 참가" },
+    { q: "#pgThumbBar .pg-tb-row[data-for=\"draw\"] .pg-tb-b.main span", h: "조편성 실행" },
+    { q: "#pgThumbBar .pg-tb-row[data-for=\"draw\"] .pg-tb-b[onclick*=\'kakao\'] span", h: "조편성 글 복사" }
+  ];
+  var TERMS_ATTR = [
+    { q: "#mbrMast", a: { "aria-label": "공식 행사 출전 선수 명단" } },
+    { q: "#mbrMast h2.mbr-sign", a: { "aria-label": "공식 행사 출전 선수 명단" } },
+    { q: "#mbrPath", a: { "aria-label": "출전 선수 명단 빠른 이동" } },
+    { q: "#mbrPathAttend", a: { "aria-label": "① 참가 확인 — 오늘 참가 선수 명단으로 이동" } },
+    { q: "#mbrPathFilter", a: { "aria-label": "② 명단 검색 — 이름 찾기 칸으로 이동" } },
+    { q: "#mbrMast .mbr-bar", a: { "aria-label": "오늘 참가율" } },
+    { q: "#mbrKeys", a: { "aria-label": "참가 빠른 동작" } },
+    { q: "#mbrHub", a: { "aria-label": "출전 선수 명단 작업 타일" } },
+    { q: "#mbrSearch", a: { "placeholder": "선수 이름으로 바로 찾기 (예: 김영)", "aria-label": "선수 이름 찾기" } },
+    { q: "#dhqBoard .dhq-again", a: { "aria-label": "동일 기준으로 다시 편성" } }
+  ];
+  var TERMS_STATS = ["참가 인원", "예정 조 수", "출발 홀", "부부"];
+  function applyTerms(std) {
+    var nsl = document.getElementById("pgNotoSansLink");
+    if (nsl) nsl.media = std ? "all" : "not all";
+    Array.prototype.forEach.call(TERMS, function (t) {
+      Array.prototype.forEach.call(document.querySelectorAll(t.q), function (el) {
+        if (el.__pgtOrig == null) el.__pgtOrig = el.innerHTML;
+        var next = std ? t.h : el.__pgtOrig;
+        if (el.innerHTML !== next) el.innerHTML = next;
+      });
+    });
+    Array.prototype.forEach.call(TERMS_ATTR, function (t) {
+      Array.prototype.forEach.call(document.querySelectorAll(t.q), function (el) {
+        if (!el.__pgtAttr) el.__pgtAttr = {};
+        Object.keys(t.a).forEach(function (k) {
+          if (!(k in el.__pgtAttr)) el.__pgtAttr[k] = el.getAttribute(k) || "";
+          el.setAttribute(k, std ? t.a[k] : el.__pgtAttr[k]);
+        });
+      });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("#dhqBoard .dhq-stat span"), function (el, i) {
+      if (el.__pgtOrig == null) el.__pgtOrig = el.textContent;
+      var next = (std && TERMS_STATS[i]) ? TERMS_STATS[i] : el.__pgtOrig;
+      if (el.textContent !== next) el.textContent = next;
+    });
+  }
+  function refreshTerms() {
+    ["mbrPaintMast", "mbrPaintKeys", "mbrPaintFilters", "updateMemberCountLabel", "dhqPaint", "rfPaintHub", "lateHintText", "updateHeaderStatus"].forEach(function (fn) {
+      try { if (typeof window[fn] === "function") window[fn](); } catch (e) {}
+    });
+  }
+  window.pgIsStd = function () { try { return trackOf(state().id) === "standard"; } catch (e) { return false; } };
+
   /* ---------- 4. [저작권·이용안내] 시트 ---------- */
   var lastFocus = null;
   function openInfo() {
@@ -29023,6 +29603,7 @@ html[data-pg-theme="h8"] .field-label{ color:#14533A !important; }
   function boot() {
     var st = state();
     applyTheme(st.id, false);
+    refreshTerms();
     buildBar();
     paintTheme(state().id);
     [60, 300, 900, 1800].forEach(function (ms) { setTimeout(function () { try { buildBar(); paintTheme(curTheme()); } catch (e) {} }, ms); });
@@ -29041,7 +29622,7 @@ html[data-pg-theme="h8"] .field-label{ color:#14533A !important; }
     if (origSwitch && !origSwitch.__pgt) {
       var wrapped = function () {
         var r = origSwitch.apply(this, arguments);
-        try { placeFoot(); paintTheme(curTheme()); } catch (e) {}
+        try { placeFoot(); paintTheme(curTheme()); refreshTerms(); } catch (e) {}
         return r;
       };
       wrapped.__pgt = 1;
@@ -35322,6 +35903,387 @@ html[data-pg-theme="o9"] .mbr-sign::after{ display:none; }
   html[data-pg-theme="o9"] .sg-o9{ letter-spacing:.08em; }
 }
 
+
+/* ══════════════════════════════════════════════════════════════════════
+   v1.69b(범용) / v2.56(비밀병기) — 🏛️ 공식 행사(표준) 9홀 간판 (표준 트랙)
+   html[data-pg-theme="p1"~"p9"]. 기존 🏆 클래식 9홀(o1~o9) · 🎨 비시즌·감성 9홀(h1~h9) 간판은 손대지 않습니다.
+   공통 간판 문구: 「출전 선수 명단」 — 대회·정기모임·공개석상 어디서나 통하는 공식 표준 용어.
+   장식 없이 절제된 명조/고딕 대형 제목 + 넉넉한 여백 + 안정된 행간으로 9가지 행사 성격을 색과 선으로 구분합니다.
+   ① p1 정기모임 표준 · ② p2 대회본부 정석 · ③ p3 귀빈·초청전 품격 · ④ p4 야외·인쇄 고시인성 · ⑤ p5 시도·협회 공식전
+   ⑥ p6 친선·교류전 온화 · ⑦ p7 개막·시상식 격식 · ⑧ p8 실용 스코어보드형 · ⑨ p9 총회·연말 결산 정찬
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* 표준 9홀 전용 간판 글자는 표준 트랙일 때만 보입니다 (기본 숨김) */
+.mbr-sign .sg-p1, .mbr-sign .sg-p2, .mbr-sign .sg-p3, .mbr-sign .sg-p4, .mbr-sign .sg-p5,
+.mbr-sign .sg-p6, .mbr-sign .sg-p7, .mbr-sign .sg-p8, .mbr-sign .sg-p9 { display:none; }
+html[data-pg-theme^="p"] .mbr-sign b, html[data-pg-theme^="p"] .mbr-sign em, html[data-pg-theme^="p"] .mbr-sign small{ font-style:normal; }
+html[data-pg-theme^="p"] .mbr-sign > *{ position:relative; z-index:2; }
+
+/* ── 표준 9홀 공통 뼈대 (색·서체는 테마별 --sg-* 토큰으로) ── */
+html[data-pg-theme^="p"] .mbr-board{ position:relative; }
+html[data-pg-theme^="p"] .mbr-board-sub{ margin:10px 0 11px; font-family:var(--sg-body-font); font-size:13px; font-weight:400; line-height:1.78; letter-spacing:.005em; color:var(--sg-sub-ink); word-break:keep-all; }
+html[data-pg-theme^="p"] .mbr-board-sub b{ font-weight:700; color:var(--sg-strong); }
+html[data-pg-theme^="p"] .mbr-path{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; margin:0 0 10px; }
+html[data-pg-theme^="p"] .mbr-path .mbr-path-btn{ font-family:var(--sg-ui-font); line-height:1.2; display:inline-flex; align-items:center; justify-content:center; gap:4px; min-height:38px; padding:4px 2px;
+  font-size:clamp(10.4px,2.85vw,11.8px); font-weight:700; letter-spacing:.02em; white-space:nowrap;
+  color:var(--sg-btn-ink); border:1px solid var(--sg-btn-line); border-radius:var(--sg-btn-radius); background:var(--sg-btn-bg); box-shadow:var(--sg-btn-shadow,none); }
+html[data-pg-theme^="p"] .mbr-path .mbr-path-btn b{ display:inline-flex; align-items:center; justify-content:center; width:15px; height:15px; flex:0 0 15px; border-radius:50%; font-size:9px; font-weight:700; color:var(--sg-btn-b-ink); background:var(--sg-btn-b-bg); }
+html[data-pg-theme^="p"] .mbr-path .mbr-path-btn:hover{ background:var(--sg-btn-hov,var(--sg-btn-bg)); }
+html[data-pg-theme^="p"] .mbr-path .mbr-path-btn:active{ transform:translateY(1px); box-shadow:none; }
+html[data-pg-theme^="p"] .mbr-path .mbr-path-btn:focus-visible{ outline:2px solid var(--pg-accent); outline-offset:2px; }
+html[data-pg-theme^="p"] .mbr-today{ display:block; font-family:var(--sg-today-font,var(--sg-ui-font)); font-size:12.4px; font-weight:var(--sg-today-weight,600); line-height:1.6; color:var(--sg-today-ink);
+  padding:9px 11px; border:1px solid var(--sg-today-line); border-left:4px solid var(--pg-accent); border-radius:var(--sg-today-radius,6px); background:var(--sg-today-bg); box-shadow:none; word-break:keep-all; }
+html[data-pg-theme^="p"] .mbr-today b{ font-weight:700; color:var(--sg-today-strong); }
+html[data-pg-theme^="p"] .mbr-today span{ font-weight:600; color:var(--sg-today-span); letter-spacing:.02em; }
+html[data-pg-theme^="p"] .mbr-statwrap{ padding:11px 13px 12px; background:var(--sg-statwrap-bg); border-top:1px solid var(--sg-statwrap-line); }
+html[data-pg-theme^="p"] .mbr-statlab{ font-family:var(--sg-ui-font); font-size:11.6px; font-weight:700; letter-spacing:.04em; color:var(--sg-statlab-ink); }
+html[data-pg-theme^="p"] .mbr-statlab em{ font-weight:600; color:var(--sg-em-ink); background:var(--sg-em-bg); border:1px solid var(--sg-em-line); border-radius:999px; }
+html[data-pg-theme^="p"] .mbr-stat{ border-radius:var(--sg-stat-radius,6px); border:1px solid var(--sg-stat-line); background:var(--sg-stat-bg); box-shadow:none; }
+html[data-pg-theme^="p"] .mbr-stat b{ font-family:var(--sg-ui-font); font-weight:800; color:var(--sg-stat-b); }
+html[data-pg-theme^="p"] .mbr-stat span{ font-weight:600; color:var(--sg-stat-span); }
+html[data-pg-theme^="p"] .mbr-stat.hot{ background:var(--sg-hot-bg); border-color:var(--sg-hot-line); }
+html[data-pg-theme^="p"] .mbr-stat.hot b{ color:var(--sg-hot-b); }
+html[data-pg-theme^="p"] .mbr-stat.cool b{ color:var(--sg-cool-b,var(--sg-stat-span)); }
+html[data-pg-theme^="p"] .mbr-bar{ height:8px; border-radius:var(--sg-bar-radius,3px); background:var(--sg-bar-bg); box-shadow:inset 0 1px 2px rgba(0,0,0,.14); }
+html[data-pg-theme^="p"] .mbr-bar i{ border-radius:var(--sg-bar-radius,3px); background:var(--sg-bar-fill); }
+html[data-pg-theme^="p"] .mbr-pct{ font-family:var(--sg-ui-font); font-weight:700; color:var(--sg-pct-ink); }
+
+/* P1 · 정기모임 표준 — 딥그린 · 아이보리 · 은은한 금빛 헤어라인 */
+html[data-pg-theme="p1"]{
+  --sg-body-font:'Noto Sans KR','Apple SD Gothic Neo',sans-serif; --sg-ui-font:'Noto Sans KR','Apple SD Gothic Neo',sans-serif;
+  --sg-title-font:'Noto Serif KR','Nanum Myeongjo',serif; --sg-title-w:900; --sg-title-size:clamp(28px,8vw,35px); --sg-title-sp:.06em; --sg-title-lh:1.16;
+  --sg-title-ink:#F3E3B8; --sg-kick-ink:#D9C89A;
+  --sg-sub-ink:#D5DED2; --sg-strong:#F3E3B8; --sg-hair:#C5A572;
+  --sg-btn-bg:rgba(255,255,255,.07); --sg-btn-ink:#FAF9F5; --sg-btn-line:rgba(197,165,114,.55); --sg-btn-radius:8px;
+  --sg-btn-shadow:inset 0 1px 0 rgba(255,255,255,.10); --sg-btn-b-bg:#F3E3B8; --sg-btn-b-ink:#16382A;
+  --sg-btn-hov:rgba(255,255,255,.14);
+  --sg-today-bg:#FFFFFF; --sg-today-ink:#17251E; --sg-today-strong:#143728; --sg-today-span:#1B4332; --sg-today-line:#DDD8CB;
+  --sg-today-font:'Noto Sans KR','Apple SD Gothic Neo',sans-serif; --sg-today-weight:600; --sg-today-radius:8px;
+  --sg-statwrap-bg:linear-gradient(180deg,#FFFFFF 0%, #F4F2EC 100%); --sg-statwrap-line:#DDD8CB;
+  --sg-statlab-ink:#143728; --sg-em-bg:#E3EAE1; --sg-em-ink:#143728; --sg-em-line:#DDD8CB;
+  --sg-stat-bg:#FFFFFF; --sg-stat-line:#DDD8CB; --sg-stat-b:#143728; --sg-stat-span:#4A5A51; --sg-stat-radius:10px;
+  --sg-hot-bg:#E3EAE1; --sg-hot-line:#1B4332; --sg-hot-b:#143728; --sg-cool-b:#4A5A51;
+  --sg-bar-bg:#DDD8CB; --sg-bar-fill:linear-gradient(90deg,#1B4332 0%, #143728 100%); --sg-bar-radius:2px; --sg-pct-ink:#143728;
+}
+html[data-pg-theme="p1"] .mbr-mast{ border:1px solid #C5A572; border-radius:10px; background:#1B4332;
+  box-shadow:0 8px 22px rgba(22,56,42,.26), inset 0 1px 0 rgba(255,255,255,.10); }
+html[data-pg-theme="p1"] .mbr-board{ padding:15px 16px 14px; color:#FAF9F5; border-bottom:1px solid rgba(197,165,114,.75); border-radius:calc(10px - 1px) calc(10px - 1px) 0 0; text-align:center;
+  background:linear-gradient(180deg,#1B4332 0%, #16382A 100%); }
+html[data-pg-theme="p1"] .mbr-board-hd{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; }
+html[data-pg-theme="p1"] .mbr-kick{ min-width:0; font-family:'Noto Sans KR','Apple SD Gothic Neo',sans-serif; font-size:10px; font-weight:700; letter-spacing:.16em; color:#D9C89A; text-transform:uppercase; }
+html[data-pg-theme="p1"] .mbr-vol{ flex:0 0 auto; margin:0; font-family:'Noto Sans KR','Apple SD Gothic Neo',sans-serif; font-size:9px; font-weight:600; letter-spacing:.06em; color:#D5DED2; background:transparent; border:1px solid rgba(197,165,114,.55); padding:1px 6px; border-radius:2px; box-shadow:none; }
+html[data-pg-theme="p1"] .mbr-sign{ display:flex; flex-direction:column; align-items:center; gap:4px; margin:0 0 2px; padding:0; }
+html[data-pg-theme="p1"] .sg-p1{ display:flex; flex-direction:column; align-items:center; gap:5px; min-width:0; text-align:center; }
+html[data-pg-theme="p1"] .sg-p1 small{ font-family:'Noto Sans KR','Apple SD Gothic Neo',sans-serif; font-size:11px; font-weight:700; letter-spacing:.16em; color:#D9C89A; line-height:1.3; }
+html[data-pg-theme="p1"] .sg-p1 b{ font-family:'Noto Serif KR','Nanum Myeongjo',serif; font-weight:900; font-size:clamp(28px,8vw,35px); line-height:1.16; letter-spacing:.06em; color:#F3E3B8; }
+html[data-pg-theme="p1"] .mbr-sign::after{ display:none; }
+html[data-pg-theme="p1"] .sg-p1 b{ padding-bottom:9px; border-bottom:1px solid rgba(197,165,114,.75); }
+html[data-pg-theme="p1"] .mbr-board-sub{ text-align:center; }
+html[data-pg-theme="p1"] .mbr-today{ text-align:center; }
+html[data-pg-theme="p1"] .sg-p1{ display:flex; }
+
+/* P2 · 대회본부 정석 — 딥네이비 · 퓨어화이트 · 실버 보더 */
+html[data-pg-theme="p2"]{
+  --sg-body-font:'Noto Sans KR','Apple SD Gothic Neo',sans-serif; --sg-ui-font:'Noto Sans KR','Apple SD Gothic Neo',sans-serif;
+  --sg-title-font:'Noto Serif KR','Nanum Myeongjo',serif; --sg-title-w:700; --sg-title-size:clamp(27px,7.8vw,34px); --sg-title-sp:.04em; --sg-title-lh:1.18;
+  --sg-title-ink:#DCE6F5; --sg-kick-ink:#CBD5E1;
+  --sg-sub-ink:#C7D2E1; --sg-strong:#DCE6F5; --sg-hair:#CBD5E1;
+  --sg-btn-bg:rgba(255,255,255,.07); --sg-btn-ink:#FFFFFF; --sg-btn-line:rgba(203,213,225,.55); --sg-btn-radius:8px;
+  --sg-btn-shadow:inset 0 1px 0 rgba(255,255,255,.10); --sg-btn-b-bg:#DCE6F5; --sg-btn-b-ink:#172234;
+  --sg-btn-hov:rgba(255,255,255,.14);
+  --sg-today-bg:#FFFFFF; --sg-today-ink:#0F172A; --sg-today-strong:#0F1B2E; --sg-today-span:#1E293B; --sg-today-line:#CBD5E1;
+  --sg-today-font:'Noto Sans KR','Apple SD Gothic Neo',sans-serif; --sg-today-weight:600; --sg-today-radius:8px;
+  --sg-statwrap-bg:linear-gradient(180deg,#FFFFFF 0%, #F1F5F9 100%); --sg-statwrap-line:#CBD5E1;
+  --sg-statlab-ink:#0F1B2E; --sg-em-bg:#E2E8F0; --sg-em-ink:#0F1B2E; --sg-em-line:#CBD5E1;
+  --sg-stat-bg:#FFFFFF; --sg-stat-line:#CBD5E1; --sg-stat-b:#0F1B2E; --sg-stat-span:#475569; --sg-stat-radius:8px;
+  --sg-hot-bg:#E2E8F0; --sg-hot-line:#1E293B; --sg-hot-b:#0F1B2E; --sg-cool-b:#475569;
+  --sg-bar-bg:#CBD5E1; --sg-bar-fill:linear-gradient(90deg,#1E293B 0%, #0F1B2E 100%); --sg-bar-radius:2px; --sg-pct-ink:#0F1B2E;
+}
+html[data-pg-theme="p2"] .mbr-mast{ border:1px solid #CBD5E1; border-radius:8px; background:#1E293B;
+  box-shadow:0 8px 22px rgba(23,34,52,.26), inset 0 1px 0 rgba(255,255,255,.10); }
+html[data-pg-theme="p2"] .mbr-board{ padding:15px 16px 14px; color:#FFFFFF; border-bottom:1px solid rgba(203,213,225,.75); border-radius:calc(8px - 1px) calc(8px - 1px) 0 0; text-align:left;
+  background:linear-gradient(180deg,#1E293B 0%, #172234 100%); }
+html[data-pg-theme="p2"] .mbr-board-hd{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; }
+html[data-pg-theme="p2"] .mbr-kick{ min-width:0; font-family:'Noto Sans KR','Apple SD Gothic Neo',sans-serif; font-size:10px; font-weight:700; letter-spacing:.16em; color:#CBD5E1; text-transform:uppercase; }
+html[data-pg-theme="p2"] .mbr-vol{ flex:0 0 auto; margin:0; font-family:'Noto Sans KR','Apple SD Gothic Neo',sans-serif; font-size:9px; font-weight:600; letter-spacing:.06em; color:#C7D2E1; background:transparent; border:1px solid rgba(203,213,225,.55); padding:1px 6px; border-radius:2px; box-shadow:none; }
+html[data-pg-theme="p2"] .mbr-sign{ display:flex; flex-direction:column; align-items:flex-start; gap:4px; margin:0 0 2px; padding:0; }
+html[data-pg-theme="p2"] .sg-p2{ display:flex; flex-direction:column; align-items:flex-start; gap:5px; min-width:0; text-align:left; }
+html[data-pg-theme="p2"] .sg-p2 small{ font-family:'Noto Sans KR','Apple SD Gothic Neo',sans-serif; font-size:11px; font-weight:700; letter-spacing:.16em; color:#CBD5E1; line-height:1.3; }
+html[data-pg-theme="p2"] .sg-p2 b{ font-family:'Noto Serif KR','Nanum Myeongjo',serif; font-weight:700; font-size:clamp(27px,7.8vw,34px); line-height:1.18; letter-spacing:.04em; color:#DCE6F5; }
+html[data-pg-theme="p2"] .mbr-sign::after{ display:none; }
+html[data-pg-theme="p2"] .mbr-board{ border-bottom:2px solid #CBD5E1; }
+html[data-pg-theme="p2"] .mbr-kick{ letter-spacing:.2em; }
+html[data-pg-theme="p2"] .sg-p2 b{ letter-spacing:.05em; }
+html[data-pg-theme="p2"] .sg-p2{ display:flex; }
+
+/* P3 · 귀빈·초청전 품격 — 다크차콜 · 웜그레이 · 브론즈 악센트 */
+html[data-pg-theme="p3"]{
+  --sg-body-font:'Noto Sans KR','Apple SD Gothic Neo',sans-serif; --sg-ui-font:'Noto Sans KR','Apple SD Gothic Neo',sans-serif;
+  --sg-title-font:'Noto Serif KR','Nanum Myeongjo',serif; --sg-title-w:700; --sg-title-size:clamp(27px,7.8vw,34px); --sg-title-sp:.07em; --sg-title-lh:1.2;
+  --sg-title-ink:#EAD9BC; --sg-kick-ink:#D9C6A4;
+  --sg-sub-ink:#CFCBC2; --sg-strong:#EAD9BC; --sg-hair:#8C6D46;
+  --sg-btn-bg:rgba(255,255,255,.07); --sg-btn-ink:#F7F6F2; --sg-btn-line:rgba(140,109,70,.55); --sg-btn-radius:8px;
+  --sg-btn-shadow:inset 0 1px 0 rgba(255,255,255,.10); --sg-btn-b-bg:#EAD9BC; --sg-btn-b-ink:#1A1C20;
+  --sg-btn-hov:rgba(255,255,255,.14);
+  --sg-today-bg:#FFFFFF; --sg-today-ink:#1C1E21; --sg-today-strong:#14161A; --sg-today-span:#22252A; --sg-today-line:#DDD8CE;
+  --sg-today-font:'Noto Sans KR','Apple SD Gothic Neo',sans-serif; --sg-today-weight:600; --sg-today-radius:8px;
+  --sg-statwrap-bg:linear-gradient(180deg,#FFFFFF 0%, #F1EFEA 100%); --sg-statwrap-line:#DDD8CE;
+  --sg-statlab-ink:#14161A; --sg-em-bg:#E7E0D3; --sg-em-ink:#14161A; --sg-em-line:#DDD8CE;
+  --sg-stat-bg:#FFFFFF; --sg-stat-line:#DDD8CE; --sg-stat-b:#14161A; --sg-stat-span:#565A60; --sg-stat-radius:8px;
+  --sg-hot-bg:#E7E0D3; --sg-hot-line:#22252A; --sg-hot-b:#14161A; --sg-cool-b:#565A60;
+  --sg-bar-bg:#DDD8CE; --sg-bar-fill:linear-gradient(90deg,#22252A 0%, #14161A 100%); --sg-bar-radius:2px; --sg-pct-ink:#14161A;
+}
+html[data-pg-theme="p3"] .mbr-mast{ border:1px solid #8C6D46; border-radius:8px; background:#22252A;
+  box-shadow:0 8px 22px rgba(26,28,32,.26), inset 0 1px 0 rgba(255,255,255,.10); }
+html[data-pg-theme="p3"] .mbr-board{ padding:15px 16px 14px; color:#F7F6F2; border-bottom:1px solid rgba(140,109,70,.75); border-radius:calc(8px - 1px) calc(8px - 1px) 0 0; text-align:left;
+  background:linear-gradient(180deg,#22252A 0%, #1A1C20 100%); }
+html[data-pg-theme="p3"] .mbr-board-hd{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; }
+html[data-pg-theme="p3"] .mbr-kick{ min-width:0; font-family:'Noto Sans KR','Apple SD Gothic Neo',sans-serif; font-size:10px; font-weight:700; letter-spacing:.16em; color:#D9C6A4; text-transform:uppercase; }
+html[data-pg-theme="p3"] .mbr-vol{ flex:0 0 auto; margin:0; font-family:'Noto Sans KR','Apple SD Gothic Neo',sans-serif; font-size:9px; font-weight:600; letter-spacing:.06em; color:#CFCBC2; background:transparent; border:1px solid rgba(140,109,70,.55); padding:1px 6px; border-radius:2px; box-shadow:none; }
+html[data-pg-theme="p3"] .mbr-sign{ display:flex; flex-direction:column; align-items:flex-start; gap:4px; margin:0 0 2px; padding:0; }
+html[data-pg-theme="p3"] .sg-p3{ display:flex; flex-direction:column; align-items:flex-start; gap:5px; min-width:0; text-align:left; }
+html[data-pg-theme="p3"] .sg-p3 small{ font-family:'Noto Sans KR','Apple SD Gothic Neo',sans-serif; font-size:11px; font-weight:700; letter-spacing:.16em; color:#D9C6A4; line-height:1.3; }
+html[data-pg-theme="p3"] .sg-p3 b{ font-family:'Noto Serif KR','Nanum Myeongjo',serif; font-weight:700; font-size:clamp(27px,7.8vw,34px); line-height:1.2; letter-spacing:.07em; color:#EAD9BC; }
+html[data-pg-theme="p3"] .mbr-sign::after{ display:none; }
+html[data-pg-theme="p3"] .mbr-board{ border-bottom:1px solid #8C6D46; }
+html[data-pg-theme="p3"] .mbr-kick{ letter-spacing:.18em; }
+html[data-pg-theme="p3"] .sg-p3{ display:flex; }
+
+/* P4 · 야외·인쇄 고시인성 — 딥슬레이트 · 순백 · 굵고 또렷한 구분선 */
+html[data-pg-theme="p4"]{
+  --sg-body-font:'Noto Sans KR','Apple SD Gothic Neo',sans-serif; --sg-ui-font:'Noto Sans KR','Apple SD Gothic Neo',sans-serif;
+  --sg-title-font:'Noto Sans KR','Apple SD Gothic Neo',sans-serif; --sg-title-w:900; --sg-title-size:clamp(29px,8.4vw,36px); --sg-title-sp:-.01em; --sg-title-lh:1.14;
+  --sg-title-ink:#FFFFFF; --sg-kick-ink:#E2E8F0;
+  --sg-sub-ink:#D7DEEA; --sg-strong:#FFFFFF; --sg-hair:#FFFFFF;
+  --sg-btn-bg:rgba(255,255,255,.07); --sg-btn-ink:#FFFFFF; --sg-btn-line:rgba(255,255,255,.55); --sg-btn-radius:6px;
+  --sg-btn-shadow:inset 0 1px 0 rgba(255,255,255,.10); --sg-btn-b-bg:#FFFFFF; --sg-btn-b-ink:#0B1220;
+  --sg-btn-hov:rgba(255,255,255,.14);
+  --sg-today-bg:#FFFFFF; --sg-today-ink:#0F172A; --sg-today-strong:#0B1220; --sg-today-span:#0F172A; --sg-today-line:#94A3B8;
+  --sg-today-font:'Noto Sans KR','Apple SD Gothic Neo',sans-serif; --sg-today-weight:600; --sg-today-radius:6px;
+  --sg-statwrap-bg:linear-gradient(180deg,#FFFFFF 0%, #F1F5F9 100%); --sg-statwrap-line:#94A3B8;
+  --sg-statlab-ink:#0B1220; --sg-em-bg:#E8EDF4; --sg-em-ink:#0B1220; --sg-em-line:#94A3B8;
+  --sg-stat-bg:#FFFFFF; --sg-stat-line:#94A3B8; --sg-stat-b:#0B1220; --sg-stat-span:#3F4A5C; --sg-stat-radius:6px;
+  --sg-hot-bg:#E8EDF4; --sg-hot-line:#0F172A; --sg-hot-b:#0B1220; --sg-cool-b:#3F4A5C;
+  --sg-bar-bg:#94A3B8; --sg-bar-fill:linear-gradient(90deg,#0F172A 0%, #0B1220 100%); --sg-bar-radius:2px; --sg-pct-ink:#0B1220;
+}
+html[data-pg-theme="p4"] .mbr-mast{ border:1px solid #FFFFFF; border-radius:6px; background:#0F172A;
+  box-shadow:0 8px 22px rgba(11,18,32,.26), inset 0 1px 0 rgba(255,255,255,.10); }
+html[data-pg-theme="p4"] .mbr-board{ padding:15px 16px 14px; color:#FFFFFF; border-bottom:1px solid rgba(255,255,255,.75); border-radius:calc(6px - 1px) calc(6px - 1px) 0 0; text-align:left;
+  background:linear-gradient(180deg,#0F172A 0%, #0B1220 100%); }
+html[data-pg-theme="p4"] .mbr-board-hd{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; }
+html[data-pg-theme="p4"] .mbr-kick{ min-width:0; font-family:'Noto Sans KR','Apple SD Gothic Neo',sans-serif; font-size:10px; font-weight:700; letter-spacing:.16em; color:#E2E8F0; text-transform:uppercase; }
+html[data-pg-theme="p4"] .mbr-vol{ flex:0 0 auto; margin:0; font-family:'Noto Sans KR','Apple SD Gothic Neo',sans-serif; font-size:9px; font-weight:600; letter-spacing:.06em; color:#D7DEEA; background:transparent; border:1px solid rgba(255,255,255,.55); padding:1px 6px; border-radius:2px; box-shadow:none; }
+html[data-pg-theme="p4"] .mbr-sign{ display:flex; flex-direction:column; align-items:flex-start; gap:4px; margin:0 0 2px; padding:0; }
+html[data-pg-theme="p4"] .sg-p4{ display:flex; flex-direction:column; align-items:flex-start; gap:5px; min-width:0; text-align:left; }
+html[data-pg-theme="p4"] .sg-p4 small{ font-family:'Noto Sans KR','Apple SD Gothic Neo',sans-serif; font-size:11px; font-weight:700; letter-spacing:.16em; color:#E2E8F0; line-height:1.3; }
+html[data-pg-theme="p4"] .sg-p4 b{ font-family:'Noto Sans KR','Apple SD Gothic Neo',sans-serif; font-weight:900; font-size:clamp(29px,8.4vw,36px); line-height:1.14; letter-spacing:-.01em; color:#FFFFFF; }
+html[data-pg-theme="p4"] .mbr-sign::after{ display:none; }
+html[data-pg-theme="p4"] .mbr-mast{ border:2px solid #0F172A; box-shadow:0 6px 18px rgba(15,23,42,.22); }
+html[data-pg-theme="p4"] .mbr-board{ border-bottom:3px solid #FFFFFF; padding:16px 16px 15px; }
+html[data-pg-theme="p4"] .mbr-board-sub{ font-size:13.6px; line-height:1.82; color:#FFFFFF; }
+html[data-pg-theme="p4"] .mbr-board-sub b{ color:#FDE68A; }
+html[data-pg-theme="p4"] .mbr-statwrap{ border-top:2px solid #0F172A; }
+html[data-pg-theme="p4"] .mbr-stat{ border:1.5px solid #334155; }
+html[data-pg-theme="p4"] .mbr-today{ border:2px solid #0F172A; font-size:13px; font-weight:700; line-height:1.65; }
+html[data-pg-theme="p4"] .mbr-path .mbr-path-btn{ border-width:1.5px; font-weight:700; }
+html[data-pg-theme="p4"] .sg-p4{ display:flex; }
+
+/* P5 · 시도·협회 공식전 — 로얄블루 · 오프화이트 · 정갈한 공문서 격자 */
+html[data-pg-theme="p5"]{
+  --sg-body-font:'Noto Sans KR','Apple SD Gothic Neo',sans-serif; --sg-ui-font:'Noto Sans KR','Apple SD Gothic Neo',sans-serif;
+  --sg-title-font:'Noto Serif KR','Nanum Myeongjo',serif; --sg-title-w:700; --sg-title-size:clamp(27px,7.8vw,34px); --sg-title-sp:.05em; --sg-title-lh:1.18;
+  --sg-title-ink:#E1E8FA; --sg-kick-ink:#C7D3F0;
+  --sg-sub-ink:#D3DCF2; --sg-strong:#E1E8FA; --sg-hair:#B7C4E2;
+  --sg-btn-bg:rgba(255,255,255,.07); --sg-btn-ink:#FFFFFF; --sg-btn-line:rgba(183,196,226,.55); --sg-btn-radius:4px;
+  --sg-btn-shadow:inset 0 1px 0 rgba(255,255,255,.10); --sg-btn-b-bg:#E1E8FA; --sg-btn-b-ink:#1A3278;
+  --sg-btn-hov:rgba(255,255,255,.14);
+  --sg-today-bg:#FFFFFF; --sg-today-ink:#111827; --sg-today-strong:#172E6E; --sg-today-span:#1E3A8A; --sg-today-line:#C8CEDC;
+  --sg-today-font:'Noto Sans KR','Apple SD Gothic Neo',sans-serif; --sg-today-weight:600; --sg-today-radius:4px;
+  --sg-statwrap-bg:linear-gradient(180deg,#FFFFFF 0%, #F0F1F5 100%); --sg-statwrap-line:#C8CEDC;
+  --sg-statlab-ink:#172E6E; --sg-em-bg:#E3E8F5; --sg-em-ink:#172E6E; --sg-em-line:#C8CEDC;
+  --sg-stat-bg:#FFFFFF; --sg-stat-line:#C8CEDC; --sg-stat-b:#172E6E; --sg-stat-span:#47505E; --sg-stat-radius:4px;
+  --sg-hot-bg:#E3E8F5; --sg-hot-line:#1E3A8A; --sg-hot-b:#172E6E; --sg-cool-b:#47505E;
+  --sg-bar-bg:#C8CEDC; --sg-bar-fill:linear-gradient(90deg,#1E3A8A 0%, #172E6E 100%); --sg-bar-radius:2px; --sg-pct-ink:#172E6E;
+}
+html[data-pg-theme="p5"] .mbr-mast{ border:1px solid #B7C4E2; border-radius:4px; background:#1E3A8A;
+  box-shadow:0 8px 22px rgba(26,50,120,.26), inset 0 1px 0 rgba(255,255,255,.10); }
+html[data-pg-theme="p5"] .mbr-board{ padding:15px 16px 14px; color:#FFFFFF; border-bottom:1px solid rgba(183,196,226,.75); border-radius:calc(4px - 1px) calc(4px - 1px) 0 0; text-align:left;
+  background:linear-gradient(180deg,#1E3A8A 0%, #1A3278 100%); }
+html[data-pg-theme="p5"] .mbr-board-hd{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; }
+html[data-pg-theme="p5"] .mbr-kick{ min-width:0; font-family:'Noto Sans KR','Apple SD Gothic Neo',sans-serif; font-size:10px; font-weight:700; letter-spacing:.16em; color:#C7D3F0; text-transform:uppercase; }
+html[data-pg-theme="p5"] .mbr-vol{ flex:0 0 auto; margin:0; font-family:'Noto Sans KR','Apple SD Gothic Neo',sans-serif; font-size:9px; font-weight:600; letter-spacing:.06em; color:#D3DCF2; background:transparent; border:1px solid rgba(183,196,226,.55); padding:1px 6px; border-radius:2px; box-shadow:none; }
+html[data-pg-theme="p5"] .mbr-sign{ display:flex; flex-direction:column; align-items:flex-start; gap:4px; margin:0 0 2px; padding:0; }
+html[data-pg-theme="p5"] .sg-p5{ display:flex; flex-direction:column; align-items:flex-start; gap:5px; min-width:0; text-align:left; }
+html[data-pg-theme="p5"] .sg-p5 small{ font-family:'Noto Sans KR','Apple SD Gothic Neo',sans-serif; font-size:11px; font-weight:700; letter-spacing:.16em; color:#C7D3F0; line-height:1.3; }
+html[data-pg-theme="p5"] .sg-p5 b{ font-family:'Noto Serif KR','Nanum Myeongjo',serif; font-weight:700; font-size:clamp(27px,7.8vw,34px); line-height:1.18; letter-spacing:.05em; color:#E1E8FA; }
+html[data-pg-theme="p5"] .mbr-sign::after{ display:none; }
+html[data-pg-theme="p5"] .mbr-board{ background-color:#1E3A8A;
+  background-image:linear-gradient(180deg,#1E3A8A 0%, #1A3278 100%), linear-gradient(rgba(255,255,255,.055) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.055) 1px, transparent 1px);
+  background-size:100% 100%, 22px 22px, 22px 22px; }
+html[data-pg-theme="p5"] .mbr-mast{ border-radius:4px; }
+html[data-pg-theme="p5"] .mbr-board{ border-radius:3px 3px 0 0; border-bottom:1px solid #B7C4E2; }
+html[data-pg-theme="p5"] .mbr-board-hd{ border-bottom:1px solid rgba(183,196,226,.55); padding-bottom:6px; }
+html[data-pg-theme="p5"] .mbr-sign{ padding-left:12px; border-left:3px solid #B7C4E2; }
+html[data-pg-theme="p5"] .mbr-stat{ border-radius:3px; }
+html[data-pg-theme="p5"] .mbr-today{ border-radius:3px; border:1px solid #B7C4E2; }
+html[data-pg-theme="p5"] .mbr-path .mbr-path-btn{ border-radius:3px; }
+html[data-pg-theme="p5"] .sg-p5{ display:flex; }
+
+/* P6 · 친선·교류전 온화 — 포레스트세이지 · 크림 · 원목 브라운 포인트 */
+html[data-pg-theme="p6"]{
+  --sg-body-font:'Noto Sans KR','Apple SD Gothic Neo',sans-serif; --sg-ui-font:'Noto Sans KR','Apple SD Gothic Neo',sans-serif;
+  --sg-title-font:'Gowun Batang','Noto Serif KR',serif; --sg-title-w:700; --sg-title-size:clamp(27px,7.6vw,33px); --sg-title-sp:.05em; --sg-title-lh:1.24;
+  --sg-title-ink:#F3E7D2; --sg-kick-ink:#E3D8C2;
+  --sg-sub-ink:#DCE6DA; --sg-strong:#F3E7D2; --sg-hair:#C9A87A;
+  --sg-btn-bg:rgba(255,255,255,.07); --sg-btn-ink:#FFFDF7; --sg-btn-line:rgba(201,168,122,.55); --sg-btn-radius:10px;
+  --sg-btn-shadow:inset 0 1px 0 rgba(255,255,255,.10); --sg-btn-b-bg:#F3E7D2; --sg-btn-b-ink:#35503F;
+  --sg-btn-hov:rgba(255,255,255,.14);
+  --sg-today-bg:#FFFDF8; --sg-today-ink:#24302A; --sg-today-strong:#2C4536; --sg-today-span:#3E5C4A; --sg-today-line:#D9D0BD;
+  --sg-today-font:'Noto Sans KR','Apple SD Gothic Neo',sans-serif; --sg-today-weight:600; --sg-today-radius:10px;
+  --sg-statwrap-bg:linear-gradient(180deg,#FFFDF8 0%, #F3EDDF 100%); --sg-statwrap-line:#D9D0BD;
+  --sg-statlab-ink:#2C4536; --sg-em-bg:#E4EBE0; --sg-em-ink:#2C4536; --sg-em-line:#D9D0BD;
+  --sg-stat-bg:#FFFDF8; --sg-stat-line:#D9D0BD; --sg-stat-b:#2C4536; --sg-stat-span:#55604D; --sg-stat-radius:14px;
+  --sg-hot-bg:#E4EBE0; --sg-hot-line:#3E5C4A; --sg-hot-b:#2C4536; --sg-cool-b:#55604D;
+  --sg-bar-bg:#D9D0BD; --sg-bar-fill:linear-gradient(90deg,#3E5C4A 0%, #2C4536 100%); --sg-bar-radius:2px; --sg-pct-ink:#2C4536;
+}
+html[data-pg-theme="p6"] .mbr-mast{ border:1px solid #C9B79A; border-radius:14px; background:#3E5C4A;
+  box-shadow:0 8px 22px rgba(53,80,63,.26), inset 0 1px 0 rgba(255,255,255,.10); }
+html[data-pg-theme="p6"] .mbr-board{ padding:15px 16px 14px; color:#FFFDF7; border-bottom:1px solid rgba(201,168,122,.75); border-radius:calc(14px - 1px) calc(14px - 1px) 0 0; text-align:center;
+  background:linear-gradient(180deg,#3E5C4A 0%, #35503F 100%); }
+html[data-pg-theme="p6"] .mbr-board-hd{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; }
+html[data-pg-theme="p6"] .mbr-kick{ min-width:0; font-family:'Noto Sans KR','Apple SD Gothic Neo',sans-serif; font-size:10px; font-weight:700; letter-spacing:.16em; color:#E3D8C2; text-transform:uppercase; }
+html[data-pg-theme="p6"] .mbr-vol{ flex:0 0 auto; margin:0; font-family:'Noto Sans KR','Apple SD Gothic Neo',sans-serif; font-size:9px; font-weight:600; letter-spacing:.06em; color:#DCE6DA; background:transparent; border:1px solid rgba(201,168,122,.55); padding:1px 6px; border-radius:2px; box-shadow:none; }
+html[data-pg-theme="p6"] .mbr-sign{ display:flex; flex-direction:column; align-items:center; gap:4px; margin:0 0 2px; padding:0; }
+html[data-pg-theme="p6"] .sg-p6{ display:flex; flex-direction:column; align-items:center; gap:5px; min-width:0; text-align:center; }
+html[data-pg-theme="p6"] .sg-p6 small{ font-family:'Noto Sans KR','Apple SD Gothic Neo',sans-serif; font-size:11px; font-weight:700; letter-spacing:.16em; color:#E3D8C2; line-height:1.3; }
+html[data-pg-theme="p6"] .sg-p6 b{ font-family:'Gowun Batang','Noto Serif KR',serif; font-weight:700; font-size:clamp(27px,7.6vw,33px); line-height:1.24; letter-spacing:.05em; color:#F3E7D2; }
+html[data-pg-theme="p6"] .mbr-sign::after{ display:none; }
+html[data-pg-theme="p6"] .mbr-mast{ border-radius:16px; }
+html[data-pg-theme="p6"] .mbr-board{ border-radius:15px 15px 0 0; }
+html[data-pg-theme="p6"] .mbr-board-sub{ text-align:center; }
+html[data-pg-theme="p6"] .mbr-today{ text-align:center; }
+html[data-pg-theme="p6"] .sg-p6 b{ letter-spacing:.04em; }
+html[data-pg-theme="p6"] .sg-p6{ display:flex; }
+
+/* P7 · 개막·시상식 격식 — 버건디와인 · 상아색 · 절제된 앤틱 골드 라인 */
+html[data-pg-theme="p7"]{
+  --sg-body-font:'Noto Sans KR','Apple SD Gothic Neo',sans-serif; --sg-ui-font:'Noto Sans KR','Apple SD Gothic Neo',sans-serif;
+  --sg-title-font:'Noto Serif KR','Nanum Myeongjo',serif; --sg-title-w:800; --sg-title-size:clamp(27px,7.8vw,35px); --sg-title-sp:.1em; --sg-title-lh:1.2;
+  --sg-title-ink:#F3E2C4; --sg-kick-ink:#E0C8A6;
+  --sg-sub-ink:#E6CFC2; --sg-strong:#F3E2C4; --sg-hair:#B08D4C;
+  --sg-btn-bg:rgba(255,255,255,.07); --sg-btn-ink:#FBF5E6; --sg-btn-line:rgba(176,141,76,.55); --sg-btn-radius:6px;
+  --sg-btn-shadow:inset 0 1px 0 rgba(255,255,255,.10); --sg-btn-b-bg:#F3E2C4; --sg-btn-b-ink:#48101D;
+  --sg-btn-hov:rgba(255,255,255,.14);
+  --sg-today-bg:#FFFDF6; --sg-today-ink:#2A1A1C; --sg-today-strong:#43101C; --sg-today-span:#5A1626; --sg-today-line:#DCCFB4;
+  --sg-today-font:'Noto Sans KR','Apple SD Gothic Neo',sans-serif; --sg-today-weight:600; --sg-today-radius:6px;
+  --sg-statwrap-bg:linear-gradient(180deg,#FFFDF6 0%, #F4EDDD 100%); --sg-statwrap-line:#DCCFB4;
+  --sg-statlab-ink:#43101C; --sg-em-bg:#EFE3D3; --sg-em-ink:#43101C; --sg-em-line:#DCCFB4;
+  --sg-stat-bg:#FFFDF6; --sg-stat-line:#DCCFB4; --sg-stat-b:#43101C; --sg-stat-span:#5A4B4B; --sg-stat-radius:6px;
+  --sg-hot-bg:#EFE3D3; --sg-hot-line:#5A1626; --sg-hot-b:#43101C; --sg-cool-b:#5A4B4B;
+  --sg-bar-bg:#DCCFB4; --sg-bar-fill:linear-gradient(90deg,#5A1626 0%, #43101C 100%); --sg-bar-radius:2px; --sg-pct-ink:#43101C;
+}
+html[data-pg-theme="p7"] .mbr-mast{ border:1px solid #B08D4C; border-radius:6px; background:#5A1626;
+  box-shadow:0 8px 22px rgba(72,16,29,.26), inset 0 1px 0 rgba(255,255,255,.10); }
+html[data-pg-theme="p7"] .mbr-board{ padding:15px 16px 14px; color:#FBF5E6; border-bottom:1px solid rgba(176,141,76,.75); border-radius:calc(6px - 1px) calc(6px - 1px) 0 0; text-align:center;
+  background:linear-gradient(180deg,#5A1626 0%, #48101D 100%); }
+html[data-pg-theme="p7"] .mbr-board-hd{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; }
+html[data-pg-theme="p7"] .mbr-kick{ min-width:0; font-family:'Noto Sans KR','Apple SD Gothic Neo',sans-serif; font-size:10px; font-weight:700; letter-spacing:.16em; color:#E0C8A6; text-transform:uppercase; }
+html[data-pg-theme="p7"] .mbr-vol{ flex:0 0 auto; margin:0; font-family:'Noto Sans KR','Apple SD Gothic Neo',sans-serif; font-size:9px; font-weight:600; letter-spacing:.06em; color:#E6CFC2; background:transparent; border:1px solid rgba(176,141,76,.55); padding:1px 6px; border-radius:2px; box-shadow:none; }
+html[data-pg-theme="p7"] .mbr-sign{ display:flex; flex-direction:column; align-items:center; gap:4px; margin:0 0 2px; padding:0; }
+html[data-pg-theme="p7"] .sg-p7{ display:flex; flex-direction:column; align-items:center; gap:5px; min-width:0; text-align:center; }
+html[data-pg-theme="p7"] .sg-p7 small{ font-family:'Noto Sans KR','Apple SD Gothic Neo',sans-serif; font-size:11px; font-weight:700; letter-spacing:.16em; color:#E0C8A6; line-height:1.3; }
+html[data-pg-theme="p7"] .sg-p7 b{ font-family:'Noto Serif KR','Nanum Myeongjo',serif; font-weight:800; font-size:clamp(27px,7.8vw,35px); line-height:1.2; letter-spacing:.1em; color:#F3E2C4; }
+html[data-pg-theme="p7"] .mbr-sign::after{ display:none; }
+html[data-pg-theme="p7"] .mbr-board{ border-bottom:1px solid #B08D4C; }
+html[data-pg-theme="p7"] .sg-p7 small{ padding:3px 10px 4px; border-top:1px solid rgba(176,141,76,.85); border-bottom:1px solid rgba(176,141,76,.85); }
+html[data-pg-theme="p7"] .mbr-board-sub{ text-align:center; }
+html[data-pg-theme="p7"] .mbr-today{ text-align:center; }
+html[data-pg-theme="p7"] .sg-p7 b{ padding-left:.1em; }
+html[data-pg-theme="p7"] .sg-p7{ display:flex; }
+
+/* P8 · 실용 스코어보드형 — 미드나잇슬레이트 · 라이트그레이 · 2단 수치 정렬 */
+html[data-pg-theme="p8"]{
+  --sg-body-font:'IBM Plex Sans KR','Noto Sans KR',sans-serif; --sg-ui-font:'IBM Plex Sans KR','Noto Sans KR',sans-serif;
+  --sg-title-font:'IBM Plex Sans KR','Noto Sans KR',sans-serif; --sg-title-w:700; --sg-title-size:clamp(27px,7.8vw,34px); --sg-title-sp:.02em; --sg-title-lh:1.16;
+  --sg-title-ink:#E6ECF5; --sg-kick-ink:#C3CEDF;
+  --sg-sub-ink:#B9C4D6; --sg-strong:#E6ECF5; --sg-hair:#94A3B8;
+  --sg-btn-bg:rgba(255,255,255,.07); --sg-btn-ink:#F1F5F9; --sg-btn-line:rgba(148,163,184,.55); --sg-btn-radius:6px;
+  --sg-btn-shadow:inset 0 1px 0 rgba(255,255,255,.10); --sg-btn-b-bg:#E6ECF5; --sg-btn-b-ink:#151C2A;
+  --sg-btn-hov:rgba(255,255,255,.14);
+  --sg-today-bg:#FFFFFF; --sg-today-ink:#0F172A; --sg-today-strong:#101724; --sg-today-span:#1C2536; --sg-today-line:#C3CCD9;
+  --sg-today-font:'IBM Plex Sans KR','Noto Sans KR',sans-serif; --sg-today-weight:600; --sg-today-radius:6px;
+  --sg-statwrap-bg:linear-gradient(180deg,#FFFFFF 0%, #E9EDF3 100%); --sg-statwrap-line:#C3CCD9;
+  --sg-statlab-ink:#101724; --sg-em-bg:#DCE3EC; --sg-em-ink:#101724; --sg-em-line:#C3CCD9;
+  --sg-stat-bg:#FFFFFF; --sg-stat-line:#C3CCD9; --sg-stat-b:#101724; --sg-stat-span:#475569; --sg-stat-radius:6px;
+  --sg-hot-bg:#DCE3EC; --sg-hot-line:#1C2536; --sg-hot-b:#101724; --sg-cool-b:#475569;
+  --sg-bar-bg:#C3CCD9; --sg-bar-fill:linear-gradient(90deg,#1C2536 0%, #101724 100%); --sg-bar-radius:2px; --sg-pct-ink:#101724;
+}
+html[data-pg-theme="p8"] .mbr-mast{ border:1px solid #94A3B8; border-radius:6px; background:#1C2536;
+  box-shadow:0 8px 22px rgba(21,28,42,.26), inset 0 1px 0 rgba(255,255,255,.10); }
+html[data-pg-theme="p8"] .mbr-board{ padding:15px 16px 14px; color:#F1F5F9; border-bottom:1px solid rgba(148,163,184,.75); border-radius:calc(6px - 1px) calc(6px - 1px) 0 0; text-align:left;
+  background:linear-gradient(180deg,#1C2536 0%, #151C2A 100%); }
+html[data-pg-theme="p8"] .mbr-board-hd{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; }
+html[data-pg-theme="p8"] .mbr-kick{ min-width:0; font-family:'IBM Plex Sans KR','Noto Sans KR',sans-serif; font-size:10px; font-weight:700; letter-spacing:.16em; color:#C3CEDF; text-transform:uppercase; }
+html[data-pg-theme="p8"] .mbr-vol{ flex:0 0 auto; margin:0; font-family:'IBM Plex Sans KR','Noto Sans KR',sans-serif; font-size:9px; font-weight:600; letter-spacing:.06em; color:#B9C4D6; background:transparent; border:1px solid rgba(148,163,184,.55); padding:1px 6px; border-radius:2px; box-shadow:none; }
+html[data-pg-theme="p8"] .mbr-sign{ display:flex; flex-direction:column; align-items:flex-start; gap:4px; margin:0 0 2px; padding:0; }
+html[data-pg-theme="p8"] .sg-p8{ display:flex; flex-direction:column; align-items:flex-start; gap:5px; min-width:0; text-align:left; }
+html[data-pg-theme="p8"] .sg-p8 small{ font-family:'IBM Plex Sans KR','Noto Sans KR',sans-serif; font-size:11px; font-weight:700; letter-spacing:.16em; color:#C3CEDF; line-height:1.3; }
+html[data-pg-theme="p8"] .sg-p8 b{ font-family:'IBM Plex Sans KR','Noto Sans KR',sans-serif; font-weight:700; font-size:clamp(27px,7.8vw,34px); line-height:1.16; letter-spacing:.02em; color:#E6ECF5; }
+html[data-pg-theme="p8"] .mbr-sign::after{ display:none; }
+html[data-pg-theme="p8"] .mbr-board{ border-bottom:3px solid #94A3B8; }
+html[data-pg-theme="p8"] .mbr-board-sub{ font-family:'IBM Plex Sans KR','Noto Sans KR',sans-serif; }
+html[data-pg-theme="p8"] .mbr-stats{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; }
+html[data-pg-theme="p8"] .mbr-stat{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; padding:8px 11px 7px; text-align:left; border-radius:4px; }
+html[data-pg-theme="p8"] .mbr-stat b{ order:2; font-family:'IBM Plex Sans KR','Noto Sans KR',sans-serif; font-weight:700; font-size:20px; line-height:1; letter-spacing:0; font-variant-numeric:tabular-nums; }
+html[data-pg-theme="p8"] .mbr-stat span{ order:1; margin-top:0; font-size:11px; font-weight:700; }
+html[data-pg-theme="p8"] .mbr-stat:last-child{ grid-column:1 / -1; }
+html[data-pg-theme="p8"] .mbr-pct{ font-family:'IBM Plex Sans KR','Noto Sans KR',sans-serif; font-variant-numeric:tabular-nums; }
+html[data-pg-theme="p8"] .mbr-today b{ font-family:'IBM Plex Sans KR','Noto Sans KR',sans-serif; font-variant-numeric:tabular-nums; }
+html[data-pg-theme="p8"] .sg-p8{ display:flex; }
+
+/* P9 · 총회·연말 결산 정찬 — 에스프레소브라운 · 웜린넨 · 넉넉한 여백과 명조 위계 */
+html[data-pg-theme="p9"]{
+  --sg-body-font:'Noto Sans KR','Apple SD Gothic Neo',sans-serif; --sg-ui-font:'Noto Sans KR','Apple SD Gothic Neo',sans-serif;
+  --sg-title-font:'Noto Serif KR','Nanum Myeongjo',serif; --sg-title-w:700; --sg-title-size:clamp(28px,8vw,36px); --sg-title-sp:.05em; --sg-title-lh:1.26;
+  --sg-title-ink:#F0E4D0; --sg-kick-ink:#DCCBB4;
+  --sg-sub-ink:#D9CCBC; --sg-strong:#F0E4D0; --sg-hair:#B59C7A;
+  --sg-btn-bg:rgba(255,255,255,.07); --sg-btn-ink:#FBF7EF; --sg-btn-line:rgba(181,156,122,.55); --sg-btn-radius:8px;
+  --sg-btn-shadow:inset 0 1px 0 rgba(255,255,255,.10); --sg-btn-b-bg:#F0E4D0; --sg-btn-b-ink:#2E2118;
+  --sg-btn-hov:rgba(255,255,255,.14);
+  --sg-today-bg:#FFFDF9; --sg-today-ink:#2A211A; --sg-today-strong:#2A1E16; --sg-today-span:#3A2A20; --sg-today-line:#D9CEBC;
+  --sg-today-font:'Noto Sans KR','Apple SD Gothic Neo',sans-serif; --sg-today-weight:600; --sg-today-radius:8px;
+  --sg-statwrap-bg:linear-gradient(180deg,#FFFDF9 0%, #F2EBDD 100%); --sg-statwrap-line:#D9CEBC;
+  --sg-statlab-ink:#2A1E16; --sg-em-bg:#E9E0D2; --sg-em-ink:#2A1E16; --sg-em-line:#D9CEBC;
+  --sg-stat-bg:#FFFDF9; --sg-stat-line:#D9CEBC; --sg-stat-b:#2A1E16; --sg-stat-span:#5E5246; --sg-stat-radius:12px;
+  --sg-hot-bg:#E9E0D2; --sg-hot-line:#3A2A20; --sg-hot-b:#2A1E16; --sg-cool-b:#5E5246;
+  --sg-bar-bg:#D9CEBC; --sg-bar-fill:linear-gradient(90deg,#3A2A20 0%, #2A1E16 100%); --sg-bar-radius:2px; --sg-pct-ink:#2A1E16;
+}
+html[data-pg-theme="p9"] .mbr-mast{ border:1px solid #B59C7A; border-radius:12px; background:#3A2A20;
+  box-shadow:0 8px 22px rgba(46,33,24,.26), inset 0 1px 0 rgba(255,255,255,.10); }
+html[data-pg-theme="p9"] .mbr-board{ padding:15px 16px 14px; color:#FBF7EF; border-bottom:1px solid rgba(181,156,122,.75); border-radius:calc(12px - 1px) calc(12px - 1px) 0 0; text-align:left;
+  background:linear-gradient(180deg,#3A2A20 0%, #2E2118 100%); }
+html[data-pg-theme="p9"] .mbr-board-hd{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; }
+html[data-pg-theme="p9"] .mbr-kick{ min-width:0; font-family:'Noto Sans KR','Apple SD Gothic Neo',sans-serif; font-size:10px; font-weight:700; letter-spacing:.16em; color:#DCCBB4; text-transform:uppercase; }
+html[data-pg-theme="p9"] .mbr-vol{ flex:0 0 auto; margin:0; font-family:'Noto Sans KR','Apple SD Gothic Neo',sans-serif; font-size:9px; font-weight:600; letter-spacing:.06em; color:#D9CCBC; background:transparent; border:1px solid rgba(181,156,122,.55); padding:1px 6px; border-radius:2px; box-shadow:none; }
+html[data-pg-theme="p9"] .mbr-sign{ display:flex; flex-direction:column; align-items:flex-start; gap:4px; margin:0 0 2px; padding:0; }
+html[data-pg-theme="p9"] .sg-p9{ display:flex; flex-direction:column; align-items:flex-start; gap:5px; min-width:0; text-align:left; }
+html[data-pg-theme="p9"] .sg-p9 small{ font-family:'Noto Sans KR','Apple SD Gothic Neo',sans-serif; font-size:11px; font-weight:700; letter-spacing:.16em; color:#DCCBB4; line-height:1.3; }
+html[data-pg-theme="p9"] .sg-p9 b{ font-family:'Noto Serif KR','Nanum Myeongjo',serif; font-weight:700; font-size:clamp(28px,8vw,36px); line-height:1.26; letter-spacing:.05em; color:#F0E4D0; }
+html[data-pg-theme="p9"] .mbr-sign::after{ display:none; }
+html[data-pg-theme="p9"] .mbr-board{ padding:20px 18px 19px; }
+html[data-pg-theme="p9"] .mbr-board-hd{ margin-bottom:12px; }
+html[data-pg-theme="p9"] .mbr-board-sub{ font-size:13.4px; line-height:1.9; margin:12px 0 14px; }
+html[data-pg-theme="p9"] .sg-p9 b{ letter-spacing:.05em; }
+html[data-pg-theme="p9"] .mbr-path{ margin-bottom:13px; }
+html[data-pg-theme="p9"] .mbr-today{ padding:11px 13px; line-height:1.7; }
+html[data-pg-theme="p9"] .sg-p9{ display:flex; }
+
+@media (max-width:359px){
+  html[data-pg-theme^="p"] .mbr-board{ padding:13px 13px 12px; }
+  html[data-pg-theme^="p"] .mbr-path .mbr-path-btn{ font-size:10.2px; padding:4px 1px; }
+  html[data-pg-theme^="p"] .mbr-kick .k-opt{ display:none; }
+  html[data-pg-theme="p9"] .mbr-board{ padding:16px 14px 15px; }
+}
 
 } /* @media screen 끝 — 인쇄에는 테마가 한 줄도 닿지 않습니다 */
 </style>
