@@ -1,13 +1,11 @@
-<!-- v2.62 : ⚖️ 3D 구술 고사장 v2 — 문제은행 224문항 탑재 + 오답·개정 팩트체크 62선 · 2026 개정 수치 치트시트 · 상황별 답변 틀 (2026-12-20)
-     ① oral-exam-bank.js v2 — v1 52 + 1차 사전학습 76 + 2차 광범위 학습 96 = 224문항(기출·유튜브·도서·2026 개정 반영, ID 충돌 0건) ·
-        동의어 ALIAS 45→86묶음(부정타·라이 개선·헛스윙·컵인·이견·뒤바뀐 공·도핑·TUE·낙뢰·어르신·119 등 구어 보강) ·
-        오답·개정 팩트체크 62건(1차 38 + 2차 24) · 2026 개정 핵심 수치 치트시트 17항목 ·
-        상황별 답변 틀(프레임 6 · 3분 시간표 · 압박 질문 24 · 돌발 상황 10 · 돌발 질문 50 · 모범 문장 8 · 압박 표현 6).
-     ② oral3d.js v2 — 로비 배지 「총 224문항 수록 (기출·유튜브·도서·2026 개정 반영)」 ·
-        출제 범위 확장(전체 224문항 실전 모의 4문항 추첨 / 약점 집중 / 2026 개정 집중 12 / 돌발·압박 연습 44 / 만화 연계 9 / ①~⑤ 영역별) ·
-        「🔍 오답·개정 팩트체크 62선」 「🧭 2026 개정 수치 치트시트」 「🗣️ 상황별 답변 틀」 빠른 학습 모달(검색·갈래 탭).
+<!-- v2.63 : ⚖️ 3D 구술 고사장 v2 — 문제은행 266문항 확장 (santalsm 자료 집중 학습 신규 42문항 탑재) (2026-12-20)
+     ① oral-exam-bank.js — 기존 v1~v3(52 + 76 + 96) 끝에 v4 42문항(R-66~72(7)·S-28~30(3)·T-64~93(30)·A-39(1)·E-32(1)) 추가 = 266문항(기출·유튜브·도서·2026 개정 반영, ID 충돌 0건) ·
+        v4 = 규정·용어·코스 보강 10(R·S) + 지도법 보강 30(T) + 안전 보강 1(A-39) + 윤리 보강 1(E-32) — meta.count 266 · meta.parts v4(42) · id_ranges.v4 · notes 반영 ·
+        동의어 ALIAS 86묶음 · 오답·개정 팩트체크 62건(1차 38 + 2차 24) · 2026 개정 핵심 수치 치트시트 17항목 · 상황별 답변 틀(프레임 6 · 3분 시간표 · 압박 질문 24 · 돌발 상황 10 · 돌발 질문 50 · 모범 문장 8 · 압박 표현 6) 그대로.
+     ② oral3d.js · 화면 표기 — 로비 배지 「총 266문항 수록 (기출·유튜브·도서·2026 개정 반영)」 · 서브탭 「266문항·3인·3분」 · 진입 배너 「266문항 문제은행」 · 헤더 v2.63 ·
+        출제 범위(전체 266문항 실전 모의 4문항 추첨 / 약점 집중 / 2026 개정 집중 12 / 돌발·압박 연습 44 / 만화 연계 9 / ①~⑤ 영역별) · 빠른 학습 모달(검색·갈래 탭) 그대로.
      ③ 기존 3D 고사장(1인칭 시점·녹색/빨간 통 드래그 추첨·3인 판정관·3분 타이머·카드/마이크 STT/자가채점·IndexedDB parkgolf_oral3d_v1) 무손상.
-     ④ v124-k7f9m2.html · oral-exam-bank.js · oral3d.js 만 바꿨습니다(index.html·booking·tour·marker·comic 그대로). v2.62 / sw v268 -->
+     ④ v124-k7f9m2.html · oral-exam-bank.js · oral3d.js · sw.js 만 바꿨습니다(index.html·booking·tour·marker·comic 그대로). v2.63 / sw v269 -->
 <!-- v2.61 : ✨ 오늘의 아이디어 3종 (9 학교) — 2026-12-20 일요일 아침 브리핑
      ① 💰 16회 단가표 — 가산 안에서 끝나는 주간보호센터 파크골프 강사 매칭
         · 원장용 3분 계산기: 수급자 수(기본 32명) · 1인당 월 급여비용(90~110만 원 슬라이더/입력) → 0.5점(월 16회)·0.25점(월 8회) 예상 가산액,
@@ -13659,7 +13657,7 @@ body.pgbl-on { overflow: hidden !important; }
 </style>
 <style id="pgV262">
 /* ============================================================================
-   v2.62 : ⚖️ 3D 구술 고사장 v2 — 224문항 배지 · 연습 유형 · 빠른 학습 모달
+   v2.63 : ⚖️ 3D 구술 고사장 v2 — 266문항 배지 · 연습 유형 · 빠른 학습 모달
    oral3d.js 가 그리는 요소(o3- 접두사)만을 #tab-cert 아래에서 꾸밉니다.
    ========================================================================== */
 #tab-cert .o3-countbadge { display: inline-block; margin: 6px 0 0; padding: 2px 9px; border-radius: 999px;
@@ -13764,7 +13762,7 @@ body.pgbl-on { overflow: hidden !important; }
   <div class="header-top">
     <img class="brand-logo" src="icons/icon-pro-header.png?v=182" alt="파크골프 AI 프로 — 골드 월계관 마스터스 메달리언" width="40" height="40" decoding="async">
     <div class="title" id="headerTitle">파크골프 경기위원장 조편성</div>
-    <span class="badge-ver">v2.62</span>
+    <span class="badge-ver">v2.63</span>
   </div>
   <div class="sub-status" id="headerStatus">참석 0명 · 선택 홀 0개 · 직전 이력 없음</div>
 </div>
@@ -13819,7 +13817,7 @@ body.pgbl-on { overflow: hidden !important; }
         </div>
         <div class="mbr-board-hd">
           <span class="mbr-kick">CLUBHOUSE · CLASSIC GREEN</span>
-          <span class="mbr-vol" id="mbrVol">v2.62</span>
+          <span class="mbr-vol" id="mbrVol">v2.63</span>
         </div>
         <!-- v1.52b : 🎒 초등학교 가을 운동회 간판 — 만국기 줄 · 청팀/백팀 간판 글씨 · 석회 트랙선 · 단풍잎·호루라기 (전부 인라인 SVG) -->
                 <h2 class="mbr-sign" aria-label="클럽하우스 출석·출전 명단">
@@ -16448,7 +16446,7 @@ body.pgbl-on { overflow: hidden !important; }
       </button>
       <!-- v2.59 : ⚖️ 3D 구술 고사장 — 여덟 번째 칸(넓은 금빛 단추) -->
       <button type="button" class="crt-subtab v24-wide o3-wide-tab" role="tab" id="crtSubTabOr3d" data-sub="or3d" aria-controls="crtSubOr3d" aria-selected="false" tabindex="-1" onclick="crtSub('or3d')" aria-label="3D 구술 고사장">
-        <i>⚖️</i><span>3D 구술 고사장</span><em>224문항·3인·3분</em>
+        <i>⚖️</i><span>3D 구술 고사장</span><em>266문항·3인·3분</em>
       </button>
       </div>
     </nav>
@@ -17011,7 +17009,7 @@ body.pgbl-on { overflow: hidden !important; }
       </div>
     <!-- v2.59 : ⚖️ 3D 구술 고사장 진입 배너 — 3인 판정관 앞에서 실전처럼 뽑아 말하기 -->
     <div class="o3-banner" role="note">
-      <div class="o3-banner-tx"><b>⚖️ 3명 판정관 앞에서 실제로 뽑아 말해 보기</b><span>224문항 문제은행 · 녹색 통(규정) 2장 + 빨간 통(지도방법) 2장 · 3:00 타이머 · 3인 평점 · 빠뜨린 키워드·모범답안까지</span></div>
+      <div class="o3-banner-tx"><b>⚖️ 3명 판정관 앞에서 실제로 뽑아 말해 보기</b><span>266문항 문제은행 · 녹색 통(규정) 2장 + 빨간 통(지도방법) 2장 · 3:00 타이머 · 3인 평점 · 빠뜨린 키워드·모범답안까지</span></div>
       <button type="button" onclick="or3dGo()" id="o3BannerBtn">⚖️ 3D 구술 고사장에서 실전처럼 뽑아 말하기 →</button>
     </div>
     <div class="crt-lab"><b>1</b>AI 성우 3분 구술 모의면접<span class="crt-lab-note">면접관이 묻고, 시간이 흐릅니다</span></div>
@@ -79113,7 +79111,7 @@ html[data-pg-theme="h8"] .field-label{ color:#14533A !important; }
       </section>
     </div>
     <div class="pgt-sheet-ft">
-      <span class="ver">© 2026 파크골프슈퍼마니아 · v2.62</span>
+      <span class="ver">© 2026 파크골프슈퍼마니아 · v2.63</span>
       <button type="button" class="pgt-ok" onclick="pgThemeInfoClose()">확인했습니다</button>
     </div>
   </div>
@@ -92525,7 +92523,7 @@ html[data-pg-theme="p9"] .sg-p9{ display:flex; }
    ============================================================================ */
 (function () {
   "use strict";
-  var VER = "v2.62";                       /* 빌드할 때 v1.70b / v2.57 로 바꿔 넣는다 */
+  var VER = "v2.63";                       /* 빌드할 때 v1.70b / v2.57 로 바꿔 넣는다 */
   var K_STATE = "parkgolf_draw_v1_state";
   var K_SAFE = "parkgolf_safe_state_v1";
   var K_META = "parkgolf_safe_meta_v1";
@@ -93114,7 +93112,7 @@ html[data-pg-theme="p9"] .sg-p9{ display:flex; }
 </script>
 <!-- pg170:end -->
 <!-- pg259:start -->
-<!-- v2.59~2.62 : ⚖️ 3D 구술 고사장 v2 로더 — 서브탭을 처음 열 때 oral-exam-bank.js(224문항) → oral3d.js(3D 엔진) 를 한 번만 불러옵니다.
+<!-- v2.59~2.63 : ⚖️ 3D 구술 고사장 v2 로더 — 서브탭을 처음 열 때 oral-exam-bank.js(266문항) → oral3d.js(3D 엔진) 를 한 번만 불러옵니다.
      IndexedDB parkgolf_oral3d_v1 (attempts·settings·notes) + localStorage 요약 미러. index.html·booking·tour·marker·comic 은 그대로. -->
 <script>
 (function () {
