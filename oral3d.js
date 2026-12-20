@@ -1,9 +1,12 @@
 /* ============================================================================
-   oral3d.js — ⚖️ 3D 구술 고사장 v1 (비밀병기 v2.59)
+   oral3d.js — ⚖️ 3D 구술 고사장 v2 (비밀병기 v2.62 · 문제은행 224문항)
    생활체육지도사 2급 파크골프 구술시험 — 3인 판정관 · 3:00 타이머 · 실제처럼 뽑기
    · 12 자격증 탭의 여덟 번째 서브탭(⚖️ 3D 구술 고사장)을 처음 열 때 한 번만 불러옵니다.
-   · 문제은행은 oral-exam-bank.js(window.ORAL3D_BANK, 52문항) · 3D는 앱 전역 PG3D(Three.js 0.160) ·
-     음성은 PG_TTS(준비된 경우) → speechSynthesis(ko-KR) → 끄기.
+   · 문제은행은 oral-exam-bank.js(window.ORAL3D_BANK, 224문항 · 팩트체크 62선 · 2026 수치 치트시트 · 상황별 답변 틀)
+     · 3D는 앱 전역 PG3D(Three.js 0.160) · 음성은 PG_TTS(준비된 경우) → speechSynthesis(ko-KR) → 끄기.
+   · v2 추가: 총 224문항 배지 · 출제 범위(전체/약점/2026 개정 집중/돌발·압박 연습/영역별/만화 연계)
+     · 빠른 학습 모달(🔍 오답·개정 팩트체크 62선 · 🧭 2026 개정 수치 치트시트 · 🗣️ 상황별 답변 틀).
+   · 기존 3D 고사장(1인칭·통 드래그 추첨·3인 판정관·3분 타이머·카드/마이크 STT/자가채점)은 그대로.
    · 저장: IndexedDB parkgolf_oral3d_v1 (attempts · settings · notes) + localStorage 요약 미러.
    · 외부 3D 모델·MP3 없음 — 모든 메시·텍스처는 코드로 만듭니다.
    ========================================================================== */
@@ -11,20 +14,20 @@
   "use strict";
   if (window.ORAL3D) return;
 
-  var VER = "1.00";
+  var VER = "2.00";
   var DB_NAME = "parkgolf_oral3d_v1", DB_VER = 1;
   var LS_SUM = "pg_oral3d_summary_v1", LS_SET = "pg_oral3d_settings_v1";
   var PASS_LINE = 70;
   var COMIC_IDS = ["R-01", "R-03", "R-05", "R-11", "S-01", "S-03", "E-05", "E-06", "A-06"];
   var MOOD_LABEL = { mild: "😊 온화", standard: "🙂 표준", pressure: "😤 실전 압박" };
   var MODE_LABEL = { card: "🃏 핵심 구술 카드", mic: "🎤 마이크", self: "🗣 자가채점" };
-  var SCOPE_LABEL = { all: "전체", weak: "약점 집중", comic: "만화 연계", a1: "① 경기규칙", a2: "② 용구·규격", a3: "③ 지도법", a4: "④ 안전·응급", a5: "⑤ 윤리·태도" };
+  var SCOPE_LABEL = { all: "전체 실전 모의", weak: "약점 집중", rev: "2026 개정 집중", press: "돌발·압박 연습", comic: "만화 연계", a1: "① 경기규칙", a2: "② 용구·규격", a3: "③ 지도법", a4: "④ 안전·응급", a5: "⑤ 윤리·태도" };
   var GRADE_LABEL = { high: "🏅 우수 합격", pass: "✅ 합격", near: "🟡 아쉽게 불합격", fail: "❌ 불합격" };
   var CUES = ["정의", "처리", "벌타·주의", "지도자 한마디"];
   var OPTS = {
     mood: [["mild", "😊 온화"], ["standard", "🙂 표준"], ["pressure", "😤 실전 압박"]],
     answerMode: [["card", "🃏 핵심 구술 카드"], ["mic", "🎤 마이크로 말하기"], ["self", "🗣 말로 답하고 자가채점"]],
-    scope: [["all", "전체 52문항"], ["weak", "약점 집중"], ["comic", "만화 연계"], ["a1", "① 경기규칙"], ["a2", "② 용구·규격"], ["a3", "③ 지도법"], ["a4", "④ 안전·응급"], ["a5", "⑤ 윤리·태도"]],
+    scope: [["all", "전체 실전 모의"], ["weak", "약점 집중"], ["rev", "2026 개정 집중"], ["press", "돌발·압박 연습"], ["comic", "만화 연계"], ["a1", "① 경기규칙"], ["a2", "② 용구·규격"], ["a3", "③ 지도법"], ["a4", "④ 안전·응급"], ["a5", "⑤ 윤리·태도"]],
     probe: [["on", "켜기 · 문항마다 1개"], ["off", "끄기"]],
     sound: [["ai", "🤖 AI 성우 → 폰 성우"], ["device", "📱 폰 기본 성우"], ["off", "🔇 끄기 (자막만)"]],
     view: [["3d", "🎭 3D 고사장"], ["2d", "🙈 간단 뽑기(2D)"]]
@@ -32,10 +35,11 @@
   var DEF_SET = { no: "0001", name: "", mood: "standard", answerMode: "card", scope: "all", probe: "on", sound: "ai", view: "3d" };
 
   var BANK = null, QS = [], QMAP = {}, ALIAS = [], JUDGES = [], CMT = {}, LINES = {}, VERDICT = {}, SAY = {}, AREAS = {};
+  var FACTS = null, CHEAT = null, FRAMES = null, TIMEPLAN = null, PRESSURE = null, SUDDEN = null, TEMPLATES = null, SUDDEN50 = null, PLINES = null;
   var S = {
     on: true, booted: false, stage: "lobby", settings: null, sess: null, lastResult: null,
     attempts: [], notes: [], pendingQuick: null, quickQ: null,
-    consent: false, recordsOpen: false, loading: false
+    consent: false, recordsOpen: false, loading: false, study: null
   };
   var D = {
     ok: false, failed: false, anim: 0,
@@ -138,6 +142,8 @@
     QS = BANK.questions; QMAP = {};
     QS.forEach(function (q) { QMAP[q.id] = q; });
     ALIAS = BANK.alias || []; JUDGES = BANK.judges || []; CMT = BANK.comments || {}; LINES = BANK.lines || {}; VERDICT = BANK.verdict || {}; SAY = BANK.say || {}; AREAS = BANK.areas || {};
+    FACTS = BANK.facts || null; CHEAT = BANK.cheat || null; FRAMES = BANK.frames || null; TIMEPLAN = BANK.timeplan || null;
+    PRESSURE = BANK.pressure || null; SUDDEN = BANK.sudden || null; TEMPLATES = BANK.templates || null; SUDDEN50 = BANK.sudden50 || null; PLINES = BANK.pressureLines || null;
     return true;
   }
   function boxOf(q) { var p = String(q.id || "").charAt(0); return (p === "R" || p === "S") ? "규정" : "지도방법"; }
@@ -180,11 +186,24 @@
     var w = {}; S.notes.forEach(function (n) { var q = QMAP[n.questionId]; if (q) { var k = areaKey(q); w[k] = (w[k] || 0) + (n.count || 1); } });
     return w;
   }
-  function scopeMatch(q, scope) {
-    if (!scope || scope === "all" || scope === "weak") return true;
+  var PRESS_RE = /압박|돌발|상황|사례|함정|반례|비교/;
+  var REV_RE = /개정/;
+  function isScope(q, scope) {
+    if (scope === "rev") return REV_RE.test(q.freq || "");
+    if (scope === "press") return PRESS_RE.test((q.freq || "") + " " + (q.topic || ""));
     if (scope === "comic") return COMIC_IDS.indexOf(q.id) >= 0;
     if (/^a[1-5]$/.test(scope)) return areaKey(q) === scope;
     return true;
+  }
+  function scopeMatch(q, scope) {
+    if (!scope || scope === "all" || scope === "weak") return true;
+    return isScope(q, scope);
+  }
+  function scopeCount(scope) { var n = 0; QS.forEach(function (q) { if (isScope(q, scope)) n++; }); return n; }
+  function scopeOpts() {
+    var n = QS.length || 0;
+    return [["all", "전체 " + n + "문항 · 실전 모의"], ["weak", "약점 집중"], ["rev", "2026 개정 집중 " + scopeCount("rev")], ["press", "돌발·압박 연습 " + scopeCount("press")],
+      ["comic", "만화 연계 " + scopeCount("comic")], ["a1", "① 경기규칙"], ["a2", "② 용구·규격"], ["a3", "③ 지도법"], ["a4", "④ 안전·응급"], ["a5", "⑤ 윤리·태도"]];
   }
   function recentIds() {
     var ids = {};
@@ -1031,7 +1050,8 @@
         '<div class="o3-hero">' +
           '<div class="o3-crest" aria-hidden="true">⚖️</div>' +
           '<div class="o3-hero-tx"><h3>3D 구술 고사장 <em>금빛 심사장</em></h3>' +
-          '<p class="o3-cap">2026 공개 후기 기준 — 녹색 통(규정) 2장 + 빨간 통(지도방법) 2장 · <b>3:00</b> · 판정관 <b>3인</b> · <b>70점</b> 이상 합격(2026 공고)</p></div>' +
+          '<p class="o3-cap">2026 공개 후기 기준 — 녹색 통(규정) 2장 + 빨간 통(지도방법) 2장 · <b>3:00</b> · 판정관 <b>3인</b> · <b>70점</b> 이상 합격(2026 공고)</p>' +
+          '<p class="o3-countbadge" id="o3CountBadge">총 ' + (QS.length || 0) + '문항 수록 (기출·유튜브·도서·2026 개정 반영)</p></div>' +
         '</div>' +
         '<div id="o3Lobby" class="o3-lobby"></div>' +
         '<div id="o3Stage" class="o3-stage" hidden>' +
@@ -1058,6 +1078,7 @@
           '<div class="o3-modal" id="o3Modal" hidden><div class="o3-modal-box" id="o3ModalBox"></div></div>' +
         '</div>' +
         '<div id="o3ResultWrap" class="o3-resultwrap" hidden></div>' +
+        '<div class="o3-modal" id="o3StudyModal" hidden><div class="o3-modal-box o3-studybox" id="o3StudyBox"></div></div>' +
       '</div>';
     bindRoot();
   }
@@ -1074,6 +1095,10 @@
       var t = ev.target;
       if (t && t.id === "o3No") { S.settings.no = String(t.value || "").replace(/\D/g, "").slice(0, 6) || "0001"; saveSettings(); updateNamePlate(); }
       if (t && t.id === "o3Name") { S.settings.name = String(t.value || "").trim().slice(0, 12); saveSettings(); updateNamePlate(); }
+    });
+    r.addEventListener("input", function (ev) {
+      var t = ev.target;
+      if (t && t.id === "o3StudyQ" && S.study) { S.study.q = String(t.value || ""); paintStudyList(); }
     });
   }
   function updateNamePlate() {
@@ -1107,7 +1132,7 @@
     h += '<div class="o3-row2"><label for="o3No"><b>수험번호</b></label><input id="o3No" inputmode="numeric" maxlength="6" autocomplete="off" value="' + esc(s.no) + '" aria-label="수험번호 (선택, 숫자 1~6자리)">' +
       '<label for="o3Name"><b>성명</b></label><input id="o3Name" type="text" maxlength="12" autocomplete="off" value="' + esc(s.name) + '" placeholder="선택 — 비워도 됩니다" aria-label="성명 (선택)"></div>';
     function chips(grp, label, hint) {
-      var o = OPTS[grp], x = '<div class="o3-grp"><b>' + label + '</b><div class="o3-chips" role="group" aria-label="' + label + '">';
+      var o = grp === "scope" ? scopeOpts() : OPTS[grp], x = '<div class="o3-grp"><b>' + label + '</b><div class="o3-chips" role="group" aria-label="' + label + '">';
       for (var i = 0; i < o.length; i++) {
         var extra = "";
         if (grp === "answerMode" && o[i][0] === "mic" && !micSupported()) extra = " (이 브라우저 미지원)";
@@ -1119,7 +1144,7 @@
     }
     h += chips("mood", "고사장 분위기", "😤 실전 압박 = 무표정·끄덕임 적음·질문 즉시(비하는 없음)");
     h += chips("answerMode", "답변 방식", "🃏 카드 = 조용한 곳에서도 OK · 🎤 마이크 = Chrome 음성인식 · 🗣 자가채점 = 말하고 직접 체크");
-    h += chips("scope", "출제 범위", "①~⑤ 영역은 그 영역 문제로만 뽑습니다 · 만화 연계는 제1화 장면 문제");
+    h += chips("scope", "출제 범위 · 연습 유형", "전체 = 실전 모의 4문항 무작위 추첨 · 개정 = 2026 개정규정 반영 문제 · 돌발·압박 = 사례·함정·압박형 · ①~⑤ = 영역별");
     h += chips("probe", "꼬리질문", "답변을 마치면 판정관이 ‘probes’에서 1개를 더 묻습니다(전체 3분 안)");
     h += chips("sound", "소리", "AI 성우는 이미 준비된 경우에만 — 아니면 폰 성우로 바로 읽습니다 · 끄기 = 자막만");
     h += chips("view", "화면", "3D가 안 되는 기기·저사양이면 간단 뽑기(2D)로 같은 문제를 풉니다");
@@ -1128,6 +1153,11 @@
     h += '<p class="o3-tip">입실 예절 — <b>모자 벗기 · 단정한 복장 · 밝은 목소리로 인사 · 판정관을 보며 말하기</b>. 첫 카드를 펼치는 순간부터 <b>3:00</b>이 흐릅니다.</p>';
     h += '<div class="o3-lobbyfoot"><button type="button" class="o3-sbtn" data-act="rec-toggle" id="o3RecBtn">📊 내 기록·오답 노트</button>' +
       '<button type="button" class="o3-sbtn" data-act="ai-prep" id="o3AiBtn">🤖 AI 성우 준비</button><span class="o3-aist" id="o3AiSt"></span></div>';
+    var nF = (FACTS && FACTS.items) ? FACTS.items.length : 0;
+    h += '<div class="o3-studybar"><b>📚 빠른 학습 — 시험 전 5분</b>' +
+      '<button type="button" class="o3-sbtn gold" data-act="study" data-kind="facts" id="o3StudyFactsBtn">🔍 오답·개정 팩트체크 ' + nF + '선</button>' +
+      '<button type="button" class="o3-sbtn gold" data-act="study" data-kind="cheat" id="o3StudyCheatBtn">🧭 2026 개정 수치 치트시트</button>' +
+      '<button type="button" class="o3-sbtn gold" data-act="study" data-kind="frames" id="o3StudyFramesBtn">🗣️ 상황별 답변 틀</button></div>';
     h += '<div class="o3-records" id="o3Records" hidden></div>';
     h += '<p class="o3-note">※ 이 연습은 공개 기출·예상문제와 협회 경기규칙을 바탕으로 만든 <b>학습용</b>입니다. 실제 시험 문제는 매일 달라질 수 있어요. 합격 기준 70점(2026년 공고).</p>';
     return h;
@@ -1173,6 +1203,120 @@
       h += '</ol>';
     }
     box.innerHTML = h;
+  }
+
+  /* ---------- 빠른 학습 (오답·개정 팩트체크 62선 · 2026 개정 수치 치트시트 · 상황별 답변 틀) ---------- */
+  function studyTabs() {
+    var st = S.study; if (!st) return [];
+    if (st.kind === "facts") {
+      var f = FACTS || { items: [], part1: 0, part2: 0 };
+      return [["all", "전체 " + ((f.items || []).length)], ["p1", "1차 " + (f.part1 || 0)], ["p2", "2차 " + (f.part2 || 0)]];
+    }
+    if (st.kind === "cheat") {
+      var c = CHEAT || { groups: [] };
+      var out = [["all", "전체"]];
+      (c.groups || []).forEach(function (g) { out.push([g, g]); });
+      return out;
+    }
+    return [["frames", "답변 틀 6"], ["time", "3분 시간표"], ["pressure", "압박 질문 24"], ["sudden", "돌발 상황 10"], ["sudden50", "돌발 질문 50"], ["templates", "모범 문장"], ["plines", "압박 표현 6"]];
+  }
+  function openStudy(kind) {
+    S.study = { kind: kind || "facts", tab: (kind === "cheat") ? "all" : (kind === "frames" ? "frames" : "all"), q: "" };
+    var md = $("o3StudyModal"); if (!md) return;
+    paintStudy(); md.hidden = false;
+    var box = $("o3StudyBox"); if (box) { try { box.scrollTop = 0; } catch (e) {} }
+  }
+  function closeStudy() { var md = $("o3StudyModal"); if (md) md.hidden = true; S.study = null; }
+  function paintStudy() {
+    var box = $("o3StudyBox"), st = S.study; if (!box || !st) return;
+    var tabs = studyTabs();
+    var title = st.kind === "facts" ? ((FACTS && FACTS.title) || "오답·개정 팩트체크") : st.kind === "cheat" ? ((CHEAT && CHEAT.title) || "2026 개정 수치 치트시트") : ((FRAMES && FRAMES.title) || "상황별 답변 틀");
+    var sub = st.kind === "facts" ? ((FACTS && FACTS.sub) || "") : st.kind === "cheat" ? ((CHEAT && CHEAT.sub) || "") : ((FRAMES && FRAMES.sub) || "");
+    var ico = st.kind === "facts" ? "🔍 " : st.kind === "cheat" ? "🧭 " : "🗣️ ";
+    var h = '<div class="o3-studyhd"><div><b>' + ico + esc(title) + '</b><span>' + esc(sub) + '</span></div>' +
+      '<button type="button" class="o3-sbtn o3-studyx" data-act="study-close" id="o3StudyClose" aria-label="빠른 학습 닫기">✕ 닫기</button></div>';
+    h += '<div class="o3-stabs" role="tablist" aria-label="빠른 학습 갈래">';
+    tabs.forEach(function (t) {
+      var on = st.tab === t[0];
+      h += '<button type="button" class="o3-stab' + (on ? " on" : "") + '" data-act="study-tab" data-tab="' + esc(t[0]) + '" role="tab" aria-selected="' + (on ? "true" : "false") + '">' + esc(t[1]) + '</button>';
+    });
+    h += '</div>';
+    if (st.kind !== "frames") h += '<input type="search" id="o3StudyQ" class="o3-studyq" inputmode="search" autocomplete="off" placeholder="검색 — 예: 4타, 한 손 퍼팅, 220mm" value="' + esc(st.q || "") + '" aria-label="빠른 학습 검색">';
+    h += '<div id="o3StudyList" class="o3-studylist"></div>';
+    box.innerHTML = h;
+    paintStudyList();
+  }
+  function paintStudyList() {
+    var el = $("o3StudyList"), st = S.study; if (!el || !st) return;
+    var qn = norm(st.q || "");
+    function hit(a) { return !qn || norm(a).indexOf(qn) >= 0; }
+    var h = "", i;
+    if (st.kind === "facts") {
+      var F = FACTS || { items: [] };
+      var items = (F.items || []).filter(function (it) {
+        if (st.tab === "p1" && it.part !== 1) return false;
+        if (st.tab === "p2" && it.part !== 2) return false;
+        return hit([it.myth, it.fact, it.basis, it.src].join(" "));
+      });
+      if (st.tab === "all" && F.tip && !qn) h += '<p class="o3-studyjet">💡 ' + esc(F.tip) + '</p>';
+      h += '<p class="o3-studycnt">' + items.length + '건 표시' + (qn ? ' (검색: ' + esc(st.q) + ')' : '') + '</p>';
+      items.forEach(function (it) {
+        h += '<div class="o3-fact">' +
+          '<div class="o3-fact-top"><span class="o3-fact-n">' + (it.part === 1 ? '#' + esc(it.code || it.n) : '2차 ' + esc(it.code || it.n)) + '</span>' + (it.src ? '<span class="o3-fact-src">' + esc(it.src) + '</span>' : '') + '</div>' +
+          '<div class="o3-fact-myth"><b>❌ 흔한 오개념</b><span>' + esc(it.myth) + '</span></div>' +
+          '<div class="o3-fact-true"><b>✅ 원문 팩트</b><span>' + esc(it.fact) + '</span></div>' +
+          '<div class="o3-fact-basis">근거 · ' + esc(it.basis) + '</div></div>';
+      });
+      if (!items.length) h += '<div class="o3-empty">검색 결과가 없습니다. 다른 낱말로 찾아보세요.</div>';
+      el.innerHTML = h; return;
+    }
+    if (st.kind === "cheat") {
+      var C = CHEAT || { items: [] };
+      var ci = (C.items || []).filter(function (it) {
+        if (st.tab !== "all" && it.g !== st.tab) return false;
+        return hit([it.k, it.v, it.b, it.g].join(" "));
+      });
+      h += '<p class="o3-studycnt">' + ci.length + '건 표시' + (qn ? ' (검색: ' + esc(st.q) + ')' : '') + '</p>';
+      ci.forEach(function (it) {
+        h += '<div class="o3-cheat"><div class="o3-cheat-top"><b>' + esc(it.k) + '</b><span>' + esc(it.g) + '</span></div><p>' + esc(it.v) + '</p><small>조문 · ' + esc(it.b) + '</small></div>';
+      });
+      if (!ci.length) h += '<div class="o3-empty">검색 결과가 없습니다. 다른 낱말로 찾아보세요.</div>';
+      el.innerHTML = h; return;
+    }
+    if (st.tab === "frames") {
+      ((FRAMES && FRAMES.items) || []).forEach(function (f) {
+        h += '<div class="o3-frame"><div class="o3-frame-hd"><b>' + esc(f.name) + '</b><em>' + esc(f.code) + '</em>' + (f.tail ? '<small>' + esc(f.tail) + '</small>' : '') + '</div><ol>';
+        (f.steps || []).forEach(function (s) { h += '<li>' + (s.k ? '<b>' + esc(s.k) + '</b>' : '') + '<span>' + esc(s.v) + '</span></li>'; });
+        h += '</ol>' + (f.note ? '<p class="o3-frame-note">💬 ' + esc(f.note) + '</p>' : '') + '</div>';
+      });
+    } else if (st.tab === "time") {
+      h += '<p class="o3-studycnt">시작 신호부터 3:00 — 문제를 펼치는 순간부터 타이머가 돕니다.</p>';
+      ((TIMEPLAN && TIMEPLAN.rows) || []).forEach(function (r) {
+        h += '<div class="o3-tp"><div class="o3-tp-hd"><b>' + esc(r.seg) + '</b><em>' + esc(r.t) + '</em></div><span>' + esc(r.what) + '</span><small>⏱ ' + esc(r.stop) + '</small></div>';
+      });
+    } else if (st.tab === "pressure") {
+      ((PRESSURE && PRESSURE.rows) || []).forEach(function (r, k) {
+        h += '<div class="o3-pq"><div class="o3-pq-hd"><span>#' + (k + 1) + ' · ' + esc(r.type) + '</span></div><b>“' + esc(r.q) + '”</b>' +
+          '<small>왜 묻나 · ' + esc(r.why) + '</small><p>' + esc(r.a) + '</p></div>';
+      });
+    } else if (st.tab === "sudden") {
+      ((SUDDEN && SUDDEN.rows) || []).forEach(function (r) {
+        h += '<div class="o3-pq"><div class="o3-pq-hd"><span>돌발 #' + esc(r.n) + '</span></div><b>' + esc(r.s) + '</b><p>' + esc(r.a) + '</p></div>';
+      });
+    } else if (st.tab === "sudden50") {
+      ((SUDDEN50 && SUDDEN50.rows) || []).forEach(function (r) {
+        h += '<div class="o3-q50"><b>' + esc(r.n) + '. ' + esc(r.q) + '</b><span>' + esc(r.a) + '</span></div>';
+      });
+    } else if (st.tab === "templates") {
+      ((TEMPLATES && TEMPLATES.rows) || []).forEach(function (r) {
+        h += '<div class="o3-tpl"><b>' + esc(r.k) + '</b><span>' + esc(r.v) + '</span></div>';
+      });
+    } else if (st.tab === "plines") {
+      ((PLINES && PLINES.rows) || []).forEach(function (r) {
+        h += '<div class="o3-pq">' + (r.q ? '<b>' + esc(r.q) + '</b>' : '') + '<p>' + esc(r.a) + '</p></div>';
+      });
+    }
+    el.innerHTML = h;
   }
 
   /* ---------- 고사장 HUD ---------- */
@@ -1436,6 +1580,9 @@
     if (act === "lobby") { leaveSession(); return; }
     if (act === "rec-toggle2") { leaveSession(); S.recordsOpen = true; paintLobby(); return; }
     if (act === "read-all") { readAllModels(); return; }
+    if (act === "study") { openStudy(btn.getAttribute("data-kind")); return; }
+    if (act === "study-tab") { if (S.study) { S.study.tab = btn.getAttribute("data-tab"); paintStudy(); } return; }
+    if (act === "study-close") { closeStudy(); return; }
   }
   function aiPrep() {
     if (!window.PG_TTS) { toast("AI 성우 엔진을 열지 못했습니다 — 폰 성우로 읽습니다."); return; }
@@ -1955,7 +2102,7 @@
     toast(added ? "📝 오답 노트에 " + added + "개를 담았습니다 — 자주 빠뜨리는 것은 로비 [📊 내 기록]에서 볼 수 있어요." : "📝 빠뜨린 키워드·감점 신호가 없어 담을 것이 없습니다. 훌륭해요!");
   }
   function leaveSession() {
-    stopSpeak(); stopMic(); stopTimer(); closeModal();
+    stopSpeak(); stopMic(); stopTimer(); closeModal(); closeStudy();
     var stp = $("o3Stamp"); if (stp) stp.classList.remove("show");
     S.sess = null; S.stage = "lobby"; S.pendingQuick = null;
     var w = $("o3Wrap"); if (w) w.setAttribute("data-stage", "lobby");
@@ -2005,11 +2152,13 @@
         qs: s.qs.map(function (qi) { return { id: qi.q.id, box: qi.box, judge: qi.judge, revealAt: qi.revealAt, answerSec: Math.round((qi.answerSec || 0) * 10) / 10, done: qi.done, probeAsked: qi.probeAsked, via: qi.ans.via, picks: qi.ans.picks.slice(), unknown: qi.ans.unknown, text: qi.ans.text, selfChecks: qi.ans.selfChecks.slice(), submitted: qi.ans.submitted, comp: qi.comp ? { kwRate: qi.comp.kwRate, struct: qi.comp.struct, time: qi.comp.time, att: qi.comp.att, leader: qi.comp.leader, redN: qi.comp.redN } : null }; }),
         result: s.result ? { score: s.result.score, pass: s.result.pass, grade: s.result.gradeKey, judges: s.result.judges.map(function (j) { return j.score; }), reg: s.result.reg, guide: s.result.guide, attemptId: s.result.attemptId } : null
       } : null,
-      attempts: S.attempts.length, notes: S.notes.length
+      attempts: S.attempts.length, notes: S.notes.length,
+      bankCount: QS.length, factsCount: (FACTS && FACTS.items) ? FACTS.items.length : 0, cheatCount: (CHEAT && CHEAT.items) ? CHEAT.items.length : 0,
+      scope: S.settings ? S.settings.scope : null, study: S.study ? { kind: S.study.kind, tab: S.study.tab, q: S.study.q || "" } : null
     };
   }
   window.ORAL3D = {
     version: VER, open: open, quick: function (qid) { open(qid); }, onShow: onShow, onHide: onHide, state: state,
-    _dbg: { D: D, S: S, startSession: startSession, finishExam: finishExam, gradeAll: gradeAll, computeComp: computeComp, QMAP: function () { return QMAP; }, revealScoreBoard: revealScoreBoard }
+    _dbg: { D: D, S: S, startSession: startSession, finishExam: finishExam, gradeAll: gradeAll, computeComp: computeComp, QMAP: function () { return QMAP; }, revealScoreBoard: revealScoreBoard, openStudy: openStudy, closeStudy: closeStudy, scopeMatch: scopeMatch, scopeOpts: scopeOpts, leave: leaveSession }
   };
 })();
