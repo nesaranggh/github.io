@@ -1,4 +1,11 @@
-<!-- v2.64 : 🗳️ 참석 투표 → 조편성 자동 유입 · 📥 투트랙 스코어 취합 (2026-12-23)
+<!-- v2.66 : 🤝 위원장 인수인계 10초 컷 — 📲 다른 폰으로 옮기기 코드·QR에 구글 시트 주소까지 자동 포함 (2026-12-23)
+     ① 📲 다른 폰으로 옮기기(pg170) — 내보내기 payload 에 syncApiUrl(parkgolf_sync_v264.api)을 함께 담습니다(전체 코드·QR 핵심 모드 모두).
+        가져오기 때 syncApiUrl 이 있으면 parkgolf_sync_v264.api 로 자동 복원하고 "명단·규칙과 함께 구글 시트 연결 주소도 옮겨졌습니다!" 안내
+        (확인 창 · 토스트 · 새로고침 뒤 토스트). 예전 이관 코드(시트 주소 없음)도 100% 호환 — 지금 폰의 구글 시트 주소는 지우지 않습니다.
+     ② ⚙️ 구글 시트 연동 설정 창 안 「🤝 다음 위원장 인수인계」 미니 패널 — 모임 공용 구글 계정 추천 팁 ·
+        📦 인수인계 3종 체크(① 공용 계정 로그인 ② 다른 폰으로 옮기기 QR/코드 ③ 경기위원장용 PDF) ·
+        [📲 이관 창 바로 열기] 버튼 → 기존 다른 폰으로 옮기기 모달 바로 열림.
+     ③ 기존 저장 키·수동 조편성·투표·스코어·테마 3트랙·12탭·다른 파일은 한 글자도 건드리지 않았습니다. v2.66 / sw v272 -->
      ① 3 조편성 — [🗳️ 참석 투표 · 링크] 독립 버튼(수동 조편성 위) · [⚙️ 구글 시트]
         · 링크 만들기: 대회명·날짜·마감 → vote.html?e=…&t=…&d=…&names=…&api=… + 카톡 안내문 원클릭 복사
         · 결과 불러오기: 구글 시트(웹 앱 URL) 자동 + 카톡 코드(PGV1:…) 일괄 붙여넣기 → 참석/지각/불참 집계
@@ -13780,7 +13787,7 @@ body.pgbl-on { overflow: hidden !important; }
   <div class="header-top">
     <img class="brand-logo" src="icons/icon-pro-header.png?v=182" alt="파크골프 AI 프로 — 골드 월계관 마스터스 메달리언" width="40" height="40" decoding="async">
     <div class="title" id="headerTitle">파크골프 경기위원장 조편성</div>
-    <span class="badge-ver">v2.64</span>
+    <span class="badge-ver">v2.66</span>
   </div>
   <div class="sub-status" id="headerStatus">참석 0명 · 선택 홀 0개 · 직전 이력 없음</div>
 </div>
@@ -13835,7 +13842,7 @@ body.pgbl-on { overflow: hidden !important; }
         </div>
         <div class="mbr-board-hd">
           <span class="mbr-kick">CLUBHOUSE · CLASSIC GREEN</span>
-          <span class="mbr-vol" id="mbrVol">v2.64</span>
+          <span class="mbr-vol" id="mbrVol">v2.66</span>
         </div>
         <!-- v1.52b : 🎒 초등학교 가을 운동회 간판 — 만국기 줄 · 청팀/백팀 간판 글씨 · 석회 트랙선 · 단풍잎·호루라기 (전부 인라인 SVG) -->
                 <h2 class="mbr-sign" aria-label="클럽하우스 출석·출전 명단">
@@ -79129,7 +79136,7 @@ html[data-pg-theme="h8"] .field-label{ color:#14533A !important; }
       </section>
     </div>
     <div class="pgt-sheet-ft">
-      <span class="ver">© 2026 파크골프슈퍼마니아 · v2.64</span>
+      <span class="ver">© 2026 파크골프슈퍼마니아 · v2.66</span>
       <button type="button" class="pgt-ok" onclick="pgThemeInfoClose()">확인했습니다</button>
     </div>
   </div>
@@ -92541,8 +92548,9 @@ html[data-pg-theme="p9"] .sg-p9{ display:flex; }
    ============================================================================ */
 (function () {
   "use strict";
-  var VER = "v2.64";                       /* 빌드할 때 v1.70b / v2.57 로 바꿔 넣는다 */
+  var VER = "v2.66";                       /* 빌드할 때 v1.70b / v2.57 로 바꿔 넣는다 */
   var K_STATE = "parkgolf_draw_v1_state";
+  var K_SYNC = "parkgolf_sync_v264";          /* v2.66 : 🤝 인수인계 — 구글 시트 웹 앱 주소(api)가 사는 곳 */
   var K_SAFE = "parkgolf_safe_state_v1";
   var K_META = "parkgolf_safe_meta_v1";
   var K_CLEARED = "parkgolf_user_cleared_v1";
@@ -92611,6 +92619,33 @@ html[data-pg-theme="p9"] .sg-p9{ display:flex; }
 
   /* mode: "full" = 💾 전체 데이터 백업과 같은 내용(모든 parkgolf/pg_ 키)
            "core" = state + 핵심 설정 키만 (QR 링크가 길어질 때 QR 전용으로) */
+  /* ── v2.66 : 🤝 위원장 인수인계 — 구글 시트 연결 주소(syncApiUrl) ──
+     · 내보내기: parkgolf_sync_v264.api 가 있으면 payload.syncApiUrl 에 함께 담는다(QR 핵심 모드에도 포함).
+     · 가져오기: syncApiUrl 이 있으면 parkgolf_sync_v264.api 로 되살리고,
+       예전 코드(주소 없음)로는 지금 폰의 시트 주소를 그대로 지킨다. */
+  function syncApiNow() {
+    try {
+      var o = JSON.parse(lsGet(K_SYNC, "null"));
+      if (o && typeof o.api === "string") {
+        var u = o.api.trim();
+        if (/^https?:\/\//i.test(u)) return u;
+      }
+    } catch (e) {}
+    return "";
+  }
+  function syncStoreOf() {
+    try {
+      var o = JSON.parse(lsGet(K_SYNC, "null"));
+      if (o && typeof o === "object") return o;
+    } catch (e) {}
+    return null;
+  }
+  function writeSyncApi(api) {
+    var o = syncStoreOf();
+    if (!o) o = {};
+    o.api = api;
+    try { localStorage.setItem(K_SYNC, JSON.stringify(o)); } catch (e) {}
+  }
   function buildPayload(mode) {
     var st = readState();
     var store = {};
@@ -92619,7 +92654,7 @@ html[data-pg-theme="p9"] .sg-p9{ display:flex; }
       if (mode === "core" && !CORE_KEYS[k]) return;
       store[k] = lsGet(k, "");
     });
-    return {
+    var out = {
       app: "parkgolf-pro",
       kind: "full-data",
       schema: 2,
@@ -92629,6 +92664,10 @@ html[data-pg-theme="p9"] .sg-p9{ display:flex; }
       state: st,
       store: store
     };
+    /* v2.66 : 🤝 구글 시트 웹 앱 주소(parkgolf_sync_v264.api)도 명단·규칙과 함께 담는다 */
+    var syncApi = syncApiNow();
+    if (syncApi) out.syncApiUrl = syncApi;
+    return out;
   }
 
   /* ======================================================================
@@ -92769,7 +92808,14 @@ html[data-pg-theme="p9"] .sg-p9{ display:flex; }
     });
     var at = data.exportedAt || "";
     if (typeof at === "number") at = new Date(at).toISOString();
-    return { state: st, store: store2, counts: countsOf(st), at: String(at), ver: String(data.version || "") };
+    /* v2.66 : 🤝 구글 시트 연결 주소 — 새 코드의 syncApiUrl, 또는 store 안 parkgolf_sync_v264.api */
+    var syncApiUrl = "";
+    if (typeof data.syncApiUrl === "string") syncApiUrl = data.syncApiUrl.trim();
+    if (!syncApiUrl && store2[K_SYNC]) {
+      try { var so = JSON.parse(store2[K_SYNC]); if (so && typeof so.api === "string") syncApiUrl = so.api.trim(); } catch (e) {}
+    }
+    if (syncApiUrl && !/^https?:\/\//i.test(syncApiUrl)) syncApiUrl = "";
+    return { state: st, store: store2, counts: countsOf(st), at: String(at), ver: String(data.version || ""), syncApiUrl: syncApiUrl };
   }
 
   /* ======================================================================
@@ -92799,6 +92845,7 @@ html[data-pg-theme="p9"] .sg-p9{ display:flex; }
   }
   function restoreData(d) {
     snapshotNow();                                   /* 지금 폰 자료 → 안전 사본 */
+    var prevApi = syncApiNow();                      /* v2.66 : 예전 코드(주소 없음)로 지금 구글 시트 주소를 잃지 않게 */
     var st = d.state || {};
     d.store && Object.keys(d.store).forEach(function (k) {
       if (!/^(parkgolf|pg_)/.test(k)) return;
@@ -92806,6 +92853,15 @@ html[data-pg-theme="p9"] .sg-p9{ display:flex; }
       lsSet(k, String(d.store[k]));
     });
     lsSet(K_STATE, JSON.stringify(st));
+    /* v2.66 : 🤝 구글 시트 연결 주소도 명단·규칙과 함께 옮긴다 */
+    var movedApi = (typeof d.syncApiUrl === "string") ? d.syncApiUrl.trim() : "";
+    if (movedApi && /^https?:\/\//i.test(movedApi)) {
+      writeSyncApi(movedApi);
+    } else if (prevApi) {
+      var curSync = syncStoreOf();
+      if (!curSync) writeSyncApi(prevApi);
+      else if (!curSync.api) { curSync.api = prevApi; try { localStorage.setItem(K_SYNC, JSON.stringify(curSync)); } catch (e) {} }
+    }
     if (weightOf(st) <= 0) {
       /* 일부러 빈 자료를 불러온 경우 — 안전 사본·자동 백업이 옛 자료를 되살리지 않게 */
       lsSet(K_CLEARED, String(Date.now()));
@@ -92876,7 +92932,8 @@ html[data-pg-theme="p9"] .sg-p9{ display:flex; }
     var c = payload.counts;
     var sum = $("pgMoveOutSum");
     if (sum) sum.innerHTML = "담을 내용 — 회원 <b>" + c.members + "명</b> · 부부 <b>" + c.couples + "쌍</b> · 기록 <b>" + c.history + "건</b> · 성적 <b>" + c.scores + "건</b><br>한 줄 코드 <b>" + code.length.toLocaleString() + "자</b>" +
-      (qrUrl ? " · QR 링크 <b>" + qrUrl.length.toLocaleString() + "자</b>" + (qrMode === "core" ? " (핵심)" : "") : "");
+      (qrUrl ? " · QR 링크 <b>" + qrUrl.length.toLocaleString() + "자</b>" + (qrMode === "core" ? " (핵심)" : "") : "") +
+      (payload.syncApiUrl ? "<br>🔗 <b>구글 시트 연결 주소 포함</b> — 새 폰에서 시트 연결까지 그대로 옮겨집니다." : "");
     var ta = $("pgMoveCode");
     if (ta) { ta.value = code; try { ta.scrollTop = 0; } catch (e) {} }
     var warn = $("pgMoveOutWarn"), wrap = $("pgMoveQrWrap"), cap = $("pgMoveQrCap");
@@ -92993,7 +93050,8 @@ html[data-pg-theme="p9"] .sg-p9{ display:flex; }
       (nowM > 0
         ? "지금 이 폰의 자료(회원 <b>" + nowM + "명</b>)는 이 새 자료로 바뀝니다. [취소]를 누르면 지금 자료가 그대로 남습니다."
         : "지금 이 폰에는 저장된 자료가 없습니다.") +
-      " [불러오기]를 누르면 그대로 되살아나고 화면을 새로 엽니다.";
+      " [불러오기]를 누르면 그대로 되살아나고 화면을 새로 엽니다." +
+      (d.syncApiUrl ? "<br>🔗 <b>구글 시트 연결 주소</b>도 명단·규칙과 함께 옮겨집니다." : "");
     openModal("pgMoveConfirm");
     vibe(8);
   }
@@ -93007,9 +93065,13 @@ html[data-pg-theme="p9"] .sg-p9{ display:flex; }
     vibe(12);
     try { restoreData(d); } catch (e) { toast("복원에 실패했습니다. 코드를 확인해 주세요."); return; }
     var c = d.counts;
-    toast("📲 다른 폰의 자료를 불러왔습니다 — 회원 " + c.members + "명 · 기록 " + c.history + "건. 화면을 새로 엽니다.");
+    var movedApi = (typeof d.syncApiUrl === "string" && /^https?:\/\//i.test(d.syncApiUrl)) ? 1 : 0;
+    toast(movedApi
+      ? "🤝 명단·규칙과 함께 구글 시트 연결 주소도 옮겨졌습니다! 회원 " + c.members + "명 · 기록 " + c.history + "건."
+      : "📲 다른 폰의 자료를 불러왔습니다 — 회원 " + c.members + "명 · 기록 " + c.history + "건. 화면을 새로 엽니다.");
+    if (movedApi) { try { sessionStorage.setItem("pg_sync_moved_v266", "1"); } catch (e) {} }
     try { window.allowAppExit = true; } catch (e) {}
-    setTimeout(function () { try { location.reload(); } catch (e) {} }, 700);
+    setTimeout(function () { try { location.reload(); } catch (e) {} }, movedApi ? 1400 : 700);
   }
   function confirmNo() {
     var hadHash = /^#pgimport=/i.test(String(location.hash || ""));
@@ -93121,6 +93183,13 @@ html[data-pg-theme="p9"] .sg-p9{ display:flex; }
       window.addEventListener("hashchange", function () {
         try { if (/^#pgimport=/i.test(String(location.hash || "")) && !MOVE.pending) checkHashEntry(); } catch (e) {}
       });
+    } catch (e) {}
+    /* v2.66 : 이관 직후 새로 열린 화면에서 구글 시트 주소도 옮겨졌음을 다시 한 번 알린다 */
+    try {
+      if (sessionStorage.getItem("pg_sync_moved_v266") === "1") {
+        sessionStorage.removeItem("pg_sync_moved_v266");
+        setTimeout(function () { toast("🔗 명단·규칙과 함께 구글 시트 연결 주소도 옮겨졌습니다!"); }, 900);
+      }
     } catch (e) {}
     /* 뒤로가기 가드가 해시를 #pg-app 으로 바꾸지 않도록 해시 진입 중에는 잠시 표시 */
   }
@@ -94944,6 +95013,20 @@ textarea.sync-in { min-height: 76px; font-size: 13.5px; line-height: 1.5; resize
 .sync-steps li { margin-bottom: 3px; }
 .sync-steps b { color: #0f172a; }
 .sync-codebox { max-height: 190px; }
+/* ══════════ v2.66 : 🤝 다음 위원장 인수인계 미니 패널 ══════════ */
+.sync-card.pgho { border: 1.6px solid #86efac; background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 62%); }
+.pgho-hd { display: flex; align-items: center; gap: 9px; margin-bottom: 6px; }
+.pgho-ico { flex: 0 0 auto; width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; font-size: 21px; border-radius: 12px; background: #15803d; color: #fff; box-shadow: 0 2px 0 #0f4725; }
+.pgho-hd b { display: block; font-size: 16px; font-weight: 900; color: #14532d; letter-spacing: -.3px; }
+.pgho-hd small { display: block; font-size: 11.5px; font-weight: 800; color: #4b6355; }
+.pgho-tip { margin: 0 0 8px; padding: 7px 9px; border-radius: 10px; background: #fffbeb; border: 1.3px solid #fcd34d; font-size: 12.5px; font-weight: 800; color: #6b4e0a; line-height: 1.5; }
+.pgho-tip b { color: #7a3b0a; }
+.pgho-mail { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; background: #fff; border: 1px solid #fcd34d; border-radius: 6px; padding: 0 4px; }
+.pgho-chk-t { font-size: 13.5px; font-weight: 900; color: #166534; margin: 2px 0 4px; }
+.pgho-list { margin: 0 0 4px; padding-left: 20px; font-size: 13px; line-height: 1.6; color: #334155; font-weight: 700; }
+.pgho-list li { margin-bottom: 4px; }
+.pgho-list b { color: #0f172a; }
+.pgho-list small { display: block; font-size: 11.5px; font-weight: 800; color: #4b6355; line-height: 1.45; }
 </style>
 <script type="text/plain" id="syncGsSource">
 /**
@@ -96055,6 +96138,16 @@ function poll(round) {
   function syncClose(id) {
     var m = $(id); if (m) m.classList.remove("open");
   }
+  /* ══════════ v2.66 : 🤝 다음 위원장 인수인계 — 이관 창 바로 열기 ══════════ */
+  function syncOpenHandover() {
+    try { syncClose("syncSetModal"); } catch (e) {}
+    setTimeout(function () {
+      try {
+        if (typeof window.pg170Open === "function") window.pg170Open();
+        else toast("📲 다른 폰으로 옮기기 창을 열지 못했습니다. 1 명단·6 기록의 [📲 다른 폰으로 옮기기]를 눌러 주세요.");
+      } catch (e) {}
+    }, 140);
+  }
   function syncOpenVote() {
     ensureRoundDefaults();
     var m = $("syncVoteModal"); if (!m) return;
@@ -96230,6 +96323,18 @@ function poll(round) {
 '    <button type="button" class="sync-btn ghost" onclick="syncClose(\'syncSetModal\')">닫기</button>' +
 '   </div>' +
 '   <p class="sync-hint" id="ssApiStatus">URL을 저장하면 투표 링크에 자동으로 붙어, 회원이 누를 때 바로 시트로 들어갑니다.</p>' +
+'   <div class="sync-card pgho" id="pgHandoverCard">' +
+'    <div class="pgho-hd"><span class="pgho-ico">🤝</span><div><b>다음 위원장 인수인계</b><small>10초 컷 · 시트 주소까지 한 번에</small></div></div>' +
+'    <p class="pgho-tip">💡 <b>모임 공용 구글 계정</b> (<span class="pgho-mail">club-name@gmail.com</span>)으로 시트를 만들면 다음 위원장은 <b>로그인만</b> 하면 시트·PDF를 그대로 이어 씁니다.</p>' +
+'    <div class="pgho-chk-t">📦 인수인계 3종 체크</div>' +
+'    <ol class="pgho-list">' +
+'     <li><b>공용 구글 계정 로그인</b> — 다음 위원장 폰에서 같은 계정으로 로그인</li>' +
+'     <li><b>다른 폰으로 옮기기</b> — 아래 [📲 이관 창 바로 열기] 버튼으로 <b>QR · 코드 한 줄</b> 전달<small>명단·부부·규칙·성적에 <b>구글 시트 연결 주소까지 자동으로</b> 담겨 갑니다</small></li>' +
+'     <li><b>경기위원장용 PDF</b> — 3 조편성 <b>대진표 PDF</b> · 대자보 성적표 PDF를 카톡·파일로 함께 전달</li>' +
+'    </ol>' +
+'    <div class="sync-btns"><button type="button" class="sync-btn green" id="pgHandoverOpenBtn" onclick="syncOpenHandover()">📲 이관 창 바로 열기</button></div>' +
+'    <p class="sync-hint" id="pgHandoverNote">버튼을 누르면 「📲 다른 폰으로 바로 옮기기」 창이 바로 열립니다.</p>' +
+'   </div>' +
 '  </div>' +
 ' </div>' +
 '</div>';
@@ -96286,6 +96391,7 @@ function poll(round) {
   window.syncCopyGs = syncCopyGs;
   window.syncSaveApi = syncSaveApi;
   window.syncTestApi = syncTestApi;
+  window.syncOpenHandover = syncOpenHandover;
 
   window.PGSync = {
     store: function () { return S; },
@@ -96301,7 +96407,7 @@ function poll(round) {
     openVote: syncOpenVote, openScore: syncOpenScore, openSettings: syncOpenSettings,
     applyVotes: syncApplyVotes, undoVotes: syncUndoVotes, activateLate: syncActivateLate,
     applyScores: syncApplyScores, makeLink: syncMakeLink, setView: syncSetView, setTie: syncSetTie,
-    pick: syncPick, poll: pollSheet
+    pick: syncPick, poll: pollSheet, openHandover: syncOpenHandover
   };
 
   /* ══════════ 시작 ══════════ */

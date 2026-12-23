@@ -1,3 +1,13 @@
+/* v272 : 비밀병기 v2.66 — 🤝 위원장 인수인계 10초 컷 (QR·코드에 구글 시트 주소 자동 포함) (2026-12-23)
+   ① 📲 다른 폰으로 옮기기(pg170) — 내보내기 payload 에 syncApiUrl(parkgolf_sync_v264.api)을 함께 담습니다
+      (전체 코드·QR 핵심 모드 모두). 가져오기 때 syncApiUrl 이 있으면 parkgolf_sync_v264.api 로 자동 복원하고
+      "명단·규칙과 함께 구글 시트 연결 주소도 옮겨졌습니다!" 안내(확인 창·토스트·새로고침 뒤 토스트).
+      예전 이관 코드(시트 주소 없음)도 100% 호환 — 지금 폰의 구글 시트 주소를 지우지 않습니다.
+   ② ⚙️ 구글 시트 연동 설정 창 안 「🤝 다음 위원장 인수인계」 미니 패널 — 공용 구글 계정 추천 팁 ·
+      📦 인수인계 3종 체크(① 공용 계정 로그인 ② 다른 폰으로 옮기기 QR/코드 ③ 경기위원장용 PDF) ·
+      [📲 이관 창 바로 열기] 버튼 → 기존 다른 폰으로 옮기기 모달 바로 열림.
+   ③ v124-k7f9m2.html 만 바꿨습니다(vote.html·index.html·booking·tour·marker·comic 그대로).
+      PG_CACHE 를 parkgolf-pro-2026-12-23-v272 로 올렸습니다. */
 /* v271 : vote.html 카카오톡 앱 카드 · 단독 설치형 앱(PWA) 업그레이드 (2026-12-23)
    ① vote.html — 카카오톡 공유 카드(Open Graph: og:image vote-og.png 1200×630 · og:title · og:description · twitter:card) +
       단독 앱(PWA): vote-manifest.json(name 파크골프 투표·스코어 · start_url ./vote.html · standalone · theme #1b5e3c) ·
@@ -611,7 +621,7 @@
    전략: 네트워크 우선(network-first). 항상 최신 파일을 먼저 받고,
         인터넷이 없을 때만 캐시로 대신합니다. (오래된 버전이 눌러앉지 않음) */
 
-var PG_CACHE = "parkgolf-pro-2026-12-23-v271";
+var PG_CACHE = "parkgolf-pro-2026-12-23-v272";
 /* v190 : 비밀병기 v1.89 — ① [⛳ 8 공략] 성우 바·AI 캐디 [🎯 샷·상황별 듣기] 모두 성우 선택(6명 + AI/폰 엔진)을
    맨 위에 두고 그 바로 아래에 [⚡ 읽기 속도] 배속 칸을 붙였습니다(팟캐스트 1.01×·구장공략 1.0× 독립 유지).
    ② AI 캐디 위 탭을 세 칸 — [🎧 구장 전체듣기] [🎙️ 핵심요약(팟캐스트)] [🎯 샷·상황별 듣기].
