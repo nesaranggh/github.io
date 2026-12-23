@@ -3,10 +3,50 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#14532d">
+<meta name="theme-color" content="#1b5e3c">
+<meta name="description" content="설치·로그인 없이 이름 고르고 터치 한 번! 참석 투표와 스코어 제출을 간편하게.">
 <title>파크골프 참석 투표 · 스코어 제출</title>
+
+<!-- v2.65 : 카카오톡 공유 카드(Open Graph 미리보기) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="파크골프 투표·스코어">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="⛳ 파크골프 참석 투표 · 스코어 제출">
+<meta property="og:description" content="설치·로그인 없이 이름 고르고 터치 한 번! 참석 투표와 스코어 제출을 간편하게.">
+<meta property="og:image" content="https://nesaranggh.github.io/github.io/vote-og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="파크골프 참석 투표 · 스코어 제출 — 설치·로그인 없이 터치 한 번으로 간편하게!">
+<meta property="og:url" content="https://nesaranggh.github.io/github.io/vote.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="⛳ 파크골프 참석 투표 · 스코어 제출">
+<meta name="twitter:description" content="설치·로그인 없이 이름 고르고 터치 한 번! 참석 투표와 스코어 제출을 간편하게.">
+<meta name="twitter:image" content="https://nesaranggh.github.io/github.io/vote-og.png">
+
+<!-- v2.65 : 단독 설치형 앱(PWA) -->
+<link rel="manifest" href="vote-manifest.json?v=271">
+<link rel="icon" type="image/png" sizes="192x192" href="vote-icon-192.png?v=271">
+<link rel="icon" type="image/png" sizes="512x512" href="vote-icon-512.png?v=271">
+<link rel="apple-touch-icon" sizes="180x180" href="vote-icon-192.png?v=271">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="파크골프투표">
+<script>
+/* beforeinstallprompt 는 로드 직후에 올 수 있어 미리 잡아 둡니다. */
+window.__vpDeferredPrompt = null;
+window.addEventListener("beforeinstallprompt", function (e) {
+  e.preventDefault();
+  window.__vpDeferredPrompt = e;
+  try { window.dispatchEvent(new Event("vp-installable")); } catch (err) {}
+});
+window.addEventListener("appinstalled", function () {
+  try { window.dispatchEvent(new Event("vp-installed")); } catch (err) {}
+});
+</script>
 <!-- =====================================================================
      v2.64 · 🗳️ 참석 투표 · 📥 투트랙 스코어 제출 (회원용 가벼운 페이지)
+     v2.65 · 카카오톡 공유 카드(OG) + 단독 설치형 앱(PWA) — vote-manifest.json · vote-icon-192/512.png · vote-og.png
      · 설치·로그인 0 — 카톡 링크만 눌러 이름 고르고 버튼 한 번.
      · 구글 시트(웹 앱 URL)가 링크에 있으면 자동 전송, 없거나 통신이 약하면
        카톡에 붙여넣을 코드(PGV1:… · PGS1:…)를 바로 만들어 준다. 실패 없음.
@@ -144,6 +184,34 @@
   .vp-alert.on { transform: translateX(-50%) translateY(0); opacity: 1; visibility: visible; }
   .vp-hidden { display: none !important; }
   .vp-role-note { font-size: 12.5px; color: #5b6b61; font-weight: 700; margin: 2px 0 8px; }
+  /* ── v2.65 · 📲 바탕화면에 앱으로 두기 (PWA 설치 안내) ── */
+  .vp-install { max-width: 640px; margin: 10px auto 0; padding: 0 14px; }
+  .vp-install-pill {
+    width: 100%; min-height: 44px; border-radius: 14px; border: 1.5px solid #b9d6c1;
+    background: #eef7f0; color: #14532d; font-family: inherit; font-size: 15px; font-weight: 900;
+    display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; padding: 6px 10px;
+  }
+  .vp-install-pill .vp-install-caret { font-size: 12px; transition: transform .2s ease; }
+  .vp-install-pill[aria-expanded="true"] .vp-install-caret { transform: rotate(180deg); }
+  .vp-install-box {
+    margin-top: 8px; border-radius: 16px; border: 1.5px solid #b9d6c1; background: #fff;
+    padding: 12px 14px 14px; box-shadow: 0 4px 14px rgba(20,83,45,.08);
+  }
+  .vp-install-lead { margin: 0 0 6px; font-size: 14.5px; font-weight: 800; color: #1f3a2a; line-height: 1.5; }
+  .vp-install-steps { margin: 0 0 8px; padding: 0; list-style: none; counter-reset: vpi; }
+  .vp-install-steps li { position: relative; padding: 4px 0 4px 30px; font-size: 14.5px; font-weight: 700; color: #2f4738; line-height: 1.5; }
+  .vp-install-steps li::before {
+    counter-increment: vpi; content: counter(vpi);
+    position: absolute; left: 0; top: 4px; width: 22px; height: 22px; border-radius: 50%;
+    background: #14532d; color: #fff; font-size: 12.5px; font-weight: 900; text-align: center; line-height: 22px;
+  }
+  .vp-install-steps b { color: #14532d; }
+  .vp-install-go {
+    width: 100%; min-height: 52px; border: 0; border-radius: 14px; background: #14532d; color: #fff;
+    font-family: inherit; font-size: 17px; font-weight: 900; cursor: pointer; box-shadow: 0 3px 0 #0b3a1e;
+  }
+  .vp-install-go:active { transform: translateY(2px); box-shadow: 0 1px 0 #0b3a1e; }
+  .vp-install-note { margin: 8px 0 0; font-size: 12.5px; font-weight: 700; color: #5b6b61; line-height: 1.5; }
   @media (max-width: 360px) {
     .vp-head h1 { font-size: 21px; }
     .vp-big { font-size: 18px; min-height: 84px; }
@@ -160,6 +228,19 @@
   <h1 id="vpTitle">참석 투표</h1>
   <p class="vp-meta" id="vpMeta"></p>
 </header>
+
+<!-- v2.65 · 📲 바탕화면에 앱으로 두기 (접이식 안내) -->
+<div class="vp-install" id="vpInstall">
+  <button type="button" class="vp-install-pill" id="vpInstallPill" aria-expanded="false" aria-controls="vpInstallBox" onclick="vpToggleInstall()">
+    <span aria-hidden="true">📲</span> 바탕화면에 앱으로 두기 <span class="vp-install-caret" aria-hidden="true">▾</span>
+  </button>
+  <div class="vp-install-box vp-hidden" id="vpInstallBox">
+    <p class="vp-install-lead" id="vpInstallLead"></p>
+    <ol class="vp-install-steps vp-hidden" id="vpInstallSteps"></ol>
+    <button type="button" class="vp-install-go vp-hidden" id="vpInstallGo" onclick="vpInstallGo()">📲 앱으로 설치하기</button>
+    <p class="vp-install-note" id="vpInstallNote"></p>
+  </div>
+</div>
 
 <nav class="vp-tabs" role="tablist" aria-label="참석 투표와 스코어 제출">
   <button id="tabVote" class="on" role="tab" aria-selected="true" onclick="showTab('vote')">🗳️ 참석 투표</button>
@@ -251,15 +332,36 @@
   function esc(v) { return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]; }); }
 
   /* ── 주소에 담긴 값 읽기 ── */
-  var Q = {};
-  try {
-    var qs = String(location.search || "").replace(/^\?/, "").split("&");
-    for (var qi = 0; qi < qs.length; qi++) {
-      if (!qs[qi]) continue;
-      var kv = qs[qi].split("=");
-      Q[decodeURIComponent(kv[0] || "")] = decodeURIComponent((kv.slice(1).join("=") || "").replace(/\+/g, " "));
+  function parseQueryString(qstr) {
+    var out = {};
+    var parts = String(qstr || "").replace(/^\?/, "").split("&");
+    for (var i = 0; i < parts.length; i++) {
+      if (!parts[i]) continue;
+      var kv = parts[i].split("=");
+      try { out[decodeURIComponent(kv[0] || "")] = decodeURIComponent((kv.slice(1).join("=") || "").replace(/\+/g, " ")); } catch (e) {}
     }
-  } catch (e) {}
+    return out;
+  }
+  var Q = parseQueryString(location.search);
+  /* v2.65 : 홈 화면 아이콘(단독 앱)으로 열면 주소에 회차 값이 없어요.
+     마지막으로 연 투표 링크의 주소값을 기억해 두었다가 그대로 이어 씁니다. */
+  var LASTQ_KEY = "pg_vote_lastq_v1";
+  var toParam = Q.to;
+  var hasQuery = !!(Q.e || Q.t || Q.d || Q.names || Q.api);
+  if (hasQuery) {
+    try { localStorage.setItem(LASTQ_KEY, String(location.search || "").replace(/^\?/, "")); } catch (e) {}
+  } else {
+    try {
+      var savedQ = localStorage.getItem(LASTQ_KEY);
+      if (savedQ) {
+        var SQ = parseQueryString(savedQ);
+        if (SQ.e || SQ.t || SQ.d || SQ.names || SQ.api) {
+          Q = SQ;
+          if (toParam && !Q.to) Q.to = toParam;
+        }
+      }
+    } catch (e) {}
+  }
   var ROUND = String(Q.e || "").trim();
   var TITLE = String(Q.t || "").trim() || "파크골프 라운딩";
   var DATE = String(Q.d || "").trim();
@@ -670,6 +772,98 @@
     encodeVote: encodeVote, encodeScore: encodeScore, b64e: b64e, b64d: b64d,
     setState: function (o) { if (o.name) $("nameInput").value = o.name; }
   };
+})();
+</script>
+<script>
+/* v2.65 · 📲 바탕화면에 앱으로 두기 (PWA 설치 안내) + 서비스 워커 등록
+   · Android beforeinstallprompt 가 오면 원탭 [📲 앱으로 설치하기] 버튼
+   · 카카오톡 인앱 브라우저면 "오른쪽 아래 ⋮ → 다른 브라우저로 열기(크롬) → 홈 화면에 추가" 2줄 안내
+   · 이미 앱(standalone)으로 열었으면 안내를 숨깁니다. */
+(function () {
+  "use strict";
+  function $(id) { return document.getElementById(id); }
+  var wrap = $("vpInstall"), pill = $("vpInstallPill"), box = $("vpInstallBox");
+  if (wrap && pill && box) {
+    var ua = String(navigator.userAgent || "");
+    var isStandalone = false;
+    try {
+      isStandalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+    } catch (e) {}
+    if (isStandalone) wrap.style.display = "none";
+    var isKakao = /kakaotalk/i.test(ua);
+    var isIOS = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    var open = false;
+
+    var toast = function (msg) {
+      var a = $("vpAlert"); if (!a) return;
+      a.textContent = msg; a.classList.add("on");
+      clearTimeout(toast._t); toast._t = setTimeout(function () { a.classList.remove("on"); }, 2600);
+    };
+    var hasPrompt = function () { return !!(window.__vpDeferredPrompt && typeof window.__vpDeferredPrompt.prompt === "function"); };
+
+    var render = function () {
+      var lead = $("vpInstallLead"), steps = $("vpInstallSteps"), go = $("vpInstallGo"), note = $("vpInstallNote");
+      if (!lead || !steps || !go || !note) return;
+      if (hasPrompt() && !isKakao) {
+        lead.innerHTML = "한 번만 설치해 두면 <b>바탕화면 아이콘</b>으로 바로 열려요.";
+        steps.innerHTML = ""; steps.classList.add("vp-hidden");
+        go.classList.remove("vp-hidden");
+        note.textContent = "설치하지 않아도 지금 화면 그대로 쓸 수 있어요.";
+      } else if (isKakao) {
+        lead.innerHTML = "<b>카카오톡</b>으로 열었을 때는 이렇게 두 줄이면 돼요.";
+        steps.innerHTML = "<li>오른쪽 아래 <b>⋮</b> → <b>다른 브라우저로 열기</b> → <b>크롬</b></li>" +
+                         "<li>크롬에서 오른쪽 위 <b>⋮</b> → <b>홈 화면에 추가</b></li>";
+        steps.classList.remove("vp-hidden"); go.classList.add("vp-hidden");
+        note.textContent = "홈 화면에 추가한 뒤에는 바탕화면 아이콘을 눌러 바로 열려요. 설치·로그인 없이도 지금처럼 쓸 수 있어요.";
+      } else if (isIOS) {
+        lead.innerHTML = "아이폰에서는 이렇게 두면 돼요.";
+        steps.innerHTML = "<li>아래 <b>공유</b> 버튼(⬆️) 누르기</li><li><b>홈 화면에 추가</b> 고르기</li>";
+        steps.classList.remove("vp-hidden"); go.classList.add("vp-hidden");
+        note.textContent = "홈 화면에 추가한 뒤에는 바탕화면 아이콘을 눌러 바로 열려요. 설치·로그인 없이도 지금처럼 쓸 수 있어요.";
+      } else {
+        lead.innerHTML = "브라우저 메뉴에서 <b>홈 화면에 추가</b>를 골라 주세요.";
+        steps.innerHTML = "<li>오른쪽 위 <b>⋮</b> 누르기</li><li><b>홈 화면에 추가</b>(또는 앱 설치) 고르기</li>";
+        steps.classList.remove("vp-hidden"); go.classList.add("vp-hidden");
+        note.textContent = "홈 화면에 추가한 뒤에는 바탕화면 아이콘을 눌러 바로 열려요. 설치·로그인 없이도 지금처럼 쓸 수 있어요.";
+      }
+    };
+    window.vpToggleInstall = function () {
+      open = !open;
+      box.classList.toggle("vp-hidden", !open);
+      pill.setAttribute("aria-expanded", open ? "true" : "false");
+      if (open) render();
+    };
+    window.vpInstallGo = function () {
+      var p = window.__vpDeferredPrompt;
+      if (!p || typeof p.prompt !== "function") { render(); return; }
+      window.__vpDeferredPrompt = null;
+      try {
+        p.prompt();
+        if (p.userChoice && p.userChoice.then) {
+          p.userChoice.then(function (choice) {
+            if (choice && choice.outcome === "accepted") toast("📲 바탕화면에 설치했어요!");
+            render();
+          });
+        }
+      } catch (e) {}
+      render();
+    };
+    window.addEventListener("vp-installable", function () { if (open) render(); });
+    window.addEventListener("vp-installed", function () {
+      wrap.style.display = "none"; open = false;
+      toast("📲 바탕화면에 앱으로 두었어요!");
+    });
+    render();
+  }
+
+  /* 서비스 워커 등록 — 기존 sw.js 를 그대로 공유합니다(오프라인·정식 앱 설치 지원). */
+  try {
+    if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("sw.js").catch(function () {});
+      });
+    }
+  } catch (e) {}
 })();
 </script>
 </body>

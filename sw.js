@@ -1,3 +1,13 @@
+/* v271 : vote.html 카카오톡 앱 카드 · 단독 설치형 앱(PWA) 업그레이드 (2026-12-23)
+   ① vote.html — 카카오톡 공유 카드(Open Graph: og:image vote-og.png 1200×630 · og:title · og:description · twitter:card) +
+      단독 앱(PWA): vote-manifest.json(name 파크골프 투표·스코어 · start_url ./vote.html · standalone · theme #1b5e3c) ·
+      vote-icon-192.png / vote-icon-512.png · apple-touch-icon · mobile-web-app-capable.
+   ② vote.html 안 「📲 바탕화면에 앱으로 두기」 접이식 안내 — Android beforeinstallprompt 원탭 설치 ·
+      카카오톡 인앱 브라우저 2줄 안내(⋮ → 다른 브라우저로 열기(크롬) → 홈 화면에 추가) · standalone 이면 숨김 · 서비스 워커 등록.
+   ③ 투표·스코어·구글 시트 전송·PGV1:/PGS1: 코드 로직 그대로. 홈 화면 아이콘(주소값 없음)으로 열면
+      마지막 투표 링크의 주소값(localStorage pg_vote_lastq_v1)을 이어 씁니다.
+   ④ PG_PRECACHE 에 vote-manifest.json · vote-icon-192.png · vote-icon-512.png · vote-og.png 추가.
+      PG_CACHE 를 parkgolf-pro-2026-12-23-v271 로 올렸습니다. */
 /* v270 : 비밀병기 v2.64 — 🗳️ 참석 투표 → 조편성 자동 유입 · 📥 투트랙 스코어 취합 (2026-12-23)
    ① 3 조편성 [🗳️ 참석 투표 · 링크] — 투표 링크(vote.html?e=…&names=…&api=…)·카톡 안내문 복사 · 구글 시트/카톡 코드(PGV1:…) 취합
       → 참석/지각/불참 집계 · 1 명단 이름 자동 매칭(부부·신입·등급) · 덮어쓰기/추가 병합 · 되돌리기 · 지각 배려 3인조 연결.
@@ -601,7 +611,7 @@
    전략: 네트워크 우선(network-first). 항상 최신 파일을 먼저 받고,
         인터넷이 없을 때만 캐시로 대신합니다. (오래된 버전이 눌러앉지 않음) */
 
-var PG_CACHE = "parkgolf-pro-2026-12-23-v270";
+var PG_CACHE = "parkgolf-pro-2026-12-23-v271";
 /* v190 : 비밀병기 v1.89 — ① [⛳ 8 공략] 성우 바·AI 캐디 [🎯 샷·상황별 듣기] 모두 성우 선택(6명 + AI/폰 엔진)을
    맨 위에 두고 그 바로 아래에 [⚡ 읽기 속도] 배속 칸을 붙였습니다(팟캐스트 1.01×·구장공략 1.0× 독립 유지).
    ② AI 캐디 위 탭을 세 칸 — [🎧 구장 전체듣기] [🎙️ 핵심요약(팟캐스트)] [🎯 샷·상황별 듣기].
@@ -639,7 +649,7 @@ var PG_CACHE = "parkgolf-pro-2026-12-23-v270";
    저장소 1GB 초과에 대응해 이 구장은 녹음 MP3를 만들지 않고, v1.83의 🤖 Supertonic 실시간 AI 성우·📱 폰 기본 성우가
    36홀 전체·티샷·어프로치·퍼팅·AI 캐디를 그 자리에서 읽습니다(STRATEGY_AUDIO_MAP 빈 목록 → 없는 MP3 요청 없음).
    현장감 일러스트 5장은 assets/uljin_wangpicheon/ 에서 같은 출처 GET 이라 자동 캐시됩니다. */
-var PG_PRECACHE = ["./icons/icon-pro-192.png", "./icons/icon-pro-header.png", "./icons/icon-draw-header.png", "./icons/icon-booking-header.png", "./notices/gathering_illust.webp", "./pg-tts.js?v=189", "./tour.html", "./tour_db.json", "./manifest-tour.json", "./oral-exam-bank.js", "./oral3d.js", "./vote.html"]; /* v264 : 3D 구술 고사장 모듈 2개 · v270 : 회원용 vote.html 추가 */
+var PG_PRECACHE = ["./icons/icon-pro-192.png", "./icons/icon-pro-header.png", "./icons/icon-draw-header.png", "./icons/icon-booking-header.png", "./notices/gathering_illust.webp", "./pg-tts.js?v=189", "./tour.html", "./tour_db.json", "./manifest-tour.json", "./oral-exam-bank.js", "./oral3d.js", "./vote.html", "./vote-manifest.json", "./vote-icon-192.png", "./vote-icon-512.png", "./vote-og.png"]; /* v264 : 3D 구술 고사장 모듈 2개 · v270 : 회원용 vote.html 추가 · v271 : vote PWA 매니페스트·아이콘·OG 이미지 */
 
 self.addEventListener("install", function (event) {
   self.skipWaiting();
