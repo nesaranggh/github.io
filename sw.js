@@ -1,3 +1,11 @@
+/* v270 : 비밀병기 v2.64 — 🗳️ 참석 투표 → 조편성 자동 유입 · 📥 투트랙 스코어 취합 (2026-12-23)
+   ① 3 조편성 [🗳️ 참석 투표 · 링크] — 투표 링크(vote.html?e=…&names=…&api=…)·카톡 안내문 복사 · 구글 시트/카톡 코드(PGV1:…) 취합
+      → 참석/지각/불참 집계 · 1 명단 이름 자동 매칭(부부·신입·등급) · 덮어쓰기/추가 병합 · 되돌리기 · 지각 배려 3인조 연결.
+   ② 4 성적집계 [📥 온라인/코드 성적 취합] — 상세(홀별)/간편(코스 합계) · 개인/조장 대표 · 조장 확정본 우선 + ✓일치/⚠️불일치 배지 ·
+      상세/간편/통합 전환 · 동타 백카운트(D→C→B→A, 상세는 D9→…→A1)·공동 순위·연장자(생년) · 4 성적 입력칸 반영.
+   ③ ⚙️ 구글 시트 연동 설정(Code.gs 내장·원클릭 복사·연결 테스트) + 회원용 경량 페이지 vote.html 신설(PG_PRECACHE 추가).
+   ④ 새 저장 키 1개(parkgolf_sync_v264)만 추가. 기존 저장 키·수동 조편성·성적·IndexedDB·테마 3트랙·다른 탭 무손상.
+      PG_CACHE 를 parkgolf-pro-2026-12-23-v270 으로 올렸습니다. */
 /* v269 : 비밀병기 v2.63 — ⚖️ 3D 구술 고사장 v2 — 문제은행 266문항 확장 (santalsm 자료 집중 학습 신규 42문항 탑재).
    ① oral-exam-bank.js — 기존 v1~v3(52 + 76 + 96) 끝에 v4 42문항(R-66~72(7)·S-28~30(3)·T-64~93(30)·A-39(1)·E-32(1)) 추가 = 266문항(ID 충돌 0건) ·
       meta.count 266 · meta.parts v4(42) · id_ranges.v4 · notes 갱신. ALIAS·판정관 코멘트·팩트체크 62선·치트시트·상황별 답변 틀은 그대로.
@@ -593,7 +601,7 @@
    전략: 네트워크 우선(network-first). 항상 최신 파일을 먼저 받고,
         인터넷이 없을 때만 캐시로 대신합니다. (오래된 버전이 눌러앉지 않음) */
 
-var PG_CACHE = "parkgolf-pro-2026-12-20-v269";
+var PG_CACHE = "parkgolf-pro-2026-12-23-v270";
 /* v190 : 비밀병기 v1.89 — ① [⛳ 8 공략] 성우 바·AI 캐디 [🎯 샷·상황별 듣기] 모두 성우 선택(6명 + AI/폰 엔진)을
    맨 위에 두고 그 바로 아래에 [⚡ 읽기 속도] 배속 칸을 붙였습니다(팟캐스트 1.01×·구장공략 1.0× 독립 유지).
    ② AI 캐디 위 탭을 세 칸 — [🎧 구장 전체듣기] [🎙️ 핵심요약(팟캐스트)] [🎯 샷·상황별 듣기].
@@ -631,7 +639,7 @@ var PG_CACHE = "parkgolf-pro-2026-12-20-v269";
    저장소 1GB 초과에 대응해 이 구장은 녹음 MP3를 만들지 않고, v1.83의 🤖 Supertonic 실시간 AI 성우·📱 폰 기본 성우가
    36홀 전체·티샷·어프로치·퍼팅·AI 캐디를 그 자리에서 읽습니다(STRATEGY_AUDIO_MAP 빈 목록 → 없는 MP3 요청 없음).
    현장감 일러스트 5장은 assets/uljin_wangpicheon/ 에서 같은 출처 GET 이라 자동 캐시됩니다. */
-var PG_PRECACHE = ["./icons/icon-pro-192.png", "./icons/icon-pro-header.png", "./icons/icon-draw-header.png", "./icons/icon-booking-header.png", "./notices/gathering_illust.webp", "./pg-tts.js?v=189", "./tour.html", "./tour_db.json", "./manifest-tour.json", "./oral-exam-bank.js", "./oral3d.js"]; /* v264 : ⚖️ 3D 구술 고사장 지연 로드 모듈 2개 추가 */
+var PG_PRECACHE = ["./icons/icon-pro-192.png", "./icons/icon-pro-header.png", "./icons/icon-draw-header.png", "./icons/icon-booking-header.png", "./notices/gathering_illust.webp", "./pg-tts.js?v=189", "./tour.html", "./tour_db.json", "./manifest-tour.json", "./oral-exam-bank.js", "./oral3d.js", "./vote.html"]; /* v264 : 3D 구술 고사장 모듈 2개 · v270 : 회원용 vote.html 추가 */
 
 self.addEventListener("install", function (event) {
   self.skipWaiting();

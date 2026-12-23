@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14532d">
+<title>파크골프 참석 투표 · 스코어 제출</title>
+<!-- =====================================================================
+     v2.64 · 🗳️ 참석 투표 · 📥 투트랙 스코어 제출 (회원용 가벼운 페이지)
+     · 설치·로그인 0 — 카톡 링크만 눌러 이름 고르고 버튼 한 번.
+     · 구글 시트(웹 앱 URL)가 링크에 있으면 자동 전송, 없거나 통신이 약하면
+       카톡에 붙여넣을 코드(PGV1:… · PGS1:…)를 바로 만들어 준다. 실패 없음.
+     · 외부 라이브러리·CDN·폰트 없음(오프라인에서도 화면은 그대로).
+     ===================================================================== -->
+<style>
+  :root {
+    --green: #14532d;
+    --green2: #166534;
+    --green-soft: #dcfce7;
+    --lime: #65a30d;
+    --cream: #f7f5ec;
+    --paper: #ffffff;
+    --ink: #14261c;
+    --muted: #5b6b61;
+    --line: #d8e3da;
+    --amber: #b45309;
+    --amber-soft: #fef3c7;
+    --red: #b91c1c;
+    --red-soft: #fee2e2;
+    --indigo: #3730a3;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    font-size: 17px;
+    line-height: 1.5;
+    word-break: keep-all;
+    padding-bottom: 40px;
+  }
+  .vp-head {
+    background: linear-gradient(150deg, #14532d 0%, #166534 55%, #3f6212 100%);
+    color: #f8fff9;
+    padding: 20px 16px 16px;
+    border-radius: 0 0 22px 22px;
+    box-shadow: 0 6px 18px rgba(20, 83, 45, .22);
+  }
+  .vp-kicker { font-size: 12.5px; font-weight: 800; letter-spacing: .5px; opacity: .85; }
+  .vp-head h1 { margin: 5px 0 4px; font-size: 24px; line-height: 1.25; letter-spacing: -.6px; font-weight: 900; }
+  .vp-meta { margin: 0; font-size: 15px; font-weight: 700; color: #d9f99d; line-height: 1.55; }
+  .vp-meta .late { color: #fde68a; }
+  .vp-tabs {
+    display: flex; gap: 8px; padding: 12px 14px 0; max-width: 640px; margin: 0 auto;
+  }
+  .vp-tabs button {
+    flex: 1 1 0; min-height: 52px; border-radius: 14px 14px 0 0;
+    border: 1.5px solid var(--line); border-bottom: 0;
+    background: #eef3ee; color: #3b4b41; font-weight: 900; font-size: 16px;
+    font-family: inherit; cursor: pointer; padding: 6px 8px;
+  }
+  .vp-tabs button.on { background: var(--paper); color: var(--green); border-color: #9cc7a8; border-bottom: 3px solid var(--paper); box-shadow: 0 -2px 8px rgba(20,83,45,.08); }
+  main { max-width: 640px; margin: 0 auto; padding: 0 14px; }
+  section { background: var(--paper); border: 1.5px solid var(--line); border-radius: 0 0 18px 18px; padding: 14px 14px 18px; }
+  .vp-step { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 900; color: var(--green); margin: 12px 0 8px; }
+  .vp-step:first-child { margin-top: 2px; }
+  .vp-step b { display: inline-flex; width: 26px; height: 26px; border-radius: 50%; background: var(--green); color: #fff; align-items: center; justify-content: center; font-size: 14px; }
+  .vp-names { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 7px; }
+  .vp-names button {
+    min-height: 48px; border-radius: 12px; border: 1.5px solid #c9d8cc; background: #f8fbf8;
+    font-family: inherit; font-size: 17px; font-weight: 800; color: #1f3a2a; cursor: pointer; padding: 4px 6px;
+  }
+  .vp-names button.on { background: var(--green); border-color: var(--green); color: #fff; box-shadow: 0 3px 8px rgba(20,83,45,.25); }
+  .vp-direct { margin-top: 10px; }
+  .vp-direct label, .vp-fld label { display: block; font-size: 13.5px; font-weight: 800; color: var(--muted); margin-bottom: 4px; }
+  input[type="text"], input[type="number"], input[type="datetime-local"], input[type="date"] {
+    width: 100%; min-height: 52px; border-radius: 12px; border: 1.6px solid #b9cdbf;
+    padding: 8px 12px; font-size: 20px; font-weight: 800; font-family: inherit; color: var(--ink); background: #fff;
+  }
+  input:focus { outline: 3px solid #a7f3d0; border-color: var(--green2); }
+  .vp-actions { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 4px; }
+  .vp-big {
+    min-height: 92px; border-radius: 16px; border: 0; cursor: pointer; font-family: inherit;
+    font-size: 21px; font-weight: 900; line-height: 1.15; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    box-shadow: 0 4px 0 rgba(0,0,0,.12);
+  }
+  .vp-big small { font-size: 12.5px; font-weight: 800; opacity: .82; }
+  .vp-big:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(0,0,0,.12); }
+  .vp-big.yes { background: #16a34a; color: #fff; }
+  .vp-big.late { background: #f59e0b; color: #2a1a02; }
+  .vp-big.no { background: #e5e7eb; color: #374151; }
+  .vp-big[disabled] { opacity: .55; }
+  .vp-toggle2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 4px 0 10px; }
+  .vp-toggle2 button {
+    min-height: 52px; border-radius: 12px; border: 1.6px solid #b9cdbf; background: #f8fbf8;
+    font-family: inherit; font-size: 16px; font-weight: 900; color: #26432f; cursor: pointer; padding: 4px 6px;
+  }
+  .vp-toggle2 button.on { background: var(--green); border-color: var(--green); color: #fff; }
+  .vp-course-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .vp-course-grid label { display: block; font-size: 14px; font-weight: 900; color: var(--green); }
+  .vp-course-grid input { margin-top: 3px; text-align: center; font-size: 24px; }
+  .vp-ctabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 8px; }
+  .vp-ctabs button {
+    min-height: 46px; border-radius: 10px; border: 1.5px solid #b9cdbf; background: #f8fbf8;
+    font-family: inherit; font-size: 16px; font-weight: 900; color: #26432f; cursor: pointer;
+  }
+  .vp-ctabs button.on { background: var(--indigo); border-color: var(--indigo); color: #fff; }
+  .vp-ctabs button.done::after { content: " ✓"; }
+  .vp-holes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+  .vp-holes label { display: block; background: #f8fbf8; border: 1px solid #dbe7dd; border-radius: 10px; padding: 5px 5px 6px; }
+  .vp-holes label span { display: block; font-size: 12.5px; font-weight: 900; color: #5b6b61; text-align: center; }
+  .vp-holes input { min-height: 48px; text-align: center; font-size: 24px; padding: 2px; border-radius: 8px; }
+  .vp-detail-sum { margin-top: 8px; font-size: 14.5px; font-weight: 800; color: #36523f; }
+  .vp-total { margin: 12px 0 8px; text-align: center; font-size: 18px; font-weight: 900; color: var(--green); }
+  .vp-total b { font-size: 30px; color: #0f3d22; }
+  .vp-send {
+    width: 100%; min-height: 62px; border: 0; border-radius: 16px; background: var(--green); color: #fff;
+    font-family: inherit; font-size: 21px; font-weight: 900; cursor: pointer; box-shadow: 0 4px 0 #0b3a1e;
+  }
+  .vp-send:active { transform: translateY(2px); box-shadow: 0 2px 0 #0b3a1e; }
+  .vp-send[disabled] { opacity: .55; }
+  .vp-result { margin-top: 14px; border-radius: 16px; border: 2px solid #86efac; background: #f0fdf4; padding: 12px 12px 10px; }
+  .vp-result.warn { border-color: #fcd34d; background: #fffbeb; }
+  .vp-result.bad { border-color: #fca5a5; background: #fef2f2; }
+  .vp-res-big { font-size: 20px; font-weight: 900; color: #14532d; line-height: 1.3; }
+  .vp-res-net { margin-top: 4px; font-size: 15px; font-weight: 800; color: #166534; }
+  .vp-result.warn .vp-res-net { color: var(--amber); }
+  .vp-res-code { margin-top: 10px; }
+  .vp-res-code label { display: block; font-size: 12.5px; font-weight: 800; color: #4b5c51; margin-bottom: 3px; }
+  .vp-res-code textarea { width: 100%; border-radius: 10px; border: 1.4px solid #a7c4ae; padding: 8px; font-size: 13px; font-family: ui-monospace, Menlo, Consolas, monospace; word-break: break-all; color: #1f2937; background: #fff; }
+  .vp-res-btns { display: flex; gap: 8px; margin-top: 8px; }
+  .vp-res-btns button { flex: 1 1 0; min-height: 48px; border-radius: 12px; border: 1.5px solid var(--green2); background: #fff; color: var(--green); font-family: inherit; font-size: 16px; font-weight: 900; cursor: pointer; }
+  .vp-res-btns button:first-child { background: var(--green2); color: #fff; }
+  .vp-res-hint { margin: 8px 0 0; font-size: 12.5px; line-height: 1.5; color: #5b6b61; font-weight: 700; }
+  .vp-note { margin: 10px 2px 0; font-size: 13px; font-weight: 700; color: #5b6b61; line-height: 1.55; }
+  footer { max-width: 640px; margin: 16px auto 0; padding: 0 18px; font-size: 12.5px; color: #6b7b70; line-height: 1.6; font-weight: 700; }
+  .vp-alert {
+    position: fixed; left: 50%; top: 10px; transform: translateX(-50%) translateY(-160%);
+    background: #111827; color: #fff; padding: 12px 18px; border-radius: 12px; font-weight: 800; font-size: 15px;
+    z-index: 99; box-shadow: 0 8px 20px rgba(0,0,0,.28); transition: transform .22s ease, opacity .22s ease; max-width: 92vw; text-align: center;
+    opacity: 0; visibility: hidden; pointer-events: none;
+  }
+  .vp-alert.on { transform: translateX(-50%) translateY(0); opacity: 1; visibility: visible; }
+  .vp-hidden { display: none !important; }
+  .vp-role-note { font-size: 12.5px; color: #5b6b61; font-weight: 700; margin: 2px 0 8px; }
+  @media (max-width: 360px) {
+    .vp-head h1 { font-size: 21px; }
+    .vp-big { font-size: 18px; min-height: 84px; }
+    .vp-actions { gap: 6px; }
+    .vp-names { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); }
+  }
+</style>
+</head>
+<body>
+<div class="vp-alert" id="vpAlert" role="status" aria-live="polite"></div>
+
+<header class="vp-head">
+  <div class="vp-kicker">⛳ 파크골프 모임 · 설치·로그인 없이 바로</div>
+  <h1 id="vpTitle">참석 투표</h1>
+  <p class="vp-meta" id="vpMeta"></p>
+</header>
+
+<nav class="vp-tabs" role="tablist" aria-label="참석 투표와 스코어 제출">
+  <button id="tabVote" class="on" role="tab" aria-selected="true" onclick="showTab('vote')">🗳️ 참석 투표</button>
+  <button id="tabScore" role="tab" aria-selected="false" onclick="showTab('score')">⛳ 스코어 제출</button>
+</nav>
+
+<main>
+  <!-- ══════════ 참석 투표 ══════════ -->
+  <section id="paneVote" role="tabpanel" aria-labelledby="tabVote">
+    <div class="vp-step"><b>1</b> 이름을 골라 주세요</div>
+    <div id="nameGrid" class="vp-names"></div>
+    <div class="vp-direct">
+      <label for="nameInput">목록에 없는 이름은 여기에 직접 적어 주세요</label>
+      <input id="nameInput" type="text" autocomplete="name" placeholder="예: 홍길동" maxlength="20">
+    </div>
+
+    <div class="vp-step"><b>2</b> 하나만 눌러 주세요</div>
+    <div class="vp-actions">
+      <button class="vp-big yes" id="btnYes" onclick="sendVote('Y')">참석 ✅<small>가능해요</small></button>
+      <button class="vp-big late" id="btnLate" onclick="sendVote('L')">지각 🕐<small>조금 늦어요</small></button>
+      <button class="vp-big no" id="btnNo" onclick="sendVote('N')">불참 ❌<small>이번엔 못 와요</small></button>
+    </div>
+    <p class="vp-note">누르면 바로 접수돼요. 잘못 눌렀으면 다시 누르면 됩니다(마지막 응답이 최신).</p>
+
+    <div id="voteResult" class="vp-result vp-hidden" aria-live="polite"></div>
+  </section>
+
+  <!-- ══════════ 스코어 제출 ══════════ -->
+  <section id="paneScore" class="vp-hidden" role="tabpanel" aria-labelledby="tabScore">
+    <div class="vp-step"><b>1</b> 누구의 성적을 적나요?</div>
+    <div id="scoreNameGrid" class="vp-names"></div>
+    <div class="vp-direct">
+      <label for="scoreName">성적 주인 이름 (위 목록에서 고르거나 직접 입력)</label>
+      <input id="scoreName" type="text" autocomplete="name" placeholder="예: 홍길동" maxlength="20">
+    </div>
+    <div class="vp-step" style="margin-top:14px;"><b>2</b> 누가 적는지 골라 주세요</div>
+    <div class="vp-toggle2">
+      <button id="roleP" class="on" onclick="setRole('P')">🙋 본인이 직접</button>
+      <button id="roleC" onclick="setRole('C')">🧑‍🤝‍🧑 조장이 대표로</button>
+    </div>
+    <div id="groupRow" class="vp-fld vp-hidden">
+      <label for="scoreGroup">조 이름 (예: 3조 — 조장이 대표로 적을 때)</label>
+      <input id="scoreGroup" type="text" maxlength="10" placeholder="예: 3조">
+      <p class="vp-role-note">조장이 대표로 적은 기록은 본인 기록보다 우선해서 쓰일 수 있어요. 위원장이 확인 후 바꿀 수 있습니다.</p>
+    </div>
+
+    <div class="vp-step" style="margin-top:12px;"><b>3</b> 어떻게 적을지 골라 주세요</div>
+    <div class="vp-toggle2">
+      <button id="modeT" class="on" onclick="setMode('T')">간편 · 코스 합계</button>
+      <button id="modeH" onclick="setMode('H')">상세 · 홀별 타수</button>
+    </div>
+
+    <div id="simpleBox">
+      <div class="vp-course-grid">
+        <label>A코스 합계<input id="tA" type="number" inputmode="numeric" min="1" max="200" placeholder="예: 38"></label>
+        <label>B코스 합계<input id="tB" type="number" inputmode="numeric" min="1" max="200" placeholder="예: 40"></label>
+        <label>C코스 합계<input id="tC" type="number" inputmode="numeric" min="1" max="200" placeholder="예: 39"></label>
+        <label>D코스 합계<input id="tD" type="number" inputmode="numeric" min="1" max="200" placeholder="예: 37"></label>
+      </div>
+      <p class="vp-note">오늘 친 코스만 적어도 됩니다. 예시) A코스 9홀을 다 쳤으면 A칸에만 합계를 적어 주세요.</p>
+    </div>
+
+    <div id="detailBox" class="vp-hidden">
+      <div class="vp-ctabs" id="ctabs">
+        <button type="button" data-c="A" class="on" onclick="setCourse('A')">A코스</button>
+        <button type="button" data-c="B" onclick="setCourse('B')">B코스</button>
+        <button type="button" data-c="C" onclick="setCourse('C')">C코스</button>
+        <button type="button" data-c="D" onclick="setCourse('D')">D코스</button>
+      </div>
+      <div class="vp-holes" id="holesGrid"></div>
+      <p class="vp-detail-sum" id="detailSum">A 0 · B 0 · C 0 · D 0</p>
+      <p class="vp-note">친 코스만 9홀을 다 적어 주세요. 비워 둔 코스는 안 친 것으로 봅니다.</p>
+    </div>
+
+    <div class="vp-total">합계 <b id="scoreTotal">0</b>타</div>
+    <button class="vp-send" id="btnSendScore" onclick="sendScore()">✅ 성적 보내기</button>
+    <div id="scoreResult" class="vp-result vp-hidden" aria-live="polite"></div>
+  </section>
+</main>
+
+<footer>
+  ⛳ 이 페이지는 파크골프 비밀병기 앱(경기위원장용)과 짝을 이루는 회원용 가벼운 페이지입니다. 이름과 타수(또는 참석 여부)만 보냅니다.
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  function $(id) { return document.getElementById(id); }
+  function esc(v) { return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]; }); }
+
+  /* ── 주소에 담긴 값 읽기 ── */
+  var Q = {};
+  try {
+    var qs = String(location.search || "").replace(/^\?/, "").split("&");
+    for (var qi = 0; qi < qs.length; qi++) {
+      if (!qs[qi]) continue;
+      var kv = qs[qi].split("=");
+      Q[decodeURIComponent(kv[0] || "")] = decodeURIComponent((kv.slice(1).join("=") || "").replace(/\+/g, " "));
+    }
+  } catch (e) {}
+  var ROUND = String(Q.e || "").trim();
+  var TITLE = String(Q.t || "").trim() || "파크골프 라운딩";
+  var DATE = String(Q.d || "").trim();
+  var DEADLINE = String(Q.dl || "").trim();
+  var API = String(Q.api || "").trim();
+  var NAMES = String(Q.names || "").split(",").map(function (s) { return s.trim(); }).filter(function (s) { return s.length >= 1 && s.length <= 12; });
+
+  var WD = ["일", "월", "화", "수", "목", "금", "토"];
+  function parseYmd(s) {
+    var m = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(String(s || ""));
+    if (!m) return null;
+    return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  }
+  function dateKr(s) {
+    var d = parseYmd(s);
+    if (!d) return s || "";
+    return (d.getMonth() + 1) + "월 " + d.getDate() + "일 (" + WD[d.getDay()] + ")";
+  }
+  function deadlineKr(s) {
+    var m = /^(\d{4})-(\d{1,2})-(\d{1,2})[T ](\d{1,2}):(\d{2})/.exec(String(s || ""));
+    if (m) {
+      var d = parseYmd(s);
+      return (d ? dateKr(s) : "") + " " + (Number(m[4]) < 12 ? "오전" : "오후") + " " + ((Number(m[4]) % 12) || 12) + ":" + m[5];
+    }
+    return dateKr(s);
+  }
+  function isPastDeadline() {
+    var m = /^(\d{4})-(\d{1,2})-(\d{1,2})[T ](\d{1,2}):(\d{2})/.exec(String(DEADLINE || ""));
+    if (!m) return false;
+    return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), Number(m[4]), Number(m[5])) < new Date();
+  }
+
+  document.title = TITLE + " · 참석 투표";
+  $("vpTitle").textContent = TITLE;
+  var metaBits = [];
+  if (DATE) metaBits.push("📅 " + dateKr(DATE));
+  if (DEADLINE) metaBits.push('<span class="' + (isPastDeadline() ? "late" : "") + '">⏰ 마감 ' + esc(deadlineKr(DEADLINE)) + (isPastDeadline() ? " (지났음 — 제출은 계속 가능)" : "") + "</span>");
+  $("vpMeta").innerHTML = metaBits.join(" · ") || "이름을 고르고 참석 여부를 알려 주세요";
+
+  /* ── 코드 만들기/풀기 (앱과 같은 규칙) ── */
+  function b64e(s) {
+    var bytes = new TextEncoder().encode(s), bin = "";
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  function b64d(s) {
+    s = String(s || "").replace(/-/g, "+").replace(/_/g, "/");
+    while (s.length % 4) s += "=";
+    var bin = atob(s), bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+  function encodeVote(v) { return "PGV1:" + b64e(JSON.stringify({ k: "V", v: 1, e: ROUND, n: v.n, s: v.s, t: v.t })); }
+  function encodeScore(p) { return "PGS1:" + b64e(JSON.stringify(p)); }
+
+  /* ── 알림 ── */
+  var alertT = null;
+  function showAlert(msg) {
+    var a = $("vpAlert");
+    a.textContent = msg;
+    a.classList.add("on");
+    clearTimeout(alertT);
+    alertT = setTimeout(function () { a.classList.remove("on"); }, 2600);
+  }
+  function copyText(text) {
+    var done = false;
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.left = "-9999px";
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      done = document.execCommand("copy");
+      document.body.removeChild(ta);
+    } catch (e) {}
+    if (!done && navigator.clipboard && navigator.clipboard.writeText) {
+      try { navigator.clipboard.writeText(text); done = true; } catch (e2) {}
+    }
+    showAlert(done ? "📋 복사했습니다! 카톡방에 붙여넣어 주세요." : "코드를 길게 눌러 전체 선택 → 복사해 주세요.");
+    return done;
+  }
+  window.copyResultCode = function (which) {
+    var box = $(which === "score" ? "scoreResult" : "voteResult");
+    var ta = box ? box.querySelector("textarea") : null;
+    if (ta) { ta.focus(); ta.select(); copyText(ta.value); }
+  };
+
+  /* ── 보내기: 구글 시트 POST → 안 되면 JSONP GET → 그래도 안 되면 코드 복사 안내 ── */
+  function jsonp(url, cb) {
+    var cbn = "__vpCb" + Math.floor(Math.random() * 1e9);
+    var s = document.createElement("script"), finished = false;
+    var tm = setTimeout(function () { if (!finished) { finish(); cb(new Error("시간 초과")); } }, 12000);
+    function finish() { finished = true; clearTimeout(tm); try { delete window[cbn]; } catch (e) { window[cbn] = undefined; } if (s.parentNode) s.parentNode.removeChild(s); }
+    window[cbn] = function (data) { if (finished) return; finish(); cb(null, data); };
+    s.onerror = function () { if (finished) return; finish(); cb(new Error("연결 실패")); };
+    s.src = url + (url.indexOf("?") >= 0 ? "&" : "?") + "callback=" + cbn + "&_=" + Date.now();
+    document.head.appendChild(s);
+  }
+  function sendToSheet(payload, cb) {
+    if (!API) { cb({ ok: false, reason: "noapi" }); return; }
+    var settled = false;
+    function done(r) { if (settled) return; settled = true; cb(r); }
+    try {
+      fetch(API, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload),
+        redirect: "follow"
+      }).then(function (r) { return r.text(); }).then(function (t) {
+        var j = null; try { j = JSON.parse(t); } catch (e) {}
+        if (j && j.ok) done({ ok: true }); else jsonpWrite(payload, done);
+      }).catch(function () { jsonpWrite(payload, done); });
+      setTimeout(function () { if (!settled) jsonpWrite(payload, done); }, 9000);
+    } catch (e) { jsonpWrite(payload, done); }
+  }
+  function jsonpWrite(payload, done) {
+    var parts = [];
+    for (var k in payload) {
+      if (!Object.prototype.hasOwnProperty.call(payload, k)) continue;
+      if (k === "type" || k === "action") continue;
+      if (payload[k] === undefined || payload[k] === null) continue;
+      var v = payload[k];
+      if (typeof v === "object") { try { v = JSON.stringify(v); } catch (e) { v = ""; } }
+      parts.push(encodeURIComponent(k) + "=" + encodeURIComponent(String(v)));
+    }
+    var url = API + (API.indexOf("?") >= 0 ? "&" : "?") + "action=" + encodeURIComponent(payload.action || payload.type) + (parts.length ? "&" + parts.join("&") : "");
+    jsonp(url, function (err, data) {
+      if (!err && data && data.ok) done({ ok: true });
+      else done({ ok: false, reason: err ? err.message : (data && data.error) || "연결 실패" });
+    });
+  }
+
+  /* ── 탭 전환 ── */
+  function showTab(which) {
+    var isVote = which !== "score";
+    $("paneVote").classList.toggle("vp-hidden", !isVote);
+    $("paneScore").classList.toggle("vp-hidden", isVote);
+    $("tabVote").classList.toggle("on", isVote);
+    $("tabScore").classList.toggle("on", !isVote);
+    $("tabVote").setAttribute("aria-selected", isVote ? "true" : "false");
+    $("tabScore").setAttribute("aria-selected", isVote ? "false" : "true");
+    if (!isVote && !$("scoreName").value.trim()) {
+      var nm = $("nameInput").value.trim();
+      if (nm) { $("scoreName").value = nm; markName("scoreNameGrid", nm); }
+    }
+    try { window.scrollTo({ top: 0, behavior: "auto" }); } catch (e) {}
+  }
+  window.showTab = showTab;
+
+  /* ── 이름 목록 ── */
+  function markName(gridId, nm) {
+    var btns = $(gridId).querySelectorAll("button");
+    for (var i = 0; i < btns.length; i++) btns[i].classList.toggle("on", btns[i].dataset.name === nm);
+  }
+  function buildNameGrid(gridId, inputId) {
+    var grid = $(gridId);
+    if (!NAMES.length) { grid.innerHTML = ""; grid.classList.add("vp-hidden"); return; }
+    grid.innerHTML = NAMES.map(function (n) {
+      return '<button type="button" data-name="' + esc(n) + '" onclick="pickName(\'' + gridId + '\',\'' + inputId + '\',this.dataset.name)">' + esc(n) + "</button>";
+    }).join("");
+    $(inputId).addEventListener("input", function () { markName(gridId, this.value.trim()); });
+  }
+  window.pickName = function (gridId, inputId, name) {
+    $(inputId).value = name;
+    markName(gridId, name);
+    $(inputId).blur();
+  };
+  buildNameGrid("nameGrid", "nameInput");
+  buildNameGrid("scoreNameGrid", "scoreName");
+
+  /* ══════════ 참석 투표 ══════════ */
+  var STATUS_TXT = { Y: "참석", L: "지각", N: "불참" };
+  var lastVotePayload = null;
+  window.sendVote = function (st) {
+    var name = $("nameInput").value.trim();
+    if (!name) { showAlert("먼저 이름을 골라 주세요."); $("nameInput").focus(); return; }
+    if (name.length > 20) { showAlert("이름이 너무 깁니다."); return; }
+    var ts = Date.now();
+    var code = encodeVote({ n: name, s: st, t: ts });
+    var payload = { type: "vote", action: "vote", round: ROUND, name: name, status: st, ts: ts, code: code };
+    lastVotePayload = payload;
+    setBusy("vote", true);
+    sendToSheet(payload, function (res) {
+      setBusy("vote", false);
+      paintVoteResult(name, st, code, res);
+    });
+  };
+  function setBusy(which, on) {
+    var ids = which === "vote" ? ["btnYes", "btnLate", "btnNo"] : ["btnSendScore"];
+    ids.forEach(function (id) { var b = $(id); if (b) b.disabled = !!on; });
+  }
+  function paintVoteResult(name, st, code, res) {
+    var box = $("voteResult");
+    var net = "";
+    var cls = "vp-result";
+    if (res && res.ok) {
+      net = "✅ 구글 시트로 접수했습니다. 따로 보낼 코드는 없어요.";
+    } else if (res && res.reason === "noapi") {
+      cls += " warn";
+      net = "⚠️ 지금은 자동 전송이 꺼져 있어요. 아래 코드를 복사해 카톡방에 붙여넣어 주세요.";
+    } else {
+      cls += " warn";
+      net = "⚠️ 통신이 잘 안 되었어요. 아래 코드를 복사해 카톡방에 붙여넣어 주세요.";
+    }
+    box.className = cls;
+    box.innerHTML =
+      '<div class="vp-res-big">' + (st === "Y" ? "✅" : st === "L" ? "🕐" : "❌") + " " + esc(name) + " 님 — <b>" + STATUS_TXT[st] + "</b>으로 접수했어요</div>" +
+      '<div class="vp-res-net">' + net + "</div>" +
+      '<div class="vp-res-code"><label>카톡에 붙여넣을 코드 (자동 전송이 안 될 때만)</label>' +
+      '<textarea rows="2" readonly onclick="this.select()">' + esc(code) + "</textarea></div>" +
+      '<div class="vp-res-btns"><button type="button" onclick="copyResultCode(\'vote\')">📋 코드 복사</button>' +
+      '<button type="button" onclick="againVote()">🔄 다시 보내기</button></div>' +
+      '<p class="vp-res-hint">잘못 눌렀으면 위의 참석 / 지각 / 불참 중 다른 단추를 한 번 더 누르면 마지막 응답으로 바뀝니다.</p>';
+    box.classList.remove("vp-hidden");
+    try { box.scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch (e) {}
+  }
+  window.againVote = function () {
+    if (!lastVotePayload) return;
+    setBusy("vote", true);
+    sendToSheet(lastVotePayload, function (res) {
+      setBusy("vote", false);
+      paintVoteResult(lastVotePayload.name, lastVotePayload.status, lastVotePayload.code, res);
+    });
+  };
+
+  /* ══════════ 스코어 제출 ══════════ */
+  var ROLE = "P", MODE = "T", CURC = "A";
+  var HOLES = { A: [null, null, null, null, null, null, null, null, null],
+                B: [null, null, null, null, null, null, null, null, null],
+                C: [null, null, null, null, null, null, null, null, null],
+                D: [null, null, null, null, null, null, null, null, null] };
+  window.setRole = function (r) {
+    ROLE = r === "C" ? "C" : "P";
+    $("roleP").classList.toggle("on", ROLE === "P");
+    $("roleC").classList.toggle("on", ROLE === "C");
+    $("groupRow").classList.toggle("vp-hidden", ROLE !== "C");
+  };
+  window.setMode = function (m) {
+    MODE = m === "H" ? "H" : "T";
+    $("modeT").classList.toggle("on", MODE === "T");
+    $("modeH").classList.toggle("on", MODE === "H");
+    $("simpleBox").classList.toggle("vp-hidden", MODE !== "T");
+    $("detailBox").classList.toggle("vp-hidden", MODE !== "H");
+    paintTotal();
+  };
+  window.setCourse = function (c) {
+    CURC = c;
+    var btns = $("ctabs").querySelectorAll("button");
+    for (var i = 0; i < btns.length; i++) btns[i].classList.toggle("on", btns[i].dataset.c === c);
+    paintHoles();
+  };
+  function paintHoles() {
+    var grid = $("holesGrid");
+    var arr = HOLES[CURC];
+    var html = "";
+    for (var h = 0; h < 9; h++) {
+      html += '<label><span>' + (h + 1) + "홀</span>" +
+        '<input type="number" inputmode="numeric" min="1" max="20" data-h="' + h + '" value="' + (arr[h] == null ? "" : arr[h]) + '" aria-label="' + CURC + (h + 1) + '홀 타수"></label>';
+    }
+    grid.innerHTML = html;
+    var ins = grid.querySelectorAll("input");
+    for (var i = 0; i < ins.length; i++) {
+      ins[i].addEventListener("input", function () {
+        var h = Number(this.dataset.h);
+        var v = this.value.replace(/[^0-9]/g, "");
+        this.value = v;
+        HOLES[CURC][h] = v === "" ? null : Math.max(1, Math.min(99, parseInt(v, 10)));
+        paintTotal();
+      });
+    }
+    paintTotal();
+  }
+  function courseSum(c) {
+    var arr = HOLES[c], sum = 0, filled = 0;
+    for (var i = 0; i < 9; i++) { if (arr[i] != null) { sum += arr[i]; filled++; } }
+    return { sum: sum, filled: filled };
+  }
+  function simpleVal(id) {
+    var v = String($(id).value || "").replace(/[^0-9]/g, "");
+    return v === "" ? null : parseInt(v, 10);
+  }
+  function currentTotal() {
+    if (MODE === "T") {
+      var a = simpleVal("tA"), b = simpleVal("tB"), c = simpleVal("tC"), d = simpleVal("tD");
+      return (a || 0) + (b || 0) + (c || 0) + (d || 0);
+    }
+    var t = 0;
+    ["A", "B", "C", "D"].forEach(function (cc) { t += courseSum(cc).sum; });
+    return t;
+  }
+  function paintTotal() {
+    $("scoreTotal").textContent = String(currentTotal());
+    var btns = $("ctabs").querySelectorAll("button");
+    for (var i = 0; i < btns.length; i++) {
+      var cc = btns[i].dataset.c;
+      btns[i].classList.toggle("done", courseSum(cc).filled === 9);
+    }
+    if (MODE === "H") {
+      $("detailSum").textContent = "A " + courseSum("A").sum + " · B " + courseSum("B").sum + " · C " + courseSum("C").sum + " · D " + courseSum("D").sum;
+    }
+  }
+  ["tA", "tB", "tC", "tD"].forEach(function (id) {
+    $(id).addEventListener("input", function () {
+      this.value = String(this.value).replace(/[^0-9]/g, "");
+      paintTotal();
+    });
+  });
+  paintHoles();
+
+  var lastScorePayload = null;
+  window.sendScore = function () {
+    var name = $("scoreName").value.trim();
+    if (!name) { showAlert("성적 주인 이름을 골라 주세요."); $("scoreName").focus(); return; }
+    var group = ROLE === "C" ? $("scoreGroup").value.trim() : "";
+    if (ROLE === "C" && !group) { showAlert("조 이름을 적어 주세요 (예: 3조)."); $("scoreGroup").focus(); return; }
+
+    var cvals = [null, null, null, null], holesOut = null, mode = MODE;
+    if (MODE === "T") {
+      cvals = [simpleVal("tA"), simpleVal("tB"), simpleVal("tC"), simpleVal("tD")];
+      for (var i = 0; i < 4; i++) {
+        if (cvals[i] != null && (cvals[i] < 1 || cvals[i] > 200)) { showAlert("코스 합계는 1~200 사이로 적어 주세요."); return; }
+      }
+    } else {
+      for (var ci = 0; ci < 4; ci++) {
+        var cc = ["A", "B", "C", "D"][ci];
+        var cs = courseSum(cc);
+        if (cs.filled > 0 && cs.filled < 9) {
+          setCourse(cc);
+          showAlert(cc + "코스가 " + (9 - cs.filled) + "홀 비어 있어요. 다 적거나, 안 친 코스는 모두 비워 주세요.");
+          return;
+        }
+        if (cs.filled === 9) {
+          for (var h = 0; h < 9; h++) {
+            var hv = HOLES[cc][h];
+            if (hv == null || hv < 1 || hv > 20) { setCourse(cc); showAlert(cc + (h + 1) + "홀 타수는 1~20 사이로 적어 주세요."); return; }
+          }
+          cvals[ci] = cs.sum;
+        }
+      }
+    }
+    var total = (cvals[0] || 0) + (cvals[1] || 0) + (cvals[2] || 0) + (cvals[3] || 0);
+    if (total <= 0) { showAlert(MODE === "T" ? "코스 합계를 한 칸 이상 적어 주세요." : "홀별 타수를 한 코스 이상(9홀) 다 적어 주세요."); return; }
+    var ts = Date.now();
+    var p = { k: "S", v: 1, e: ROUND, n: name, r: ROLE, m: MODE, t: ts };
+    if (group) p.g = group;
+    if (MODE === "H") {
+      var flat = [];
+      for (var c2 = 0; c2 < 4; c2++) for (var h2 = 0; h2 < 9; h2++) {
+        var val = HOLES[["A", "B", "C", "D"][c2]][h2];
+        flat.push(val == null ? 0 : val);
+      }
+      p.h = flat;
+      holesOut = { A: HOLES.A.slice(), B: HOLES.B.slice(), C: HOLES.C.slice(), D: HOLES.D.slice() };
+    } else {
+      p.c = cvals.map(function (v) { return v == null ? null : v; });
+    }
+    var code = encodeScore(p);
+    var payload = {
+      type: "score", action: "score", round: ROUND, name: name, role: ROLE, mode: MODE, group: group,
+      a: cvals[0] || "", b: cvals[1] || "", c: cvals[2] || "", d: cvals[3] || "", total: total, ts: ts, code: code
+    };
+    if (MODE === "H" && holesOut) {
+      var hf = []; for (var c3 = 0; c3 < 4; c3++) for (var h3 = 0; h3 < 9; h3++) { var v3 = HOLES[["A","B","C","D"][c3]][h3]; hf.push(v3 == null ? 0 : v3); }
+      payload.holes = { flat: hf };
+    }
+    lastScorePayload = payload;
+    setBusy("score", true);
+    sendToSheet(payload, function (res) {
+      setBusy("score", false);
+      paintScoreResult(name, ROLE, MODE, cvals, total, code, res);
+    });
+  };
+  function paintScoreResult(name, role, mode, cvals, total, code, res) {
+    var box = $("scoreResult");
+    var net = "";
+    var cls = "vp-result";
+    if (res && res.ok) net = "✅ 구글 시트로 접수했습니다. 따로 보낼 코드는 없어요.";
+    else if (res && res.reason === "noapi") { cls += " warn"; net = "⚠️ 지금은 자동 전송이 꺼져 있어요. 아래 코드를 복사해 카톡방에 붙여넣어 주세요."; }
+    else { cls += " warn"; net = "⚠️ 통신이 잘 안 되었어요. 아래 코드를 복사해 카톡방에 붙여넣어 주세요."; }
+    var ctxt = cvals.map(function (v, i) { return v == null ? null : ["A", "B", "C", "D"][i] + " " + v; }).filter(Boolean).join(" · ");
+    box.className = cls;
+    box.innerHTML =
+      '<div class="vp-res-big">✅ ' + esc(name) + " 님 — <b>" + total + "타</b> 접수했어요</div>" +
+      '<div class="vp-res-net">' + esc(ctxt) + " · " + (mode === "H" ? "상세(홀별)" : "간편(코스 합계)") + " · " + (role === "C" ? "조장 대표" : "본인") + "</div>" +
+      '<div class="vp-res-net">' + net + "</div>" +
+      '<div class="vp-res-code"><label>카톡에 붙여넣을 코드 (자동 전송이 안 될 때만)</label>' +
+      '<textarea rows="2" readonly onclick="this.select()">' + esc(code) + "</textarea></div>" +
+      '<div class="vp-res-btns"><button type="button" onclick="copyResultCode(\'score\')">📋 코드 복사</button>' +
+      '<button type="button" onclick="againScore()">🔄 다시 보내기</button></div>' +
+      '<p class="vp-res-hint">틀린 칸이 있으면 숫자를 고치고 [✅ 성적 보내기]를 다시 누르면 마지막 기록으로 바뀝니다.</p>';
+    box.classList.remove("vp-hidden");
+    try { box.scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch (e) {}
+  }
+  window.againScore = function () {
+    if (!lastScorePayload) return;
+    setBusy("score", true);
+    sendToSheet(lastScorePayload, function (res) {
+      setBusy("score", false);
+      var cvals = [lastScorePayload.a || null, lastScorePayload.b || null, lastScorePayload.c || null, lastScorePayload.d || null];
+      paintScoreResult(lastScorePayload.name, lastScorePayload.role, lastScorePayload.mode, cvals, lastScorePayload.total, lastScorePayload.code, res);
+    });
+  };
+
+  /* 주소에 &to=score 나 #score 가 있으면 스코어 탭으로 바로 */
+  if (Q.to === "score" || location.hash === "#score") showTab("score");
+
+  /* 시험용으로 창에 공개 */
+  window.VP = {
+    round: ROUND, title: TITLE, date: DATE, deadline: DEADLINE, api: API, names: NAMES,
+    encodeVote: encodeVote, encodeScore: encodeScore, b64e: b64e, b64d: b64d,
+    setState: function (o) { if (o.name) $("nameInput").value = o.name; }
+  };
+})();
+</script>
+</body>
+</html>

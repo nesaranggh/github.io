@@ -1,3 +1,21 @@
+<!-- v2.64 : 🗳️ 참석 투표 → 조편성 자동 유입 · 📥 투트랙 스코어 취합 (2026-12-23)
+     ① 3 조편성 — [🗳️ 참석 투표 · 링크] 독립 버튼(수동 조편성 위) · [⚙️ 구글 시트]
+        · 링크 만들기: 대회명·날짜·마감 → vote.html?e=…&t=…&d=…&names=…&api=… + 카톡 안내문 원클릭 복사
+        · 결과 불러오기: 구글 시트(웹 앱 URL) 자동 + 카톡 코드(PGV1:…) 일괄 붙여넣기 → 참석/지각/불참 집계
+        · 기존 1 명단 이름 자동 매칭(부부·신입·등급 표시·새 이름 표시)
+        · [✅ 참석자만 조편성 명단에 반영] 덮어쓰기 / 추가 병합 + [↩️ 반영 전으로 되돌리기]
+        · 지각 응답자 → '지각 배려 3인조' 연결(빈자리 대기 → 조 편성 뒤 [🪑 지각 회원 참석 켜기] → 기존 지각 합류 줄)
+     ② 4 성적집계 — [📥 온라인/코드 성적 취합] 독립 버튼
+        · 상세(홀별 타수) / 간편(코스별 합계) 두 트랙 · 개인(P) / 조장 대표(C) 모두 수용
+        · 같은 선수 개인+조장 이중 제출 → 조장 확정본 우선 + ✓ 일치 / ⚠️ 불일치(차이·코스·홀) 배지, 눌러서 교체
+        · 순위 산출: 상세 기준 / 간편(코스 합계) 기준 / 통합(둘 다 병합) · 동타 기본 백카운트(D→C→B→A · 상세는 D9→…→A1 홀 역순),
+          공동 순위 허용 · 연장자(생년, state.memberBirth) 우선 토글 · 동타 판정 사유 배지
+        · [✅ 이 결과를 4 성적 입력칸에 반영] → 기존 순위표·대자보·PDF·엑셀 그대로 사용
+     ③ ⚙️ 구글 시트 연동 설정 — 3분 안내 · Code.gs 원클릭 복사(내장) · 웹 앱 URL 저장·연결 테스트(JSONP)
+     ④ vote.html — 회원용 가벼운 페이지(설치·로그인 0, 큰 버튼): 참석/지각/불참 + 간편(코스 합계)·상세(홀별) 스코어 제출.
+        시트 URL 있으면 자동 전송, 없거나 통신 실패 시 PGV1:… / PGS1:… 카톡 복사 코드 자동 생성(실패 없음).
+     ⑤ 새 저장 키 1개(parkgolf_sync_v264)만 추가. 기존 parkgolf_draw_v1_state·수동 조편성·성적집계·IndexedDB·3트랙 테마·
+        다른 탭은 한 글자도 건드리지 않았습니다. 타사 명칭 0건(쉬운 우리말). v2.64 / sw v270 -->
 <!-- v2.63 : ⚖️ 3D 구술 고사장 v2 — 문제은행 266문항 확장 (santalsm 자료 집중 학습 신규 42문항 탑재) (2026-12-20)
      ① oral-exam-bank.js — 기존 v1~v3(52 + 76 + 96) 끝에 v4 42문항(R-66~72(7)·S-28~30(3)·T-64~93(30)·A-39(1)·E-32(1)) 추가 = 266문항(기출·유튜브·도서·2026 개정 반영, ID 충돌 0건) ·
         v4 = 규정·용어·코스 보강 10(R·S) + 지도법 보강 30(T) + 안전 보강 1(A-39) + 윤리 보강 1(E-32) — meta.count 266 · meta.parts v4(42) · id_ranges.v4 · notes 반영 ·
@@ -13762,7 +13780,7 @@ body.pgbl-on { overflow: hidden !important; }
   <div class="header-top">
     <img class="brand-logo" src="icons/icon-pro-header.png?v=182" alt="파크골프 AI 프로 — 골드 월계관 마스터스 메달리언" width="40" height="40" decoding="async">
     <div class="title" id="headerTitle">파크골프 경기위원장 조편성</div>
-    <span class="badge-ver">v2.63</span>
+    <span class="badge-ver">v2.64</span>
   </div>
   <div class="sub-status" id="headerStatus">참석 0명 · 선택 홀 0개 · 직전 이력 없음</div>
 </div>
@@ -13817,7 +13835,7 @@ body.pgbl-on { overflow: hidden !important; }
         </div>
         <div class="mbr-board-hd">
           <span class="mbr-kick">CLUBHOUSE · CLASSIC GREEN</span>
-          <span class="mbr-vol" id="mbrVol">v2.63</span>
+          <span class="mbr-vol" id="mbrVol">v2.64</span>
         </div>
         <!-- v1.52b : 🎒 초등학교 가을 운동회 간판 — 만국기 줄 · 청팀/백팀 간판 글씨 · 석회 트랙선 · 단풍잎·호루라기 (전부 인라인 SVG) -->
                 <h2 class="mbr-sign" aria-label="클럽하우스 출석·출전 명단">
@@ -79111,7 +79129,7 @@ html[data-pg-theme="h8"] .field-label{ color:#14533A !important; }
       </section>
     </div>
     <div class="pgt-sheet-ft">
-      <span class="ver">© 2026 파크골프슈퍼마니아 · v2.63</span>
+      <span class="ver">© 2026 파크골프슈퍼마니아 · v2.64</span>
       <button type="button" class="pgt-ok" onclick="pgThemeInfoClose()">확인했습니다</button>
     </div>
   </div>
@@ -92523,7 +92541,7 @@ html[data-pg-theme="p9"] .sg-p9{ display:flex; }
    ============================================================================ */
 (function () {
   "use strict";
-  var VER = "v2.63";                       /* 빌드할 때 v1.70b / v2.57 로 바꿔 넣는다 */
+  var VER = "v2.64";                       /* 빌드할 때 v1.70b / v2.57 로 바꿔 넣는다 */
   var K_STATE = "parkgolf_draw_v1_state";
   var K_SAFE = "parkgolf_safe_state_v1";
   var K_META = "parkgolf_safe_meta_v1";
@@ -94776,6 +94794,1533 @@ html[data-pg-theme="p9"] .sg-p9{ display:flex; }
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { setTimeout(bootV261, 160); });
   else setTimeout(bootV261, 160);
+})();
+</script>
+
+<style id="pgSyncV264">
+/* ══════════ v2.64 : 🗳️ 참석 투표 · 📥 투트랙 스코어 취합 — 전용 화면 ══════════ */
+.sv-bar { display: flex; gap: 7px; margin: 10px 0 12px; flex-wrap: wrap; align-items: stretch; }
+.sv-main-btn {
+  flex: 1 1 210px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px;
+  min-height: 58px; padding: 8px 13px; border-radius: 14px; cursor: pointer; text-align: left;
+  border: 1.6px solid #4338ca; background: linear-gradient(135deg, #eef2ff 0%, #ffffff 75%);
+  color: #1e1b4b; font-family: inherit; font-weight: 900; font-size: 16px; letter-spacing: -.3px; line-height: 1.25;
+  box-shadow: 0 3px 10px rgba(55, 48, 163, .14);
+}
+.sv-main-btn em { font-style: normal; font-size: 11.5px; font-weight: 800; color: #4338ca; letter-spacing: -.2px; }
+.sv-main-btn:active { transform: translateY(1px); }
+.sv-main-btn.score { border-color: #0f766e; background: linear-gradient(135deg, #ccfbf1 0%, #ffffff 78%); color: #134e4a; box-shadow: 0 3px 10px rgba(15, 118, 110, .14); }
+.sv-main-btn.score em { color: #0f766e; }
+.sv-sub-btn {
+  flex: 0 0 auto; min-height: 58px; padding: 6px 11px; border-radius: 14px; cursor: pointer;
+  border: 1.5px solid #cbd5e1; background: #f8fafc; color: #334155; font-family: inherit; font-weight: 900; font-size: 12.5px; line-height: 1.2;
+}
+.sv-sub-btn.score { border-color: #99f6e4; background: #f0fdfa; color: #115e59; }
+
+.sync-back { z-index: 95; align-items: flex-end; padding: 0; }
+.sync-box {
+  background: #fff; width: 100%; max-width: 660px; max-height: 93vh; overflow-y: auto; -webkit-overflow-scrolling: touch;
+  border-radius: 20px 20px 0 0; padding: 0 0 20px; box-shadow: 0 -10px 44px rgba(0, 0, 0, .34); position: relative;
+}
+@media (min-width: 600px) { .sync-back { align-items: center; padding: 16px; } .sync-box { border-radius: 20px; } }
+.sync-head {
+  position: sticky; top: 0; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 12px 14px 10px; background: linear-gradient(135deg, #1e1b4b 0%, #312e81 60%, #3730a3 100%); color: #fff;
+  border-radius: 20px 20px 0 0;
+}
+.sync-head.score { background: linear-gradient(135deg, #134e4a 0%, #0f766e 60%, #115e59 100%); }
+.sync-head.set { background: linear-gradient(135deg, #1f2937 0%, #374151 70%, #4b5563 100%); }
+.sync-kicker { display: block; font-size: 11px; font-weight: 800; letter-spacing: .4px; opacity: .82; }
+.sync-title { margin: 2px 0 0; font-size: 18px; font-weight: 900; letter-spacing: -.4px; line-height: 1.25; }
+.sync-x { flex: 0 0 auto; min-height: 40px; padding: 4px 12px; border-radius: 10px; border: 1.5px solid rgba(255,255,255,.55); background: rgba(255,255,255,.14); color: #fff; font-family: inherit; font-weight: 900; font-size: 14px; cursor: pointer; }
+.sync-tabs { display: flex; gap: 6px; padding: 10px 12px 0; }
+.sync-tab {
+  flex: 1 1 0; min-height: 46px; border-radius: 12px 12px 0 0; border: 1.5px solid #cbd5e1; border-bottom: 0;
+  background: #f1f5f9; color: #475569; font-family: inherit; font-weight: 900; font-size: 14.5px; cursor: pointer; padding: 4px 6px;
+}
+.sync-tab.active { background: #fff; color: #312e81; border-color: #a5b4fc; box-shadow: 0 -2px 8px rgba(55,48,163,.10); }
+.sync-pane { padding: 12px 14px 0; }
+.sync-card { border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 11px 12px; margin-bottom: 10px; background: #fff; }
+.sync-card.soft { background: #f8fafc; }
+.sync-sec-t { margin: 4px 2px 7px; font-size: 14.5px; font-weight: 900; color: #1e293b; letter-spacing: -.3px; display: flex; align-items: center; gap: 6px; }
+.sync-sec-t em { font-style: normal; font-size: 12px; font-weight: 800; color: #64748b; }
+.sync-fld { margin-bottom: 8px; }
+.sync-fld label { display: block; font-size: 12.5px; font-weight: 800; color: #475569; margin-bottom: 3px; }
+.sync-in {
+  width: 100%; min-width: 0; max-width: 100%; min-height: 46px; border-radius: 11px; border: 1.6px solid #cbd5e1; padding: 7px 10px;
+  font-family: inherit; font-size: 15.5px; font-weight: 800; color: #0f172a; background: #fff;
+}
+.sync-in:focus { outline: 2px solid #a5b4fc; border-color: #6366f1; }
+textarea.sync-in { min-height: 76px; font-size: 13.5px; line-height: 1.5; resize: vertical; }
+.sync-in.mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; word-break: break-all; }
+.sync-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.sync-row2 > * { min-width: 0; }
+@media (max-width: 430px) { .sync-row2 { grid-template-columns: 1fr; } }
+.sync-btns { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 8px; }
+.sync-btn {
+  flex: 1 1 auto; min-height: 46px; padding: 6px 12px; border-radius: 12px; cursor: pointer;
+  border: 1.5px solid #cbd5e1; background: #f8fafc; color: #1e293b; font-family: inherit; font-weight: 900; font-size: 14.5px;
+}
+.sync-btn.primary { background: #3730a3; border-color: #3730a3; color: #fff; }
+.sync-btn.teal { background: #0f766e; border-color: #0f766e; color: #fff; }
+.sync-btn.green { background: #15803d; border-color: #15803d; color: #fff; }
+.sync-btn.warn { background: #fff7ed; border-color: #fdba74; color: #9a3412; }
+.sync-btn.ghost { background: #fff; }
+.sync-btn.sm { flex: 0 0 auto; min-height: 38px; padding: 3px 10px; font-size: 13px; border-radius: 10px; }
+.sync-btn[disabled] { opacity: .5; }
+.sync-hint { margin: 6px 2px 0; font-size: 12px; line-height: 1.55; color: #64748b; font-weight: 700; }
+.sync-note { border-radius: 12px; padding: 8px 10px; font-size: 12.5px; font-weight: 800; line-height: 1.5; margin: 8px 0; }
+.sync-note.ok { background: #f0fdf4; border: 1.4px solid #86efac; color: #166534; }
+.sync-note.warn { background: #fffbeb; border: 1.4px solid #fcd34d; color: #92400e; }
+.sync-note.info { background: #eef2ff; border: 1.4px solid #c7d2fe; color: #312e81; }
+.sync-note.bad { background: #fef2f2; border: 1.4px solid #fca5a5; color: #991b1b; }
+.sync-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 8px; }
+.sync-chip { display: inline-flex; align-items: center; gap: 4px; border-radius: 999px; padding: 4px 10px; font-size: 13px; font-weight: 900; border: 1.4px solid #cbd5e1; background: #f8fafc; color: #334155; }
+.sync-chip.y { background: #dcfce7; border-color: #86efac; color: #166534; }
+.sync-chip.l { background: #fef3c7; border-color: #fcd34d; color: #92400e; }
+.sync-chip.n { background: #f1f5f9; border-color: #cbd5e1; color: #475569; }
+.sync-chip.c { background: #e0e7ff; border-color: #a5b4fc; color: #312e81; }
+.sync-chip.p { background: #ccfbf1; border-color: #5eead4; color: #115e59; }
+.sync-chip.bad { background: #fee2e2; border-color: #fca5a5; color: #991b1b; }
+.sync-list { display: flex; flex-direction: column; gap: 6px; }
+.sync-vrow { display: flex; align-items: center; gap: 8px; border: 1.4px solid #e2e8f0; border-radius: 12px; padding: 7px 9px; background: #fff; }
+.sync-vrow .nm { flex: 1 1 auto; min-width: 0; }
+.sync-vrow .nm b { display: block; font-size: 15.5px; font-weight: 900; color: #0f172a; }
+.sync-vrow .nm small { display: block; font-size: 11.5px; font-weight: 800; color: #64748b; line-height: 1.45; }
+.sync-st { flex: 0 0 auto; border-radius: 10px; padding: 5px 10px; font-size: 13.5px; font-weight: 900; }
+.sync-st.y { background: #16a34a; color: #fff; }
+.sync-st.l { background: #f59e0b; color: #2a1a02; }
+.sync-st.n { background: #e2e8f0; color: #475569; }
+.sync-new { display: inline-block; margin-left: 4px; font-size: 10.5px; font-weight: 900; color: #b45309; background: #fef3c7; border-radius: 999px; padding: 1px 6px; vertical-align: 1px; }
+.sync-newsrc { font-size: 11.5px; font-weight: 800; color: #64748b; }
+
+.sync-radio { display: flex; gap: 7px; flex-wrap: wrap; }
+.sync-radio label { display: flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 800; color: #334155; background: #f8fafc; border: 1.4px solid #cbd5e1; border-radius: 10px; padding: 7px 9px; cursor: pointer; }
+.sync-radio input { width: 17px; height: 17px; accent-color: #3730a3; }
+.sync-chk { display: flex; align-items: flex-start; gap: 7px; font-size: 13px; font-weight: 800; color: #334155; line-height: 1.45; margin-top: 8px; cursor: pointer; }
+.sync-chk input { width: 19px; height: 19px; margin-top: 1px; accent-color: #15803d; flex: 0 0 auto; }
+
+.sync-seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 4px 0 8px; }
+.sync-seg button {
+  min-height: 46px; border-radius: 11px; border: 1.5px solid #cbd5e1; background: #f8fafc; color: #334155;
+  font-family: inherit; font-weight: 900; font-size: 13px; line-height: 1.2; cursor: pointer; padding: 4px 4px;
+}
+.sync-seg button.on { background: #0f766e; border-color: #0f766e; color: #fff; }
+.sync-seg.indigo button.on { background: #3730a3; border-color: #3730a3; color: #fff; }
+
+.ss-card { border: 1.5px solid #e2e8f0; border-radius: 13px; padding: 9px 10px; margin-bottom: 7px; background: #fff; }
+.ss-card-hd { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 5px; }
+.ss-card-hd b { font-size: 15.5px; font-weight: 900; color: #0f172a; }
+.ss-pick { display: block; width: 100%; text-align: left; border: 1.5px solid #cbd5e1; background: #f8fafc; border-radius: 10px; padding: 7px 9px; font-family: inherit; font-size: 13px; font-weight: 800; color: #334155; margin-top: 4px; cursor: pointer; line-height: 1.45; }
+.ss-pick.on { border-color: #3730a3; background: #eef2ff; color: #1e1b4b; box-shadow: inset 3px 0 0 #3730a3; }
+.ss-pick em { font-style: normal; display: block; font-size: 11.5px; color: #64748b; font-weight: 800; }
+.ss-pick.on em { color: #4338ca; }
+.ss-cmp { margin-top: 6px; border-radius: 9px; padding: 5px 8px; font-size: 12.5px; font-weight: 900; }
+.ss-cmp.ok { background: #f0fdf4; color: #166534; border: 1.3px solid #86efac; }
+.ss-cmp.bad { background: #fef2f2; color: #b91c1c; border: 1.3px solid #fca5a5; }
+
+.ss-rank { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+.ss-row { display: flex; align-items: center; gap: 9px; border: 1.5px solid #e2e8f0; border-radius: 13px; padding: 8px 10px; background: #fff; }
+.ss-row.top1 { border-color: #facc15; background: linear-gradient(90deg, #fefce8 0%, #fff 70%); }
+.ss-row.top2 { border-color: #cbd5e1; background: linear-gradient(90deg, #f8fafc 0%, #fff 70%); }
+.ss-row.top3 { border-color: #fdba74; background: linear-gradient(90deg, #fff7ed 0%, #fff 70%); }
+.ss-rk { flex: 0 0 40px; text-align: center; font-size: 19px; font-weight: 900; color: #0f172a; line-height: 1.05; }
+.ss-rk small { display: block; font-size: 10.5px; font-weight: 800; color: #64748b; }
+.ss-nm { flex: 1 1 auto; min-width: 0; }
+.ss-nm b { font-size: 16.5px; font-weight: 900; color: #0f172a; }
+.ss-nm .ss-tags { display: inline-flex; gap: 4px; flex-wrap: wrap; margin-left: 4px; vertical-align: 1px; }
+.ss-tag { font-size: 10.5px; font-weight: 900; border-radius: 999px; padding: 1px 6px; border: 1px solid #cbd5e1; background: #f8fafc; color: #475569; }
+.ss-tag.h { background: #e0e7ff; border-color: #a5b4fc; color: #312e81; }
+.ss-tag.t { background: #ccfbf1; border-color: #5eead4; color: #115e59; }
+.ss-tag.c { background: #fef3c7; border-color: #fcd34d; color: #92400e; }
+.ss-courses { font-size: 12px; font-weight: 800; color: #64748b; margin-top: 1px; }
+.ss-tie { display: inline-block; margin-top: 3px; font-size: 11.5px; font-weight: 900; border-radius: 8px; padding: 2px 7px; background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+.ss-tie.win { background: #dcfce7; color: #166534; border-color: #86efac; }
+.ss-tie.lose { background: #fef2f2; color: #991b1b; border-color: #fca5a5; }
+.ss-tot { flex: 0 0 auto; text-align: right; font-size: 23px; font-weight: 900; color: #0f172a; line-height: 1.05; }
+.ss-tot small { font-size: 11px; font-weight: 800; color: #64748b; margin-left: 1px; }
+
+.sync-steps { margin: 4px 0 8px; padding-left: 20px; font-size: 13px; line-height: 1.65; color: #334155; font-weight: 700; }
+.sync-steps li { margin-bottom: 3px; }
+.sync-steps b { color: #0f172a; }
+.sync-codebox { max-height: 190px; }
+</style>
+<script type="text/plain" id="syncGsSource">
+/**
+ * ⛳ 파크골프 비밀병기 — 참석 투표 · 투트랙 스코어 자동 취합 (구글 시트 연동)
+ * ---------------------------------------------------------------------------
+ * 설치 (3분이면 끝납니다)
+ *  1) 구글 드라이브에서 새 스프레드시트를 하나 만듭니다. (이름은 아무거나)
+ *  2) 메뉴 [확장 프로그램] → [Apps Script] 를 엽니다.
+ *  3) 기존 코드를 모두 지우고, 이 코드 전체를 붙여넣은 뒤 저장(💾)합니다.
+ *  4) 오른쪽 위 [배포] → [새 배포] → 톱니바퀴 [유형 선택] → [웹 앱]
+ *       · 설명: 파크골프 동기화
+ *       · 실행 계정: 나
+ *       · 액세스 권한: 모든 사용자 (Anyone)
+ *     → [배포] → 권한 승인(처음 한 번) → [웹 앱 URL] 복사.
+ *  5) 비밀병기 앱 [3 조편성] → [🗳️ 참석 투표 · 링크] → [⚙️ 구글 시트 연동 설정] 에
+ *     복사한 웹 앱 URL(https://script.google.com/macros/s/..../exec)을 붙여넣고 [저장]
+ *     → [연결 테스트] 가 "✅ 연결됨"으로 나오면 끝!
+ *
+ *  · 시트 두 개(참석투표 · 성적제출)가 자동으로 만들어집니다.
+ *  · 회원이 보내는 코드(PGV1:… / PGS1:…)를 그대로 함께 저장하므로,
+ *    통신이 끊겨 위원장이 코드를 붙여넣어도 앱에서 100% 똑같이 취합됩니다.
+ *  · 개인정보는 이름과 타수(또는 참석 여부)만 저장합니다. 전화번호·생년은 받지 않습니다.
+ * ---------------------------------------------------------------------------
+ * ※ 코드를 고친 뒤에는 [배포] → [배포 관리] → 연필(수정) → 버전 "새 버전" → [배포]
+ *    를 다시 눌러야 실제 웹 앱에 반영됩니다.
+ */
+
+var VOTE_SHEET  = "참석투표";
+var SCORE_SHEET = "성적제출";
+var VOTE_HEAD  = ["기록시각", "회차", "이름", "응답", "코드"];
+var SCORE_HEAD = ["기록시각", "회차", "이름", "구분", "방식", "A코스", "B코스", "C코스", "D코스", "합계", "홀별(JSON)", "조", "코드"];
+
+function doGet(e) {
+  return handleRequest(e, "GET");
+}
+
+function doPost(e) {
+  return handleRequest(e, "POST");
+}
+
+function handleRequest(e, method) {
+  var param = (e && e.parameter) || {};
+  var out = { ok: false };
+  try {
+    var data = null;
+    if (method === "POST" && e && e.postData && e.postData.contents) {
+      try { data = JSON.parse(e.postData.contents); } catch (err) { data = null; }
+    }
+    if (!data) data = param;
+    var action = String(data.action || data.type || "ping");
+    if (action === "ping") {
+      out = { ok: true, app: "파크골프 동기화", time: new Date().toISOString() };
+    } else if (action === "vote") {
+      out = writeVote(data);
+    } else if (action === "score") {
+      out = writeScore(data);
+    } else if (action === "poll" || action === "all") {
+      out = poll(action === "all" ? "" : String(data.round || ""));
+    } else {
+      out = { ok: false, error: "알 수 없는 요청: " + action };
+    }
+  } catch (err) {
+    out = { ok: false, error: String(err && err.message ? err.message : err) };
+  }
+  return respond(out, param.callback);
+}
+
+function respond(obj, callback) {
+  var json = JSON.stringify(obj);
+  if (callback) {
+    return ContentService.createTextOutput(callback + "(" + json + ")")
+      .setMimeType(ContentService.MimeType.JAVASCRIPT);
+  }
+  return ContentService.createTextOutput(json).setMimeType(ContentService.MimeType.JSON);
+}
+
+function getSheet_(name, head) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sh = ss.getSheetByName(name);
+  if (!sh) {
+    sh = ss.insertSheet(name);
+    sh.appendRow(head);
+    sh.setFrozenRows(1);
+    try { sh.getRange(1, 1, 1, head.length).setFontWeight("bold").setBackground("#e8f5e9"); } catch (e) {}
+    try { sh.autoResizeColumns(1, head.length); } catch (e2) {}
+  }
+  return sh;
+}
+
+function text_(v) { return (v === null || v === undefined) ? "" : String(v); }
+function numOrBlank_(v) { var n = parseInt(v, 10); return (isNaN(n) || n <= 0) ? "" : n; }
+function isoTime_(ts) {
+  if (ts) { try { return new Date(Number(ts)).toISOString(); } catch (e) {} }
+  return new Date().toISOString();
+}
+
+/* 참석 투표 한 줄 저장 — 같은 회차·같은 이름은 최신 응답으로 덮어쓴다 */
+function writeVote(data) {
+  var round = text_(data.round);
+  var name = text_(data.name).trim();
+  var status = text_(data.status).trim();
+  if (!name) return { ok: false, error: "이름이 비어 있습니다." };
+  if (status !== "Y" && status !== "L" && status !== "N") return { ok: false, error: "응답 값이 올바르지 않습니다." };
+  var code = text_(data.code);
+  var ts = data.ts || Date.now();
+  var sh = getSheet_(VOTE_SHEET, VOTE_HEAD);
+  var last = sh.getLastRow();
+  var row = [isoTime_(ts), round, name, status, code];
+  var found = 0;
+  if (last >= 2) {
+    var rows = sh.getRange(2, 1, last - 1, VOTE_HEAD.length).getValues();
+    for (var i = 0; i < rows.length; i++) {
+      if (text_(rows[i][1]) === round && text_(rows[i][2]).trim() === name) { found = i + 2; break; }
+    }
+  }
+  if (found) {
+    sh.getRange(found, 1, 1, VOTE_HEAD.length).setValues([row]);
+  } else {
+    sh.appendRow(row);
+  }
+  return { ok: true, saved: "vote", round: round, name: name, status: status };
+}
+
+/* 스코어 제출 한 줄 저장 */
+function writeScore(data) {
+  var round = text_(data.round);
+  var name = text_(data.name).trim();
+  var role = (text_(data.role) === "C") ? "C" : "P";
+  var mode = (text_(data.mode) === "H") ? "H" : "T";
+  if (!name) return { ok: false, error: "이름이 비어 있습니다." };
+  var total = numOrBlank_(data.total);
+  if (total === "") return { ok: false, error: "타수가 비어 있습니다." };
+  var holes = data.holes;
+  var holesJson = "";
+  if (mode === "H" && holes) {
+    try { holesJson = JSON.stringify(holes); } catch (e) { holesJson = ""; }
+  }
+  var sh = getSheet_(SCORE_SHEET, SCORE_HEAD);
+  var ts = data.ts || Date.now();
+  sh.appendRow([
+    isoTime_(ts), round, name, role, mode,
+    numOrBlank_(data.a), numOrBlank_(data.b), numOrBlank_(data.c), numOrBlank_(data.d),
+    total, holesJson, text_(data.group), text_(data.code)
+  ]);
+  return { ok: true, saved: "score", round: round, name: name, mode: mode, role: role, total: total };
+}
+
+/* 위원장 앱이 불러 가는 전체 목록 (round 를 주면 그 회차만) */
+function poll(round) {
+  var out = { ok: true, round: round || "", votes: [], scores: [] };
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var vs = ss.getSheetByName(VOTE_SHEET);
+  if (vs && vs.getLastRow() >= 2) {
+    var vr = vs.getRange(2, 1, vs.getLastRow() - 1, VOTE_HEAD.length).getValues();
+    for (var i = 0; i < vr.length; i++) {
+      var r = vr[i];
+      var rr = text_(r[1]);
+      if (round && rr !== round) continue;
+      if (!text_(r[2]) && !text_(r[4])) continue;
+      var tsMs = 0;
+      try { tsMs = new Date(r[0]).getTime() || 0; } catch (e1) {}
+      out.votes.push({ ts: tsMs, round: rr, name: text_(r[2]), status: text_(r[3]), code: text_(r[4]) });
+    }
+  }
+  var sc = ss.getSheetByName(SCORE_SHEET);
+  if (sc && sc.getLastRow() >= 2) {
+    var sr = sc.getRange(2, 1, sc.getLastRow() - 1, SCORE_HEAD.length).getValues();
+    for (var j = 0; j < sr.length; j++) {
+      var s = sr[j];
+      var r2 = text_(s[1]);
+      if (round && r2 !== round) continue;
+      if (!text_(s[2]) && !text_(s[12])) continue;
+      var tsMs2 = 0;
+      try { tsMs2 = new Date(s[0]).getTime() || 0; } catch (e2) {}
+      out.scores.push({
+        ts: tsMs2, round: r2, name: text_(s[2]), role: text_(s[3]), mode: text_(s[4]),
+        a: s[5], b: s[6], c: s[7], d: s[8], total: s[9], holes: text_(s[10]),
+        group: text_(s[11]), code: text_(s[12])
+      });
+    }
+  }
+  return out;
+}
+</script>
+<script id="pgSyncV264Js">
+/* =====================================================================
+   v2.64 (2026-12-23) — 🗳️ 참석 투표 → 조편성 자동 유입 · 📥 투트랙 스코어 취합
+   ---------------------------------------------------------------------
+   ① 3 조편성 — [🗳️ 참석 투표 · 링크] 버튼(수동 조편성 옆·위 독립 버튼)
+       · 투표 회차/링크 만들기 → 카톡 안내문 원클릭 복사 (vote.html?e=…&t=…&d=…&names=…&api=…)
+       · 결과 불러오기 — 구글 시트(웹 앱 URL) 자동 + 카톡 코드(PGV1:…) 일괄 붙여넣기
+       · 참석/지각/불참 집계 → 기존 1 명단과 이름 자동 매칭(부부·신입·등급 표시) → 신규 표시
+       · [✅ 참석자만 조편성 명단에 반영] (덮어쓰기 / 추가 병합) + [↩️ 반드시 되돌리기]
+       · 지각 응답자는 '지각 배려 3인조'와 연결 — 빈자리 대기 후 [🪑 지각 회원 참석 켜기]로 기존 지각 합류 줄에 등장
+   ② 4 성적집계 — [📥 온라인/코드 성적 취합] 버튼
+       · 상세(홀별 타수) / 간편(코스별 합계) 트랙 모두 수용 (개인 P / 조장 대표 C)
+       · 같은 선수 개인+조장 이중 제출 → 조장 확정본 우선 + ✓ 일치 / ⚠️ 불일치(차이) 배지, 클릭 한 번 교체
+       · 순위 산출 방식 전환: 상세 기준 / 간편(코스 합계) 기준 / 통합(둘 다 병합)
+       · 동타 처리 기본 백카운트(D→C→B→A), 상세는 홀 역순(D9→D8→…→A1), 공동 순위·연장자(생년) 우선 토글
+       · 판정 사유 배지 → [✅ 이 결과를 4 성적 입력칸에 반영] → 기존 순위표·대자보·PDF 그대로 사용
+   ③ ⚙️ 구글 시트 연동 설정 — 3분 안내 + Code.gs 원클릭 복사 + 웹 앱 URL 저장·연결 테스트
+   ④ 회원용 가벼운 페이지 vote.html — 설치·로그인 0, 큰 버튼, 참석 투표 + 간편/상세 스코어 제출
+   · 새 저장 키 1개(parkgolf_sync_v264)만 추가. 기존 저장 키(parkgolf_draw_v1_state)·수동 조편성·성적집계·
+     IndexedDB·테마 3트랙·다른 탭은 한 글자도 건드리지 않고 덧붙이기만 했습니다.
+   ===================================================================== */
+(function () {
+  "use strict";
+  if (window.__pgSyncV264) return;
+  window.__pgSyncV264 = true;
+
+  var SKEY = "parkgolf_sync_v264";
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(v) { return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]; }); }
+  function toast(m) { try { if (typeof showToast === "function") showToast(m); } catch (e) {} }
+  function st() { try { return (typeof state !== "undefined") ? state : null; } catch (e) { return null; } }
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  function todayIso() { var d = new Date(); return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
+  var WD = ["일", "월", "화", "수", "목", "금", "토"];
+  function dateKr(s) {
+    var m = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(String(s || ""));
+    if (!m) return String(s || "");
+    var d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+    return (d.getMonth() + 1) + "월 " + d.getDate() + "일 (" + WD[d.getDay()] + ")";
+  }
+  function deadlineKr(s) {
+    var m = /^(\d{4})-(\d{1,2})-(\d{1,2})[T ](\d{1,2}):(\d{2})/.exec(String(s || ""));
+    if (m) {
+      var hh = Number(m[4]);
+      return dateKr(s) + " " + (hh < 12 ? "오전" : "오후") + " " + ((hh % 12) || 12) + ":" + m[5];
+    }
+    return dateKr(s);
+  }
+  function roundIdOf(dateStr, title) {
+    var d = String(dateStr || "").replace(/[^0-9]/g, "").slice(0, 8);
+    if (!d) d = todayIso().replace(/[^0-9]/g, "");
+    return d;
+  }
+
+  /* ── 코드 (vote.html 과 같은 규칙) ── */
+  function b64e(s) {
+    var bytes = new TextEncoder().encode(s), bin = "";
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  function b64d(s) {
+    s = String(s || "").replace(/-/g, "+").replace(/_/g, "/");
+    while (s.length % 4) s += "=";
+    var bin = atob(s), bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+  var STATUS = { Y: "참석", L: "지각", N: "불참" };
+  function cleanName(n) { return String(n == null ? "" : n).replace(/\s+/g, " ").trim().replace(/님$/, "").trim(); }
+  function encodeVote(v) { return "PGV1:" + b64e(JSON.stringify({ k: "V", v: 1, e: v.round || "", n: v.name, s: v.status, t: v.ts || Date.now() })); }
+  function decodeVote(code) {
+    var m = /PGV1:([A-Za-z0-9_\-]+)/.exec(String(code || ""));
+    if (!m) return null;
+    try {
+      var o = JSON.parse(b64d(m[1]));
+      if (!o || o.k !== "V") return null;
+      var nm = cleanName(o.n);
+      if (!nm || !STATUS[o.s]) return null;
+      return { name: nm, status: o.s, round: String(o.e || ""), ts: Number(o.t) || 0 };
+    } catch (e) { return null; }
+  }
+  var LETTERS = ["A", "B", "C", "D"];
+  function holesFromFlat(flat) {
+    if (!Array.isArray(flat) || flat.length < 36) return null;
+    var out = {};
+    for (var c = 0; c < 4; c++) {
+      var arr = [], filled = 0;
+      for (var h = 0; h < 9; h++) {
+        var v = parseInt(flat[c * 9 + h], 10);
+        if (v > 0 && v <= 30) { arr.push(v); filled++; } else arr.push(null);
+      }
+      out[LETTERS[c]] = filled === 9 ? arr : null;
+    }
+    return out;
+  }
+  function holesToFlat(holes) {
+    var flat = [];
+    for (var c = 0; c < 4; c++) {
+      var arr = holes[LETTERS[c]] || [];
+      for (var h = 0; h < 9; h++) { var v = arr[h]; flat.push((v == null || !(v > 0)) ? 0 : v); }
+    }
+    return flat;
+  }
+  function courseTotalsOf(holes) {
+    var out = [null, null, null, null];
+    if (!holes) return out;
+    for (var c = 0; c < 4; c++) {
+      var arr = holes[LETTERS[c]];
+      if (!arr || arr.length < 9) continue;
+      var s = 0, ok = true;
+      for (var h = 0; h < 9; h++) { var v = arr[h]; if (v == null || !(v > 0)) { ok = false; break; } s += v; }
+      if (ok) out[c] = s;
+    }
+    return out;
+  }
+  function normalizeSub(o) {
+    if (!o || !o.name) return null;
+    var name = cleanName(o.name);
+    if (!name) return null;
+    var role = o.role === "C" ? "C" : "P";
+    var mode = o.mode === "H" ? "H" : "T";
+    var sub = { name: name, role: role, mode: mode, group: String(o.group || "").trim(), round: String(o.round || ""), ts: Number(o.ts) || 0, holes: null, c: [null, null, null, null] };
+    if (mode === "H") {
+      sub.holes = o.holes && (o.holes.A || o.holes.B || o.holes.C || o.holes.D) ? o.holes : holesFromFlat(o.flat);
+      if (!sub.holes) return null;
+      sub.c = courseTotalsOf(sub.holes);
+    } else {
+      var c = Array.isArray(o.c) ? o.c : [o.a, o.b, o.c !== undefined && typeof o.c === "number" ? o.c : null, o.d];
+      var cc = [null, null, null, null];
+      for (var i = 0; i < 4; i++) { var v = parseInt(c[i], 10); cc[i] = (v > 0 && v <= 200) ? v : null; }
+      sub.c = cc;
+    }
+    var total = 0; for (var j = 0; j < 4; j++) total += (sub.c[j] || 0);
+    if (total <= 0) return null;
+    sub.total = total;
+    return sub;
+  }
+  function encodeScore(sub) {
+    var p = { k: "S", v: 1, e: sub.round || "", n: sub.name, r: sub.role || "P", m: sub.mode, t: sub.ts || Date.now() };
+    if (sub.group) p.g = sub.group;
+    if (sub.mode === "H" && sub.holes) p.h = holesToFlat(sub.holes);
+    else p.c = sub.c.map(function (v) { return v == null ? null : v; });
+    return "PGS1:" + b64e(JSON.stringify(p));
+  }
+  function decodeScore(code) {
+    var m = /PGS1:([A-Za-z0-9_\-]+)/.exec(String(code || ""));
+    if (!m) return null;
+    try {
+      var o = JSON.parse(b64d(m[1]));
+      if (!o || o.k !== "S") return null;
+      var out = { name: cleanName(o.n), role: o.r === "C" ? "C" : "P", mode: o.m === "H" ? "H" : "T", group: String(o.g || ""), round: String(o.e || ""), ts: Number(o.t) || 0 };
+      if (out.mode === "H" && Array.isArray(o.h)) out.flat = o.h;
+      else out.c = Array.isArray(o.c) ? o.c : [o.a, o.b, o.c, o.d];
+      return normalizeSub(out);
+    } catch (e) { return null; }
+  }
+  function extractCodes(text) {
+    var out = { votes: [], scores: [], unknown: 0 };
+    var re = /PG([VS])1:([A-Za-z0-9_\-]+)/g, m;
+    var t = String(text || "");
+    while ((m = re.exec(t))) {
+      var code = "PG" + m[1] + "1:" + m[2];
+      if (m[1] === "V") { var v = decodeVote(code); if (v) out.votes.push(v); else out.unknown++; }
+      else { var s = decodeScore(code); if (s) out.scores.push(s); else out.unknown++; }
+    }
+    return out;
+  }
+
+  /* ── 저장 ── */
+  function loadStore() {
+    var o = null;
+    try { o = JSON.parse(localStorage.getItem(SKEY) || "null"); } catch (e) {}
+    if (!o || typeof o !== "object") o = {};
+    if (typeof o.api !== "string") o.api = "";
+    if (!o.round || typeof o.round !== "object") o.round = {};
+    if (!Array.isArray(o.votes)) o.votes = [];
+    if (!Array.isArray(o.subs)) o.subs = [];
+    if (!o.sel || typeof o.sel !== "object") o.sel = {};
+    if (o.view !== "detail" && o.view !== "simple" && o.view !== "all") o.view = "all";
+    if (o.tie !== "back" && o.tie !== "shared" && o.tie !== "elder") o.tie = "back";
+    if (!Array.isArray(o.late)) o.late = [];
+    if (typeof o.lateExclude !== "boolean") o.lateExclude = true;
+    if (o.voteMode !== "overwrite" && o.voteMode !== "merge") o.voteMode = "overwrite";
+    if (!o.undo || typeof o.undo !== "object") o.undo = null;
+    if (o.vtab !== "load") o.vtab = "make";
+    if (typeof o.round.custom !== "boolean") o.round.custom = false;
+    return o;
+  }
+  var S = loadStore();
+  function save() { try { localStorage.setItem(SKEY, JSON.stringify(S)); } catch (e) {} }
+
+  function ensureRoundDefaults() {
+    var a = st();
+    /* 사용자가 [링크 만들기]에서 직접 고친 회차(custom)가 아니면 지금 대회 명판을 따라간다 */
+    if (!S.round.custom) {
+      S.round.title = (a && a.eventTitle) || "파크골프 친선 라운딩";
+      S.round.date = (a && a.eventDate) || todayIso();
+    }
+    if (!S.round.title) S.round.title = "파크골프 친선 라운딩";
+    if (!S.round.date) S.round.date = todayIso();
+    S.round.id = roundIdOf(S.round.date, S.round.title);
+    return S.round;
+  }
+  function normalizeRound() {
+    ensureRoundDefaults();
+    S.round.date = S.round.date || todayIso();
+    S.round.id = roundIdOf(S.round.date, S.round.title);
+    S.round.title = cleanName(S.round.title) || "파크골프 라운딩";
+    S.round.deadline = S.round.deadline || "";
+    return S.round;
+  }
+
+  /* ── 명단 도움말 ── */
+  function roster() { var a = st(); return (a && Array.isArray(a.members)) ? a.members : []; }
+  function memberOf(name) {
+    var n = cleanName(name), list = roster();
+    for (var i = 0; i < list.length; i++) if (cleanName(list[i].name) === n) return list[i];
+    return null;
+  }
+  function spouseOf(name) {
+    try { if (typeof getSpouseOf === "function") return getSpouseOf(name) || ""; } catch (e) {}
+    var a = st(), cs = (a && a.couples) || [];
+    for (var i = 0; i < cs.length; i++) {
+      if (cleanName(cs[i][0]) === name) return String(cs[i][1] || "");
+      if (cleanName(cs[i][1]) === name) return String(cs[i][0] || "");
+    }
+    return "";
+  }
+  function gradeOf(m) {
+    if (!m) return "";
+    try { if (typeof mbrGradeLabel === "function") return mbrGradeLabel(m) || ""; } catch (e) {}
+    var a = st(), g = a && a.memberGrade && a.memberGrade[m.name];
+    return g ? String(g) : "";
+  }
+  function birthOf(name) {
+    var a = st(), b = (a && a.memberBirth) || {};
+    var y = parseInt(String(b[name] || "").replace(/[^0-9]/g, ""), 10);
+    return (y >= 1900 && y <= 2024) ? y : null;
+  }
+  function infoLine(name) {
+    var m = memberOf(name);
+    if (!m) return { isNew: true, text: "새 이름 — 반영하면 1 명단에 새로 추가됩니다" };
+    var bits = [];
+    if (m.newbie) bits.push("🌱 신입");
+    var sp = spouseOf(name); if (sp) bits.push("💑 배우자 " + sp);
+    var g = gradeOf(m); if (g) bits.push("🎖️ " + g);
+    bits.push(m.active ? "지금 참석 중" : "지금 불참");
+    return { isNew: false, text: bits.join(" · ") };
+  }
+
+  /* ── 투표 취합 ── */
+  function mergeVotes(list) {
+    var map = {};
+    S.votes.forEach(function (v) { if (v && v.name) map[v.name] = v; });
+    (list || []).forEach(function (v) {
+      if (!v) return;
+      var nm = cleanName(v.name);
+      if (!nm || !STATUS[v.status]) return;
+      var rec = { name: nm, status: v.status, round: String(v.round || ""), ts: Number(v.ts) || 0 };
+      var old = map[nm];
+      if (!old || rec.ts >= (old.ts || 0)) map[nm] = rec;
+    });
+    S.votes = Object.keys(map).map(function (k) { return map[k]; });
+    save();
+  }
+  function inRound(r) { return !r || !r.round || !S.round.id || r.round === S.round.id; }
+  function voteRows() {
+    var order = { Y: 0, L: 1, N: 2 };
+    return S.votes.filter(inRound).slice().sort(function (a, b) {
+      if (order[a.status] !== order[b.status]) return order[a.status] - order[b.status];
+      return String(a.name).localeCompare(String(b.name), "ko");
+    });
+  }
+  function voteCounts() {
+    var c = { Y: 0, L: 0, N: 0 };
+    S.votes.filter(inRound).forEach(function (v) { if (c[v.status] != null) c[v.status]++; });
+    return c;
+  }
+
+  /* ── 스코어 취합 ── */
+  function mergeSubs(list) {
+    (list || []).forEach(function (sub) {
+      if (!sub || !sub.name) return;
+      var found = -1;
+      for (var i = 0; i < S.subs.length; i++) {
+        if (S.subs[i].name === sub.name && S.subs[i].role === sub.role) { found = i; break; }
+      }
+      if (found < 0) S.subs.push(sub);
+      else if ((sub.ts || 0) >= (S.subs[found].ts || 0)) S.subs[found] = sub;
+    });
+    save();
+  }
+  function subsOf(name) {
+    var out = { P: null, C: null };
+    for (var i = 0; i < S.subs.length; i++) {
+      var s = S.subs[i];
+      if (s.name !== name || !inRound(s)) continue;
+      if (!out[s.role] || (s.ts || 0) >= (out[s.role].ts || 0)) out[s.role] = s;
+    }
+    return out;
+  }
+  function allowedInView(sub, view) {
+    if (!sub) return false;
+    if (view === "detail") return sub.mode === "H";
+    if (view === "simple") return sub.mode === "T";
+    return true;
+  }
+  function pickFor(name, view) {
+    view = view || S.view;
+    var both = subsOf(name);
+    var c = allowedInView(both.C, view) ? both.C : null;
+    var p = allowedInView(both.P, view) ? both.P : null;
+    var pref = S.sel[name];
+    if (pref === "P" && p) return p;
+    if (pref === "C" && c) return c;
+    if (c) return c;          /* 조장 확정본 우선 */
+    if (p) return p;
+    return null;
+  }
+  function cmpCP(c, p) {
+    if (!c || !p) return null;
+    if (c.total !== p.total) return { same: false, kind: "total", diff: Math.abs(c.total - p.total), text: "⚠️ 불일치 · 총타 차이 " + Math.abs(c.total - p.total) + "타 (조장 " + c.total + " / 개인 " + p.total + ")" };
+    for (var i = 0; i < 4; i++) {
+      var cv = c.c[i], pv = p.c[i];
+      if ((cv == null) !== (pv == null)) {
+        return { same: false, kind: "course", diff: 0, text: "⚠️ 불일치 · " + LETTERS[i] + "코스 " + (cv == null ? "없음" : cv) + " vs " + (pv == null ? "없음" : pv) };
+      }
+      if (cv != null && cv !== pv) return { same: false, kind: "course", diff: 0, text: "⚠️ 불일치 · " + LETTERS[i] + "코스 " + cv + " vs " + pv };
+    }
+    if (c.mode === "H" && p.mode === "H" && c.holes && p.holes) {
+      for (var ci = 0; ci < 4; ci++) {
+        var L = LETTERS[ci], cn = c.holes[L], pn = p.holes[L];
+        if (!cn || !pn) continue;
+        for (var h = 0; h < 9; h++) {
+          if (cn[h] !== pn[h]) return { same: false, kind: "hole", diff: 0, text: "⚠️ 불일치 · " + L + (h + 1) + "홀 " + cn[h] + " vs " + pn[h] };
+        }
+      }
+    }
+    return { same: true, kind: "same", diff: 0, text: "✓ 일치 — 조장 대표 기록과 개인 기록이 같습니다" };
+  }
+  function subSummary(sub) {
+    var cc = [];
+    for (var i = 0; i < 4; i++) if (sub.c[i] != null) cc.push(LETTERS[i] + " " + sub.c[i]);
+    return (sub.group ? sub.group + " · " : "") + sub.total + "타 (" + (cc.join(" · ") || "-") + ") · " + (sub.mode === "H" ? "상세(홀별)" : "간편(코스 합계)");
+  }
+
+  /* ── 순위 계산 (백카운트 · 공동 · 연장자) ── */
+  function cmpBack(x, y) {
+    var ord = ["D", "C", "B", "A"], ci = { D: 3, C: 2, B: 1, A: 0 };
+    for (var k = 0; k < 4; k++) {
+      var L = ord[k], i = ci[L];
+      var xv = x.c[i], yv = y.c[i];
+      if (xv == null && yv == null) continue;
+      if (xv == null) return { cmp: 1, reason: { t: "course", c: L, wv: yv, lv: null } };
+      if (yv == null) return { cmp: -1, reason: { t: "course", c: L, wv: xv, lv: null } };
+      if (xv !== yv) return { cmp: xv < yv ? -1 : 1, reason: { t: "course", c: L, wv: Math.min(xv, yv), lv: Math.max(xv, yv) } };
+      if (x.holes && y.holes && x.holes[L] && y.holes[L]) {
+        for (var h = 8; h >= 0; h--) {
+          var xh = x.holes[L][h], yh = y.holes[L][h];
+          if (xh == null || yh == null) continue;
+          if (xh !== yh) return { cmp: xh < yh ? -1 : 1, reason: { t: "hole", c: L, h: h + 1, wv: Math.min(xh, yh), lv: Math.max(xh, yh) } };
+        }
+      }
+    }
+    return { cmp: 0, reason: null };
+  }
+  function cmpPair(x, y, tie, births) {
+    tie = tie || "back";
+    if (tie === "shared") return { cmp: 0, reason: { t: "shared" } };
+    if (tie === "elder") {
+      var xb = births ? births[x.name] : null, yb = births ? births[y.name] : null;
+      if (xb == null || yb == null) return { cmp: 0, reason: { t: "nobirth" } };
+      if (xb !== yb) return { cmp: xb < yb ? -1 : 1, reason: { t: "birth", wb: Math.min(xb, yb), lb: Math.max(xb, yb) } };
+      return { cmp: 0, reason: { t: "nobirth" } };
+    }
+    return cmpBack(x, y);
+  }
+  function reasonText(pair, isAbove, tie) {
+    var r = pair && pair.reason;
+    if (!r) return "";
+    if (pair.cmp === 0) {
+      if (tie === "shared") return "공동 순위 (총타 " + (isAbove ? "동일" : "동일") + ")";
+      if (r.t === "nobirth") return "생년 정보 없음 → 공동 순위";
+      return "완전 동타 → 공동 순위";
+    }
+    if (r.t === "birth") return (isAbove ? "연장자 우선 (" : "연장자 열세 (") + r.wb + "년생 vs " + r.lb + "년생)";
+    if (r.t === "course") {
+      var v1 = isAbove ? r.wv : r.lv, v2 = isAbove ? r.lv : r.wv;
+      return "백카운트 " + r.c + "코스 " + (isAbove ? "우세" : "열세") + " (" + v1 + " vs " + (v2 == null ? "-" : v2) + ")";
+    }
+    if (r.t === "hole") {
+      var h1 = isAbove ? r.wv : r.lv, h2 = isAbove ? r.lv : r.wv;
+      return "백카운트 " + r.c + r.h + "홀 " + (isAbove ? "우세" : "열세") + " (" + h1 + " vs " + h2 + ")";
+    }
+    return "";
+  }
+  function computeRanking(players, opts) {
+    var tie = (opts && opts.tie) || "back";
+    var births = (opts && opts.births) || {};
+    var arr = players.slice().sort(function (a, b) {
+      if (a.total !== b.total) return a.total - b.total;
+      var r = cmpPair(a, b, tie, births);
+      if (r.cmp !== 0) return r.cmp;
+      return String(a.name).localeCompare(String(b.name), "ko");
+    });
+    var out = [], i = 0;
+    while (i < arr.length) {
+      var j = i;
+      while (j + 1 < arr.length && arr[j + 1].total === arr[i].total) j++;
+      var grp = arr.slice(i, j + 1);
+      for (var g = 0; g < grp.length; g++) {
+        var cur = grp[g];
+        cur.rank = (g > 0 && cmpPair(grp[g - 1], cur, tie, births).cmp === 0) ? grp[g - 1].rank : i + g + 1;
+        cur.shared = false;
+        cur.tieTag = "";
+        cur.tieCls = "";
+        if (grp.length > 1) {
+          if (g < grp.length - 1) {
+            var rNext = cmpPair(cur, grp[g + 1], tie, births);
+            if (rNext.cmp < 0) { cur.tieTag = "▲ " + reasonText(rNext, true, tie); cur.tieCls = "win"; }
+            else if (rNext.cmp === 0) { cur.tieTag = "= " + reasonText(rNext, true, tie); cur.shared = true; }
+          } else if (g > 0) {
+            var rPrev = cmpPair(grp[g - 1], cur, tie, births);
+            if (rPrev.cmp < 0) { cur.tieTag = "▼ " + reasonText(rPrev, false, tie); cur.tieCls = "lose"; }
+          }
+          if (g > 0 && grp[g - 1].rank === cur.rank) cur.shared = true;
+        }
+        out.push(cur);
+      }
+      i = j + 1;
+    }
+    /* 공동이어도 두 사람 모두 공동 표시 */
+    out.forEach(function (row) {
+      if (!row.shared && row.tieTag && row.tieTag.indexOf("공동") >= 0) row.shared = true;
+      var sameCnt = out.filter(function (r) { return r.rank === row.rank; }).length;
+      if (sameCnt > 1) row.shared = true;
+      if (row.shared && !row.tieTag) { row.tieTag = tie === "elder" ? "= 생년 정보 없음 → 공동 순위" : (tie === "shared" ? "= 공동 순위 (총타 동일)" : "= 완전 동타 → 공동 순위"); }
+    });
+    return out;
+  }
+  function buildPlayers(view) {
+    view = view || S.view;
+    var names = {}, order = [];
+    S.subs.filter(inRound).forEach(function (s) { if (!names[s.name]) { names[s.name] = 1; order.push(s.name); } });
+    var players = [];
+    order.forEach(function (nm) {
+      var sub = pickFor(nm, view);
+      if (!sub) return;
+      players.push({ name: nm, total: sub.total, c: sub.c, holes: sub.holes, mode: sub.mode, role: sub.role, group: sub.group, sub: sub });
+    });
+    var births = {};
+    order.forEach(function (nm) { var b = birthOf(nm); if (b != null) births[nm] = b; });
+    return computeRanking(players, { tie: S.tie, births: births });
+  }
+  function buildRankingText(rows, view, tie) {
+    var a = st();
+    var title = (a && a.eventTitle) || "파크골프 라운딩";
+    var lines = ["🏆 [" + title + " 최종 성적표]", "📅 " + dateKr(a && a.eventDate) + " (참가 " + rows.length + "명)", "━━━━━━━━━━━━━━"];
+    rows.forEach(function (r) {
+      var ic = r.rank === 1 ? "🥇 " : r.rank === 2 ? "🥈 " : r.rank === 3 ? "🥉 " : "";
+      var cc = [];
+      for (var i = 0; i < 4; i++) if (r.c[i] != null) cc.push(r.c[i]);
+      lines.push(ic + (r.shared ? "공동 " : "") + r.rank + "위 " + r.name + " : " + r.total + "타 (" + cc.join("-") + ")");
+      if (r.tieTag) lines.push("   ↳ " + r.tieTag.replace(/^[▲▼=]\s*/, ""));
+    });
+    lines.push("━━━━━━━━━━━━━━");
+    var greet = (a && a.eventGreeting) || "⛳ 즐겁고 안전한 라운딩 되세요!";
+    var dir = (a && a.eventDirector) || "";
+    lines.push(dir ? greet + " (" + dir + ")" : greet);
+    return lines.join("\n");
+  }
+
+  /* ── 클립보드 ── */
+  function copyText(text) {
+    try { if (typeof fallbackCopyText === "function" && fallbackCopyText(text)) return true; } catch (e) {}
+    try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text); return true; } } catch (e2) {}
+    return false;
+  }
+
+  /* ── JSONP (구글 시트 조회/연결 테스트) ── */
+  function jsonp(url, cb) {
+    var cbn = "__pgSyncCb" + Math.floor(Math.random() * 1e9);
+    var s = document.createElement("script"), finished = false;
+    var tm = setTimeout(function () { if (!finished) { finish(); cb(new Error("시간 초과")); } }, 12000);
+    function finish() { finished = true; clearTimeout(tm); try { delete window[cbn]; } catch (e) { window[cbn] = undefined; } if (s.parentNode) s.parentNode.removeChild(s); }
+    window[cbn] = function (data) { if (finished) return; finish(); cb(null, data); };
+    s.onerror = function () { if (finished) return; finish(); cb(new Error("연결 실패")); };
+    s.src = url + (url.indexOf("?") >= 0 ? "&" : "?") + "callback=" + cbn + "&_=" + Date.now();
+    document.head.appendChild(s);
+  }
+  function apiUrlWith(action, extra) {
+    return S.api + (S.api.indexOf("?") >= 0 ? "&" : "?") + "action=" + action + (extra ? "&" + extra : "");
+  }
+  function pollSheet(which) {
+    if (!S.api) { toast("먼저 ⚙️ 구글 시트 연동 설정에서 웹 앱 URL을 저장해 주세요."); syncOpenSettings(); return; }
+    normalizeRound();
+    var statusEl = $(which === "vote" ? "svFetchStatus" : "ssFetchStatus");
+    if (statusEl) statusEl.textContent = "🔄 구글 시트에서 불러오는 중…";
+    jsonp(apiUrlWith("poll", "round=" + encodeURIComponent(S.round.id || "")), function (err, data) {
+      if (err || !data || !data.ok) {
+        if (statusEl) statusEl.textContent = "❌ 불러오지 못했습니다 (" + (err ? err.message : (data && data.error) || "응답 없음") + "). 웹 앱 배포 권한이 ‘모든 사용자’인지 확인해 주세요.";
+        toast("❌ 구글 시트 연결을 확인해 주세요.");
+        return;
+      }
+      var nv = 0, ns = 0;
+      var votes = [];
+      (data.votes || []).forEach(function (r) {
+        var v = decodeVote(r.code);
+        if (!v) { if (r.name && STATUS[r.status]) v = { name: cleanName(r.name), status: r.status, round: String(r.round || ""), ts: Number(r.ts) || 0 }; }
+        if (v) { votes.push(v); nv++; }
+      });
+      var subs = [];
+      (data.scores || []).forEach(function (r) {
+        var sub = decodeScore(r.code);
+        if (!sub) {
+          var o = { name: r.name, role: r.role, mode: r.mode, group: r.group, round: r.round, ts: Number(r.ts) || 0, c: [r.a, r.b, r.c, r.d], total: r.total };
+          if (String(r.mode) === "H" && r.holes) { try { var hj = JSON.parse(r.holes); o.flat = hj.flat || hj; } catch (e) {} }
+          sub = normalizeSub(o);
+        }
+        if (sub) { subs.push(sub); ns++; }
+      });
+      if (votes.length) mergeVotes(votes);
+      if (subs.length) mergeSubs(subs);
+      var tstr = new Date().toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" });
+      if (statusEl) statusEl.textContent = "✅ " + tstr + " 불러옴 — 투표 " + nv + "건 · 성적 " + ns + "건" + (S.round.id ? " (회차 " + S.round.id + ")" : "");
+      renderVotePane(); renderScorePane();
+      toast("✅ 구글 시트에서 투표 " + nv + "건 · 성적 " + ns + "건을 불러왔습니다.");
+    });
+  }
+
+  /* ══════════ 화면 — 투표 모달 ══════════ */
+  function syncVoteTab(t) {
+    S.vtab = t === "load" ? "load" : "make";
+    save();
+    var make = S.vtab === "make";
+    $("svPaneMake").style.display = make ? "" : "none";
+    $("svPaneLoad").style.display = make ? "none" : "";
+    $("svTabMake").classList.toggle("active", make);
+    $("svTabLoad").classList.toggle("active", !make);
+  }
+  function renderMakePane() {
+    var r = ensureRoundDefaults();
+    if ($("svRoundTitle") && document.activeElement !== $("svRoundTitle")) $("svRoundTitle").value = r.title || "";
+    if ($("svRoundDate") && document.activeElement !== $("svRoundDate")) $("svRoundDate").value = r.date || "";
+    if ($("svRoundDeadline") && document.activeElement !== $("svRoundDeadline")) $("svRoundDeadline").value = r.deadline || "";
+    var note = $("svApiNote");
+    if (note) {
+      if (S.api) note.className = "sync-note ok", note.innerHTML = "✅ 구글 시트가 연결되어 있습니다 — 회원이 누르면 바로 시트로 모입니다. <button type=\"button\" class=\"sync-btn ghost sm\" onclick=\"syncOpenSettings()\">⚙️ 설정</button>";
+      else note.className = "sync-note warn", note.innerHTML = "⚠️ 구글 시트가 아직 연결되지 않았어요. 연결하지 않아도 <b>카톡 코드(PGV1:…)</b>로 100% 취합됩니다 — 연결하면 회원이 누를 때 자동으로 모입니다. <button type=\"button\" class=\"sync-btn ghost sm\" onclick=\"syncOpenSettings()\">⚙️ 구글 시트 연동 설정</button>";
+    }
+  }
+  function buildVoteUrl() {
+    normalizeRound();
+    var base;
+    try { base = new URL("vote.html", location.href).href; } catch (e) { base = "vote.html"; }
+    if (base.indexOf("file:") === 0) base = "vote.html";
+    var q = [];
+    q.push("e=" + encodeURIComponent(S.round.id));
+    q.push("t=" + encodeURIComponent(S.round.title || ""));
+    q.push("d=" + encodeURIComponent(S.round.date || ""));
+    if (S.round.deadline) q.push("dl=" + encodeURIComponent(S.round.deadline));
+    var names = roster().map(function (m) { return cleanName(m.name); }).filter(function (n) { return n; });
+    var url = base + "?" + q.join("&");
+    if (names.length) {
+      var enc = encodeURIComponent(names.join(","));
+      if (url.length + 7 + enc.length < 1900) url += "&names=" + enc;
+    }
+    if (S.api) url += "&api=" + encodeURIComponent(S.api);
+    return url;
+  }
+  function buildVoteMsg(url) {
+    var r = S.round, lines = [];
+    lines.push("🏌️ [" + (r.title || "파크골프 라운딩") + "] 참석 투표");
+    if (r.date) lines.push("📅 " + dateKr(r.date) + (r.deadline ? " · ⏰ 마감 " + deadlineKr(r.deadline) : ""));
+    lines.push("");
+    lines.push("아래 링크를 눌러 이름을 고르고 [참석 / 지각 / 불참] 중 하나만 눌러 주세요. (설치·로그인 없음)");
+    lines.push("👉 " + url);
+    lines.push("");
+    lines.push("⛳ 라운딩 뒤에는 같은 링크의 [⛳ 스코어 제출] 탭에서 타수를 적어 주세요.");
+    return lines.join("\n");
+  }
+  function syncMakeLink() {
+    S.round.title = cleanName($("svRoundTitle").value) || "파크골프 라운딩";
+    S.round.date = $("svRoundDate").value || todayIso();
+    S.round.deadline = $("svRoundDeadline").value || "";
+    S.round.id = roundIdOf(S.round.date, S.round.title);
+    S.round.custom = true;
+    save();
+    var url = buildVoteUrl();
+    $("svLinkBox").style.display = "";
+    $("svLinkOut").value = url;
+    $("svMsgOut").value = buildVoteMsg(url);
+    toast("🔗 투표 링크를 만들었습니다 — [📋 링크 복사]로 카톡방에 붙여넣으세요.");
+  }
+  function syncCopyField(id) {
+    var el = $(id);
+    if (!el || !el.value) { toast("먼저 [🔗 투표 링크 만들기]를 눌러 주세요."); return; }
+    el.focus(); el.select();
+    if (copyText(el.value)) toast("📋 복사했습니다! 카톡방에 붙여넣으세요.");
+    else toast("글상자를 길게 눌러 전체 선택 → 복사해 주세요.");
+  }
+  function syncShareMsg() {
+    var el = $("svMsgOut");
+    if (!el || !el.value) { toast("먼저 [🔗 투표 링크 만들기]를 눌러 주세요."); return; }
+    var a = st();
+    if (navigator.share) {
+      navigator.share({ title: S.round.title || "참석 투표", text: el.value }).catch(function () {});
+    } else {
+      syncCopyField("svMsgOut");
+    }
+  }
+
+  function renderVotePane() {
+    var counts = voteCounts();
+    var rows = voteRows();
+    var totalRoster = roster().length;
+    var matched = 0, isNew = 0;
+    rows.forEach(function (v) { if (memberOf(v.name)) matched++; else isNew++; });
+    var chips = $("svVoteChips");
+    if (chips) {
+      chips.innerHTML =
+        '<span class="sync-chip y">✅ 참석 ' + counts.Y + "</span>" +
+        '<span class="sync-chip l">🕐 지각 ' + counts.L + "</span>" +
+        '<span class="sync-chip n">❌ 불참 ' + counts.N + "</span>" +
+        '<span class="sync-chip c">응답 ' + rows.length + "명</span>" +
+        (isNew ? '<span class="sync-chip bad">새 이름 ' + isNew + "</span>" : "") +
+        '<span class="sync-chip">1 명단 ' + totalRoster + '명과 대조</span>';
+    }
+    var rl = $("svRoundLbl"); if (rl) rl.textContent = S.round.id ? "회차 " + S.round.id : "";
+    var list = $("svVoteList");
+    if (list) {
+      if (!rows.length) {
+        list.innerHTML = '<div class="sync-note info" style="margin:0">아직 모인 응답이 없습니다. [🔄 구글 시트에서 불러오기]를 누르거나, 회원이 보낸 <b>PGV1:…</b> 코드를 위에 붙여넣어 주세요.</div>';
+      } else {
+        list.innerHTML = rows.map(function (v) {
+          var inf = infoLine(v.name);
+          return '<div class="sync-vrow">' +
+            '<div class="nm"><b>' + esc(v.name) + (inf.isNew ? '<span class="sync-new">새 이름</span>' : "") + "</b>" +
+            "<small>" + esc(inf.text) + "</small></div>" +
+            '<span class="sync-st ' + v.status.toLowerCase() + '">' + STATUS[v.status] + "</span></div>";
+        }).join("");
+      }
+    }
+    var ex = $("svLateExclude"); if (ex) ex.checked = !!S.lateExclude;
+    var radios = document.querySelectorAll('input[name="svApplyMode"]');
+    for (var i = 0; i < radios.length; i++) radios[i].checked = (radios[i].value === S.voteMode);
+    var after = $("svAfterBtns");
+    if (after) {
+      if (S.undo || S.late.length) {
+        after.style.display = "";
+        var ub = $("svUndoBtn"); if (ub) ub.style.display = S.undo ? "" : "none";
+        var lb = $("svLateBtn");
+        if (lb) {
+          lb.style.display = S.late.length ? "" : "none";
+          lb.textContent = "🪑 지각 " + S.late.length + "명 참석 켜기(빈자리 합류)";
+        }
+      } else after.style.display = "none";
+    }
+    var ap = $("svApplyStatus");
+    if (ap && !ap.dataset.done) ap.textContent = "반영 전 지금 명단은 기억해 두었다가 [↩️ 되돌리기] 한 번으로 되살릴 수 있습니다.";
+  }
+
+  function syncSetMode(m) { S.voteMode = m === "merge" ? "merge" : "overwrite"; save(); }
+  function syncToggleLate(on) { S.lateExclude = !!on; save(); }
+
+  function syncApplyVotes() {
+    var a = st();
+    if (!a) return;
+    var rows = voteRows();
+    if (!rows.length) { toast("먼저 투표 결과를 불러오거나 코드를 취합해 주세요."); return; }
+    var counts = voteCounts();
+    var snap = { names: roster().map(function (m) { return m.name; }), active: roster().map(function (m) { return !!m.active; }), added: [] };
+    /* 새 이름은 명단에 먼저 추가 */
+    rows.forEach(function (v) {
+      if (!memberOf(v.name)) {
+        a.members.push({ name: v.name, active: false });
+        if (snap.names.indexOf(v.name) < 0) snap.added.push(v.name);
+      }
+    });
+    var lateNames = [];
+    if (S.voteMode === "overwrite") {
+      a.members.forEach(function (m) { m.active = false; });
+    }
+    rows.forEach(function (v) {
+      var m = memberOf(v.name);
+      if (!m) return;
+      if (v.status === "Y") m.active = true;
+      else if (v.status === "L") {
+        if (S.lateExclude) { m.active = false; lateNames.push(v.name); }
+        else m.active = true;
+      } else if (v.status === "N") {
+        if (S.voteMode === "overwrite") m.active = false;
+        else m.active = false; /* 명시적 불참은 추가 병합에서도 끔 */
+      }
+    });
+    S.late = lateNames;
+    if (lateNames.length && a.groupPref !== "3" && (Number(a.latePct) || 0) === 0) a.latePct = 20;
+    S.undo = snap;
+    save();
+    try { if (typeof saveState === "function") saveState(); } catch (e) {}
+    try { if (typeof renderAll === "function") renderAll(); } catch (e2) {}
+    try { if (typeof updateHeaderStatus === "function") updateHeaderStatus(); } catch (e3) {}
+    if (typeof window.ksSetLatePct === "function") { try { window.ksSetLatePct(a.latePct); } catch (e4) {} }
+    var msg = "✅ 참석 " + counts.Y + "명" + (counts.L ? " · 지각 " + counts.L + "명" + (S.lateExclude ? "(빈자리 대기)" : "") : "") + (counts.N ? " · 불참 " + counts.N + "명" : "") + " 반영 (" + (S.voteMode === "overwrite" ? "덮어쓰기" : "추가 병합") + ")";
+    var ap = $("svApplyStatus");
+    if (ap) {
+      ap.dataset.done = "1";
+      ap.textContent = msg + ". 이제 3 조편성에서 [🎲 조 편성하기]를 누르세요." +
+        (lateNames.length && S.lateExclude ? " 조 편성이 끝나면 이 창의 [🪑 지각 " + lateNames.length + "명 참석 켜기]를 눌러 빈자리(3인조)에 한 번에 합류시킵니다." : "");
+    }
+    toast(msg);
+    renderVotePane(); renderMembersSafe();
+  }
+  function renderMembersSafe() { try { if (typeof renderMembers === "function") renderMembers(); } catch (e) {} }
+  function syncUndoVotes() {
+    var a = st(), snap = S.undo;
+    if (!a || !snap) { toast("되돌릴 기록이 없습니다."); return; }
+    (snap.added || []).forEach(function (nm) {
+      for (var i = a.members.length - 1; i >= 0; i--) if (a.members[i].name === nm) { a.members.splice(i, 1); break; }
+    });
+    (snap.names || []).forEach(function (nm, i) {
+      var m = memberOf(nm);
+      if (m) m.active = !!snap.active[i];
+    });
+    S.undo = null; S.late = [];
+    save();
+    try { if (typeof saveState === "function") saveState(); } catch (e) {}
+    try { if (typeof renderAll === "function") renderAll(); } catch (e2) {}
+    var ap = $("svApplyStatus"); if (ap) { ap.dataset.done = "1"; ap.textContent = "↩️ 반영 전으로 되돌렸습니다."; }
+    toast("↩️ 반영 전 명단으로 되돌렸습니다.");
+    renderVotePane();
+  }
+  function syncActivateLate() {
+    var a = st();
+    if (!a || !S.late.length) return;
+    var n = 0;
+    S.late.forEach(function (nm) { var m = memberOf(nm); if (m) { m.active = true; n++; } });
+    save();
+    try { if (typeof saveState === "function") saveState(); } catch (e) {}
+    try { if (typeof renderAll === "function") renderAll(); } catch (e2) {}
+    toast("🪑 지각 " + n + "명을 참석으로 켰습니다. 3 조편성의 지각 여유석 줄에서 이름을 눌러 합류시키세요.");
+  }
+
+  /* ══════════ 화면 — 성적 취합 모달 ══════════ */
+  function renderScorePane() {
+    var names = {}, order = [];
+    var curSubs = S.subs.filter(inRound);
+    curSubs.forEach(function (s) { if (!names[s.name]) { names[s.name] = 1; order.push(s.name); } });
+    var nC = 0, nP = 0, nBad = 0;
+    var cards = [];
+    order.forEach(function (nm) {
+      var both = subsOf(nm);
+      if (both.C) nC++;
+      if (both.P) nP++;
+      var cmp = cmpCP(both.C, both.P);
+      if (cmp && !cmp.same) nBad++;
+      var chosen = pickFor(nm, S.view);
+      var h = '<div class="ss-card"><div class="ss-card-hd"><b>' + esc(nm) + "</b>";
+      if (both.C && both.P) h += cmp && cmp.same ? '<span class="sync-chip y">✓ 일치</span>' : '<span class="sync-chip bad">⚠️ 불일치</span>';
+      if (!memberOf(nm)) h += '<span class="sync-new">새 이름</span>';
+      h += "</div>";
+      if (both.C) h += '<button type="button" class="ss-pick' + (chosen && chosen.role === "C" ? " on" : "") + '" data-name="' + esc(nm) + '" onclick="syncPick(this.dataset.name,\'C\')">🧑‍🤝‍🧑 조장 확정본 — ' + esc(subSummary(both.C)) + "<em>조장 대표 기록 · 기본 우선 적용</em></button>";
+      if (both.P) h += '<button type="button" class="ss-pick' + (chosen && chosen.role === "P" ? " on" : "") + '" data-name="' + esc(nm) + '" onclick="syncPick(this.dataset.name,\'P\')">🙋 개인 기록 — ' + esc(subSummary(both.P)) + "<em>본인이 직접 적은 기록</em></button>";
+      if (both.C && both.P && cmp) h += '<div class="ss-cmp ' + (cmp.same ? "ok" : "bad") + '">' + esc(cmp.text) + "</div>";
+      h += "</div>";
+      cards.push(h);
+    });
+    var sum = $("ssSummary");
+    if (sum) {
+      sum.innerHTML = '<span class="sync-chip c">제출 ' + curSubs.length + "건</span>" +
+        '<span class="sync-chip">선수 ' + order.length + "명</span>" +
+        '<span class="sync-chip p">조장 대표 ' + nC + "</span>" +
+        '<span class="sync-chip">개인 ' + nP + "</span>" +
+        (nBad ? '<span class="sync-chip bad">⚠️ 불일치 ' + nBad + "</span>" : '<span class="sync-chip y">불일치 0</span>');
+    }
+    var box = $("ssSubs");
+    if (box) {
+      if (!order.length) box.innerHTML = '<div class="sync-note info" style="margin:0 0 8px">아직 모인 스코어가 없습니다. [🔄 구글 시트에서 불러오기]를 누르거나, 회원·조장이 보낸 <b>PGS1:…</b> 코드를 위에 붙여넣어 주세요.</div>';
+      else box.innerHTML = cards.join("");
+    }
+    /* 방식·동타 버튼 상태 */
+    var vBtns = document.querySelectorAll("#ssViewSeg button");
+    for (var i = 0; i < vBtns.length; i++) vBtns[i].classList.toggle("on", vBtns[i].dataset.v === S.view);
+    var tBtns = document.querySelectorAll("#ssTieSeg button");
+    for (var j = 0; j < tBtns.length; j++) tBtns[j].classList.toggle("on", tBtns[j].dataset.t === S.tie);
+
+    var rows = buildPlayers(S.view);
+    var rank = $("ssRank");
+    if (rank) {
+      if (!rows.length) {
+        rank.innerHTML = '<div class="sync-note warn" style="margin:0">이 방식에 해당하는 기록이 없습니다. ' + (S.view === "detail" ? "홀별(상세) 제출이 아직 없습니다." : S.view === "simple" ? "코스 합계(간편) 제출이 아직 없습니다." : "제출된 기록이 없습니다.") + "</div>";
+      } else {
+        rank.innerHTML = rows.map(function (r) {
+          var top = r.rank <= 3 ? " top" + r.rank : "";
+          var cc = [];
+          for (var k = 0; k < 4; k++) if (r.c[k] != null) cc.push(LETTERS[k] + " " + r.c[k]);
+          var tieHtml = r.tieTag ? '<span class="ss-tie ' + r.tieCls + '">' + esc(r.tieTag) + "</span>" : "";
+          return '<div class="ss-row' + top + '">' +
+            '<div class="ss-rk">' + r.rank + "<small>" + (r.shared ? "공동" : "위") + "</small></div>" +
+            '<div class="ss-nm"><b>' + esc(r.name) + "</b>" +
+            '<span class="ss-tags"><span class="ss-tag ' + (r.mode === "H" ? "h" : "t") + '">' + (r.mode === "H" ? "상세" : "간편") + "</span>" +
+            '<span class="ss-tag ' + (r.role === "C" ? "c" : "") + '">' + (r.role === "C" ? "조장" : "개인") + "</span></span>" +
+            '<div class="ss-courses">' + (cc.join(" · ") || "-") + "</div>" + tieHtml + "</div>" +
+            '<div class="ss-tot">' + r.total + "<small>타</small></div></div>";
+        }).join("");
+      }
+    }
+    var stEl2 = $("ssApplyStatus");
+    if (stEl2 && !stEl2.dataset.done) stEl2.textContent = "기존 수동 입력칸과 [🏆 순위표 보기]는 그대로 있습니다. 반영하면 이 선수들의 A~D 타수만 바뀝니다.";
+  }
+  function syncPick(name, role) {
+    S.sel[name] = role === "C" ? "C" : "P";
+    save();
+    renderScorePane();
+    toast("✏️ " + name + " 님은 " + (role === "C" ? "조장 확정본" : "개인 기록") + "으로 계산합니다.");
+  }
+  function syncSetView(v) {
+    if (v !== "detail" && v !== "simple" && v !== "all") v = "all";
+    S.view = v; save(); renderScorePane();
+  }
+  function syncSetTie(t) {
+    if (t !== "back" && t !== "shared" && t !== "elder") t = "back";
+    S.tie = t; save(); renderScorePane();
+  }
+  function syncPasteVotes() {
+    var ta = $("svVotePaste");
+    var res = extractCodes(ta ? ta.value : "");
+    if (!res.votes.length) { toast(res.unknown ? "코드를 읽지 못했습니다 — PGV1: 로 시작하는지 확인해 주세요." : "붙여넣은 칸에 PGV1:… 코드가 없습니다."); return; }
+    mergeVotes(res.votes);
+    if (ta) ta.value = "";
+    var c = voteCounts();
+    toast("📥 투표 코드 " + res.votes.length + "건 취합 — 참석 " + c.Y + " · 지각 " + c.L + " · 불참 " + c.N);
+    renderVotePane();
+  }
+  function syncPasteScores() {
+    var ta = $("ssPaste");
+    var res = extractCodes(ta ? ta.value : "");
+    if (!res.scores.length) { toast(res.unknown ? "코드를 읽지 못했습니다 — PGS1: 로 시작하는지 확인해 주세요." : "붙여넣은 칸에 PGS1:… 코드가 없습니다."); return; }
+    mergeSubs(res.scores);
+    if (ta) ta.value = "";
+    toast("📥 스코어 코드 " + res.scores.length + "건을 취합했습니다.");
+    renderScorePane();
+  }
+  function syncClearSubs() {
+    var cur = S.subs.filter(inRound);
+    if (!cur.length) { toast("비울 취합 기록이 없습니다."); return; }
+    if (!window.confirm("이번 회차에 취합한 스코어 제출 " + cur.length + "건을 비울까요? (4 성적에 이미 반영한 숫자는 그대로 남습니다)")) return;
+    S.subs = S.subs.filter(function (r) { return !inRound(r); }); S.sel = {}; save(); renderScorePane();
+    toast("🗑️ 취합 기록을 비웠습니다.");
+  }
+  function syncApplyScores() {
+    var a = st();
+    if (!a) return;
+    var rows = buildPlayers(S.view);
+    if (!rows.length) { toast("반영할 기록이 없습니다."); return; }
+    if (!Array.isArray(a.scores)) a.scores = [];
+    rows.forEach(function (r) {
+      var sc = null;
+      for (var i = 0; i < a.scores.length; i++) if (cleanName(a.scores[i].name) === r.name) { sc = a.scores[i]; break; }
+      if (!sc) { sc = { name: r.name, groupLabel: r.group || "-", a: "", b: "", c: "", d: "", totalDirect: "" }; a.scores.push(sc); }
+      sc.a = r.c[0] == null ? "" : String(r.c[0]);
+      sc.b = r.c[1] == null ? "" : String(r.c[1]);
+      sc.c = r.c[2] == null ? "" : String(r.c[2]);
+      sc.d = r.c[3] == null ? "" : String(r.c[3]);
+      sc.totalDirect = "";
+      if (r.group) sc.groupLabel = r.group;
+      if (!sc.groupLabel) sc.groupLabel = "-";
+    });
+    a.scoreMode = "course";
+    try { if (typeof saveState === "function") saveState(); } catch (e) {}
+    try { if (typeof renderScoreInputs === "function") renderScoreInputs(); } catch (e2) {}
+    var msg = "✅ " + rows.length + "명 성적을 4 성적 입력칸에 반영했습니다. [🏆 순위표 보기]를 누르면 기존 순위표·대자보·PDF로도 그대로 나옵니다.";
+    var stEl = $("ssApplyStatus"); if (stEl) { stEl.dataset.done = "1"; stEl.textContent = msg; }
+    toast("✅ " + rows.length + "명 성적을 4 성적 입력칸에 반영했습니다.");
+  }
+  function syncCopyRanking() {
+    var rows = buildPlayers(S.view);
+    if (!rows.length) { toast("복사할 순위가 없습니다."); return; }
+    var text = buildRankingText(rows, S.view, S.tie);
+    if (copyText(text)) toast("📋 순위표를 복사했습니다 — 카톡방에 붙여넣으세요.");
+    else toast("복사하지 못했습니다.");
+  }
+
+  /* ══════════ 설정 모달 ══════════ */
+  function syncOpenSettings() {
+    var box = $("syncGsBox");
+    var src = $("syncGsSource");
+    if (box && src && !box.value) box.value = src.textContent.trim();
+    if ($("ssApiUrl")) $("ssApiUrl").value = S.api || "";
+    var stt = $("ssApiStatus");
+    if (stt) stt.textContent = S.api ? "저장된 URL이 있습니다. [🔗 연결 테스트]로 확인할 수 있어요." : "URL을 저장하면 투표 링크에 자동으로 붙어, 회원이 누를 때 바로 시트로 들어갑니다.";
+    var m = $("syncSetModal"); if (m) m.classList.add("open");
+  }
+  function syncCopyGs() {
+    var box = $("syncGsBox");
+    if (!box) return;
+    box.focus(); box.select();
+    if (copyText(box.value)) toast("📋 Code.gs를 복사했습니다. 구글 Apps Script에 붙여넣으세요.");
+    else toast("코드 상자를 길게 눌러 전체 선택 → 복사해 주세요.");
+  }
+  function syncSaveApi() {
+    var v = ($("ssApiUrl") ? $("ssApiUrl").value : "").trim();
+    if (v && !/^https:\/\//i.test(v) && !/^http:\/\//i.test(v)) { toast("웹 앱 URL은 https://script.google.com/… 형태입니다."); return; }
+    S.api = v; save();
+    var stt = $("ssApiStatus"); if (stt) stt.textContent = v ? "💾 저장했습니다. [🔗 연결 테스트]로 확인해 보세요." : "URL을 비웠습니다 — 이제 카톡 코드로만 취합합니다.";
+    toast(v ? "💾 구글 시트 URL을 저장했습니다." : "구글 시트 연결을 해제했습니다.");
+    renderMakePane();
+  }
+  function syncTestApi() {
+    var v = ($("ssApiUrl") ? $("ssApiUrl").value : "").trim();
+    if (!v) { toast("먼저 웹 앱 URL을 붙여넣어 주세요."); return; }
+    var stt = $("ssApiStatus"); if (stt) stt.textContent = "🔄 연결을 확인하는 중…";
+    jsonp(v + (v.indexOf("?") >= 0 ? "&" : "?") + "action=ping", function (err, data) {
+      if (!err && data && data.ok) {
+        if (stt) stt.textContent = "✅ 연결됐습니다 — " + (data.app || "파크골프 동기화") + ". 이제 [💾 저장]을 누르세요.";
+        S.api = v; save();
+        toast("✅ 구글 시트에 연결됐습니다!");
+        renderMakePane();
+      } else {
+        if (stt) stt.textContent = "❌ 연결하지 못했습니다 (" + (err ? err.message : (data && data.error) || "응답 없음") + "). ① [배포] → [새 배포] → 유형 [웹 앱] ② 실행 계정 ‘나’ ③ 액세스 권한 ‘모든 사용자’ ④ URL 끝이 /exec 인지 확인해 주세요.";
+        toast("❌ 연결 테스트에 실패했습니다.");
+      }
+    });
+  }
+  function syncClose(id) {
+    var m = $(id); if (m) m.classList.remove("open");
+  }
+  function syncOpenVote() {
+    ensureRoundDefaults();
+    var m = $("syncVoteModal"); if (!m) return;
+    m.classList.add("open");
+    syncVoteTab(S.vtab);
+    renderMakePane();
+    if (S.vtab === "make") { if ($("svLinkOut") && !$("svLinkOut").value) { var u = buildVoteUrl(); $("svLinkOut").value = u; $("svMsgOut").value = buildVoteMsg(u); $("svLinkBox").style.display = ""; } }
+    renderVotePane();
+  }
+  function syncOpenScore() {
+    var m = $("syncScoreModal"); if (!m) return;
+    ensureRoundDefaults();
+    m.classList.add("open");
+    renderScorePane();
+  }
+
+  /* ══════════ 화면 붙이기 ══════════ */
+  function barsHtmlDraw() {
+    return '<div id="pgSyncVoteBar" class="sv-bar">' +
+      '<button type="button" class="sv-main-btn" onclick="syncOpenVote()"><span>🗳️ 참석 투표 · 링크</span><em>카톡 공유 → 참석·지각·불참 자동 취합 → 조편성 명단 반영</em></button>' +
+      '<button type="button" class="sv-sub-btn" onclick="syncOpenSettings()">⚙️<br>구글 시트</button>' +
+      "</div>";
+  }
+  function barsHtmlScore() {
+    return '<div id="pgSyncScoreBar" class="sv-bar score">' +
+      '<button type="button" class="sv-main-btn score" onclick="syncOpenScore()"><span>📥 온라인/코드 성적 취합</span><em>상세(홀별)·간편(코스 합계) 트랙 · 백카운트 순위 자동</em></button>' +
+      '<button type="button" class="sv-sub-btn score" onclick="syncOpenSettings()">⚙️<br>구글 시트</button>' +
+      "</div>";
+  }
+  function modalsHtml() {
+    return '' +
+'<div class="modal-backdrop sync-back" id="syncVoteModal" role="dialog" aria-modal="true" aria-labelledby="syncVoteTitle">' +
+' <div class="modal-box sync-box">' +
+'  <div class="sync-head">' +
+'   <div><span class="sync-kicker">3 조편성 · 참석 투표</span><h3 class="sync-title" id="syncVoteTitle">🗳️ 참석 투표 · 링크</h3></div>' +
+'   <button type="button" class="sync-x" onclick="syncClose(\'syncVoteModal\')">닫기 ✕</button>' +
+'  </div>' +
+'  <div class="sync-tabs">' +
+'   <button type="button" class="sync-tab active" id="svTabMake" onclick="syncVoteTab(\'make\')">1️⃣ 링크 만들기</button>' +
+'   <button type="button" class="sync-tab" id="svTabLoad" onclick="syncVoteTab(\'load\')">2️⃣ 결과 불러오기</button>' +
+'  </div>' +
+'  <div class="sync-pane" id="svPaneMake">' +
+'   <div class="sync-card">' +
+'    <div class="sync-fld"><label for="svRoundTitle">🏆 대회 · 모임 이름</label><input class="sync-in" id="svRoundTitle" type="text" maxlength="60"></div>' +
+'    <div class="sync-row2">' +
+'     <div class="sync-fld"><label for="svRoundDate">📅 날짜</label><input class="sync-in" id="svRoundDate" type="date"></div>' +
+'     <div class="sync-fld"><label for="svRoundDeadline">⏰ 마감 (선택)</label><input class="sync-in" id="svRoundDeadline" type="datetime-local"></div>' +
+'    </div>' +
+'    <div class="sync-btns">' +
+'     <button type="button" class="sync-btn primary" onclick="syncMakeLink()">🔗 투표 링크 만들기</button>' +
+'     <button type="button" class="sync-btn ghost sm" onclick="syncOpenSettings()">⚙️ 구글 시트 연동</button>' +
+'    </div>' +
+'   </div>' +
+'   <div id="svLinkBox" style="display:none">' +
+'    <div class="sync-sec-t">회원에게 보낼 링크 <em>설치·로그인 없음</em></div>' +
+'    <input class="sync-in mono" id="svLinkOut" readonly onclick="this.select()">' +
+'    <div class="sync-btns">' +
+'     <button type="button" class="sync-btn primary" onclick="syncCopyField(\'svLinkOut\')">📋 링크 복사</button>' +
+'     <button type="button" class="sync-btn" onclick="syncCopyField(\'svMsgOut\')">📋 카톡 안내문 복사</button>' +
+'     <button type="button" class="sync-btn" onclick="syncShareMsg()">📤 바로 공유</button>' +
+'    </div>' +
+'    <div class="sync-sec-t" style="margin-top:10px">카톡방에 붙여넣을 안내문</div>' +
+'    <textarea class="sync-in" id="svMsgOut" rows="7" readonly onclick="this.select()"></textarea>' +
+'    <p class="sync-hint">회원은 링크를 눌러 이름을 고르고 [참석 / 지각 / 불참]만 누르면 됩니다. 라운딩 뒤 스코어도 같은 링크의 [⛳ 스코어 제출] 탭에서 받을 수 있어요.</p>' +
+'   </div>' +
+'   <div class="sync-note info" id="svApiNote"></div>' +
+'  </div>' +
+'  <div class="sync-pane" id="svPaneLoad" style="display:none">' +
+'   <div class="sync-card soft">' +
+'    <div class="sync-btns" style="margin-top:0">' +
+'     <button type="button" class="sync-btn teal" onclick="syncPoll(\'vote\')">🔄 구글 시트에서 불러오기</button>' +
+'     <button type="button" class="sync-btn ghost sm" onclick="syncOpenSettings()">⚙️ 시트 설정</button>' +
+'    </div>' +
+'    <p class="sync-hint" id="svFetchStatus">시트를 연결했다면 위 버튼 한 번으로 회원 응답을 모아 옵니다.</p>' +
+'   </div>' +
+'   <div class="sync-card">' +
+'    <div class="sync-sec-t">📋 카톡으로 받은 코드 붙여넣기 <em>인터넷이 약해도 100%</em></div>' +
+'    <textarea class="sync-in mono" id="svVotePaste" rows="3" placeholder="회원이 보낸 PGV1:… 코드를 여러 줄 한꺼번에 붙여넣어 주세요."></textarea>' +
+'    <div class="sync-btns"><button type="button" class="sync-btn primary" onclick="syncPasteVotes()">📥 붙여넣은 코드 취합</button></div>' +
+'   </div>' +
+'   <div class="sync-sec-t">집계 결과 <em id="svRoundLbl"></em></div>' +
+'   <div class="sync-chips" id="svVoteChips"></div>' +
+'   <div class="sync-list" id="svVoteList"></div>' +
+'   <div class="sync-card" id="svApplyCard">' +
+'    <div class="sync-sec-t">3 조편성 명단에 반영</div>' +
+'    <div class="sync-radio" role="radiogroup" aria-label="반영 방식">' +
+'     <label><input type="radio" name="svApplyMode" value="overwrite" checked onchange="syncSetMode(this.value)"> 덮어쓰기 — 투표 결과만</label>' +
+'     <label><input type="radio" name="svApplyMode" value="merge" onchange="syncSetMode(this.value)"> 추가 병합 — 지금 참석자 유지</label>' +
+'    </div>' +
+'    <label class="sync-chk"><input type="checkbox" id="svLateExclude" checked onchange="syncToggleLate(this.checked)"> <span>지각 응답자는 조편성에서 잠시 빼고 <b>빈자리 대기</b>로 둡니다 (지각 배려 3인조 자동 켜짐 · 조 편성 뒤 「지각 합류」로 한 번에 넣기)</span></label>' +
+'    <div class="sync-btns"><button type="button" class="sync-btn green" onclick="syncApplyVotes()">✅ 참석자만 조편성 명단에 반영</button></div>' +
+'    <p class="sync-hint" id="svApplyStatus">반영 전 지금 명단은 기억해 두었다가 [↩️ 되돌리기] 한 번으로 되살릴 수 있습니다.</p>' +
+'    <div class="sync-btns" id="svAfterBtns" style="display:none">' +
+'     <button type="button" class="sync-btn warn" id="svUndoBtn" onclick="syncUndoVotes()">↩️ 반영 전으로 되돌리기</button>' +
+'     <button type="button" class="sync-btn" id="svLateBtn" onclick="syncActivateLate()">🪑 지각 회원 참석 켜기</button>' +
+'    </div>' +
+'   </div>' +
+'  </div>' +
+' </div>' +
+'</div>' +
+
+'<div class="modal-backdrop sync-back" id="syncScoreModal" role="dialog" aria-modal="true" aria-labelledby="syncScoreTitle">' +
+' <div class="modal-box sync-box">' +
+'  <div class="sync-head score">' +
+'   <div><span class="sync-kicker">4 성적집계 · 온라인/코드 취합 · 백카운트 순위</span><h3 class="sync-title" id="syncScoreTitle">📥 투트랙 스코어 취합</h3></div>' +
+'   <button type="button" class="sync-x" onclick="syncClose(\'syncScoreModal\')">닫기 ✕</button>' +
+'  </div>' +
+'  <div class="sync-pane">' +
+'   <div class="sync-card soft">' +
+'    <div class="sync-btns" style="margin-top:0">' +
+'     <button type="button" class="sync-btn teal" onclick="syncPoll(\'score\')">🔄 구글 시트에서 불러오기</button>' +
+'     <button type="button" class="sync-btn ghost sm" onclick="syncOpenSettings()">⚙️ 시트 설정</button>' +
+'    </div>' +
+'    <p class="sync-hint" id="ssFetchStatus">시트를 연결했다면 위 버튼 한 번으로 모인 스코어를 가져옵니다.</p>' +
+'   </div>' +
+'   <div class="sync-card">' +
+'    <div class="sync-sec-t">📋 카톡으로 받은 코드 붙여넣기 <em>PGS1:…</em></div>' +
+'    <textarea class="sync-in mono" id="ssPaste" rows="3" placeholder="회원·조장이 보낸 PGS1:… 코드를 여러 줄 한꺼번에 붙여넣어 주세요."></textarea>' +
+'    <div class="sync-btns"><button type="button" class="sync-btn primary" onclick="syncPasteScores()">📥 붙여넣은 코드 취합</button><button type="button" class="sync-btn ghost sm" onclick="syncClearSubs()">🗑️ 취합 비우기</button></div>' +
+'   </div>' +
+'   <div class="sync-chips" id="ssSummary"></div>' +
+'   <div class="sync-sec-t">선수별 제출 확인 <em>조장 확정본 우선 · 눌러서 교체</em></div>' +
+'   <div id="ssSubs"></div>' +
+'   <div class="sync-card">' +
+'    <div class="sync-sec-t">순위 산출 방식 <em>클릭 한 번</em></div>' +
+'    <div class="sync-seg" id="ssViewSeg">' +
+'     <button type="button" data-v="detail" onclick="syncSetView(this.dataset.v)">상세 기준<br><small>홀별 제출</small></button>' +
+'     <button type="button" data-v="simple" onclick="syncSetView(this.dataset.v)">간편 기준<br><small>코스 합계</small></button>' +
+'     <button type="button" data-v="all" onclick="syncSetView(this.dataset.v)">통합<br><small>둘 다 병합</small></button>' +
+'    </div>' +
+'    <div class="sync-sec-t" style="margin-top:4px">동타 처리 <em>기본 = 백카운트</em></div>' +
+'    <div class="sync-seg indigo" id="ssTieSeg">' +
+'     <button type="button" data-t="back" onclick="syncSetTie(this.dataset.t)">백카운트<br><small>D→C→B→A</small></button>' +
+'     <button type="button" data-t="shared" onclick="syncSetTie(this.dataset.t)">공동 순위<br><small>허용</small></button>' +
+'     <button type="button" data-t="elder" onclick="syncSetTie(this.dataset.t)">연장자 우선<br><small>생년</small></button>' +
+'    </div>' +
+'    <div class="sync-rank" id="ssRank"></div>' +
+'    <div class="sync-btns">' +
+'     <button type="button" class="sync-btn green" onclick="syncApplyScores()">✅ 이 결과를 4 성적 입력칸에 반영</button>' +
+'     <button type="button" class="sync-btn" onclick="syncCopyRanking()">📋 순위표 복사</button>' +
+'    </div>' +
+'    <p class="sync-hint" id="ssApplyStatus">기존 수동 입력칸과 [🏆 순위표 보기]는 그대로 있습니다. 반영하면 이 선수들의 A~D 타수만 바뀝니다.</p>' +
+'   </div>' +
+'  </div>' +
+' </div>' +
+'</div>' +
+
+'<div class="modal-backdrop sync-back" id="syncSetModal" role="dialog" aria-modal="true" aria-labelledby="syncSetTitle">' +
+' <div class="modal-box sync-box">' +
+'  <div class="sync-head set">' +
+'   <div><span class="sync-kicker">공용 중계함 · 3분 설정</span><h3 class="sync-title" id="syncSetTitle">⚙️ 구글 시트 연동 설정</h3></div>' +
+'   <button type="button" class="sync-x" onclick="syncClose(\'syncSetModal\')">닫기 ✕</button>' +
+'  </div>' +
+'  <div class="sync-pane">' +
+'   <div class="sync-note info">구글 시트 하나를 <b>무료 중계함</b>으로 씁니다. 연결하지 않아도 <b>카톡 코드(PGV1:… / PGS1:…)</b>로 100% 똑같이 취합됩니다.</div>' +
+'   <ol class="sync-steps">' +
+'    <li>구글 드라이브에서 <b>새 스프레드시트</b>를 하나 만듭니다.</li>' +
+'    <li>메뉴 <b>확장 프로그램 → Apps Script</b>를 엽니다.</li>' +
+'    <li>아래 <b>[📋 Code.gs 복사하기]</b>를 눌러 붙여넣고 <b>저장(💾)</b>합니다.</li>' +
+'    <li><b>배포 → 새 배포 → 유형 [웹 앱]</b> · 실행 계정 <b>나</b> · 액세스 권한 <b>모든 사용자</b> → 배포 → 권한 승인.</li>' +
+'    <li>나온 <b>웹 앱 URL</b>(…/exec)을 복사해 아래에 붙여넣고 <b>[💾 저장] → [🔗 연결 테스트]</b>.</li>' +
+'   </ol>' +
+'   <div class="sync-fld"><label for="syncGsBox">Code.gs — 구글 Apps Script에 붙여넣을 코드</label>' +
+'    <textarea class="sync-in mono sync-codebox" id="syncGsBox" rows="8" readonly onclick="this.select()"></textarea>' +
+'    <div class="sync-btns"><button type="button" class="sync-btn primary" onclick="syncCopyGs()">📋 Code.gs 복사하기</button></div>' +
+'   </div>' +
+'   <div class="sync-fld" style="margin-top:10px"><label for="ssApiUrl">구글 시트 웹 앱 URL</label>' +
+'    <input class="sync-in mono" id="ssApiUrl" type="text" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off" spellcheck="false">' +
+'   </div>' +
+'   <div class="sync-btns">' +
+'    <button type="button" class="sync-btn primary" onclick="syncSaveApi()">💾 저장</button>' +
+'    <button type="button" class="sync-btn teal" onclick="syncTestApi()">🔗 연결 테스트</button>' +
+'    <button type="button" class="sync-btn ghost" onclick="syncClose(\'syncSetModal\')">닫기</button>' +
+'   </div>' +
+'   <p class="sync-hint" id="ssApiStatus">URL을 저장하면 투표 링크에 자동으로 붙어, 회원이 누를 때 바로 시트로 들어갑니다.</p>' +
+'  </div>' +
+' </div>' +
+'</div>';
+  }
+
+  function injectBars() {
+    if (!$("pgSyncVoteBar")) {
+      var dt = $("tab-draw");
+      if (dt) {
+        var ms = dt.querySelector(".mode-switch");
+        if (ms) ms.insertAdjacentHTML("afterend", barsHtmlDraw());
+        else dt.insertAdjacentHTML("afterbegin", barsHtmlDraw());
+      }
+    }
+    if (!$("pgSyncScoreBar")) {
+      var stt = $("tab-score");
+      if (stt) {
+        var bar = stt.querySelector(".score-pane-bar");
+        if (bar) bar.insertAdjacentHTML("afterend", barsHtmlScore());
+        else stt.insertAdjacentHTML("afterbegin", barsHtmlScore());
+      }
+    }
+  }
+  function injectModals() {
+    if ($("syncVoteModal")) return;
+    document.body.insertAdjacentHTML("beforeend", modalsHtml());
+    /* 라디오·체크 초기 상태 */
+    var ex = $("svLateExclude"); if (ex) ex.checked = !!S.lateExclude;
+  }
+
+  /* ══════════ 바깥에 공개 (버튼·시험용) ══════════ */
+  window.syncOpenVote = syncOpenVote;
+  window.syncOpenScore = syncOpenScore;
+  window.syncOpenSettings = syncOpenSettings;
+  window.syncClose = syncClose;
+  window.syncVoteTab = syncVoteTab;
+  window.syncMakeLink = syncMakeLink;
+  window.syncCopyField = syncCopyField;
+  window.syncShareMsg = syncShareMsg;
+  window.syncPoll = pollSheet;
+  window.syncPasteVotes = syncPasteVotes;
+  window.syncPasteScores = syncPasteScores;
+  window.syncApplyVotes = syncApplyVotes;
+  window.syncUndoVotes = syncUndoVotes;
+  window.syncActivateLate = syncActivateLate;
+  window.syncSetMode = syncSetMode;
+  window.syncToggleLate = syncToggleLate;
+  window.syncPick = syncPick;
+  window.syncSetView = syncSetView;
+  window.syncSetTie = syncSetTie;
+  window.syncApplyScores = syncApplyScores;
+  window.syncCopyRanking = syncCopyRanking;
+  window.syncClearSubs = syncClearSubs;
+  window.syncCopyGs = syncCopyGs;
+  window.syncSaveApi = syncSaveApi;
+  window.syncTestApi = syncTestApi;
+
+  window.PGSync = {
+    store: function () { return S; },
+    reloadStore: function () { S = loadStore(); },
+    round: function () { return normalizeRound(); },
+    encodeVote: encodeVote, decodeVote: decodeVote,
+    encodeScore: encodeScore, decodeScore: decodeScore, extractCodes: extractCodes,
+    normalizeSub: normalizeSub, holesFromFlat: holesFromFlat, holesToFlat: holesToFlat,
+    mergeVotes: mergeVotes, mergeSubs: mergeSubs, voteRows: voteRows, voteCounts: voteCounts,
+    subsOf: subsOf, pickFor: pickFor, cmpCP: cmpCP, cmpBack: cmpBack, cmpPair: cmpPair,
+    computeRanking: computeRanking, buildPlayers: buildPlayers, buildRankingText: buildRankingText,
+    buildVoteUrl: buildVoteUrl, buildVoteMsg: buildVoteMsg,
+    openVote: syncOpenVote, openScore: syncOpenScore, openSettings: syncOpenSettings,
+    applyVotes: syncApplyVotes, undoVotes: syncUndoVotes, activateLate: syncActivateLate,
+    applyScores: syncApplyScores, makeLink: syncMakeLink, setView: syncSetView, setTie: syncSetTie,
+    pick: syncPick, poll: pollSheet
+  };
+
+  /* ══════════ 시작 ══════════ */
+  function bootSyncV264() {
+    try { injectBars(); injectModals(); } catch (e) { try { console.log("[v2.64] sync boot " + e); } catch (e2) {} }
+    try {
+      if (typeof window.switchTab === "function" && !window.__pgSyncSwitchWrapped) {
+        window.__pgSyncSwitchWrapped = true;
+        var __swSync = window.switchTab;
+        window.switchTab = function () {
+          var r = __swSync.apply(this, arguments);
+          try { injectBars(); } catch (e4) {}
+          return r;
+        };
+      }
+    } catch (e5) {}
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { setTimeout(bootSyncV264, 180); });
+  else setTimeout(bootSyncV264, 180);
 })();
 </script>
 </body>
