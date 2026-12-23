@@ -1,3 +1,6 @@
+<!-- v2.66b : 🩹 긴급 핫픽스 — 화면 맨 위에 새어 나온 개발 메모 주석 복구 (2026-12-23 · sw v273)
+     · 원인: v2.66 설명을 맨 위에 덧붙일 때 v2.64 주석의 제목 줄(여는 표시)이 빠져, v2.64 설명 17줄이 본문 글자로 그대로 보였습니다.
+     · 조치: v2.64 주석의 제목 줄을 되살려 주석으로 되돌렸습니다(내용·기능 변화 0). 배지 v2.66b · sw v273 -->
 <!-- v2.66 : 🤝 위원장 인수인계 10초 컷 — 📲 다른 폰으로 옮기기 코드·QR에 구글 시트 주소까지 자동 포함 (2026-12-23)
      ① 📲 다른 폰으로 옮기기(pg170) — 내보내기 payload 에 syncApiUrl(parkgolf_sync_v264.api)을 함께 담습니다(전체 코드·QR 핵심 모드 모두).
         가져오기 때 syncApiUrl 이 있으면 parkgolf_sync_v264.api 로 자동 복원하고 "명단·규칙과 함께 구글 시트 연결 주소도 옮겨졌습니다!" 안내
@@ -6,6 +9,7 @@
         📦 인수인계 3종 체크(① 공용 계정 로그인 ② 다른 폰으로 옮기기 QR/코드 ③ 경기위원장용 PDF) ·
         [📲 이관 창 바로 열기] 버튼 → 기존 다른 폰으로 옮기기 모달 바로 열림.
      ③ 기존 저장 키·수동 조편성·투표·스코어·테마 3트랙·12탭·다른 파일은 한 글자도 건드리지 않았습니다. v2.66 / sw v272 -->
+<!-- v2.64 : 🗳️ 참석 투표 → 조편성 자동 유입 · 📥 투트랙 스코어 취합 (2026-12-23)
      ① 3 조편성 — [🗳️ 참석 투표 · 링크] 독립 버튼(수동 조편성 위) · [⚙️ 구글 시트]
         · 링크 만들기: 대회명·날짜·마감 → vote.html?e=…&t=…&d=…&names=…&api=… + 카톡 안내문 원클릭 복사
         · 결과 불러오기: 구글 시트(웹 앱 URL) 자동 + 카톡 코드(PGV1:…) 일괄 붙여넣기 → 참석/지각/불참 집계
@@ -13787,7 +13791,7 @@ body.pgbl-on { overflow: hidden !important; }
   <div class="header-top">
     <img class="brand-logo" src="icons/icon-pro-header.png?v=182" alt="파크골프 AI 프로 — 골드 월계관 마스터스 메달리언" width="40" height="40" decoding="async">
     <div class="title" id="headerTitle">파크골프 경기위원장 조편성</div>
-    <span class="badge-ver">v2.66</span>
+    <span class="badge-ver">v2.66b</span>
   </div>
   <div class="sub-status" id="headerStatus">참석 0명 · 선택 홀 0개 · 직전 이력 없음</div>
 </div>
@@ -13842,7 +13846,7 @@ body.pgbl-on { overflow: hidden !important; }
         </div>
         <div class="mbr-board-hd">
           <span class="mbr-kick">CLUBHOUSE · CLASSIC GREEN</span>
-          <span class="mbr-vol" id="mbrVol">v2.66</span>
+          <span class="mbr-vol" id="mbrVol">v2.66b</span>
         </div>
         <!-- v1.52b : 🎒 초등학교 가을 운동회 간판 — 만국기 줄 · 청팀/백팀 간판 글씨 · 석회 트랙선 · 단풍잎·호루라기 (전부 인라인 SVG) -->
                 <h2 class="mbr-sign" aria-label="클럽하우스 출석·출전 명단">
@@ -79136,7 +79140,7 @@ html[data-pg-theme="h8"] .field-label{ color:#14533A !important; }
       </section>
     </div>
     <div class="pgt-sheet-ft">
-      <span class="ver">© 2026 파크골프슈퍼마니아 · v2.66</span>
+      <span class="ver">© 2026 파크골프슈퍼마니아 · v2.66b</span>
       <button type="button" class="pgt-ok" onclick="pgThemeInfoClose()">확인했습니다</button>
     </div>
   </div>
@@ -92548,7 +92552,7 @@ html[data-pg-theme="p9"] .sg-p9{ display:flex; }
    ============================================================================ */
 (function () {
   "use strict";
-  var VER = "v2.66";                       /* 빌드할 때 v1.70b / v2.57 로 바꿔 넣는다 */
+  var VER = "v2.66b";                       /* 빌드할 때 v1.70b / v2.57 로 바꿔 넣는다 */
   var K_STATE = "parkgolf_draw_v1_state";
   var K_SYNC = "parkgolf_sync_v264";          /* v2.66 : 🤝 인수인계 — 구글 시트 웹 앱 주소(api)가 사는 곳 */
   var K_SAFE = "parkgolf_safe_state_v1";
