@@ -1,3 +1,8 @@
+<!-- v2.69 : 📖 통합 사용설명서 세트(manual.html · A4 PDF 2종 · 그림 카드 3장 · manual-og.png) 배포 + 두 앱 [📖 사용설명서] 버튼 연결 (2026-12-25)
+     ① 5 공지 탭 맨 위에 파란 한 줄 [📖 통합 사용설명서] 버튼 — manual.html 새 탭으로 열림(위원장용·조원용·계정 인수인계·비상 대처 4탭).
+     ② ⚙️ 구글 시트 연동 설정 창 맨 위에 [📖 통합 사용설명서 열기] 버튼 — 설정하다 막힐 때 바로 안내서로.
+     ③ manual.html · manual-og.png · docs/ PDF 2종 신규 배포. 앱 기능·저장 키(parkgolf_draw_v1_state · parkgolf_sync_v264)·12탭·테마 3트랙·수동 조편성·시트 연동 로직 무손상.
+     ④ vote.html · booking.html · tour.html · tour_db.json 무수정. v2.69 / sw v278 -->
 <!-- v2.68 : 🎚️ 온라인 투표 · 시트 연동 한 줄 토글 — 범용 v1.71 과 통일 (2026-12-25)
      ① 3 조편성·4 성적 맨 위에 한 줄 토글 「🗳️ 온라인 투표 · 시트 연동 [ OFF / ON ]」 — 범용 v1.71 과 같은 모양(.sv-toggle)·같은 문구·같은 동작.
         OFF면 두 탭의 버튼 줄([🗳️ 참석 투표 · 링크] · [📥 온라인/코드 성적 취합])만 접고 기존 수동 조편성·성적 화면은 그대로.
@@ -13807,7 +13812,7 @@ body.pgbl-on { overflow: hidden !important; }
   <div class="header-top">
     <img class="brand-logo" src="icons/icon-pro-header.png?v=182" alt="파크골프 AI 프로 — 골드 월계관 마스터스 메달리언" width="40" height="40" decoding="async">
     <div class="title" id="headerTitle">파크골프 경기위원장 조편성</div>
-    <span class="badge-ver">v2.68</span>
+    <span class="badge-ver">v2.69</span>
   </div>
   <div class="sub-status" id="headerStatus">참석 0명 · 선택 홀 0개 · 직전 이력 없음</div>
 </div>
@@ -13862,7 +13867,7 @@ body.pgbl-on { overflow: hidden !important; }
         </div>
         <div class="mbr-board-hd">
           <span class="mbr-kick">CLUBHOUSE · CLASSIC GREEN</span>
-          <span class="mbr-vol" id="mbrVol">v2.68</span>
+          <span class="mbr-vol" id="mbrVol">v2.69</span>
         </div>
         <!-- v1.52b : 🎒 초등학교 가을 운동회 간판 — 만국기 줄 · 청팀/백팀 간판 글씨 · 석회 트랙선 · 단풍잎·호루라기 (전부 인라인 SVG) -->
                 <h2 class="mbr-sign" aria-label="클럽하우스 출석·출전 명단">
@@ -14700,6 +14705,8 @@ body.pgbl-on { overflow: hidden !important; }
 
   <!-- TAB 5: 공지 카드 (v2.07 · 에디토리얼 매거진 × 모임 공지 포스터 스튜디오) -->
   <div id="tab-notices" class="panel">
+    <!-- v2.69 : 📖 통합 사용설명서 — 5 공지 맨 위에서 새 탭으로 열기 -->
+    <a class="pg-manual-link" href="manual.html" target="_blank" rel="noopener" aria-label="파크골프 조편성·투표·스코어 통합 사용설명서 새 탭으로 열기"><span class="pg-manual-ic">📖</span><span class="pg-manual-t">통합 사용설명서 <small>경기위원장 · 조원 · 계정 인수인계 · 비상 대처</small></span><span class="pg-manual-go">열기 ▸</span></a>
     <!-- ① 표지 마스트헤드 -->
     <section class="nst-mast">
       <div class="nst-mast-hd">
@@ -81248,7 +81255,7 @@ html[data-pg-theme="h8"] .field-label{ color:#14533A !important; }
       </section>
     </div>
     <div class="pgt-sheet-ft">
-      <span class="ver">© 2026 파크골프슈퍼마니아 · v2.68</span>
+      <span class="ver">© 2026 파크골프슈퍼마니아 · v2.69</span>
       <button type="button" class="pgt-ok" onclick="pgThemeInfoClose()">확인했습니다</button>
     </div>
   </div>
@@ -94660,7 +94667,7 @@ html[data-pg-theme="p9"] .sg-p9{ display:flex; }
    ============================================================================ */
 (function () {
   "use strict";
-  var VER = "v2.68";                       /* 빌드할 때 v1.70b / v2.57 로 바꿔 넣는다 */
+  var VER = "v2.69";                       /* 빌드할 때 v1.70b / v2.57 로 바꿔 넣는다 */
   var K_STATE = "parkgolf_draw_v1_state";
   var K_SYNC = "parkgolf_sync_v264";          /* v2.66 : 🤝 인수인계 — 구글 시트 웹 앱 주소(api)가 사는 곳 */
   var K_SAFE = "parkgolf_safe_state_v1";
@@ -96990,6 +96997,18 @@ html[data-pg-theme="p9"] .sg-p9{ display:flex; }
 })();
 </script>
 
+<style id="pgManualLinkCss">
+/* v2.69 / v1.72 : 📖 통합 사용설명서(manual.html) 새 탭 버튼 — 5 공지 상단 · ⚙️ 구글 시트 설정 창 안 */
+.pg-manual-link{display:flex;align-items:center;gap:9px;margin:10px 0 12px;min-height:54px;padding:8px 13px;border-radius:14px;border:1.8px solid #1d4ed8;background:linear-gradient(135deg,#eff6ff 0%,#ffffff 72%);color:#1e3a8a;font-family:inherit;font-size:15px;font-weight:900;letter-spacing:-.3px;text-decoration:none;box-shadow:0 2px 0 #bfdbfe,0 5px 12px rgba(29,78,216,.12);}
+.pg-manual-link:active{transform:translateY(1px);box-shadow:0 1px 0 #bfdbfe;}
+.pg-manual-link .pg-manual-ic{flex:0 0 auto;font-size:21px;line-height:1;}
+.pg-manual-link .pg-manual-t{flex:1 1 auto;min-width:0;line-height:1.25;}
+.pg-manual-link .pg-manual-t small{display:block;font-size:11.5px;font-weight:800;color:#3b5bdb;letter-spacing:-.2px;margin-top:1px;}
+.pg-manual-link .pg-manual-go{flex:0 0 auto;font-size:12px;font-weight:900;padding:5px 10px;border-radius:999px;background:#1d4ed8;color:#fff;white-space:nowrap;}
+.pg-manual-inmodal{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;margin:8px 0 4px;padding:6px 12px;border-radius:12px;border:1.6px solid #1d4ed8;background:#eff6ff;color:#1e3a8a;font-family:inherit;font-size:14px;font-weight:900;text-decoration:none;letter-spacing:-.2px;}
+.pg-manual-inmodal small{font-size:11.5px;font-weight:800;color:#3b5bdb;}
+.pg-manual-inmodal:active{transform:translateY(1px);}
+</style>
 <style id="pgSyncV264">
 /* ══════════ v2.68 : 🗳️ 참석 투표 · 📥 투트랙 스코어 취합 — 전용 화면 ══════════ */
 /* v2.68 : 🎚️ 온라인 투표 · 시트 연동 한 줄 토글 (범용 v1.71 과 같은 톤) */
@@ -98483,6 +98502,7 @@ function poll(round) {
 '  </div>' +
 '  <div class="sync-pane">' +
 '   <div class="sync-note info">구글 시트 하나를 <b>무료 중계함</b>으로 씁니다. 연결하지 않아도 <b>카톡 코드(PGV1:… / PGS1:…)</b>로 100% 똑같이 취합됩니다.</div>' +
+'   <a class="pg-manual-inmodal" href="manual.html" target="_blank" rel="noopener">📖 통합 사용설명서 열기 <small>새 탭</small></a>' +
 '   <ol class="sync-steps">' +
 '    <li>구글 드라이브에서 <b>새 스프레드시트</b>를 하나 만듭니다.</li>' +
 '    <li>메뉴 <b>확장 프로그램 → Apps Script</b>를 엽니다.</li>' +
