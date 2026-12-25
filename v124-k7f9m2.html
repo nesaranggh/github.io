@@ -1,3 +1,12 @@
+<!-- v2.71 : ⚖️ 전체화면 몰입 구술시험장 + 몰입 디테일 3종 (2026-12-25)
+     ① 12 자격증 → 3D 구술 고사장 — 문제 뽑기 후 본격 구술시험이 시작되면(doFlipNext) 화면 전체(100dvh × 100vw · position:fixed · z-index 99990)가 몰입형 구술시험장으로 전환.
+        상단 슬림 바(← 나가기 · 문항 N/M · ⏱ 남은 시간 · 🔊 음성 On/Off) · 중앙 3D 캔버스(뷰포트에 맞춰 자동 resize·세로 화면 화각 보정) + 심사위원 질문 자막 띠 ·
+        하단 고정 조작 바(🔊 다시 듣기 · 🎤 답변/📊 채점 · ➡ 다음 문항) · 답변 입력 시트 · ← 나가기/ESC 종료 확인 모달 · body 스크롤 잠금 · 복귀 시 원래 스크롤 위치 복원.
+     ② ⏱ 종료 10초 전 — 상단 타이머·3D 타이머가 따뜻한 빨강/주황 펄스로 변하고, 음소거가 아니면 Web Audio 부드러운 시계 틱(작은 볼륨, 3초 이하는 조금 높게).
+     ③ 답변 중(🎤 활성·경청 중) — 3D 판정관 3인이 부드럽게 미세한 고개 끄덕임(약 2~3도, 답하는 위원이 조금 더 자주).
+     ④ 시험 종료 직후 전체화면 결과 — 문항별 '✅ 잘 맞춘 점 + 🎯 놓친 키워드 한 줄' 복습 카드 · [🔁 다시 응시] · [↩ 원래 화면으로] · [📝 오답 노트 담기].
+     ⑤ 문항 DB(266문항)·음성(TTS/STT)·문제 뽑기 흐름·카드/마이크/자가채점·결과지·저장(parkgolf_oral3d_v1) 그대로. v124-k7f9m2.html · oral3d.js · sw.js(v280)만 수정.
+     ⑥ 기존 1~11 탭 · 제1·2·3화 만화 · 통합 사용설명서 버튼 · 토글 · parkgolf_draw_v1_state · parkgolf_sync_v264 · index·comic·manual·vote·booking·tour 무수정. v2.71 / sw v280 -->
 <!-- v2.70 : 🎬 12 자격증 만화·리듬송 — 「우리 집 한 조」 제3화 「3분 동안 마을이 멈춘다」 탑재 (2026-12-25)
      ① COMIC_EPS 제3화(10컷: 9컷 + 반 컷) — 3번 홀 B청. 분실구 3분(제23조 1항) · 2벌타·2클럽(제23조 2항·제7조 4항 나목) ·
         언플레이어블(제24조 1·2항) · 두문자 「3분·2벌타·2클럽」. 지식 카드 3장 · 함정 퀴즈 5문항 · 제4화 예고.
@@ -13787,6 +13796,124 @@ body.pgbl-on { overflow: hidden !important; }
   #tab-cert .o3-fact-myth, #tab-cert .o3-fact-true { font-size: 13px; }
 }
 </style>
+<style id="pgV271">
+/* ============================================================================
+   v2.71 : ⚖️ 전체화면 몰입 구술시험장 + 몰입 디테일 3종 (2026-12-25)
+   · 문제 뽑기 후 시험이 시작되면 body.o3-fs 가 붙고 #o3Stage 가 화면 전체(100dvh)로 전환됩니다.
+   · oral3d.js 가 그리는 o3-fs* 요소와 o3-stage 안 요소만 #tab-cert 아래에서 꾸밉니다.
+   ========================================================================== */
+html.o3-fs, body.o3-fs { overflow: hidden !important; overscroll-behavior: none; }
+body.o3-fs #tab-cert .o3-stage { position: fixed; inset: 0; z-index: 99990; width: 100vw; height: 100vh; height: 100dvh; max-width: none; margin: 0; padding: 0;
+  display: flex; flex-direction: column; gap: 0; overflow: hidden; background: #14100c; border-radius: 0; }
+body.o3-fs #tab-cert .o3-viewbar,
+body.o3-fs #tab-cert .o3-cvnote,
+body.o3-fs #tab-cert .o3-cards-strip,
+body.o3-fs #tab-cert .o3-qhead,
+body.o3-fs #tab-cert .o3-timerbar,
+body.o3-fs #tab-cert .o3-cue,
+body.o3-fs #tab-cert .o3-timerbig,
+body.o3-fs #tab-cert .o3-prog,
+body.o3-fs #tab-cert .o3-actions { display: none !important; }
+body.o3-fs #tab-cert .o3-cvwrap { flex: 1 1 auto; min-height: 0; width: 100%; border-radius: 0; border: 0; box-shadow: none; background: #14100c; }
+body.o3-fs #tab-cert .o3-cvwrap canvas { display: block; width: 100% !important; height: 100% !important; }
+body.o3-fs #tab-cert .o3-2d { padding: 8px 8px 8px; }
+
+/* ---------- 상단 슬림 바 ---------- */
+.o3-fsbar { display: none; }
+body.o3-fs #tab-cert .o3-fsbar { display: flex; align-items: center; gap: 5px; flex: 0 0 auto; min-height: 46px; position: relative; z-index: 8;
+  padding: 5px max(8px, env(safe-area-inset-right)) 5px max(8px, env(safe-area-inset-left));
+  padding-top: calc(5px + env(safe-area-inset-top));
+  background: linear-gradient(180deg,#261908 0%,#160e06 100%); border-bottom: 1.5px solid #6b4d1f; color: #f7e7bd; }
+.o3-fsbar .o3-fsexit { flex: 0 0 auto; min-height: 40px; padding: 4px 10px; border-radius: 12px; cursor: pointer; font-family: inherit;
+  font-size: 13px; font-weight: 900; letter-spacing: -.3px; color: #ffe9b0; background: #33200c; border: 1.5px solid #b8963f; }
+.o3-fsbar .o3-fsexit:active, .o3-fsbar .o3-fssound:active { transform: translateY(1px); }
+.o3-fsbar .o3-fsq { flex: 0 1 auto; min-width: 0; font-size: 12.5px; font-weight: 900; letter-spacing: -.2px; white-space: nowrap; color: #f0dcae; }
+.o3-fsbar .o3-fstime { margin-left: auto; flex: 0 0 auto; padding: 2px 8px; border-radius: 10px; white-space: nowrap;
+  font-family: "DejaVu Sans Mono", Consolas, monospace; font-size: 16px; font-weight: 900; letter-spacing: .2px; color: #ffd9a0;
+  background: rgba(10,7,4,.85); border: 1.5px solid #d8b45a; }
+.o3-fsbar .o3-fstime.hot { color: #fff6df; background: #b23a1c; border-color: #ffb066; animation: o3fsHot .48s ease-in-out infinite alternate; }
+@keyframes o3fsHot {
+  0% { box-shadow: 0 0 0 0 rgba(255,130,50,0); }
+  100% { box-shadow: 0 0 0 4px rgba(255,130,50,.38), 0 0 16px rgba(255,96,28,.85); }
+}
+.o3-fsbar .o3-fssound { flex: 0 0 auto; min-height: 40px; padding: 4px 8px; border-radius: 11px; cursor: pointer; font-family: inherit;
+  font-size: 12px; font-weight: 900; color: #f7e7bd; background: #2a1c10; border: 1.5px solid #b8963f; white-space: nowrap; }
+.o3-fsbar .o3-fssound.off { color: #b7a37e; border-color: #6b5a3a; background: #150e07; }
+
+/* ---------- 심사위원 질문 자막 — 3D 시야를 가리지 않게 캔버스 아래 띠로 ---------- */
+body.o3-fs #tab-cert .o3-bubble { flex: 0 0 auto; margin: 0; padding: 6px 12px 7px; border-radius: 0; border-width: 1.5px 0 0 0; border-style: solid; border-color: #6b4d1f;
+  background: linear-gradient(180deg, rgba(18,12,7,.86), rgba(10,7,4,.97)); box-shadow: none; }
+body.o3-fs #tab-cert .o3-bubble b { display: inline-block; margin: 0 6px 0 0; font-size: 11px; font-weight: 900; color: #f0c96a; vertical-align: 2px; }
+body.o3-fs #tab-cert .o3-bubble span { display: inline; font-size: 17px; font-weight: 900; line-height: 1.36; color: #fff6dc; letter-spacing: -.2px; word-break: keep-all; text-shadow: 0 1px 2px rgba(0,0,0,.85); }
+
+/* ---------- 답변 입력 — 전체화면에서는 하단 시트(스크롤) ---------- */
+body.o3-fs #tab-cert .o3-answer { flex: 0 1 auto; max-height: min(32dvh, 320px); overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 8px 10px 9px;
+  background: linear-gradient(180deg,#fffaf0,#f3e7cd); border-top: 2px solid #b8963f; }
+
+/* ---------- 하단 고정 조작 바 ---------- */
+.o3-fsfoot { display: none; }
+body.o3-fs #tab-cert .o3-fsfoot { display: flex; gap: 6px; flex: 0 0 auto; position: relative; z-index: 8;
+  padding: 6px max(8px, env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+  background: linear-gradient(180deg,#1c1208 0%,#0d0804 100%); border-top: 1.5px solid #6b4d1f; }
+.o3-fsfoot button { flex: 1 1 0; min-width: 0; min-height: 56px; padding: 4px 3px; border-radius: 14px; cursor: pointer; font-family: inherit;
+  font-size: 13px; font-weight: 900; letter-spacing: -.4px; line-height: 1.15; white-space: nowrap;
+  color: #f7e7bd; background: #2a1c10; border: 1.5px solid #b8963f; box-shadow: 0 3px 0 #0a0603; }
+.o3-fsfoot button:active { transform: translateY(1px); box-shadow: 0 1px 0 #0a0603; }
+.o3-fsfoot button.main { font-size: 14.5px; color: #3a2408; background: linear-gradient(180deg,#fbe9b0 0%,#e2bd5c 58%,#c39a3e 100%); border-color: #8c5812; box-shadow: 0 3px 0 #8c5812; }
+.o3-fsfoot button:disabled { opacity: .38; cursor: default; }
+.o3-fsfoot button.main:disabled { opacity: 1; background: #3a2a16; color: #c9b58f; border-color: #6b5a3a; box-shadow: 0 3px 0 #0a0603; }
+
+/* ---------- 10초 이하 3D 타이머·큰 타이머 뜨거운 펄스 ---------- */
+#tab-cert .o3-timerbig.hot { color: #fff3d0; border-color: #ff9a3c; background: #8a2b12; animation: o3hot .5s ease-in-out infinite alternate; }
+@keyframes o3hot { from { box-shadow: 0 0 0 0 rgba(255,130,50,0); } to { box-shadow: 0 0 0 4px rgba(255,130,50,.45), 0 0 18px rgba(255,96,28,.9); } }
+
+/* ---------- 전체화면 결과 · 놓친 키워드 한 줄 복습 카드 ---------- */
+.o3-fsresult { display: none; }
+body.o3-fs #tab-cert .o3-fsresult { display: block; position: absolute; inset: 0; z-index: 30; overflow-y: auto; -webkit-overflow-scrolling: touch;
+  background: radial-gradient(120% 70% at 50% 0%, #3a2510 0%, #1c1208 52%, #100a05 100%);
+  padding: calc(12px + env(safe-area-inset-top)) 12px calc(20px + env(safe-area-inset-bottom)); }
+body.o3-fs #tab-cert .o3-fsresult[hidden] { display: none !important; }
+.o3-fsr { max-width: 560px; margin: 0 auto; }
+.o3-fsr-hd { display: flex; align-items: center; gap: 9px; margin-bottom: 8px; }
+.o3-fsr-crest { flex: 0 0 auto; width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px;
+  background: linear-gradient(180deg,#fbe9b0,#c39a3e); border: 2px solid #8c5812; box-shadow: 0 2px 0 #5b3d10; }
+.o3-fsr-hd b { display: block; font-size: 19px; font-weight: 900; color: #ffe9b0; letter-spacing: -.5px; line-height: 1.25; }
+.o3-fsr-hd small { display: block; margin-top: 1px; font-size: 11.5px; font-weight: 800; color: #c9b58f; }
+.o3-fsr-score { padding: 12px; border-radius: 16px; text-align: center; background: #fffaf0; border: 2px solid #d8b45a; box-shadow: 0 10px 22px -12px rgba(0,0,0,.8); }
+.o3-fsr-score.high, .o3-fsr-score.pass { border-color: #2f8a57; background: #f2faf3; }
+.o3-fsr-score.near { border-color: #c7912a; background: #fff7e2; }
+.o3-fsr-score.fail { border-color: #b3261e; background: #fdeceb; }
+.o3-fsr-num { line-height: 1; }
+.o3-fsr-num b { font-size: 50px; font-weight: 900; color: #2b1906; letter-spacing: -1px; }
+.o3-fsr-num em { font-style: normal; font-size: 14px; font-weight: 900; color: #7a6a52; margin-left: 3px; }
+.o3-fsr-grade { margin-top: 2px; font-size: 18px; font-weight: 900; color: #2b1906; }
+.o3-fsr-grade small { font-size: 11.5px; font-weight: 800; color: #7a6a52; }
+.o3-fsr-j { display: flex; justify-content: center; gap: 6px; margin-top: 6px; }
+.o3-fsr-j span { padding: 3px 9px; border-radius: 999px; background: #fffaf0; border: 1.5px solid #d6bf90; font-size: 12px; font-weight: 900; color: #3a2408; }
+.o3-fsr-j b { color: #8c5812; font-weight: 900; margin-right: 2px; }
+.o3-fsr-verdict { margin-top: 8px; padding: 7px 9px; border-radius: 10px; background: #fffaf0; border: 1px dashed #c8a45c; font-size: 13px; font-weight: 800; color: #4a2c0a; line-height: 1.5; text-align: left; word-break: keep-all; }
+.o3-fsr-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.o3-fsr-q { padding: 10px; border-radius: 14px; background: #fffaf0; border: 1.5px solid #d8b45a; box-shadow: 0 8px 18px -14px #000; }
+.o3-fsr-qh { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.o3-fsr-qh > b { font-size: 14.5px; font-weight: 900; color: #2b1906; }
+.o3-fsr-qh > em { margin-left: auto; font-style: normal; font-size: 18px; font-weight: 900; color: #3a2408; }
+.o3-fsr-qh > em small { font-size: 10.5px; font-weight: 800; color: #7a6a52; }
+.o3-fsr-qq { margin: 5px 0 7px; font-size: 13.5px; font-weight: 800; line-height: 1.45; color: #2b2114; word-break: keep-all; }
+.o3-fsr-good, .o3-fsr-miss, .o3-fsr-rf { display: flex; flex-direction: column; gap: 1px; padding: 6px 9px; border-radius: 10px; font-size: 13.5px; font-weight: 800; line-height: 1.45; word-break: keep-all; }
+.o3-fsr-good { background: #eaf6ee; color: #14532d; border-left: 5px solid #3f9c6a; }
+.o3-fsr-miss { margin-top: 5px; background: #fdeceb; color: #8f2a1e; border-left: 5px solid #d05a45; }
+.o3-fsr-miss.none { background: #eaf6ee; color: #14532d; border-left-color: #3f9c6a; }
+.o3-fsr-rf { margin-top: 5px; background: #fff4d6; color: #8a3a00; border-left: 5px solid #d8a63a; }
+.o3-fsr-good b, .o3-fsr-miss b, .o3-fsr-rf b { font-size: 11px; font-weight: 900; letter-spacing: -.1px; opacity: .85; }
+.o3-fsr-btns { display: flex; flex-direction: column; gap: 7px; margin-top: 12px; }
+.o3-fsr-btns .o3-sbtn { min-height: 48px; }
+.o3-fsr-note { margin: 10px 2px 0; font-size: 11px; font-weight: 700; color: #b7a37e; line-height: 1.5; text-align: center; }
+@media (prefers-reduced-motion: reduce) {
+  body.o3-fs #tab-cert .o3-fstime.hot, #tab-cert .o3-timerbig.hot { animation: none; }
+}
+/* 전체화면 안에서도 앱 토스트가 보이도록 맨 위로 (음성 On/Off · 다시 듣기 안내 등) */
+body.o3-fs #toast { z-index: 100000; bottom: calc(86px + env(safe-area-inset-bottom)); max-width: 92vw; white-space: normal; text-align: center; line-height: 1.4; }
+</style>
 </head>
 <body>
 <script>/* v2.57 : 앱을 다시 열어도 저장된 3트랙(🏛️ 공식 행사 표준 / 🏆 클래식 9홀 / 🎨 비시즌·감성) 테마로 첫 화면부터 (pg_app_theme_v1 · pg_app_track_v1) */try{var _pt=localStorage.getItem("pg_app_theme_v1");var _tr=localStorage.getItem("pg_app_track_v1");var _al={classic:"h1",cherry:"h2",masters:"h8",autumn:"h4",winter:"h7"};if(_pt&&_al[_pt])_pt=_al[_pt];var _mp={p1:"#1B4332",p2:"#1E293B",p3:"#22252A",p4:"#0F172A",p5:"#1E3A8A",p6:"#3E5C4A",p7:"#5A1626",p8:"#1C2536",p9:"#3A2A20"};var _mo={o1:"#0F3325",o2:"#101F38",o3:"#4A2E1C",o4:"#38452A",o5:"#4A1020",o6:"#1F4E47",o7:"#1F2327",o8:"#F6EFDF",o9:"#141517"};var _mh={h2:"#5A3143",h3:"#0C424D",h4:"#7F371C",h5:"#F9FBFD",h6:"#F6F0DE",h7:"#0B182C",h8:"#0E3B28",h9:"#24326A"};var _ok=/^[poh][1-9]$/.test(_pt||"");if(!_ok)_pt="";if(_tr!=="standard"&&_tr!=="official"&&_tr!=="emotive"){_tr=_pt?(/^p[1-9]$/.test(_pt)?"standard":(/^o[1-9]$/.test(_pt)?"official":"emotive")):"standard";}var _tp=_tr==="standard"?"p":(_tr==="official"?"o":"h");if(_pt&&(_tp!==_pt.charAt(0))){_pt="";}if(!_pt)_pt=_tr==="standard"?"p1":(_tr==="official"?"o1":"h1");document.documentElement.setAttribute("data-pg-track",_tr);if(_pt!=="h1")document.documentElement.setAttribute("data-pg-theme",_pt);var _mc=_tr==="standard"?_mp[_pt]:(_tr==="official"?_mo[_pt]:_mh[_pt]);var _m=document.querySelector('meta[name="theme-color"]');if(_m&&_mc)_m.setAttribute("content",_mc);}catch(e){}</script>
@@ -13818,7 +13945,7 @@ body.pgbl-on { overflow: hidden !important; }
   <div class="header-top">
     <img class="brand-logo" src="icons/icon-pro-header.png?v=182" alt="파크골프 AI 프로 — 골드 월계관 마스터스 메달리언" width="40" height="40" decoding="async">
     <div class="title" id="headerTitle">파크골프 경기위원장 조편성</div>
-    <span class="badge-ver">v2.70</span>
+    <span class="badge-ver">v2.71</span>
   </div>
   <div class="sub-status" id="headerStatus">참석 0명 · 선택 홀 0개 · 직전 이력 없음</div>
 </div>
@@ -13873,7 +14000,7 @@ body.pgbl-on { overflow: hidden !important; }
         </div>
         <div class="mbr-board-hd">
           <span class="mbr-kick">CLUBHOUSE · CLASSIC GREEN</span>
-          <span class="mbr-vol" id="mbrVol">v2.70</span>
+          <span class="mbr-vol" id="mbrVol">v2.71</span>
         </div>
         <!-- v1.52b : 🎒 초등학교 가을 운동회 간판 — 만국기 줄 · 청팀/백팀 간판 글씨 · 석회 트랙선 · 단풍잎·호루라기 (전부 인라인 SVG) -->
                 <h2 class="mbr-sign" aria-label="클럽하우스 출석·출전 명단">
@@ -81398,7 +81525,7 @@ html[data-pg-theme="h8"] .field-label{ color:#14533A !important; }
       </section>
     </div>
     <div class="pgt-sheet-ft">
-      <span class="ver">© 2026 파크골프슈퍼마니아 · v2.69</span>
+      <span class="ver">© 2026 파크골프슈퍼마니아 · v2.71</span>
       <button type="button" class="pgt-ok" onclick="pgThemeInfoClose()">확인했습니다</button>
     </div>
   </div>
@@ -94810,7 +94937,7 @@ html[data-pg-theme="p9"] .sg-p9{ display:flex; }
    ============================================================================ */
 (function () {
   "use strict";
-  var VER = "v2.69";                       /* 빌드할 때 v1.70b / v2.57 로 바꿔 넣는다 */
+  var VER = "v2.71";                       /* 빌드할 때 v1.70b / v2.57 로 바꿔 넣는다 */
   var K_STATE = "parkgolf_draw_v1_state";
   var K_SYNC = "parkgolf_sync_v264";          /* v2.66 : 🤝 인수인계 — 구글 시트 웹 앱 주소(api)가 사는 곳 */
   var K_SAFE = "parkgolf_safe_state_v1";

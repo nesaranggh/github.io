@@ -9,6 +9,9 @@
      · 빠른 학습 모달(🔍 오답·개정 팩트체크 62선 · 🧭 2026 개정 수치 치트시트 · 🗣️ 상황별 답변 틀).
    · 기존 3D 고사장(1인칭·통 드래그 추첨·3인 판정관·3분 타이머·카드/마이크 STT/자가채점)은 그대로.
    · 저장: IndexedDB parkgolf_oral3d_v1 (attempts · settings · notes) + localStorage 요약 미러.
+   · v2.71 추가: 문제 뽑기 후 시험 시작(doFlipNext) → 화면 전체(100dvh) 몰입 구술시험장(body.o3-fs · #o3Stage fixed) ·
+     상단 슬림 바(← 나가기 · 문항 N/M · ⏱ 남은 시간 · 🔊 음성 On/Off) · 질문 자막 띠 · 하단 고정 조작 바(다시 듣기 · 🎤 답변/채점 · 다음 문항) ·
+     ① 종료 10초 전 타이머 붉은 펄스 + Web Audio 부드러운 시계 틱 · ② 답변 중 판정관 미세 끄덕임 · ③ 종료 직후 '놓친 키워드 한 줄' 복습 카드.
    · 외부 3D 모델·MP3 없음 — 모든 메시·텍스처는 코드로 만듭니다.
    ========================================================================== */
 (function () {
@@ -40,7 +43,8 @@
   var S = {
     on: true, booted: false, stage: "lobby", settings: null, sess: null, lastResult: null,
     attempts: [], notes: [], pendingQuick: null, quickQ: null,
-    consent: false, recordsOpen: false, loading: false, study: null
+    consent: false, recordsOpen: false, loading: false, study: null,
+    fs: false, fsScroll: 0, fsEscBound: false, exitConfirm: false, lastSoundOn: null
   };
   var D = {
     ok: false, failed: false, anim: 0,
@@ -51,7 +55,7 @@
     vp: { pos: null, look: null }, vpGoal: null,
     timerCanvas: null, timerCtx: null, timerTex: null, timerSec: -1,
     sand: null, sandBase: 0.06, visible: true, raf: 0, lastNow: 0,
-    io: null, readyHooked: false, wasm: false
+    io: null, readyHooked: false, wasm: false, tickCount: 0, microCnt: 0
   };
 
   /* ---------------------------------------------------------------- 유틸 */
@@ -349,7 +353,7 @@
       sess.bins["지도방법"] = buildBin("지도방법");
       sess.binNote = [sess.bins["규정"].note, sess.bins["지도방법"].note].filter(Boolean).join(" · ");
     }
-    S.sess = sess; S.lastResult = null;
+    S.sess = sess; S.lastResult = null; S.lastSoundOn = null;
     resetJudges();
     if (sess.view === "3d") { if (!ensure3D()) { if (D.failed) { sess.view = "2d"; } } }
     if (sess.quick) {
@@ -739,11 +743,11 @@
     var no = s.no || "0001", nm = s.name || "";
     return "수험번호 " + no + (nm ? " · " + nm : " · 수험생");
   }
-  function drawTimer3D(txt, blink) {
+  function drawTimer3D(txt, blink, hot) {
     var x = D.timerCtx; if (!x) return;
-    x.fillStyle = "#14100c"; roundRect(x, 0, 0, 384, 144, 18); x.fill();
-    x.strokeStyle = "#5a4a2a"; x.lineWidth = 6; roundRect(x, 5, 5, 374, 134, 16); x.stroke();
-    x.fillStyle = blink ? "#ffd9a0" : "#ff5a3c"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = "900 104px 'DejaVu Sans Mono',Consolas,monospace";
+    x.fillStyle = hot ? "#2a0d05" : "#14100c"; roundRect(x, 0, 0, 384, 144, 18); x.fill();
+    x.strokeStyle = hot ? "#ff8a3c" : "#5a4a2a"; x.lineWidth = 6; roundRect(x, 5, 5, 374, 134, 16); x.stroke();
+    x.fillStyle = hot ? (blink ? "#fff0cc" : "#ff7a2c") : (blink ? "#ffd9a0" : "#ff5a3c"); x.textAlign = "center"; x.textBaseline = "middle"; x.font = "900 104px 'DejaVu Sans Mono',Consolas,monospace";
     x.fillText(txt, 192, 78);
     if (D.timerTex) D.timerTex.needsUpdate = true;
   }
@@ -869,11 +873,25 @@
   }
   function resize3D() {
     if (!D.ok || !D.renderer || !D.wrap) return;
-    var w = D.wrap.clientWidth || 340; if (w < 50) return;
-    var h = Math.round(Math.min(370, Math.max(250, w * 0.90)));
-    try { D.renderer.setSize(w, h, false); } catch (e) {}
-    D.canvas.style.width = "100%"; D.canvas.style.height = h + "px";
-    D.camera.aspect = w / h; D.camera.updateProjectionMatrix();
+    var fs = !!S.fs, w, h;
+    if (fs) {
+      /* v2.71 : 전체화면 — 남은 화면 전체를 3D 캔버스가 채웁니다 */
+      w = D.wrap.clientWidth || window.innerWidth || 360; h = D.wrap.clientHeight || 0;
+      if (w < 50) return;
+      if (h < 60) h = Math.max(160, (window.innerHeight || 844) - 280);
+      try { D.renderer.setSize(w, h, false); } catch (e) {}
+      D.canvas.style.width = "100%"; D.canvas.style.height = "100%";
+    } else {
+      w = D.wrap.clientWidth || 340; if (w < 50) return;
+      h = Math.round(Math.min(370, Math.max(250, w * 0.90)));
+      try { D.renderer.setSize(w, h, false); } catch (e) {}
+      D.canvas.style.width = "100%"; D.canvas.style.height = h + "px";
+    }
+    var asp = w / h, fov = 55;
+    /* 세로로 긴 전체화면에서도 판정관 3인이 다 보이도록 화각을 조금 넓힙니다 */
+    if (fs && asp < 0.82) fov = Math.min(78, 2 * Math.atan(Math.tan(55 * Math.PI / 360) * (0.82 / asp)) * 180 / Math.PI);
+    if (D.camera.fov !== fov) D.camera.fov = fov;
+    D.camera.aspect = asp; D.camera.updateProjectionMatrix();
     D.W = w; D.H = h;
   }
   function cardAt(e) {
@@ -947,6 +965,8 @@
   function updateScene(now, dt) {
     var i, e, T = D.T;
     var pressure = S.sess && S.sess.mood === "pressure";
+    /* v2.71 ② : 사용자가 답변 중(🎤 활성·경청 중)일 때 판정관이 미세하게 고개를 끄덕입니다 */
+    var userTalking = !!(S.sess && S.stage === "answer" && !S.sess.finished && (micActive || D.jstate === "listen"));
     for (i = 0; i < D.examiners.length; i++) {
       e = D.examiners[i];
       var speaking = (D.jstate === "question" || D.jstate === "probe" || D.jstate === "verdict" || D.jstate === "greet" || D.jstate === "invite") && D.jfocus === i && now < e.mouthUntil + 120;
@@ -959,11 +979,17 @@
       if (D.jstate === "listen" || D.jstate === "hit") yaw = Math.sin(now * 0.0006 + i) * 0.04;
       if ((D.jstate === "question" || D.jstate === "verdict") && D.jfocus !== i) { var other = D.examiners[D.jfocus]; if (other) yaw = clamp((other.cfg.x - e.cfg.x) * 0.28, -0.4, 0.4); }
       if (S.stage === "draw" && D.jstate === "invite" && i === 0) tilt = 0.22;
+      if (userTalking) tilt += 0.05 + Math.sin(now * 0.0034 + i * 1.15) * 0.03;
       e.head.rotation.x += (tilt - e.head.rotation.x) * Math.min(1, dt * 6);
       e.head.rotation.y += (yaw - e.head.rotation.y) * Math.min(1, dt * 5);
       /* 끄덕임 */
       if (e.nodAt > 0) { var p = (now - e.nodAt) / 460; if (p >= 1) e.nodAt = -1; else e.head.rotation.x += Math.sin(p * Math.PI) * (0.20 + 0.12 * e.nodPow); }
       if (e.nodAt2 > 0) { var p2 = (now - e.nodAt2) / 420; if (p2 >= 1) e.nodAt2 = -1; else e.head.rotation.x += Math.sin(p2 * Math.PI) * (0.22 + 0.14 * e.nodPow); }
+      /* v2.71 ② : 미세 끄덕임 — 답변을 듣는 동안 부드럽게, 작게 (약 2~3도) */
+      if (userTalking) {
+        if (e.microAt > 0) { var p3 = (now - e.microAt) / 560; if (p3 >= 1) e.microAt = -1; else e.head.rotation.x += Math.sin(p3 * Math.PI) * (0.035 + 0.03 * (e.microPow || 0.5)); }
+        else if (Math.random() < dt * (i === D.jfocus ? 1.0 : 0.45)) { e.microAt = now; e.microPow = 0.4 + Math.random() * 0.5; D.microCnt = (D.microCnt || 0) + 1; }
+      } else if (e.microAt > 0) { e.microAt = -1; }
       /* 자동 끄덕임(경청) */
       if ((D.jstate === "listen" || D.jstate === "hit") && e.nodAt < 0 && e.nodAt2 < 0 && Math.random() < dt * (pressure ? 0.05 : 0.16)) { e.nodAt = now; e.nodPow = pressure ? 0.15 : 0.45; }
       /* 깜빡임 */
@@ -1056,6 +1082,12 @@
         '</div>' +
         '<div id="o3Lobby" class="o3-lobby"></div>' +
         '<div id="o3Stage" class="o3-stage" hidden>' +
+          '<div class="o3-fsbar" id="o3FsBar" hidden>' +
+            '<button type="button" class="o3-fsexit" data-act="fs-exit" id="o3FsExit" aria-label="시험 나가기">← 나가기</button>' +
+            '<span class="o3-fsq" id="o3FsQ">문항 1/4</span>' +
+            '<span class="o3-fstime" id="o3FsTime">⏱ 3:00</span>' +
+            '<button type="button" class="o3-fssound" data-act="fs-sound" id="o3FsSound" aria-pressed="true">🔊 음성 ON</button>' +
+          '</div>' +
           '<div class="o3-viewbar">' +
             '<button type="button" data-act="view" data-val="fp" id="o3ViewFp">👀 수험생 시점</button>' +
             '<button type="button" data-act="view" data-val="wide" id="o3ViewWide">🏛 고사장 전경</button>' +
@@ -1076,6 +1108,12 @@
           '<div class="o3-cue" id="o3Cue" hidden></div>' +
           '<div class="o3-answer" id="o3Answer" hidden></div>' +
           '<div class="o3-actions" id="o3Actions"></div>' +
+          '<div class="o3-fsfoot" id="o3FsFoot" hidden>' +
+            '<button type="button" data-act="fs-replay" id="o3FsReplay">🔊 다시 듣기</button>' +
+            '<button type="button" class="main" data-act="fs-main" id="o3FsMain">🎤 답변</button>' +
+            '<button type="button" data-act="fs-next" id="o3FsNext">➡ 다음 문항</button>' +
+          '</div>' +
+          '<div class="o3-fsresult" id="o3FsResult" hidden></div>' +
           '<div class="o3-modal" id="o3Modal" hidden><div class="o3-modal-box" id="o3ModalBox"></div></div>' +
         '</div>' +
         '<div id="o3ResultWrap" class="o3-resultwrap" hidden></div>' +
@@ -1338,7 +1376,7 @@
     if (two) { two.hidden = S.sess.view !== "2d"; paint2D(); }
     var cv = $("o3Canvas"); if (cv) cv.style.visibility = S.sess.view === "2d" ? "hidden" : "visible";
     var note = $("o3CvNote"); if (note) { note.textContent = S.stage === "draw" ? "통에 꽂힌 카드를 탭하거나, 아래 [카드 뽑기] 버튼을 눌러도 됩니다 · 좌우로 끌면 고개가 돌아갑니다" : (S.stage === "next" ? "펼칠 카드를 탭하거나 아래 [펼치기] 버튼을 누르세요" : "화면을 좌우로 끌면 고개를 돌려 봅니다"); note.hidden = S.sess.view === "2d"; }
-    paintTimer(); paintProg(); paintStrip(); paintQHead(); paintCue(); paintAnswer(); paintActions(); paintViewbar();
+    paintTimer(); paintProg(); paintStrip(); paintQHead(); paintCue(); paintAnswer(); paintActions(); paintViewbar(); paintFsBar(); paintFsFoot();
     if (S.sess.view === "3d" && D.ok) { if (D.view === "wide" && D.controls) D.controls.enabled = true; startLoop(); applyDrawnCards3D(); }
   }
   function paintViewbar() {
@@ -1382,7 +1420,10 @@
     if (!S.sess) return;
     var rem = Math.max(0, S.sess.limit - (S.sess.elapsed || 0));
     var txt = fmtT(rem);
-    if (big) { big.textContent = S.sess.started ? txt : fmtT(S.sess.limit); big.classList.toggle("run", !!S.sess.timerOn); big.classList.toggle("warn", S.sess.started && rem <= 30); big.classList.toggle("low", S.sess.started && rem <= 60 && rem > 30); }
+    var fsHot = !!(S.sess.started && S.sess.timerOn && rem <= 10);
+    if (big) { big.textContent = S.sess.started ? txt : fmtT(S.sess.limit); big.classList.toggle("run", !!S.sess.timerOn); big.classList.toggle("warn", S.sess.started && rem <= 30); big.classList.toggle("low", S.sess.started && rem <= 60 && rem > 30); big.classList.toggle("hot", fsHot); }
+    var fst = $("o3FsTime");
+    if (fst) { fst.textContent = "⏱ " + (S.sess.started ? txt : fmtT(S.sess.limit)); fst.classList.toggle("hot", fsHot); }
     var qi = curQi();
     var showBar = !!(qi && qi.revealAt != null);
     if (bar) bar.hidden = !showBar;
@@ -1394,7 +1435,7 @@
     }
     if (D.ok) {
       var sec = Math.ceil(rem);
-      if (sec !== D.timerSec) { D.timerSec = sec; var blink = S.sess.timerOn && rem <= 30 && (Math.floor(Date.now() / 400) % 2 === 0); drawTimer3D(txt, blink); }
+      if (sec !== D.timerSec || fsHot) { D.timerSec = sec; var blink = S.sess.timerOn && rem <= 30 && (Math.floor(Date.now() / 400) % 2 === 0); drawTimer3D(txt, blink, fsHot); }
     }
   }
   function paintCue() {
@@ -1547,6 +1588,15 @@
       if (grp && val) { S.settings[grp] = val; saveSettings(); paintLobby(); if (grp === "mood") { /* default probe stays */ } }
       return;
     }
+    if (act === "fs-exit") { showExitConfirm(); return; }
+    if (act === "fs-stay") { S.exitConfirm = false; closeModal(); return; }
+    if (act === "fs-leave") { S.exitConfirm = false; closeModal(); exitFs(); leaveSession(); return; }
+    if (act === "fs-sound") { fsToggleSound(); return; }
+    if (act === "fs-replay") { fsReplay(); return; }
+    if (act === "fs-main") { fsMain(); return; }
+    if (act === "fs-next") { fsNext(); return; }
+    if (act === "fs-again") { fsAgain(); return; }
+    if (act === "fs-done") { fsGoOriginal(); return; }
     if (act === "go") { S.pendingQuick = null; startSession(null); return; }
     if (act === "quick-go") { var qid = S.pendingQuick; S.pendingQuick = null; startSession(qid); return; }
     if (act === "rec-toggle") { S.recordsOpen = !S.recordsOpen; paintRecords(); return; }
@@ -1704,6 +1754,7 @@
     if (!s.timerOn) startTimer();
     qi.revealAt = s.elapsed || 0;
     s.cur = idx;
+    if (!S.fs) enterFs();   /* v2.71 : 본격 구술시험 시작 → 화면 전체 몰입 구술시험장 */
     goStage("answer");
     flipCardVisual(idx);
     var jd = JUDGES[qi.judge];
@@ -1728,7 +1779,7 @@
   }
   function startTimer() {
     var s = S.sess; if (!s || s.timerOn) return;
-    s.timerOn = true; s.t0 = Date.now() - (s.elapsed || 0) * 1000; s.announced = {};
+    s.timerOn = true; s.t0 = Date.now() - (s.elapsed || 0) * 1000; s.announced = {}; s._tickSec = -1;
     setTimeout(tickTimer, 150);
   }
   function stopTimer() { var s = S.sess; if (!s) return; s.timerOn = false; }
@@ -1736,6 +1787,11 @@
     var s = S.sess; if (!s || !s.timerOn) return;
     s.elapsed = Math.min(s.limit, (Date.now() - s.t0) / 1000);
     var left = s.limit - s.elapsed;
+    /* v2.71 ① : 종료 10초 전부터 부드러운 시계 틱 (음소거가 아닐 때만, 볼륨 작게) */
+    if (left <= 10 && left > 0 && soundOn()) {
+      var tickNow = Math.ceil(left);
+      if (tickNow !== s._tickSec) { s._tickSec = tickNow; audioTick(tickNow <= 3); }
+    }
     if (s.limit >= 180) {
       if (left <= 30 && !s.announced.a30) { s.announced.a30 = 1; announceWarn(LINES.t30); }
       if (left <= 10 && !s.announced.a10) { s.announced.a10 = 1; announceWarn(LINES.t10); }
@@ -1851,7 +1907,7 @@
     var qi = curQi(); if (!qi || qi.done) return;
     if (!S.consent) { S.consentThen = function () { micStartAnswer(); }; S.consentNoThen = function () { switchMode("card"); }; showConsent(); return; }
     micActive = true; qi.ans.text = ""; qi.ans.interim = "";
-    paintAnswer();
+    paintAnswer(); paintFsFoot();
     startRecognition(function (fin, itr) {
       if (curQi() !== qi) return;
       if (fin) qi.ans.text = fin.trim(); qi.ans.interim = (itr || "").trim();
@@ -1881,7 +1937,7 @@
   function onFinish() {
     var qi = curQi(); var s = S.sess; if (!qi || !s || qi.done) return;
     var via = qi.ans.via || "card";
-    if (via === "self" && !qi.ans.submitted) { qi.ans.submitted = true; paintAnswer(); paintActions(); return; }
+    if (via === "self" && !qi.ans.submitted) { qi.ans.submitted = true; paintAnswer(); paintActions(); paintFsFoot(); return; }
     finishQuestion(qi, false);
   }
   function finishQuestion(qi, auto) {
@@ -1999,8 +2055,16 @@
     var s = S.sess; if (!s) return;
     goStage("result");
     var wrap = $("o3ResultWrap"), stg = $("o3Stage");
+    if (wrap) wrap.innerHTML = resultHtml(res);
+    if (S.fs) {
+      /* v2.71 ③ : 전체화면 결과 — 문항별 '잘 맞춘 점 + 놓친 키워드 한 줄' 복습 카드 */
+      if (stg) stg.hidden = false; if (wrap) wrap.hidden = true;
+      var fr = $("o3FsResult");
+      if (fr) { fr.innerHTML = fsResultHtml(res); fr.hidden = false; try { fr.scrollTop = 0; } catch (e) {} }
+      paintFsBar(); paintFsFoot();
+      return;
+    }
     if (stg) stg.hidden = true; if (wrap) wrap.hidden = false;
-    wrap.innerHTML = resultHtml(res);
     try {
       var bar = document.getElementById("crtSubtabs"), hd = document.querySelector(".header"), tb = document.querySelector(".tabs");
       var sb = (hd ? hd.getBoundingClientRect().height : 0) + (tb ? tb.getBoundingClientRect().height : 0) + (bar ? bar.offsetHeight : 0);
@@ -2103,12 +2167,232 @@
     toast(added ? "📝 오답 노트에 " + added + "개를 담았습니다 — 자주 빠뜨리는 것은 로비 [📊 내 기록]에서 볼 수 있어요." : "📝 빠뜨린 키워드·감점 신호가 없어 담을 것이 없습니다. 훌륭해요!");
   }
   function leaveSession() {
+    if (S.fs) exitFs();
+    S.exitConfirm = false;
     stopSpeak(); stopMic(); stopTimer(); closeModal(); closeStudy();
+    var fr = $("o3FsResult"); if (fr) { fr.hidden = true; fr.innerHTML = ""; }
     var stp = $("o3Stamp"); if (stp) stp.classList.remove("show");
     S.sess = null; S.stage = "lobby"; S.pendingQuick = null;
     var w = $("o3Wrap"); if (w) w.setAttribute("data-stage", "lobby");
     paintLobby();
     try { window.scrollTo({ top: 0, behavior: "auto" }); } catch (e) {}
+  }
+
+  /* ================================================================ v2.71 전체화면 몰입 구술시험장 */
+  function enterFs() {
+    if (S.fs) return;
+    S.fs = true;
+    S.fsScroll = window.pageYOffset || document.documentElement.scrollTop || 0;
+    try { document.documentElement.classList.add("o3-fs"); document.body.classList.add("o3-fs"); } catch (e) {}
+    if (!S.fsEscBound) { S.fsEscBound = true; document.addEventListener("keydown", onFsKey); }
+    var bar = $("o3FsBar"); if (bar) bar.hidden = false;
+    var foot = $("o3FsFoot"); if (foot) foot.hidden = false;
+    paintFsBar(); paintFsFoot();
+    try { resize3D(); } catch (e) {}
+    setTimeout(function () { if (S.fs) { try { resize3D(); } catch (e) {} } }, 80);
+    setTimeout(function () { if (S.fs) { try { resize3D(); } catch (e) {} } }, 320);
+  }
+  function exitFs() {
+    if (!S.fs) return;
+    S.fs = false; S.exitConfirm = false;
+    try { document.documentElement.classList.remove("o3-fs"); document.body.classList.remove("o3-fs"); } catch (e) {}
+    var bar = $("o3FsBar"); if (bar) bar.hidden = true;
+    var foot = $("o3FsFoot"); if (foot) foot.hidden = true;
+    var fr = $("o3FsResult"); if (fr) fr.hidden = true;
+    try { window.scrollTo(0, S.fsScroll || 0); } catch (e) {}
+    try { resize3D(); } catch (e) {}
+  }
+  function onFsKey(ev) {
+    if (!S.fs) return;
+    if (ev.key !== "Escape" && ev.key !== "Esc") return;
+    var md = $("o3Modal");
+    if (md && !md.hidden) { if (S.exitConfirm) { S.exitConfirm = false; closeModal(); } return; }
+    ev.preventDefault();
+    showExitConfirm();
+  }
+  function showExitConfirm() {
+    var box = $("o3ModalBox"), md = $("o3Modal"); if (!box || !md) return;
+    stopSpeak();
+    S.exitConfirm = true;
+    box.innerHTML = '<b>🚪 구술시험을 나갈까요?</b><p class="o3-mtx">지금 나가면 이번 응시는 채점되지 않습니다.<br>계속 답하려면 [계속 응시]를 눌러 주세요.</p>' +
+      '<div class="o3-mbtns"><button type="button" class="o3-big gold" data-act="fs-stay" id="o3FsStay">계속 응시</button>' +
+      '<button type="button" class="o3-sbtn" data-act="fs-leave" id="o3FsLeave">🚪 시험 종료하고 나가기</button></div>';
+    md.hidden = false;
+  }
+  function paintFsBar() {
+    var bar = $("o3FsBar"); if (!bar) return;
+    var s = S.sess;
+    if (!S.fs || !s) { bar.hidden = true; return; }
+    bar.hidden = false;
+    var total = (s.qs && s.qs.length) ? s.qs.length : (s.quick ? 1 : 4);
+    var qi = curQi(), cur = 1;
+    if (S.stage === "next") cur = (s.nextIdx || 0) + 1;
+    else if (qi && qi.revealAt != null) cur = qi.idx + 1;
+    else if (typeof s.nextIdx === "number") cur = s.nextIdx + 1;
+    cur = clamp(cur, 1, total);
+    var q = $("o3FsQ"); if (q) q.textContent = "문항 " + cur + "/" + total;
+    var sb = $("o3FsSound");
+    if (sb) { var on = s.sound !== "off"; sb.textContent = on ? "🔊 음성 ON" : "🔇 음성 OFF"; sb.classList.toggle("off", !on); sb.setAttribute("aria-pressed", on ? "true" : "false"); }
+    var t = $("o3FsTime");
+    if (t) { var rem = Math.max(0, s.limit - (s.elapsed || 0)); t.textContent = "⏱ " + (s.started ? fmtT(rem) : fmtT(s.limit)); t.classList.toggle("hot", !!(s.started && s.timerOn && rem <= 10)); }
+  }
+  function paintFsFoot() {
+    var foot = $("o3FsFoot"); if (!foot) return;
+    var s = S.sess;
+    if (!S.fs || !s || S.stage === "result") { foot.hidden = true; return; }
+    foot.hidden = false;
+    var bMain = $("o3FsMain"), bNext = $("o3FsNext"), bRep = $("o3FsReplay");
+    if (bRep) { bRep.disabled = !(S.stage === "answer" || S.stage === "next"); bRep.textContent = "🔊 다시 듣기"; }
+    var mainDis = true, mainTxt = "🎤 답변";
+    var qi = curQi();
+    if (S.stage === "answer" && qi && !qi.done) {
+      var via = qi.ans.via || s.answerMode || "card";
+      if (via === "mic") {
+        if (micActive) { mainDis = false; mainTxt = "⏹ 답변 끝내기"; }
+        else if (String(qi.ans.text || "").trim()) { mainDis = false; mainTxt = "📊 채점하기"; }
+        else { mainDis = false; mainTxt = "🎤 답변 시작"; }
+      } else if (via === "self") {
+        mainDis = false; mainTxt = qi.ans.submitted ? "📊 채점하기" : "✅ 답변 마치기";
+      } else { mainDis = false; mainTxt = "📊 채점하기"; }
+    } else if (S.stage === "score") { mainTxt = "⏳ 채점 중…"; }
+    if (bMain) { bMain.disabled = mainDis; bMain.textContent = mainTxt; }
+    var nextDis = true, nextTxt = "➡ 다음 문항";
+    if (S.stage === "next" && s.nextIdx < s.qs.length) { nextDis = false; nextTxt = s.nextIdx === 0 ? "➡ 1번 문항 시작" : "➡ 다음 문항"; }
+    if (bNext) { bNext.disabled = nextDis; bNext.textContent = nextTxt; }
+  }
+  function fsToggleSound() {
+    var s = S.sess; if (!s) return;
+    if (s.sound === "off") {
+      s.sound = S.lastSoundOn || ((S.settings && S.settings.sound && S.settings.sound !== "off") ? S.settings.sound : "ai");
+      toast(s.sound === "ai" ? "🔊 음성을 켰습니다 — AI 성우가 준비되지 않았으면 폰 성우로 읽습니다." : "🔊 음성을 켰습니다.");
+    } else {
+      S.lastSoundOn = s.sound; s.sound = "off"; stopSpeak();
+      toast("🔇 음성을 껐습니다 — 자막으로 진행합니다.");
+    }
+    paintFsBar();
+  }
+  function fsReplay() {
+    var s = S.sess; if (!s) return;
+    var qi = curQi();
+    if (!qi || qi.revealAt == null) { for (var i = s.qs.length - 1; i >= 0; i--) { if (s.qs[i] && s.qs[i].revealAt != null) { qi = s.qs[i]; break; } } }
+    if (!qi) return;
+    var numTxt = (SAY.qnumKo && SAY.qnumKo[qi.idx]) ? SAY.qnumKo[qi.idx] : (qi.idx + 1) + "번";
+    var showTxt = (qi.idx === 0 ? "1번. " : numTxt + ". ") + qi.q.question;
+    stopSpeak();
+    bubble(qi.judge, showTxt);
+    setJState("question", qi.judge);
+    if (!soundOn()) toast("🔇 음성이 꺼져 있어 자막만 보입니다 — 상단 [🔇 음성 OFF]를 누르면 다시 들을 수 있어요.");
+    judgeSpeak(qi.judge, showTxt, function () { if (S.sess === s && S.stage === "answer" && !qi.done) setJState("listen", qi.judge); });
+    vibe(6);
+  }
+  function fsMain() {
+    var s = S.sess; if (!s) return;
+    var qi = curQi();
+    if (S.stage !== "answer" || !qi || qi.done) return;
+    var via = qi.ans.via || s.answerMode || "card";
+    if (via === "mic") {
+      if (micActive) { micStopAnswer(); return; }
+      if (String(qi.ans.text || "").trim()) { onFinish(); return; }
+      micStartAnswer(); return;
+    }
+    onFinish();
+  }
+  function fsNext() {
+    var s = S.sess; if (!s) return;
+    if (S.stage === "next") doFlipNext();
+  }
+  function fsAgain() {
+    var s = S.sess;
+    var qid = (s && s.quick && s.qs && s.qs[0]) ? s.qs[0].q.id : null;
+    stopSpeak();
+    exitFs();
+    startSession(qid);
+    scrollStageIntoView();
+  }
+  function fsGoOriginal() {
+    var wasResult = S.stage === "result";
+    var fr = $("o3FsResult"); if (fr) fr.hidden = true;
+    exitFs();
+    if (wasResult) {
+      var wrap = $("o3ResultWrap"), stg = $("o3Stage");
+      if (stg) stg.hidden = true; if (wrap) wrap.hidden = false;
+      scrollStageIntoView(wrap);
+    }
+  }
+  function scrollStageIntoView(el) {
+    try {
+      var wrap = el || $("o3Stage") || $("o3ResultWrap"); if (!wrap) return;
+      var bar = document.getElementById("crtSubtabs"), hd = document.querySelector(".header"), tb = document.querySelector(".tabs");
+      var sb = (hd ? hd.getBoundingClientRect().height : 0) + (tb ? tb.getBoundingClientRect().height : 0) + (bar ? bar.offsetHeight : 0);
+      var top = Math.max(bar ? bar.getBoundingClientRect().bottom : 0, sb) + 6;
+      var y = wrap.getBoundingClientRect().top + (window.pageYOffset || 0) - top;
+      window.scrollTo(0, Math.max(0, y));
+    } catch (e) {}
+  }
+  /* v2.71 ① : 종료 10초 전 부드러운 시계 틱 — 자체 Web Audio, 볼륨 작게 */
+  var AC = null;
+  function audioTick(urgent) {
+    D.tickCount = (D.tickCount || 0) + 1;
+    if (!soundOn()) return;
+    try {
+      var C = window.AudioContext || window.webkitAudioContext; if (!C) return;
+      if (!AC) AC = new C();
+      if (AC.state === "suspended") { try { AC.resume(); } catch (e0) {} }
+      var t0 = AC.currentTime;
+      var o = AC.createOscillator(), g = AC.createGain();
+      o.type = urgent ? "triangle" : "sine";
+      o.frequency.setValueAtTime(urgent ? 1040 : 820, t0);
+      o.frequency.exponentialRampToValueAtTime(urgent ? 640 : 560, t0 + 0.07);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(urgent ? 0.08 : 0.055, t0 + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.11);
+      o.connect(g); g.connect(AC.destination);
+      o.start(t0); o.stop(t0 + 0.13);
+    } catch (e) {}
+  }
+  /* v2.71 ③ : 전체화면 결과 — 문항별 '잘 맞춘 점 + 놓친 키워드 한 줄' 복습 카드 */
+  function fsGoodLine(qi, c) {
+    var N = qi.q.keywords.length, hn = c.hits.length, parts = [];
+    parts.push("핵심 키워드 " + hn + "/" + N + " 적중" + (hn ? " (" + c.hits.slice(0, 3).join(", ") + (hn > 3 ? " 외 " + (hn - 3) + "개" : "") + ")" : ""));
+    if (c.struct >= 0.75) parts.push("답변 순서 좋음");
+    else if (c.struct >= 0.5) parts.push("답변 순서 보통");
+    parts.push(c.redN ? "감점 표현 " + c.redN + "개 주의" : "감점 표현 없음");
+    if (c.leader) parts.push("지도자 관점 포함");
+    return parts.join(" · ");
+  }
+  function fsMissedLine(qi, c) { return c.missed.length ? c.missed.join(" · ") : "없음 — 핵심 키워드를 모두 말했어요"; }
+  function fsResultHtml(res) {
+    var s = S.sess, h = "", i;
+    var g = res.gradeKey === "sprint" ? (res.avgRaw >= 17.5 ? "pass" : "near") : res.gradeKey;
+    h += '<div class="o3-fsr">';
+    h += '<div class="o3-fsr-hd"><span class="o3-fsr-crest" aria-hidden="true">⚖️</span><div><b>구술시험 결과 · 복습 카드</b><small>' + (s.quick ? "45초 스프린트" : "규정 2 + 지도방법 2 · 3:00 · 판정관 3인") + ' · 합격 기준 70점</small></div></div>';
+    h += '<div class="o3-fsr-score ' + (g || "near") + '">';
+    if (s.quick) h += '<div class="o3-fsr-num"><b>' + (Math.round(res.avgRaw * 10) / 10) + '</b><em>/ 25점</em></div>';
+    else h += '<div class="o3-fsr-num"><b>' + esc(res.score) + '</b><em>점</em></div>';
+    h += '<div class="o3-fsr-grade">' + esc(s.quick ? (res.avgRaw >= 17.5 ? "✅ 좋아요" : "🟡 조금 더") : (GRADE_LABEL[res.gradeKey] || "")) + (res.byTime ? ' <small>⏱ 3분 종료 자동 채점</small>' : '') + '</div>';
+    if (!s.quick) h += '<div class="o3-fsr-j">' + res.judges.map(function (j) { return '<span><b>' + esc(j.tag) + '</b>' + esc(j.score) + '</span>'; }).join("") + '</div>';
+    h += '<div class="o3-fsr-verdict">💬 ' + esc(res.verdictText || "") + '</div></div>';
+    h += '<div class="o3-fsr-list">';
+    for (i = 0; i < s.qs.length; i++) {
+      var qi = s.qs[i], c = res.comps[i] || zeroComp(qi);
+      var avgQ = Math.round(((res.judges[0].byQ[i] + res.judges[1].byQ[i] + res.judges[2].byQ[i]) / 3) * 10) / 10;
+      h += '<div class="o3-fsr-q" data-qid="' + esc(qi.q.id) + '">';
+      h += '<div class="o3-fsr-qh"><span class="o3-qtag ' + (qi.box === "규정" ? "reg" : "gui") + '">문항 ' + (i + 1) + ' · ' + esc(qi.box) + ' · ' + esc(qi.q.id) + '</span><b>' + esc(qi.q.topic) + '</b><em>' + avgQ + '<small>/25</small></em></div>';
+      h += '<p class="o3-fsr-qq">' + esc(qi.q.question) + '</p>';
+      h += '<div class="o3-fsr-good"><b>✅ 잘 맞춘 점</b><span>' + esc(fsGoodLine(qi, c)) + '</span></div>';
+      h += '<div class="o3-fsr-miss' + (c.missed.length ? "" : " none") + '"><b>🎯 놓친 키워드 한 줄</b><span>' + esc(fsMissedLine(qi, c)) + '</span></div>';
+      if (c.redFlags.length) h += '<div class="o3-fsr-rf"><b>⚠️ 감점 표현</b><span>' + esc(c.redFlags.join(" / ")) + '</span></div>';
+      h += '</div>';
+    }
+    h += '</div>';
+    h += '<div class="o3-fsr-btns">';
+    h += '<button type="button" class="o3-big gold" data-act="fs-again" id="o3FsAgain">🔁 다시 응시</button>';
+    h += '<button type="button" class="o3-big" data-act="fs-done" id="o3FsDone">↩ 원래 화면으로</button>';
+    h += '<button type="button" class="o3-sbtn" data-act="save-notes" id="o3FsSaveNotes">📝 오답 노트 담기</button>';
+    h += '</div>';
+    h += '<p class="o3-fsr-note">' + esc(LINES.resultNote || "이 연습은 학습용입니다.") + ' · 이 폰에만 저장(parkgolf_oral3d_v1)</p>';
+    h += '</div>';
+    return h;
   }
 
   /* ================================================================ 바깥에 여는 함수 */
@@ -2153,7 +2437,7 @@
         qs: s.qs.map(function (qi) { return { id: qi.q.id, box: qi.box, judge: qi.judge, revealAt: qi.revealAt, answerSec: Math.round((qi.answerSec || 0) * 10) / 10, done: qi.done, probeAsked: qi.probeAsked, via: qi.ans.via, picks: qi.ans.picks.slice(), unknown: qi.ans.unknown, text: qi.ans.text, selfChecks: qi.ans.selfChecks.slice(), submitted: qi.ans.submitted, comp: qi.comp ? { kwRate: qi.comp.kwRate, struct: qi.comp.struct, time: qi.comp.time, att: qi.comp.att, leader: qi.comp.leader, redN: qi.comp.redN } : null }; }),
         result: s.result ? { score: s.result.score, pass: s.result.pass, grade: s.result.gradeKey, judges: s.result.judges.map(function (j) { return j.score; }), reg: s.result.reg, guide: s.result.guide, attemptId: s.result.attemptId } : null
       } : null,
-      attempts: S.attempts.length, notes: S.notes.length,
+      attempts: S.attempts.length, notes: S.notes.length, fs: !!S.fs, ticks: D.tickCount || 0, microNods: D.microCnt || 0, exitConfirm: !!S.exitConfirm,
       bankCount: QS.length, factsCount: (FACTS && FACTS.items) ? FACTS.items.length : 0, cheatCount: (CHEAT && CHEAT.items) ? CHEAT.items.length : 0,
       scope: S.settings ? S.settings.scope : null, study: S.study ? { kind: S.study.kind, tab: S.study.tab, q: S.study.q || "" } : null
     };
