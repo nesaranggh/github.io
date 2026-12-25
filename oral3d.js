@@ -12,6 +12,9 @@
    · v2.71 추가: 문제 뽑기 후 시험 시작(doFlipNext) → 화면 전체(100dvh) 몰입 구술시험장(body.o3-fs · #o3Stage fixed) ·
      상단 슬림 바(← 나가기 · 문항 N/M · ⏱ 남은 시간 · 🔊 음성 On/Off) · 질문 자막 띠 · 하단 고정 조작 바(다시 듣기 · 🎤 답변/채점 · 다음 문항) ·
      ① 종료 10초 전 타이머 붉은 펄스 + Web Audio 부드러운 시계 틱 · ② 답변 중 판정관 미세 끄덕임 · ③ 종료 직후 '놓친 키워드 한 줄' 복습 카드.
+   · v2.73 추가: 🎙️ 성우 선택 — 기본(심사위원별 고정) · v1~v5(성우 5명 통일) · 🔀 매 문항 자동 교체(직전 성우와 겹치지 않음) ·
+     모범답안 듣기 목소리(위 선택 따라가기 / v1~v5 개별) · 🔊 미리듣기 · 전체화면 상단 [🎙️] 팝오버로 시험 중 즉시 전환 ·
+     폰 기본 speechSynthesis 는 한국어 음성 여럿이면 남/여를 매핑하고 1개면 pitch·rate 로 개성을 준다. 저장: pg_oral3d_settings_v1(voice·modelVoice).
    · 외부 3D 모델·MP3 없음 — 모든 메시·텍스처는 코드로 만듭니다.
    ========================================================================== */
 (function () {
@@ -36,7 +39,7 @@
     sound: [["ai", "🤖 AI 성우 → 폰 성우"], ["device", "📱 폰 기본 성우"], ["off", "🔇 끄기 (자막만)"]],
     view: [["3d", "🎭 3D 고사장"], ["2d", "🙈 간단 뽑기(2D)"]]
   };
-  var DEF_SET = { no: "0001", name: "", mood: "standard", answerMode: "card", scope: "all", probe: "on", sound: "ai", view: "3d" };
+  var DEF_SET = { no: "0001", name: "", mood: "standard", answerMode: "card", scope: "all", probe: "on", sound: "ai", view: "3d", voice: "default", modelVoice: "same" };
 
   var BANK = null, QS = [], QMAP = {}, ALIAS = [], JUDGES = [], CMT = {}, LINES = {}, VERDICT = {}, SAY = {}, AREAS = {};
   var FACTS = null, CHEAT = null, FRAMES = null, TIMEPLAN = null, PRESSURE = null, SUDDEN = null, TEMPLATES = null, SUDDEN50 = null, PLINES = null;
@@ -44,7 +47,8 @@
     on: true, booted: false, stage: "lobby", settings: null, sess: null, lastResult: null,
     attempts: [], notes: [], pendingQuick: null, quickQ: null,
     consent: false, recordsOpen: false, loading: false, study: null,
-    fs: false, fsScroll: 0, fsEscBound: false, exitConfirm: false, lastSoundOn: null
+    fs: false, fsScroll: 0, fsEscBound: false, exitConfirm: false, lastSoundOn: null,
+    voiceCur: null, voicePrev: null, pvIdx: -1, lastSpeak: null, lastDev: null, vpopOpen: false
   };
   var D = {
     ok: false, failed: false, anim: 0,
@@ -128,6 +132,8 @@
     var k; for (k in DEF_SET) S.settings[k] = DEF_SET[k];
     if (st && typeof st === "object") { for (k in DEF_SET) if (typeof st[k] === "string") S.settings[k] = st[k]; }
     if (!/^\d{1,6}$/.test(S.settings.no || "")) S.settings.no = "0001";
+    if (S.settings.voice !== "default" && S.settings.voice !== "shuffle" && !VOICE_DEF[S.settings.voice]) S.settings.voice = "default";
+    if (S.settings.modelVoice !== "same" && !VOICE_DEF[S.settings.modelVoice]) S.settings.modelVoice = "same";
     var sum = lsGet(LS_SUM, null);
     if (sum && Array.isArray(sum.attempts)) S.attempts = sum.attempts.slice();
     if (sum && Array.isArray(sum.notes)) S.notes = sum.notes.slice();
@@ -261,37 +267,115 @@
   }
 
   /* ---------------------------------------------------------------- 음성 */
+  /* v2.73 : 성우 5명 — v124-k7f9m2.html STRATEGY_VOICES · pg-tts.js VOICE_MAP 과 같은 키·이름·설명 */
+  var VOICE_KEYS = ["v1", "v2", "v3", "v4", "v5"];
+  var VOICE_DEF = {
+    v1: { k: "v1", emo: "🎙️", name: "차분한 아나운서", g: "남", sex: "m", rate: 0.95, pitch: 0.68, d: "인준 · 낮고 차분하게" },
+    v2: { k: "v2", emo: "🌿", name: "다정한 여 코치", g: "여", sex: "f", rate: 0.97, pitch: 1.12, d: "선희 · 부드럽고 또렷하게" },
+    v3: { k: "v3", emo: "🏌️", name: "묵직한 베테랑", g: "남", sex: "m", rate: 0.85, pitch: 0.55, d: "인준 · 아주 느리고 낮게" },
+    v4: { k: "v4", emo: "⛳", name: "활기찬 필드 캐디", g: "남", sex: "m", rate: 1.04, pitch: 0.74, d: "인준 · 밝고 경쾌하게" },
+    v5: { k: "v5", emo: "☀️", name: "밝은 안내 성우", g: "여", sex: "f", rate: 1.00, pitch: 1.26, d: "엠마 · 환하고 또박또박" }
+  };
+  var VOICE_PREVIEW_TXT = "안녕하십니까. 지금부터 구술시험을 시작하겠습니다.";
   var sayTok = 0;
-  var VOICE_DEV = { v1: [0.92, 0.98], v2: [1.22, 1.0], v3: [0.74, 0.9], v4: [1.06, 1.06], v5: [1.32, 1.05] };
+  function vDef(key) { return VOICE_DEF[key] || null; }
+  function vName(key) { var d = vDef(key); return d ? (d.emo + " " + d.name) : ""; }
+  function voiceMode() { var v = S.settings && S.settings.voice; return (v === "shuffle" || VOICE_DEF[v]) ? v : "default"; }
+  function modelPref() { var v = S.settings && S.settings.modelVoice; return VOICE_DEF[v] ? v : "same"; }
+  function pickShuffle(avoid) { var pool = VOICE_KEYS.filter(function (k) { return k !== avoid; }); return pool[Math.floor(Math.random() * pool.length)]; }
+  function curShuffleKey() { if (!S.voiceCur || !VOICE_DEF[S.voiceCur]) { S.voiceCur = pickShuffle(S.voicePrev); S.voicePrev = null; } return S.voiceCur; }
+  /* 문항·회차가 바뀔 때마다 직전 성우와 겹치지 않는 다음 성우로 */
+  function rotateShuffle() {
+    if (voiceMode() !== "shuffle") return null;
+    var prev = S.voiceCur || S.voicePrev || null;
+    var next = pickShuffle(prev);
+    S.voicePrev = prev; S.voiceCur = next;
+    return next;
+  }
+  /* v2.73 : 단일 성우 해석 헬퍼 — role: "judge"(심사위원별 고정·질문) · "sys"(인사·안내·시간) · "model"(모범답안) */
+  function resolveVoice(role, fallbackKey) {
+    var mode = voiceMode();
+    if (role === "model") {
+      var mv = modelPref();
+      if (mv !== "same") return mv;
+      if (mode === "default") return VOICE_DEF[fallbackKey] ? fallbackKey : "v4";
+      if (mode === "shuffle") return curShuffleKey();
+      return mode;
+    }
+    if (mode === "default") return VOICE_DEF[fallbackKey] ? fallbackKey : "v1";
+    if (mode === "shuffle") return curShuffleKey();
+    return mode;
+  }
   function soundOn() { return S.sess ? S.sess.sound !== "off" : S.settings.sound !== "off"; }
+  function enginePref() { return S.sess ? S.sess.sound : ((S.settings && S.settings.sound) || "ai"); }
+  function aiReady() { try { return !!(window.PG_TTS && window.PG_TTS.trySpeak && window.PG_TTS.ready && window.PG_TTS.ready() && window.PG_TTS.engine && window.PG_TTS.engine() === "ai"); } catch (e) { return false; } }
+  function useAiNow(force) { var p = enginePref(); return (p === "ai" || (!!force && p === "off")) && aiReady(); }
+  function previewUsesAi() { return useAiNow(true); }
+  /* 폰 기본 speechSynthesis — 한국어 음성이 여럿이면 남/여 등 다른 음성을 매핑, 1개뿐이면 pitch·rate 차이를 크게 준다 */
+  function koVoices() {
+    var out = [];
+    try { var vs = (window.speechSynthesis && window.speechSynthesis.getVoices) ? (window.speechSynthesis.getVoices() || []) : []; for (var i = 0; i < vs.length; i++) { if (/ko/i.test(vs[i].lang || "")) out.push(vs[i]); } } catch (e) {}
+    return out;
+  }
+  function guessSex(v) {
+    var n = String((v && v.name) || "").toLowerCase();
+    if (/female|woman|girl|여성|여자|sunhi|yuna|heami|seoyeon|지민|서연/.test(n)) return "f";
+    if (/male|\bman\b|boy|남성|남자|injoon|gook|chol|hyunwoo|minjun/.test(n)) return "m";
+    return "";
+  }
+  function deviceProfile(key, list) {
+    var def = VOICE_DEF[key] || VOICE_DEF.v1;
+    var ki = Math.max(0, VOICE_KEYS.indexOf(def.k));
+    list = list || koVoices();
+    var voice = null, matched = false, i;
+    if (list.length) {
+      var m = [], f = [];
+      for (i = 0; i < list.length; i++) { var g = guessSex(list[i]); if (g === "m") m.push(list[i]); else if (g === "f") f.push(list[i]); }
+      var pool = def.sex === "f" ? f : m;
+      if (pool.length) { matched = true; voice = pool[ki % pool.length]; }
+      else if (list.length >= 2) {
+        var p2 = list.filter(function (v, ix) { return ((ix % 2) === 1) === (def.sex === "f"); });
+        if (!p2.length) p2 = list;
+        voice = p2[ki % p2.length];
+      } else voice = list[0];
+    }
+    var pitch = def.pitch;
+    if (matched && list.length >= 2) pitch = Math.round((1 + (pitch - 1) * 0.35) * 100) / 100;
+    return { voice: voice, pitch: pitch, rate: def.rate, multi: list.length >= 2 };
+  }
   function deviceSpeak(text, key, mul, onend) {
-    var p = VOICE_DEV[key] || [1, 1];
+    var prof = deviceProfile(key);
     var dur = Math.min(9000, 500 + String(text).length * 150);
     if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) { setTimeout(function () { try { if (onend) onend(); } catch (e) {} }, Math.min(4000, dur)); return; }
     try {
       window.speechSynthesis.cancel();
       var u = new SpeechSynthesisUtterance(String(text || ""));
-      u.lang = "ko-KR"; u.pitch = p[0]; u.rate = Math.max(0.6, Math.min(2, p[1] * (typeof mul === "number" ? mul : 1)));
-      var vs = window.speechSynthesis.getVoices() || [];
-      for (var i = 0; i < vs.length; i++) { if (/ko/i.test(vs[i].lang || "")) { u.voice = vs[i]; break; } }
+      u.lang = "ko-KR"; u.pitch = Math.max(0.1, Math.min(2, prof.pitch)); u.rate = Math.max(0.6, Math.min(2, prof.rate * (typeof mul === "number" ? mul : 1)));
+      if (prof.voice) u.voice = prof.voice;
+      S.lastDev = { pitch: u.pitch, rate: u.rate, voiceName: prof.voice ? prof.voice.name : "", multi: prof.multi };
       var done = false; u.onend = function () { if (!done) { done = true; if (onend) onend(); } };
       u.onerror = function () { if (!done) { done = true; if (onend) onend(); } };
       window.speechSynthesis.speak(u);
     } catch (e) { setTimeout(function () { if (onend) onend(); }, 600); }
   }
-  function speakLine(text, key, mul, onend) {
+  function paintVoiceNow(key) {
+    var el = $("o3BubVoice");
+    if (el) { var d = vDef(key); if (d) { el.textContent = d.emo + " " + d.name; el.title = d.g + " · " + d.d; el.hidden = false; } else { el.hidden = true; } }
+    if (S.vpopOpen) { var n = $("o3FsVoiceNow"); if (n) n.textContent = voiceNowLine(); }
+  }
+  function speakLine(text, key, mul, onend, force) {
     var token = ++sayTok;
     var fin = function () { if (token === sayTok && onend) { try { onend(); } catch (e) {} } };
-    if (!soundOn()) { setTimeout(fin, 450); return; }
+    paintVoiceNow(key);
+    if (!soundOn() && !force) { setTimeout(fin, 450); return; }
     var ok = false;
-    if (S.sess && S.sess.sound === "ai") {
-      try {
-        if (window.PG_TTS && window.PG_TTS.trySpeak && window.PG_TTS.ready && window.PG_TTS.ready() && window.PG_TTS.engine && window.PG_TTS.engine() === "ai") {
-          ok = window.PG_TTS.trySpeak(text, { voiceKey: key, speedMul: mul, onend: fin, onfallback: function () { deviceSpeak(text, key, mul, fin); } });
-        }
-      } catch (e) { ok = false; }
+    if (useAiNow(force)) {
+      try { ok = window.PG_TTS.trySpeak(text, { voiceKey: key, speedMul: mul, onend: fin, onfallback: function () { deviceSpeak(text, key, mul, fin); } }); } catch (e) { ok = false; }
     }
     if (!ok) deviceSpeak(text, key, mul, fin);
+    var d = vDef(key);
+    S.lastSpeak = { key: d ? key : "", name: d ? d.name : "", text: String(text || "").slice(0, 80), engine: ok ? "ai" : "device", at: Date.now() };
+    if (!ok && S.lastDev) { S.lastSpeak.devPitch = S.lastDev.pitch; S.lastSpeak.devRate = S.lastDev.rate; S.lastSpeak.devVoice = S.lastDev.voiceName; S.lastSpeak.multi = S.lastDev.multi; }
     var est = Math.max(900, String(text).length * 185 / (mul || 1) + 1200);
     setTimeout(fin, est + 5000);
   }
@@ -300,14 +384,35 @@
     try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
     try { if (window.PG_TTS && window.PG_TTS.stop) window.PG_TTS.stop(); } catch (e2) {}
   }
+  /* 🔊 미리듣기 — 현재 엔진(AI 준비 시 Supertonic, 아니면 폰 성우)·현재 성우로 짧은 구술 문장.
+     기본이면 위원장→지도법→안전·태도 성우를 번갈아, shuffle 이면 다음 차례 성우를 들려준다. */
+  function voicePreview() {
+    stopSpeak();
+    var mode = voiceMode(), key, note = "";
+    if (mode === "shuffle") {
+      rotateShuffle(); key = S.voiceCur; note = "🔀 자동 교체 다음 차례";
+    } else if (VOICE_DEF[mode]) {
+      key = mode;
+    } else {
+      var jv = [(JUDGES[0] || {}).voice || "v3", (JUDGES[1] || {}).voice || "v1", (JUDGES[2] || {}).voice || "v5"];
+      S.pvIdx = (S.pvIdx + 1) % 3; key = jv[S.pvIdx];
+      note = ((JUDGES[S.pvIdx] || {}).name || "") + " · 기본";
+    }
+    if (!VOICE_DEF[key]) key = "v1";
+    var def = VOICE_DEF[key];
+    speakLine(VOICE_PREVIEW_TXT, key, 1.0, null, true);
+    toast("🔊 미리듣기 — " + def.emo + " " + def.name + (note ? " (" + note + ")" : "") + " · " + (previewUsesAi() ? "🤖 AI 성우" : "📱 폰 성우"));
+    return key;
+  }
 
   /* ---------------------------------------------------------------- 세션 */
   function moodMul() { return S.sess && S.sess.mood === "pressure" ? 1.05 : (S.sess && S.sess.mood === "mild" ? 0.92 : 1.0); }
   function judgeSpeak(j, text, cb) {
     var jd = JUDGES[j] || JUDGES[0];
-    var mul = (jd.mul || 1) * moodMul();
+    var vk = resolveVoice("judge", jd.voice);
+    var mul = (voiceMode() === "default" ? (jd.mul || 1) : 1) * moodMul();
     if (D.ok && D.examiners[j]) D.examiners[j].mouthUntil = performance.now() + Math.max(500, text.length * 165 / mul);
-    speakLine(text, jd.voice, mul, cb);
+    speakLine(text, vk, mul, cb);
   }
   function bubble(j, text) {
     var b = $("o3Bubble"), w = $("o3BubWho"), t = $("o3BubTxt");
@@ -354,6 +459,7 @@
       sess.binNote = [sess.bins["규정"].note, sess.bins["지도방법"].note].filter(Boolean).join(" · ");
     }
     S.sess = sess; S.lastResult = null; S.lastSoundOn = null;
+    if (voiceMode() === "shuffle") rotateShuffle();
     resetJudges();
     if (sess.view === "3d") { if (!ensure3D()) { if (D.failed) { sess.view = "2d"; } } }
     if (sess.quick) {
@@ -1069,6 +1175,61 @@
 
   /* ================================================================ 화면 (로비 · 고사장 HUD · 결과지) */
   function rootEl() { return $("or3dRoot"); }
+  /* v2.73 : 🎙️ 성우 선택·자동 교체·미리듣기 스타일 — v124 는 버전 표기만 바꾸므로 CSS 는 oral3d.js 가 한 번만 넣습니다 */
+  var O3_V273_CSS = [
+    '#tab-cert .o3-vgrp { display: flex; flex-direction: column; gap: 6px; }',
+    '#tab-cert .o3-vhead { display: flex; align-items: center; justify-content: space-between; gap: 8px; }',
+    '#tab-cert .o3-vhead > b { font-size: 12.5px; font-weight: 900; color: #4a2c0a; letter-spacing: -.2px; }',
+    '#tab-cert .o3-vprev { flex: 0 0 auto; min-height: 44px; padding: 4px 11px; border-radius: 999px; cursor: pointer; font-family: inherit; font-size: 12.5px; font-weight: 900; color: #3a2408; background: linear-gradient(180deg,#fff6da 0%,#f3dd9f 60%,#e6c268 100%); border: 1.5px solid #b8963f; box-shadow: 0 2px 0 #c9a44a; white-space: nowrap; }',
+    '#tab-cert .o3-vprev:active { transform: translateY(1px); box-shadow: 0 1px 0 #c9a44a; }',
+    '#tab-cert .o3-vopts { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 5px; }',
+    '#tab-cert .o3-vopt { display: flex; align-items: center; gap: 6px; min-width: 0; min-height: 52px; padding: 5px 8px; border-radius: 12px; cursor: pointer; text-align: left; font-family: inherit; border: 1.5px solid #d6bf90; background: #fffdf8; color: #4a2c0a; }',
+    '#tab-cert .o3-vopt.wide { grid-column: 1 / -1; }',
+    '#tab-cert .o3-vemo { flex: 0 0 auto; font-size: 18px; line-height: 1; }',
+    '#tab-cert .o3-vtx { display: flex; flex-direction: column; min-width: 0; gap: 1px; }',
+    '#tab-cert .o3-vtx b { display: block; font-size: 12.5px; font-weight: 900; letter-spacing: -.3px; line-height: 1.25; color: #3a2408; word-break: keep-all; }',
+    '#tab-cert .o3-vtx em { display: block; font-style: normal; font-size: 10.5px; font-weight: 800; color: #8a7550; line-height: 1.32; word-break: keep-all; }',
+    '#tab-cert .o3-vopt.on { border-color: #8c5812; background: linear-gradient(180deg,#fff2c9 0%,#f0d58a 100%); box-shadow: inset 0 0 0 2px rgba(140,88,18,.3); }',
+    '#tab-cert .o3-vopt.on .o3-vtx em { color: #6b4a18; }',
+    '#tab-cert .o3-voiceinfo { display: block; font-size: 11px; font-weight: 800; color: #6b4a18; line-height: 1.45; word-break: keep-all; }',
+    '#tab-cert .o3-mvchip { font-size: 12.5px; padding: 5px 9px; }',
+    '#tab-cert .o3-bubv { float: right; margin: 0 0 0 8px; padding: 1px 7px; border-radius: 999px; font-style: normal; font-size: 10.5px; font-weight: 900; line-height: 1.5; color: #6b4a18; background: rgba(184,150,63,.16); border: 1px solid rgba(184,150,63,.5); white-space: nowrap; }',
+    '#tab-cert .o3-bubv[hidden] { display: none !important; }',
+    '.o3-fsbar .o3-fsvoice { flex: 0 0 auto; min-width: 34px; min-height: 40px; padding: 3px 6px; border-radius: 11px; cursor: pointer; font-family: inherit; font-size: 15px; line-height: 1; color: #ffe9b0; background: #2a1c10; border: 1.5px solid #b8963f; position: relative; }',
+    '.o3-fsbar .o3-fsvoice:active { transform: translateY(1px); }',
+    '.o3-fsbar .o3-fsvoice.shf::after { content: "🔀"; position: absolute; right: -3px; top: -5px; font-size: 9px; line-height: 1; }',
+    '.o3-fsbar .o3-fsvoice.pick { border-color: #f0c96a; box-shadow: inset 0 0 0 1px rgba(240,201,106,.4); }',
+    '.o3-vpop { display: none; }',
+    'body.o3-fs #tab-cert .o3-vpop { display: block; position: absolute; z-index: 46; left: 8px; right: 8px; max-width: 430px; margin: 0 auto; padding: 10px; border-radius: 16px; background: linear-gradient(180deg,#241809 0%,#160e06 100%); border: 1.5px solid #b8963f; box-shadow: 0 16px 34px -10px rgba(0,0,0,.9); color: #f7e7bd; }',
+    'body.o3-fs #tab-cert .o3-vpop[hidden] { display: none !important; }',
+    '.o3-vpop-hd { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }',
+    '.o3-vpop-hd > b { font-size: 14px; font-weight: 900; color: #ffe9b0; letter-spacing: -.3px; }',
+    '.o3-vpop-x { margin-left: auto; min-width: 40px; min-height: 38px; padding: 2px 8px; border-radius: 10px; cursor: pointer; font-family: inherit; font-size: 13px; font-weight: 900; border: 1.5px solid #b8963f; background: #33200c; color: #ffe9b0; }',
+    '.o3-vpop-now { margin: 0 0 6px; font-size: 11.5px; font-weight: 800; color: #e6c885; line-height: 1.45; word-break: keep-all; }',
+    '.o3-vpop-opts { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 5px; }',
+    '.o3-vpopt { display: flex; align-items: center; gap: 5px; min-width: 0; min-height: 46px; padding: 5px 8px; border-radius: 11px; cursor: pointer; border: 1.5px solid #6b5a3a; background: #241809; color: #f7e7bd; font-family: inherit; text-align: left; }',
+    '.o3-vpopt.wide { grid-column: 1 / -1; }',
+    '.o3-vpopt > span { flex: 0 0 auto; font-size: 15px; line-height: 1; }',
+    '.o3-vpopt > b { font-size: 12px; font-weight: 900; letter-spacing: -.3px; line-height: 1.2; word-break: keep-all; }',
+    '.o3-vpopt > small { margin-left: auto; flex: 0 0 auto; font-size: 10px; font-weight: 800; color: #b7a37e; }',
+    '.o3-vpopt.on { border-color: #f0c96a; background: linear-gradient(180deg,#4a3211 0%,#2f1f0a 100%); box-shadow: inset 0 0 0 2px rgba(240,201,106,.28); }',
+    '.o3-vpopt.on > b { color: #fff3d0; }',
+    '.o3-vpop-ft { display: flex; align-items: center; gap: 8px; margin-top: 8px; }',
+    '.o3-vpop-prev { flex: 0 0 auto; min-height: 42px; padding: 4px 12px; border-radius: 999px; cursor: pointer; font-family: inherit; font-size: 12.5px; font-weight: 900; color: #3a2408; background: linear-gradient(180deg,#fbe9b0 0%,#e2bd5c 58%,#c39a3e 100%); border: 1.5px solid #8c5812; white-space: nowrap; }',
+    '.o3-vpop-ft > span { font-size: 10.5px; font-weight: 800; color: #b7a37e; line-height: 1.35; }',
+    '@media (max-width: 360px) {',
+    '  body.o3-fs #tab-cert .o3-fsbar { gap: 4px; }',
+    '  body.o3-fs #tab-cert .o3-fsbar .o3-fsexit { padding: 4px 8px; font-size: 12px; }',
+    '  body.o3-fs #tab-cert .o3-fsbar .o3-fssound { padding: 4px 6px; font-size: 11.5px; }',
+    '  body.o3-fs #tab-cert .o3-fsbar .o3-fstime { padding: 2px 6px; font-size: 15px; }',
+    '  #tab-cert .o3-vopt .o3-vtx b { font-size: 12px; }',
+    '}'
+  ].join("\n");
+  function injectCss() {
+    if (document.getElementById("pgV273")) return;
+    var st = document.createElement("style"); st.id = "pgV273"; st.textContent = O3_V273_CSS;
+    (document.head || document.documentElement).appendChild(st);
+  }
 
   function paintShell() {
     var r = rootEl(); if (!r) return;
@@ -1086,6 +1247,7 @@
             '<button type="button" class="o3-fsexit" data-act="fs-exit" id="o3FsExit" aria-label="시험 나가기">← 나가기</button>' +
             '<span class="o3-fsq" id="o3FsQ">문항 1/4</span>' +
             '<span class="o3-fstime" id="o3FsTime">⏱ 3:00</span>' +
+            '<button type="button" class="o3-fsvoice" data-act="fs-voice" id="o3FsVoice" aria-label="성우 바꾸기" aria-haspopup="dialog" aria-expanded="false">🎙️</button>' +
             '<button type="button" class="o3-fssound" data-act="fs-sound" id="o3FsSound" aria-pressed="true">🔊 음성 ON</button>' +
           '</div>' +
           '<div class="o3-viewbar">' +
@@ -1101,7 +1263,7 @@
             '<div class="o3-stamp" id="o3Stamp" aria-hidden="true">합격</div>' +
           '</div>' +
           '<div class="o3-cvnote" id="o3CvNote">화면을 좌우로 끌면 고개를 돌려 봅니다 · 카드를 탭해 뽑으세요</div>' +
-          '<div class="o3-bubble" id="o3Bubble" hidden><b id="o3BubWho"></b><span id="o3BubTxt"></span></div>' +
+          '<div class="o3-bubble" id="o3Bubble" hidden><b id="o3BubWho"></b><i class="o3-bubv" id="o3BubVoice" hidden></i><span id="o3BubTxt"></span></div>' +
           '<div class="o3-cards-strip" id="o3Strip" hidden></div>' +
           '<div class="o3-qhead" id="o3QHead" hidden></div>' +
           '<div class="o3-timerbar" id="o3TimerBar" hidden><i id="o3TimerFill"></i><span id="o3TimerLab"></span></div>' +
@@ -1114,6 +1276,12 @@
             '<button type="button" data-act="fs-next" id="o3FsNext">➡ 다음 문항</button>' +
           '</div>' +
           '<div class="o3-fsresult" id="o3FsResult" hidden></div>' +
+          '<div class="o3-vpop" id="o3FsVoicePop" hidden role="dialog" aria-label="성우 바꾸기">' +
+            '<div class="o3-vpop-hd"><b>🎙️ 성우 바꾸기</b><button type="button" class="o3-vpop-x" data-act="fs-voice-close" id="o3FsVoiceClose" aria-label="성우 창 닫기">✕</button></div>' +
+            '<p class="o3-vpop-now" id="o3FsVoiceNow"></p>' +
+            '<div class="o3-vpop-opts" id="o3FsVoiceOpts"></div>' +
+            '<div class="o3-vpop-ft"><button type="button" class="o3-vpop-prev" data-act="voice-preview" id="o3FsVoicePrev">🔊 미리듣기</button><span>고르는 즉시 적용 — 시험은 계속됩니다</span></div>' +
+          '</div>' +
           '<div class="o3-modal" id="o3Modal" hidden><div class="o3-modal-box" id="o3ModalBox"></div></div>' +
         '</div>' +
         '<div id="o3ResultWrap" class="o3-resultwrap" hidden></div>' +
@@ -1123,6 +1291,12 @@
   }
   function bindRoot() {
     var r = rootEl(); if (!r || r.__o3bound) return; r.__o3bound = true;
+    document.addEventListener("click", function (ev) {
+      if (!S.vpopOpen) return;
+      var pop = $("o3FsVoicePop"), vb = $("o3FsVoice");
+      if ((pop && pop.contains(ev.target)) || (vb && vb.contains(ev.target))) return;
+      fsVoiceToggle(false);
+    }, false);
     r.addEventListener("click", function (ev) {
       var t = ev.target; var btn = null;
       while (t && t !== r) { if (t.getAttribute && t.getAttribute("data-act")) { btn = t; break; } t = t.parentNode; }
@@ -1158,6 +1332,100 @@
     if (sc < 85) return "오늘의 추천 — " + when + " " + sc + "점 합격! 다음은 85점 우수 합격에 도전해 볼까요." + (wk ? " 약점은 ‘" + wk + "’입니다." : "");
     return "오늘의 추천 — " + when + " " + sc + "점 우수 합격! 😤 실전 압박 모드로 리허설해 보세요.";
   }
+  /* ---------- v2.73 : 🎙️ 성우 선택 UI (로비 설정 · 전체화면 팝오버) ---------- */
+  function defaultVoicesLine() {
+    var j0 = JUDGES[0] || {}, j1 = JUDGES[1] || {}, j2 = JUDGES[2] || {};
+    return "위원장 " + vName(j0.voice || "v3") + " · 지도법 " + vName(j1.voice || "v1") + " · 안전·태도 " + vName(j2.voice || "v5");
+  }
+  function voiceNowLine() {
+    var mode = voiceMode();
+    if (mode === "default") return "지금: 기본 — 심사위원마다 고정 (위원장 " + ((JUDGES[0] || {}).voice || "v3") + " · 지도법 " + ((JUDGES[1] || {}).voice || "v1") + " · 안전·태도 " + ((JUDGES[2] || {}).voice || "v5") + ")";
+    if (mode === "shuffle") return "지금: 🔀 매 문항 자동 교체 — 현재 " + (S.voiceCur && VOICE_DEF[S.voiceCur] ? vName(S.voiceCur) : "첫 문항에서 결정");
+    var d = VOICE_DEF[mode];
+    return "지금: " + vName(mode) + " — " + d.g + " · " + d.d + " (질문·안내·꼬리질문·판정 모두)";
+  }
+  function modelNowLine() {
+    var mv = modelPref(), mode = voiceMode(), key = null, via = "";
+    if (mv === "same") {
+      if (mode === "default") { key = "v4"; via = "위 선택 따라가기 · 기본은 v4"; }
+      else if (mode === "shuffle") { key = (S.voiceCur && VOICE_DEF[S.voiceCur]) ? S.voiceCur : null; via = "위 선택 따라가기 · 지금 자동 교체 성우"; }
+      else { key = mode; via = "위 선택 따라가기"; }
+    } else { key = mv; via = "개별 지정"; }
+    return "지금: " + (key ? vName(key) : "🔀 다음 차례 성우") + " — " + via;
+  }
+  function voiceGroupHtml() {
+    var mode = voiceMode(), mv = modelPref(), h = "";
+    h += '<div class="o3-grp o3-vgrp" id="o3VoiceGrp">';
+    h += '<div class="o3-vhead"><b>🎙️ 성우 (목소리)</b><button type="button" class="o3-vprev" data-act="voice-preview" id="o3VoicePrev">🔊 미리듣기</button></div>';
+    h += '<div class="o3-vopts" role="group" aria-label="성우 선택">';
+    h += '<button type="button" class="o3-vopt wide' + (mode === "default" ? " on" : "") + '" data-act="voice-pick" data-grp="voice" data-val="default" aria-pressed="' + (mode === "default" ? "true" : "false") + '" id="o3VoiceOptDefault"><span class="o3-vtx"><b>기본 · 심사위원별 고정</b><em>' + esc(defaultVoicesLine()) + '</em></span></button>';
+    VOICE_KEYS.forEach(function (k) {
+      var d = VOICE_DEF[k];
+      h += '<button type="button" class="o3-vopt' + (mode === k ? " on" : "") + '" data-act="voice-pick" data-grp="voice" data-val="' + k + '" aria-pressed="' + (mode === k ? "true" : "false") + '" id="o3VoiceOpt_' + k + '" title="' + esc(d.g + " · " + d.d) + '"><span class="o3-vemo" aria-hidden="true">' + d.emo + '</span><span class="o3-vtx"><b>' + esc(d.name) + '</b><em>' + esc(d.g + " · " + d.d) + '</em></span></button>';
+    });
+    h += '<button type="button" class="o3-vopt wide' + (mode === "shuffle" ? " on" : "") + '" data-act="voice-pick" data-grp="voice" data-val="shuffle" aria-pressed="' + (mode === "shuffle" ? "true" : "false") + '" id="o3VoiceOptShuffle"><span class="o3-vemo" aria-hidden="true">🔀</span><span class="o3-vtx"><b>매 문항 자동 교체</b><em>문항이 바뀔 때마다 직전과 다른 성우로</em></span></button>';
+    h += '</div>';
+    h += '<span class="o3-voiceinfo" id="o3VoiceNowLbl">' + esc(voiceNowLine()) + '</span>';
+    h += '</div>';
+    h += '<div class="o3-grp o3-vgrp" id="o3ModelVoiceGrp">';
+    h += '<b>📖 모범답안 듣기 목소리</b><div class="o3-chips o3-mvchips" role="group" aria-label="모범답안 듣기 목소리">';
+    h += '<button type="button" class="o3-chip o3-mvchip' + (mv === "same" ? " on" : "") + '" data-act="voice-pick" data-grp="modelVoice" data-val="same" aria-pressed="' + (mv === "same" ? "true" : "false") + '" id="o3ModelOpt_same">위 선택 따라가기</button>';
+    VOICE_KEYS.forEach(function (k) {
+      var d = VOICE_DEF[k];
+      h += '<button type="button" class="o3-chip o3-mvchip' + (mv === k ? " on" : "") + '" data-act="voice-pick" data-grp="modelVoice" data-val="' + k + '" aria-pressed="' + (mv === k ? "true" : "false") + '" id="o3ModelOpt_' + k + '">' + d.emo + ' ' + esc(d.name) + '</button>';
+    });
+    h += '</div><span class="o3-voiceinfo" id="o3ModelNowLbl">' + esc(modelNowLine()) + '</span></div>';
+    return h;
+  }
+  function refreshVoiceUI() {
+    if (S.fs) { paintFsVoiceBtn(); if (S.vpopOpen) syncFsVoicePop(); }
+    else if (S.stage === "lobby") { paintLobby(); return; }
+    var qi = curQi();
+    if (qi) paintVoiceNow(resolveVoice("judge", (JUDGES[qi.judge] || {}).voice));
+  }
+  function paintFsVoiceBtn() {
+    var b = $("o3FsVoice"); if (!b) return;
+    var mode = voiceMode();
+    var cur = mode === "shuffle" ? (S.voiceCur && VOICE_DEF[S.voiceCur] ? S.voiceCur : null) : (VOICE_DEF[mode] ? mode : null);
+    var lab = cur ? vName(cur) : "기본(심사위원별 고정)";
+    b.setAttribute("aria-label", "성우 바꾸기 — 지금 " + lab);
+    b.title = "성우 바꾸기 — " + lab;
+    b.setAttribute("aria-expanded", S.vpopOpen ? "true" : "false");
+    b.classList.toggle("shf", mode === "shuffle");
+    b.classList.toggle("pick", mode === "shuffle" || !!VOICE_DEF[mode]);
+  }
+  function paintFsVoicePop() {
+    var pop = $("o3FsVoicePop"); if (!pop) return;
+    pop.hidden = !S.vpopOpen;
+    var b = $("o3FsVoice"); if (b) b.setAttribute("aria-expanded", S.vpopOpen ? "true" : "false");
+    if (!S.vpopOpen) return;
+    var bar = $("o3FsBar");
+    if (bar) { try { pop.style.top = Math.round(bar.getBoundingClientRect().bottom + 5) + "px"; } catch (e) {} }
+    var now = $("o3FsVoiceNow"); if (now) now.textContent = voiceNowLine();
+    var opts = $("o3FsVoiceOpts"); if (!opts) return;
+    var mode = voiceMode(), h = "";
+    h += '<button type="button" class="o3-vpopt wide' + (mode === "default" ? " on" : "") + '" data-act="voice-pick" data-grp="voice" data-val="default" aria-pressed="' + (mode === "default" ? "true" : "false") + '"><span>🎙️</span><b>기본 · 심사위원별 고정</b><small>위원장 v3 · 지도법 v1 · 안전 v5</small></button>';
+    VOICE_KEYS.forEach(function (k) {
+      var d = VOICE_DEF[k];
+      h += '<button type="button" class="o3-vpopt' + (mode === k ? " on" : "") + '" data-act="voice-pick" data-grp="voice" data-val="' + k + '" aria-pressed="' + (mode === k ? "true" : "false") + '" title="' + esc(d.d) + '"><span>' + d.emo + '</span><b>' + esc(d.name) + '</b><small>' + d.g + '</small></button>';
+    });
+    h += '<button type="button" class="o3-vpopt wide' + (mode === "shuffle" ? " on" : "") + '" data-act="voice-pick" data-grp="voice" data-val="shuffle" aria-pressed="' + (mode === "shuffle" ? "true" : "false") + '"><span>🔀</span><b>매 문항 자동 교체</b><small>직전과 다른 성우</small></button>';
+    opts.innerHTML = h;
+  }
+  /* 팝오버가 열린 채로 성우를 고를 때는 목록을 다시 그리지 않고 표시만 맞춘다(누른 단추가 그대로 남도록) */
+  function syncFsVoicePop() {
+    if (!S.vpopOpen) return;
+    var now = $("o3FsVoiceNow"); if (now) now.textContent = voiceNowLine();
+    var opts = $("o3FsVoiceOpts"); if (!opts) return;
+    var mode = voiceMode(), bs = opts.querySelectorAll(".o3-vpopt");
+    for (var i = 0; i < bs.length; i++) { var on = bs[i].getAttribute("data-val") === mode; bs[i].classList.toggle("on", on); bs[i].setAttribute("aria-pressed", on ? "true" : "false"); }
+  }
+  function fsVoiceToggle(open) {
+    S.vpopOpen = (open == null) ? !S.vpopOpen : !!open;
+    paintFsVoicePop();
+    paintFsVoiceBtn();
+  }
+
   function lobbyHtml() {
     var s = S.settings, h = "";
     var q = S.pendingQuick ? QMAP[S.pendingQuick] : null;
@@ -1186,6 +1454,7 @@
     h += chips("scope", "출제 범위 · 연습 유형", "전체 = 실전 모의 4문항 무작위 추첨 · 개정 = 2026 개정규정 반영 문제 · 돌발·압박 = 사례·함정·압박형 · ①~⑤ = 영역별");
     h += chips("probe", "꼬리질문", "답변을 마치면 판정관이 ‘probes’에서 1개를 더 묻습니다(전체 3분 안)");
     h += chips("sound", "소리", "AI 성우는 이미 준비된 경우에만 — 아니면 폰 성우로 바로 읽습니다 · 끄기 = 자막만");
+    h += voiceGroupHtml();
     h += chips("view", "화면", "3D가 안 되는 기기·저사양이면 간단 뽑기(2D)로 같은 문제를 풉니다");
     h += '</div>';
     h += '<button type="button" class="o3-big gold" data-act="go" id="o3GoBtn">⚖️ 고사장 들어가기</button>';
@@ -1592,6 +1861,24 @@
     if (act === "fs-stay") { S.exitConfirm = false; closeModal(); return; }
     if (act === "fs-leave") { S.exitConfirm = false; closeModal(); exitFs(); leaveSession(); return; }
     if (act === "fs-sound") { fsToggleSound(); return; }
+    if (act === "fs-voice") { fsVoiceToggle(); return; }
+    if (act === "fs-voice-close") { fsVoiceToggle(false); return; }
+    if (act === "voice-preview") { voicePreview(); if (S.stage === "lobby" && !S.fs) { var vl = $("o3VoiceNowLbl"); if (vl) vl.textContent = voiceNowLine(); var ml = $("o3ModelNowLbl"); if (ml) ml.textContent = modelNowLine(); } syncFsVoicePop(); return; }
+    if (act === "voice-pick") {
+      var vg = btn.getAttribute("data-grp"), vv = btn.getAttribute("data-val");
+      if (vg === "voice") {
+        if (vv !== "default" && vv !== "shuffle" && !VOICE_DEF[vv]) return;
+        S.settings.voice = vv; saveSettings();
+        if (vv === "shuffle") rotateShuffle();
+        toast(vv === "shuffle" ? "🔀 매 문항 자동 교체 — 문항이 바뀔 때마다 다른 성우로 읽습니다." : (vv === "default" ? "🎙️ 기본 성우 — 심사위원별 고정 목소리로 읽습니다." : "🎙️ 성우: " + vName(vv) + " — 질문·안내·꼬리질문·판정을 이 성우로 통일합니다."));
+      } else if (vg === "modelVoice") {
+        if (vv !== "same" && !VOICE_DEF[vv]) return;
+        S.settings.modelVoice = vv; saveSettings();
+        toast(vv === "same" ? "📖 모범답안 — 위 성우 선택을 따라갑니다." : "📖 모범답안 목소리: " + vName(vv));
+      } else return;
+      refreshVoiceUI();
+      return;
+    }
     if (act === "fs-replay") { fsReplay(); return; }
     if (act === "fs-main") { fsMain(); return; }
     if (act === "fs-next") { fsNext(); return; }
@@ -1673,7 +1960,7 @@
     s.greetDone = true;
     if (D.ok) { D.fpDip = performance.now(); D.greetT = performance.now(); }
     bubble(2, said || ("안녕하십니까. 수험번호 " + s.no + "입니다."));
-    speakLine((s.name || s.no) + ", 안녕하십니까.", "v2", 1.0);
+    speakLine((s.name || s.no) + ", 안녕하십니까.", resolveVoice("sys", "v2"), 1.0);
     if (D.ok) { for (var i = 0; i < D.examiners.length; i++) judgeNod(i, 0.8); setJState("invite", 0); }
     setTimeout(function () { if (S.sess !== s || S.stage !== "enter") return; greetingInvite(); }, 1050);
   }
@@ -1754,6 +2041,7 @@
     if (!s.timerOn) startTimer();
     qi.revealAt = s.elapsed || 0;
     s.cur = idx;
+    if (voiceMode() === "shuffle") rotateShuffle();   /* v2.73 : 문항이 바뀌면 직전과 다른 성우로 */
     if (!S.fs) enterFs();   /* v2.71 : 본격 구술시험 시작 → 화면 전체 몰입 구술시험장 */
     goStage("answer");
     flipCardVisual(idx);
@@ -1811,7 +2099,7 @@
   function announceWarn(txt) {
     bubble("sys", txt); setJState("warn", 0);
     if (D.ok && D.examiners[0]) D.examiners[0].mouthUntil = performance.now() + Math.max(600, txt.length * 170);
-    speakLine(txt, "v2", moodMul(), function () { if (S.sess && S.sess.timerOn) setJState("listen", D.jfocus); });
+    speakLine(txt, resolveVoice("sys", "v2"), moodMul(), function () { if (S.sess && S.sess.timerOn) setJState("listen", D.jfocus); });
     if (D.ok) judgeNod(0, 0.4); vibe(12);
   }
   function onTimeUp() {
@@ -1825,7 +2113,7 @@
       qi.answerSec = Math.max(0, s.limit - qi.revealAt); qi.done = true;
       qi.comp = tried ? computeComp(qi) : zeroComp(qi);
     }
-    bubble("sys", LINES.timeup); if (D.ok && D.examiners[0]) D.examiners[0].mouthUntil = performance.now() + 1400; speakLine(LINES.timeup, "v2", moodMul());
+    bubble("sys", LINES.timeup); if (D.ok && D.examiners[0]) D.examiners[0].mouthUntil = performance.now() + 1400; speakLine(LINES.timeup, resolveVoice("sys", "v2"), moodMul());
     toast("⏱ 3분 종료 — 채점으로 넘어갑니다.");
     vibe([20, 40, 20]);
     setTimeout(function () { if (S.sess === s) finishExam(true); }, 900);
@@ -2053,6 +2341,7 @@
   }
   function showResult(res) {
     var s = S.sess; if (!s) return;
+    S.vpopOpen = false; var vp1 = $("o3FsVoicePop"); if (vp1) vp1.hidden = true;
     goStage("result");
     var wrap = $("o3ResultWrap"), stg = $("o3Stage");
     if (wrap) wrap.innerHTML = resultHtml(res);
@@ -2129,13 +2418,13 @@
     h += '</div>';
     return h;
   }
-  function speakModel(text) { stopSpeak(); speakLine(text, "v4", 1.0); }
+  function speakModel(text) { stopSpeak(); speakLine(text, resolveVoice("model", "v4"), 1.0); }
   function readAllModels() {
     var s = S.sess; if (!s) return;
     stopSpeak();
     var txt = s.qs.map(function (qi, i) { return (i + 1) + "번. " + qi.q.model; }).join(" ");
     toast("🔊 모범답안을 이어서 읽습니다 — [⏹ 읽기 멈추기]로 멈춥니다.");
-    speakLine(txt, "v4", 1.0);
+    speakLine(txt, resolveVoice("model", "v4"), 1.0);
   }
   function readSentenceFor(q, kw) {
     var parts = String(q.model || "").replace(/([.!?])\s+/g, "$1|").split("|");
@@ -2144,7 +2433,7 @@
     for (var i = 0; i < parts.length; i++) { for (var t = 0; t < kwTok.length; t++) { if (norm(parts[i]).indexOf(norm(kwTok[t])) >= 0) { pick = parts[i]; break; } } if (pick) break; }
     if (!pick) pick = parts[0] || q.model;
     stopSpeak(); toast("🔊 빠뜨린 키워드가 든 모범 문장을 읽습니다.");
-    speakLine(pick, "v4", 1.0);
+    speakLine(pick, resolveVoice("model", "v4"), 1.0);
   }
   function saveNotesFromResult() {
     var r = S.lastResult; if (!r || !S.sess) return;
@@ -2168,7 +2457,8 @@
   }
   function leaveSession() {
     if (S.fs) exitFs();
-    S.exitConfirm = false;
+    S.exitConfirm = false; S.vpopOpen = false;
+    var vp2 = $("o3FsVoicePop"); if (vp2) vp2.hidden = true;
     stopSpeak(); stopMic(); stopTimer(); closeModal(); closeStudy();
     var fr = $("o3FsResult"); if (fr) { fr.hidden = true; fr.innerHTML = ""; }
     var stp = $("o3Stamp"); if (stp) stp.classList.remove("show");
@@ -2194,7 +2484,9 @@
   }
   function exitFs() {
     if (!S.fs) return;
-    S.fs = false; S.exitConfirm = false;
+    S.fs = false; S.exitConfirm = false; S.vpopOpen = false;
+    var vp0 = $("o3FsVoicePop"); if (vp0) vp0.hidden = true;
+    var vb0 = $("o3FsVoice"); if (vb0) vb0.setAttribute("aria-expanded", "false");
     try { document.documentElement.classList.remove("o3-fs"); document.body.classList.remove("o3-fs"); } catch (e) {}
     var bar = $("o3FsBar"); if (bar) bar.hidden = true;
     var foot = $("o3FsFoot"); if (foot) foot.hidden = true;
@@ -2207,6 +2499,7 @@
     if (ev.key !== "Escape" && ev.key !== "Esc") return;
     var md = $("o3Modal");
     if (md && !md.hidden) { if (S.exitConfirm) { S.exitConfirm = false; closeModal(); } return; }
+    if (S.vpopOpen) { ev.preventDefault(); fsVoiceToggle(false); return; }
     ev.preventDefault();
     showExitConfirm();
   }
@@ -2235,6 +2528,7 @@
     if (sb) { var on = s.sound !== "off"; sb.textContent = on ? "🔊 음성 ON" : "🔇 음성 OFF"; sb.classList.toggle("off", !on); sb.setAttribute("aria-pressed", on ? "true" : "false"); }
     var t = $("o3FsTime");
     if (t) { var rem = Math.max(0, s.limit - (s.elapsed || 0)); t.textContent = "⏱ " + (s.started ? fmtT(rem) : fmtT(s.limit)); t.classList.toggle("hot", !!(s.started && s.timerOn && rem <= 10)); }
+    paintFsVoiceBtn();
   }
   function paintFsFoot() {
     var foot = $("o3FsFoot"); if (!foot) return;
@@ -2398,6 +2692,7 @@
   /* ================================================================ 바깥에 여는 함수 */
   function boot() {
     if (S.booted) return true;
+    injectCss();
     if (!bootBank()) { var r0 = rootEl(); if (r0) r0.innerHTML = '<div class="o3-loading">⚖️ 3D 구술 고사장을 준비하는 중… (문제은행을 불러오지 못했습니다)</div>'; return false; }
     loadLocal();
     paintShell();
@@ -2428,6 +2723,9 @@
       version: VER, booted: S.booted, stage: S.stage, view: D.ok ? S.sess && S.sess.view : (S.sess ? S.sess.view : S.settings.view),
       three: D.ok, threeFailed: D.failed, jstate: D.jstate, jfocus: D.jfocus,
       settings: S.settings,
+      voice: (S.settings && S.settings.voice) || "default", modelVoice: (S.settings && S.settings.modelVoice) || "same",
+      voiceCur: S.voiceCur || null, voicePrev: S.voicePrev || null, voicePop: !!S.vpopOpen,
+      lastSpeak: S.lastSpeak ? { key: S.lastSpeak.key, name: S.lastSpeak.name, text: S.lastSpeak.text, engine: S.lastSpeak.engine, devPitch: S.lastSpeak.devPitch, devRate: S.lastSpeak.devRate, devVoice: S.lastSpeak.devVoice, multi: S.lastSpeak.multi } : null,
       sess: s ? {
         quick: s.quick, limit: s.limit, mood: s.mood, answerMode: s.answerMode, scope: s.scope, probe: s.probe, sound: s.sound, view: s.view,
         started: s.started, timerOn: s.timerOn, elapsed: Math.round((s.elapsed || 0) * 10) / 10, greetDone: s.greetDone,
@@ -2444,6 +2742,6 @@
   }
   window.ORAL3D = {
     version: VER, open: open, quick: function (qid) { open(qid); }, onShow: onShow, onHide: onHide, state: state,
-    _dbg: { D: D, S: S, startSession: startSession, finishExam: finishExam, gradeAll: gradeAll, computeComp: computeComp, QMAP: function () { return QMAP; }, revealScoreBoard: revealScoreBoard, openStudy: openStudy, closeStudy: closeStudy, scopeMatch: scopeMatch, scopeOpts: scopeOpts, leave: leaveSession }
+    _dbg: { D: D, S: S, startSession: startSession, finishExam: finishExam, gradeAll: gradeAll, computeComp: computeComp, QMAP: function () { return QMAP; }, revealScoreBoard: revealScoreBoard, openStudy: openStudy, closeStudy: closeStudy, scopeMatch: scopeMatch, scopeOpts: scopeOpts, leave: leaveSession, resolveVoice: resolveVoice, voiceMode: voiceMode, rotateShuffle: rotateShuffle, voicePreview: voicePreview, deviceProfile: deviceProfile }
   };
 })();
