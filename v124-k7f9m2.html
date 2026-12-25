@@ -1,3 +1,9 @@
+<!-- v2.70 : 🎬 12 자격증 만화·리듬송 — 「우리 집 한 조」 제3화 「3분 동안 마을이 멈춘다」 탑재 (2026-12-25)
+     ① COMIC_EPS 제3화(10컷: 9컷 + 반 컷) — 3번 홀 B청. 분실구 3분(제23조 1항) · 2벌타·2클럽(제23조 2항·제7조 4항 나목) ·
+        언플레이어블(제24조 1·2항) · 두문자 「3분·2벌타·2클럽」. 지식 카드 3장 · 함정 퀴즈 5문항 · 제4화 예고.
+     ② 화 선택 버튼 제3화 · comicEp() 0~2 · crtEpKey 좌우 이동 0~2 · 조편성 칩 라벨(c.chipLabel) 지원.
+     ③ assets/ep3_v28_c1~c10.webp 10장 · comic.html(제1·2·3화 수록) · sw.js v279.
+     ④ 기존 1~11 탭 · 사용설명서 버튼 · 토글 · parkgolf_draw_v1_state · parkgolf_sync_v264 · index.html 무수정. -->
 <!-- v2.69 : 📖 통합 사용설명서 세트(manual.html · A4 PDF 2종 · 그림 카드 3장 · manual-og.png) 배포 + 두 앱 [📖 사용설명서] 버튼 연결 (2026-12-25)
      ① 5 공지 탭 맨 위에 파란 한 줄 [📖 통합 사용설명서] 버튼 — manual.html 새 탭으로 열림(위원장용·조원용·계정 인수인계·비상 대처 4탭).
      ② ⚙️ 구글 시트 연동 설정 창 맨 위에 [📖 통합 사용설명서 열기] 버튼 — 설정하다 막힐 때 바로 안내서로.
@@ -13812,7 +13818,7 @@ body.pgbl-on { overflow: hidden !important; }
   <div class="header-top">
     <img class="brand-logo" src="icons/icon-pro-header.png?v=182" alt="파크골프 AI 프로 — 골드 월계관 마스터스 메달리언" width="40" height="40" decoding="async">
     <div class="title" id="headerTitle">파크골프 경기위원장 조편성</div>
-    <span class="badge-ver">v2.69</span>
+    <span class="badge-ver">v2.70</span>
   </div>
   <div class="sub-status" id="headerStatus">참석 0명 · 선택 홀 0개 · 직전 이력 없음</div>
 </div>
@@ -13867,7 +13873,7 @@ body.pgbl-on { overflow: hidden !important; }
         </div>
         <div class="mbr-board-hd">
           <span class="mbr-kick">CLUBHOUSE · CLASSIC GREEN</span>
-          <span class="mbr-vol" id="mbrVol">v2.69</span>
+          <span class="mbr-vol" id="mbrVol">v2.70</span>
         </div>
         <!-- v1.52b : 🎒 초등학교 가을 운동회 간판 — 만국기 줄 · 청팀/백팀 간판 글씨 · 석회 트랙선 · 단풍잎·호루라기 (전부 인라인 SVG) -->
                 <h2 class="mbr-sign" aria-label="클럽하우스 출석·출전 명단">
@@ -16488,7 +16494,7 @@ body.pgbl-on { overflow: hidden !important; }
         <i>🎤</i><span>구술·실기</span><em>3분·60타</em>
       </button>
       <button type="button" class="crt-subtab" role="tab" id="crtSubTabFun" data-sub="fun" aria-controls="crtSubFun" aria-selected="false" tabindex="-1" onclick="crtSub('fun')">
-        <i>😂</i><span>만화·리듬송</span><em>웹툰 1·2화 20컷</em>
+        <i>😂</i><span>만화·리듬송</span><em>웹툰 1~3화 30컷</em>
       </button>
       <div class="crt-subwide">
       <button type="button" class="crt-subtab v24-wide" role="tab" id="crtSubTabTrainer" data-sub="trainer" aria-controls="crtSubTrainer" aria-selected="false" tabindex="-1" onclick="crtSub('trainer')" aria-label="실기 합격 트레이너">
@@ -17178,7 +17184,7 @@ body.pgbl-on { overflow: hidden !important; }
     </section>
 
       <div class="crt-next">
-        <button type="button" onclick="crtSub('fun')"><b>다음</b><span>😂 만화·리듬송 — 웹툰 1·2화 20컷</span><i>→</i></button>
+        <button type="button" onclick="crtSub('fun')"><b>다음</b><span>😂 만화·리듬송 — 웹툰 1~3화 30컷</span><i>→</i></button>
       </div>
       </section>
 
@@ -17186,10 +17192,10 @@ body.pgbl-on { overflow: hidden !important; }
     <section class="crt-subpane" id="crtSubFun" role="tabpanel" aria-labelledby="crtSubTabFun" hidden tabindex="0">
       <div class="crt-lead">
         <div class="crt-lead-hd"><b>😂 만화·리듬송</b><em>웃으며 외우는 마지막 한 칸</em></div>
-        <p><b>박티샷 패밀리</b>의 <b>「우리 집 한 조」 제1화</b> — 이름은 파크골프 용어로 새로 지었고, 오늘 1번 홀은 <b>4인 1조</b>로 실제 플레이합니다. <b>세계관 v2.8 리부트</b>로 다시 그렸습니다 — <b>9컷 + 반 컷</b>, 컷마다 판형이 달라(3:4·21:9·3:1·4:3·4:5·9:16·16:9·1:1) 읽는 리듬이 생깁니다. 인물 옆 <b>말풍선</b>, 장면 위 <b>손글씨</b>, 아래 <b>이름표 달린 대사 줄·자막</b>. 이제 <b>제2화 「공이 혼자 움직였다」</b>(2번 홀 A적 · 10컷)까지 — 위 화 선택 칸에서 제1화와 제2화를 넘겨 보세요. 이어서 <b>10초 리듬 암기송</b>.</p>
+        <p><b>박티샷 패밀리</b>의 <b>「우리 집 한 조」 제1화</b> — 이름은 파크골프 용어로 새로 지었고, 오늘 1번 홀은 <b>4인 1조</b>로 실제 플레이합니다. <b>세계관 v2.8 리부트</b>로 다시 그렸습니다 — <b>9컷 + 반 컷</b>, 컷마다 판형이 달라(3:4·21:9·3:1·4:3·4:5·9:16·16:9·1:1) 읽는 리듬이 생깁니다. 인물 옆 <b>말풍선</b>, 장면 위 <b>손글씨</b>, 아래 <b>이름표 달린 대사 줄·자막</b>. 이제 <b>제3화 「3분 동안 마을이 멈춘다」</b>(3번 홀 B청 · 10컷)까지 — 위 화 선택 칸에서 제1·2·3화를 넘겨 보세요. 이어서 <b>10초 리듬 암기송</b>.</p>
         <div class="crt-lead-chips"><span>만화책 판형</span><span>특대 히어로 컷</span><span>손글씨 레터링</span><span>말풍선</span><span>10초 훅</span></div>
       </div>
-    <div class="crt-lab"><b>1</b>😂 웃으며 외우는 웹툰<span class="crt-lab-note">우리 집 한 조 · 제1~2화 · 4인 1조</span></div>
+    <div class="crt-lab"><b>1</b>😂 웃으며 외우는 웹툰<span class="crt-lab-note">우리 집 한 조 · 제1~3화 · 4인 1조</span></div>
     <section class="crt-card">
       <div class="crt-card-hd"><b id="crtComicTitle">우리 집 한 조</b><span class="crt-hdsub" id="crtComicSub">제1화 · 공은 물건이 아니었다</span><span class="crt-badge y26" id="crtComicBadge">9컷+반 컷</span></div>
       <p class="crt-card-sub" id="crtComicLead">그림에는 글자를 넣지 않고, 대사는 말풍선·손글씨·자막 세 겹으로 — 그림을 톡 누르면 그 컷의 깜짝 모션이 한 번 더 움직입니다.</p>
@@ -17199,6 +17205,9 @@ body.pgbl-on { overflow: hidden !important; }
         </button>
         <button type="button" role="tab" id="crtEpBtn2" aria-selected="false" aria-controls="crtComic" tabindex="-1" onclick="comicEp(1)">
           <b>제2화</b><span>공이 혼자 움직였다</span><em>10+반 컷</em>
+        </button>
+        <button type="button" role="tab" id="crtEpBtn3" aria-selected="false" aria-controls="crtComic" tabindex="-1" onclick="comicEp(2)">
+          <b>제3화</b><span>3분 동안 마을이 멈춘다</span><em>10+반 컷</em>
         </button>
       </div>
       <div class="crt-comic-mode" id="crtComicMode" role="group" aria-label="만화 보기 방식">
@@ -73622,6 +73631,136 @@ try { hstRender(); } catch (e) {}
         btn: "🎬 제3화 미리보기 →", act: "comicEp(2)"
       }
     },
+    {
+      no: 3, title: "우리 집 한 조", sub: "제3화 · 3분 동안 마을이 멈춘다", badge: "10컷 (9컷 + 반 컷) · 분실구 3분",
+      cardsSub: "3번 홀 B청 · 분실구 3분 · 언플레이어블",
+      lead: "AI로 그린 <b>「우리 집 한 조」 제3화(세계관 v2.8 — 나이 절대비밀)</b>. 3번 홀 긴 러프에서 공이 사라지고 3분이 흐릅니다. 찾는 시간 <b>3분</b>(제23조 1항), 못 찾으면 <b>2벌타·2클럽</b>(제23조 2항), 칠 수 없으면 <b>언플레이어블</b>(제24조). 컷마다 판형이 달라 읽는 리듬이 생깁니다 — <b>5:4·21:9·3:1·3:4·16:9·1:1·4:5·3:4·3:1</b>. 오늘의 두문자는 <b>3분·2벌타·2클럽</b>.",
+      cuts: [
+        { src: "assets/ep3_v28_c1.webp", w: 1000, h: 800, motion: "cutin", sfx: null, note: "3번 홀, 또 그 공",
+          span: 9, ar: 1.250, pos: "50% 46%",
+          alt: "제1컷 — 3번 홀 티잉그라운드. 도그홀릭이 낡은 왕관 각인 분홍 공을 물고 앉아 있고 오비왕이 손을 내민다. 간판 위에 캣벙커야옹이 발에 모래 없이 앉아 있다",
+          bubs: [
+            { t: "그건 내 공이 아니야!", x: 27, y: 13.5, w: 29, tail: "bl", rot: -1, compact: true },
+            { t: "멍!", x: 72, y: 11.5, w: 13, tail: "br", rot: 2, compact: true }
+          ],
+          cap: [["홀인군", "또 왔네!"], ["버디양", "3번 홀부터 다시 센다."], ["송캐디", "할아버지, 그건 도그홀릭 보물이에요."], ["그린여사", "…낡은 왕관이네."]],
+          narr: "<b>3번 홀(B청) · 오전 8시 20분</b> · 도그홀릭이 물어 온 <b>낡은 왕관 각인 공</b> — 아직 아무도 그 정체를 모른다. 간판 위에는 <b>캣벙커야옹</b>이 또 먼저 와 있다. 발에 모래는 0." },
+        { src: "assets/ep3_v28_c2.webp", w: 1400, h: 600, motion: "wide", sfx: null, note: "3번 홀은 이렇게 생겼다",
+          span: 12, ar: 2.333, pos: "50% 46%",
+          lineup: "오비왕 · 그린여사 · 나이스맨 · 송캐디 4인 1조 / 버디양 기록원 / 홀인군 갤러리",
+          chipLabel: "📋 3번 홀(B청) 조편성",
+          alt: "제2컷 — 3번 홀 전경. 왼쪽 긴 러프로 오렌지공이 쏙 떨어지고, 나무 위 캣벙커야옹이 내려다본다. 티 쪽에 작은 가족",
+          inks: [
+            { t: "쏙!", x: 36.5, y: 66, is: 7.0, r: -6, tone: "white", font: "sfx" }
+          ],
+          narr: "3번 홀(B청)은 왼쪽 <b>긴 러프</b>가 넓다. 오비왕의 티샷이 그 안으로 사라지고 — 나무 위에는 <b>캣벙커야옹</b>이 또 먼저 와 있다. 발에 모래는 0, 얼굴은 없다(자연은 빛덩어리)." },
+        { src: "assets/ep3_v28_c3.webp", w: 1400, h: 466, motion: "cutin", sfx: null, note: "티샷 · 쏙 · 0:00",
+          span: 11, ar: 3.004, pos: "50% 46%",
+          alt: "제3컷 — 세 칸 띠. ① 오비왕 티샷 ② 긴 풀숲에 쏙 들어간 오렌지공과 도그홀릭 ③ 스톱워치를 든 버디양",
+          inks: [
+            { t: "톡!", x: 23.5, y: 12, is: 7.2, r: -7, tone: "white", font: "sfx" },
+            { t: "쏙!", x: 50, y: 12, is: 7.2, r: 4, tone: "white", font: "sfx" },
+            { t: "0:00", x: 82, y: 12, is: 6.8, r: -5, tone: "ink", font: "sfx" }
+          ],
+          cap: [["오비왕", "이번엔 왼쪽으로 똑바로!"], ["버디양", "할배, 그 공 긴 러프예요."], ["나이스맨", "나이스! …가 아니라, 수색!"]],
+          narr: "오비왕의 티샷은 왼쪽 긴 러프로 — <b>공이 보이지 않는다.</b> 버디양이 스톱워치를 누른다. 세 칸 순서: ① 티샷 ② 긴 풀숲으로 사라짐 ③ 스톱워치 0:00." },
+        { src: "assets/ep3_v28_c4.webp", w: 895, h: 1120, motion: "cutin", sfx: null, note: "찾는 시간은 3분 이내",
+          span: 9, ar: 0.799, pos: "50% 44%",
+          alt: "제4컷 — 버디양이 스톱워치를 들고 '3분 이내'를 선언. 오비왕은 자신만만, 도그홀릭은 풀숲 냄새를 맡고 나무 위 캣벙커야옹이 내려다본다",
+          bubs: [
+            { t: "찾는 시간은 3분 이내!", x: 26, y: 11, w: 30, tail: "br", rot: -1, compact: true, tight: true },
+            { t: "3분이면 충분해!", x: 53.5, y: 12, w: 22, tail: "bl", rot: 2, compact: true, tight: true }
+          ],
+          cap: [["홀인군", "왜 3분이에요?"], ["오비왕", "…제23조 1항이지."], ["버디양", "…할배, 방금 뭐라고요?"], ["오비왕", "아무것도 안 했어!"]],
+          narr: "분실한 공을 찾는 시간은 <b>3분 이내</b>(제23조 1항). 3분 이상 경기를 지연하면 2벌타(부칙 1-14다). 오비왕은 오늘도 무심코 조문 번호를 정확히 말했다." },
+        { src: "assets/ep3_v28_c5.webp", w: 1344, h: 756, motion: "wide", sfx: null, note: "3분 수색 소동",
+          span: 12, ar: 1.778, pos: "50% 46%",
+          alt: "제5컷 — 3분 수색 소동. 오비왕이 풀을 헤집고 나이스맨이 '여기 없음'을 외치고, 도그홀릭은 엉덩이만 풀숲에 들어가 있다. 홀짝이와 캣벙커야옹은 나무 위",
+          bubs: [
+            { t: "이 근처였는데…", x: 18, y: 12, w: 25, tail: "br", rot: -1, compact: true },
+            { t: "나이스! 여기 없음!", x: 61.5, y: 13, w: 19, tail: "bl", rot: 1, compact: true, tight: true }
+          ],
+          narr: "긴 풀을 손으로 헤집는다 — 나뭇가지는 꺾지 않는다. <b>깊은 러프에서 공 주변의 긴 풀을 정리하고 치면 2벌타</b>(부칙 1-11바). 홀짝이는 나무 위에서 구경, 캣벙커야옹은 발을 깨끗이 접고 내려다본다." },
+        { src: "assets/ep3_v28_c6.webp", w: 1024, h: 1024, motion: "stamp", sfx: null, note: "3 · 분 · 안 · 에",
+          span: 12, ar: 1.000, pos: "50% 50%", hero: true,
+          alt: "제6컷 — 특대 히어로. 풀숲에 반쯤 묻힌 거대한 스톱워치와 눈을 동그랗게 뜬 오렌지공. 위쪽은 3·분·안·에 도장 자리",
+          bubs: [
+            { t: "…3분이면 충분하지?", x: 13, y: 44, w: 21, tail: "br", rot: -5, compact: true, tight: true }
+          ],
+          inks: [
+            { t: "쾅!", x: 91, y: 56, is: 7.4, r: 10, tone: "red", font: "sfx" },
+            { t: "3", x: 22, y: 22, is: 11.5, r: -10, tone: "stamp", font: "sfx", cls: "stamp", delay: 110 },
+            { t: "분", x: 41, y: 15, is: 11.5, r: -5, tone: "stamp", font: "sfx", cls: "stamp", delay: 210 },
+            { t: "안", x: 59, y: 15, is: 11.5, r: -3, tone: "stamp", font: "sfx", cls: "stamp", delay: 310 },
+            { t: "에", x: 78, y: 22, is: 11.5, r: 12, tone: "stamp", font: "sfx", cls: "stamp", delay: 410 }
+          ],
+          cap: [["버디양", "3분·2벌타·2클럽 — 오늘의 두문자예요."], ["홀짝이", "삼! 이! 이!"], ["오비왕", "제23조… 1항?"], ["버디양", "“찾는 시간 3분!”"], ["나이스맨", "“스톱워치 켜고!”"], ["송캐디", "“지연하면 안 돼!”"], ["그린여사", "“3분 안에 찾기!”"]],
+          narr: "분실한 공을 찾는 시간은 <b>3분 이내</b>(제23조 1항). 그리고 <b>예비공이 없어 경기 진행이 안 되면 실격</b>(같은 항). 오늘의 두문자 — <b>3분 · 2벌타 · 2클럽</b>." },
+        { src: "assets/ep3_v28_c7.webp", w: 896, h: 1120, motion: "cutin", sfx: null, note: "2분 59초 — 그건 우리 공이 아니야",
+          span: 9, ar: 0.800, pos: "50% 46%",
+          alt: "제7컷 — 2분 59초. 도그홀릭이 낡은 왕관 각인 분홍 공을 물고 돌아와 가족이 환호하지만, 버디양이 스톱워치를 들고 '우리 공 아니에요'라며 눈을 가늘게 뜬다",
+          bubs: [
+            { t: "찾았다!!", x: 30, y: 10, w: 19, tail: "br", rot: 2, compact: true },
+            { t: "그거… 우리 공 아니에요.", x: 83, y: 53, w: 23, tail: "br", rot: -1, compact: true, tight: true }
+          ],
+          inks: [
+            { t: "2:59", x: 68, y: 84.5, is: 6.4, r: -4, tone: "white", font: "sfx" }
+          ],
+          cap: [["오비왕", "뭐야!!"], ["나이스맨", "도그홀릭, 나이스… 앗, 아냐."], ["송캐디", "낡은 왕관 각인이에요."], ["그린여사", "…그 공은 우리 공이 아니지."]],
+          narr: "3분이 끝나기 1초 전 — 도그홀릭이 물고 온 건 그 <b>낡은 왕관 각인 공</b>. 오비왕의 오렌지공이 아니다. 스톱워치는 <b>2분 59초</b>." },
+        { src: "assets/ep3_v28_c8.webp", w: 1344, h: 756, motion: "wide", sfx: null, note: "3분 끝 — 분실구 2벌타",
+          span: 12, ar: 1.778, pos: "50% 46%",
+          alt: "제8컷 — 그린여사가 금빛 호루라기를 불자 버디양이 '3분 끝, 분실구'를 선언. 송캐디가 예비 오렌지공을 내민다. 오비왕의 낡은 주머니 옆에 작은 '똑' 소리. 나무 위 캣벙커야옹과 홀짝이",
+          bubs: [
+            { t: "3분 끝. 분실구.", x: 34, y: 13, w: 24, tail: "br", rot: -1, compact: true, tight: true },
+            { t: "잠깐, 내 공은…?", x: 61.5, y: 12, w: 19, tail: "bl", rot: 1, compact: true, tight: true }
+          ],
+          inks: [
+            { t: "휘익!", x: 31, y: 30, is: 6.4, r: -7, tone: "white", font: "sfx" },
+            { t: "똑.", x: 62.5, y: 51, is: 5.6, r: -5, tone: "white", font: "sfx" }
+          ],
+          cap: [["송캐디", "제23조 2항 — 2벌타예요."], ["나이스맨", "예비공! …내가 없네?"], ["송캐디", "여기 있어요."], ["홀짝이", "똑?"]],
+          narr: "3분이 끝났다 — <b>분실구는 2벌타</b>(제23조 2항). 분실하였다고 추정되는 지점에서 깃대를 보고 수직 방향으로 서서 양팔을 벌려, <b>홀컵에 가깝지 않게 2클럽 이내</b>에 예비공을 놓는다(제7조 4항 나목). 그때 오비왕의 낡은 주머니에서 아주 작게 <b>「똑.」</b> — 아무도 못 들었다." },
+        { src: "assets/ep3_v28_c9.webp", w: 864, h: 1152, motion: "cutin", sfx: null, note: "2클럽에 놓았더니 — 언플레이어블",
+          span: 10, ar: 0.750, pos: "50% 50%",
+          alt: "제9컷 — 2단. 위: 빨간 점선 2클럽 안에서 예비공을 치는 오비왕. 아래: 공이 나무뿌리에 끼어 백스윙이 막히자 버디양이 언플레이어블을 선언한다",
+          inks: [
+            { t: "콕!", x: 57.5, y: 56.5, is: 6.8, r: -6, tone: "white", font: "sfx" },
+            { t: "언플레이어블!", x: 45, y: 95, is: 5.8, r: -3, tone: "white", font: "sfx" }
+          ],
+          cap: [["버디양", "못 치면 선언 — 언플레이어블."], ["송캐디", "제24조 2항 — 2벌타예요."], ["오비왕", "또 2벌타?!"], ["송캐디", "2클럽 안에 칠 자리가 없으면, 추가 벌타 없이 이전 샷 방향으로 가요."], ["홀인군", "그럼 다음 샷은 7타째예요?!"], ["버디양", "네. 1+2+1+2=6. 다음 샷이 7타째예요."]],
+          narr: "위: 분실구 자리에서 2클럽 이내(빨간 점선)에 예비공을 놓고 친 공이 나무뿌리로 굴러갔다. 아래: <b>코스 안 어디든 칠 수 없으면 언플레이어블 선언 — 2벌타</b>(제24조 1·2항), 그 위치에서 깃대 방향으로 서서 양팔을 벌려 <b>홀컵에 가깝지 않게 2클럽 이내</b>에 놓는다. 칠 곳이 없으면 <b>추가 벌타 없이 이전 샷 방향으로</b>. 티샷 1 + 분실 2 + 예비공 샷 1 + 언플 2 = 다음 샷은 7타째." },
+        { src: "assets/ep3_v28_c10.webp", w: 1400, h: 466, motion: "cutin", sfx: null, note: "비가 온다 (반 컷 · post-credit)",
+          span: 12, ar: 3.004, pos: "50% 46%",
+          alt: "반 컷 — 4번 홀 입구에 비가 오고 다섯 소품(주머니·호루라기·반쪽 메달·리본·버킷햇)이 벤치에 나란히 놓였다. 도그홀릭과 캣벙커야옹이 비를 바라본다",
+          bubs: [
+            { t: "비 온다.", x: 76, y: 17, w: 14, tail: "bl", rot: -1, compact: true },
+            { t: "멍?", x: 93, y: 17, w: 11, tail: "bl", rot: 2, compact: true }
+          ],
+          inks: [
+            { t: "똑.", x: 24.5, y: 61, is: 5.8, r: -6, tone: "white", font: "sfx" }
+          ],
+          narr: "제4화에서 계속 — <b>4번 홀(B청), 비 온 물</b>. 다섯 소품이 한자리에 모였다: 주머니 · 호루라기 · 반쪽 메달 · 리본 · 모자. 그리고 금빛 호루라기와 낡은 주머니의 작은 자국이, 같은 빛으로 반짝인다." }
+      ],
+      cards: [
+        ["①", "3분·2벌타·2클럽 — 분실구 3종 세트", "잃어버린 공을 찾는 시간은 3분 이내(제23조 1항). 못 찾으면 분실구로 2벌타를 주고, 분실하였다고 추정되는 지점에서 깃대를 보고 수직 방향으로 서서 양팔을 벌려 홀컵에 가깝지 않게 2클럽 이내의 지점에 예비공을 놓고 경기한다(제23조 2항·제7조 4항 나목). 예비공은 그 자리에 놓는 공 — 떨어뜨리는 드롭이 아니다. 예비공이 없어 경기 진행이 안 되면 실격(제23조 1항)."],
+        ["②", "못 치겠으면 '언플레이어블' — 2벌타, 2클럽", "코스 안 어디에 있더라도 자신의 공을 칠 수 없으면 경기자가 언플레이어블을 선언한다(제24조 1항). 2벌타를 주고 그 위치에서 깃대를 보고 수직 방향으로 양팔을 벌려 홀컵에 가깝지 않게 2클럽 이내에 공을 놓는다. 2클럽 안에 샷이 가능한 곳이 없으면 추가 벌타 없이 이전 샷을 한 방향으로 이동해 칠 수 있는 지점에서 경기한다(제24조 2항)."],
+        ["③", "러프의 공은 분실구, 경계 밖은 OB — '잠정구'는 없다", "긴 러프(코스 안)에서 공이 보이지 않으면 분실구다. 말뚝 밖으로 나간 것이 확인되면 OB다(제23조 3·5항). 둘 다 2벌타지만 공을 놓는 기준이 분실은 '분실 추정 지점', OB는 '경계를 벗어난 지점'이다. 대한파크골프협회 경기규칙에는 미리 치는 '잠정구' 절차가 없다. 예비공은 분실 처리를 한 뒤 규정 위치에 놓고 치는 공이다. 깊은 러프에서 공 주변 긴 풀을 정리하고 치면 2벌타(부칙 1-11바)."]
+      ],
+      quiz: [
+        ["① 공이 긴 러프로 들어가 보이지 않는다. 몇 분까지 찾을 수 있나?", "3분 이내(제23조 1항). 찾는 시간을 넘겨 경기를 지연하면 2벌타(부칙 1-14다). 예비공이 없어 경기 진행이 안 되면 실격이다."],
+        ["② 3분 안에 못 찾았다. 어디에, 어떻게 다음 샷을 치나?", "분실구로 2벌타를 주고, 분실하였다고 추정되는 지점에서 깃대를 보고 수직 방향으로 서서 양팔을 벌려 홀컵에 가깝지 않게 2클럽 이내의 지점에 예비공을 놓고 경기한다(제23조 2항·제7조 4항 나목). 이미 예비공으로 스트로크한 뒤 원래 공을 찾았더라도 그 공은 분실구다."],
+        ["③ (함정) 공이 사라질 것 같아 미리 '잠정구'를 하나 더 쳐도 되나?", "대한파크골프협회 경기규칙에는 '잠정구' 절차가 없다. 예비공은 분실 처리를 한 뒤 규정 위치에 놓고 치는 공이다. 규정에 없는 절차를 쓰면 공 교체·연습 스트로크 문제가 되므로, 공을 어떻게 처리할지는 동반자·경기위원에게 먼저 확인한다."],
+        ["④ 공이 나무뿌리에 끼어 백스윙이 되지 않는다. '어렵지만' 억지로 치면 되나?", "아니다. 칠 수 없으면 경기자가 언플레이어블을 선언한다(제24조 1항). 2벌타를 주고 그 위치에서 깃대를 보고 수직 방향으로 서서 양팔을 벌려 홀컵에 가깝지 않게 2클럽 이내에 공을 놓는다. 2클럽 안에 칠 자리가 없으면 추가 벌타 없이 이전 샷 방향으로 이동해 칠 수 있는 곳에서 경기한다."],
+        ["⑤ 오비왕: 티샷 1타 → 분실구(+2벌타) → 예비공 샷 1타 → 언플레이어블(+2벌타). 다음 샷은 몇 타째?", "7타째. 실제로 친 타수 1+1=2타에 벌타 2+2=4타를 더하면 6타 — 그다음 스트로크가 7타째다(제8조 1항·제23조 2항·제24조 2항)."]
+      ],
+      endNote: "10컷(9컷 + 반 컷) 끝 — 아래 함정 5문항으로 확인하세요.",
+      teaser: {
+        lab: "🎬 다음 화", head: "제4화 「구름 아저씨의 눈물」 — 4번 홀 B청",
+        body: "비가 쏟아진다. 물웅덩이 속의 공은 벌일까, 공짜일까? 그리고 주머니·호루라기·반쪽 메달·리본·모자 — 다섯 소품에 숨은 <b>같은 낡은 문양</b>이 처음 모습을 드러낸다.",
+        btn: "🎬 제4화 미리보기 →", act: "comicEp(3)"
+      }
+    },
   ];
 
   function comicCuts() { return COMIC_EPS[CM.ep].cuts || []; }
@@ -73667,7 +73806,7 @@ try { hstRender(); } catch (e) {}
       html += '</span>';
       html += '<div class="crt-cap">';
       /* v2.21 : 1컷 위 📋 조편성 칩 — 오늘의 4인 1조와 기록원 */
-      if (c.lineup) html += '<p class="lineup"><span>📋 1번 홀 조편성</span>' + c.lineup + '</p>';
+      if (c.lineup) html += '<p class="lineup"><span>' + (c.chipLabel || '📋 1번 홀 조편성') + '</span>' + c.lineup + '</p>';
       if (c.cap) for (var j = 0; j < c.cap.length; j++) html += "<p><b>" + c.cap[j][0] + "</b> " + c.cap[j][1] + "</p>";
       if (c.narr) html += '<p class="narr">' + c.narr + '</p>';
       if (c.half) html += '<div class="crt-half"><span>' + c.half.lab + "</span><b>" + c.half.line + "</b></div>";
@@ -73774,7 +73913,7 @@ try { hstRender(); } catch (e) {}
       try { toast("제" + (i + 1) + "화는 다음 작업에서 들어옵니다 — 지금은 예고만."); } catch (e3) {}
       return;
     }
-    if (i !== 0 && i !== 1) i = 0;
+    if (i < 0 || i >= COMIC_EPS.length) i = 0;
     if (CM.timer) { clearInterval(CM.timer); CM.timer = 0; }
     CM.ep = i;
     CM.idx = -1;
@@ -73793,8 +73932,12 @@ try { hstRender(); } catch (e) {}
   window.crtEpKey = function (e) {
     if (!e || (e.key !== "ArrowRight" && e.key !== "ArrowLeft")) return;
     e.preventDefault();
-    window.comicEp(CM.ep === 0 ? 1 : 0);
-    var b = $(CM.ep === 0 ? "crtEpBtn1" : "crtEpBtn2");
+    var nx = CM.ep + (e.key === "ArrowRight" ? 1 : -1);
+    if (nx < 0) nx = 0;
+    if (nx >= COMIC_EPS.length) nx = COMIC_EPS.length - 1;
+    if (nx === CM.ep) return;
+    window.comicEp(nx);
+    var b = $("crtEpBtn" + (nx + 1));
     if (b) { try { b.focus({ preventScroll: true }); } catch (e2) {} }
   };
 
