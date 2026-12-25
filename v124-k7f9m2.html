@@ -1,3 +1,11 @@
+<!-- v2.68 : 🎚️ 온라인 투표 · 시트 연동 한 줄 토글 — 범용 v1.71 과 통일 (2026-12-25)
+     ① 3 조편성·4 성적 맨 위에 한 줄 토글 「🗳️ 온라인 투표 · 시트 연동 [ OFF / ON ]」 — 범용 v1.71 과 같은 모양(.sv-toggle)·같은 문구·같은 동작.
+        OFF면 두 탭의 버튼 줄([🗳️ 참석 투표 · 링크] · [📥 온라인/코드 성적 취합])만 접고 기존 수동 조편성·성적 화면은 그대로.
+        ON이면 두 탭에 버튼 줄이 펼쳐지고 두 탭의 토글이 같은 상태로 함께 움직입니다. 상태는 parkgolf_sync_v264.enabled 안에 저장(새 저장 키 없음).
+     ② 첫 실행 기본값 — enabled 가 아직 없을 때만: 구글 시트 주소(parkgolf_sync_v264.api)가 이미 연결된 폰은 자동 ON, 새 폰은 OFF.
+        한 번이라도 토글이 저장되면(true/false) 그 값을 그대로 따릅니다. OFF 로 꺼도 시트 주소(api)는 절대 지우지 않습니다.
+     ③ 📲 다른 폰으로 옮기기 복원 — 시트 주소가 함께 온 코드면 자동 ON, 예전 코드(주소 없음)면 지금 폰의 주소와 토글 상태를 그대로 유지.
+     ④ 기존 12탭·3트랙 테마·수동 조편성·성적집계·parkgolf_draw_v1_state·시트 연동 로직 무손상. v2.68 / sw v277 -->
 <!-- v2.67 : 🏅 16호 명품 모범 구장 = 문경 영강천변 파크골프장 (문경파크골프장) — 2026-12-25
      ① golfrail(2026-02-01)·GOV 정보(2026-11-22) 표가 일치하는 45홀(A 587·B 653·C 607·D 620·E 657 = 3,124m 파165 · 각 9홀 파33)을 8요소 수치 공략으로 전부 채움(상투어 0건) + 야디지 SVG·홈 미니 야디지
      ② 자체 제작 현장감 일러스트 5장(assets/mungyeong_yeonggang, mungyeong_hero/a/b/c/d.jpg 1280×720) · 유튜브 oembed 확인 21편(A~D 코스 분석·45홀 소개·제5회 새재배 결선)
@@ -13799,7 +13807,7 @@ body.pgbl-on { overflow: hidden !important; }
   <div class="header-top">
     <img class="brand-logo" src="icons/icon-pro-header.png?v=182" alt="파크골프 AI 프로 — 골드 월계관 마스터스 메달리언" width="40" height="40" decoding="async">
     <div class="title" id="headerTitle">파크골프 경기위원장 조편성</div>
-    <span class="badge-ver">v2.67</span>
+    <span class="badge-ver">v2.68</span>
   </div>
   <div class="sub-status" id="headerStatus">참석 0명 · 선택 홀 0개 · 직전 이력 없음</div>
 </div>
@@ -13854,7 +13862,7 @@ body.pgbl-on { overflow: hidden !important; }
         </div>
         <div class="mbr-board-hd">
           <span class="mbr-kick">CLUBHOUSE · CLASSIC GREEN</span>
-          <span class="mbr-vol" id="mbrVol">v2.67</span>
+          <span class="mbr-vol" id="mbrVol">v2.68</span>
         </div>
         <!-- v1.52b : 🎒 초등학교 가을 운동회 간판 — 만국기 줄 · 청팀/백팀 간판 글씨 · 석회 트랙선 · 단풍잎·호루라기 (전부 인라인 SVG) -->
                 <h2 class="mbr-sign" aria-label="클럽하우스 출석·출전 명단">
@@ -81240,7 +81248,7 @@ html[data-pg-theme="h8"] .field-label{ color:#14533A !important; }
       </section>
     </div>
     <div class="pgt-sheet-ft">
-      <span class="ver">© 2026 파크골프슈퍼마니아 · v2.67</span>
+      <span class="ver">© 2026 파크골프슈퍼마니아 · v2.68</span>
       <button type="button" class="pgt-ok" onclick="pgThemeInfoClose()">확인했습니다</button>
     </div>
   </div>
@@ -94652,7 +94660,7 @@ html[data-pg-theme="p9"] .sg-p9{ display:flex; }
    ============================================================================ */
 (function () {
   "use strict";
-  var VER = "v2.67";                       /* 빌드할 때 v1.70b / v2.57 로 바꿔 넣는다 */
+  var VER = "v2.68";                       /* 빌드할 때 v1.70b / v2.57 로 바꿔 넣는다 */
   var K_STATE = "parkgolf_draw_v1_state";
   var K_SYNC = "parkgolf_sync_v264";          /* v2.66 : 🤝 인수인계 — 구글 시트 웹 앱 주소(api)가 사는 곳 */
   var K_SAFE = "parkgolf_safe_state_v1";
@@ -94950,6 +94958,10 @@ html[data-pg-theme="p9"] .sg-p9{ display:flex; }
   function restoreData(d) {
     snapshotNow();                                   /* 지금 폰 자료 → 안전 사본 */
     var prevApi = syncApiNow();                      /* v2.66 : 예전 코드(주소 없음)로 지금 구글 시트 주소를 잃지 않게 */
+    var preSync = syncStoreOf();                     /* v2.68 : 🎚️ 토글 상태(enabled)도 예전 코드 복원 때 지킨다 */
+    var prevEnabled = (preSync && typeof preSync.enabled === "boolean")
+      ? preSync.enabled
+      : !!(preSync && typeof preSync.api === "string" && preSync.api.trim());
     var st = d.state || {};
     d.store && Object.keys(d.store).forEach(function (k) {
       if (!/^(parkgolf|pg_)/.test(k)) return;
@@ -94960,11 +94972,19 @@ html[data-pg-theme="p9"] .sg-p9{ display:flex; }
     /* v2.66 : 🤝 구글 시트 연결 주소도 명단·규칙과 함께 옮긴다 */
     var movedApi = (typeof d.syncApiUrl === "string") ? d.syncApiUrl.trim() : "";
     if (movedApi && /^https?:\/\//i.test(movedApi)) {
-      writeSyncApi(movedApi);
-    } else if (prevApi) {
-      var curSync = syncStoreOf();
-      if (!curSync) writeSyncApi(prevApi);
-      else if (!curSync.api) { curSync.api = prevApi; try { localStorage.setItem(K_SYNC, JSON.stringify(curSync)); } catch (e) {} }
+      /* v2.68 : 구글 시트 주소가 함께 온 코드면 🎚️ 토글도 자동으로 켠다 */
+      var movedSync = syncStoreOf() || {};
+      movedSync.api = movedApi;
+      movedSync.enabled = true;
+      try { localStorage.setItem(K_SYNC, JSON.stringify(movedSync)); } catch (e) {}
+    } else {
+      /* 예전 코드(시트 주소 없음) — 지금 폰의 구글 시트 주소와 토글 상태(enabled)를 그대로 지킨다 */
+      var curSync = syncStoreOf() || preSync;
+      if (curSync) {
+        if (prevApi && !curSync.api) curSync.api = prevApi;
+        curSync.enabled = prevEnabled;
+        try { localStorage.setItem(K_SYNC, JSON.stringify(curSync)); } catch (e2) {}
+      }
     }
     if (weightOf(st) <= 0) {
       /* 일부러 빈 자료를 불러온 경우 — 안전 사본·자동 백업이 옛 자료를 되살리지 않게 */
@@ -96971,7 +96991,27 @@ html[data-pg-theme="p9"] .sg-p9{ display:flex; }
 </script>
 
 <style id="pgSyncV264">
-/* ══════════ v2.64 : 🗳️ 참석 투표 · 📥 투트랙 스코어 취합 — 전용 화면 ══════════ */
+/* ══════════ v2.68 : 🗳️ 참석 투표 · 📥 투트랙 스코어 취합 — 전용 화면 ══════════ */
+/* v2.68 : 🎚️ 온라인 투표 · 시트 연동 한 줄 토글 (범용 v1.71 과 같은 톤) */
+.sv-toggle {
+  display: flex; align-items: center; gap: 7px; width: 100%; margin: 10px 0 0;
+  min-height: 46px; padding: 0 12px; border-radius: 14px; border: 1.8px solid #b7d8b0;
+  background: linear-gradient(180deg, #ffffff, #eefaf0); color: #14532d;
+  font-family: inherit; font-size: 13.5px; font-weight: 900; letter-spacing: -.4px;
+  cursor: pointer; text-align: left; box-shadow: 0 2px 0 #cfe7d6, 0 4px 10px rgba(20, 83, 45, .08);
+}
+.sv-toggle:active { transform: translateY(1px); box-shadow: 0 1px 0 #cfe7d6; }
+.sv-toggle .sv-toggle-ic { font-size: 17px; line-height: 1; }
+.sv-toggle .sv-toggle-t { flex: 1 1 auto; min-width: 0; }
+.sv-toggle .sv-toggle-on {
+  flex: 0 0 auto; font-size: 11px; font-weight: 900; letter-spacing: .8px; padding: 3px 10px;
+  border-radius: 999px; background: #e2e8f0; color: #475569; border: 1px solid #cbd5e1;
+}
+.sv-toggle[aria-pressed="true"] {
+  background: linear-gradient(180deg, #15803d, #0f4725); color: #fff7c2; border-color: #0f4725;
+  box-shadow: 0 2px 0 #0b3a1e;
+}
+.sv-toggle[aria-pressed="true"] .sv-toggle-on { background: #fde047; color: #3f2d00; border-color: #eab308; }
 .sv-bar { display: flex; gap: 7px; margin: 10px 0 12px; flex-wrap: wrap; align-items: stretch; }
 .sv-main-btn {
   flex: 1 1 210px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px;
@@ -97317,6 +97357,14 @@ function poll(round) {
 </script>
 <script id="pgSyncV264Js">
 /* =====================================================================
+   v2.68 (2026-12-25) — 🎚️ 온라인 투표 · 시트 연동 한 줄 토글 (범용 v1.71 과 통일)
+   ---------------------------------------------------------------------
+   · 3 조편성·4 성적 맨 위에 한 줄 토글 「🗳️ 온라인 투표 · 시트 연동 [ OFF / ON ]」.
+   · OFF = 두 탭의 버튼 줄(pgSyncVoteBar·pgSyncScoreBar)만 숨김(수동 조편성·성적 화면 그대로), ON = 펼침.
+   · 상태는 parkgolf_sync_v264.enabled (새 저장 키 없음). OFF 로 꺼도 api(구글 시트 주소)는 지우지 않음.
+   · 첫 실행 기본값: enabled 가 없을 때만 api 가 있으면 ON, 없으면 OFF.
+   · 인수인계 복원: 시트 주소가 함께 온 코드면 자동 ON, 예전 코드면 지금 폰의 주소·토글 상태 유지.
+   ---------------------------------------------------------------------
    v2.64 (2026-12-23) — 🗳️ 참석 투표 → 조편성 자동 유입 · 📥 투트랙 스코어 취합
    ---------------------------------------------------------------------
    ① 3 조편성 — [🗳️ 참석 투표 · 링크] 버튼(수동 조편성 옆·위 독립 버튼)
@@ -97489,6 +97537,8 @@ function poll(round) {
     try { o = JSON.parse(localStorage.getItem(SKEY) || "null"); } catch (e) {}
     if (!o || typeof o !== "object") o = {};
     if (typeof o.api !== "string") o.api = "";
+    /* v2.68 : 🎚️ 토글 기본값 — enabled 가 저장돼 있으면 그대로, 없을 때만 시트 주소가 이미 연결된 폰이면 ON · 새 폰이면 OFF */
+    if (typeof o.enabled !== "boolean") o.enabled = !!(o.api && o.api.trim());
     if (!o.round || typeof o.round !== "object") o.round = {};
     if (!Array.isArray(o.votes)) o.votes = [];
     if (!Array.isArray(o.subs)) o.subs = [];
@@ -98269,6 +98319,32 @@ function poll(round) {
   }
 
   /* ══════════ 화면 붙이기 ══════════ */
+  /* ══════════ v2.68 : 🎚️ 온라인 투표 · 시트 연동 토글 (범용 v1.71 과 동일) ══════════ */
+  function toggleHtml(where) {
+    var id = where === "score" ? "pgSyncToggleScore" : "pgSyncToggleDraw";
+    return '<button type="button" class="sv-toggle" id="' + id + '" aria-pressed="false" onclick="syncToggleEnabled()">' +
+      '<span class="sv-toggle-ic">\uD83D\uDDF3\uFE0F</span>' +
+      '<span class="sv-toggle-t">온라인 투표 · 시트 연동</span>' +
+      '<b class="sv-toggle-on">OFF</b></button>';
+  }
+  function applyEnabled() {
+    var on = !!S.enabled;
+    ["pgSyncVoteBar", "pgSyncScoreBar"].forEach(function (id) {
+      var el = $(id); if (el) el.style.display = on ? "" : "none";
+    });
+    ["pgSyncToggleDraw", "pgSyncToggleScore"].forEach(function (id) {
+      var b = $(id); if (!b) return;
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      var lab = b.querySelector(".sv-toggle-on"); if (lab) lab.textContent = on ? "ON" : "OFF";
+    });
+  }
+  function syncToggleEnabled() {
+    S.enabled = !S.enabled;
+    save();
+    applyEnabled();
+    if (S.enabled) toast("\uD83D\uDDF3\uFE0F 온라인 투표 · 시트 연동을 켰습니다 — 3 조편성·4 성적에 버튼이 펼쳐집니다.");
+    else toast("온라인 투표 · 시트 연동을 껐습니다 — 기존 수동 조편성·성적 화면 그대로입니다.");
+  }
   function barsHtmlDraw() {
     return '<div id="pgSyncVoteBar" class="sv-bar">' +
       '<button type="button" class="sv-main-btn" onclick="syncOpenVote()"><span>🗳️ 참석 투표 · 링크</span><em>카톡 공유 → 참석·지각·불참 자동 취합 → 조편성 명단 반영</em></button>' +
@@ -98449,18 +98525,19 @@ function poll(round) {
       var dt = $("tab-draw");
       if (dt) {
         var ms = dt.querySelector(".mode-switch");
-        if (ms) ms.insertAdjacentHTML("afterend", barsHtmlDraw());
-        else dt.insertAdjacentHTML("afterbegin", barsHtmlDraw());
+        if (ms) ms.insertAdjacentHTML("afterend", toggleHtml("draw") + barsHtmlDraw());
+        else dt.insertAdjacentHTML("afterbegin", toggleHtml("draw") + barsHtmlDraw());
       }
     }
     if (!$("pgSyncScoreBar")) {
       var stt = $("tab-score");
       if (stt) {
         var bar = stt.querySelector(".score-pane-bar");
-        if (bar) bar.insertAdjacentHTML("afterend", barsHtmlScore());
-        else stt.insertAdjacentHTML("afterbegin", barsHtmlScore());
+        if (bar) bar.insertAdjacentHTML("afterend", toggleHtml("score") + barsHtmlScore());
+        else stt.insertAdjacentHTML("afterbegin", toggleHtml("score") + barsHtmlScore());
       }
     }
+    try { applyEnabled(); } catch (e) {}
   }
   function injectModals() {
     if ($("syncVoteModal")) return;
@@ -98496,6 +98573,8 @@ function poll(round) {
   window.syncSaveApi = syncSaveApi;
   window.syncTestApi = syncTestApi;
   window.syncOpenHandover = syncOpenHandover;
+  window.syncToggleEnabled = syncToggleEnabled;
+  window.syncApplyEnabled = applyEnabled;
 
   window.PGSync = {
     store: function () { return S; },
@@ -98511,12 +98590,13 @@ function poll(round) {
     openVote: syncOpenVote, openScore: syncOpenScore, openSettings: syncOpenSettings,
     applyVotes: syncApplyVotes, undoVotes: syncUndoVotes, activateLate: syncActivateLate,
     applyScores: syncApplyScores, makeLink: syncMakeLink, setView: syncSetView, setTie: syncSetTie,
-    pick: syncPick, poll: pollSheet, openHandover: syncOpenHandover
+    pick: syncPick, poll: pollSheet, openHandover: syncOpenHandover,
+    isEnabled: function () { return !!S.enabled; }, toggleEnabled: syncToggleEnabled, applyEnabled: applyEnabled
   };
 
   /* ══════════ 시작 ══════════ */
   function bootSyncV264() {
-    try { injectBars(); injectModals(); } catch (e) { try { console.log("[v2.64] sync boot " + e); } catch (e2) {} }
+    try { injectBars(); injectModals(); } catch (e) { try { console.log("[v2.68] sync boot " + e); } catch (e2) {} }
     try {
       if (typeof window.switchTab === "function" && !window.__pgSyncSwitchWrapped) {
         window.__pgSyncSwitchWrapped = true;
