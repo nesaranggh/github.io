@@ -1,3 +1,20 @@
+<!-- v2.76 : 🎛️ 3단계 세부 메뉴 — 영역별 4계열 개성 디자인 (2026-12-26)
+     ① 경기 운영 계열(1 명단·2 규칙·3 조편성·동기화·초간단·세미/공식 시트·실기 트레이너) — 타건감 있는 매트 키캡(Tactile Keycap).
+        어두운 그래파이트 키보드 판 위에 PBT 회색 키캡(상단 하이라이트·미세 텍스처·하단 3px 입체 립·:active 2px 눌림),
+        활성 키캡은 영역별 고유 포인트 컬러(1 명단 로열 블루 · 2 규칙 슬레이트 네이비 · 3 조편성 딥 에메랄드 · 동기화 틸/인디고 ·
+        초간단 그린 · 세미/공식 인디고 · 실기 트레이너 브론즈 골드) + 흰 글씨(WCAG ≥4.5:1) + 내부 광택.
+        대상: .mbr-seg · .dhq-seg · .rfr-seg · .att-q-seg · .sync-seg · .ez-seg · .ez-seg2 · .etr-seg · .dsse-seg · .dsse-cp-seg (버튼 포함)
+     ② 교육·공략 계열(8 공략 → 야디지·성우·AI 캐디·명품) — 가죽·한지 인덱스 탭(Leather Index Tab).
+        딥그린·에스프레소 가죽 바인더 + 금색 스티치 점선(바인더 안쪽 ::before) + 금박 각인 라벨, 활성 탭은 위로 2px 솟아오른 크림·골드 한지 라벨.
+        대상: .stg-subtabs · .stg-subtab
+     ③ 학교 계열(9 학교) — 반투명 프로스티드 유리 칩(Frosted Glass Chip).
+        backdrop-filter 유리 트레이 + 얇은 스펙큘러 테두리 + 상단 유리 하이라이트, 활성 칩은 블루/틸 언더글로우 + 선명한 대비.
+        대상: .i3b-seg · .i3b-segbtn + 학교 안 유사 서브탭 .i3-tabs/.i3-tab · .sdk-tabs · .s3d-tabs
+     ④ 자격증 계열(12 자격증) — 브러시드 메탈 배지(Brushed Metal Badge).
+        샴페인 골드 헤어라인 판(repeating-linear-gradient)·상단 메탈 하이라이트·모서리 리벳 4점, 활성 배지는 진한 네이비 메탈 + 골드 엠보싱.
+        대상: .crt-subtabs · .crt-subtab · .crt-seg · .crt-seg2 · .crt-cueseg (i), 넓은 서브탭(.v24-wide.o3-wide-tab) 포함
+     ⑤ 기존 기능·클릭 핸들러·활성 클래스(.on/.active/[aria-pressed])·저장 키·v2.75 홈 포털·헤더 무수정. CSS 레이어만 추가.
+        v124-k7f9m2.html · sw.js 만 수정. v2.76 / sw v286 -->
 <!-- v2.75 : 🎨 홈 포털 하위 메뉴 3D 입체 버튼 · 메뉴별 고유 컬러 + ✨ 상단 헤더 광택·대비 개선 (2026-12-26)
      ① 홈 포털(#pgPortal) 하위 메뉴 12버튼(1 명단 ~ 12 자격증) — 평면 베이지 칩을 누르고 싶은 도톰한 3D 입체 버튼으로:
         상단 하이라이트 림 + 미세 그라데이션 표면 + 3px 입체 엣지(box-shadow) + 누르면 3px 꾹 눌리는 :active 피드백.
@@ -14157,7 +14174,7 @@ html:not([data-pg-theme]) body.pg-portal-on .header .sub-status {
   <div class="header-top">
     <img class="brand-logo" src="icons/icon-pro-header.png?v=182" alt="파크골프 AI 프로 — 골드 월계관 마스터스 메달리언" width="40" height="40" decoding="async">
     <div class="title" id="headerTitle">파크골프 경기위원장 조편성</div>
-    <span class="badge-ver">v2.75</span>
+    <span class="badge-ver">v2.76</span>
   </div>
   <div class="sub-status" id="headerStatus">참석 0명 · 선택 홀 0개 · 직전 이력 없음</div>
 </div>
@@ -14293,7 +14310,7 @@ html:not([data-pg-theme]) body.pg-portal-on .header .sub-status {
         </div>
         <div class="mbr-board-hd">
           <span class="mbr-kick">CLUBHOUSE · CLASSIC GREEN</span>
-          <span class="mbr-vol" id="mbrVol">v2.75</span>
+          <span class="mbr-vol" id="mbrVol">v2.76</span>
         </div>
         <!-- v1.52b : 🎒 초등학교 가을 운동회 간판 — 만국기 줄 · 청팀/백팀 간판 글씨 · 석회 트랙선 · 단풍잎·호루라기 (전부 인라인 SVG) -->
                 <h2 class="mbr-sign" aria-label="클럽하우스 출석·출전 명단">
@@ -83719,7 +83736,7 @@ html[data-pg-theme="h8"] .field-label{ color:#14533A !important; }
       </section>
     </div>
     <div class="pgt-sheet-ft">
-      <span class="ver">© 2026 파크골프슈퍼마니아 · v2.75</span>
+      <span class="ver">© 2026 파크골프슈퍼마니아 · v2.76</span>
       <button type="button" class="pgt-ok" onclick="pgThemeInfoClose()">확인했습니다</button>
     </div>
   </div>
@@ -97131,7 +97148,7 @@ html[data-pg-theme="p9"] .sg-p9{ display:flex; }
    ============================================================================ */
 (function () {
   "use strict";
-  var VER = "v2.75";                       /* 빌드할 때 v1.70b / v2.57 로 바꿔 넣는다 */
+  var VER = "v2.76";                       /* 빌드할 때 v1.70b / v2.57 로 바꿔 넣는다 */
   var K_STATE = "parkgolf_draw_v1_state";
   var K_SYNC = "parkgolf_sync_v264";          /* v2.66 : 🤝 인수인계 — 구글 시트 웹 앱 주소(api)가 사는 곳 */
   var K_SAFE = "parkgolf_safe_state_v1";
@@ -101135,5 +101152,576 @@ function poll(round) {
   pgPortalBootRoute();
 })();
 </script>
+<style id="pgV276L3Css">
+/* ══════════════════════════════════════════════════════════════════════════
+   v2.76 : 🎛️ 3단계 세부 메뉴 — 영역별 4계열 개성 디자인 (2026-12-26)
+   · 기존 기능·클릭 핸들러·활성 클래스(.on/.active/[aria-pressed="true"]/aria-selected) 무수정.
+     이 스타일시트는 CSS 레이어만 승격합니다. 새 저장 키 0.
+   · 모든 선택자는 :root:is([data-pg-theme],:not([data-pg-theme])) body 로 시작해
+     테마별 !important 규칙(h4·h5·h6·h8 등)보다 특이도가 높습니다.
+   ① 경기 운영 — 타건감 있는 매트 키캡(Tactile Keycap) : 어두운 키보드 판 + PBT 회색 키캡
+      (상단 하이라이트·미세 텍스처·하단 3px 입체 립·:active translateY(2px)) + 탭별 포인트 컬러 활성 키
+      1 명단(로열 블루) · 2 규칙(슬레이트 네이비) · 3 조편성(딥 에메랄드) · 동기화(틸/인디고) ·
+      초간단(그린) · 세미/공식 시트(인디고) · 실기 트레이너(브론즈 골드)
+   ② 교육·공략 — 가죽·한지 인덱스 탭(Leather Index Tab) : 딥그린·에스프레소 가죽 바인더 + 금색 스티치
+      + 위로 솟아오른 크림·골드 한지 라벨
+   ③ 학교 — 반투명 프로스티드 유리 칩(Frosted Glass Chip) : backdrop-filter 유리 칩 + 스펙큘러 테두리
+      + 활성 블루/틸 언더글로우 (i3b-seg·i3b-segbtn + 학교 안 유사 서브탭 i3-tabs·sdk-tabs·s3d-tabs)
+   ④ 자격증 — 브러시드 메탈 배지(Brushed Metal Badge) : 샴페인 골드 헤어라인 판 + 모서리 리벳
+      + 진한 네이비·골드 엠보싱 활성 배지 (crt-subtabs·crt-subtab·crt-seg·crt-seg2·crt-cueseg)
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ──────────────────────────────────────────────────────────────────────────
+   ① 경기 운영 — Tactile Keycap
+   ────────────────────────────────────────────────────────────────────────── */
+
+/* ①-a 트레이(키보드 판) — 어두운 그래파이트 판 위에 키캡이 떠 있는 모습 */
+:root:is([data-pg-theme],:not([data-pg-theme])) body  .mbr-seg,
+:root:is([data-pg-theme],:not([data-pg-theme])) body  #tab-draw .dhq-seg,
+:root:is([data-pg-theme],:not([data-pg-theme])) body  #tab-holes .rfr-seg,
+:root:is([data-pg-theme],:not([data-pg-theme])) body  .att-q-seg,
+:root:is([data-pg-theme],:not([data-pg-theme])) body  .sync-seg,
+:root:is([data-pg-theme],:not([data-pg-theme])) body  .ez-seg,
+:root:is([data-pg-theme],:not([data-pg-theme])) body  .ez-seg2,
+:root:is([data-pg-theme],:not([data-pg-theme])) body  .etr-seg,
+:root:is([data-pg-theme],:not([data-pg-theme])) body  #dsseSheet .dsse-seg,
+:root:is([data-pg-theme],:not([data-pg-theme])) body  #dsseCopy .dsse-cp-seg {
+  position: relative;
+  padding: 5px;
+  gap: 5px;
+  border-radius: 15px;
+  border: 1px solid #07090B;
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.045) 0 1px, rgba(255,255,255,0) 1px 3px),
+    linear-gradient(180deg, #3D454E 0%, #262D34 46%, #15191E 100%);
+  box-shadow: inset 0 2px 5px rgba(0,0,0,.72), inset 0 -1px 0 rgba(255,255,255,.12),
+              0 1px 0 rgba(255,255,255,.45), 0 4px 10px rgba(0,0,0,.18);
+}
+:root:is([data-pg-theme],:not([data-pg-theme])) body  #tab-draw .dhq-seg { gap: 4px; border-radius: 13px; }
+:root:is([data-pg-theme],:not([data-pg-theme])) body  #tab-holes .rfr-seg.rfr-seg-3 { gap: 4px; }
+:root:is([data-pg-theme],:not([data-pg-theme])) body  #dsseSheet .dsse-seg { gap: 3px; border-radius: 13px; padding: 4px; }
+:root:is([data-pg-theme],:not([data-pg-theme])) body  #dsseCopy .dsse-cp-seg { border-radius: 13px; padding: 4px; }
+:root:is([data-pg-theme],:not([data-pg-theme])) body  .ez-seg, :root:is([data-pg-theme],:not([data-pg-theme])) body  .ez-seg2 { border-radius: 14px; padding: 4px; }
+:root:is([data-pg-theme],:not([data-pg-theme])) body  .etr-seg { border-radius: 14px; }
+
+/* ①-b 탭·영역 고유 포인트 컬러 (활성 키캡 색) */
+:root:is([data-pg-theme],:not([data-pg-theme])) body  .mbr-seg, :root:is([data-pg-theme],:not([data-pg-theme])) body  .att-q-seg { --k1: #2A5EB0; --k2: #173C78; --ke: #0D2652; --kf: #9CC6FF; }   /* 1 명단 · 로열 블루 */
+:root:is([data-pg-theme],:not([data-pg-theme])) body  #tab-holes .rfr-seg { --k1: #34496A; --k2: #1E2D45; --ke: #0F1A2A; --kf: #A9C3E8; }          /* 2 규칙 · 슬레이트 네이비 */
+:root:is([data-pg-theme],:not([data-pg-theme])) body  #tab-draw .dhq-seg { --k1: #116E49; --k2: #0A4B31; --ke: #052A1A; --kf: #8FE3BF; }           /* 3 조편성 · 딥 에메랄드 */
+:root:is([data-pg-theme],:not([data-pg-theme])) body  .sync-seg { --k1: #0B6069; --k2: #07454D; --ke: #032A2E; --kf: #8FE0E8; }                   /* 동기화 · 딥 틸 */
+:root:is([data-pg-theme],:not([data-pg-theme])) body  .sync-seg.indigo { --k1: #3C40A2; --k2: #26297A; --ke: #121444; --kf: #B7BBFF; }            /* 동타 처리 · 인디고 */
+:root:is([data-pg-theme],:not([data-pg-theme])) body  .ez-seg, :root:is([data-pg-theme],:not([data-pg-theme])) body  .ez-seg2 { --k1: #166B3B; --k2: #0D4C2B; --ke: #072F1A; --kf: #9BE3BC; }      /* 초간단 · 에메랄드 그린 */
+:root:is([data-pg-theme],:not([data-pg-theme])) body  .etr-seg { --k1: #855408; --k2: #623D04; --ke: #3E2602; --kf: #FFD98E; }                    /* 실기 트레이너 · 브론즈 골드 */
+:root:is([data-pg-theme],:not([data-pg-theme])) body  #dsseSheet .dsse-seg, :root:is([data-pg-theme],:not([data-pg-theme])) body  #dsseCopy .dsse-cp-seg { --k1: #3D3FA4; --k2: #282A76; --ke: #131544; --kf: #B7BBFF; } /* 세미·공식 시트 · 인디고 */
+
+/* ①-c 매트 키캡(비활성) — PBT 회색 키캡: 상단 하이라이트 · 미세 텍스처 · 하단 3px 립 */
+:root:is([data-pg-theme],:not([data-pg-theme])) body  .mbr-seg button,
+:root:is([data-pg-theme],:not([data-pg-theme])) body  #tab-draw .dhq-seg button,
+:root:is([data-pg-theme],:not([data-pg-theme])) body  #tab-holes .rfr-seg .rfr-key,
+:root:is([data-pg-theme],:not([data-pg-theme])) body  .att-q-seg button,
+:root:is([data-pg-theme],:not([data-pg-theme])) body  .sync-seg button,
+:root:is([data-pg-theme],:not([data-pg-theme])) body  .ez-seg button,
+:root:is([data-pg-theme],:not([data-pg-theme])) body  .ez-seg2 button,
+:root:is([data-pg-theme],:not([data-pg-theme])) body  .etr-seg button,
+:root:is([data-pg-theme],:not([data-pg-theme])) body  #dsseSheet .dsse-seg button,
+:root:is([data-pg-theme],:not([data-pg-theme])) body  #dsseCopy .dsse-cp-seg button {
+  position: relative;
+  min-width: 0;
+  color: #24282C;
+  border: 1px solid rgba(255,255,255,.72);
+  border-bottom-color: #A59E8C;
+  border-radius: 10px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.62) 0%, rgba(255,255,255,.18) 38%, rgba(255,255,255,0) 56%, rgba(0,0,0,.05) 100%),
+    repeating-linear-gradient(135deg, rgba(110,100,82,.055) 0 1px, rgba(255,255,255,0) 1px 4px),
+    linear-gradient(180deg, #F5F3EC 0%, #E6E2D6 52%, #D4CFC0 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.95), inset 0 -2px 2px rgba(0,0,0,.07),
+              0 3px 0 #9C9584, 0 5px 8px rgba(0,0,0,.30);
+  text-shadow: 0 1px 0 rgba(255,255,255,.6);
+  transform: translateY(0);
+  transition: transform .06s ease, box-shadow .06s ease, filter .12s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+:root:is([data-pg-theme],:not([data-pg-theme])) body  #tab-draw .dhq-seg button { border-radius: 8px; }
+:root:is([data-pg-theme],:not([data-pg-theme])) body  .mbr-seg button,
+:root:is([data-pg-theme],:not([data-pg-theme])) body  #tab-holes .rfr-seg .rfr-key { border-radius: 11px; }
+
+/* ①-d 활성 키캡 — 탭 고유 포인트 컬러 + 또렷한 흰 글씨 + 내부 광택 */
+:root:is([data-pg-theme],:not([data-pg-theme])) body  .mbr-seg button.on,
+:root:is([data-pg-theme],:not([data-pg-theme])) body  .mbr-seg button[aria-pressed="true"],
+:root:is([data-pg-theme],:not([data-pg-theme])) body  #tab-draw .dhq-seg button.on,
+:root:is([data-pg-theme],:not([data-pg-theme])) body  #tab-draw .dhq-seg button[aria-pressed="true"],
+:root:is([data-pg-theme],:not([data-pg-theme])) body  #tab-holes .rfr-seg .rfr-key.on,
+:root:is([data-pg-theme],:not([data-pg-theme])) body  #tab-holes .rfr-seg .rfr-key[aria-pressed="true"],
+:root:is([data-pg-theme],:not([data-pg-theme])) body  .att-q-seg button.on,
+:root:is([data-pg-theme],:not([data-pg-theme])) body  .att-q-seg button[aria-pressed="true"],
+:root:is([data-pg-theme],:not([data-pg-theme])) body  .sync-seg button.on,
+:root:is([data-pg-theme],:not([data-pg-theme])) body  .sync-seg button[aria-pressed="true"],
+:root:is([data-pg-theme],:not([data-pg-theme])) body  .ez-seg button.on,
+:root:is([data-pg-theme],:not([data-pg-theme])) body  .ez-seg button[aria-selected="true"],
+:root:is([data-pg-theme],:not([data-pg-theme])) body  .ez-seg2 button.on,
+:root:is([data-pg-theme],:not([data-pg-theme])) body  .etr-seg button.on,
+:root:is([data-pg-theme],:not([data-pg-theme])) body  .etr-seg button[aria-selected="true"],
+:root:is([data-pg-theme],:not([data-pg-theme])) body  #dsseSheet .dsse-seg button.on,
+:root:is([data-pg-theme],:not([data-pg-theme])) body  #dsseCopy .dsse-cp-seg button.on {
+  color: #FFFFFF;
+  border-color: rgba(255,255,255,.5);
+  border-bottom-color: var(--ke);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.26) 0%, rgba(255,255,255,.04) 14%, rgba(255,255,255,0) 30%, rgba(0,0,0,.14) 100%),
+    repeating-linear-gradient(135deg, rgba(255,255,255,.05) 0 1px, rgba(255,255,255,0) 1px 4px),
+    linear-gradient(180deg, var(--k1) 0%, var(--k2) 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.6), inset 0 -2px 3px rgba(0,0,0,.28),
+              0 3px 0 var(--ke), 0 5px 10px rgba(0,0,0,.35);
+  text-shadow: 0 1px 1px rgba(0,0,0,.4);
+}
+/* 활성 변형 — 조장(신입) 초록 · 부부 핑크 */
+:root:is([data-pg-theme],:not([data-pg-theme])) body  .mbr-seg button.on.new { --k1: #157F45; --k2: #0C5A30; --ke: #06331A; }
+:root:is([data-pg-theme],:not([data-pg-theme])) body  .mbr-seg button.on.couple { --k1: #A82165; --k2: #7A1549; --ke: #470A2A; }
+
+/* ①-e 눌림 — 2px 아래로 꾹, 립이 1px로 줄어드는 타건감 */
+:root:is([data-pg-theme],:not([data-pg-theme])) body  .mbr-seg button:active,
+:root:is([data-pg-theme],:not([data-pg-theme])) body  #tab-draw .dhq-seg button:active,
+:root:is([data-pg-theme],:not([data-pg-theme])) body  #tab-holes .rfr-seg .rfr-key:active,
+:root:is([data-pg-theme],:not([data-pg-theme])) body  .att-q-seg button:active,
+:root:is([data-pg-theme],:not([data-pg-theme])) body  .sync-seg button:active,
+:root:is([data-pg-theme],:not([data-pg-theme])) body  .ez-seg button:active,
+:root:is([data-pg-theme],:not([data-pg-theme])) body  .ez-seg2 button:active,
+:root:is([data-pg-theme],:not([data-pg-theme])) body  .etr-seg button:active,
+:root:is([data-pg-theme],:not([data-pg-theme])) body  #dsseSheet .dsse-seg button:active,
+:root:is([data-pg-theme],:not([data-pg-theme])) body  #dsseCopy .dsse-cp-seg button:active {
+  transform: translateY(2px);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.72), inset 0 -1px 1px rgba(0,0,0,.06),
+              0 1px 0 #9C9584, 0 2px 4px rgba(0,0,0,.28);
+  filter: brightness(.97);
+}
+
+/* ①-f 키캡 안 보조 글자 — 비활성 진회색 / 활성 흰색 (대비 확보) */
+:root:is([data-pg-theme],:not([data-pg-theme])) body  #tab-holes .rfr-seg .rfr-key span { color: #3F4448; }
+:root:is([data-pg-theme],:not([data-pg-theme])) body  #tab-holes .rfr-seg .rfr-key.on span { color: #FFFFFF; }
+:root:is([data-pg-theme],:not([data-pg-theme])) body  .ez-seg2 button small { color: #3F4448; opacity: 1; }
+:root:is([data-pg-theme],:not([data-pg-theme])) body  .ez-seg2 button.on small { color: #FFFFFF; opacity: 1; }
+:root:is([data-pg-theme],:not([data-pg-theme])) body  .mbr-seg button { color: #24282C; }
+:root:is([data-pg-theme],:not([data-pg-theme])) body  .att-q-seg button { color: #24282C; }
+:root:is([data-pg-theme],:not([data-pg-theme])) body  .sync-seg button { color: #24282C; }
+:root:is([data-pg-theme],:not([data-pg-theme])) body  .ez-seg button { color: #24282C; }
+:root:is([data-pg-theme],:not([data-pg-theme])) body  .etr-seg button { color: #24282C; }
+:root:is([data-pg-theme],:not([data-pg-theme])) body  #dsseSheet .dsse-seg button { color: #24282C; }
+:root:is([data-pg-theme],:not([data-pg-theme])) body  #dsseCopy .dsse-cp-seg button { color: #24282C; }
+:root:is([data-pg-theme],:not([data-pg-theme])) body  #tab-draw .dhq-seg button { color: #24282C; }
+:root:is([data-pg-theme],:not([data-pg-theme])) body  .mbr-seg button.on,
+:root:is([data-pg-theme],:not([data-pg-theme])) body  .att-q-seg button.on,
+:root:is([data-pg-theme],:not([data-pg-theme])) body  .sync-seg button.on,
+:root:is([data-pg-theme],:not([data-pg-theme])) body  .ez-seg button.on,
+:root:is([data-pg-theme],:not([data-pg-theme])) body  .etr-seg button.on,
+:root:is([data-pg-theme],:not([data-pg-theme])) body  #dsseSheet .dsse-seg button.on,
+:root:is([data-pg-theme],:not([data-pg-theme])) body  #dsseCopy .dsse-cp-seg button.on { color: #FFFFFF; }
+
+/* ①-g 초점 링 */
+:root:is([data-pg-theme],:not([data-pg-theme])) body  .mbr-seg button:focus-visible,
+:root:is([data-pg-theme],:not([data-pg-theme])) body  #tab-draw .dhq-seg button:focus-visible,
+:root:is([data-pg-theme],:not([data-pg-theme])) body  #tab-holes .rfr-seg .rfr-key:focus-visible,
+:root:is([data-pg-theme],:not([data-pg-theme])) body  .att-q-seg button:focus-visible,
+:root:is([data-pg-theme],:not([data-pg-theme])) body  .sync-seg button:focus-visible,
+:root:is([data-pg-theme],:not([data-pg-theme])) body  .ez-seg button:focus-visible,
+:root:is([data-pg-theme],:not([data-pg-theme])) body  .ez-seg2 button:focus-visible,
+:root:is([data-pg-theme],:not([data-pg-theme])) body  .etr-seg button:focus-visible,
+:root:is([data-pg-theme],:not([data-pg-theme])) body  #dsseSheet .dsse-seg button:focus-visible,
+:root:is([data-pg-theme],:not([data-pg-theme])) body  #dsseCopy .dsse-cp-seg button:focus-visible {
+  outline: 3px solid #FFD166;
+  outline-offset: 2px;
+}
+
+/* ①-h dhq-seg 테마 잠금 — 테마 CSS(h4·h5·h6·h8 등)의 !important 규칙을 이김
+   (특이도 (1,3,2) > 테마 최대 (1,2,2), 같은 !important면 더 높은 특이도가 이긴다) */
+:root:is([data-pg-theme],:not([data-pg-theme])) body  #tab-draw .dhq-seg {
+  padding: 5px !important;
+  gap: 4px !important;
+  border-radius: 13px !important;
+  border: 1px solid #07090B !important;
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.045) 0 1px, rgba(255,255,255,0) 1px 3px),
+    linear-gradient(180deg, #3D454E 0%, #262D34 46%, #15191E 100%) !important;
+  box-shadow: inset 0 2px 5px rgba(0,0,0,.72), inset 0 -1px 0 rgba(255,255,255,.12),
+              0 1px 0 rgba(255,255,255,.45), 0 4px 10px rgba(0,0,0,.18) !important;
+}
+:root:is([data-pg-theme],:not([data-pg-theme])) body  #tab-draw .dhq-seg button {
+  color: #24282C !important;
+  border: 1px solid rgba(255,255,255,.72) !important;
+  border-bottom-color: #A59E8C !important;
+  border-radius: 8px !important;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.62) 0%, rgba(255,255,255,.18) 38%, rgba(255,255,255,0) 56%, rgba(0,0,0,.05) 100%),
+    repeating-linear-gradient(135deg, rgba(110,100,82,.055) 0 1px, rgba(255,255,255,0) 1px 4px),
+    linear-gradient(180deg, #F5F3EC 0%, #E6E2D6 52%, #D4CFC0 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.95), inset 0 -2px 2px rgba(0,0,0,.07),
+              0 3px 0 #9C9584, 0 5px 8px rgba(0,0,0,.30) !important;
+  text-shadow: 0 1px 0 rgba(255,255,255,.6) !important;
+}
+:root:is([data-pg-theme],:not([data-pg-theme])) body  #tab-draw .dhq-seg button.on,
+:root:is([data-pg-theme],:not([data-pg-theme])) body  #tab-draw .dhq-seg button[aria-pressed="true"] {
+  color: #FFFFFF !important;
+  border-color: rgba(255,255,255,.5) !important;
+  border-bottom-color: #052A1A !important;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.26) 0%, rgba(255,255,255,.04) 14%, rgba(255,255,255,0) 30%, rgba(0,0,0,.14) 100%),
+    repeating-linear-gradient(135deg, rgba(255,255,255,.05) 0 1px, rgba(255,255,255,0) 1px 4px),
+    linear-gradient(180deg, #116E49 0%, #0A4B31 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.6), inset 0 -2px 3px rgba(0,0,0,.28),
+              0 3px 0 #052A1A, 0 5px 10px rgba(0,0,0,.35) !important;
+  text-shadow: 0 1px 1px rgba(0,0,0,.4) !important;
+}
+:root:is([data-pg-theme],:not([data-pg-theme])) body  #tab-draw .dhq-seg button:active {
+  transform: translateY(2px) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.72), inset 0 -1px 1px rgba(0,0,0,.06),
+              0 1px 0 #9C9584, 0 2px 4px rgba(0,0,0,.28) !important;
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   ② 교육·공략 — 가죽·한지 인덱스 탭 (Leather Index Tab)
+   ────────────────────────────────────────────────────────────────────────── */
+
+/* ②-a 가죽 바인더 판 + 금색 스티치 */
+:root:is([data-pg-theme],:not([data-pg-theme])) body  .stg-subtabs {
+  padding: 5px;
+  gap: 4px;
+  border-radius: 16px;
+  border: 1.5px solid #6B4E22;
+  background:
+    radial-gradient(circle at 18% 28%, rgba(255,255,255,.055) 0 1px, rgba(255,255,255,0) 1.5px) 0 0 / 15px 15px,
+    radial-gradient(circle at 72% 68%, rgba(0,0,0,.22) 0 1px, rgba(0,0,0,0) 1.6px) 0 0 / 11px 11px,
+    linear-gradient(180deg, #2B3B2D 0%, #1C2B21 50%, #111A14 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.14), inset 0 -2px 4px rgba(0,0,0,.45), 0 8px 18px rgba(8,18,12,.38);
+  isolation: isolate;
+}
+:root:is([data-pg-theme],:not([data-pg-theme])) body  .stg-subtabs::before {
+  content: ""; position: absolute; inset: 3px; z-index: 0; pointer-events: none;
+  border-radius: 12px;
+  border: 1px dashed rgba(226,190,116,.55);
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,.25);
+}
+
+/* ②-b 비활성 탭 — 금박 각인한 짙은 가죽 라벨 */
+:root:is([data-pg-theme],:not([data-pg-theme])) body  .stg-subtab {
+  position: relative; z-index: 1;
+  border: 1px solid rgba(214,177,102,.28);
+  border-radius: 11px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,.02) 40%, rgba(0,0,0,.20) 100%),
+    linear-gradient(180deg, #33483A 0%, #233429 58%, #1A281F 100%);
+  color: #EADCB6;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.14), inset 0 -1px 0 rgba(0,0,0,.35), 0 2px 0 rgba(0,0,0,.35);
+  text-shadow: 0 1px 1px rgba(0,0,0,.45);
+  transition: background .16s, color .16s, border-color .16s, box-shadow .16s, transform .1s ease;
+}
+:root:is([data-pg-theme],:not([data-pg-theme])) body  .stg-subtab > em { color: #C9B37E; }
+:root:is([data-pg-theme],:not([data-pg-theme])) body  .stg-subtab:active { transform: translateY(1px); }
+
+/* ②-c 활성 탭 — 위로 살짝 솟아오른 크림·골드 한지 라벨 */
+:root:is([data-pg-theme],:not([data-pg-theme])) body  .stg-subtab.on {
+  transform: translateY(-2px);
+  color: #3B2410;
+  border-color: #F3D894;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.55) 0%, rgba(255,255,255,.06) 22%, rgba(255,255,255,0) 45%, rgba(120,80,20,.10) 100%),
+    repeating-linear-gradient(100deg, rgba(150,110,48,.07) 0 1px, rgba(150,110,48,0) 1px 5px),
+    linear-gradient(180deg, #FCF3D9 0%, #F1DCA4 52%, #DDBE76 100%);
+  box-shadow: inset 0 1px 0 rgba(255,253,240,.95), inset 0 -2px 0 rgba(150,110,48,.55),
+              0 3px 0 #9A7A3C, 0 7px 12px rgba(0,0,0,.35);
+  text-shadow: 0 1px 0 rgba(255,250,230,.65);
+}
+:root:is([data-pg-theme],:not([data-pg-theme])) body  .stg-subtab.on > i { filter: none; }
+:root:is([data-pg-theme],:not([data-pg-theme])) body  .stg-subtab.on > em { color: #553A0C; }
+:root:is([data-pg-theme],:not([data-pg-theme])) body  .stg-subtab.on > span { text-shadow: 0 1px 0 rgba(255,250,230,.65); }
+:root:is([data-pg-theme],:not([data-pg-theme])) body  .stg-subtab.on:active { transform: translateY(0); }
+:root:is([data-pg-theme],:not([data-pg-theme])) body  .stg-subtab:focus-visible { outline: 3px solid #F3D894; outline-offset: 2px; }
+
+/* ──────────────────────────────────────────────────────────────────────────
+   ③ 학교 — 반투명 프로스티드 유리 칩 (Frosted Glass Chip)
+   ────────────────────────────────────────────────────────────────────────── */
+
+/* ③-a i3b-seg (9 학교 → 이중과제 9홀 난이도) — 밝은 바탕 위 프로스티드 유리 칩 */
+:root:is([data-pg-theme],:not([data-pg-theme])) body  #tab-school .i3b-seg {
+  gap: 4px;
+  padding: 4px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,.92);
+  background: linear-gradient(180deg, rgba(255,255,255,.62) 0%, rgba(224,232,252,.38) 100%);
+  box-shadow: inset 0 1px 0 #FFFFFF, inset 0 -1px 0 rgba(100,110,170,.16), 0 5px 14px rgba(40,50,120,.12);
+  -webkit-backdrop-filter: blur(10px) saturate(1.25); backdrop-filter: blur(10px) saturate(1.25);
+}
+:root:is([data-pg-theme],:not([data-pg-theme])) body  #tab-school .i3b-segbtn {
+  min-height: 44px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,.92);
+  color: #1F2A44;
+  background: linear-gradient(150deg, rgba(255,255,255,.88) 0%, rgba(238,243,255,.56) 48%, rgba(214,224,250,.46) 100%);
+  box-shadow: inset 0 1px 0 #FFFFFF, inset 0 -2px 0 rgba(70,90,160,.10), 0 2px 6px rgba(30,50,120,.10);
+  text-shadow: 0 1px 0 rgba(255,255,255,.75);
+  transition: transform .08s ease, box-shadow .14s ease, background .14s ease, color .14s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+:root:is([data-pg-theme],:not([data-pg-theme])) body  #tab-school .i3b-segbtn:active { transform: translateY(1px); }
+:root:is([data-pg-theme],:not([data-pg-theme])) body  #tab-school .i3b-segbtn.on {
+  color: #FFFFFF;
+  border-color: rgba(170,232,255,.9);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.24) 0%, rgba(255,255,255,.04) 26%, rgba(255,255,255,0) 46%, rgba(0,0,0,.16) 100%),
+    linear-gradient(165deg, #15628F 0%, #0F496E 52%, #0A2C4B 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.55), inset 0 -2px 3px rgba(0,0,0,.3),
+              0 0 0 1px rgba(125,220,255,.55), 0 0 16px rgba(56,189,248,.55), 0 4px 10px rgba(10,40,70,.32);
+  text-shadow: 0 1px 1px rgba(6,25,45,.55);
+}
+
+/* ③-b i3-tabs · i3-tab (밝은 바탕 위 프로스티드 유리) */
+:root:is([data-pg-theme],:not([data-pg-theme])) body  #tab-school .i3-tabs {
+  padding: 4px;
+  gap: 4px;
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,.9);
+  background: linear-gradient(180deg, rgba(255,255,255,.62) 0%, rgba(224,238,252,.40) 100%);
+  box-shadow: inset 0 1px 0 #FFFFFF, inset 0 -1px 0 rgba(120,150,190,.14), 0 6px 16px rgba(20,50,90,.12);
+  -webkit-backdrop-filter: blur(10px) saturate(1.25); backdrop-filter: blur(10px) saturate(1.25);
+}
+:root:is([data-pg-theme],:not([data-pg-theme])) body  #tab-school .i3-tab {
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,.88);
+  background: linear-gradient(150deg, rgba(255,255,255,.82) 0%, rgba(240,248,255,.50) 48%, rgba(214,232,250,.42) 100%);
+  box-shadow: inset 0 1px 0 #FFFFFF, inset 0 -2px 0 rgba(70,110,160,.10), 0 2px 6px rgba(30,70,120,.10);
+  transition: transform .08s ease, box-shadow .14s ease, background .14s ease;
+  -webkit-backdrop-filter: blur(8px) saturate(1.25); backdrop-filter: blur(8px) saturate(1.25);
+}
+:root:is([data-pg-theme],:not([data-pg-theme])) body  #tab-school .i3-tab b { color: #1E3247; }
+:root:is([data-pg-theme],:not([data-pg-theme])) body  #tab-school .i3-tab span { color: #455B70; }
+:root:is([data-pg-theme],:not([data-pg-theme])) body  #tab-school .i3-tab:active { transform: translateY(1px); }
+:root:is([data-pg-theme],:not([data-pg-theme])) body  #tab-school .i3-tab.on {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.26) 0%, rgba(255,255,255,.05) 26%, rgba(255,255,255,0) 46%, rgba(0,0,0,.16) 100%),
+    linear-gradient(165deg, #15628F 0%, #0F496E 52%, #0A2C4B 100%);
+  border-color: rgba(170,232,255,.9);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.55), inset 0 -2px 3px rgba(0,0,0,.3),
+              0 0 0 1px rgba(125,220,255,.55), 0 0 18px rgba(56,189,248,.5), 0 4px 12px rgba(10,40,70,.32);
+}
+:root:is([data-pg-theme],:not([data-pg-theme])) body  #tab-school .i3-tab.on b { color: #FFFFFF; }
+:root:is([data-pg-theme],:not([data-pg-theme])) body  #tab-school .i3-tab.on span { color: #D3ECFA; }
+
+/* ③-c sdk-tabs (스크린 데스크 4칸) — 유리 트레이 + 유리 칩 */
+:root:is([data-pg-theme],:not([data-pg-theme])) body  #tab-school .sdk-tabs {
+  padding: 4px;
+  gap: 4px;
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,.9);
+  background: linear-gradient(180deg, rgba(255,255,255,.6) 0%, rgba(214,232,250,.38) 100%);
+  box-shadow: inset 0 1px 0 #FFFFFF, inset 0 -1px 0 rgba(120,150,190,.14), 0 5px 14px rgba(20,50,90,.12);
+  -webkit-backdrop-filter: blur(10px) saturate(1.25); backdrop-filter: blur(10px) saturate(1.25);
+}
+:root:is([data-pg-theme],:not([data-pg-theme])) body  #tab-school .sdk-tabs button {
+  border-radius: 11px;
+  border: 1px solid rgba(255,255,255,.9);
+  color: #1E3247;
+  background: linear-gradient(150deg, rgba(255,255,255,.82) 0%, rgba(236,245,255,.48) 50%, rgba(210,228,248,.42) 100%);
+  box-shadow: inset 0 1px 0 #FFFFFF, inset 0 -2px 0 rgba(70,110,160,.10), 0 2px 5px rgba(30,70,120,.10);
+  text-shadow: 0 1px 0 rgba(255,255,255,.7);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+:root:is([data-pg-theme],:not([data-pg-theme])) body  #tab-school .sdk-tabs button > i { opacity: .78; }
+:root:is([data-pg-theme],:not([data-pg-theme])) body  #tab-school .sdk-tabs button.on {
+  color: #FFFFFF;
+  border-color: rgba(170,232,255,.9);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.24) 0%, rgba(255,255,255,.04) 26%, rgba(255,255,255,0) 46%, rgba(0,0,0,.16) 100%),
+    linear-gradient(165deg, #15628F 0%, #0F496E 52%, #0A2C4B 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.55), inset 0 -2px 3px rgba(0,0,0,.3),
+              0 0 0 1px rgba(125,220,255,.55), 0 0 16px rgba(56,189,248,.5), 0 4px 9px rgba(10,40,70,.3);
+  text-shadow: 0 1px 1px rgba(6,25,45,.55);
+}
+:root:is([data-pg-theme],:not([data-pg-theme])) body  #tab-school .sdk-tabs button.on > i { opacity: 1; }
+
+/* ③-d s3d-tabs (3D 스윙 스튜디오 4칸) — 유리 트레이 + 유리 칩 */
+:root:is([data-pg-theme],:not([data-pg-theme])) body  #tab-school .s3d-tabs {
+  padding: 4px;
+  gap: 4px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,.9);
+  background: linear-gradient(180deg, rgba(255,255,255,.6) 0%, rgba(214,232,250,.36) 100%);
+  box-shadow: inset 0 1px 0 #FFFFFF, inset 0 -1px 0 rgba(120,150,190,.14), 0 4px 12px rgba(20,50,90,.10);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+:root:is([data-pg-theme],:not([data-pg-theme])) body  #tab-school .s3d-tabs button {
+  min-height: 44px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,.9);
+  color: #1E3247;
+  background: linear-gradient(150deg, rgba(255,255,255,.82) 0%, rgba(236,245,255,.48) 50%, rgba(210,228,248,.42) 100%);
+  box-shadow: inset 0 1px 0 #FFFFFF, inset 0 -2px 0 rgba(70,110,160,.10), 0 2px 5px rgba(30,70,120,.10);
+  text-shadow: 0 1px 0 rgba(255,255,255,.7);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+:root:is([data-pg-theme],:not([data-pg-theme])) body  #tab-school .s3d-tabs button.on {
+  color: #FFFFFF;
+  border-color: rgba(170,232,255,.9);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.24) 0%, rgba(255,255,255,.04) 26%, rgba(255,255,255,0) 46%, rgba(0,0,0,.16) 100%),
+    linear-gradient(165deg, #15628F 0%, #0F496E 52%, #0A2C4B 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.55), inset 0 -2px 3px rgba(0,0,0,.3),
+              0 0 0 1px rgba(125,220,255,.55), 0 0 16px rgba(56,189,248,.5), 0 4px 9px rgba(10,40,70,.3);
+  text-shadow: 0 1px 1px rgba(6,25,45,.55);
+}
+:root:is([data-pg-theme],:not([data-pg-theme])) body  #tab-school .i3b-segbtn:focus-visible,
+:root:is([data-pg-theme],:not([data-pg-theme])) body  #tab-school .i3-tab:focus-visible,
+:root:is([data-pg-theme],:not([data-pg-theme])) body  #tab-school .sdk-tabs button:focus-visible,
+:root:is([data-pg-theme],:not([data-pg-theme])) body  #tab-school .s3d-tabs button:focus-visible { outline: 3px solid #7DD3FC; outline-offset: 2px; }
+
+/* ──────────────────────────────────────────────────────────────────────────
+   ④ 자격증 — 브러시드 메탈 배지 (Brushed Metal Badge)
+   ────────────────────────────────────────────────────────────────────────── */
+
+/* ④-a crt-subtabs — 샴페인 골드 헤어라인 판 + 모서리 네 리벳 */
+:root:is([data-pg-theme],:not([data-pg-theme])) body  .crt-subtabs {
+  /* position: sticky(기존) 유지 — position 을 덮지 않는다 */
+  padding: 10px 13px 9px;
+  gap: 4px;
+  border-radius: 16px;
+  border: 1.5px solid #7E6126;
+  background:
+    radial-gradient(circle at 50% 50%, #FFFBEA 0 1.2px, #E0C27C 1.2px 2.3px, #7F6224 2.3px 3.4px, rgba(50,34,8,.35) 3.4px 4.1px, rgba(0,0,0,0) 4.2px) 4px 3px / 8px 8px no-repeat,
+    radial-gradient(circle at 50% 50%, #FFFBEA 0 1.2px, #E0C27C 1.2px 2.3px, #7F6224 2.3px 3.4px, rgba(50,34,8,.35) 3.4px 4.1px, rgba(0,0,0,0) 4.2px) calc(100% - 4px) 3px / 8px 8px no-repeat,
+    radial-gradient(circle at 50% 50%, #FFFBEA 0 1.2px, #E0C27C 1.2px 2.3px, #7F6224 2.3px 3.4px, rgba(50,34,8,.35) 3.4px 4.1px, rgba(0,0,0,0) 4.2px) 4px calc(100% - 3px) / 8px 8px no-repeat,
+    radial-gradient(circle at 50% 50%, #FFFBEA 0 1.2px, #E0C27C 1.2px 2.3px, #7F6224 2.3px 3.4px, rgba(50,34,8,.35) 3.4px 4.1px, rgba(0,0,0,0) 4.2px) calc(100% - 4px) calc(100% - 3px) / 8px 8px no-repeat,
+    repeating-linear-gradient(90deg, rgba(255,255,255,.30) 0 1px, rgba(255,255,255,0) 1px 3px),
+    linear-gradient(180deg, #F7EED4 0%, #E9D6A4 44%, #D2B776 100%);
+  box-shadow: inset 0 1px 0 #FFFDF4, inset 0 -2px 0 rgba(94,68,20,.34), 0 4px 12px rgba(58,36,8,.22);
+}
+
+/* ④-b crt-subtab — 비활성: 헤어라인 샴페인 메탈 라벨 / 활성: 진한 네이비 메탈 + 골드 엠보싱 */
+:root:is([data-pg-theme],:not([data-pg-theme])) body  .crt-subtab {
+  border-radius: 11px;
+  border: 1px solid rgba(112,84,34,.45);
+  color: #3E2C10;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.62) 0%, rgba(255,255,255,.10) 42%, rgba(90,64,20,.10) 100%),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.26) 0 1px, rgba(255,255,255,0) 1px 3px),
+    linear-gradient(180deg, #FBF4E0 0%, #EFE0BA 54%, #DEC78D 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.85), inset 0 -1px 0 rgba(90,66,20,.28), 0 1px 0 rgba(255,250,232,.5);
+  text-shadow: 0 1px 0 rgba(255,252,240,.55);
+  transition: background .16s, color .16s, border-color .16s, box-shadow .16s, transform .1s;
+}
+:root:is([data-pg-theme],:not([data-pg-theme])) body  .crt-subtab > em { color: #54400F; }
+:root:is([data-pg-theme],:not([data-pg-theme])) body  .crt-subtab:active { transform: translateY(1px); }
+:root:is([data-pg-theme],:not([data-pg-theme])) body  .crt-subtab.on {
+  color: #F6E3B0;
+  border-color: #E9C97F;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,0) 42%, rgba(0,0,0,.18) 100%),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.07) 0 1px, rgba(255,255,255,0) 1px 3px),
+    linear-gradient(180deg, #2C3F63 0%, #1C2943 55%, #121A2D 100%);
+  box-shadow: inset 0 1px 0 rgba(255,238,190,.6), inset 0 -2px 0 rgba(0,0,0,.45), 0 2px 0 #090F1C, 0 4px 10px rgba(8,14,28,.4), 0 0 0 1px rgba(233,201,127,.5);
+  text-shadow: 0 1px 1px rgba(0,0,0,.55);
+}
+:root:is([data-pg-theme],:not([data-pg-theme])) body  .crt-subtab.on > i { filter: none; }
+:root:is([data-pg-theme],:not([data-pg-theme])) body  .crt-subtab.on > em { color: #D8B96E; }
+:root:is([data-pg-theme],:not([data-pg-theme])) body  .crt-subtab.on > span { text-shadow: 0 1px 1px rgba(0,0,0,.55); }
+:root:is([data-pg-theme],:not([data-pg-theme])) body  .crt-subtab:focus-visible { outline: 3px solid #E9C97F; outline-offset: 2px; }
+
+/* ④-c 넓은 서브탭(트레이너·여권)과 3D 구술 고사장 탭 — 자체 금빛 규칙보다 우선 */
+:root:is([data-pg-theme],:not([data-pg-theme])) body  #tab-cert .crt-subtabs .crt-subtab.v24-wide.o3-wide-tab {
+  color: #3E2C10;
+  border: 1px solid rgba(112,84,34,.45);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.62) 0%, rgba(255,255,255,.10) 42%, rgba(90,64,20,.10) 100%),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.26) 0 1px, rgba(255,255,255,0) 1px 3px),
+    linear-gradient(180deg, #FBF4E0 0%, #EFE0BA 54%, #DEC78D 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.85), inset 0 -1px 0 rgba(90,66,20,.28), 0 1px 0 rgba(255,250,232,.5);
+  text-shadow: 0 1px 0 rgba(255,252,240,.55);
+}
+:root:is([data-pg-theme],:not([data-pg-theme])) body  #tab-cert .crt-subtabs .crt-subtab.v24-wide.o3-wide-tab.on {
+  color: #F6E3B0;
+  border-color: #E9C97F;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,0) 42%, rgba(0,0,0,.18) 100%),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.07) 0 1px, rgba(255,255,255,0) 1px 3px),
+    linear-gradient(180deg, #2C3F63 0%, #1C2943 55%, #121A2D 100%);
+  box-shadow: inset 0 1px 0 rgba(255,238,190,.6), inset 0 -2px 0 rgba(0,0,0,.45), 0 2px 0 #090F1C, 0 4px 10px rgba(8,14,28,.4), 0 0 0 1px rgba(233,201,127,.5);
+  text-shadow: 0 1px 1px rgba(0,0,0,.55);
+}
+
+/* ④-d crt-seg · crt-seg2 — 국가/협회 · 운동역학/운동생리학 메탈 배지 */
+:root:is([data-pg-theme],:not([data-pg-theme])) body  #tab-cert .crt-seg {
+  padding: 5px;
+  gap: 4px;
+  border-radius: 14px;
+  border: 1.5px solid #8B6C2B;
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.30) 0 1px, rgba(255,255,255,0) 1px 3px),
+    linear-gradient(180deg, #F1E2BD 0%, #E0C88F 52%, #C9AD6B 100%);
+  box-shadow: inset 0 1px 0 #FFF8E2, inset 0 -2px 0 rgba(94,68,20,.32), 0 3px 8px rgba(58,36,8,.18);
+}
+:root:is([data-pg-theme],:not([data-pg-theme])) body  #tab-cert .crt-seg button {
+  border-radius: 10px;
+  border: 1px solid rgba(112,84,34,.45);
+  color: #3E2C10;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.62) 0%, rgba(255,255,255,.10) 42%, rgba(90,64,20,.10) 100%),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.26) 0 1px, rgba(255,255,255,0) 1px 3px),
+    linear-gradient(180deg, #FBF4E0 0%, #EFE0BA 54%, #DEC78D 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.85), inset 0 -1px 0 rgba(90,66,20,.28), 0 1px 0 rgba(255,250,232,.5);
+  text-shadow: 0 1px 0 rgba(255,252,240,.55);
+  transition: background .16s, color .16s, border-color .16s, box-shadow .16s, transform .1s;
+}
+:root:is([data-pg-theme],:not([data-pg-theme])) body  #tab-cert .crt-seg button:active { transform: translateY(1px); }
+:root:is([data-pg-theme],:not([data-pg-theme])) body  #tab-cert .crt-seg button.on {
+  color: #F6E3B0;
+  border-color: #E9C97F;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,0) 42%, rgba(0,0,0,.18) 100%),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.07) 0 1px, rgba(255,255,255,0) 1px 3px),
+    linear-gradient(180deg, #2C3F63 0%, #1C2943 55%, #121A2D 100%);
+  box-shadow: inset 0 1px 0 rgba(255,238,190,.6), inset 0 -2px 0 rgba(0,0,0,.45), 0 2px 0 #090F1C, 0 4px 10px rgba(8,14,28,.4), 0 0 0 1px rgba(233,201,127,.5);
+  text-shadow: 0 1px 1px rgba(0,0,0,.55);
+}
+:root:is([data-pg-theme],:not([data-pg-theme])) body  #tab-cert .crt-seg button:focus-visible { outline: 3px solid #E9C97F; outline-offset: 2px; }
+
+/* ④-e crt-cueseg — 작은 금속 메달 칩 (정의 / 판정 / 처치 / 벌타) */
+:root:is([data-pg-theme],:not([data-pg-theme])) body  #tab-cert .crt-cueseg i {
+  padding: 3px 7px;
+  color: #3E2C10;
+  border: 1px solid rgba(112,84,34,.5);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.5) 0%, rgba(255,255,255,0) 48%, rgba(90,64,20,.12) 100%),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.22) 0 1px, rgba(255,255,255,0) 1px 3px),
+    linear-gradient(180deg, #F6ECD2 0%, #E4CFA0 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.8), 0 1px 0 rgba(110,82,32,.4);
+  text-shadow: 0 1px 0 rgba(255,252,240,.5);
+}
+:root:is([data-pg-theme],:not([data-pg-theme])) body  #tab-cert .crt-cueseg i.on {
+  color: #F6E3B0;
+  border-color: #E0BE74;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,0) 42%, rgba(0,0,0,.18) 100%),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.07) 0 1px, rgba(255,255,255,0) 1px 3px),
+    linear-gradient(180deg, #2C3F63 0%, #1C2943 55%, #121A2D 100%);
+  box-shadow: inset 0 1px 0 rgba(255,238,190,.55), 0 0 0 1px rgba(224,190,116,.45), 0 1px 0 #0A101F;
+  text-shadow: 0 1px 1px rgba(0,0,0,.5);
+}
+:root:is([data-pg-theme],:not([data-pg-theme])) body  #tab-cert .crt-cueseg i.past {
+  color: #4E3D1F;
+  border-color: #C0AA76;
+  background: linear-gradient(180deg, #EDE3CB 0%, #D9C9A4 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.6);
+  text-shadow: none;
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   좁은 화면(≤370px) 미세 조정 — 줄바꿈·잘림·가로 넘침 0
+   ────────────────────────────────────────────────────────────────────────── */
+@media (max-width: 370px) {
+  :root:is([data-pg-theme],:not([data-pg-theme])) body  .crt-subtabs { padding: 9px 11px 8px; gap: 3px; }
+  :root:is([data-pg-theme],:not([data-pg-theme])) body  #tab-school .i3b-segbtn { font-size: 12px; }
+  /* 340px 에서도 조당 인원 + 부부 한 줄 유지 — 트레이·키캡 여백을 조금 줄인다 */
+  :root:is([data-pg-theme],:not([data-pg-theme])) body  #tab-draw .dhq-seg { padding: 3px; gap: 3px; }
+  :root:is([data-pg-theme],:not([data-pg-theme])) body  #tab-draw .dhq-seg button { padding: 0 5px; font-size: 10.5px; }
+}
+
+</style>
 </body>
 </html>
