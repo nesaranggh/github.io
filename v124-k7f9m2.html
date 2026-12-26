@@ -1,3 +1,13 @@
+<!-- v2.79 : ⬅️ 뒤로가기 스크롤 위치 복원 핫픽스 — 직전 화면 + 그 스크롤 위치 그대로 (2026-12-27)
+     ① 원인 — pgNavSnap() 이 탭·공략 상태만 저장하고 window.scrollY · .tabs.scrollLeft 를 저장하지 않았고, switchTab() 이 늘 맨 위로
+        window.scrollTo(0) 을 해서, 홈 포털 아래쪽(예약·투어 허브)에서 10 예약·11 투어로 들어갔다 뒤로가기를 누르면
+        pgNavRestore() 가 홈 포털은 되돌리지만 스크롤은 맨 위('무엇을 시작할까요?')로 튕기던 문제.
+     ② 고침 — pgNavSnap() 에 scrollY · tabsScroll 를 함께 저장(화면 키 pgNavKey() 에는 넣지 않아 스크롤만 다른 같은 화면이 겹쳐 쌓이지 않음).
+        pgNavRestore() 가 탭을 되살린 뒤 pgNavRestoreScroll() 로 그 화면의 세로 스크롤·탭 줄 가로 스크롤을 되돌립니다
+        (즉시 → 다음 프레임 → 60ms·240ms 확인, 그사이 사용자가 직접 스크롤했으면 덮어쓰지 않음).
+     ③ 10 예약(#pgHubFrame·srcdoc) 안에는 자체 히스토리 조작이 없어 뒤로가기는 부모 popstate 로 그대로 와서
+        PG_NAV_STACK(portal) → 홈 포털 + 그 스크롤 위치로 끝납니다(Playwright 실측). 11 투어(pgTourBack)·1~12 다른 탭 회귀 0.
+     ④ v2.78 의 9 아카데미·3D 스윙 스튜디오·etrTarget 그대로. v124-k7f9m2.html · sw.js 만 수정. v2.79 / sw v289 -->
 <!-- v2.78 : 🏌️ 9 아카데미 개명 + 3D 스윙 스튜디오 현실감 전면 재구성 (2026-12-26)
      ① 9 학교 → 9 아카데미 (UI 문구만 — DOM id·JS 키·CSS 클래스·localStorage 키 무수정)
         상단 탭(`9 아카데미`) · 홈 포털 카드(`아카데미 · 공략` / `9 아카데미 →` / `잡학 · 명품 17곳 공략 · 3D 스윙 아카데미` / 칩 `9 아카데미`) ·
@@ -14192,7 +14202,7 @@ html:not([data-pg-theme]) body.pg-portal-on .header .sub-status {
   <div class="header-top">
     <img class="brand-logo" src="icons/icon-pro-header.png?v=182" alt="파크골프 AI 프로 — 골드 월계관 마스터스 메달리언" width="40" height="40" decoding="async">
     <div class="title" id="headerTitle">파크골프 경기위원장 조편성</div>
-    <span class="badge-ver">v2.78</span>
+    <span class="badge-ver">v2.79</span>
   </div>
   <div class="sub-status" id="headerStatus">참석 0명 · 선택 홀 0개 · 직전 이력 없음</div>
 </div>
@@ -14328,7 +14338,7 @@ html:not([data-pg-theme]) body.pg-portal-on .header .sub-status {
         </div>
         <div class="mbr-board-hd">
           <span class="mbr-kick">CLUBHOUSE · CLASSIC GREEN</span>
-          <span class="mbr-vol" id="mbrVol">v2.78</span>
+          <span class="mbr-vol" id="mbrVol">v2.79</span>
         </div>
         <!-- v1.52b : 🎒 초등학교 가을 운동회 간판 — 만국기 줄 · 청팀/백팀 간판 글씨 · 석회 트랙선 · 단풍잎·호루라기 (전부 인라인 SVG) -->
                 <h2 class="mbr-sign" aria-label="클럽하우스 출석·출전 명단">
@@ -58386,7 +58396,13 @@ function pgNavSnap() {
   try { sel = (typeof stgSelSlug === "string") ? stgSelSlug : ""; } catch (e) {}
   let sub = "";
   try { sub = (typeof stgSubNow === "string") ? stgSubNow : ""; } catch (e) {}
-  return { tab: pgActiveTabName(), slug: cur.slug, ckey: cur.ckey, h: cur.h, open: open, s3d: s3, shot: shot, schl: schl, pod: pod, sel: sel, sub: sub };
+  /* v2.79 : ⬅️ 뒤로가기 스크롤 위치 복원 — 그 화면의 세로 스크롤(window.scrollY)과 탭 줄 가로 스크롤(.tabs.scrollLeft)도 함께 기억한다.
+     pgNavKey() 에는 넣지 않는다 — 스크롤만 다른 같은 화면이 뒤로가기 스택에 겹쳐 쌓이지 않게. */
+  let sy = 0;
+  try { sy = Math.round(window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0); } catch (e) {}
+  let tsl = 0;
+  try { const tb = document.querySelector(".tabs"); if (tb) tsl = Math.round(tb.scrollLeft || 0); } catch (e) {}
+  return { tab: pgActiveTabName(), slug: cur.slug, ckey: cur.ckey, h: cur.h, open: open, s3d: s3, shot: shot, schl: schl, pod: pod, sel: sel, sub: sub, scrollY: sy, tabsScroll: tsl };
 }
 
 function pgNavKey(s) {
@@ -58460,6 +58476,39 @@ function pgNavRestore(s) {
   } finally {
     __pgRestoringNav = false;
   }
+  /* v2.79 : ⬅️ 뒤로가기 — 되살린 화면의 스크롤 위치(세로·탭 줄 가로)까지 그대로 되돌린다 */
+  try { pgNavRestoreScroll(s); } catch (e) {}
+}
+
+/* v2.79 : ⬅️ 뒤로가기 스크롤 위치 복원 — switchTab() 이 window.scrollTo(0) 으로 맨 위로 보낸 뒤라
+   화면을 다 되살린 다음 그 화면의 스크롤 위치로 되돌린다. 바로 → 다음 프레임 → 잠시 뒤(60ms·240ms)에
+   한 번 더 확인해 모바일 주소창·레이아웃 변화에도 확실히 안착시키되, 그사이 사용자가 직접 스크롤했으면
+   덮어쓰지 않는다. */
+function pgNavRestoreScroll(s) {
+  if (!s || typeof s.scrollY !== "number") return;
+  const targetY = Math.max(0, Math.round(s.scrollY || 0));
+  const targetX = Math.max(0, Math.round(Number(s.tabsScroll) || 0));
+  if (targetY <= 0 && targetX <= 0) return;      /* 맨 위면 switchTab 이 이미 해 둔 그대로 */
+  const tabsEl = document.querySelector(".tabs");
+  let lastSet = -1;
+  const put = function () {
+    try { window.scrollTo({ top: targetY, left: window.scrollX || 0, behavior: "auto" }); }
+    catch (e) { try { window.scrollTo(0, targetY); } catch (e2) {} }
+    if (tabsEl) { try { tabsEl.scrollLeft = targetX; } catch (e) {} }
+    try { lastSet = Math.round(window.scrollY || document.documentElement.scrollTop || 0); } catch (e) {}
+  };
+  put();
+  try { requestAnimationFrame(put); } catch (e) {}
+  [60, 240].forEach(function (ms) {
+    setTimeout(function () {
+      let cur = 0;
+      try { cur = Math.round(window.scrollY || document.documentElement.scrollTop || 0); } catch (e) {}
+      if (Math.abs(cur - lastSet) > 3) return;     /* 그사이 사용자가 직접 스크롤 → 그대로 둔다 */
+      const xNow = tabsEl ? Math.round(tabsEl.scrollLeft || 0) : targetX;
+      if (Math.abs(cur - targetY) <= 2 && Math.abs(xNow - targetX) <= 1) return;
+      put();
+    }, ms);
+  });
 }
 
 /* v2.27 : 뒤로가기 한 겹 — 모달이 아닌 겹(테마 고르기 판·저작권 안내 시트·구장 목록·1 명단 타일 서랍)을
@@ -84051,7 +84100,7 @@ html[data-pg-theme="h8"] .field-label{ color:#14533A !important; }
       </section>
     </div>
     <div class="pgt-sheet-ft">
-      <span class="ver">© 2026 파크골프슈퍼마니아 · v2.78</span>
+      <span class="ver">© 2026 파크골프슈퍼마니아 · v2.79</span>
       <button type="button" class="pgt-ok" onclick="pgThemeInfoClose()">확인했습니다</button>
     </div>
   </div>
@@ -97464,7 +97513,7 @@ html[data-pg-theme="p9"] .sg-p9{ display:flex; }
    ============================================================================ */
 (function () {
   "use strict";
-  var VER = "v2.78";                       /* 빌드할 때 v1.70b / v2.57 로 바꿔 넣는다 */
+  var VER = "v2.79";                       /* 빌드할 때 v1.70b / v2.57 로 바꿔 넣는다 */
   var K_STATE = "parkgolf_draw_v1_state";
   var K_SYNC = "parkgolf_sync_v264";          /* v2.66 : 🤝 인수인계 — 구글 시트 웹 앱 주소(api)가 사는 곳 */
   var K_SAFE = "parkgolf_safe_state_v1";
