@@ -1,3 +1,21 @@
+<!-- v2.78 : 🏌️ 9 아카데미 개명 + 3D 스윙 스튜디오 현실감 전면 재구성 (2026-12-26)
+     ① 9 학교 → 9 아카데미 (UI 문구만 — DOM id·JS 키·CSS 클래스·localStorage 키 무수정)
+        상단 탭(`9 아카데미`) · 홈 포털 카드(`아카데미 · 공략` / `9 아카데미 →` / `잡학 · 명품 17곳 공략 · 3D 스윙 아카데미` / 칩 `9 아카데미`) ·
+        아카데미 탭 안내 문구(아카데미 룰 퀴즈 · 아카데미 기록 · 아카데미 레슨 보기) 통일. 340px 줄바꿈·잘림·가로 넘침 0.
+     ② 3D 스윙 스튜디오 전면 재구성 (Three.js 씬·아바타·클럽·리듬·배경)
+        · 성인 7.3등신 골퍼 — 구형 관절(어깨·팔꿈치·손목·엉덩이·무릎)·매끄러운 원통 뼈로 빈틈없이 연결, 폴로 카라·조끼 라인·벨트·골프 바지·골프화 밑창·모자 바이저·왼손 글러브.
+          양팔 2뼈 IK — 양손이 그립 위에 고정(왼손 위·오른손 아래 3.5cm), 왼팔 수평→탑→임팩트→피니시 내내 그립에 붙어 움직임.
+        · 파크골프 실물 고증 — 딤플 없는 60mm 파크골프공(빨강/노랑), 물방울 D자 퍼시몬 우드 헤드 + 수직 카본 페이스(은색 4핀) + 바닥 황동 솔 + 금테 페룰 + 테이퍼 카본 샤프트 + 고무 그립.
+          페이스 높이 64mm(60mm×1.07) · 채 길이 0.86m 그대로 임팩트 때 헤드가 공 한가운데에 닿는다.
+        · Fast-to-Pause 리듬(3.6초/1.0×): 어드레스 → 왼팔 수평 0.16(0.58초, 경쾌) → 백스윙 톱 0.30(1.08초) → 탑 찰나 멈춤 0.30~0.425(0.45초 · 골드→에메랄드 펄스 링 + `탑 멈춤!` 배지 + HUD 칩)
+          → 골반 선행 전환(어깨·골반 회전 분리) → 임팩트 0.56(2.02초) → 피니시 0.72(2.59초) → 여유 정지(1.00). 템포 2.2:1 표시.
+        · 지저분한 3색 네온 호 폐기 → 몸 뒤 얇은 단일 스윙 아크 리본(하늘빛→골드→에메랄드→연보라 그라데이션) + 절제된 기준선(척추각선·바닥 목표선, 가상 벽은 ① 시나리오만).
+        · 맑은 낮 스크린 파크골프장 — 하늘 그라데이션·구름·먼 산·나무 숲 + 깎은 잔디 줄무늬 페어웨이 + 선명한 그린 티 매트 + 원근 나무 + 먼 홀컵·빨간 깃발 + 자연광 그림자.
+        · 첫발 후 60mm 공이 임팩트 뒤 짧게 떠서 페어웨이를 굴러가고, 임팩트 링이 짧게 번쩍.
+        · 카메라 프레이밍 — 머리~발끝~클럽 탑~피니시~공 굴러감 전체가 화면 안에, HUD 칩이 머리를 가리지 않게.
+     ③ 기존 기능 전부 유지 — 4대 교정 시나리오·나란히/겹쳐 보기·FO/DTL/Side/Top/360° 시점·0.25×/0.5×/1.0× 속도·P1~P6 스크러버·촬영·MediaPipe 분석·보관함·교실 TV.
+     ④ 🔟 예약 · 1️⃣1️⃣ 투어 헤더 — 테마 룰 그라데이션(::after)이 헤더를 덮어 '참가 0/0명' 요약 줄이 흐려지던 것: 다른 탭처럼 ::after 숨김 → 테마 헤더 바탕·잉크로 대비 ≥4.5:1.
+     ⑤ v2.77 복구(10 예약·11 투어·etrTarget·div 밸런스) 그대로. v124-k7f9m2.html · sw.js 만 수정. v2.78 / sw v288 -->
 <!-- v2.76 : 🎛️ 3단계 세부 메뉴 — 영역별 4계열 개성 디자인 (2026-12-26)
      ① 경기 운영 계열(1 명단·2 규칙·3 조편성·동기화·초간단·세미/공식 시트·실기 트레이너) — 타건감 있는 매트 키캡(Tactile Keycap).
         어두운 그래파이트 키보드 판 위에 PBT 회색 키캡(상단 하이라이트·미세 텍스처·하단 3px 입체 립·:active 2px 눌림),
@@ -14174,7 +14192,7 @@ html:not([data-pg-theme]) body.pg-portal-on .header .sub-status {
   <div class="header-top">
     <img class="brand-logo" src="icons/icon-pro-header.png?v=182" alt="파크골프 AI 프로 — 골드 월계관 마스터스 메달리언" width="40" height="40" decoding="async">
     <div class="title" id="headerTitle">파크골프 경기위원장 조편성</div>
-    <span class="badge-ver">v2.77</span>
+    <span class="badge-ver">v2.78</span>
   </div>
   <div class="sub-status" id="headerStatus">참석 0명 · 선택 홀 0개 · 직전 이력 없음</div>
 </div>
@@ -14192,7 +14210,7 @@ html:not([data-pg-theme]) body.pg-portal-on .header .sub-status {
   <button class="tab-btn" data-tab="history" onclick="switchTab('history')"><i>6</i>기록</button>
   <button class="tab-btn" data-tab="facts" onclick="switchTab('facts')"><i>7</i>잡학</button>
   <button class="tab-btn" data-tab="strategy" onclick="switchTab('strategy')"><i>8</i>공략</button>
-  <button class="tab-btn" data-tab="school" onclick="switchTab('school')"><i>9</i>학교</button>
+  <button class="tab-btn" data-tab="school" onclick="switchTab('school')"><i>9</i>아카데미</button>
   <button class="tab-btn" data-tab="hub" onclick="switchTab('hub')"><i>10</i>예약</button>
   <button class="tab-btn" data-tab="tour" onclick="switchTab('tour')"><i>11</i>투어</button>
   <button class="tab-btn" data-tab="cert" onclick="switchTab('cert')"><i>🎓 12</i>자격증</button>
@@ -14227,17 +14245,17 @@ html:not([data-pg-theme]) body.pg-portal-on .header .sub-status {
       </section>
 
       <section class="pgp-card" aria-labelledby="pgpH2">
-        <button type="button" class="pgp-main" onclick="pgPortalGo('school')" aria-label="교육 공략 탭으로 이동">
+        <button type="button" class="pgp-main" onclick="pgPortalGo('school')" aria-label="아카데미 공략 탭으로 이동">
           <span class="pgp-ico" aria-hidden="true">🏫</span>
           <span class="pgp-tt">
-            <span class="pgp-tt-row"><span class="pgp-h" id="pgpH2">교육 · 공략</span><span class="pgp-go">9 학교 →</span></span>
-            <span class="pgp-desc">잡학 · 명품 17곳 공략 · 3D 스윙 학교</span>
+            <span class="pgp-tt-row"><span class="pgp-h" id="pgpH2">아카데미 · 공략</span><span class="pgp-go">9 아카데미 →</span></span>
+            <span class="pgp-desc">잡학 · 명품 17곳 공략 · 3D 스윙 아카데미</span>
           </span>
         </button>
         <div class="pgp-chips" style="--pgp-cols:3">
           <button type="button" class="pgp-chip pgp-c7" onclick="pgPortalGo('facts')" aria-label="7 잡학 탭으로 이동"><span class="pgp-ci" aria-hidden="true">💡</span><span class="pgp-cb"><i>7</i>잡학</span></button>
           <button type="button" class="pgp-chip pgp-c8" onclick="pgPortalGo('strategy')" aria-label="8 공략 탭으로 이동"><span class="pgp-ci" aria-hidden="true">🗺️</span><span class="pgp-cb"><i>8</i>공략</span></button>
-          <button type="button" class="pgp-chip pgp-c9" onclick="pgPortalGo('school')" aria-label="9 학교 탭으로 이동"><span class="pgp-ci" aria-hidden="true">🏫</span><span class="pgp-cb"><i>9</i>학교</span></button>
+          <button type="button" class="pgp-chip pgp-c9" onclick="pgPortalGo('school')" aria-label="9 아카데미 탭으로 이동"><span class="pgp-ci" aria-hidden="true">🏫</span><span class="pgp-cb"><i>9</i>아카데미</span></button>
         </div>
       </section>
 
@@ -14310,7 +14328,7 @@ html:not([data-pg-theme]) body.pg-portal-on .header .sub-status {
         </div>
         <div class="mbr-board-hd">
           <span class="mbr-kick">CLUBHOUSE · CLASSIC GREEN</span>
-          <span class="mbr-vol" id="mbrVol">v2.77</span>
+          <span class="mbr-vol" id="mbrVol">v2.78</span>
         </div>
         <!-- v1.52b : 🎒 초등학교 가을 운동회 간판 — 만국기 줄 · 청팀/백팀 간판 글씨 · 석회 트랙선 · 단풍잎·호루라기 (전부 인라인 SVG) -->
                 <h2 class="mbr-sign" aria-label="클럽하우스 출석·출전 명단">
@@ -15698,7 +15716,7 @@ html:not([data-pg-theme]) body.pg-portal-on .header .sub-status {
     </section>
 
     <div class="aca-lab"><b>1</b>강의·기능 바로 가기</div>
-    <nav class="aca-keys" id="acaKeys" aria-label="학교 탭 기능 바로 가기"></nav>
+    <nav class="aca-keys" id="acaKeys" aria-label="아카데미 탭 기능 바로 가기"></nav>
 
     <div class="aca-lab"><b>2</b>코치 노트</div>
     <div class="aca-note" id="acaNote">
@@ -15726,8 +15744,8 @@ html:not([data-pg-theme]) body.pg-portal-on .header .sub-status {
     <!-- v1.78 : 🏌️ 3D 입체 스윙 스튜디오 (기존 2D 스크린 진단 카드를 전면 교체) -->
     <div class="card s3d-card" id="swgCard">
       <div class="s3d-head">
-        <div class="t">🏌️ 3D 입체 스윙 스튜디오<span class="n">v1.78 신규</span></div>
-        <p>손가락으로 <b>360° 돌려 보는 입체 골퍼</b>와 원목 파크골프채로 <b>오류 동작 vs 모범 동작</b>을 나란히·겹쳐 비교합니다. 폰 한 대로 <b>촬영 → 관절 분석 → 내 스윙 3D 변환</b>까지 이어집니다.</p>
+        <div class="t">🏌️ 3D 입체 스윙 스튜디오<span class="n">v2.78 개편</span></div>
+        <p>성인 비율 <b>입체 골퍼</b>가 <b>퍼시몬 파크골프채</b>와 <b>60mm 파크골프공</b>으로 <b>오류 동작 vs 모범 동작</b>을 나란히·겹쳐 보여 줍니다. <b>왼팔 수평까지 빠르게 → 탑 0.45초 멈춤 → 하체 선행</b> 리듬을 맑은 야외 무대에서 360° 돌려 보고, 폰 한 대로 <b>촬영 → 관절 분석 → 내 스윙 3D 변환</b>까지 이어집니다.</p>
       </div>
       <div class="s3d-body">
         <div class="s3d-tabs" id="s3dTabs">
@@ -15746,6 +15764,7 @@ html:not([data-pg-theme]) body.pg-portal-on .header .sub-status {
             <div class="s3d-scn-tag" id="s3dScnTag">① 배치기 vs 벽 대고 힙 회전</div>
             <div class="s3d-badge" id="s3dBadge">끌어서 360° 회전 · 두 손가락 확대</div>
             <div class="s3d-loading" id="s3dLoading"><div class="spin"></div><span>3D 엔진을 불러오는 중…</span></div>
+            <div class="s3d-topbadge" id="s3dTopBadge" aria-hidden="true"><b>탑 멈춤!</b><span>0.45초 호흡</span><i><em id="s3dTopBar"></em></i></div>
           </div>
           <div class="s3d-views" id="s3dViews"></div>
           <div class="s3d-modes" id="s3dModes"></div>
@@ -16044,7 +16063,7 @@ html:not([data-pg-theme]) body.pg-portal-on .header .sub-status {
     <label>수료 인원<input type="number" inputmode="numeric" id="repDone" min="0" max="999"></label>
     <label>안전사고<input type="number" inputmode="numeric" id="repAccident" min="0" max="99"></label>
   </div>
-  <p class="rep-note">안전 체크 횟수·이행률·OX 정답률은 위 🛡️ 안전 체크와 🎓 AI 학교 기록에서, 1·4주차 수치는 위 📈 기록에서 자동으로 들어갑니다.</p>
+  <p class="rep-note">안전 체크 횟수·이행률·OX 정답률은 위 🛡️ 안전 체크와 🎓 아카데미 기록에서, 1·4주차 수치는 위 📈 기록에서 자동으로 들어갑니다.</p>
   <button class="rep-build" onclick="repBuild()">📋 4주 운영 성과 보고서 1장 만들기</button>
 </div>
 
@@ -17973,7 +17992,7 @@ html:not([data-pg-theme]) body.pg-portal-on .header .sub-status {
     <div id="aiRxBody"></div>
     <div class="btn-row">
       <button class="btn btn-primary" style="flex:1" onclick="aiRxCopy()">💬 카톡으로 복사</button>
-      <button class="btn btn-soft" onclick="aiRxGoSchool()">🎓 AI 학교 레슨 보기</button>
+      <button class="btn btn-soft" onclick="aiRxGoSchool()">🎓 아카데미 레슨 보기</button>
     </div>
     <p class="hint" style="margin-top:8px;">진단은 입력한 타수와 구장 코스표(파)를 비교한 결과입니다. 파3·파4·파5 평균을 비우면 코스별 오버파와 OB로만 진단합니다.</p>
   </div>
@@ -62212,7 +62231,7 @@ function sftPaintBoard() {
       '<div class="sft-stamps sft-lstamps" style="margin-top:6px;">' + lessonsHtml + "</div>" +
       '<div class="sft-quizrow">' +
         '<div class="sft-quizbox"><b>복습 OX 퀴즈</b><span>' + qrBest + " / " + qrT + '</span><i>' + (qrBest ? "최고 점수" : "복습 STEP에서 풀기") + "</i></div>" +
-        '<div class="sft-quizbox"><b>AI 학교 룰 퀴즈</b><span>' + schBest + " / " + schT + '</span><i>' + (schBest ? "최고 점수" : "10문항 풀기") + "</i></div>" +
+        '<div class="sft-quizbox"><b>아카데미 룰 퀴즈</b><span>' + schBest + " / " + schT + '</span><i>' + (schBest ? "최고 점수" : "10문항 풀기") + "</i></div>" +
       "</div>" +
       '<button class="sft-certbtn' + (canCert ? "" : " locked") + '" onclick="sftOpenCert()">' +
         (canCert ? "🏅 " + (sftRec.demo ? "[시연] " : "") + "안전·룰 교육 수료증 보기" : "🔒 4주를 채우면 수료증이 열립니다 (" + doneW + "/4주)") +
@@ -62360,7 +62379,7 @@ function sftOpenTrack(lv) {
   if (sftState.inQr) {
     var cur = (typeof qrxCurP !== "undefined" && qrxCurP) ? qrxCurP.lv : "";
     if (cur && cur !== lv) {
-      showToast("오늘 수업은 " + ((QRX_TRACKS[cur] || {}).n || "다른 레슨") + "입니다. 이 레슨은 전체 앱의 🎓 AI 학교에서 볼 수 있습니다.", 3400);
+      showToast("오늘 수업은 " + ((QRX_TRACKS[cur] || {}).n || "다른 레슨") + "입니다. 이 레슨은 전체 앱의 🎓 아카데미에서 볼 수 있습니다.", 3400);
       return;
     }
     var body = document.getElementById("qrRevBody");
@@ -68772,7 +68791,7 @@ function pgShowOpenBar(url) {
     <!-- 6단계 -->
     <div class="cls-pane" data-pane="6">
       <h2 class="cls-h">6단계 · 3D 입체 스윙 스튜디오</h2>
-      <p class="cls-sub"><b>3D 입체 스윙 스튜디오</b>를 큰 화면으로 띄웁니다. 오류 동작과 모범 동작을 <b>나란히·겹쳐</b> 360° 돌려 보고, <b>3색 궤적 리본·체중 발판·핵심 수치</b>를 함께 확인하세요. 큰 화면이라 자세가 또렷하게 보입니다.</p>
+      <p class="cls-sub"><b>3D 입체 스윙 스튜디오</b>를 큰 화면으로 띄웁니다. 오류 동작과 모범 동작을 <b>나란히·겹쳐</b> 360° 돌려 보고, <b>절제된 스윙 아크 리본·척추 기준선·핵심 수치</b>를 함께 확인하세요. 큰 화면이라 자세가 또렷하게 보입니다.</p>
       <div class="cls-swing">
         <canvas id="swgBigCanvas" aria-label="교실 TV용 스크린 스윙비전 화면"></canvas>
         <div class="cls-swing-fix" id="clsSwingFix"></div>
@@ -69433,13 +69452,18 @@ var S3D_SCN = [
     why: "체중이 뒤에 있으면 채가 공에 닿기 전에 바닥을 칩니다. 왼발로 옮겨 디디면 채가 공부터 맞고 지나갑니다." }
 ];
 
+/* v2.78 : Fast-to-Pause 리듬 타임라인 — 한 바퀴 3.6초(1.0×) 기준
+   P1 어드레스 0.00 → P2 왼팔 수평 0.16(0.58초, 경쾌하게 가속) → P3 백스윙톱 0.30(1.08초)
+   → 탑 찰나 멈춤 0.30~0.425 (0.45초) → P4 다운스윙 0.46(하체 선행) → P5 임팩트 0.56(2.02초)
+   → P6 피니시 0.72(2.59초) → 여유 정지 1.00(3.60초) */
+var S3D_T = { cycle: 3.6, top: 0.30, holdEnd: 0.425, down: 0.46, impact: 0.56, finish: 0.72 };
 var S3D_PHASES = [
   { t: 0.00, k: "P1", n: "어드레스" },
-  { t: 0.18, k: "P2", n: "테이크백" },
-  { t: 0.42, k: "P3", n: "백스윙톱" },
-  { t: 0.52, k: "P4", n: "다운스윙" },
-  { t: 0.62, k: "P5", n: "임팩트" },
-  { t: 1.00, k: "P6", n: "피니시" }
+  { t: 0.16, k: "P2", n: "왼팔 수평" },
+  { t: 0.30, k: "P3", n: "백스윙톱" },
+  { t: 0.46, k: "P4", n: "다운스윙" },
+  { t: 0.56, k: "P5", n: "임팩트" },
+  { t: 0.72, k: "P6", n: "피니시" }
 ];
 
 var S3D_VIEWS = [
@@ -69451,20 +69475,22 @@ var S3D_VIEWS = [
 ];
 
 var S3D_PAL = {
-  model: { skin: 0xe9b98f, shirt: 0x10b981, shirt2: 0x0b7a5a, pants: 0x1e293b, cap: 0xf8fafc, shoe: 0xf1f5f9, glove: 0xf8fafc, trim: 0xf6c453 },
-  err:   { skin: 0xe9b98f, shirt: 0xef4444, shirt2: 0xb91c1c, pants: 0x334155, cap: 0x1f2937, shoe: 0xe2e8f0, glove: 0xfee2e2, trim: 0xfca5a5 },
-  me:    { skin: 0xf0c9a6, shirt: 0x38bdf8, shirt2: 0x0e7490, pants: 0x1f2937, cap: 0xe2e8f0, shoe: 0xffffff, glove: 0xe6f6ff, trim: 0x38bdf8 }
+  model: { skin: 0xe8b78e, shirt: 0x10a574, shirt2: 0x0a6d52, pants: 0x24344a, cap: 0xf7fafc, shoe: 0xf8fafc, glove: 0xf8fafc, trim: 0xf2c14e },
+  err:   { skin: 0xe8b78e, shirt: 0xe23c3c, shirt2: 0x9c1c1c, pants: 0x2f3b4c, cap: 0x1f2937, shoe: 0xe2e8ef, glove: 0xf3dcdc, trim: 0xf6b0a6 },
+  me:    { skin: 0xf0c9a6, shirt: 0x2aa7f0, shirt2: 0x0d6ea8, pants: 0x223044, cap: 0xe8eef4, shoe: 0xffffff, glove: 0xeaf6ff, trim: 0x38bdf8 }
 };
 
-var S3D_BALL = { x: 0.26, y: 0.035, z: 0.30 };
+/* v2.78 : 딤플 없는 60mm 파크골프공 (지름 0.06m · 반지름 0.03m) — 티 매트 위(윗면 y=0.012)에 놓인다 */
+var S3D_BALL = { x: 0.26, y: 0.042, z: 0.30, r: 0.03 };
 /* 어드레스 기준 머리 위치(척추 30° · 회전 0°) — 머리 고정 계산용 */
 var S3D_HEAD0 = (function () {
   var bd = 30 * Math.PI / 180;
   var sd = { x: 0, y: Math.cos(bd), z: Math.sin(bd) };
-  var chest = { x: 0, y: 0.90 + sd.y * 0.46, z: -0.05 + sd.z * 0.46 };
+  var chest = { x: 0, y: 0.90 + sd.y * 0.46, z: -0.10 + sd.z * 0.46 };
   var neck = { x: chest.x + sd.x * 0.09, y: chest.y + sd.y * 0.09, z: chest.z + sd.z * 0.09 };
   return { x: neck.x + sd.x * 0.21, y: neck.y + sd.y * 0.21, z: neck.z + sd.z * 0.21 };
 })();
+/* 양손 그립 중심에서 채머리 중심까지 — 채의 실제 길이가 그대로 0.86m 라 임팩트 때 헤드가 공 한가운데 닿는다 */
 var S3D_CLUB_LEN = 0.86;
 
 var s3d = {
@@ -69691,11 +69717,11 @@ function s3dSetMode(k) {
   s3d.mode = k;
   s3dPaintScnUi();
   s3dRebuildGuides();
-  if (s3d.eng) s3dApplyView(s3d.view, true);
+  if (s3d.eng) s3dFrameCamera();
 }
 function s3dSetView(k) {
   s3d.view = k;
-  if (s3d.eng) { s3dApplyView(k, true); s3dTickPose(); }
+  if (s3d.eng) { s3dFrameCamera(); s3dTickPose(); }
   s3dPaintScnUi();
 }
 function s3dSetSpeed(v) {
@@ -69745,25 +69771,29 @@ function s3dKf(t, keys, mode) {
   return keys[n - 1][1];
 }
 
-/* 파크골프채 그립과 채머리 경로 (단위 m, 골퍼 정면 +z, 목표 +x) */
+/* 파크골프채 그립(양손 중심)과 채머리 중심 경로 (단위 m, 골퍼 정면 +z, 목표 +x)
+   v2.78 Fast-to-Pause — 0→0.16 왼팔 수평까지 경쾌하게 → 0.30 톱 → 0.30~0.425 0.45초 찰나 정지
+   → 0.49 하체 선행 다운스윙(채머리 지연) → 0.56 임팩트(공 한가운데) → 0.72 피니시 → 여유 정지 */
 var S3D_KF = [
-  { t: 0.00, g: [0.02, 0.86, 0.40], a: [0.26, 0.035, 0.30], m: "io" },
-  { t: 0.18, g: [0.03, 0.92, 0.50], a: [0.06, 0.16, 0.88], m: "io" },
-  { t: 0.42, g: [-0.06, 1.62, 0.06], a: [-0.55, 2.15, -0.40], m: "io" },
-  { t: 0.52, g: [-0.11, 1.26, 0.26], a: [-0.26, 0.62, -0.06], m: "in" },
-  { t: 0.62, g: [0.06, 0.90, 0.36], a: [0.26, 0.035, 0.30], m: "in" },
-  { t: 0.78, g: [0.17, 1.14, 0.28], a: [0.68, 0.60, 0.10], m: "out" },
-  { t: 1.00, g: [0.24, 1.36, 0.14], a: [0.70, 1.92, 0.04], m: "out" }
+  { t: 0.000, g: [0.00, 0.855, 0.44], a: [0.26, 0.042, 0.30], m: "io" },     /* 어드레스 */
+  { t: 0.160, g: [-0.48, 1.32, 0.03], a: [-0.72, 2.03, 0.02], m: "out" },   /* 왼팔 수평 — 왼팔을 곧게 펴고 경쾌하게 */
+  { t: 0.300, g: [-0.50, 1.58, -0.09], a: [-0.57, 2.22, -0.49], m: "io" },  /* 백스윙톱 */
+  { t: 0.425, g: [-0.50, 1.58, -0.09], a: [-0.57, 2.22, -0.49], m: "in" },  /* 탑 찰나 멈춤 0.45초 → 하체 선행 출발 */
+  { t: 0.490, g: [-0.02, 1.16, 0.34], a: [0.05, 0.58, -0.10], m: "in" },    /* 다운스윙 — 채머리가 뒤에 처진 채 가속 */
+  { t: 0.560, g: [0.24, 0.90, 0.42], a: [0.26, 0.042, 0.30], m: "out" },    /* 임팩트 — 공 한가운데 */
+  { t: 0.640, g: [0.42, 1.10, 0.28], a: [0.84, 0.68, 0.08], m: "out" },     /* 팔로스루 */
+  { t: 0.720, g: [0.52, 1.42, 0.10], a: [0.42, 2.18, -0.22], m: "io" },     /* 피니시 */
+  { t: 1.000, g: [0.52, 1.42, 0.10], a: [0.42, 2.18, -0.22], m: "io" }      /* 여유 정지 */
 ];
 function s3dPathPoint(t) {
-  var n = S3D_KF.length, a, b, u, m;
+  var n = S3D_KF.length, a, b, u = 0, m;
   if (t <= S3D_KF[0].t) { a = S3D_KF[0]; b = S3D_KF[0]; u = 0; }
   else if (t >= S3D_KF[n - 1].t) { a = S3D_KF[n - 1]; b = a; u = 0; }
   else {
     for (var i = 0; i < n - 1; i++) {
       if (t >= S3D_KF[i].t && t <= S3D_KF[i + 1].t) {
         a = S3D_KF[i]; b = S3D_KF[i + 1];
-        u = (t - a.t) / (b.t - a.t);
+        u = (b.t === a.t) ? 0 : (t - a.t) / (b.t - a.t);
         m = a.m;
         if (m === "in") u = u * u; else if (m === "out") u = 1 - (1 - u) * (1 - u); else u = u * u * (3 - 2 * u);
         break;
@@ -69782,21 +69812,21 @@ function s3dPathPoint(t) {
   };
 }
 
-/* 시나리오별 오류 파라미터 */
+/* 시나리오별 오류 파라미터 (v2.78 타임라인에 맞춘 구간) */
 function s3dFlaw(t, key) {
   var f = { hipFwd: 0, hipUp: 0, bendAdd: 0, headLift: 0, headTurn: 0, larmFold: 0, dig: 0, weightHold: 0, kneeOut: 0 };
   if (key === "ee") {
-    var p = s3dSmooth((t - 0.40) / 0.20);
+    var p = s3dSmooth((t - 0.425) / 0.135);
     f.hipFwd = 0.20 * p; f.hipUp = 0.05 * p; f.bendAdd = -11 * p; f.headLift = 0.30 * p;
   } else if (key === "head") {
-    var q = s3dSmooth((t - 0.44) / 0.14);
+    var q = s3dSmooth((t - 0.40) / 0.12);
     f.headLift = 1.0 * q; f.headTurn = 1.0 * q; f.bendAdd = -3 * q;
   } else if (key === "wing") {
-    var w = s3dSmooth((t - 0.50) / 0.09);
+    var w = s3dSmooth((t - 0.54) / 0.10);
     f.larmFold = 1.0 * w;
   } else if (key === "weight") {
-    var z = s3dSmooth((t - 0.42) / 0.16);
-    f.weightHold = 1.0 * z; f.dig = 1.0 * Math.exp(-Math.pow((t - 0.565) / 0.055, 2));
+    var z = s3dSmooth((t - 0.30) / 0.16);
+    f.weightHold = 1.0 * z; f.dig = 1.0 * Math.exp(-Math.pow((t - 0.505) / 0.050, 2));
   }
   return f;
 }
@@ -69831,21 +69861,27 @@ function s3dNorm(v) {
 }
 function s3dDist(a, b) { return Math.sqrt(Math.pow(a.x - b.x, 2) + Math.pow(a.y - b.y, 2) + Math.pow(a.z - b.z, 2)); }
 
-/* ---------- 자세 계산 ---------- */
+/* ---------- 자세 계산 (v2.78 : 성인 7.3등신 골퍼 · 골반 선행 힙 회전 · 양손 그립 고정 IK) ---------- */
+function s3dLerp3(a, b, u) { return { x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u, z: a.z + (b.z - a.z) * u }; }
 function s3dPose(t, key, isErr) {
   var f = isErr ? s3dFlaw(t, key) : { hipFwd: 0, hipUp: 0, bendAdd: 0, headLift: 0, headTurn: 0, larmFold: 0, dig: 0, weightHold: 0, kneeOut: 0 };
-  var turn = s3dKf(t, [[0, 0], [0.42, -42], [0.62, 26], [1.0, 58]]);
-  var bend = s3dKf(t, [[0, 30], [0.42, 34], [0.62, 30], [1.0, 22]]) + f.bendAdd;
-  var weight = s3dKf(t, [[0, 0.40], [0.42, 0.24], [0.62, 0.78], [1.0, 0.95]]);
+  /* 어깨(가슴) 회전과 골반 회전을 따로 — 다운스윙에서 골반이 먼저 돌아 하체 선행 전환이 눈에 보인다 */
+  var turn = s3dKf(t, [[0, 0], [0.16, -22], [0.30, -48], [0.425, -48], [0.56, 22], [0.72, 56], [1.0, 58]]);
+  var hipTurn = s3dKf(t, [[0, 0], [0.16, -14], [0.30, -34], [0.425, -34], [0.47, -4], [0.52, 20], [0.56, 28], [0.72, 52], [1.0, 54]]);
+  var bend = s3dKf(t, [[0, 30], [0.16, 32], [0.30, 36], [0.425, 36], [0.56, 30], [0.72, 24], [1.0, 22]]) + f.bendAdd;
+  var weight = s3dKf(t, [[0, 0.42], [0.16, 0.28], [0.30, 0.20], [0.425, 0.20], [0.50, 0.62], [0.56, 0.82], [0.72, 0.96], [1.0, 0.95]]);
   if (f.weightHold) weight = weight + (0.40 - weight) * f.weightHold;
-  var lat = s3dKf(t, [[0, 0], [0.42, -0.02], [0.62, 0.05], [1.0, 0.09]]);
+  var lat = s3dKf(t, [[0, 0], [0.16, -0.01], [0.30, -0.03], [0.425, -0.03], [0.56, 0.04], [0.72, 0.07], [1.0, 0.07]]);
+  var heelR = s3dKf(t, [[0, 0], [0.425, 0], [0.56, 0.05], [0.72, 0.17], [1.0, 0.17]]);
 
-  var th = turn * Math.PI / 180, bd = bend * Math.PI / 180;
+  var th = turn * Math.PI / 180, bd = bend * Math.PI / 180, hth = hipTurn * Math.PI / 180;
   var side = { x: Math.cos(th), y: 0, z: -Math.sin(th) };
   var facing = { x: Math.sin(th), y: 0, z: Math.cos(th) };
+  var hSide = { x: Math.cos(hth), y: 0, z: -Math.sin(hth) };
+  var hFace = { x: Math.sin(hth), y: 0, z: Math.cos(hth) };
   var spineDir = s3dNorm({ x: facing.x * Math.sin(bd), y: Math.cos(bd), z: facing.z * Math.sin(bd) });
 
-  var pelvis = { x: lat, y: 0.90 + f.hipUp, z: -0.05 + f.hipFwd };
+  var pelvis = { x: lat, y: 0.90 + f.hipUp, z: -0.10 + f.hipFwd };
   var chest = { x: pelvis.x + spineDir.x * 0.46, y: pelvis.y + spineDir.y * 0.46, z: pelvis.z + spineDir.z * 0.46 };
   var neck = { x: chest.x + spineDir.x * 0.09, y: chest.y + spineDir.y * 0.09, z: chest.z + spineDir.z * 0.09 };
   var up = { x: 0, y: 1, z: 0 };
@@ -69864,42 +69900,49 @@ function s3dPose(t, key, isErr) {
     z: headRaw.z + (h0.z - headRaw.z) * kHold - 0.02 * f.headTurn
   };
 
-  var shL = { x: chest.x + side.x * 0.175, y: chest.y + 0.02, z: chest.z + side.z * 0.175 };
-  var shR = { x: chest.x - side.x * 0.175, y: chest.y + 0.02, z: chest.z - side.z * 0.175 };
+  /* 어깨 기울기 — 왼 어깨(리드)가 살짝 높고 오른 어깨가 낮은 자연스러운 어드레스 */
+  var shL = { x: chest.x + side.x * 0.185, y: chest.y + 0.050, z: chest.z + side.z * 0.185 };
+  var shR = { x: chest.x - side.x * 0.185, y: chest.y - 0.010, z: chest.z - side.z * 0.185 };
 
-  /* 클럽 경로 */
+  /* 클럽 경로 — 그립 = 양손 중심, 채머리 중심 = 그립에서 정확히 S3D_CLUB_LEN(0.86m) */
   var cp = s3dPathPoint(t);
-  var grip = { x: cp.grip.x + lat * 0.35, y: cp.grip.y + f.hipUp * 0.55, z: cp.grip.z + f.hipFwd * 0.7 };
-  var cdir = { x: cp.dir.x, y: cp.dir.y, z: cp.dir.z };
-  var cHead = { x: grip.x + cdir.x * S3D_CLUB_LEN, y: grip.y + cdir.y * S3D_CLUB_LEN, z: grip.z + cdir.z * S3D_CLUB_LEN };
-  if (f.dig) {
-    cHead.x -= 0.11 * f.dig; cHead.y -= 0.055 * f.dig; cHead.z -= 0.02 * f.dig;
-    cdir = s3dNorm({ x: cHead.x - grip.x, y: cHead.y - grip.y, z: cHead.z - grip.z });
-  }
+  var grip = { x: cp.grip.x, y: cp.grip.y + f.hipUp * 0.55, z: cp.grip.z + f.hipFwd * 0.7 };
+  var cdir0 = s3dNorm({ x: cp.head.x - grip.x, y: cp.head.y - grip.y, z: cp.head.z - grip.z });
+  var aimH = { x: grip.x + cdir0.x * S3D_CLUB_LEN, y: grip.y + cdir0.y * S3D_CLUB_LEN, z: grip.z + cdir0.z * S3D_CLUB_LEN };
+  if (f.dig) { aimH.x -= 0.11 * f.dig; aimH.y -= 0.055 * f.dig; aimH.z -= 0.02 * f.dig; }
+  var cdir = s3dNorm({ x: aimH.x - grip.x, y: aimH.y - grip.y, z: aimH.z - grip.z });
 
-  /* 양팔 IK — 양손이 그립에 모이고, 팔꿈치는 바깥·뒤로 벌어진다 */
-  var poleL = { x: side.x * 0.95 - facing.x * 0.35, y: -0.18, z: side.z * 0.95 - facing.z * 0.35 };
-  var poleR = { x: -side.x * 0.95 - facing.x * 0.35, y: -0.18, z: -side.z * 0.95 - facing.z * 0.35 };
-  var aL = s3dIk(shL, grip, 0.30, 0.29, poleL);
-  var aR = s3dIk(shR, grip, 0.30, 0.29, poleR);
+  /* 양손을 그립 위에 고정 — 왼손(위)은 그립 끝 쪽, 오른손(아래)은 채머리 쪽으로 3.5cm 엇갈린다 */
+  var wrLt = { x: grip.x - cdir.x * 0.035, y: grip.y - cdir.y * 0.035, z: grip.z - cdir.z * 0.035 };
+  var wrRt = { x: grip.x + cdir.x * 0.035, y: grip.y + cdir.y * 0.035, z: grip.z + cdir.z * 0.035 };
+  if (f.dig) { wrLt.y -= 0.02 * f.dig; wrRt.y -= 0.02 * f.dig; }
+
+  /* 양팔 IK — 팔꿈치는 몸 바깥·뒤로. 임팩트에서 왼팔은 곧게, 백스윙 톱에서 오른팔은 접힌 채 따라 온다 */
+  var poleL = { x: side.x * 0.95 - facing.x * 0.45, y: -0.15, z: side.z * 0.95 - facing.z * 0.45 };
+  var poleR = { x: -side.x * 0.95 - facing.x * 0.45, y: -0.15, z: -side.z * 0.95 - facing.z * 0.45 };
+  var aL = s3dIk(shL, wrLt, 0.30, 0.29, poleL);
+  var aR = s3dIk(shR, wrRt, 0.30, 0.29, poleR);
   if (f.larmFold) {
     /* 치킨윙 — 왼팔꿈치가 바깥·위로 들리고 손이 몸쪽으로 당겨진다 */
     var k = f.larmFold;
-    aL.elbow.x += side.x * 0.10 * k; aL.elbow.z += side.z * 0.10 * k; aL.elbow.y += 0.12 * k;
-    aL.wrist.x -= side.x * 0.05 * k; aL.wrist.z -= side.z * 0.05 * k; aL.wrist.y += 0.02 * k;
+    aL.elbow.x += side.x * 0.12 * k; aL.elbow.z += side.z * 0.12 * k; aL.elbow.y += 0.13 * k;
+    aL.wrist.x -= side.x * 0.04 * k; aL.wrist.z -= side.z * 0.04 * k; aL.wrist.y += 0.02 * k;
   }
   var hands = { x: (aL.wrist.x + aR.wrist.x) / 2, y: (aL.wrist.y + aR.wrist.y) / 2, z: (aL.wrist.z + aR.wrist.z) / 2 };
   if (f.larmFold) { hands.x = aR.wrist.x; hands.y = aR.wrist.y; hands.z = aR.wrist.z; }
-  var cdir2 = s3dNorm({ x: cHead.x - hands.x, y: cHead.y - hands.y, z: cHead.z - hands.z });
+  var cdir2 = f.larmFold ? s3dNorm({ x: aimH.x - hands.x, y: aimH.y - hands.y, z: aimH.z - hands.z }) : cdir;
+  var cHead = { x: hands.x + cdir2.x * S3D_CLUB_LEN, y: hands.y + cdir2.y * S3D_CLUB_LEN, z: hands.z + cdir2.z * S3D_CLUB_LEN };
 
-  /* 다리 */
-  var anL = { x: 0.17, y: 0.075, z: 0.02 }, anR = { x: -0.17, y: 0.075, z: -0.02 };
-  var hipL = { x: pelvis.x + side.x * 0.105, y: pelvis.y - 0.04, z: pelvis.z + side.z * 0.105 };
-  var hipR = { x: pelvis.x - side.x * 0.105, y: pelvis.y - 0.04, z: pelvis.z - side.z * 0.105 };
-  var knL = { x: (hipL.x + anL.x) / 2 + facing.x * (0.02 + 0.05 * weight) + side.x * 0.02,
-              y: (hipL.y + anL.y) / 2 + 0.02, z: (hipL.z + anL.z) / 2 + facing.z * (0.02 + 0.05 * weight) + side.z * 0.02 };
-  var knR = { x: (hipR.x + anR.x) / 2 + facing.x * (0.02 + 0.05 * (1 - weight)) - side.x * 0.02,
-              y: (hipR.y + anR.y) / 2 + 0.02, z: (hipR.z + anR.z) / 2 + facing.z * (0.02 + 0.05 * (1 - weight)) - side.z * 0.02 };
+  /* 다리 — 발은 고정, 엉덩이·무릎은 골반 회전(hSide·hFace)을 먼저 쓴다 */
+  var anL = { x: 0.185, y: 0.075, z: 0.03 }, anR = { x: -0.185, y: 0.075, z: -0.03 };
+  var hipL = { x: pelvis.x + hSide.x * 0.105, y: pelvis.y - 0.045, z: pelvis.z + hSide.z * 0.105 };
+  var hipR = { x: pelvis.x - hSide.x * 0.105, y: pelvis.y - 0.045, z: pelvis.z - hSide.z * 0.105 };
+  var knL = { x: (hipL.x + anL.x) / 2 + hFace.x * (0.035 + 0.055 * weight) + hSide.x * 0.015,
+              y: (hipL.y + anL.y) / 2 + 0.015,
+              z: (hipL.z + anL.z) / 2 + hFace.z * (0.035 + 0.055 * weight) + hSide.z * 0.015 };
+  var knR = { x: (hipR.x + anR.x) / 2 + hFace.x * (0.035 + 0.055 * (1 - weight)) - hSide.x * 0.015,
+              y: (hipR.y + anR.y) / 2 + 0.015,
+              z: (hipR.z + anR.z) / 2 + hFace.z * (0.035 + 0.055 * (1 - weight)) - hSide.z * 0.015 };
 
   /* 정량 지표 */
   var spineAng = Math.acos(s3dClamp(spineDir.y, -1, 1)) * 180 / Math.PI;
@@ -69912,8 +69955,8 @@ function s3dPose(t, key, isErr) {
     shL: shL, shR: shR, elL: aL.elbow, elR: aR.elbow, wrL: aL.wrist, wrR: aR.wrist,
     hipL: hipL, hipR: hipR, knL: knL, knR: knR, anL: anL, anR: anR,
     hands: hands, grip: grip, clubDir: cdir2, clubHead: cHead,
-    side: side, facing: facing, turn: turn, bend: spineAng, weight: weight,
-    larm: larm, hipOut: (pelvis.z + 0.05) * 100, headMove: 0, flaw: f
+    side: side, facing: facing, turn: turn, hipTurn: hipTurn, heelR: heelR, bend: spineAng, weight: weight,
+    larm: larm, hipOut: (pelvis.z + 0.10) * 100, headMove: 0, flaw: f
   };
 }
 
@@ -69930,38 +69973,72 @@ function s3dRefPose() {
 /* =====================================================================
    Three.js 무대
    ===================================================================== */
+/* v2.78 : 맑은 낮 하늘 돔 텍스처 — 하늘 그라데이션 + 구름 + 먼 산·나무 숲 실루엣 (지평선은 캔버스 가운데 y=256) */
 function s3dMakeSkyTexture(TH) {
   var c = document.createElement("canvas");
-  c.width = 32; c.height = 256;
+  c.width = 1024; c.height = 512;
   var g = c.getContext("2d");
   var gr = g.createLinearGradient(0, 0, 0, 256);
-  gr.addColorStop(0, "#0a2230");
-  gr.addColorStop(0.48, "#0d3242");
-  gr.addColorStop(0.72, "#0f4655");
-  gr.addColorStop(1, "#08222b");
-  g.fillStyle = gr; g.fillRect(0, 0, 32, 256);
+  gr.addColorStop(0.00, "#3790e4");
+  gr.addColorStop(0.45, "#74bcf3");
+  gr.addColorStop(0.80, "#bfe2fb");
+  gr.addColorStop(1.00, "#eaf6ff");
+  g.fillStyle = gr; g.fillRect(0, 0, 1024, 256);
+  g.fillStyle = "#e3f1e0"; g.fillRect(0, 256, 1024, 256);
+  /* 부드러운 구름 */
+  var cloud = function (x, y, s, a) {
+    g.fillStyle = "rgba(255,255,255," + a + ")";
+    for (var i = 0; i < 5; i++) {
+      g.beginPath();
+      g.ellipse(x + (i - 2) * 26 * s, y + (i % 2 ? -7 : 4) * s, 34 * s, 15 * s, 0, 0, Math.PI * 2);
+      g.fill();
+    }
+  };
+  cloud(140, 96, 1.15, 0.82); cloud(420, 70, 0.85, 0.7); cloud(690, 112, 1.0, 0.78); cloud(905, 64, 0.8, 0.66);
+  cloud(300, 150, 0.6, 0.5); cloud(800, 160, 0.62, 0.45);
+  /* 먼 산 두 겹 (지평선 y=256 위) */
+  var hills = function (base, amp, col, seed) {
+    g.fillStyle = col;
+    g.beginPath(); g.moveTo(0, 256);
+    for (var x = 0; x <= 1024; x += 8) {
+      var y = base
+        - amp * (0.55 + 0.45 * Math.sin(x * 0.006 + seed))
+        - amp * 0.45 * Math.abs(Math.sin(x * 0.0145 + seed * 2.3))
+        - amp * 0.2 * Math.sin(x * 0.041 + seed * 4.1);
+      g.lineTo(x, y);
+    }
+    g.lineTo(1024, 256); g.closePath(); g.fill();
+  };
+  hills(236, 46, "#a7cfe2", 0.4);
+  hills(246, 30, "#8fc39c", 2.2);
+  /* 가까운 나무 숲 실루엣 — 작은 둥근 수관 */
+  g.fillStyle = "#6eab7e";
+  for (var x2 = 0; x2 < 1024; x2 += 9) {
+    var h = 9 + 7 * Math.abs(Math.sin(x2 * 0.07)) + 4 * Math.sin(x2 * 0.19);
+    g.beginPath(); g.arc(x2, 256 - h, 8 + 3 * Math.sin(x2 * 0.05), 0, Math.PI * 2); g.fill();
+  }
+  g.fillStyle = "#5e9a6e"; g.fillRect(0, 254, 1024, 6);
   var t = new TH.CanvasTexture(c);
   t.colorSpace = TH.SRGBColorSpace;
+  t.wrapS = TH.RepeatWrapping;
   return t;
 }
+/* 깎은 잔디 줄무늬 페어웨이 텍스처 (가로 4밴드) */
 function s3dMakeGrassTexture(TH) {
   var c = document.createElement("canvas");
   c.width = 512; c.height = 512;
   var g = c.getContext("2d");
-  g.fillStyle = "#1f6b46"; g.fillRect(0, 0, 512, 512);
-  for (var s = 0; s < 8; s++) {
-    g.fillStyle = (s % 2 ? "rgba(255,255,255,.055)" : "rgba(0,0,0,.05)");
-    g.fillRect(0, s * 64, 512, 32);
+  for (var s = 0; s < 4; s++) {
+    g.fillStyle = (s % 2 ? "#7ac65c" : "#6dbb50");
+    g.fillRect(0, s * 128, 512, 128);
   }
   for (var i = 0; i < 5200; i++) {
     var x = Math.random() * 512, y = Math.random() * 512;
-    var v = Math.random();
-    g.fillStyle = v > 0.55 ? "rgba(126,220,160,.16)" : "rgba(6,44,26,.22)";
+    g.fillStyle = Math.random() > 0.5 ? "rgba(226,250,184,.15)" : "rgba(28,96,44,.13)";
     g.fillRect(x, y, 2, 2 + Math.random() * 4);
   }
   var t = new TH.CanvasTexture(c);
   t.wrapS = t.wrapT = TH.RepeatWrapping;
-  t.repeat.set(6, 6);
   t.colorSpace = TH.SRGBColorSpace;
   return t;
 }
@@ -69972,292 +70049,394 @@ function s3dBuildEngine(TH, canvas) {
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = TH.PCFSoftShadowMap;
   if ("outputColorSpace" in renderer) renderer.outputColorSpace = TH.SRGBColorSpace;
-  if ("toneMapping" in TH) { renderer.toneMapping = TH.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.08; }
+  if ("toneMapping" in TH) { renderer.toneMapping = TH.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.02; }
 
   var scene = new TH.Scene();
-  scene.background = s3dMakeSkyTexture(TH);
-  scene.fog = new TH.Fog(0x0a2632, 9, 22);
+  scene.background = new TH.Color(0xcbe7fc);
+  scene.fog = new TH.Fog(0xdcefff, 26, 86);
 
-  var camera = new TH.PerspectiveCamera(42, 1, 0.1, 100);
-  camera.position.set(0.1, 1.45, 3.9);
+  var camera = new TH.PerspectiveCamera(42, 4 / 3, 0.08, 260);
+  camera.position.set(0.45, 1.7, 4.3);
 
-  var hemi = new TH.HemisphereLight(0xcdeffb, 0x143a2a, 1.15);
+  /* 맑은 낮 자연광 — 하늘·땅 반사광 + 햇빛 그림자 */
+  var hemi = new TH.HemisphereLight(0xe6f4ff, 0x5f9c55, 1.18);
   scene.add(hemi);
-  var key = new TH.DirectionalLight(0xffffff, 2.15);
-  key.position.set(3.2, 6.4, 3.6);
-  key.castShadow = true;
-  key.shadow.mapSize.width = 1024; key.shadow.mapSize.height = 1024;
-  key.shadow.camera.near = 0.5; key.shadow.camera.far = 18;
-  key.shadow.camera.left = -3.2; key.shadow.camera.right = 3.2;
-  key.shadow.camera.top = 3.4; key.shadow.camera.bottom = -2.2;
-  key.shadow.bias = -0.0009;
-  scene.add(key);
-  var rim = new TH.DirectionalLight(0x9ad9ff, 1.05);
-  rim.position.set(-4.2, 3.2, -3.4);
-  scene.add(rim);
-  var fill = new TH.DirectionalLight(0xffe6b0, 0.75);
-  fill.position.set(2.4, 1.2, -2.6);
+  var sun = new TH.DirectionalLight(0xfff4dc, 2.3);
+  sun.position.set(4.6, 9.2, 5.6);
+  sun.castShadow = true;
+  sun.shadow.mapSize.width = 1024; sun.shadow.mapSize.height = 1024;
+  sun.shadow.camera.near = 1; sun.shadow.camera.far = 28;
+  sun.shadow.camera.left = -4.6; sun.shadow.camera.right = 4.6;
+  sun.shadow.camera.top = 4.4; sun.shadow.camera.bottom = -2.6;
+  sun.shadow.bias = -0.0008;
+  sun.shadow.normalBias = 0.02;
+  scene.add(sun);
+  var fill = new TH.DirectionalLight(0xd4e9ff, 0.5);
+  fill.position.set(-4.6, 3.4, -3.6);
   scene.add(fill);
 
-  /* 땅 · 그린 타석 */
+  /* 하늘 돔 */
+  var sky = new TH.Mesh(
+    new TH.SphereGeometry(120, 32, 20),
+    new TH.MeshBasicMaterial({ map: s3dMakeSkyTexture(TH), side: TH.BackSide, fog: false, depthWrite: false })
+  );
+  scene.add(sky);
+
+  /* 잔디 — 넓은 잔디(조금 차분한 톤) + 깎은 줄무늬 페어웨이(선명) */
+  var grassTex = s3dMakeGrassTexture(TH);
+  grassTex.repeat.set(5, 5);
   var ground = new TH.Mesh(
-    new TH.PlaneGeometry(26, 26),
-    new TH.MeshStandardMaterial({ map: s3dMakeGrassTexture(TH), roughness: 0.95, metalness: 0.0, color: 0xffffff })
+    new TH.PlaneGeometry(90, 90),
+    new TH.MeshStandardMaterial({ map: grassTex, roughness: 0.96, metalness: 0.0, color: 0xdbe6d2 })
   );
   ground.rotation.x = -Math.PI / 2;
   ground.receiveShadow = true;
   scene.add(ground);
+  var fairTex = s3dMakeGrassTexture(TH);
+  fairTex.repeat.set(1, 0.75);
+  var fairway = new TH.Mesh(
+    new TH.PlaneGeometry(27, 6.0),
+    new TH.MeshStandardMaterial({ map: fairTex, roughness: 0.94, metalness: 0.0, color: 0xffffff })
+  );
+  fairway.rotation.x = -Math.PI / 2;
+  fairway.position.set(8.6, 0.004, 0.34);
+  fairway.receiveShadow = true;
+  scene.add(fairway);
 
+  /* 선명한 그린 티 매트 (윗면 y=0.012) + 흰 정렬선 */
   var mat = new TH.Group();
-  var matTop = new TH.Mesh(new TH.BoxGeometry(1.55, 0.04, 0.95), new TH.MeshStandardMaterial({ color: 0x0d5c3a, roughness: 0.9 }));
-  matTop.position.set(0.22, 0.02, 0.26);
-  matTop.receiveShadow = true;
-  mat.add(matTop);
-  var matLine = new TH.Mesh(new TH.BoxGeometry(1.45, 0.006, 0.02), new TH.MeshStandardMaterial({ color: 0xe8fff4, roughness: 0.6 }));
-  matLine.position.set(0.22, 0.045, 0.26);
-  mat.add(matLine);
-  var matEdge = new TH.Mesh(new TH.BoxGeometry(1.62, 0.06, 0.99), new TH.MeshStandardMaterial({ color: 0x0a3f28, roughness: 0.95 }));
-  matEdge.position.set(0.22, 0.012, 0.26);
-  matEdge.receiveShadow = true;
-  mat.add(matEdge);
+  var matEdge = new TH.Mesh(new TH.BoxGeometry(1.78, 0.014, 1.13), new TH.MeshStandardMaterial({ color: 0x1c7a44, roughness: 0.9 }));
+  matEdge.position.set(0.22, 0.004, 0.28); matEdge.receiveShadow = true; mat.add(matEdge);
+  var matTop = new TH.Mesh(new TH.BoxGeometry(1.68, 0.02, 1.03), new TH.MeshStandardMaterial({ color: 0x36a862, roughness: 0.84 }));
+  matTop.position.set(0.22, 0.002, 0.28); matTop.receiveShadow = true; mat.add(matTop);
+  var matLine = new TH.Mesh(new TH.BoxGeometry(0.02, 0.003, 0.94), new TH.MeshStandardMaterial({ color: 0xf4fff8, roughness: 0.6 }));
+  matLine.position.set(S3D_BALL.x, 0.0135, 0.28); mat.add(matLine);
   scene.add(mat);
 
-  /* 공과 홀컵 · 깃발 (목표 방향 +x) */
-  var ball = new TH.Mesh(new TH.SphereGeometry(0.03, 24, 18),
-    new TH.MeshStandardMaterial({ color: 0xffffff, roughness: 0.35, metalness: 0.05, emissive: 0x223344, emissiveIntensity: 0.25 }));
-  ball.position.set(S3D_BALL.x, S3D_BALL.y, S3D_BALL.z);
-  ball.castShadow = true;
-  scene.add(ball);
-
-  var hole = new TH.Mesh(new TH.CircleGeometry(0.11, 28),
-    new TH.MeshStandardMaterial({ color: 0x05130c, roughness: 1 }));
-  hole.rotation.x = -Math.PI / 2;
-  hole.position.set(5.6, 0.006, 0.42);
-  scene.add(hole);
-  var flagPole = new TH.Mesh(new TH.CylinderGeometry(0.012, 0.012, 1.5, 10),
-    new TH.MeshStandardMaterial({ color: 0xe8eef2, roughness: 0.4, metalness: 0.3 }));
-  flagPole.position.set(5.6, 0.75, 0.42);
-  flagPole.castShadow = true;
-  scene.add(flagPole);
+  /* 저 멀리 홀컵 · 흰 테두리 · 빨간 깃발 (목표 방향 +x) */
+  var hole = new TH.Mesh(new TH.CircleGeometry(0.11, 28), new TH.MeshStandardMaterial({ color: 0x08200f, roughness: 1 }));
+  hole.rotation.x = -Math.PI / 2; hole.position.set(5.6, 0.008, 0.42); scene.add(hole);
+  var holeRim = new TH.Mesh(new TH.RingGeometry(0.11, 0.14, 30), new TH.MeshStandardMaterial({ color: 0xffffff, roughness: 0.65 }));
+  holeRim.rotation.x = -Math.PI / 2; holeRim.position.set(5.6, 0.007, 0.42); scene.add(holeRim);
+  var flagPole = new TH.Mesh(new TH.CylinderGeometry(0.013, 0.013, 1.55, 10),
+    new TH.MeshStandardMaterial({ color: 0xeef2f5, roughness: 0.4, metalness: 0.3 }));
+  flagPole.position.set(5.6, 0.78, 0.42); flagPole.castShadow = true; scene.add(flagPole);
   var flagShape = new TH.Shape();
-  flagShape.moveTo(0, 0); flagShape.lineTo(0.42, -0.11); flagShape.lineTo(0, -0.24);
+  flagShape.moveTo(0, 0); flagShape.lineTo(0.44, -0.12); flagShape.lineTo(0, -0.26);
   var flag = new TH.Mesh(new TH.ShapeGeometry(flagShape),
-    new TH.MeshStandardMaterial({ color: 0xe23b3b, roughness: 0.7, side: TH.DoubleSide }));
-  flag.position.set(5.61, 1.46, 0.42);
-  scene.add(flag);
+    new TH.MeshStandardMaterial({ color: 0xe63946, roughness: 0.7, side: TH.DoubleSide }));
+  flag.position.set(5.61, 1.52, 0.42); scene.add(flag);
+  var flagCap = new TH.Mesh(new TH.SphereGeometry(0.022, 10, 8), new TH.MeshStandardMaterial({ color: 0xf2c14e, roughness: 0.4, metalness: 0.6 }));
+  flagCap.position.set(5.6, 1.56, 0.42); scene.add(flagCap);
 
-  /* 뒤쪽 가상 벽 (반투명 유리) */
-  var wallG = new TH.Group();
-  var wall = new TH.Mesh(new TH.PlaneGeometry(2.6, 2.3),
-    new TH.MeshStandardMaterial({ color: 0x9fe8ff, transparent: true, opacity: 0.13, side: TH.DoubleSide, depthWrite: false, roughness: 0.25, metalness: 0.1 }));
-  wall.position.set(0, 1.16, -0.45);
-  wallG.add(wall);
-  var wallEdge = new TH.LineSegments(
-    new TH.EdgesGeometry(new TH.PlaneGeometry(2.6, 2.3)),
-    new TH.LineBasicMaterial({ color: 0x74d8f7, transparent: true, opacity: 0.75 })
-  );
-  wallEdge.position.copy(wall.position);
-  wallG.add(wallEdge);
-  var wallFoot = new TH.Mesh(new TH.BoxGeometry(2.6, 0.02, 0.16),
-    new TH.MeshStandardMaterial({ color: 0x1a6b86, roughness: 0.6, transparent: true, opacity: 0.7 }));
-  wallFoot.position.set(0, 0.01, -0.45);
-  wallG.add(wallFoot);
-  scene.add(wallG);
+  /* 원근감을 주는 나무들 — 먼 쪽·양옆에 작게, 카메라와 골퍼 뒤를 막지 않게 */
+  var trunkGeo = new TH.CylinderGeometry(0.075, 0.13, 1.5, 7);
+  var leafGeo = new TH.SphereGeometry(1, 12, 9);
+  var coneGeo = new TH.ConeGeometry(1, 1, 10);
+  var trunkMat = new TH.MeshStandardMaterial({ color: 0x6e4d33, roughness: 0.9 });
+  var leafA = new TH.MeshStandardMaterial({ color: 0x43985a, roughness: 0.88 });
+  var leafB = new TH.MeshStandardMaterial({ color: 0x58ad6b, roughness: 0.85 });
+  var leafC = new TH.MeshStandardMaterial({ color: 0x3a8a52, roughness: 0.88 });
+  var addTree = function (x, z, s, kind) {
+    var t = new TH.Group();
+    var tr = new TH.Mesh(trunkGeo, trunkMat); tr.position.y = 0.75 * s; tr.scale.set(s, s, s); tr.castShadow = true; t.add(tr);
+    if (kind === 1) {   /* 홀쭉한 침엽수 — 원뿔 두 겹 */
+      var c1 = new TH.Mesh(coneGeo, leafC); c1.position.y = 1.85 * s; c1.scale.set(0.82 * s, 1.9 * s, 0.82 * s); c1.castShadow = true; t.add(c1);
+      var c2 = new TH.Mesh(coneGeo, leafA); c2.position.y = 2.75 * s; c2.scale.set(0.58 * s, 1.45 * s, 0.58 * s); c2.castShadow = true; t.add(c2);
+    } else {            /* 둥근 활엽수 — 수관 세 덩이 */
+      var l1 = new TH.Mesh(leafGeo, leafA); l1.position.y = 1.82 * s; l1.scale.set(0.86 * s, 0.82 * s, 0.86 * s); l1.castShadow = true; t.add(l1);
+      var l2 = new TH.Mesh(leafGeo, leafB); l2.position.set(0.42 * s, 2.05 * s, 0.08 * s); l2.scale.set(0.58 * s, 0.56 * s, 0.58 * s); t.add(l2);
+      var l3 = new TH.Mesh(leafGeo, leafC); l3.position.set(-0.38 * s, 2.02 * s, -0.12 * s); l3.scale.set(0.6 * s, 0.58 * s, 0.6 * s); t.add(l3);
+    }
+    t.position.set(x, 0, z); scene.add(t);
+  };
+  [[-9.5, -11.5, 0.92, 0], [-5.5, -13.5, 0.8, 1], [-1.5, -12, 0.95, 0], [2.8, -14, 0.85, 1], [7.0, -12.5, 1.0, 0],
+   [11.5, -14, 0.82, 0], [16.0, -12, 0.95, 1], [21.0, -13.5, 0.86, 0], [-12.5, -4.5, 0.9, 1], [-13.5, 2.5, 0.95, 0],
+   [-12.0, 8.5, 0.8, 0], [17.5, -6.5, 0.95, 0], [19.0, 3.5, 0.86, 1], [23.5, 9.0, 0.9, 0], [12.5, 10.5, 0.85, 0],
+   [6.5, 11.0, 0.78, 1], [1.0, 11.5, 0.84, 0], [-5.0, 11.0, 0.8, 0], [-9.5, 6.5, 0.74, 1]]
+    .forEach(function (p) { addTree(p[0], p[1], p[2], p[3]); });
 
   var eng = {
-    THREE: TH, renderer: renderer, scene: scene, camera: camera,
-    wall: wallG, ball: ball, key: key, canvas: canvas,
-    controls: null, target: new TH.Vector3(0, 1.02, 0.05)
+    THREE: TH, renderer: renderer, scene: scene, camera: camera, key: sun, sun: sun, sky: sky, canvas: canvas,
+    controls: null, target: new TH.Vector3(0.45, 1.28, 0.10)
   };
   return eng;
 }
 
-/* ---------- 3D 골퍼 아바타 (관절이 연결된 입체 메쉬) ---------- */
-function s3dBuildAvatar(TH, pal, name) {
-  var g = new TH.Group();
-  var mk = function (color, rough, metal) {
-    return new TH.MeshStandardMaterial({ color: color, roughness: rough == null ? 0.62 : rough, metalness: metal == null ? 0.06 : metal, transparent: false, opacity: 1 });
-  };
-  var mats = {
-    skin: mk(pal.skin, 0.6), shirt: mk(pal.shirt, 0.55), shirt2: mk(pal.shirt2, 0.65),
-    pants: mk(pal.pants, 0.7), cap: mk(pal.cap, 0.5), shoe: mk(pal.shoe, 0.45),
-    glove: mk(pal.glove, 0.5), trim: mk(pal.trim, 0.35, 0.5)
-  };
-  var parts = {};
-  var seg = function (key, r, m, caps) {
-    var mesh = new TH.Mesh(new TH.CapsuleGeometry(r, 1, caps || 6, 12), m);
-    mesh.castShadow = true;
-    g.add(mesh); parts[key] = mesh; return mesh;
-  };
-  var ball3 = function (key, r, m) {
-    var mesh = new TH.Mesh(new TH.SphereGeometry(r, 16, 12), m);
-    mesh.castShadow = true;
-    g.add(mesh); parts[key] = mesh; return mesh;
-  };
-
-  /* 몸통 */
-  seg("torsoLow", 0.102, mats.shirt);
-  seg("torsoUp", 0.128, mats.shirt);
-  ball3("pelvis", 0.112, mats.pants);
-  parts.pelvis.scale.set(1.14, 0.80, 0.98);
-  /* 벨트 */
-  var belt = new TH.Mesh(new TH.TorusGeometry(0.108, 0.016, 8, 22), mk(0x11202e, 0.7));
-  belt.rotation.x = Math.PI / 2;
-  belt.position.y = 0.030;
-  g.add(belt); parts.belt = belt;
-  ball3("neck", 0.052, mats.skin);
-  /* 머리 + 모자 */
-  var headG = new TH.Group();
-  var headM = new TH.Mesh(new TH.SphereGeometry(0.112, 22, 18), mats.skin);
-  headM.scale.set(0.93, 1.04, 1.0);
-  headM.castShadow = true;
-  headG.add(headM);
-  var capDome = new TH.Mesh(new TH.SphereGeometry(0.116, 22, 14, 0, Math.PI * 2, 0, Math.PI * 0.46), mats.cap);
-  capDome.position.y = 0.030; capDome.castShadow = true;
-  headG.add(capDome);
-  /* 챙 — 앞으로 나온 납작한 바이저 */
-  var visor = new TH.Mesh(new TH.BoxGeometry(0.135, 0.012, 0.085), mats.cap);
-  visor.position.set(0, 0.066, 0.082);
-  visor.rotation.x = -0.20;
-  visor.castShadow = true;
-  headG.add(visor);
-  var capBadge = new TH.Mesh(new TH.SphereGeometry(0.011, 8, 8), mats.trim);
-  capBadge.position.set(0, 0.108, 0.030);
-  headG.add(capBadge);
-  g.add(headG); parts.headG = headG;
-
-  /* 팔 */
-  seg("uarmL", 0.045, mats.shirt); seg("farmL", 0.039, mats.shirt);
-  seg("uarmR", 0.045, mats.shirt); seg("farmR", 0.039, mats.shirt);
-  ball3("elbowL", 0.036, mats.shirt); ball3("elbowR", 0.036, mats.shirt);
-  ball3("handL", 0.043, mats.glove); ball3("handR", 0.043, mats.glove);
-  parts.handL.scale.set(1, 0.85, 1.1); parts.handR.scale.set(1, 0.85, 1.1);
-  ball3("shL", 0.046, mats.shirt); ball3("shR", 0.046, mats.shirt);
-  seg("neckSeg", 0.042, mats.skin);
-
-  /* 다리 */
-  seg("thighL", 0.072, mats.pants); seg("shinL", 0.050, mats.pants);
-  seg("thighR", 0.072, mats.pants); seg("shinR", 0.050, mats.pants);
-  ball3("kneeL", 0.057, mats.pants); ball3("kneeR", 0.057, mats.pants);
-  var shoeL = new TH.Mesh(new TH.BoxGeometry(0.095, 0.055, 0.215), mats.shoe);
-  var shoeR = new TH.Mesh(new TH.BoxGeometry(0.095, 0.055, 0.215), mats.shoe);
-  shoeL.castShadow = shoeR.castShadow = true;
-  g.add(shoeL); g.add(shoeR);
-  parts.shoeL = shoeL; parts.shoeR = shoeR;
-
-  /* 파크골프채 — 원목 말렛 헤드 · 수직 카본 페이스 · 바닥 황동 솔 */
-  var club = new TH.Group();
-  var wood = new TH.MeshStandardMaterial({ color: 0x8a5a2b, roughness: 0.5, metalness: 0.12 });
-  var woodLight = new TH.MeshStandardMaterial({ color: 0xb07a3e, roughness: 0.55, metalness: 0.08 });
-  var carbon = new TH.MeshStandardMaterial({ color: 0x14181d, roughness: 0.32, metalness: 0.55 });
-  var brass = new TH.MeshStandardMaterial({ color: 0xd9a441, roughness: 0.28, metalness: 0.86 });
-  var gripMat = new TH.MeshStandardMaterial({ color: 0x1b1f24, roughness: 0.85, metalness: 0.05 });
-  var shaft = new TH.Mesh(new TH.CylinderGeometry(0.011, 0.0135, 0.62, 12), carbon);
-  shaft.position.y = -0.31; shaft.castShadow = true;
-  club.add(shaft);
-  var grip = new TH.Mesh(new TH.CylinderGeometry(0.016, 0.015, 0.24, 14), gripMat);
-  grip.position.y = -0.11; grip.castShadow = true;
-  club.add(grip);
-  var gripCap = new TH.Mesh(new TH.SphereGeometry(0.017, 12, 10), gripMat);
-  gripCap.position.y = 0.015;
-  club.add(gripCap);
-  var hosel = new TH.Mesh(new TH.CylinderGeometry(0.011, 0.013, 0.075, 10), carbon);
-  hosel.position.set(0, -0.655, -0.012);
-  club.add(hosel);
-  var headBody = new TH.Mesh(new TH.BoxGeometry(0.118, 0.082, 0.060), wood);
-  headBody.position.set(0, -0.72, 0);
-  headBody.castShadow = true;
-  club.add(headBody);
-  var headTop = new TH.Mesh(new TH.CylinderGeometry(0.0275, 0.0275, 0.108, 16), woodLight);
-  headTop.rotation.z = Math.PI / 2;
-  headTop.position.set(0, -0.6825, 0);
-  club.add(headTop);
-  var face = new TH.Mesh(new TH.BoxGeometry(0.122, 0.068, 0.008), carbon);
-  face.position.set(0, -0.722, 0.0285);
-  club.add(face);
-  var sole = new TH.Mesh(new TH.BoxGeometry(0.124, 0.012, 0.062), brass);
-  sole.position.set(0, -0.7555, 0);
-  club.add(sole);
-  var equip = new TH.Mesh(new TH.BoxGeometry(0.016, 0.016, 0.02), brass);
-  equip.position.set(0.052, -0.735, 0.012);
-  club.add(equip);
-  g.add(club);
-  parts.club = club;
-
-  var av = {
-    name: name, group: g, parts: parts, mats: mats, pal: pal,
-    club: club, headG: headG,
-    guides: null, ribs: null, offsetX: 0
-  };
-  av.apply = function (J) {
-    var P = parts;
-    g.position.set(av.offsetX, 0, av.offsetZ || 0);
-    var mid = { x: (J.pelvis.x + J.chest.x) / 2, y: (J.pelvis.y + J.chest.y) / 2, z: (J.pelvis.z + J.chest.z) / 2 };
-    s3dPlace(P.torsoLow, J.pelvis, mid);
-    s3dPlace(P.torsoUp, mid, J.chest);
-    P.pelvis.position.set(J.pelvis.x, J.pelvis.y, J.pelvis.z);
-    P.belt.position.set(J.pelvis.x, J.pelvis.y + 0.03, J.pelvis.z);
-    P.neck.position.set(J.neck.x, J.neck.y, J.neck.z);
-    s3dPlace(P.neckSeg, J.neck, { x: J.neck.x + (J.head.x - J.neck.x) * 0.5, y: J.neck.y + (J.head.y - J.neck.y) * 0.5, z: J.neck.z + (J.head.z - J.neck.z) * 0.5 });
-    P.headG.position.set(J.head.x, J.head.y, J.head.z);
-    P.headG.rotation.set(0.12 - 0.34 * (J.flaw ? J.flaw.headLift : 0), Math.atan2(J.facing.x, J.facing.z), 0);
-    s3dPlace(P.uarmL, J.shL, J.elL); s3dPlace(P.farmL, J.elL, J.wrL);
-    s3dPlace(P.uarmR, J.shR, J.elR); s3dPlace(P.farmR, J.elR, J.wrR);
-    P.elbowL.position.set(J.elL.x, J.elL.y, J.elL.z);
-    P.elbowR.position.set(J.elR.x, J.elR.y, J.elR.z);
-    P.shL.position.set(J.shL.x, J.shL.y, J.shL.z);
-    P.shR.position.set(J.shR.x, J.shR.y, J.shR.z);
-    P.handL.position.set(J.wrL.x, J.wrL.y, J.wrL.z);
-    P.handR.position.set(J.wrR.x, J.wrR.y, J.wrR.z);
-    s3dPlace(P.thighL, J.hipL, J.knL); s3dPlace(P.shinL, J.knL, J.anL);
-    s3dPlace(P.thighR, J.hipR, J.knR); s3dPlace(P.shinR, J.knR, J.anR);
-    P.kneeL.position.set(J.knL.x, J.knL.y, J.knL.z);
-    P.kneeR.position.set(J.knR.x, J.knR.y, J.knR.z);
-    s3dPlaceFoot(P.shoeL, J.anL, J.facing);
-    s3dPlaceFoot(P.shoeR, J.anR, J.facing);
-    /* 클럽: 그립(양손)에서 채머리 방향으로 */
-    P.club.position.set(J.hands.x, J.hands.y, J.hands.z);
-    var d = J.clubDir;
-    var yAxis = new THREE_V3(0, -1, 0);
-    var dirV = new THREE_V3(d.x, d.y, d.z).normalize();
-    P.club.quaternion.setFromUnitVectors(yAxis, dirV);
-    var faceYaw = s3dLieAngle(J);
-    P.club.rotateY(faceYaw * Math.PI / 180);
-  };
-  return av;
-}
-
-/* 아바타 배치 도우미 (THREE.Vector3 없이) */
+/* ---------- 3D 골퍼 아바타 v2.78 — 7.3등신 성인 골퍼 · 구형 관절 · 스포츠웨어 · 퍼시몬 파크골프채 ---------- */
 var _THREE = null;
+var _S3D_UP = null, _S3D_V1 = null, _S3D_V2 = null, _S3D_V3 = null, _S3D_M4 = null;
+function s3dTmp(TH) {
+  if (_S3D_UP && _THREE === TH) return;
+  _THREE = TH;
+  _S3D_UP = new TH.Vector3(0, 1, 0);
+  _S3D_V1 = new TH.Vector3(); _S3D_V2 = new TH.Vector3(); _S3D_V3 = new TH.Vector3();
+  _S3D_M4 = new TH.Matrix4();
+}
+var _S3D_UNIT = null;
+function s3dUnit(TH) {
+  if (_S3D_UNIT && _S3D_UNIT.TH === TH) return _S3D_UNIT;
+  _S3D_UNIT = {
+    TH: TH,
+    sph: new TH.SphereGeometry(1, 18, 12),
+    cyl: new TH.CylinderGeometry(1, 1, 1, 16, 1),
+    cylT: new TH.CylinderGeometry(1, 0.86, 1, 16, 1)
+  };
+  return _S3D_UNIT;
+}
 function THREE_V3(x, y, z) { return new _THREE.Vector3(x, y, z); }
 function s3dPlace(mesh, a, b) {
   if (!mesh) return;
   var dx = b.x - a.x, dy = b.y - a.y, dz = b.z - a.z;
   var len = Math.sqrt(dx * dx + dy * dy + dz * dz) || 0.001;
   mesh.position.set((a.x + b.x) / 2, (a.y + b.y) / 2, (a.z + b.z) / 2);
-  mesh.quaternion.setFromUnitVectors(new _THREE.Vector3(0, 1, 0), new _THREE.Vector3(dx / len, dy / len, dz / len));
+  mesh.quaternion.setFromUnitVectors(_S3D_UP, _S3D_V1.set(dx / len, dy / len, dz / len));
   mesh.scale.set(1, Math.max(len, 0.02), 1);
+}
+/* 두 관절 사이에 원통(뼈)을 잇는다 — 구형 관절과 반지름을 맞춰 빈틈없이 연결 */
+function s3dBone(mesh, a, b, r, rz) {
+  if (!mesh) return;
+  var dx = b.x - a.x, dy = b.y - a.y, dz = b.z - a.z;
+  var len = Math.sqrt(dx * dx + dy * dy + dz * dz) || 0.001;
+  mesh.position.set((a.x + b.x) / 2, (a.y + b.y) / 2, (a.z + b.z) / 2);
+  mesh.quaternion.setFromUnitVectors(_S3D_UP, _S3D_V1.set(dx / len, dy / len, dz / len));
+  mesh.scale.set(r, len, rz == null ? r : rz);
 }
 function s3dPlaceFoot(mesh, a, facing) {
   if (!mesh) return;
   mesh.position.set(a.x + facing.x * 0.04, a.y - 0.012, a.z + facing.z * 0.04);
   mesh.rotation.set(0, Math.atan2(facing.x, facing.z), 0);
 }
-function s3dLieAngle(J) {
-  /* 채 페이스가 목표(+x)를 보도록 하는 미세 회전 */
-  return -22 + 22 * s3dSmooth((J.turn + 42) / 100);
-}
+function s3dLieAngle(J) { return -22 + 22 * s3dSmooth((J.turn + 42) / 100); }
 
+function s3dBuildAvatar(TH, pal, name) {
+  var U = s3dUnit(TH);
+  var g = new TH.Group();
+  var mk = function (c, r, m) {
+    return new TH.MeshStandardMaterial({ color: c, roughness: r == null ? 0.6 : r, metalness: m == null ? 0.05 : m });
+  };
+  var mats = {
+    skin: mk(pal.skin, 0.55, 0.02), shirt: mk(pal.shirt, 0.62, 0.02), shirt2: mk(pal.shirt2, 0.58, 0.04),
+    pants: mk(pal.pants, 0.72, 0.02), cap: mk(pal.cap, 0.55, 0.03), shoe: mk(pal.shoe, 0.45, 0.04),
+    glove: mk(pal.glove, 0.5, 0.03), trim: mk(pal.trim, 0.3, 0.55), belt: mk(0x1a222c, 0.5, 0.12),
+    sole: mk(0xdfe4ea, 0.62, 0.02), hair: mk(0x2a2119, 0.85, 0.0),
+    wood: mk(0x8c4e24, 0.4, 0.1), woodHi: mk(0xb67a42, 0.36, 0.12), carbon: mk(0x12171d, 0.3, 0.62),
+    brass: mk(0xd9a441, 0.26, 0.9), silver: mk(0xd6dde5, 0.2, 0.92), rubber: mk(0x191d23, 0.9, 0.02)
+  };
+  var P = {};
+  var mesh = function (key, geo, mat, parent) {
+    var m = new TH.Mesh(geo, mat);
+    m.castShadow = true; (parent || g).add(m);
+    if (key) P[key] = m;
+    return m;
+  };
+  var sph = function (key, mat, rx, ry, rz, parent) {
+    var m = mesh(key, U.sph, mat, parent); m.scale.set(rx, ry == null ? rx : ry, rz == null ? rx : rz); return m;
+  };
+
+  /* ===== 몸통 — 로컬 +Y = 척추 위쪽, +Z = 가슴 정면 (apply 에서 pelvis 기준으로 기울인다) ===== */
+  var torso = new TH.Group(); g.add(torso); P.torso = torso;
+  var hips = sph(null, mats.pants, 0.158, 0.138, 0.118, torso); hips.position.y = 0.005;
+  var hipBand = mesh(null, U.cyl, mats.pants, torso); hipBand.position.y = 0.075; hipBand.scale.set(0.150, 0.09, 0.108);
+  /* 벨트 + 버클 */
+  var belt = new TH.Mesh(new TH.TorusGeometry(0.132, 0.015, 6, 26), mats.belt);
+  belt.rotation.x = Math.PI / 2; belt.position.y = 0.128; belt.scale.set(1, 0.84, 1); torso.add(belt);
+  var buckle = mesh(null, new TH.BoxGeometry(0.048, 0.03, 0.014), mats.trim, torso); buckle.position.set(0, 0.128, 0.118);
+  /* 폴로 셔츠 (허리 → 가슴) */
+  var waist = mesh(null, U.cyl, mats.shirt, torso); waist.position.y = 0.205; waist.scale.set(0.130, 0.17, 0.104);
+  var chest = sph(null, mats.shirt, 0.168, 0.170, 0.120, torso); chest.position.y = 0.335;
+  var yoke = sph("yoke", mats.shirt, 0.205, 0.078, 0.118, torso); yoke.position.y = 0.452;
+  /* 옆면 라인 패널 + 카라(깃) + 단추 단 */
+  var panL = mesh(null, new TH.BoxGeometry(0.014, 0.20, 0.17), mats.shirt2, torso); panL.position.set(0.160, 0.295, 0.004);
+  var panR = mesh(null, new TH.BoxGeometry(0.014, 0.20, 0.17), mats.shirt2, torso); panR.position.set(-0.160, 0.295, 0.004);
+  var collar = new TH.Mesh(new TH.TorusGeometry(0.062, 0.017, 6, 22), mats.shirt2);
+  collar.rotation.x = Math.PI / 2; collar.position.y = 0.512; collar.scale.set(1, 1.22, 1); torso.add(collar);
+  var placket = mesh(null, new TH.BoxGeometry(0.026, 0.085, 0.014), mats.shirt2, torso); placket.position.set(0, 0.470, 0.090);
+  var btn1 = sph(null, mats.trim, 0.008, 0.008, 0.006, torso); btn1.position.set(0, 0.486, 0.100);
+  var btn2 = sph(null, mats.trim, 0.008, 0.008, 0.006, torso); btn2.position.set(0, 0.452, 0.104);
+
+  /* 목 */
+  var neckMesh = mesh("neck", U.cyl, mats.skin); neckMesh.scale.set(0.047, 0.12, 0.047);
+
+  /* 머리 + 모자(돔·바이저·배지) */
+  var headG = new TH.Group(); headG.rotation.order = "YXZ"; g.add(headG); P.headG = headG;
+  var skull = sph(null, mats.skin, 0.104, 0.118, 0.112, headG);
+  var jaw = sph(null, mats.skin, 0.080, 0.076, 0.086, headG); jaw.position.set(0, -0.046, 0.020);
+  var nose = sph(null, mats.skin, 0.017, 0.023, 0.02, headG); nose.position.set(0, -0.016, 0.108);
+  var earL = sph(null, mats.skin, 0.018, 0.032, 0.024, headG); earL.position.set(0.102, -0.008, 0.0);
+  var earR = sph(null, mats.skin, 0.018, 0.032, 0.024, headG); earR.position.set(-0.102, -0.008, 0.0);
+  var hair = sph(null, mats.hair, 0.099, 0.086, 0.096, headG); hair.position.set(0, 0.004, -0.022);
+  var capDome = new TH.Mesh(new TH.SphereGeometry(0.1125, 24, 14, 0, Math.PI * 2, 0, Math.PI * 0.46), mats.cap);
+  capDome.position.y = 0.030; capDome.castShadow = true; headG.add(capDome);
+  var visor = new TH.Mesh(new TH.CylinderGeometry(0.105, 0.105, 0.012, 20, 1, false, -0.95, 1.9), mats.cap);
+  visor.position.set(0, 0.050, 0.050); visor.rotation.x = 0.16; visor.castShadow = true; headG.add(visor);
+  var capBadge = sph(null, mats.trim, 0.012, 0.012, 0.008, headG); capBadge.position.set(0, 0.116, 0.046);
+
+  /* 팔 — 반팔 소매 + 피부 팔 + 구형 관절 + 글러브(왼손 흰 장갑) */
+  var shL = sph("shL", mats.shirt, 0.072); var shR = sph("shR", mats.shirt, 0.072);
+  var slL = mesh("slL", U.cylT, mats.shirt); var slR = mesh("slR", U.cylT, mats.shirt);
+  var uaL = mesh("uaL", U.cylT, mats.skin); var uaR = mesh("uaR", U.cylT, mats.skin);
+  var elL = sph("elL", mats.skin, 0.047); var elR = sph("elR", mats.skin, 0.047);
+  var faL = mesh("faL", U.cylT, mats.skin); var faR = mesh("faR", U.cylT, mats.skin);
+  var wrL = sph("wrL", mats.glove, 0.035); var wrR = sph("wrR", mats.skin, 0.035);
+  var hdL = sph("hdL", mats.glove, 0.047, 0.054, 0.045); var hdR = sph("hdR", mats.skin, 0.047, 0.054, 0.045);
+
+  /* 다리 — 골프 바지 + 무릎 관절 + 골프화(밑창·스트라이프) */
+  var hpL = sph("hpL", mats.pants, 0.092); var hpR = sph("hpR", mats.pants, 0.092);
+  var thL = mesh("thL", U.cylT, mats.pants); var thR = mesh("thR", U.cylT, mats.pants);
+  var knL = sph("knL", mats.pants, 0.070); var knR = sph("knR", mats.pants, 0.070);
+  var snL = mesh("snL", U.cylT, mats.pants); var snR = mesh("snR", U.cylT, mats.pants);
+  var cuffL = mesh("cuffL", U.cyl, mats.shirt2); var cuffR = mesh("cuffR", U.cyl, mats.shirt2);
+  var mkShoe = function () {
+    var sg = new TH.Group();
+    var soleM = new TH.Mesh(new TH.BoxGeometry(0.104, 0.030, 0.262), mats.sole); soleM.position.set(0, 0.015, 0.052); soleM.castShadow = true; sg.add(soleM);
+    var up = new TH.Mesh(U.sph, mats.shoe); up.scale.set(0.052, 0.052, 0.132); up.position.set(0, 0.050, 0.056); up.castShadow = true; sg.add(up);
+    var toe = new TH.Mesh(U.sph, mats.shoe); toe.scale.set(0.048, 0.038, 0.060); toe.position.set(0, 0.036, 0.130); toe.castShadow = true; sg.add(toe);
+    var heel = new TH.Mesh(U.sph, mats.shoe); heel.scale.set(0.050, 0.056, 0.050); heel.position.set(0, 0.060, -0.020); heel.castShadow = true; sg.add(heel);
+    var stripe = new TH.Mesh(new TH.BoxGeometry(0.108, 0.008, 0.052), mats.trim); stripe.position.set(0, 0.030, 0.068); sg.add(stripe);
+    return sg;
+  };
+  var shoeL = mkShoe(); g.add(shoeL); var shoeR = mkShoe(); g.add(shoeR);
+  P.shoeL = shoeL; P.shoeR = shoeR;
+
+  /* ===== 파크골프채 (로컬 원점 = 양손 그립 중심, -Y = 채머리 방향) =====
+     고무 그립 · 테이퍼 카본 샤프트 · 금테 페룰 · 물방울 D자 퍼시몬 헤드 · 수직 카본 페이스(은색 4핀) · 황동 솔
+     페이스 높이 0.064m = 60mm 공 지름 × 1.07 (기준 1.05~1.15) */
+  var club = new TH.Group(); g.add(club); P.club = club;
+  var cm = function (geo, mat, x, y, z) {
+    var m = new TH.Mesh(geo, mat); m.position.set(x || 0, y || 0, z || 0); m.castShadow = true; club.add(m); return m;
+  };
+  /* 고무 그립 (길이 0.27 · 버트 캡 · 손가락 홀더 링) */
+  cm(new TH.CylinderGeometry(0.0186, 0.0176, 0.27, 16), mats.rubber, 0, -0.025, 0);
+  var butt = cm(U.sph, mats.rubber, 0, 0.112, 0); butt.scale.set(0.0186, 0.013, 0.0186);
+  for (var gi = 0; gi < 4; gi++) {
+    var ring = cm(new TH.TorusGeometry(0.0187, 0.0024, 6, 18), mats.shirt2, 0, 0.052 - gi * 0.052, 0);
+    ring.rotation.x = Math.PI / 2;
+  }
+  /* 테이퍼 카본 샤프트 (위 8.2mm → 아래 12.2mm) */
+  cm(new TH.CylinderGeometry(0.0082, 0.0122, 0.575, 16), mats.carbon, 0, -0.4475, 0);
+  /* 금테 페룰 */
+  cm(new TH.CylinderGeometry(0.0145, 0.0132, 0.034, 16), mats.brass, 0, -0.752, 0);
+  /* 호젤 — 헤드 뒤쪽으로 살짝 들어간다 */
+  cm(new TH.CylinderGeometry(0.0122, 0.0128, 0.062, 14), mats.carbon, 0, -0.797, -0.014);
+  var HY = -0.860;   /* 채머리 중심 */
+  /* 물방울 퍼시몬 바디 — 앞은 넓고 뒤로 갈수록 오므라드는 물방울 */
+  var body = cm(U.sph, mats.wood, 0, HY, -0.017); body.scale.set(0.036, 0.031, 0.043);
+  var tail = cm(U.sph, mats.wood, 0, HY + 0.001, -0.052); tail.scale.set(0.026, 0.024, 0.038);
+  var crown = cm(U.sph, mats.woodHi, 0, HY + 0.019, -0.016); crown.scale.set(0.030, 0.019, 0.030);
+  /* 수직 카본 페이스 — D자(윗면 평평 · 아랫면 반원) 높이 0.064 x 너비 0.068 */
+  var dShape = new TH.Shape();
+  dShape.moveTo(-0.034, 0.032); dShape.lineTo(0.034, 0.032); dShape.lineTo(0.034, 0);
+  dShape.absarc(0, 0, 0.034, 0, Math.PI, true);
+  dShape.closePath();
+  var faceGeo = new TH.ExtrudeGeometry(dShape, { depth: 0.009, bevelEnabled: false, curveSegments: 18 });
+  var faceMesh = new TH.Mesh(faceGeo, mats.carbon); faceMesh.position.set(0, HY, 0.021); faceMesh.castShadow = true; club.add(faceMesh);
+  /* 은색 4핀 (카본 페이스 고정) */
+  var pinGeo = new TH.CylinderGeometry(0.0042, 0.0042, 0.009, 10);
+  [[-0.023, 0.019], [0.023, 0.019], [-0.023, -0.010], [0.023, -0.010]].forEach(function (p) {
+    var pn = new TH.Mesh(pinGeo, mats.silver); pn.rotation.x = Math.PI / 2; pn.position.set(p[0], HY + p[1], 0.031); club.add(pn);
+  });
+  /* 바닥 황동 솔 */
+  var soleMesh = cm(new TH.BoxGeometry(0.072, 0.010, 0.094), mats.brass, 0, HY - 0.036, -0.016);
+  /* 페이스 위 금테 라인 */
+  var topTrim = cm(new TH.BoxGeometry(0.070, 0.005, 0.008), mats.brass, 0, HY + 0.0335, 0.027);
+
+  var av = {
+    name: name, group: g, parts: P, mats: mats, pal: pal, club: club, headG: headG,
+    guides: null, arc: null, fx: null, offsetX: 0, offsetZ: 0
+  };
+
+  var upV = 0;
+  av.apply = function (J) {
+    var p = P;
+    g.position.set(av.offsetX || 0, 0, av.offsetZ || 0);
+    var fc = J.facing || { x: 0, y: 0, z: 1 };
+    var fl = Math.sqrt(fc.x * fc.x + fc.z * fc.z) || 1;
+    fc = { x: fc.x / fl, y: 0, z: fc.z / fl };
+
+    /* ① 몸통 — 척추 방향을 +Y 로, 가슴 정면을 +Z 로 */
+    var spx = J.chest.x - J.pelvis.x, spy = J.chest.y - J.pelvis.y, spz = J.chest.z - J.pelvis.z;
+    var spn = Math.sqrt(spx * spx + spy * spy + spz * spz) || 1;
+    spx /= spn; spy /= spn; spz /= spn;
+    var fd = fc.x * spx + fc.z * spz;
+    var fxx = fc.x - spx * fd, fyy = -spy * fd, fzz = fc.z - spz * fd;
+    var fxL = Math.sqrt(fxx * fxx + fyy * fyy + fzz * fzz) || 1;
+    fxx /= fxL; fyy /= fxL; fzz /= fxL;
+    _S3D_V2.set(spx, spy, spz);
+    _S3D_V3.set(fxx, fyy, fzz);
+    _S3D_V1.crossVectors(_S3D_V2, _S3D_V3);
+    _S3D_M4.makeBasis(_S3D_V1, _S3D_V2, _S3D_V3);
+    p.torso.position.set(J.pelvis.x, J.pelvis.y, J.pelvis.z);
+    p.torso.quaternion.setFromRotationMatrix(_S3D_M4);
+
+    /* ② 목 · 머리 */
+    var hd = J.headDir || { x: J.head.x - J.neck.x, y: J.head.y - J.neck.y, z: J.head.z - J.neck.z };
+    var hb = { x: J.head.x - hd.x * 0.085, y: J.head.y - hd.y * 0.085, z: J.head.z - hd.z * 0.085 };
+    s3dBone(p.neck, J.neck, hb, 0.047);
+    p.headG.position.set(J.head.x, J.head.y, J.head.z);
+    var lift = (J.flaw && J.flaw.headLift) ? J.flaw.headLift : 0;
+    var pitch = (J.bend != null ? J.bend : 30) * Math.PI / 180 * 0.95 - 0.38 * lift;
+    p.headG.rotation.set(pitch, Math.atan2(fc.x, fc.z), 0);
+
+    /* ③ 팔 — 어깨 → 소매 → 맨팔 → 팔꿈치 → 아래팔 → 손목 → 손 */
+    p.shL.position.set(J.shL.x, J.shL.y, J.shL.z);
+    p.shR.position.set(J.shR.x, J.shR.y, J.shR.z);
+    var sL = s3dLerp3(J.shL, J.elL, 0.46), sR = s3dLerp3(J.shR, J.elR, 0.46);
+    s3dBone(p.slL, J.shL, sL, 0.064); s3dBone(p.uaL, sL, J.elL, 0.048);
+    s3dBone(p.slR, J.shR, sR, 0.064); s3dBone(p.uaR, sR, J.elR, 0.048);
+    p.elL.position.set(J.elL.x, J.elL.y, J.elL.z);
+    p.elR.position.set(J.elR.x, J.elR.y, J.elR.z);
+    s3dBone(p.faL, J.elL, J.wrL, 0.041); s3dBone(p.faR, J.elR, J.wrR, 0.041);
+    p.wrL.position.set(J.wrL.x, J.wrL.y, J.wrL.z);
+    p.wrR.position.set(J.wrR.x, J.wrR.y, J.wrR.z);
+    var hL = s3dLerp3(J.elL, J.wrL, 1.07), hR = s3dLerp3(J.elR, J.wrR, 1.07);
+    p.hdL.position.set(hL.x, hL.y, hL.z);
+    p.hdR.position.set(hR.x, hR.y, hR.z);
+
+    /* ④ 다리 — 엉덩이 → 허벅지 → 무릎 → 종아리 → 밑단 → 골프화 */
+    p.hpL.position.set(J.hipL.x, J.hipL.y, J.hipL.z);
+    p.hpR.position.set(J.hipR.x, J.hipR.y, J.hipR.z);
+    s3dBone(p.thL, J.hipL, J.knL, 0.090); s3dBone(p.thR, J.hipR, J.knR, 0.090);
+    p.knL.position.set(J.knL.x, J.knL.y, J.knL.z);
+    p.knR.position.set(J.knR.x, J.knR.y, J.knR.z);
+    s3dBone(p.snL, J.knL, J.anL, 0.066); s3dBone(p.snR, J.knR, J.anR, 0.066);
+    var cfL = s3dLerp3(J.knL, J.anL, 0.90), cfR = s3dLerp3(J.knR, J.anR, 0.90);
+    s3dBone(p.cuffL, cfL, J.anL, 0.058); s3dBone(p.cuffR, cfR, J.anR, 0.058);
+    var yL = 0.22, yR = -0.22;
+    var footL = { x: J.anL.x + Math.sin(yL) * 0.045, z: J.anL.z + Math.cos(yL) * 0.045 };
+    var footR = { x: J.anR.x + Math.sin(yR) * 0.045, z: J.anR.z + Math.cos(yR) * 0.045 };
+    var heel = J.heelR || 0;
+    p.shoeL.position.set(footL.x, 0.0, footL.z); p.shoeL.rotation.set(0, yL, 0);
+    p.shoeR.position.set(footR.x, heel * 0.22, footR.z); p.shoeR.rotation.set(heel, yR, 0);
+
+    /* ⑤ 클럽 — 양손 그립에 고정, 페이스는 목표(+x)를 보고 턴에 따라 열고 닫힌다 */
+    p.club.position.set(J.hands.x, J.hands.y, J.hands.z);
+    var cd = J.clubDir || { x: 0, y: -1, z: 0 };
+    _S3D_V2.set(-cd.x, -cd.y, -cd.z).normalize();
+    var ta = (J.turn || 0) * Math.PI / 180 * 0.55;
+    var tx = Math.cos(ta), tz = -Math.sin(ta);
+    var dot = tx * cd.x + tz * cd.z;
+    var nx = tx - cd.x * dot, ny = -cd.y * dot, nz = tz - cd.z * dot;
+    var nl = Math.sqrt(nx * nx + ny * ny + nz * nz) || 1;
+    _S3D_V3.set(nx / nl, ny / nl, nz / nl);
+    _S3D_V1.crossVectors(_S3D_V2, _S3D_V3);
+    _S3D_M4.makeBasis(_S3D_V1, _S3D_V2, _S3D_V3);
+    p.club.quaternion.setFromRotationMatrix(_S3D_M4);
+  };
+  return av;
+}
 
 /* =====================================================================
    v1.78 · 무대 조립 · 궤적 리본 · 재생 루프 · 시점
    ===================================================================== */
+/* v2.78 : 시점별 카메라 방향(p−t)과 목표점(t) · 거리(dD 나란히 / dS 겹쳐) — 머리~발끝·클럽 탑·피니시·공 굴러감까지 화면 안에 넉넉히
+   (하단 라벨·상단 HUD 칩을 피해 NDC y −0.72~+0.72, x −0.85~+0.85 안에 들어오도록 계산한 값) */
 var S3D_VIEWPOS = {
-  fo: { p: [0.10, 1.42, 3.75], t: [0.02, 1.04, 0.10] },
-  dtl: { p: [-3.45, 1.52, 0.66], t: [0.10, 1.04, 0.16] },
-  side: { p: [3.60, 1.32, 0.42], t: [0.05, 1.02, 0.12] },
-  top: { p: [0.05, 5.05, 0.50], t: [0.05, 0.55, 0.22] },
-  free: { p: [2.35, 1.95, 2.65], t: [0.02, 1.04, 0.10] }
+  fo:   { p: [0.45, 1.70, 4.30], t: [0.27, 1.16, 0.11], dD: 4.31, dS: 4.10 },
+  dtl:  { p: [-4.30, 1.72, 0.58], t: [0.35, 1.20, -0.27], dD: 4.92, dS: 4.83 },
+  side: { p: [4.30, 1.66, 0.58], t: [0.42, 1.02, 0.10], dD: 4.68, dS: 4.57 },
+  top:  { p: [0.42, 6.30, 0.66], t: [-0.15, 1.23, -0.20], dD: 4.24, dS: 2.37 },
+  free: { p: [2.55, 2.05, 2.85], t: [0.52, 0.95, 0.09], dD: 5.04, dS: 4.59 }
 };
 
 function s3dEnsureEngine() {
@@ -70298,17 +70477,19 @@ function s3dRetry() {
 
 function s3dBootEngine() {
   var TH = window.PG3D.THREE;
-  _THREE = TH;
+  s3dTmp(TH);
   var canvas = s3dEl("s3dCanvas");
   if (!canvas) return;
   var eng = s3dBuildEngine(TH, canvas);
   s3d.eng = eng;
-  /* 아바타 2종 */
+  /* 아바타 2종 + 각자의 60mm 공 · 임팩트 링 · 탑 멈춤 펄스 링 */
   eng.err = s3dBuildAvatar(TH, S3D_PAL.err, "err");
   eng.model = s3dBuildAvatar(TH, S3D_PAL.model, "model");
   eng.scene.add(eng.err.group);
   eng.scene.add(eng.model.group);
-  eng.err.offsetX = -0.95; eng.model.offsetX = 0.95;
+  eng.err.offsetX = -0.84; eng.model.offsetX = 0.84;
+  s3dAttachFx(TH, eng.err, 0xff5a36);
+  s3dAttachFx(TH, eng.model, 0xffd21f);
   /* 카메라 조작 */
   eng.controls = s3dMakeOrbit(TH, eng.camera, canvas, eng.target);
   /* 화면 크기 */
@@ -70387,27 +70568,25 @@ function s3dResize() {
   s3dFrameCamera();
 }
 
-/* 두 아바타가 한 화면에 들어오는 거리 계산 */
+/* 두 아바타가 한 화면에 들어오는 거리 계산 — 시점별 담을 범위(S3D_VIEWPOS)에 맞춘다 */
 function s3dFrameCamera() {
   var eng = s3d.eng;
   if (!eng) return;
   var cam = eng.camera;
   var dual = s3d.mode !== "overlay";
-  var halfW = dual ? 2.05 : 1.05;
-  var halfH = 1.32;
-  var vf = cam.fov * Math.PI / 360;
-  var hf = Math.atan(Math.tan(vf) * Math.max(cam.aspect, 0.4));
-  var dv = halfH / Math.tan(vf);
-  var dh = halfW / Math.tan(hf);
-  var dist = Math.max(dv, dh) * 1.06;
+  var v = S3D_VIEWPOS[s3d.view] || S3D_VIEWPOS.fo;
+  var dist = dual ? v.dD : v.dS;
   s3d.camDist = dist;
   if (s3d.view === "free") {
     /* 자유 시점은 지금 방향을 유지하며 거리만 맞춘다 */
-    var dir = cam.position.clone().sub(eng.controls ? eng.controls.target : eng.target);
+    var tgt = (eng.controls && eng.controls.target) ? eng.controls.target : eng.target;
+    tgt.set(v.t[0], v.t[1], v.t[2]);
+    var dir = cam.position.clone().sub(tgt);
     if (dir.lengthSq() < 0.0001) dir.set(0.4, 0.35, 0.85);
     dir.normalize().multiplyScalar(dist);
-    cam.position.copy((eng.controls ? eng.controls.target : eng.target)).add(dir);
-    cam.lookAt(eng.controls ? eng.controls.target : eng.target);
+    cam.position.copy(tgt).add(dir);
+    cam.lookAt(tgt);
+    if (eng.controls) { eng.controls.target.copy(tgt); eng.controls.update(); }
   } else {
     s3dApplyView(s3d.view, false);
   }
@@ -70421,108 +70600,227 @@ function s3dApplyView(k, smooth) {
   tgt.set(v.t[0], v.t[1], v.t[2]);
   var cam = eng.camera;
   var dir = new _THREE.Vector3(v.p[0] - v.t[0], v.p[1] - v.t[1], v.p[2] - v.t[2]);
-  var base = dir.length();
-  var want = s3d.camDist || base;
-  dir.normalize().multiplyScalar(k === "top" ? Math.max(want, 5.3) : want);
+  dir.normalize().multiplyScalar(s3d.camDist || 4.4);
   cam.position.copy(tgt).add(dir);
   cam.lookAt(tgt);
   if (eng.controls) { eng.controls.target.copy(tgt); eng.controls.update(); }
 }
 
-/* ---------- 궤적 리본 (백스윙 파랑 · 다운스윙 노랑 · 팔로스루 보라) ---------- */
-function s3dMakeRibbon(TH, poses, i0, i1, color, radius, opacity) {
-  var pts = [];
-  for (var i = i0; i <= i1; i++) {
-    var p = poses[i];
-    pts.push(new TH.Vector3(p.x, p.y + 0.005, p.z));
+/* ---------- v2.78 : 절제된 스윙 아크 리본 (단일 · 얇고 반투명 · 시간에 따라 색 그라데이션) ---------- */
+function s3dArcColor(t) {
+  var S = [[0.00, 0xbfe8ff, 0.00], [0.07, 0x9fd6ff, 0.62], [0.29, 0xffd269, 0.95], [0.425, 0xffd269, 0.95],
+           [0.50, 0x7fe3a4, 1.00], [0.56, 0x7fe3a4, 0.92], [0.72, 0xc4b5ff, 0.62], [0.90, 0xc4b5ff, 0.16], [1.00, 0xc4b5ff, 0.05]];
+  if (t <= S[0][0]) return [S[0][1], S[0][2]];
+  for (var i = 0; i < S.length - 1; i++) {
+    if (t >= S[i][0] && t <= S[i + 1][0]) {
+      var u = (t - S[i][0]) / Math.max(0.0001, S[i + 1][0] - S[i][0]);
+      var a = S[i][1], b = S[i + 1][1];
+      var r = Math.round(((a >> 16) & 255) + (((b >> 16) & 255) - ((a >> 16) & 255)) * u);
+      var g = Math.round(((a >> 8) & 255) + (((b >> 8) & 255) - ((a >> 8) & 255)) * u);
+      var bl = Math.round((a & 255) + ((b & 255) - (a & 255)) * u);
+      return [(r << 16) | (g << 8) | bl, S[i][2] + (S[i + 1][2] - S[i][2]) * u];
+    }
   }
-  if (pts.length < 3) return null;
-  var curve = new TH.CatmullRomCurve3(pts);
-  var geo = new TH.TubeGeometry(curve, Math.max(18, pts.length * 2), radius, 8, false);
-  var mat = new TH.MeshStandardMaterial({
-    color: color, roughness: 0.35, metalness: 0.15, emissive: color, emissiveIntensity: 0.55,
-    transparent: opacity < 1, opacity: opacity
-  });
-  return new TH.Mesh(geo, mat);
+  return [S[S.length - 1][1], S[S.length - 1][2]];
 }
 function s3dBuildRibbons(av, isErr) {
   var TH = s3d.eng.THREE;
-  if (av.ribs) {
-    for (var r = 0; r < av.ribs.length; r++) {
-      av.group.remove(av.ribs[r]);
-      av.ribs[r].geometry.dispose(); av.ribs[r].material.dispose();
-    }
-  }
-  av.ribs = [];
-  var N = 40, poses = [], heads = [];
+  if (av.arc) { try { av.group.remove(av.arc); av.arc.geometry.dispose(); av.arc.material.dispose(); } catch (e) {} av.arc = null; }
+  var N = 72, uniq = [], ut = [], last = null;
   for (var i = 0; i <= N; i++) {
     var t = i / N;
     var J = s3dPose(t, s3d.scn, isErr);
-    heads.push(J.clubHead);
+    var p = J.clubHead;
+    var v = new TH.Vector3(p.x, Math.max(p.y, 0.035), p.z - 0.02);
+    if (!last || v.distanceTo(last) > 0.012) { uniq.push(v); ut.push(t); last = v; }
   }
-  var iTop = Math.round(0.42 * N), iImp = Math.round(0.62 * N);
-  var op = (s3d.mode === "overlay" && isErr) ? 0.55 : 0.95;
-  var rad = (s3d.mode === "overlay" && isErr) ? 0.010 : 0.014;
-  var r1 = s3dMakeRibbon(TH, heads, 0, iTop, 0x3b82f6, rad, op);
-  var r2 = s3dMakeRibbon(TH, heads, iTop, iImp, 0xfbbf24, rad, op);
-  var r3 = s3dMakeRibbon(TH, heads, iImp, N, 0xa78bfa, rad, op);
-  var all = [r1, r2, r3];
-  for (var k = 0; k < all.length; k++) { if (all[k]) { av.group.add(all[k]); av.ribs.push(all[k]); } }
+  if (uniq.length < 4) return;
+  var curve = new TH.CatmullRomCurve3(uniq, false, "catmullrom", 0.3);
+  var segs = Math.max(56, (uniq.length - 1) * 3);
+  var radSegs = 6;
+  var geo = new TH.TubeGeometry(curve, segs, 0.0074, radSegs, false);
+  var totL = 0, cumL = [0];
+  for (var k = 1; k < uniq.length; k++) { totL += uniq[k].distanceTo(uniq[k - 1]); cumL.push(totL); }
+  var timeAt = function (s) {
+    var L = s * totL;
+    for (var k2 = 1; k2 < uniq.length; k2++) {
+      if (L <= cumL[k2]) {
+        var f = (cumL[k2] - cumL[k2 - 1]) > 0 ? (L - cumL[k2 - 1]) / (cumL[k2] - cumL[k2 - 1]) : 0;
+        return ut[k2 - 1] + (ut[k2] - ut[k2 - 1]) * f;
+      }
+    }
+    return 1;
+  };
+  var cnt = geo.attributes.position.count;
+  var col = new Float32Array(cnt * 4);
+  var c = new TH.Color();
+  for (var r = 0; r <= segs; r++) {
+    var tt = timeAt(r / segs);
+    var cc = s3dArcColor(tt);
+    c.setHex(cc[0]);
+    for (var j = 0; j <= radSegs; j++) {
+      var idx = (r * (radSegs + 1) + j) * 4;
+      col[idx] = c.r; col[idx + 1] = c.g; col[idx + 2] = c.b; col[idx + 3] = cc[1];
+    }
+  }
+  geo.setAttribute("color", new TH.BufferAttribute(col, 4));
+  var mat = new TH.MeshBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.74, depthWrite: false, side: TH.DoubleSide, toneMapped: false });
+  var tube = new TH.Mesh(geo, mat);
+  tube.renderOrder = 1;
+  av.group.add(tube);
+  av.arc = tube;
 }
 
-/* ---------- 3D 안내 표시(기준선·삼각형·체중 발판) ---------- */
-function s3dBuildGuides(av) {
+/* ---------- v2.78 : 절제된 기준선(척추각선 · 바닥 목표선) + 시나리오 진단 표시 ---------- */
+function s3dBuildGuides(av, isErr) {
   var TH = s3d.eng.THREE;
   var G = new TH.Group();
-  /* 양팔 삼각형 */
+  /* ① 척추각 기준선 — 항상, 얇은 흰 선 */
+  var spineGeo = new TH.BufferGeometry();
+  spineGeo.setAttribute("position", new TH.BufferAttribute(new Float32Array(6), 3));
+  var spineLine = new TH.Line(spineGeo, new TH.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.6, depthWrite: false }));
+  G.add(spineLine);
+  /* ② 바닥 목표선 — 공에서 홀컵(빨간 깃발) 쪽으로, 항상 */
+  var ang = Math.atan2(0.42 - S3D_BALL.z, 5.6 - S3D_BALL.x);
+  var tl = new TH.Mesh(new TH.BoxGeometry(5.05, 0.002, 0.015), new TH.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.4, depthWrite: false }));
+  tl.rotation.y = -ang;
+  tl.position.set(S3D_BALL.x + Math.cos(ang) * 2.56, 0.0155, S3D_BALL.z + Math.sin(ang) * 2.56);
+  G.add(tl);
+  /* ③ 가상 벽(① 배치기 시나리오에서만) */
+  var wallG = new TH.Group();
+  var wall = new TH.Mesh(new TH.PlaneGeometry(1.75, 2.0),
+    new TH.MeshBasicMaterial({ color: 0xe4f7ff, transparent: true, opacity: 0.11, side: TH.DoubleSide, depthWrite: false }));
+  wall.position.set(0, 1.06, -0.46); wallG.add(wall);
+  var wallEdge = new TH.LineSegments(new TH.EdgesGeometry(new TH.PlaneGeometry(1.75, 2.0)),
+    new TH.LineBasicMaterial({ color: 0x2ea8e0, transparent: true, opacity: 0.42 }));
+  wallEdge.position.copy(wall.position); wallG.add(wallEdge);
+  wallG.visible = false; G.add(wallG);
+  /* 양팔 삼각형 (③ 치킨윙) */
   var triGeo = new TH.BufferGeometry();
   triGeo.setAttribute("position", new TH.BufferAttribute(new Float32Array(9), 3));
   triGeo.setIndex([0, 1, 2]);
-  var tri = new TH.Mesh(triGeo, new TH.MeshStandardMaterial({
-    color: 0xf6c453, transparent: true, opacity: 0.28, side: TH.DoubleSide, depthWrite: false, roughness: 0.6
-  }));
+  var tri = new TH.Mesh(triGeo, new TH.MeshBasicMaterial({ color: 0xffc94d, transparent: true, opacity: 0.34, side: TH.DoubleSide, depthWrite: false }));
   G.add(tri);
-  /* 머리 기준 원 */
-  var ring = new TH.Mesh(new TH.TorusGeometry(0.17, 0.008, 8, 34),
-    new TH.MeshStandardMaterial({ color: 0x9fe8ff, emissive: 0x2ea8d8, emissiveIntensity: 0.7, transparent: true, opacity: 0.85 }));
+  /* 머리 기준 원 (② 헤드업) */
+  var ring = new TH.Mesh(new TH.TorusGeometry(0.165, 0.006, 8, 34),
+    new TH.MeshBasicMaterial({ color: 0x5fd3ff, transparent: true, opacity: 0.85, depthWrite: false }));
   G.add(ring);
-  /* 시선 가이드 */
-  var gazeGeo = new TH.BufferGeometry().setFromPoints([new TH.Vector3(0, 0, 0), new TH.Vector3(1, 0, 0)]);
-  var gaze = new TH.Line(gazeGeo, new TH.LineBasicMaterial({ color: 0x9fe8ff, transparent: true, opacity: 0.65 }));
+  /* 시선 가이드 (②) */
+  var gazeGeo = new TH.BufferGeometry();
+  gazeGeo.setAttribute("position", new TH.BufferAttribute(new Float32Array(6), 3));
+  var gaze = new TH.Line(gazeGeo, new TH.LineBasicMaterial({ color: 0x5fd3ff, transparent: true, opacity: 0.55 }));
   G.add(gaze);
-  /* 힙 이동 추적(빨강) */
-  var hipGeo = new TH.BufferGeometry().setFromPoints([new TH.Vector3(0, 0, 0), new TH.Vector3(1, 0, 0)]);
-  var hipLine = new TH.Line(hipGeo, new TH.LineBasicMaterial({ color: 0xff6b6b }));
+  /* 힙 이동 추적 (①) */
+  var hipGeo = new TH.BufferGeometry();
+  hipGeo.setAttribute("position", new TH.BufferAttribute(new Float32Array(6), 3));
+  var hipLine = new TH.Line(hipGeo, new TH.LineBasicMaterial({ color: 0xff5252, transparent: true, opacity: 0.9 }));
   G.add(hipLine);
-  /* 체중 발판 2개 */
+  /* 체중 발판 2개 (④) */
   var mkPlate = function () {
-    var m = new TH.Mesh(new TH.BoxGeometry(0.26, 0.05, 0.36),
-      new TH.MeshStandardMaterial({ color: 0x2aa36b, roughness: 0.5, transparent: true, opacity: 0.9 }));
-    G.add(m); m.castShadow = false; return m;
+    var m = new TH.Mesh(new TH.BoxGeometry(0.30, 0.02, 0.46),
+      new TH.MeshBasicMaterial({ color: 0x2aa36b, transparent: true, opacity: 0.86, depthWrite: false }));
+    G.add(m); return m;
   };
   var plateL = mkPlate(), plateR = mkPlate();
-  /* 벽 접촉 표시 */
-  var contact = new TH.Mesh(new TH.BoxGeometry(0.16, 0.02, 0.02),
-    new TH.MeshStandardMaterial({ color: 0xff5252, emissive: 0xff3030, emissiveIntensity: 0.8 }));
+  /* 벽 접촉 표시 (①) */
+  var contact = new TH.Mesh(new TH.BoxGeometry(0.16, 0.03, 0.02),
+    new TH.MeshBasicMaterial({ color: 0xff5252 }));
   G.add(contact);
   av.group.add(G);
-  av.guides = { group: G, tri: tri, ring: ring, gaze: gaze, hipLine: hipLine, plateL: plateL, plateR: plateR, contact: contact };
+  av.guides = { group: G, spineLine: spineLine, wall: wallG, tri: tri, ring: ring, gaze: gaze, hipLine: hipLine, plateL: plateL, plateR: plateR, contact: contact };
 }
 
 function s3dRebuildGuides() {
   var eng = s3d.eng;
   if (!eng) return;
-  var TH = eng.THREE;
   var avs = [eng.err, eng.model];
   for (var i = 0; i < avs.length; i++) {
     var av = avs[i];
-    if (!av.guides) s3dBuildGuides(av);
+    if (!av.guides) s3dBuildGuides(av, av === eng.err);
     s3dBuildRibbons(av, av === eng.err);
   }
   /* 벤치 기준 머리 위치 갱신 */
   S3D_REF.model = null; S3D_REF.err = null;
   s3dRefPose();
   s3dPaintScnUi();
+}
+
+/* 오브젝트별 공 · 임팩트 링 · 탑 멈춤 펄스 링 */
+function s3dAttachFx(TH, av, ballColor) {
+  var g = av.group;
+  var bc = new TH.Color(ballColor);
+  var ball = new TH.Mesh(new TH.SphereGeometry(S3D_BALL.r, 24, 18),
+    new TH.MeshStandardMaterial({ color: ballColor, roughness: 0.42, metalness: 0.02, emissive: bc.clone().multiplyScalar(0.35), emissiveIntensity: 0.35 }));
+  ball.castShadow = true;
+  ball.position.set(S3D_BALL.x, S3D_BALL.y, S3D_BALL.z);
+  g.add(ball);
+  var ring = new TH.Mesh(new TH.RingGeometry(0.06, 0.085, 36),
+    new TH.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, side: TH.DoubleSide, depthWrite: false }));
+  ring.rotation.x = -Math.PI / 2; ring.visible = false; ring.position.set(S3D_BALL.x, 0.016, S3D_BALL.z);
+  g.add(ring);
+  var topRing = new TH.Mesh(new TH.TorusGeometry(0.15, 0.011, 8, 40),
+    new TH.MeshBasicMaterial({ color: 0xffd269, transparent: true, opacity: 0, depthWrite: false }));
+  topRing.rotation.x = Math.PI / 2; topRing.visible = false;
+  g.add(topRing);
+  av.fx = { ball: ball, ring: ring, topRing: topRing };
+}
+
+function s3dUpdateFx(av, J, t) {
+  var fx = av.fx;
+  if (!fx) return;
+  var T = S3D_T;
+  var bx = S3D_BALL.x, by = S3D_BALL.y, bz = S3D_BALL.z;
+  var x = bx, y = by, roll = 0;
+  if (t > T.impact) {
+    var u = (t - T.impact) / (1 - T.impact);
+    var uf = 0.24;
+    if (u < uf) {
+      var p = u / uf;
+      x = bx + 0.36 * p;
+      y = by + 0.10 * Math.sin(Math.PI * p);
+    } else {
+      var r = (u - uf) / (1 - uf);
+      x = bx + 0.36 + 0.64 * (1 - Math.pow(1 - r, 2.2));
+      y = by;
+    }
+    roll = (x - bx) / S3D_BALL.r;
+  }
+  fx.ball.position.set(x, y, bz + (x - bx) * 0.022);
+  fx.ball.rotation.z = -roll;
+  /* 임팩트 링 — 공이 떠나는 순간 짧게 번쩍 */
+  var it = (t - T.impact) / 0.085;
+  if (it >= 0 && it <= 1) {
+    fx.ring.visible = true;
+    fx.ring.position.set(bx + 0.03 + 0.26 * it, 0.016, bz);
+    var s = 0.55 + 2.6 * it;
+    fx.ring.scale.set(s, s, s);
+    fx.ring.material.opacity = 0.8 * (1 - it);
+  } else if (fx.ring.visible) { fx.ring.visible = false; }
+  /* 탑 찰나 멈춤 펄스 링 — 클럽 머리 주변 골드 → 에메랄드 */
+  if (t >= T.top - 0.002 && t <= T.holdEnd + 0.012) {
+    var ht = s3dClamp((t - T.top) / (T.holdEnd - T.top), 0, 1);
+    fx.topRing.visible = true;
+    fx.topRing.position.set(J.clubHead.x, J.clubHead.y, J.clubHead.z);
+    var rs = 0.88 + 0.14 * Math.sin(ht * Math.PI * 2.0);
+    fx.topRing.scale.set(rs, rs, rs);
+    fx.topRing.material.color.setHex(ht < 0.55 ? 0xffd269 : 0x6de3a6);
+    fx.topRing.material.opacity = 0.55 + 0.35 * Math.abs(Math.sin(ht * Math.PI * 2));
+  } else if (fx.topRing.visible) { fx.topRing.visible = false; }
+}
+
+function s3dTopBadgePaint(t) {
+  var el = s3dEl("s3dTopBadge");
+  if (!el) return;
+  var on = (t >= S3D_T.top - 0.004 && t <= S3D_T.holdEnd + 0.014);
+  if (on) {
+    var u = s3dClamp((t - S3D_T.top) / (S3D_T.holdEnd - S3D_T.top), 0, 1);
+    el.style.display = "flex";
+    if (!el.classList.contains("on")) el.classList.add("on");
+    var bar = s3dEl("s3dTopBar");
+    if (bar) bar.style.width = Math.round(u * 100) + "%";
+  } else if (el.style.display !== "none") {
+    el.style.display = "none"; el.classList.remove("on");
+  }
 }
 
 /* ---------- 매 프레임 자세 반영 ---------- */
@@ -70535,19 +70833,21 @@ function s3dTickPose() {
   var je = s3dPose(t, s3d.scn, true);
   var dual = s3d.mode !== "overlay";
   var alongZ = (s3d.view === "dtl" || s3d.view === "side");
-  eng.err.offsetX = dual && !alongZ ? -0.86 : 0;
-  eng.model.offsetX = dual && !alongZ ? 0.86 : 0;
-  eng.err.offsetZ = dual && alongZ ? 0.86 : 0;
-  eng.model.offsetZ = dual && alongZ ? -0.86 : 0;
+  var OFF = 0.84;
+  eng.err.offsetX = dual && !alongZ ? -OFF : 0;
+  eng.model.offsetX = dual && !alongZ ? OFF : 0;
+  eng.err.offsetZ = dual && alongZ ? OFF : 0;
+  eng.model.offsetZ = dual && alongZ ? -OFF : 0;
   /* 겹쳐 보기 모드에서는 오류 아바타를 반투명으로 */
-  s3dSetOpacity(eng.err, dual ? 1 : 0.45);
+  s3dSetOpacity(eng.err, dual ? 1 : 0.42);
   s3dSetOpacity(eng.model, 1);
   eng.err.apply(je);
   eng.model.apply(jm);
   s3dUpdateGuides(eng.err, je, true);
   s3dUpdateGuides(eng.model, jm, false);
-  /* 벽은 ① 시나리오에서 강조 */
-  eng.wall.visible = true;
+  s3dUpdateFx(eng.err, je, t);
+  s3dUpdateFx(eng.model, jm, t);
+  s3dTopBadgePaint(t);
   s3dHudPaint(je, jm);
   s3dPaintPlayUi();
   if (eng.controls) eng.controls.update();
@@ -70555,30 +70855,29 @@ function s3dTickPose() {
 }
 
 function s3dSetOpacity(av, o) {
-  var keys = ["skin", "shirt", "shirt2", "pants", "cap", "shoe", "glove", "trim"];
+  var keys = ["skin", "shirt", "shirt2", "pants", "cap", "shoe", "glove", "trim", "belt", "sole", "hair", "wood", "woodHi", "carbon", "brass", "silver", "rubber"];
   for (var i = 0; i < keys.length; i++) {
     var m = av.mats[keys[i]];
     if (!m) continue;
     m.transparent = o < 1; m.opacity = o; m.depthWrite = o >= 1;
   }
-  var clubMats = av.club.children;
-  for (var c = 0; c < clubMats.length; c++) {
-    if (clubMats[c].material) { clubMats[c].material.transparent = o < 1; clubMats[c].material.opacity = o; }
-  }
-  if (av.ribs) {
-    for (var r = 0; r < av.ribs.length; r++) {
-      var mm = av.ribs[r].material;
-      mm.opacity = (o < 1 ? 0.5 : 0.95); mm.transparent = true;
-    }
-  }
+  if (av.arc) av.arc.material.opacity = (o < 1 ? 0.26 : 0.74);
+  if (av.guides && av.guides.spineLine) av.guides.spineLine.material.opacity = (o < 1 ? 0.28 : 0.6);
 }
 
 function s3dUpdateGuides(av, J, isErr) {
   var g = av.guides;
   if (!g) return;
   var scn = s3d.scn;
-  var TH = s3d.eng.THREE;
-  /* 삼각형: 양 어깨 + 양손 */
+  /* 척추각 기준선 — 골반에서 머리 위로 0.24m 연장 (등 뒤 살짝) */
+  var sp = s3dNorm({ x: J.chest.x - J.pelvis.x, y: J.chest.y - J.pelvis.y, z: J.chest.z - J.pelvis.z });
+  var sa = g.spineLine.geometry.attributes.position;
+  sa.setXYZ(0, J.pelvis.x - 0.02, J.pelvis.y, J.pelvis.z - 0.14);
+  sa.setXYZ(1, J.head.x + sp.x * 0.24 - 0.02, J.head.y + sp.y * 0.24, J.head.z + sp.z * 0.24 - 0.14);
+  sa.needsUpdate = true;
+  /* 가상 벽 (① 배치기) */
+  g.wall.visible = (scn === "ee");
+  /* 삼각형: 양 어깨 + 양손 (③ 치킨윙) */
   var pos = g.tri.geometry.attributes.position;
   pos.setXYZ(0, J.shL.x, J.shL.y, J.shL.z);
   pos.setXYZ(1, J.shR.x, J.shR.y, J.shR.z);
@@ -70586,36 +70885,35 @@ function s3dUpdateGuides(av, J, isErr) {
   pos.needsUpdate = true;
   g.tri.geometry.computeVertexNormals();
   g.tri.visible = (scn === "wing");
-  /* 머리 기준 원 */
+  /* 머리 기준 원 (② 헤드업) */
   var ref = isErr ? S3D_REF.err : S3D_REF.model;
   g.ring.position.set(J.head.x, J.head.y, J.head.z);
-  g.ring.lookAt(J.head.x, J.head.y, J.head.z + 1);
   g.ring.visible = (scn === "head");
-  /* 시선 */
+  /* 시선 (②) */
   var gp = g.gaze.geometry.attributes.position;
   gp.setXYZ(0, J.head.x, J.head.y - 0.02, J.head.z);
-  gp.setXYZ(1, S3D_BALL.x + av.offsetX * 0, S3D_BALL.y + (scn === "head" && isErr ? 0.35 : 0.02), S3D_BALL.z);
+  gp.setXYZ(1, S3D_BALL.x, S3D_BALL.y + (scn === "head" && isErr ? 0.32 : 0.0), S3D_BALL.z);
   gp.needsUpdate = true;
   g.gaze.visible = (scn === "head");
-  /* 힙 이동선 (어드레스 → 현재) */
+  /* 힙 이동선 (①) */
   var hp = g.hipLine.geometry.attributes.position;
   hp.setXYZ(0, ref.pelvis.x, ref.pelvis.y, ref.pelvis.z);
   hp.setXYZ(1, J.pelvis.x, J.pelvis.y, J.pelvis.z);
   hp.needsUpdate = true;
   g.hipLine.visible = (scn === "ee");
-  /* 벽 접촉 표시 */
-  g.contact.position.set(J.pelvis.x, J.pelvis.y + 0.02, -0.44);
-  var gap = Math.abs(J.pelvis.z + 0.05);
-  g.contact.material.color.setHex(isErr && gap > 0.03 ? 0xff3030 : 0x2ea8d8);
+  /* 벽 접촉 표시 (①) */
+  g.contact.position.set(J.pelvis.x, J.pelvis.y + 0.02, -0.45);
+  var gap = Math.abs(J.pelvis.z + 0.10);
+  g.contact.material.color.setHex(isErr && gap > 0.03 ? 0xff3b30 : 0x2ea8e0);
   g.contact.visible = (scn === "ee");
-  /* 체중 발판 */
+  /* 체중 발판 (④) */
   var wl = J.weight, wr = 1 - J.weight;
-  g.plateL.position.set(J.anL.x, 0.028, J.anL.z);
-  g.plateR.position.set(J.anR.x, 0.028, J.anR.z);
-  g.plateL.scale.set(1, Math.max(0.35, wl * 2.2), 1);
-  g.plateR.scale.set(1, Math.max(0.35, wr * 2.2), 1);
-  g.plateL.material.color.setRGB(0.12 + 0.78 * wl, 0.62 - 0.3 * wl, 0.35 - 0.2 * wl);
-  g.plateR.material.color.setRGB(0.12 + 0.78 * wr, 0.62 - 0.3 * wr, 0.35 - 0.2 * wr);
+  g.plateL.position.set(J.anL.x, 0.02, J.anL.z);
+  g.plateR.position.set(J.anR.x, 0.02, J.anR.z);
+  g.plateL.scale.set(1, 1, Math.max(0.35, wl * 1.55));
+  g.plateR.scale.set(1, 1, Math.max(0.35, wr * 1.55));
+  g.plateL.material.color.setRGB(0.1 + 0.84 * wl, 0.72 - 0.5 * wl, 0.34 - 0.12 * wl);
+  g.plateR.material.color.setRGB(0.1 + 0.84 * wr, 0.72 - 0.5 * wr, 0.34 - 0.12 * wr);
   g.plateL.visible = g.plateR.visible = (scn === "weight");
 }
 
@@ -70630,14 +70928,17 @@ function s3dHudPaint(je, jm) {
   var larm = J.larm;
   var spine = J.bend;
   var hip = J.hipOut;
+  var tempo = ((S3D_T.top - 0) / (S3D_T.impact - S3D_T.holdEnd)).toFixed(1);
+  var inHold = (s3d.t >= S3D_T.top - 0.004 && s3d.t <= S3D_T.holdEnd + 0.012);
   var h = "";
   h += "<span><b>" + S3D_PHASES[i].k + "</b> " + S3D_PHASES[i].n + "</span>";
   h += "<span>척추각 <b>" + spine.toFixed(0) + "°</b></span>";
   h += "<span>힙 전방 <b>" + (hip >= 0 ? "+" : "") + hip.toFixed(0) + "cm</b></span>";
   h += "<span>머리 흔들 <b>" + headMove.toFixed(1) + "cm</b></span>";
   h += "<span>왼팔 <b>" + larm.toFixed(0) + "°</b></span>";
-  h += "<span>템포 <b>2.6:1</b></span>";
-  box.innerHTML = h;
+  if (inHold) h += "<span class='hold'>⏸ 탑 멈춤 <b>0.45초</b></span>";
+  else h += "<span>템포 <b>" + tempo + ":1</b></span>";
+  if (box._last !== h) { box.innerHTML = h; box._last = h; }
 }
 
 /* ---------- 재생 루프 ---------- */
@@ -70647,7 +70948,7 @@ function s3dLoop(ts) {
   var dt = Math.min((ts - s3d.lastTs) / 1000, 0.08);
   s3d.lastTs = ts;
   if (s3d.tab === "lesson" && s3d.playing && !s3d.dragging) {
-    s3d.t += dt * s3d.spd / 3.6;
+    s3d.t += dt * s3d.spd / S3D_T.cycle;
     if (s3d.t > 1) { s3d.t = 0; }
   }
   /* 무대는 최대 30fps 로만 그린다(폰 발열·배터리·녹화 중 버벅임 방지) */
@@ -70689,11 +70990,12 @@ function s3dBigRenderIfVisible() {
     b.camera.updateProjectionMatrix();
     cv._h = h;
   }
-  var tgt = new s3d.eng.THREE.Vector3(0, 1.02, 0.05);
-  b.camera.position.set(0.4, 1.75, 5.4);
+  var tgt = new s3d.eng.THREE.Vector3(0.45, 1.22, 0.08);
+  b.camera.position.set(0.45, 1.95, 5.9);
   b.camera.lookAt(tgt);
   b.renderer.render(s3d.eng.scene, b.camera);
 }
+
 function swgClsPaint() { s3dBigRenderIfVisible(); s3dPaintClsFix(); }
 function s3dPaintClsFix() {
   var el = s3dEl("clsSwingFix");
@@ -71439,26 +71741,38 @@ function s3dMirrorEnsure() {
   r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   r.shadowMap.enabled = false;
   if ("outputColorSpace" in r) r.outputColorSpace = TH.SRGBColorSpace;
-  if ("toneMapping" in TH) { r.toneMapping = TH.ACESFilmicToneMapping; r.toneMappingExposure = 1.05; }
+  if ("toneMapping" in TH) { r.toneMapping = TH.ACESFilmicToneMapping; r.toneMappingExposure = 1.02; }
   var scene = new TH.Scene();
-  scene.background = s3dMakeSkyTexture(TH);
-  var hemi = new TH.HemisphereLight(0xcdeffb, 0x0b2a1e, 1.0);
+  scene.background = new TH.Color(0xcbe7fc);
+  scene.fog = new TH.Fog(0xdcefff, 26, 86);
+  var sky = new TH.Mesh(new TH.SphereGeometry(120, 24, 16),
+    new TH.MeshBasicMaterial({ map: s3dMakeSkyTexture(TH), side: TH.BackSide, fog: false, depthWrite: false }));
+  scene.add(sky);
+  var hemi = new TH.HemisphereLight(0xe6f4ff, 0x5f9c55, 1.18);
   scene.add(hemi);
-  var dl = new TH.DirectionalLight(0xffffff, 2.0);
-  dl.position.set(3, 6, 4);
+  var dl = new TH.DirectionalLight(0xfff4dc, 2.25);
+  dl.position.set(4.6, 9.2, 5.6);
   scene.add(dl);
-  var dl2 = new TH.DirectionalLight(0x9ad9ff, 0.8);
-  dl2.position.set(-4, 3, -3);
+  var dl2 = new TH.DirectionalLight(0xd4e9ff, 0.5);
+  dl2.position.set(-4.6, 3.4, -3.6);
   scene.add(dl2);
-  var gr = new TH.Mesh(new TH.PlaneGeometry(20, 20), new TH.MeshStandardMaterial({ map: s3dMakeGrassTexture(TH), roughness: 0.95 }));
+  var grTex = s3dMakeGrassTexture(TH); grTex.repeat.set(5, 5);
+  var gr = new TH.Mesh(new TH.PlaneGeometry(90, 90), new TH.MeshStandardMaterial({ map: grTex, roughness: 0.95, color: 0xdbe6d2 }));
   gr.rotation.x = -Math.PI / 2;
   scene.add(gr);
+  var fwTex = s3dMakeGrassTexture(TH); fwTex.repeat.set(1, 0.75);
+  var fw = new TH.Mesh(new TH.PlaneGeometry(27, 6.0), new TH.MeshStandardMaterial({ map: fwTex, roughness: 0.94, color: 0xffffff }));
+  fw.rotation.x = -Math.PI / 2; fw.position.set(8.6, 0.004, 0.34);
+  scene.add(fw);
+  /* 선명한 그린 티 매트 */
+  var mat = new TH.Mesh(new TH.BoxGeometry(1.68, 0.02, 1.03), new TH.MeshStandardMaterial({ color: 0x36a862, roughness: 0.84 }));
+  mat.position.set(0.20, 0.002, 0.28); scene.add(mat);
   var meAv = s3dBuildAvatar(TH, S3D_PAL.me, "me");
   var moAv = s3dBuildAvatar(TH, S3D_PAL.model, "model");
   meAv.offsetX = 0.95; moAv.offsetX = -0.95;
   scene.add(meAv.group); scene.add(moAv.group);
-  var cam = new TH.PerspectiveCamera(42, 16 / 10, 0.1, 100);
-  var tgt = new TH.Vector3(0, 1.02, 0.05);
+  var cam = new TH.PerspectiveCamera(42, 16 / 10, 0.08, 260);
+  var tgt = new TH.Vector3(0.45, 1.25, 0.08);
   var ms = { THREE: TH, renderer: r, scene: scene, camera: cam, target: tgt, me: meAv, model: moAv, canvas: cv, view: "fo", controls: null };
   ms.controls = s3dMakeOrbit(TH, cam, cv, tgt);
   s3d.mirR = ms;
@@ -71474,7 +71788,7 @@ function s3dSetMirrorView(k) {
   ms.controls.target.set(v.t[0], v.t[1], v.t[2]);
   var dir = new ms.THREE.Vector3(v.p[0] - v.t[0], v.p[1] - v.t[1], v.p[2] - v.t[2]);
   var hf = Math.atan(Math.tan(cam.fov * Math.PI / 360) * Math.max(cam.aspect, 0.5));
-  var dist = Math.max(2.2 / Math.tan(hf), 2.1);
+  var dist = Math.max(2.3 / Math.tan(hf), 2.6);
   dir.normalize().multiplyScalar(dist);
   cam.position.copy(ms.controls.target).add(dir);
   cam.lookAt(ms.controls.target);
@@ -71541,7 +71855,7 @@ function s3dMirrorPaint() {
     if (!ms._viewed) { ms._viewed = true; s3dSetMirrorView("fo"); }
   }
   /* 모범 아바타는 같은 시나리오의 스윙을 반복 */
-  var t = s3d.metrics ? 0.62 : ((Date.now() % 4200) / 4200);
+  var t = s3d.metrics ? 0.56 : ((Date.now() % 3600) / 3600);
   var jm = s3dPose(t, s3d.scn, false);
   ms.model.apply(jm);
   /* 내 스윙 */
@@ -71624,7 +71938,7 @@ function s3dThumbFromScene() {
     var sw = src.width, sh = src.height;
     var r = Math.min(176 / sw, 132 / sh);
     var dw = sw * r, dh = sh * r;
-    g.fillStyle = "#06121a"; g.fillRect(0, 0, 176, 132);
+    g.fillStyle = "#cbe7fc"; g.fillRect(0, 0, 176, 132);
     g.drawImage(src, (176 - dw) / 2, (132 - dh) / 2, dw, dh);
     return c.toDataURL("image/jpeg", 0.62);
   } catch (e) { return ""; }
@@ -83737,7 +84051,7 @@ html[data-pg-theme="h8"] .field-label{ color:#14533A !important; }
       </section>
     </div>
     <div class="pgt-sheet-ft">
-      <span class="ver">© 2026 파크골프슈퍼마니아 · v2.77</span>
+      <span class="ver">© 2026 파크골프슈퍼마니아 · v2.78</span>
       <button type="button" class="pgt-ok" onclick="pgThemeInfoClose()">확인했습니다</button>
     </div>
   </div>
@@ -97150,7 +97464,7 @@ html[data-pg-theme="p9"] .sg-p9{ display:flex; }
    ============================================================================ */
 (function () {
   "use strict";
-  var VER = "v2.77";                       /* 빌드할 때 v1.70b / v2.57 로 바꿔 넣는다 */
+  var VER = "v2.78";                       /* 빌드할 때 v1.70b / v2.57 로 바꿔 넣는다 */
   var K_STATE = "parkgolf_draw_v1_state";
   var K_SYNC = "parkgolf_sync_v264";          /* v2.66 : 🤝 인수인계 — 구글 시트 웹 앱 주소(api)가 사는 곳 */
   var K_SAFE = "parkgolf_safe_state_v1";
@@ -101724,6 +102038,49 @@ function poll(round) {
   :root:is([data-pg-theme],:not([data-pg-theme])) body  #tab-draw .dhq-seg button { padding: 0 5px; font-size: 10.5px; }
 }
 
+</style>
+<style id="pgV278Css">
+/* ══════════════════════════════════════════════════════════════
+   v2.78 : 🏌️ 9 아카데미 개명 + 3D 스윙 스튜디오 현실감 전면 재구성 (2026-12-26)
+   · 3D 무대를 밝은 낮 야외 스크린 파크골프장으로 — 로딩 중 바탕도 하늘빛
+   · 탑 찰나 멈춤 배지(#s3dTopBadge) · HUD '탑 멈춤 0.45초' 강조 칩
+   · 🔟 예약 · 1️⃣1️⃣ 투어 헤더: 테마 룰 그라데이션(::after)이 헤더를 덮어 요약 줄이
+     흐려지던 것 — 다른 탭처럼 ::after 숨김 → 테마 헤더 바탕·잉크로 ≥4.5:1
+   ══════════════════════════════════════════════════════════════ */
+.s3d-stage{ background:#bfe3fb; border-color:#8cc6e6; }
+.s3d-loading{ background:#bfe3fb; color:#173a52; }
+.s3d-loading.err{ color:#7f1d1d; }
+.s3d-hud{ left:6px; top:6px; right:6px; gap:3px; }
+.s3d-hud span{ background:rgba(7,34,48,.76); border-color:rgba(255,255,255,.28); padding:1.5px 5px; font-size:9.4px; }
+.s3d-hud span.hold{ background:linear-gradient(135deg,#f7c948,#f59e0b); color:#3a2400; border-color:#fff3c4; animation:s3dHoldPulse .45s ease-in-out infinite alternate; }
+.s3d-hud span.hold b{ color:#4a2c00; }
+@keyframes s3dHoldPulse{ from{ transform:scale(1); } to{ transform:scale(1.06); } }
+.s3d-badge{ background:rgba(7,34,48,.68); color:#eaf8ff; }
+.s3d-topbadge{ position:absolute; right:8px; top:30%; z-index:3; display:none; flex-direction:column; align-items:center; gap:2px;
+  padding:5px 9px 6px; border-radius:11px; background:linear-gradient(135deg,#ffd45e,#f2a51a); color:#3a2400;
+  border:1.5px solid #fff4cc; box-shadow:0 6px 16px rgba(120,72,0,.32); pointer-events:none; }
+.s3d-topbadge b{ font-size:12.5px; font-weight:900; letter-spacing:-.4px; line-height:1.1; white-space:nowrap; }
+.s3d-topbadge span{ font-size:9px; font-weight:900; opacity:.82; white-space:nowrap; }
+.s3d-topbadge i{ display:block; width:58px; height:3px; border-radius:99px; background:rgba(58,36,0,.25); overflow:hidden; }
+.s3d-topbadge i em{ display:block; height:100%; width:0%; background:#1a7f55; border-radius:99px; }
+.s3d-topbadge.on{ animation:s3dTopPulse .6s ease-in-out infinite alternate; }
+@keyframes s3dTopPulse{ from{ transform:scale(1); } to{ transform:scale(1.07); } }
+.s3d-scrub::-webkit-slider-runnable-track{ background:linear-gradient(90deg,#60a5fa 0%,#60a5fa 30%,#fbbf24 30%,#fbbf24 56%,#a78bfa 56%,#a78bfa 100%); }
+.s3d-scrub::-moz-range-track{ background:linear-gradient(90deg,#60a5fa 0%,#60a5fa 30%,#fbbf24 30%,#fbbf24 56%,#a78bfa 56%,#a78bfa 100%); }
+/* 9 아카데미 탭 라벨 — 13칸 탭 줄에서 '아카데미' 4글자가 두 줄로 깨지거나 잘리지 않게 */
+.tab-btn[data-tab="school"]{ white-space:nowrap; font-size:8.9px; letter-spacing:-1.5px; }
+@media (max-width: 382px){
+  .tab-btn[data-tab="school"]{ font-size:9.2px; letter-spacing:-1.3px; }
+}
+/* 10 예약 · 11 투어 — 헤더 룰 그라데이션이 헤더 전체를 덮던 문제(다른 탭과 동일하게 ::after 숨김) */
+body.pg-hub-on .header::after,
+body.pg-tour-on .header::after{ display:none; }
+html[data-pg-theme] body.pg-hub-on .header .sub-status,
+html[data-pg-theme] body.pg-tour-on .header .sub-status{ text-shadow:0 1px 2px rgba(0,0,0,.32) !important; }
+html[data-pg-theme="h5"] body.pg-hub-on .header .sub-status,
+html[data-pg-theme="h5"] body.pg-tour-on .header .sub-status,
+html[data-pg-theme="h6"] body.pg-hub-on .header .sub-status,
+html[data-pg-theme="h6"] body.pg-tour-on .header .sub-status{ text-shadow:0 1px 0 rgba(255,255,255,.72) !important; }
 </style>
 </body>
 </html>
