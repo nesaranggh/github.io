@@ -14174,7 +14174,7 @@ html:not([data-pg-theme]) body.pg-portal-on .header .sub-status {
   <div class="header-top">
     <img class="brand-logo" src="icons/icon-pro-header.png?v=182" alt="파크골프 AI 프로 — 골드 월계관 마스터스 메달리언" width="40" height="40" decoding="async">
     <div class="title" id="headerTitle">파크골프 경기위원장 조편성</div>
-    <span class="badge-ver">v2.76</span>
+    <span class="badge-ver">v2.77</span>
   </div>
   <div class="sub-status" id="headerStatus">참석 0명 · 선택 홀 0개 · 직전 이력 없음</div>
 </div>
@@ -14310,7 +14310,7 @@ html:not([data-pg-theme]) body.pg-portal-on .header .sub-status {
         </div>
         <div class="mbr-board-hd">
           <span class="mbr-kick">CLUBHOUSE · CLASSIC GREEN</span>
-          <span class="mbr-vol" id="mbrVol">v2.76</span>
+          <span class="mbr-vol" id="mbrVol">v2.77</span>
         </div>
         <!-- v1.52b : 🎒 초등학교 가을 운동회 간판 — 만국기 줄 · 청팀/백팀 간판 글씨 · 석회 트랙선 · 단풍잎·호루라기 (전부 인라인 SVG) -->
                 <h2 class="mbr-sign" aria-label="클럽하우스 출석·출전 명단">
@@ -16452,6 +16452,8 @@ html:not([data-pg-theme]) body.pg-portal-on .header .sub-status {
         <button type="button" class="v24-btn sm" onclick="op9Json()">💾 JSON 저장</button>
       </div>
       <div class="cst-report" id="op9Rep"><h4>아직 보고서가 없습니다</h4><p class="cst-rp-lead">위 ①~⑤를 채우고 <b>[📋 성과보고 만들기]</b>를 누르면 개막 정보 → 4주 교실 → 미니대회 → 안전 점검 → 악천후 판정 순서로 한 장이 만들어집니다.</p></div>
+    </div>
+
     <!-- =================================================================
          v2.54 : 💬 말로 신청 — 큰 글씨 음성·전화 접수 시뮬레이터 (9 학교)
          · ① 회차 말하기/고르기(Web Speech API + 큰 버튼 3개) → ② 이름·생년월일 확인
@@ -16877,7 +16879,6 @@ html:not([data-pg-theme]) body.pg-portal-on .header .sub-status {
     </div>
     <iframe id="pgTourFrame" class="pg-tour-frame" title="전국 파크골프 투어 전자책 — 623곳 수록 · 명품 11선 상세 가이드"></iframe>
   </div>
-</div>
 
 <!-- =====================================================================
      v2.14 : 🎓 12 자격증 — '아너스 골드 × 국가·협회 자격 패스포트 & 실전 모의고사'
@@ -83736,7 +83737,7 @@ html[data-pg-theme="h8"] .field-label{ color:#14533A !important; }
       </section>
     </div>
     <div class="pgt-sheet-ft">
-      <span class="ver">© 2026 파크골프슈퍼마니아 · v2.76</span>
+      <span class="ver">© 2026 파크골프슈퍼마니아 · v2.77</span>
       <button type="button" class="pgt-ok" onclick="pgThemeInfoClose()">확인했습니다</button>
     </div>
   </div>
@@ -88431,6 +88432,7 @@ html[data-pg-theme] #dsseSheet .dsse-g-edit input{ background:#fff !important; c
     }
     tsave(); etrCalc();
   }
+  window.etrTarget = etrTarget;   /* v2.77 : 인라인 onclick="etrTarget(60·57)" — 전역 노출 누락 보완 */
   function etrHolesPaint() {
     var box = $("etrHoles");
     if (!box) return;
@@ -97148,7 +97150,7 @@ html[data-pg-theme="p9"] .sg-p9{ display:flex; }
    ============================================================================ */
 (function () {
   "use strict";
-  var VER = "v2.76";                       /* 빌드할 때 v1.70b / v2.57 로 바꿔 넣는다 */
+  var VER = "v2.77";                       /* 빌드할 때 v1.70b / v2.57 로 바꿔 넣는다 */
   var K_STATE = "parkgolf_draw_v1_state";
   var K_SYNC = "parkgolf_sync_v264";          /* v2.66 : 🤝 인수인계 — 구글 시트 웹 앱 주소(api)가 사는 곳 */
   var K_SAFE = "parkgolf_safe_state_v1";
