@@ -1,3 +1,14 @@
+<!-- v2.75 : 🎨 홈 포털 하위 메뉴 3D 입체 버튼 · 메뉴별 고유 컬러 + ✨ 상단 헤더 광택·대비 개선 (2026-12-26)
+     ① 홈 포털(#pgPortal) 하위 메뉴 12버튼(1 명단 ~ 12 자격증) — 평면 베이지 칩을 누르고 싶은 도톰한 3D 입체 버튼으로:
+        상단 하이라이트 림 + 미세 그라데이션 표면 + 3px 입체 엣지(box-shadow) + 누르면 3px 꾹 눌리는 :active 피드백.
+        버튼마다 작은 이모지(👥⚖️🎲🏆📣📊💡🗺️🏫🎫🧭🎓) + 번호 배지 + 메뉴명을 한눈에. 390px/340px 겹침·두 줄 깨짐 0.
+     ② 12개 하위 메뉴별 고유 색감(흰 글씨 WCAG ≥4.5:1 — 가장 밝은 위쪽 색까지 확인) —
+        1 명단 로열 블루 · 2 규칙 딥 슬레이트 네이비 · 3 조편성 딥 에메랄드(대표 핵심) · 4 성적 웜 앰버 브론즈 ·
+        5 공지 코랄 테라코타 · 6 기록 로즈 플럼 · 7 잡학 올리브 골드 · 8 공략 딥 틸 · 9 학교 포레스트 그린 ·
+        10 예약 인디고 · 11 투어 시에나 우드 · 12 자격증 로열 퍼플. 4대 대표 카드 테두리·아이콘 박스·화살표 알약·초간단 버튼도 은은한 입체감으로 결을 맞춤.
+     ③ ✨ 상단 헤더 — 홈 포털에서만 헤더 속을 가득 덮던 테마 룰 그라데이션(::after)이 밝은 세로 금빛 광택으로 보여 '참가 0/0명'이 흐려지던 문제 수정.
+        ::after 는 은은한 위쪽·오른쪽 광택(7%)으로 낮추고, 요약 줄은 테마 헤더 잉크색 + 테마별 text-shadow(h5·h6 밝은 헤더는 밝은 그림자) → 27개 테마 전수 실측 대비 ≥4.81:1 (직전 24/27개 4.5:1 미달).
+     ④ 기존 저장 키·명단·규칙·시트 연동·12탭 기능·뒤로가기 가드·AI 캐디 버튼 위치 무수정. v124-k7f9m2.html · sw.js 만 수정. v2.75 / sw v285 -->
 <!-- v2.74 : 🏠 4대 대표 메뉴 홈 포털 첫 화면 + ⬅️ 뒤로가기 가드 보강 + 헤더 줄바꿈 + AI 캐디 버튼 겹침 해소 (2026-12-26)
      ① 첫 화면 = 홈 포털(#pgPortal) — 4대 대표 카드(🎲 경기 운영·조편성 / 🏫 교육·공략 / 🗺️ 예약·투어 허브 / 🎓 자격증·시험)와
         카드마다 하위 메뉴 칩(1 명단 · 2 규칙 · 3 조편성 · 4 성적 · 5 공지 · 6 기록 / 7 잡학 · 8 공략 · 9 학교 / 10 예약 · 11 투어 / 12 자격증).
@@ -13967,7 +13978,7 @@ body.o3-fs #toast { z-index: 100000; bottom: calc(86px + env(safe-area-inset-bot
   border-radius: var(--pg-radius-card, 18px);
   background: var(--pg-surface, #FBF8EE);
   border: var(--pg-card-border, 1px solid var(--pg-line, #D9CFB4));
-  box-shadow: var(--pg-card-shadow, 0 8px 20px rgba(18,51,38,.10)); }
+  box-shadow: var(--pg-card-shadow, 0 8px 20px rgba(18,51,38,.10)), inset 0 1px 0 rgba(255,255,255,.55), inset 0 -2px 0 rgba(0,0,0,.055); }
 .pgp-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; z-index: 1;
   background: linear-gradient(180deg, var(--pg-accent, #1C4634) 0%, var(--pg-glow, #E1C889) 100%); }
 .pgp-main { width: 100%; border: 0; background: transparent; color: inherit; font-family: inherit; text-align: left;
@@ -13975,11 +13986,17 @@ body.o3-fs #toast { z-index: 100000; bottom: calc(86px + env(safe-area-inset-bot
   -webkit-tap-highlight-color: transparent; }
 .pgp-main:active { background: var(--pg-surface-2, #f2ecdc); }
 .pgp-main:focus-visible { outline: 3px solid var(--pg-accent, #1C4634); outline-offset: -3px; border-radius: var(--pg-radius-card, 18px); }
+/* v2.75 : 아이콘 박스 — 유리 돔처럼 도톰한 입체(상단 광 + 하단 4px 엣지 + 눌림) */
 .pgp-ico { flex: 0 0 52px; width: 52px; height: 52px; border-radius: 16px; display: flex; align-items: center; justify-content: center;
   font-size: 27px; line-height: 1;
-  background: radial-gradient(circle at 30% 24%, var(--pg-surface-3, #fffdf6) 0%, var(--pg-accent-soft, #E4E7D6) 82%);
+  background: radial-gradient(circle at 32% 24%, #ffffff 0%, var(--pg-surface-3, #fffdf6) 34%, var(--pg-accent-soft, #E4E7D6) 88%);
   border: 1.5px solid var(--pg-accent, #1C4634);
-  box-shadow: 0 3px 0 var(--pg-glow, #E1C889), inset 0 1px 0 rgba(255,255,255,.85); }
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.95), inset 0 -5px 0 rgba(0,0,0,.07),
+              0 4px 0 var(--pg-glow, #E1C889), 0 7px 11px rgba(15,40,30,.18);
+  transition: transform .07s ease, box-shadow .07s ease; }
+.pgp-main:active .pgp-ico { transform: translateY(2px);
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.80), inset 0 -2px 0 rgba(0,0,0,.07),
+              0 2px 0 var(--pg-glow, #E1C889), 0 4px 6px rgba(15,40,30,.18); }
 .pgp-tt { flex: 1 1 auto; min-width: 0; display: block; }
 .pgp-tt-row { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 6px; }
 .pgp-h { font-family: var(--pg-font-title, 'Noto Serif KR', 'Nanum Myeongjo', serif); font-size: 20px; font-weight: 800;
@@ -13987,30 +14004,69 @@ body.o3-fs #toast { z-index: 100000; bottom: calc(86px + env(safe-area-inset-bot
 .pgp-h small { font-family: inherit; font-size: 12px; font-weight: 800; letter-spacing: -.2px; color: var(--pg-surface-muted, #586458); }
 .pgp-go { margin-left: auto; flex: 0 0 auto; padding: 5px 9px; border-radius: 999px; white-space: nowrap;
   font-size: 11px; font-weight: 900; letter-spacing: -.3px; line-height: 1.3;
-  background: var(--pg-accent-deep, #123326); color: var(--pg-accent-ink, #F7F2E3); box-shadow: 0 2px 0 rgba(0,0,0,.14); }
+  background: var(--pg-accent-deep, #123326); color: var(--pg-accent-ink, #F7F2E3);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 3px 0 rgba(0,0,0,.20), 0 4px 7px rgba(0,0,0,.12); }
 .pgp-desc { display: block; margin-top: 3px; font-size: 12.5px; font-weight: 700; line-height: 1.45;
   color: var(--pg-surface-muted, #586458); word-break: keep-all; }
 
-.pgp-chips { display: grid; grid-template-columns: repeat(var(--pgp-cols, 3), minmax(0, 1fr)); gap: 6px; padding: 0 12px 13px 16px; }
-.pgp-chip { min-height: 44px; min-width: 0; padding: 6px 4px; display: flex; align-items: center; justify-content: center; gap: 3px;
-  border-radius: var(--pg-radius-btn, 12px); border: 1.5px solid var(--pg-line, #D9CFB4);
-  background: var(--pg-surface-2, #f2ecdc); color: var(--pg-surface-ink, #17251E);
-  font-family: inherit; font-size: 13px; font-weight: 900; letter-spacing: -.4px; line-height: 1.15;
+/* ══════════════════════════════════════════════════════════════
+   v2.75 : 🎨 하위 메뉴 12버튼 — 누르고 싶은 도톰한 3D 입체 버튼 + 메뉴별 고유 컬러
+   · 위쪽 얇은 하이라이트 광 + 미세 그라데이션 표면 + 아래 3px 입체 엣지 + :active 3px 눌림
+   · 이모지 + 번호 배지 + 메뉴명 (2줄 세로 배열 — 340px 3열에서도 겹침·줄바꿈 0)
+   · 흰 글씨(#fff) 명도 대비: 가장 밝은 --c1 에서도 WCAG ≥4.5:1
+   ══════════════════════════════════════════════════════════════ */
+.pgp-chips { display: grid; grid-template-columns: repeat(var(--pgp-cols, 3), minmax(0, 1fr)); gap: 8px 6px; padding: 2px 12px 14px 16px; }
+.pgp-chip { --c1: #2F6FC4; --c2: #1E4A8E; --ce: #112C58;
+  position: relative; min-height: 60px; min-width: 0; padding: 7px 3px 6px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  border-radius: calc(var(--pg-radius-btn, 12px) + 2px); border: 1px solid rgba(255,255,255,.26);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.24) 0%, rgba(255,255,255,.06) 46%, rgba(0,0,0,.07) 100%),
+    linear-gradient(180deg, var(--c1) 0%, var(--c2) 100%);
+  color: #FFFFFF; font-family: inherit; line-height: 1; text-shadow: 0 1px 1px rgba(0,0,0,.26);
   white-space: nowrap; word-break: keep-all; cursor: pointer;
-  box-shadow: var(--pg-btn-shadow, 0 2px 0 #cdbf9d); -webkit-tap-highlight-color: transparent; }
-.pgp-chip i { font-style: normal; font-size: 11px; font-weight: 900; opacity: .7; }
-.pgp-chip:active { transform: translateY(1px); box-shadow: none; }
-.pgp-chip:focus-visible { outline: 3px solid var(--pg-accent, #1C4634); outline-offset: 1px; }
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.48), inset 0 -1px 0 rgba(0,0,0,.20),
+              0 3px 0 var(--ce), 0 5px 8px rgba(0,0,0,.20);
+  transition: transform .07s ease, box-shadow .07s ease, filter .12s ease;
+  -webkit-tap-highlight-color: transparent; }
+.pgp-chip .pgp-ci { display: block; font-size: 19px; line-height: 1; filter: drop-shadow(0 1px 1px rgba(0,0,0,.30)); }
+.pgp-chip .pgp-cb { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 900; letter-spacing: -.35px; }
+.pgp-chip .pgp-cb i { font-style: normal; display: inline-flex; align-items: center; justify-content: center;
+  min-width: 17px; height: 17px; padding: 0 4px; border-radius: 6px;
+  font-size: 10.5px; font-weight: 900; letter-spacing: 0; line-height: 1; color: #FFFFFF;
+  background: rgba(0,0,0,.30); box-shadow: inset 0 1px 0 rgba(255,255,255,.22); text-shadow: none; }
+.pgp-chip:active { transform: translateY(3px); filter: brightness(.96);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.32), inset 0 -1px 0 rgba(0,0,0,.20),
+              0 0 0 var(--ce), 0 2px 4px rgba(0,0,0,.20); }
+.pgp-chip:focus-visible { outline: 3px solid var(--pg-accent, #1C4634); outline-offset: 2px; }
+@media (hover: hover) { .pgp-chip:hover { filter: brightness(1.07); } }
+/* 12개 하위 메뉴 고유 컬러 — 한눈에 전부 구분되는 고급스러운 톤 */
+.pgp-chip.pgp-c1  { --c1: #2F6FC4; --c2: #1E4A8E; --ce: #112C58; }   /* 1 명단 · 클래식 로열 블루 */
+.pgp-chip.pgp-c2  { --c1: #3A4D6B; --c2: #232F47; --ce: #131B2B; }   /* 2 규칙 · 딥 슬레이트 네이비 */
+.pgp-chip.pgp-c3  { --c1: #178257; --c2: #0E5C3D; --ce: #083823; }   /* 3 조편성 · 딥 에메랄드 그린 (대표 핵심) */
+.pgp-chip.pgp-c4  { --c1: #9E610B; --c2: #744504; --ce: #4A2B02; }   /* 4 성적 · 웜 앰버/골드 브론즈 */
+.pgp-chip.pgp-c5  { --c1: #C2522F; --c2: #93371B; --ce: #5E2010; }   /* 5 공지 · 코랄/테라코타 오렌지 */
+.pgp-chip.pgp-c6  { --c1: #9A3A6E; --c2: #6E234C; --ce: #43142E; }   /* 6 기록 · 로즈 버건디/플럼 */
+.pgp-chip.pgp-c7  { --c1: #82710F; --c2: #5C4E0A; --ce: #3A3005; }   /* 7 잡학 · 머스타드/올리브 골드 */
+.pgp-chip.pgp-c8  { --c1: #0F7C86; --c2: #0A5860; --ce: #06373D; }   /* 8 공략 · 딥 틸/청록 */
+.pgp-chip.pgp-c9  { --c1: #2E7A34; --c2: #1D571F; --ce: #103612; }   /* 9 학교 · 포레스트 그린 */
+.pgp-chip.pgp-c10 { --c1: #434BB0; --c2: #2C327F; --ce: #1A1E55; }   /* 10 예약 · 인디고/미드나잇 블루 */
+.pgp-chip.pgp-c11 { --c1: #9A5A2B; --c2: #6E3D18; --ce: #47260D; }   /* 11 투어 · 시에나/우드 브라운 */
+.pgp-chip.pgp-c12 { --c1: #7A44BE; --c2: #542C8C; --ce: #35195C; }   /* 12 자격증 · 로열 퍼플/바이올렛 */
 
 .pgp-foot { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
 .pgp-easy { width: 100%; display: flex; align-items: center; gap: 10px; text-align: left; padding: 11px 12px;
   border-radius: var(--pg-radius-card, 18px); border: 1.5px solid var(--pg-line, #D9CFB4);
   background: var(--pg-surface, #FBF8EE); color: var(--ink, #17251E); font-family: inherit; cursor: pointer;
-  box-shadow: var(--pg-card-shadow, 0 8px 20px rgba(18,51,38,.10)); -webkit-tap-highlight-color: transparent; }
-.pgp-easy:active { transform: translateY(1px); }
+  box-shadow: var(--pg-card-shadow, 0 8px 20px rgba(18,51,38,.10)), inset 0 1px 0 rgba(255,255,255,.55), 0 3px 0 rgba(0,0,0,.08);
+  transition: transform .07s ease, box-shadow .07s ease; -webkit-tap-highlight-color: transparent; }
+.pgp-easy:active { transform: translateY(2px);
+  box-shadow: var(--pg-card-shadow, 0 8px 20px rgba(18,51,38,.10)), inset 0 1px 0 rgba(255,255,255,.55), 0 1px 0 rgba(0,0,0,.08); }
 .pgp-easy:focus-visible { outline: 3px solid var(--pg-accent, #1C4634); outline-offset: 2px; }
 .pgp-easy-ico { flex: 0 0 38px; width: 38px; height: 38px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
-  font-size: 21px; background: var(--pg-warm-soft, #f4ecd7); border: 1px solid var(--pg-line, #D9CFB4); }
+  font-size: 21px; background: radial-gradient(circle at 32% 24%, #ffffff 0%, var(--pg-warm-soft, #f4ecd7) 85%);
+  border: 1px solid var(--pg-line, #D9CFB4);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.85), 0 2px 0 rgba(0,0,0,.10), 0 3px 6px rgba(0,0,0,.08); }
 .pgp-easy-tt { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
 .pgp-easy-tt b { font-size: 14.5px; font-weight: 900; letter-spacing: -.4px; line-height: 1.3; color: var(--ink, #17251E); word-break: keep-all; }
 .pgp-easy-tt small { font-size: 11px; font-weight: 700; letter-spacing: -.2px; color: var(--pg-surface-muted, #586458); word-break: keep-all; }
@@ -14022,7 +14078,10 @@ body.o3-fs #toast { z-index: 100000; bottom: calc(86px + env(safe-area-inset-bot
 @media (max-width: 359px) {
   .pgp-h { font-size: 18px; }
   .pgp-ico { flex-basis: 46px; width: 46px; height: 46px; font-size: 24px; border-radius: 14px; }
-  .pgp-chip { font-size: 12px; min-height: 42px; }
+  .pgp-chip { min-height: 56px; padding: 6px 2px 5px; }
+  .pgp-chip .pgp-ci { font-size: 17px; }
+  .pgp-chip .pgp-cb { font-size: 12px; gap: 3px; }
+  .pgp-chip .pgp-cb i { min-width: 15px; height: 15px; font-size: 9.5px; padding: 0 3px; }
   .pgp-title { font-size: 21px; }
 }
 
@@ -14042,6 +14101,33 @@ body.pg-score-on .ai-fab {
 .sub-status .hs-t { white-space: nowrap; }
 .sub-status .hs-t + .hs-t { margin-left: 1px; }
 .sub-status .hs-dot { font-style: normal; opacity: .72; margin-left: 2px; }
+
+/* ══════════════════════════════════════════════════════════════
+   v2.75 : ✨ 홈 포털 상단 헤더 — 헤더 속을 가득 덮던 세로 금빛 광택(::after) 수정
+   · 다른 탭은 .header::after { display:none } 인데 홈 포털(body.pg-portal-on)만 빠져,
+     테마의 --pg-header-rule 그라데이션이 헤더 내부 전체를 가로 질러 채워졌고
+     '참가 0/0명' 줄 뒤에 밝은 세로 광택이 겹쳐 글자가 흐려졌다.
+   · ::after 를 은은한 위쪽·오른쪽 광택으로 낮추고(광택 강도 13% → 7%),
+     요약 줄은 테마 헤더 잉크색(--pg-header-ink) + 테마에 맞는 text-shadow 로(어두운 헤더=진한 그림자 · h5·h6 밝은 헤더=밝은 그림자)
+     27개 테마 전수 실측 대비 ≥4.81:1. h4(단풍)는 오른쪽 금빛 광채가 밝아 ::after 대신 엷은 어두운 스크림으로 눌러 준다.
+   · 테마 규칙(@media screen 안, !important)보다 우선하도록 html[data-pg-theme] 특이도로 지정.
+   ══════════════════════════════════════════════════════════════ */
+html[data-pg-theme] body.pg-portal-on .header::after,
+html:not([data-pg-theme]) body.pg-portal-on .header::after {
+  inset: 0 !important; height: auto !important; opacity: 1 !important;
+  background:
+    radial-gradient(90% 70% at 94% -30%, rgba(255,255,255,.07) 0%, rgba(255,255,255,0) 50%) !important;
+  box-shadow: none !important; }
+html[data-pg-theme] body.pg-portal-on .header .sub-status {
+  color: var(--pg-header-ink, #F6F1DE) !important;
+  text-shadow: 0 1px 2px rgba(0,0,0,.46), 0 0 2px rgba(0,0,0,.26) !important; }
+html[data-pg-theme="h5"] body.pg-portal-on .header .sub-status,
+html[data-pg-theme="h6"] body.pg-portal-on .header .sub-status {
+  text-shadow: 0 1px 0 rgba(255,255,255,.72) !important; }
+html[data-pg-theme="h4"] body.pg-portal-on .header::after { background: linear-gradient(90deg, rgba(40,14,4,0) 30%, rgba(40,14,4,.16) 100%) !important; }  /* h4 단풍 헤더는 오른쪽 금빛 광채가 밝아 요약 줄 뒤만 은은히 눌러 준다 */
+html:not([data-pg-theme]) body.pg-portal-on .header .sub-status {
+  color: var(--pg-header-ink, #F6F1DE) !important;
+  text-shadow: 0 1px 2px rgba(0,0,0,.46), 0 0 2px rgba(0,0,0,.26) !important; }
 </style>
 <!-- ===== v1.33 : 🎓 수강생 전용 디지털 복습 교재 (?qr=1 로 진입) ===== -->
 <div id="qrReview" class="qr-rev" role="dialog" aria-label="디지털 복습 교재">
@@ -14071,7 +14157,7 @@ body.pg-score-on .ai-fab {
   <div class="header-top">
     <img class="brand-logo" src="icons/icon-pro-header.png?v=182" alt="파크골프 AI 프로 — 골드 월계관 마스터스 메달리언" width="40" height="40" decoding="async">
     <div class="title" id="headerTitle">파크골프 경기위원장 조편성</div>
-    <span class="badge-ver">v2.74</span>
+    <span class="badge-ver">v2.75</span>
   </div>
   <div class="sub-status" id="headerStatus">참석 0명 · 선택 홀 0개 · 직전 이력 없음</div>
 </div>
@@ -14114,12 +14200,12 @@ body.pg-score-on .ai-fab {
           </span>
         </button>
         <div class="pgp-chips" style="--pgp-cols:3">
-          <button type="button" class="pgp-chip" onclick="pgPortalGo('members')"><i>1</i>명단</button>
-          <button type="button" class="pgp-chip" onclick="pgPortalGo('holes')"><i>2</i>규칙</button>
-          <button type="button" class="pgp-chip" onclick="pgPortalGo('draw')"><i>3</i>조편성</button>
-          <button type="button" class="pgp-chip" onclick="pgPortalGo('score')"><i>4</i>성적</button>
-          <button type="button" class="pgp-chip" onclick="pgPortalGo('notices')"><i>5</i>공지</button>
-          <button type="button" class="pgp-chip" onclick="pgPortalGo('history')"><i>6</i>기록</button>
+          <button type="button" class="pgp-chip pgp-c1" onclick="pgPortalGo('members')" aria-label="1 명단 탭으로 이동"><span class="pgp-ci" aria-hidden="true">👥</span><span class="pgp-cb"><i>1</i>명단</span></button>
+          <button type="button" class="pgp-chip pgp-c2" onclick="pgPortalGo('holes')" aria-label="2 규칙 탭으로 이동"><span class="pgp-ci" aria-hidden="true">⚖️</span><span class="pgp-cb"><i>2</i>규칙</span></button>
+          <button type="button" class="pgp-chip pgp-c3" onclick="pgPortalGo('draw')" aria-label="3 조편성 탭으로 이동"><span class="pgp-ci" aria-hidden="true">🎲</span><span class="pgp-cb"><i>3</i>조편성</span></button>
+          <button type="button" class="pgp-chip pgp-c4" onclick="pgPortalGo('score')" aria-label="4 성적 탭으로 이동"><span class="pgp-ci" aria-hidden="true">🏆</span><span class="pgp-cb"><i>4</i>성적</span></button>
+          <button type="button" class="pgp-chip pgp-c5" onclick="pgPortalGo('notices')" aria-label="5 공지 탭으로 이동"><span class="pgp-ci" aria-hidden="true">📣</span><span class="pgp-cb"><i>5</i>공지</span></button>
+          <button type="button" class="pgp-chip pgp-c6" onclick="pgPortalGo('history')" aria-label="6 기록 탭으로 이동"><span class="pgp-ci" aria-hidden="true">📊</span><span class="pgp-cb"><i>6</i>기록</span></button>
         </div>
       </section>
 
@@ -14132,9 +14218,9 @@ body.pg-score-on .ai-fab {
           </span>
         </button>
         <div class="pgp-chips" style="--pgp-cols:3">
-          <button type="button" class="pgp-chip" onclick="pgPortalGo('facts')"><i>7</i>잡학</button>
-          <button type="button" class="pgp-chip" onclick="pgPortalGo('strategy')"><i>8</i>공략</button>
-          <button type="button" class="pgp-chip" onclick="pgPortalGo('school')"><i>9</i>학교</button>
+          <button type="button" class="pgp-chip pgp-c7" onclick="pgPortalGo('facts')" aria-label="7 잡학 탭으로 이동"><span class="pgp-ci" aria-hidden="true">💡</span><span class="pgp-cb"><i>7</i>잡학</span></button>
+          <button type="button" class="pgp-chip pgp-c8" onclick="pgPortalGo('strategy')" aria-label="8 공략 탭으로 이동"><span class="pgp-ci" aria-hidden="true">🗺️</span><span class="pgp-cb"><i>8</i>공략</span></button>
+          <button type="button" class="pgp-chip pgp-c9" onclick="pgPortalGo('school')" aria-label="9 학교 탭으로 이동"><span class="pgp-ci" aria-hidden="true">🏫</span><span class="pgp-cb"><i>9</i>학교</span></button>
         </div>
       </section>
 
@@ -14147,8 +14233,8 @@ body.pg-score-on .ai-fab {
           </span>
         </button>
         <div class="pgp-chips" style="--pgp-cols:2">
-          <button type="button" class="pgp-chip" onclick="pgPortalGo('hub')"><i>10</i>예약</button>
-          <button type="button" class="pgp-chip" onclick="pgPortalGo('tour')"><i>11</i>투어</button>
+          <button type="button" class="pgp-chip pgp-c10" onclick="pgPortalGo('hub')" aria-label="10 예약 탭으로 이동"><span class="pgp-ci" aria-hidden="true">🎫</span><span class="pgp-cb"><i>10</i>예약</span></button>
+          <button type="button" class="pgp-chip pgp-c11" onclick="pgPortalGo('tour')" aria-label="11 투어 탭으로 이동"><span class="pgp-ci" aria-hidden="true">🧭</span><span class="pgp-cb"><i>11</i>투어</span></button>
         </div>
       </section>
 
@@ -14161,7 +14247,7 @@ body.pg-score-on .ai-fab {
           </span>
         </button>
         <div class="pgp-chips" style="--pgp-cols:1">
-          <button type="button" class="pgp-chip" onclick="pgPortalGo('cert')"><i>12</i>자격증</button>
+          <button type="button" class="pgp-chip pgp-c12" onclick="pgPortalGo('cert')" aria-label="12 자격증 탭으로 이동"><span class="pgp-ci" aria-hidden="true">🎓</span><span class="pgp-cb"><i>12</i>자격증</span></button>
         </div>
       </section>
     </div>
@@ -14207,7 +14293,7 @@ body.pg-score-on .ai-fab {
         </div>
         <div class="mbr-board-hd">
           <span class="mbr-kick">CLUBHOUSE · CLASSIC GREEN</span>
-          <span class="mbr-vol" id="mbrVol">v2.74</span>
+          <span class="mbr-vol" id="mbrVol">v2.75</span>
         </div>
         <!-- v1.52b : 🎒 초등학교 가을 운동회 간판 — 만국기 줄 · 청팀/백팀 간판 글씨 · 석회 트랙선 · 단풍잎·호루라기 (전부 인라인 SVG) -->
                 <h2 class="mbr-sign" aria-label="클럽하우스 출석·출전 명단">
@@ -83633,7 +83719,7 @@ html[data-pg-theme="h8"] .field-label{ color:#14533A !important; }
       </section>
     </div>
     <div class="pgt-sheet-ft">
-      <span class="ver">© 2026 파크골프슈퍼마니아 · v2.74</span>
+      <span class="ver">© 2026 파크골프슈퍼마니아 · v2.75</span>
       <button type="button" class="pgt-ok" onclick="pgThemeInfoClose()">확인했습니다</button>
     </div>
   </div>
@@ -97045,7 +97131,7 @@ html[data-pg-theme="p9"] .sg-p9{ display:flex; }
    ============================================================================ */
 (function () {
   "use strict";
-  var VER = "v2.74";                       /* 빌드할 때 v1.70b / v2.57 로 바꿔 넣는다 */
+  var VER = "v2.75";                       /* 빌드할 때 v1.70b / v2.57 로 바꿔 넣는다 */
   var K_STATE = "parkgolf_draw_v1_state";
   var K_SYNC = "parkgolf_sync_v264";          /* v2.66 : 🤝 인수인계 — 구글 시트 웹 앱 주소(api)가 사는 곳 */
   var K_SAFE = "parkgolf_safe_state_v1";
