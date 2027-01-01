@@ -1,3 +1,13 @@
+<!-- v2.81 : 📷 4.성적 한글 OCR 개선 + 🧹 초기화 3곳 (2027-01-01)
+     ① 사진 판독 전처리 scanPreprocess — 이 폰 안 Canvas에서 최대 변 1800px 리사이즈 → 그레이스케일(연두·노랑 색지 대응·파랑 잉크 강조)
+        → 적분 이미지 지역 대비 정규화 → 퍼센타일(2~85%) 스트레치 → 부드러운 언샤프 선명화(PNG). Tesseract 판독은 한글 전용 "kor"
+        (영어 사전이 흔린 한글 획을 낚아채던 slaraleleoea·AlissaTalWal 같은 영문 찌꺼기 원인 제거).
+     ② OCR 초벌 검증 — 한글 없는 무작위 영문 토큰 자동 버림 · 1.명단/수기표 이름과 한글 2자 이상 유사 매칭(≈ 유사 매칭 배지) ·
+        9홀 타수 18~65 밖이면 빨간 칸 + ⚠️ 범위 확인 배지 · 줄마다 [✕] 삭제 버튼 · 손글씨·2×2 사진 팁 안내 · 적용 시 한 번 confirm.
+     ③ 초기화 3곳 — ① 최종 성적 순위표 하단 [🧹 전체 초기화](resetAllScoresAndOcr: 타수 + 비-명단 임시 선수 줄 + 순위표 + 사진·판독결과) ·
+        ② OCR 미리보기 상자 [🧹 다시 올리기 / 초기화](scanResetOcr) · ③ 상단 [🧹 타수 초기화](clearScores: confirm 후 타수만).
+     ④ 원본 사진 대조 헤더 — 좁은 폰(390px)에서 제목·버튼이 잘리거나 줄바꿈되지 않게 정리 + scroll-margin-top.
+     ⑤ 저장 키(parkgolf_draw_v1_state)·명단·12탭·다른 기능·구장 데이터 무수정(4.성적 scan 블록은 범용과 같은 코드). v2.81 / sw v293 -->
 <!-- v2.80 : 🎖️ 18호 명품 모범 구장 = 아산 이순신 파크골프장 — 2027-01-01
      ① golfrail(2026-12-14) 36홀(A 이순신 688·B 장영실 678·C 맹사성 725·D 이지함 710 = 2,801m 파132 · 각 9홀 파33)을 8요소 수치 공략으로 전부 채움(상투어 0건) + 야디지 SVG·홈 미니 야디지
      ② 자체 제작 현장감 일러스트 5장(assets/asan_isunsin, isunsin_hero/a/b/c/d.jpg 1280×720 · 공 딤플 0) · 유튜브 oembed 확인 28편(A~D 코스·심판 실기·충무공 이순신배)
@@ -3274,35 +3284,44 @@
     background: #f4fbf6;
     overflow: hidden;
     margin: 0 0 10px;
+    /* v1.73 : 사진을 고르면 위 고정 머리(제목+탭)에 가리지 않게 그만큼 아래에서 멈춘다 */
+    scroll-margin-top: calc(var(--header-h, 76px) + 64px);
   }
   .scan-viewer-head {
     display: flex;
     align-items: center;
     gap: 5px;
-    padding: 8px 8px;
+    padding: 8px 9px 9px;
     background: #e7f6ec;
     border-bottom: 1px solid #cfe8d6;
     flex-wrap: wrap;
+    overflow: hidden;
   }
+  /* v1.73 : 좁은 폰(390px)에서도 '원본 사진 대조 · 100%'가 잘리지 않게 제목은 한 줄 전체,
+     ＋ － ↻ 접기 ✕ 다섯 버튼은 그 아래 한 줄에 똑같은 너비로 앉힌다 */
   .scan-viewer-title {
-    flex: 1 1 96px;
+    flex: 1 1 100%;
+    min-width: 0;
     font-size: 12.5px;
     font-weight: 900;
     color: #14532d;
     letter-spacing: -0.5px;
-    line-height: 1.25;
+    line-height: 1.35;
+    word-break: keep-all;
   }
   .scan-vbtn {
+    flex: 1 1 0;
+    min-width: 0;
     border: 1.4px solid #b6dcc0;
     background: #fff;
     border-radius: 9px;
-    padding: 7px 9px;
+    padding: 7px 4px;
     font-family: inherit;
     font-size: 12.5px;
     font-weight: 900;
     color: #14532d;
-    min-width: 38px;
     cursor: pointer;
+    white-space: nowrap;
   }
   .scan-vbtn:active { background: #e7f6ec; }
   .scan-viewer-body {
@@ -3370,8 +3389,24 @@
   .scan-ocr-row input { text-align: center; font-size: 14px; }
   .scan-ocr-row .sc-name { font-size: 13px; }
   .scan-ocr-unmatched { background: #fff1f2 !important; border-color: #fda4af !important; }
-  .scan-ocr-btns { display: flex; gap: 6px; margin-top: 9px; }
-  .scan-ocr-btns .btn { flex: 1; min-height: 44px; font-size: 13px; }
+  .scan-ocr-btns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+  .scan-ocr-btns .btn { flex: 1 1 42%; min-height: 44px; font-size: 13px; }
+  .scan-ocr-btns .btn-primary { flex: 1 1 100%; }
+  .scan-ocr-btns .scan-ocr-reset { border-color: #f3d3d3; color: #b91c1c; background: linear-gradient(180deg,#fff,#fdf2f2); font-weight: 900; font-size: 12px; letter-spacing: -0.5px; padding-left: 6px; padding-right: 6px; white-space: nowrap; }
+  /* ===== v1.73 : OCR 초벌 미리보기 — 손글씨 팁 · 줄 삭제 · 범위 경고 · 불확실 배지 ===== */
+  .scan-ocr-tip { margin: 0 0 7px; padding: 6px 8px; border-radius: 9px; background: #fff7e0; border: 1px dashed #e8c57a; font-size: 11.5px; font-weight: 800; color: #7c4a03; line-height: 1.42; letter-spacing: -0.3px; }
+  .scan-ocr-item { border-bottom: 1px dashed #f0d7a8; padding: 4px 0 5px; }
+  .scan-ocr-item .scan-ocr-row { border-bottom: none; padding: 2px 0; }
+  .scan-ocr-item .scan-ocr-row.scan-ocr-headrow { border-bottom: 1.6px solid #e7c98f; padding: 4px 0; }
+  .scan-ocr-row { grid-template-columns: minmax(76px, 1fr) 34px 34px 34px 34px 28px; }
+  .scan-ocr-namecell { min-width: 0; }
+  .scan-ocr-del { width: 28px; height: 34px; border-radius: 8px; border: 1.4px solid #fca5a5; background: #fff1f2; color: #b91c1c; font-family: inherit; font-weight: 900; font-size: 12px; padding: 0; cursor: pointer; }
+  .scan-ocr-del:active { background: #fee2e2; }
+  .scan-ocr-row input.scan-ocr-badnum { border-color: #dc2626 !important; background: #fef2f2 !important; color: #b91c1c !important; box-shadow: 0 0 0 2px rgba(220,38,38,.14); }
+  .scan-ocr-warn { margin: 3px 0 0; font-size: 11px; font-weight: 900; color: #b91c1c; line-height: 1.38; letter-spacing: -0.2px; }
+  .scan-ocr-badge { display: inline-block; margin: 5px 0 0; padding: 2px 8px; border-radius: 999px; background: #fee2e2; color: #b91c1c; font-size: 10.5px; font-weight: 900; border: 1px solid #fca5a5; line-height: 1.45; }
+  .scan-ocr-badge.sim { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+  .scan-ocr-flags { line-height: 1.3; }
 
   .scan-qr-video {
     width: 100%;
@@ -6528,7 +6563,14 @@ body.pg-score-on .tab-btn.active::after {
 #tab-score .scb-res-row .scb-df.even { color: #1e3a8a; }
 #tab-score .scb-res-row .scb-df.over { color: #b91c1c; }
 #tab-score .scb-res-foot {
-  display: flex; gap: 7px; padding: 9px 11px 12px; border-top: 1px solid #eef1f6; background: #fbfcfe;
+  display: flex; flex-wrap: wrap; gap: 7px; padding: 9px 11px 12px; border-top: 1px solid #eef1f6; background: #fbfcfe;
+}
+/* v1.73 : 🧹 전체 초기화 — 순위표 맨 아래 한 줄 전체를 쓰는 붉은 버튼 */
+#tab-score .scb-act.reset {
+  flex: 1 1 100%;
+  border-color: #f3d3d3; color: #b91c1c;
+  background: linear-gradient(180deg,#fff,#fdf2f2);
+  box-shadow: 0 3px 0 #f0dcdc, inset 0 1px 0 #fff;
 }
 #tab-score .scb-splits {
   font-size: 9.5px; font-weight: 800; color: #94a3b8; letter-spacing: -.2px;
@@ -14210,7 +14252,7 @@ html:not([data-pg-theme]) body.pg-portal-on .header .sub-status {
   <div class="header-top">
     <img class="brand-logo" src="icons/icon-pro-header.png?v=182" alt="파크골프 AI 프로 — 골드 월계관 마스터스 메달리언" width="40" height="40" decoding="async">
     <div class="title" id="headerTitle">파크골프 경기위원장 조편성</div>
-    <span class="badge-ver">v2.80</span>
+    <span class="badge-ver">v2.81</span>
   </div>
   <div class="sub-status" id="headerStatus">참석 0명 · 선택 홀 0개 · 직전 이력 없음</div>
 </div>
@@ -14346,7 +14388,7 @@ html:not([data-pg-theme]) body.pg-portal-on .header .sub-status {
         </div>
         <div class="mbr-board-hd">
           <span class="mbr-kick">CLUBHOUSE · CLASSIC GREEN</span>
-          <span class="mbr-vol" id="mbrVol">v2.80</span>
+          <span class="mbr-vol" id="mbrVol">v2.81</span>
         </div>
         <!-- v1.52b : 🎒 초등학교 가을 운동회 간판 — 만국기 줄 · 청팀/백팀 간판 글씨 · 석회 트랙선 · 단풍잎·호루라기 (전부 인라인 SVG) -->
                 <h2 class="mbr-sign" aria-label="클럽하우스 출석·출전 명단">
@@ -15038,10 +15080,12 @@ html:not([data-pg-theme]) body.pg-portal-on .header .sub-status {
 
       <div class="scan-ocr" id="scanOcrBox" style="display:none;">
         <div class="scan-ocr-head" id="scanOcrHead">📷 판독 결과 — 초벌입니다. 숫자를 확인해 주세요.</div>
+        <div class="scan-ocr-tip">💡 <b>손글씨 팁</b> — 한 코스씩 크게 찍으면 정확도가 높습니다. 인식이 흔들린 칸은 위 사진을 확대해 바로 고쳐 주세요. 잘못 읽힌 줄은 [✕]로 뺄 수 있습니다.</div>
         <div class="scan-ocr-status" id="scanOcrStatus"></div>
         <div id="scanOcrRows"></div>
         <div class="scan-ocr-btns" id="scanOcrBtns" style="display:none;">
-          <button class="btn btn-primary" onclick="scanApplyOcr()">✅ 수기표에 초벌 채우기</button>
+          <button class="btn btn-primary" id="scanApplyBtn" onclick="scanApplyOcr()">✅ 수기표에 초벌 채우기</button>
+          <button class="btn btn-outline scan-ocr-reset" onclick="scanResetOcr()">🧹 다시 올리기 / 초기화</button>
           <button class="btn btn-outline" onclick="scanHideOcr()">닫기</button>
         </div>
       </div>
@@ -15071,6 +15115,7 @@ html:not([data-pg-theme]) body.pg-portal-on .header .sub-status {
         <button class="scb-act dark" onclick="copyRankingKakao()">📸 공유·복사</button>
         <button class="scb-act" onclick="openRankingImageModal()">🎨 이미지 카드</button>
         <button class="scb-act" onclick="exportRankingCsv()">📊 CSV</button>
+        <button class="scb-act reset" onclick="resetAllScoresAndOcr()">🧹 전체 초기화</button>
       </div>
     </div>
 
@@ -21858,11 +21903,45 @@ function toggleScoreMode() {
 }
 
 function clearScores() {
+  /* v1.73 : ③ 상단 툴바 [🧹 타수 초기화] — 실수로 지우지 않게 한 번 물어보고, 타수만 지운다(이름·명단은 그대로) */
+  if (!window.confirm("🧹 타수 초기화\n\n모든 선수의 타수(A·B·C·D·합계)만 지웁니다.\n선수 이름과 명단은 그대로 남습니다.\n\n지금 지울까요?\n([확인] 타수만 지우기 · [취소] 그대로 두기)")) return;
   (state.scores || []).forEach(s => { s.a = ""; s.b = ""; s.c = ""; s.d = ""; s.totalDirect = ""; });
   saveState();
   renderScoreInputs();
   document.getElementById("rankingResultCard").style.display = "none";
-  showToast("타수를 초기화했습니다.");
+  showToast("🧹 타수만 초기화했습니다. (선수 이름·명단은 그대로)");
+}
+/* v1.73 : ① 최종 성적 순위표 [🧹 전체 초기화] — 타수 + OCR로 임시 추가된 비-명단 선수 줄 + 순위표 + 사진 대조·판독 결과까지 한 번에 */
+function resetAllScoresAndOcr() {
+  if (!window.confirm("🧹 전체 초기화\n\n① 모든 선수의 타수를 지웁니다.\n② 사진 판독(OCR)으로 임시로 추가된 '명단에 없는 선수' 줄을 정리합니다.\n③ 최종 순위표를 닫고, 사진 대조·판독 결과도 비웁니다.\n\n1.명단에 등록된 회원 이름은 그대로 남습니다.\n정말 초기화할까요?\n([확인] 전체 초기화 · [취소] 그대로 두기)")) return;
+  var keep = scanRosterKeySet();
+  var hasKeep = Object.keys(keep).length > 0;
+  var addedSet = {};
+  (SCAN.addedNames || []).forEach(function (n) { var k = scanNormName(n); if (k) addedSet[k] = 1; });
+  var removed = 0;
+  state.scores = (state.scores || []).filter(function (s) {
+    var k = scanNormName(s && s.name);
+    if (!k) { removed++; return false; }
+    if (keep[k]) return true;                 /* 1.명단·조편성 회원은 남긴다 */
+    if (hasKeep || addedSet[k]) { removed++; return false; }   /* 명단에 없는 임시 선수 줄은 지운다 */
+    return true;                              /* 명단 자체가 비어 있을 때는 손대지 않는다 */
+  });
+  (state.scores || []).forEach(function (s) { s.a = ""; s.b = ""; s.c = ""; s.d = ""; s.totalDirect = ""; });
+  SCAN.addedNames = [];
+  saveState();
+  try { renderScoreInputs(); } catch (e) {}
+  var card = document.getElementById("rankingResultCard");
+  if (card) card.style.display = "none";
+  var pod = document.getElementById("scbFinalPodium");
+  if (pod) pod.innerHTML = "";
+  var tbl = document.getElementById("rankingResultTable");
+  if (tbl) tbl.innerHTML = "";
+  var badge = document.getElementById("rankingSummaryBadge");
+  if (badge) badge.textContent = "";
+  var airx = document.getElementById("aiRxCard");
+  if (airx) airx.style.display = "none";
+  try { scanClearOcrState(); } catch (e) {}
+  showToast("🧹 전체 초기화했습니다." + (removed ? " (임시 선수 " + removed + "줄 정리)" : "") + " 새 사진으로 다시 시작할 수 있습니다.");
 }
 
 function onScoreValChange(idx, field, val) {
@@ -62905,6 +62984,10 @@ var SCAN = {
   ocrName: "",
   tsPromise: null,
   ocrBusy: false,
+  ocrToken: 0,        /* v1.73 : 판독을 새로 시작하거나 초기화하면 앞 판독 결과는 버린다 */
+  ocrDropped: 0,      /* v1.73 : 무작위 영문 찌꺼기로 버린 토큰 수 */
+  lastPre: "",        /* v1.73 : 전처리한 사진(검증·재판독용 보관, 저장하지 않음) */
+  addedNames: [],     /* v1.73 : OCR·붙여넣기로 임시 추가된 '명단에 없는 선수' 이름 */
   qrStream: null,
   qrRaf: null,
   qrDetector: null,
@@ -63096,41 +63179,172 @@ function scanEnsureTesseract() {
   });
   return SCAN.tsPromise;
 }
+/* v1.73 : 사진을 읽기 좋게 다듬는 전처리 — 이 폰 안(Canvas)에서만 처리하고 사진을 밖으로 보내지 않는다.
+   ① 최대 변을 약 1800px 로 맞춘다(작으면 확대·최대 2.5배, 크면 축소).
+   ② 그레이스케일 — 연두·노랑 색지(B가 낮고 G가 높은 밝은 종이)는 더 밝게, 파랑 잉크·파란 선은 더 어둡게.
+   ③ 적분 이미지로 주변 평균을 구해 배경을 걷어낸다 — 종이 색·그림자·조명 얼룩이 사라지고 손글씨만 남는다.
+   ④ 아래 2% ~ 위 85% 퍼센타일로 밝기 범위를 0~255 에 꽉 채운다.
+   ⑤ 3×3 평균과의 차이를 0.7 만큼 더하는 부드러운 선명화(언샤프). 결과는 무손실 PNG. */
+function scanPreprocess(file) {
+  return new Promise(function (resolve, reject) {
+    var url = "";
+    try { url = URL.createObjectURL(file); } catch (e) { reject(e); return; }
+    var img = new Image();
+    img.onload = function () {
+      try {
+        var w0 = img.naturalWidth || img.width || 1;
+        var h0 = img.naturalHeight || img.height || 1;
+        var maxSide = Math.max(w0, h0);
+        var scale = 1800 / maxSide;
+        if (scale > 2.5) scale = 2.5;
+        if (scale < 0.1) scale = 0.1;
+        var w = Math.max(1, Math.round(w0 * scale));
+        var h = Math.max(1, Math.round(h0 * scale));
+        var cv = document.createElement("canvas");
+        cv.width = w; cv.height = h;
+        var g = cv.getContext("2d", { willReadFrequently: true });
+        g.imageSmoothingEnabled = true;
+        if ("imageSmoothingQuality" in g) g.imageSmoothingQuality = "high";
+        g.drawImage(img, 0, 0, w, h);
+        var im = g.getImageData(0, 0, w, h);
+        var d = im.data;
+        var n = w * h, i, p, x, y;
+        /* ① 그레이스케일 + 색지 대응 */
+        var gray = new Float32Array(n);
+        for (i = 0, p = 0; i < d.length; i += 4, p++) {
+          var R = d[i], G = d[i + 1], B = d[i + 2];
+          var v = (R * 299 + G * 587 + B * 114) / 1000;
+          if (G > B + 18 && G >= R - 20) v += 14;        /* 연두·노랑 색지 → 더 밝게 */
+          else if (B > G + 14 && B > R + 24) v -= 26;    /* 파랑 잉크·파란 선 → 더 어둡게 */
+          gray[p] = v < 0 ? 0 : (v > 255 ? 255 : v);
+        }
+        /* ② 적분 이미지(누적합) */
+        var W1 = w + 1;
+        var ii = new Float64Array(W1 * (h + 1));
+        for (y = 0; y < h; y++) {
+          var rs = 0, rowOff = y * W1, prevOff = y > 0 ? rowOff - W1 : 0, gOff = y * w;
+          for (x = 0; x < w; x++) {
+            rs += gray[gOff + x];
+            ii[rowOff + x + 1] = ii[prevOff + x + 1] + rs;
+          }
+        }
+        /* ③ 주변 평균을 걷어내 대비를 살린다 */
+        var rad = Math.max(10, Math.round(Math.min(w, h) * 0.018));
+        var norm = new Uint8ClampedArray(n);
+        var hist = new Uint32Array(256);
+        for (y = 0; y < h; y++) {
+          var y0 = y - rad < 0 ? 0 : y - rad;
+          var y1 = y + rad + 1 > h ? h : y + rad + 1;
+          for (x = 0; x < w; x++) {
+            var x0 = x - rad < 0 ? 0 : x - rad;
+            var x1 = x + rad + 1 > w ? w : x + rad + 1;
+            var S = ii[y1 * W1 + x1] - ii[y0 * W1 + x1] - ii[y1 * W1 + x0] + ii[y0 * W1 + x0];
+            var mean = S / ((y1 - y0) * (x1 - x0));
+            var nv = 128 + (gray[y * w + x] - mean) * 2.4;
+            if (nv < 0) nv = 0; else if (nv > 255) nv = 255;
+            norm[y * w + x] = nv;
+            hist[nv | 0]++;
+          }
+        }
+        /* ④ 퍼센타일(아래 2% ~ 위 85%)로 밝기 범위를 꽉 채운다 */
+        var acc = 0, lo = 0, hi = 255;
+        for (i = 0; i < 256; i++) { acc += hist[i]; if (acc >= n * 0.02) { lo = i; break; } }
+        acc = 0;
+        for (i = 0; i < 256; i++) { acc += hist[i]; if (acc >= n * 0.85) { hi = i; break; } }
+        if (hi < lo + 10) hi = lo + 10;
+        var mul = 255 / (hi - lo);
+        var st = new Uint8ClampedArray(n);
+        for (i = 0; i < n; i++) {
+          var sv = (norm[i] - lo) * mul;
+          st[i] = sv < 0 ? 0 : (sv > 255 ? 255 : sv);
+        }
+        /* ⑤ 부드러운 선명화(언샤프 마스크) */
+        var outv = new Uint8ClampedArray(n);
+        for (y = 0; y < h; y++) {
+          var ya = y > 0 ? y - 1 : 0, yb = y < h - 1 ? y + 1 : h - 1;
+          for (x = 0; x < w; x++) {
+            var xa = x > 0 ? x - 1 : 0, xb = x < w - 1 ? x + 1 : w - 1;
+            var sum = st[ya * w + xa] + st[ya * w + x] + st[ya * w + xb] +
+                      st[y * w + xa] + st[y * w + x] + st[y * w + xb] +
+                      st[yb * w + xa] + st[yb * w + x] + st[yb * w + xb];
+            var c0 = st[y * w + x];
+            var ov = c0 + 0.7 * (c0 - sum / 9);
+            outv[y * w + x] = ov < 0 ? 0 : (ov > 255 ? 255 : ov);
+          }
+        }
+        for (i = 0, p = 0; i < d.length; i += 4, p++) {
+          d[i] = d[i + 1] = d[i + 2] = outv[p];
+          d[i + 3] = 255;
+        }
+        g.putImageData(im, 0, 0);
+        resolve(cv.toDataURL("image/png"));
+      } catch (e2) { reject(e2); }
+      finally { try { URL.revokeObjectURL(url); } catch (e3) {} }
+    };
+    img.onerror = function () { try { URL.revokeObjectURL(url); } catch (e) {} reject(new Error("image-load")); };
+    img.src = url;
+  });
+}
 function scanRunOcr(file) {
   if (SCAN.ocrBusy) return;
   SCAN.ocrBusy = true;
   SCAN.ocrRows = [];
+  SCAN.ocrDropped = 0;
+  SCAN.ocrToken = (SCAN.ocrToken || 0) + 1;
+  var token = SCAN.ocrToken;
   var box = document.getElementById("scanOcrBox");
   if (box) { box.style.display = "block"; }
   document.getElementById("scanOcrRows").innerHTML = "";
   var btns = document.getElementById("scanOcrBtns");
   if (btns) btns.style.display = "none";
-  scanHeader("📷 사진 판독 중…");
-  scanOcrStatus("사진 속 이름과 숫자를 읽고 있습니다. 처음 한 번은 판독 엔진을 내려받느라 10~30초 걸립니다.");
+  scanHeader("📷 사진 판독 준비 중…");
+  scanOcrStatus("사진을 읽기 좋게 다듬는 중입니다… (이 폰 안에서만 처리하고 사진을 밖으로 보내지 않습니다)");
 
-  scanEnsureTesseract().then(function (T) {
-    return T.recognize(file, "kor+eng", {
-      logger: function (m) {
-        if (m && m.status === "recognizing text") {
-          scanOcrStatus("사진 속 글자를 읽는 중 … <b>" + Math.round((m.progress || 0) * 100) + "%</b>");
+  scanPreprocess(file).then(function (dataUrl) {
+    if (token !== SCAN.ocrToken) return null;
+    SCAN.lastPre = dataUrl;
+    scanHeader("📷 사진 판독 중…");
+    scanOcrStatus("사진 속 이름과 숫자를 읽고 있습니다. 처음 한 번은 한글 글자 사전을 내려받느라 10~30초 걸립니다.");
+    return scanEnsureTesseract().then(function (T) {
+      /* v1.73 : 한글 전용("kor") — "kor+eng" 의 영어 사전이 흐린 한글 획을 낚아채 slaraleleoea 같은 영문 찌꺼기를 만들던 문제 */
+      return T.recognize(dataUrl, "kor", {
+        logger: function (m) {
+          if (!m) return;
+          if (m.status === "recognizing text") {
+            scanOcrStatus("사진 속 글자를 읽는 중 … <b>" + Math.round((m.progress || 0) * 100) + "%</b>");
+          } else if (String(m.status || "").indexOf("loading language traineddata") === 0) {
+            scanOcrStatus("한글 글자 사전을 내려받는 중… (처음 한 번만 · 다음부터는 바로 읽습니다)");
+          }
         }
-      }
+      });
     });
   }).then(function (res) {
+    if (token !== SCAN.ocrToken) return;
+    SCAN.ocrBusy = false;
+    if (!res) return;
     var data = (res && res.data) ? res.data : {};
     var words = scanCollectWords(data);
     var rows = scanParseOcrRows(words);
-    SCAN.ocrBusy = false;
+    SCAN.ocrDropped = rows.droppedWords || 0;
     if (!rows.length) {
       scanHeader("📷 초벌 판독 — 글자를 찾지 못했습니다");
-      scanOcrStatus("⚠️ 손글씨라 숫자를 읽지 못했습니다. <b>위 사진을 보면서 아래 수기표에 직접 입력</b>하시면 됩니다. (사진 대조 뷰어는 그대로 쓰실 수 있습니다)", "bad");
+      scanOcrStatus("⚠️ 손글씨라 이름·숫자를 읽지 못했습니다" + (SCAN.ocrDropped ? " (한글 없는 무작위 영문 " + SCAN.ocrDropped + "개는 버렸습니다)" : "") + ". <b>위 사진을 보면서 아래 수기표에 직접 입력</b>하시면 됩니다. 한 코스씩 크게 다시 찍으면 더 잘 읽힙니다.", "bad");
+      scanOcrBtnsShow(false);
       return;
     }
     scanShowOcrRows(rows, false);
-  }).catch(function () {
+  }).catch(function (err) {
+    if (token !== SCAN.ocrToken) return;
     SCAN.ocrBusy = false;
+    if (err && err.message === "image-load") {
+      scanHeader("📷 사진을 열지 못했습니다");
+      scanOcrStatus("⚠️ 사진을 불러오지 못했습니다. 다른 사진으로 다시 시도해 주세요.", "bad");
+      scanOcrBtnsShow(false);
+      return;
+    }
     scanHeader("📷 사진 대조 준비 완료 (판독 엔진은 못 불러옴)");
     scanOcrStatus("⚠️ 판독 엔진을 불러오지 못했습니다(인터넷 필요). <b>사진은 정상적으로 열려 있으니</b> 위 사진을 보며 아래 표에 직접 입력하시면 됩니다.", "bad");
+    scanOcrBtnsShow(false);
   });
 }
 /* tesseract.js 결과에서 단어·좌표만 뽑는다 (버전 차이 흡수) */
@@ -63176,17 +63390,89 @@ function scanGroupLines(words) {
   return lines;
 }
 var SCAN_SKIP_WORDS = /(합계|총타|총계|순위|결과|이름|성명|홀|파|par|스코어|대회|날짜|기록원|심판|서명|코스|타수|계)/i;
+/* ===== v1.73 : OCR 이름·타수 검증 도우미 ===== */
+var SCAN_RANGE_LO = 18, SCAN_RANGE_HI = 65;   /* 9홀 코스 한 장 타수의 상식 범위 — 밖이면 빨간 경고 */
+function scanHasHangul(s) { return /[가-힣]/.test(String(s || "")); }
+function scanHangulOnly(s) { return String(s || "").replace(/[^가-힣]/g, ""); }
+/* 1.명단(state.members)과 조편성에 오른 회원 이름 — '진짜 회원'인지 가리는 기준 */
+function scanRosterKeySet() {
+  var keys = {};
+  (state.members || []).forEach(function (m) { var k = scanNormName(m && m.name); if (k) keys[k] = String(m.name); });
+  if (state.currentDraw && state.currentDraw.groups) {
+    state.currentDraw.groups.forEach(function (g) {
+      (g.members || []).forEach(function (nm) { var k = scanNormName(nm); if (k) keys[k] = String(nm); });
+    });
+  }
+  return keys;
+}
+/* 읽힌 이름이 수기표(state.scores)의 등록 이름과 똑같은지(exact) / 비슷한지(similar — 한글 2자 이상 일치 등) 찾는다.
+   돌려주는 값 { idx, name, how, common } 또는 null. 임시로 추가된 비-명단 선수 이름과는 닮았다고 묶지 않는다. */
+function scanMatchScoreName(name) {
+  var key = scanNormName(name);
+  if (!key) return null;
+  var list = Array.isArray(state.scores) ? state.scores : [];
+  var roster = scanRosterKeySet();
+  var hasRoster = Object.keys(roster).length > 0;
+  var i, best = null;
+  for (i = 0; i < list.length; i++) {
+    if (scanNormName(list[i].name) === key) return { idx: i, name: list[i].name, how: "exact", common: key.length };
+  }
+  for (i = 0; i < list.length; i++) {
+    var sn = list[i].name;
+    if (hasRoster && !roster[scanNormName(sn)]) continue;
+    var n = scanNormName(sn);
+    if (!n || n.length < 2 || key.length < 2) continue;
+    if (n.indexOf(key) >= 0 || key.indexOf(n) >= 0) {
+      var com = Math.min(n.length, key.length);
+      if (!best || com > best.common) best = { idx: i, name: sn, how: "similar", common: com };
+    }
+  }
+  if (best) return best;
+  var kh = scanHangulOnly(name).split("");
+  if (kh.length >= 2) {
+    for (i = 0; i < list.length; i++) {
+      var sname = list[i].name;
+      if (hasRoster && !roster[scanNormName(sname)]) continue;
+      var nh = scanHangulOnly(sname).split("");
+      if (nh.length < 2) continue;
+      var used = {}, common = 0;
+      for (var a = 0; a < kh.length; a++) {
+        for (var b = 0; b < nh.length; b++) { if (!used[b] && kh[a] === nh[b]) { used[b] = 1; common++; break; } }
+      }
+      var need = Math.max(2, Math.min(kh.length, nh.length) - 1);
+      if (common >= need && common >= 2) {
+        var sc = common + (kh[0] === nh[0] ? 0.5 : 0) + (kh[kh.length - 1] === nh[nh.length - 1] ? 0.25 : 0);
+        if (!best || sc > best.score) best = { idx: i, name: sname, how: "similar", common: common, score: sc };
+      }
+    }
+  }
+  return best;
+}
+/* 타수 중 9홀 범위(18~65) 밖의 칸을 찾는다 — [{ j:칸번호, v:값 }] */
+function scanBadNums(nums) {
+  var bad = [];
+  (nums || []).forEach(function (v, j) {
+    if (v === "" || v === null || v === undefined) return;
+    var nn = Number(v);
+    if (isNaN(nn)) return;
+    if (nn < SCAN_RANGE_LO || nn > SCAN_RANGE_HI) bad.push({ j: j, v: nn });
+  });
+  return bad;
+}
 function scanParseOcrRows(words) {
   var lines = scanGroupLines(words || []);
   var rows = [];
+  var garbledWords = 0, garbledRows = 0;
   lines.forEach(function (line) {
     var nameParts = [];
     var nums = [];
-    var dirty = false;
+    var dirty = false, mixedLatin = false;
     line.words.forEach(function (w) {
       var raw = String(w.text || "").trim();
       if (!raw) return;
       var letters = raw.replace(/[^가-힣A-Za-z]/g, "");
+      var hangul = raw.replace(/[^가-힣]/g, "");
+      var latin = raw.replace(/[^A-Za-z]/g, "");
       var digits = raw.replace(/[^0-9]/g, "");
       var hasDigit = /[0-9]/.test(raw);
       var onlyJamo = /^[\u3131-\u318E]+$/.test(letters);
@@ -63194,71 +63480,138 @@ function scanParseOcrRows(words) {
         nums.push(Number(digits));
         return;
       }
-      if (letters.length >= 2 && !onlyJamo) {
-        if (SCAN_SKIP_WORDS.test(letters)) { dirty = true; return; }
-        nameParts.push(letters);
+      if (!letters.length || onlyJamo) return;
+      /* v1.73 : 한글이 한 글자도 없는 영문 토큰(slaraleleoea·AlissaTalWal 등)은 이름으로 쓰지 않는다 */
+      if (!hangul.length) {
+        if (latin.length >= 3) garbledWords++;
         return;
       }
-      if (letters.length === 1 && !onlyJamo && !digits && !nums.length) nameParts.push(letters);
+      if (latin.length) mixedLatin = true;      /* 한글+영문 섞임 → 인식 불확실 배지 */
+      if (SCAN_SKIP_WORDS.test(letters)) { dirty = true; return; }
+      if (letters.length === 1) {               /* 한 글자 이름 조각은 숫자 앞에 홀로 있을 때만 이름으로 본다 */
+        if (!digits && !nums.length) nameParts.push(letters);
+        return;
+      }
+      nameParts.push(letters);
     });
     if (dirty && !nameParts.length) return;
     if (!nums.length) return;
     if (nums.length > 4) nums = nums.slice(0, 4);
     var name = nameParts.join("").slice(0, 12);
     if (!name) return;
-    rows.push({ name: name, nums: nums });
+    if (!scanHasHangul(name)) { garbledRows++; return; }
+    var m = scanMatchScoreName(name);
+    var hLen = scanHangulOnly(name).length;
+    var uncertain = mixedLatin || hLen < 2 || !m || m.how === "similar";
+    rows.push({
+      name: name, nums: nums,
+      matchIdx: m ? m.idx : -1, matchName: m ? m.name : "", matchHow: m ? m.how : "new",
+      uncertain: uncertain
+    });
   });
-  /* 이름이 중복되면 숫자가 많은 쪽만 남긴다 */
-  var byName = {};
-  var out = [];
+  /* 이름이 중복되면 숫자가 많은 쪽(또는 똑같이 맞는 쪽)만 남긴다 */
+  var byName = {}, out = [];
   rows.forEach(function (r) {
     var k = scanNormName(r.name);
     if (!k) return;
     if (byName[k] !== undefined) {
-      if (r.nums.length > out[byName[k]].nums.length) out[byName[k]] = r;
+      var prev = out[byName[k]];
+      if (r.nums.length > prev.nums.length || (r.nums.length === prev.nums.length && prev.matchHow !== "exact" && r.matchHow === "exact")) out[byName[k]] = r;
       return;
     }
     byName[k] = out.length;
     out.push(r);
   });
-  return out.slice(0, 12);
+  while (out.length > 12) out.pop();
+  out.droppedWords = garbledWords;
+  out.droppedRows = garbledRows;
+  out.uncertainCount = out.filter(function (r) { return r.uncertain; }).length;
+  return out;
 }
-function scanShowOcrRows(rows, failed) {
-  SCAN.ocrRows = (rows || []).map(function (r) {
-    return { name: r.name, nums: scanNumList(r.nums), idx: scanFindScoreIndex(r.name) };
-  });
+function scanOcrBtnsShow(hasRows) {
+  var btns = document.getElementById("scanOcrBtns");
+  if (btns) btns.style.display = "flex";
+  var ap = document.getElementById("scanApplyBtn");
+  if (ap) ap.style.display = hasRows ? "" : "none";
+}
+function scanRenderOcrRows() {
   var host = document.getElementById("scanOcrRows");
   if (!host) return;
   var names = (Array.isArray(state.scores) ? state.scores : []).map(function (s) { return String(s.name || ""); });
   var html = "";
-  html += '<div class="scan-ocr-row" style="border-bottom:1.6px solid #e7c98f;"><span class="sc-name" style="font-size:11.5px;font-weight:900;color:#92400e;">수기표 이름</span><span style="font-size:11px;font-weight:900;color:#92400e;text-align:center;">A</span><span style="font-size:11px;font-weight:900;color:#92400e;text-align:center;">B</span><span style="font-size:11px;font-weight:900;color:#92400e;text-align:center;">C</span><span style="font-size:11px;font-weight:900;color:#92400e;text-align:center;">D</span></div>';
+  html += '<div class="scan-ocr-row scan-ocr-headrow"><span class="sc-name" style="font-size:11.5px;font-weight:900;color:#92400e;">수기표 이름</span><span style="font-size:11px;font-weight:900;color:#92400e;text-align:center;">A</span><span style="font-size:11px;font-weight:900;color:#92400e;text-align:center;">B</span><span style="font-size:11px;font-weight:900;color:#92400e;text-align:center;">C</span><span style="font-size:11px;font-weight:900;color:#92400e;text-align:center;">D</span><span></span></div>';
   SCAN.ocrRows.forEach(function (r, k) {
     var opts = names.map(function (n, i) {
       return '<option value="' + i + '"' + (i === r.idx ? " selected" : "") + ">" + scanEsc(n) + "</option>";
     }).join("");
-    opts += '<option value="new"' + (r.idx < 0 ? " selected" : "") + ">➕ " + scanEsc(r.name) + " (새 선수)</option>";
-    html += '<div class="scan-ocr-row">' +
-      '<select class="sc-name' + (r.idx < 0 ? " scan-ocr-unmatched" : "") + '" onchange="scanOcrPick(' + k + ', this.value)">' + opts + "</select>" +
-      [0, 1, 2, 3].map(function (j) {
-        return '<input inputmode="numeric" value="' + (r.nums[j] === undefined ? "" : r.nums[j]) + '" onchange="scanOcrNum(' + k + "," + j + ', this.value)">';
-      }).join("") +
-      "</div>";
+    opts += '<option value="new"' + (r.idx < 0 ? " selected" : "") + ">➕ " + scanEsc(r.rawName || r.name) + " (새 선수)</option>";
+    var bad = scanBadNums(r.nums);
+    var cells = [0, 1, 2, 3].map(function (j) {
+      var v = (r.nums[j] === undefined || r.nums[j] === null) ? "" : r.nums[j];
+      var isBad = false;
+      bad.forEach(function (b) { if (b.j === j) isBad = true; });
+      return '<input inputmode="numeric" class="' + (isBad ? "scan-ocr-badnum" : "") + '" value="' + v + '" onchange="scanOcrNum(' + k + "," + j + ', this.value)">';
+    }).join("");
+    var badge = "";
+    if (r.uncertain) {
+      if (r.matchHow === "similar" && r.idx >= 0) badge = '<span class="scan-ocr-badge sim">≈ 유사 매칭: ' + scanEsc(r.matchName || names[r.idx] || "") + ' — 사진과 대조해 확인</span>';
+      else badge = '<span class="scan-ocr-badge">⚠️ 인식 불확실 — 수정 필요</span>';
+    }
+    var warn = "";
+    if (bad.length) {
+      var cols = ["A", "B", "C", "D"];
+      warn = '<div class="scan-ocr-warn">⚠️ 범위 확인 — ' + bad.map(function (b) { return cols[b.j] + "=" + b.v; }).join(" · ") + ' (9홀 타수 ' + SCAN_RANGE_LO + "~" + SCAN_RANGE_HI + '타 밖) · 사진을 보고 고쳐 주세요.</div>';
+    }
+    html += '<div class="scan-ocr-item" data-k="' + k + '">' +
+      '<div class="scan-ocr-row">' +
+      '<div class="scan-ocr-namecell"><select class="sc-name' + (r.idx < 0 ? " scan-ocr-unmatched" : "") + '" onchange="scanOcrPick(' + k + ', this.value)">' + opts + "</select></div>" +
+      cells +
+      '<button type="button" class="scan-ocr-del" onclick="scanOcrDelete(' + k + ')" aria-label="이 줄 빼기" title="잘못 읽힌 줄 빼기">✕</button>' +
+      "</div>" + (badge ? '<div class="scan-ocr-flags">' + badge + "</div>" : "") + warn + "</div>";
   });
   host.innerHTML = html;
-  var btns = document.getElementById("scanOcrBtns");
-  if (btns) btns.style.display = "flex";
-  scanHeader("📷 초벌 판독 — 후보 " + (SCAN.ocrRows.length) + "명 · 숫자를 확인해 주세요");
-  scanOcrStatus(failed
-    ? "사진은 위에 그대로 있습니다. 이름을 고르고 숫자를 고친 뒤 [✅ 수기표에 초벌 채우기]를 누르세요."
-    : "🟢 <b>이름과 숫자는 초벌입니다.</b> 위 원본 사진과 비교해 틀린 칸만 고치면 됩니다. (합계만 읽히면 첫 칸에 넣고 나머지는 비워 두세요)", "ok");
+}
+function scanShowOcrRows(rows, failed) {
+  SCAN.ocrRows = (rows || []).map(function (r) {
+    var mIdx = (r.matchIdx !== undefined && r.matchIdx !== null) ? r.matchIdx : scanFindScoreIndex(r.name);
+    if (mIdx >= 0 && !state.scores[mIdx]) mIdx = -1;
+    var how = r.matchHow || (mIdx >= 0 ? "exact" : "new");
+    return {
+      name: r.name, rawName: r.name, nums: scanNumList(r.nums), idx: mIdx, matchHow: how,
+      matchName: r.matchName || (mIdx >= 0 && state.scores[mIdx] ? state.scores[mIdx].name : ""),
+      uncertain: !!r.uncertain
+    };
+  });
+  SCAN.ocrFailed = !!failed;
+  if (!SCAN.ocrRows.length) {
+    scanRenderOcrRows();
+    scanOcrBtnsShow(false);
+    scanHeader("📷 초벌 판독 — 확인할 줄이 없습니다");
+    scanOcrStatus("사진은 위에 그대로 있습니다. [🧹 다시 올리기 / 초기화]로 새 사진을 올리거나, 위 사진을 보며 아래 수기표에 직접 입력하세요.");
+    return;
+  }
+  scanRenderOcrRows();
+  scanOcrBtnsShow(true);
+  scanHeader("📷 초벌 판독 — 후보 " + SCAN.ocrRows.length + "명 · 숫자를 확인해 주세요");
+  var msg = "🟢 <b>이름과 숫자는 초벌입니다.</b> 위 원본 사진과 비교해 틀린 칸만 고치면 됩니다. (합계만 읽히면 첫 칸에 넣고 나머지는 비워 두세요)";
+  var notes = [];
+  var unc = SCAN.ocrRows.filter(function (r) { return r.uncertain; }).length;
+  if (unc) notes.push("⚠️ 확인이 필요한 줄 " + unc + "개 — 빨간 배지가 붙은 이름·빨간 숫자를 사진과 대조해 주세요.");
+  if (SCAN.ocrDropped) notes.push("🧹 한글이 없는 무작위 영문 " + SCAN.ocrDropped + "개는 이름으로 쓰지 않고 버렸습니다.");
+  if (notes.length) msg += "<br>" + notes.join("<br>");
+  scanOcrStatus(msg, unc ? "warn" : "ok");
 }
 function scanOcrPick(k, val) {
   var r = SCAN.ocrRows[k];
   if (!r) return;
-  if (val === "new") { r.idx = -1; return; }
-  r.idx = Number(val);
-  var sel = document.querySelectorAll("#scanOcrRows .scan-ocr-row select.sc-name")[k];
-  if (sel) sel.classList.remove("scan-ocr-unmatched");
+  if (val === "new") { r.idx = -1; r.matchHow = "new"; r.matchName = ""; }
+  else {
+    r.idx = Number(val);
+    r.matchHow = "exact";
+    r.matchName = state.scores[r.idx] ? state.scores[r.idx].name : "";
+    r.uncertain = false;
+  }
+  scanRenderOcrRows();
 }
 function scanOcrNum(k, j, val) {
   var r = SCAN.ocrRows[k];
@@ -63266,18 +63619,79 @@ function scanOcrNum(k, j, val) {
   var n = String(val || "").replace(/[^0-9]/g, "");
   while (r.nums.length < 4) r.nums.push("");
   r.nums[j] = n === "" ? "" : Number(n);
+  scanRenderOcrRows();
+}
+function scanOcrDelete(k) {
+  if (!SCAN.ocrRows[k]) return;
+  var nm = SCAN.ocrRows[k].name;
+  SCAN.ocrRows.splice(k, 1);
+  scanRenderOcrRows();
+  if (!SCAN.ocrRows.length) {
+    scanOcrBtnsShow(false);
+    scanHeader("📷 초벌 판독 — 줄을 모두 뺐습니다");
+    scanOcrStatus("잘못 읽힌 줄을 모두 뺐습니다. [🧹 다시 올리기 / 초기화]로 새 사진을 올리거나, 위 사진을 보며 아래 수기표에 직접 입력하세요.");
+  } else {
+    scanHeader("📷 초벌 판독 — 후보 " + SCAN.ocrRows.length + "명 · 숫자를 확인해 주세요");
+    showToast("✕ '" + nm + "' 줄을 뺐습니다.");
+  }
 }
 function scanHideOcr() {
   var box = document.getElementById("scanOcrBox");
   if (box) box.style.display = "none";
 }
+/* v1.73 : 사진·판독 결과만 깨끗이 비운다(확인 창 없음 — 부르는 쪽에서 confirm) */
+function scanClearOcrState() {
+  SCAN.ocrToken = (SCAN.ocrToken || 0) + 1;   /* 돌아오던 판독 결과가 뒤늦게 화면을 덮지 않게 */
+  SCAN.ocrBusy = false;
+  SCAN.ocrRows = [];
+  SCAN.ocrDropped = 0;
+  SCAN.lastPre = "";
+  var host = document.getElementById("scanOcrRows");
+  if (host) host.innerHTML = "";
+  var st = document.getElementById("scanOcrStatus");
+  if (st) st.innerHTML = "";
+  var hd = document.getElementById("scanOcrHead");
+  if (hd) hd.innerHTML = "📷 판독 결과 — 초벌입니다. 숫자를 확인해 주세요.";
+  var box = document.getElementById("scanOcrBox");
+  if (box) box.style.display = "none";
+  var btns = document.getElementById("scanOcrBtns");
+  if (btns) btns.style.display = "none";
+  try { scanCloseViewer(); } catch (e) {}
+  ["scanPhotoInput", "scanGalleryInput"].forEach(function (id) {
+    var inp = document.getElementById(id);
+    if (inp) { try { inp.value = ""; } catch (e) {} }
+  });
+  var foot = document.getElementById("scanViewerFoot");
+  if (foot) foot.innerHTML = "사진을 보면서 바로 아래 표의 숫자를 고치면 됩니다. (확대·회전으로 손글씨를 크게 볼 수 있습니다)";
+}
+/* v1.73 : ② OCR 미리보기 상자 — [🧹 다시 올리기 / 초기화] */
+function scanResetOcr() {
+  if (!window.confirm("🧹 다시 올리기 / 초기화\n\n사진 판독 결과와 사진을 비우고, 새 사진을 올릴 준비를 합니다.\n수기표에 이미 넣은 타수는 그대로 남습니다.\n\n지금 비울까요?\n([확인] 비우기 · [취소] 그대로 두기)")) return;
+  scanClearOcrState();
+  showToast("🧹 비웠습니다. [📷 스코어카드 사진 스캔]으로 새 사진을 올리거나, 위 사진을 보며 직접 입력하세요.");
+}
 function scanApplyOcr() {
   if (!SCAN.ocrRows.length) { showToast("먼저 사진을 판독해 주세요."); return; }
   var rows = SCAN.ocrRows.map(function (r) {
-    var name = r.name;
-    if (r.idx >= 0 && state.scores[r.idx]) name = state.scores[r.idx].name;
-    return { name: name, nums: r.nums.filter(function (v) { return v !== "" && v !== null; }), idx: r.idx >= 0 ? r.idx : null };
+    var name = (r.idx >= 0 && state.scores[r.idx]) ? state.scores[r.idx].name : r.name;
+    return {
+      name: name, nums: r.nums.filter(function (v) { return v !== "" && v !== null && v !== undefined; }),
+      idx: r.idx >= 0 ? r.idx : null, uncertain: !!r.uncertain
+    };
   }).filter(function (r) { return r.nums.length; });
+  if (!rows.length) { showToast("채울 숫자가 없습니다. 칸에 타수를 적어 주세요."); return; }
+  /* v1.73 : 한글 없는 깨진 이름뿐이거나, 비정상 타수·인식 불확실 새 선수가 섞이면 한 번 막아 확인한다 */
+  var noHangul = rows.filter(function (r) { return !scanHasHangul(r.name); });
+  var oddNum = rows.filter(function (r) { return scanBadNums(r.nums).length > 0; });
+  var newOnes = rows.filter(function (r) { return r.idx === null && r.uncertain; });
+  if (noHangul.length && noHangul.length === rows.length) {
+    if (!window.confirm("⚠️ 한글 글자가 하나도 없는 깨진 이름뿐입니다.\n사진 판독이 흔들렸습니다. 그래도 수기표에 넣을까요?\n([확인] 넣기 · [취소] 취소하고 고치기)")) return;
+  } else if (oddNum.length || newOnes.length) {
+    var mm = [];
+    if (oddNum.length) mm.push("• 9홀 타수 범위(" + SCAN_RANGE_LO + "~" + SCAN_RANGE_HI + "타) 밖 숫자: " + oddNum.map(function (r) { return r.name; }).join(", "));
+    if (newOnes.length) mm.push("• 명단에 없거나 인식이 불확실한 새 선수: " + newOnes.map(function (r) { return r.name; }).join(", "));
+    if (!window.confirm("⚠️ 확인이 필요한 줄이 있습니다.\n\n" + mm.join("\n") + "\n\n이대로 수기표에 넣을까요?\n([확인] 넣기 · [취소] 취소하고 고치기)")) return;
+  }
   var res = scanApplyRows(rows);
   if (!res.applied) { showToast("채울 숫자가 없습니다. 칸에 타수를 적어 주세요."); return; }
   scanHideOcr();
@@ -63350,6 +63764,7 @@ function scanApplyRows(rows) {
       if (!nm) return;
       state.scores.push({ name: nm, groupLabel: "-", a: "", b: "", c: "", d: "", totalDirect: "" });
       idx = state.scores.length - 1;
+      if (typeof SCAN !== "undefined" && SCAN && Array.isArray(SCAN.addedNames)) SCAN.addedNames.push(nm);   /* v1.73 : 전체 초기화 때 정리할 임시 선수 */
       added++;
     }
     var s = state.scores[idx];
@@ -85970,7 +86385,7 @@ html[data-pg-theme="h8"] .field-label{ color:#14533A !important; }
       </section>
     </div>
     <div class="pgt-sheet-ft">
-      <span class="ver">© 2026 파크골프슈퍼마니아 · v2.79</span>
+      <span class="ver">© 2026 파크골프슈퍼마니아 · v2.81</span>
       <button type="button" class="pgt-ok" onclick="pgThemeInfoClose()">확인했습니다</button>
     </div>
   </div>
@@ -99383,7 +99798,7 @@ html[data-pg-theme="p9"] .sg-p9{ display:flex; }
    ============================================================================ */
 (function () {
   "use strict";
-  var VER = "v2.80";                       /* 빌드할 때 v1.70b / v2.57 로 바꿔 넣는다 */
+  var VER = "v2.81";                       /* 빌드할 때 v1.73 / v2.81 로 바꿔 넣는다 */
   var K_STATE = "parkgolf_draw_v1_state";
   var K_SYNC = "parkgolf_sync_v264";          /* v2.66 : 🤝 인수인계 — 구글 시트 웹 앱 주소(api)가 사는 곳 */
   var K_SAFE = "parkgolf_safe_state_v1";
