@@ -80698,6 +80698,12 @@ body.marker-mode #pgEasyPill, body.marker-mode #pgEasy{ display:none !important;
   font-family:inherit; font-size:14.5px; font-weight:900; letter-spacing:-.5px; cursor:pointer;
   box-shadow:0 4px 0 #8a6207; }
 .sc2-copy:active{ transform:translateY(2px); box-shadow:0 2px 0 #8a6207; }
+/* v1.74 : 4.성적 맨 위(집계 방식 막대)에도 🧹 초기화 — 순위 보기 전 첫 화면에서 바로 누른다 */
+.sc2-reset{ width:100%; min-height:46px; margin-top:7px; border-radius:12px; border:2px solid #fca5a5;
+  background:linear-gradient(180deg,#991b1b,#5b1111); color:#fff5f5;
+  font-family:inherit; font-size:13px; font-weight:900; letter-spacing:-.4px; cursor:pointer;
+  box-shadow:0 3px 0 #2a0606; }
+.sc2-reset:active{ transform:translateY(2px); box-shadow:0 1px 0 #2a0606; }
 .sc2-hint{ margin:8px 2px 0; font-size:10.5px; font-weight:800; color:#8fa0b5; line-height:1.55; letter-spacing:-.2px; }
 .sc2-hint b{ color:#fde68a; }
 
@@ -80861,6 +80867,7 @@ body.marker-mode #pgEasyPill, body.marker-mode #pgEasy{ display:none !important;
     <button type="button" class="sc2-tie" id="sc2TieBack" onclick="sc2SetTie('back')">백카운트·연장자 우선</button>
   </div>
   <button type="button" class="sc2-copy" id="sc2CopyBtn" onclick="sc2CopyRanking()" style="display:none;">📋 순위표 카톡 복사</button>
+  <button type="button" class="sc2-reset" id="pgResetTopBtn" onclick="openResetSheet('top')">🧹 초기화 — 명단·타수·기록·사진</button>
   <p class="sc2-hint" id="sc2Hint">🧾 홀별 상세 — 카드마다 <b>종이에 적힌 합계</b>를 넣으면 홀 합계와 맞는지 바로 알려 줍니다. 맞은 카드는 초록 <b>✅ 일치 통과</b>, 틀린 카드만 <b>⚠️ 불일치만 보기</b>로 모아 보세요.</p>
 </div>
 
