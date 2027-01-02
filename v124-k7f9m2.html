@@ -1,3 +1,13 @@
+<!-- v2.82 : 🧹 초기화 완전 수정(0명 잔상) + 2단계 초기화 시트 + 한글 OCR 영문 차단 강화 (2027-01-02)
+     ① 초기화 버그 수정 — 1.명단이 0명(참가 0/0명)일 때 resetAllScoresAndOcr()가 '명단이 비어 있으니 손대지 않는다'로 빠져
+        AlissaTalWal·BllgeBieiiaS 같은 이전 테스트 잔상 줄이 그대로 남던 문제를 고쳤습니다. 이제 명단이 0명이면 성적 줄 전체를 지웁니다.
+     ② 🧹 초기화 시트(2단계) — 4.성적 상단 툴바 [🧹 초기화]·최종 순위표 [🧹 전체 초기화]·OCR 상자 [다시 올리기 / 초기화]가 모두 같은 시트로:
+        ① 타수·사진·임시 선수만 비우기(1.명단 회원 이름 유지, 명단 0명이면 성적 0줄) ② 완전 초기화(명단·부부·조편성·타수·기록·사진·저장 프리셋 삭제 — 빨간 경고 한 번 더)
+        ③ 사진·판독 결과만 비우기. 완전 초기화는 안전 사본(parkgolf_safe_state_v1)·IndexedDB 자동 백업까지 지워 새로 고침 뒤에도 잔상 0건.
+     ③ 줄별 [✕] 삭제 — 원탭 스코어카드 카드 머리에 [✕]를 넣어 오인식 줄 하나만 바로 지웁니다.
+     ④ OCR 영문 차단 강화 — scanApplyOcr()에서 한글이 없는 영문 이름 줄은 confirm 없이 무조건 제외. 이름 칸에서 1.명단 회원을 바로 고를 수 있게 보강.
+     ⑤ 4.성적 OCR 판독은 한글 전용 "kor"(scanRunOcr 1곳)만 state.scores로 들어갑니다. 다른 kor+eng 4곳은 1.명단·참석·손보기 사진 OCR(명단 전용)이며 성적에 쓰지 않습니다.
+     ⑥ 저장 키·명단 구조·다른 탭(예약·투어 등) 무수정(4.성적 scan 블록은 범용과 같은 코드). v2.82 / sw v294 -->
 <!-- v2.81 : 📷 4.성적 한글 OCR 개선 + 🧹 초기화 3곳 (2027-01-01)
      ① 사진 판독 전처리 scanPreprocess — 이 폰 안 Canvas에서 최대 변 1800px 리사이즈 → 그레이스케일(연두·노랑 색지 대응·파랑 잉크 강조)
         → 적분 이미지 지역 대비 정규화 → 퍼센타일(2~85%) 스트레치 → 부드러운 언샤프 선명화(PNG). Tesseract 판독은 한글 전용 "kor"
@@ -6572,6 +6582,32 @@ body.pg-score-on .tab-btn.active::after {
   background: linear-gradient(180deg,#fff,#fdf2f2);
   box-shadow: 0 3px 0 #f0dcdc, inset 0 1px 0 #fff;
 }
+/* ===== v1.74 : 🧹 초기화 — 상단 눈에 띄는 버튼 · 줄별 삭제 · 2단계 초기화 시트 ===== */
+#tab-score .scb-key.pg-reset-key { color: #b91c1c; border-color: #f3b4b4; background: linear-gradient(180deg,#fff5f5,#fee2e2); box-shadow: 0 3px 0 #f3c4c4, inset 0 1px 0 #fff; }
+#tab-score .scb-delline {
+  flex: 0 0 auto; width: 26px; height: 26px; padding: 0; border-radius: 8px;
+  border: 1.3px solid #f3c4c4; background: #fff5f5; color: #b91c1c;
+  font-family: inherit; font-size: 12px; font-weight: 900; line-height: 1; cursor: pointer;
+}
+#tab-score .scb-delline:active { transform: translateY(1px); }
+.pg-reset-sheet .modal-box { max-width: 430px; }
+.pg-rst-sum { display: flex; flex-wrap: wrap; gap: 5px; margin: 2px 0 10px; }
+.pg-rst-sum span { font-size: 11.5px; font-weight: 800; color: #475569; background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 999px; padding: 4px 8px; }
+.pg-rst-sum b { color: #0f172a; }
+.pg-rst-opt { display: block; width: 100%; text-align: left; min-height: 64px; border-radius: 14px; padding: 10px 12px; margin: 0 0 8px; font-family: inherit; cursor: pointer; border: 2px solid #cfe0cf; background: linear-gradient(180deg,#ffffff,#f3faf3); color: #14532d; }
+.pg-rst-opt b { display: block; font-size: 14.5px; font-weight: 900; letter-spacing: -.4px; line-height: 1.3; }
+.pg-rst-opt small { display: block; margin-top: 3px; font-size: 11px; font-weight: 800; color: #5f7a6a; line-height: 1.45; letter-spacing: -.2px; }
+.pg-rst-opt.danger { border-color: #f3b4b4; background: linear-gradient(180deg,#fffafa,#feecec); color: #991b1b; }
+.pg-rst-opt.danger small { color: #b45454; }
+.pg-rst-opt:active { transform: translateY(2px); }
+.pg-rst-mini { display: block; width: 100%; min-height: 40px; margin: 2px 0 4px; border-radius: 10px; border: 1.4px dashed #cbd5e1; background: #f8fafc; color: #475569; font-family: inherit; font-size: 11.5px; font-weight: 900; cursor: pointer; }
+.pg-rst-cancel { display: block; width: 100%; min-height: 46px; margin-top: 6px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #fff; color: #334155; font-family: inherit; font-size: 13.5px; font-weight: 900; cursor: pointer; }
+.pg-rst-warn { display: none; margin: 4px 0 8px; padding: 10px 11px; border-radius: 13px; border: 2px solid #ef4444; background: #fef2f2; color: #7f1d1d; }
+.pg-rst-warn.on { display: block; }
+.pg-rst-warn h4 { margin: 0 0 4px; font-size: 14px; font-weight: 900; letter-spacing: -.4px; }
+.pg-rst-warn p { margin: 0 0 8px; font-size: 11.5px; font-weight: 800; line-height: 1.55; color: #991b1b; }
+.pg-rst-warn .pg-rst-yes { display: block; width: 100%; min-height: 50px; border-radius: 12px; border: 2px solid #7f1d1d; background: linear-gradient(180deg,#ef4444,#b91c1c); color: #fff; font-family: inherit; font-size: 14px; font-weight: 900; letter-spacing: -.4px; cursor: pointer; box-shadow: 0 4px 0 #7f1d1d; }
+.pg-rst-warn .pg-rst-no { display: block; width: 100%; min-height: 42px; margin-top: 6px; border-radius: 11px; border: 1.5px solid #fca5a5; background: #fff; color: #991b1b; font-family: inherit; font-size: 12.5px; font-weight: 900; cursor: pointer; }
 #tab-score .scb-splits {
   font-size: 9.5px; font-weight: 800; color: #94a3b8; letter-spacing: -.2px;
 }
@@ -14252,7 +14288,7 @@ html:not([data-pg-theme]) body.pg-portal-on .header .sub-status {
   <div class="header-top">
     <img class="brand-logo" src="icons/icon-pro-header.png?v=182" alt="파크골프 AI 프로 — 골드 월계관 마스터스 메달리언" width="40" height="40" decoding="async">
     <div class="title" id="headerTitle">파크골프 경기위원장 조편성</div>
-    <span class="badge-ver">v2.81</span>
+    <span class="badge-ver">v2.82</span>
   </div>
   <div class="sub-status" id="headerStatus">참석 0명 · 선택 홀 0개 · 직전 이력 없음</div>
 </div>
@@ -14388,7 +14424,7 @@ html:not([data-pg-theme]) body.pg-portal-on .header .sub-status {
         </div>
         <div class="mbr-board-hd">
           <span class="mbr-kick">CLUBHOUSE · CLASSIC GREEN</span>
-          <span class="mbr-vol" id="mbrVol">v2.81</span>
+          <span class="mbr-vol" id="mbrVol">v2.82</span>
         </div>
         <!-- v1.52b : 🎒 초등학교 가을 운동회 간판 — 만국기 줄 · 청팀/백팀 간판 글씨 · 석회 트랙선 · 단풍잎·호루라기 (전부 인라인 SVG) -->
                 <h2 class="mbr-sign" aria-label="클럽하우스 출석·출전 명단">
@@ -15046,7 +15082,7 @@ html:not([data-pg-theme]) body.pg-portal-on .header .sub-status {
       <p class="hint">조별 스코어카드를 보며 <b>코스 타수</b>를 넣으면 합계·순위(동타 시 D→C→B→A 백카운트)가 바로 계산됩니다. 필드에서는 <b class="scb-hot">[−] [＋] 큰 키캡</b>과 <b class="scb-hot">자주 나오는 타수</b>를 한 번만 누르면 됩니다.</p>
       <div class="scb-toolbar">
         <button class="scb-key" onclick="toggleScoreMode()">🔄 <span id="scoreModeLabel">코스별(A~D)</span></button>
-        <button class="scb-key danger" onclick="clearScores()">🧹 타수 초기화</button>
+        <button class="scb-key danger pg-reset-key" id="pgResetToolbarBtn" onclick="openResetSheet('toolbar')">🧹 초기화</button>
       </div>
       <div class="scb-deckbar">
         <div class="scb-cobtns" id="scbCourseBtns"></div>
@@ -15080,7 +15116,7 @@ html:not([data-pg-theme]) body.pg-portal-on .header .sub-status {
 
       <div class="scan-ocr" id="scanOcrBox" style="display:none;">
         <div class="scan-ocr-head" id="scanOcrHead">📷 판독 결과 — 초벌입니다. 숫자를 확인해 주세요.</div>
-        <div class="scan-ocr-tip">💡 <b>손글씨 팁</b> — 한 코스씩 크게 찍으면 정확도가 높습니다. 인식이 흔들린 칸은 위 사진을 확대해 바로 고쳐 주세요. 잘못 읽힌 줄은 [✕]로 뺄 수 있습니다.</div>
+        <div class="scan-ocr-tip">💡 <b>손글씨 팁</b> — 한 코스씩 크게 찍으면 정확도가 높습니다. 인식이 흔들린 칸은 위 사진을 확대해 바로 고쳐 주세요. 이름 칸을 누르면 <b>등록 회원(1.명단·수기표)</b>으로 바로 바꿀 수 있고, 잘못 읽힌 줄은 [✕]로 뺄 수 있습니다.</div>
         <div class="scan-ocr-status" id="scanOcrStatus"></div>
         <div id="scanOcrRows"></div>
         <div class="scan-ocr-btns" id="scanOcrBtns" style="display:none;">
@@ -18236,7 +18272,39 @@ html:not([data-pg-theme]) body.pg-portal-on .header .sub-status {
 </div>
 
 <!-- v2.27 : 🗑️ 명단 비우기 — 한 번 묻고 회원을 모두 지운다 -->
-<div class="modal-backdrop" id="pgClearMembersModal" style="z-index:9998;">
+<!-- v1.74 : 🧹 초기화 시트 — 한눈에 고르는 2단계(타수·사진만 / 완전 초기화) + 사진만 -->
+<div class="modal-backdrop pg-reset-sheet" id="pgResetSheet" aria-hidden="true" onclick="if(event.target===this)closeResetSheet()">
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="pgResetTitle">
+    <div class="modal-head">
+      <span class="modal-title" id="pgResetTitle">🧹 초기화 — 무엇을 비울까요?</span>
+      <button type="button" class="btn btn-outline btn-sm" onclick="closeResetSheet()">닫기</button>
+    </div>
+    <div class="pg-rst-sum" id="pgResetSummary"></div>
+
+    <button type="button" class="pg-rst-opt" id="pgResetScoresBtn" onclick="pgResetScoresOnly()">
+      <b>🧹 타수·사진·임시 선수만 비우기</b>
+      <small>1.명단 회원 이름은 그대로 두고, 타수·순위표·사진 판독·OCR 잔상을 지웁니다. 명단이 0명이면 성적 줄을 모두 지웁니다.</small>
+    </button>
+
+    <button type="button" class="pg-rst-opt danger" id="pgResetFullBtn" onclick="pgResetAskFull()">
+      <b>🗑️ 완전 초기화 — 명단·조편성·타수·기록·사진 전부 삭제</b>
+      <small>테스트 잔상까지 깨끗이 — 회원 명단(저장 프리셋 포함)·부부·조편성·타수·기록·사진 판독이 모두 사라지고 되돌릴 수 없습니다.</small>
+    </button>
+
+    <button type="button" class="pg-rst-mini" id="pgResetPhotoBtn" onclick="pgClearPhotoOnly()">📷 사진·판독 결과만 비우기 (타수는 그대로)</button>
+
+    <div class="pg-rst-warn" id="pgResetWarn">
+      <h4>⚠️ 정말 전부 지울까요?</h4>
+      <p id="pgResetWarnText">되돌릴 수 없습니다.</p>
+      <button type="button" class="pg-rst-yes" id="pgResetFullYes" onclick="pgFullReset()">네, 전부 삭제합니다</button>
+      <button type="button" class="pg-rst-no" onclick="pgResetAskFullCancel()">취소 — 그대로 두기</button>
+    </div>
+
+    <button type="button" class="pg-rst-cancel" onclick="closeResetSheet()">닫기</button>
+  </div>
+</div>
+
+
   <div class="modal-box" style="max-width:400px;">
     <div class="modal-head"><span class="modal-title">🗑️ 명단 비우기</span></div>
     <p style="margin:0 0 8px; font-size:16px; font-weight:800; color:#17251b;">등록된 회원 <b id="pgClearMembersN">0</b>명을 모두 비울까요?</p>
@@ -18245,6 +18313,7 @@ html:not([data-pg-theme]) body.pg-portal-on .header .sub-status {
       <button class="btn btn-outline" style="flex:1; min-height:48px;" onclick="pgClearMembersNo()">그만두기</button>
       <button class="btn btn-rose" style="flex:1; min-height:48px;" onclick="pgClearMembersYes()">네, 모두 지우기</button>
     </div>
+    <button type="button" class="btn btn-outline" style="width:100%; min-height:42px; margin-top:8px; font-size:12px; color:#b91c1c; border-color:#f3c4c4;" onclick="pgClearMembersNo();openResetSheet('members')">🧹 타수·기록·사진까지 한 번에 초기화</button>
   </div>
 </div>
 
@@ -21902,34 +21971,70 @@ function toggleScoreMode() {
   renderScoreInputs();
 }
 
-function clearScores() {
-  /* v1.73 : ③ 상단 툴바 [🧹 타수 초기화] — 실수로 지우지 않게 한 번 물어보고, 타수만 지운다(이름·명단은 그대로) */
-  if (!window.confirm("🧹 타수 초기화\n\n모든 선수의 타수(A·B·C·D·합계)만 지웁니다.\n선수 이름과 명단은 그대로 남습니다.\n\n지금 지울까요?\n([확인] 타수만 지우기 · [취소] 그대로 두기)")) return;
-  (state.scores || []).forEach(s => { s.a = ""; s.b = ""; s.c = ""; s.d = ""; s.totalDirect = ""; });
-  saveState();
-  renderScoreInputs();
-  document.getElementById("rankingResultCard").style.display = "none";
-  showToast("🧹 타수만 초기화했습니다. (선수 이름·명단은 그대로)");
+/* ===== v1.74 : 🧹 초기화 — 한눈에 고르는 초기화 시트(2단계 + 사진만) ===== */
+var RESET_UI = { fullAsk: false };
+
+/* v1.74 : 상단 툴바 [🧹 초기화] */
+function clearScores() { openResetSheet("toolbar"); }
+/* v1.74 : 최종 순위표 [🧹 전체 초기화] */
+function resetAllScoresAndOcr() { openResetSheet("final"); }
+
+function pgResetCounts() {
+  var list = Array.isArray(state.scores) ? state.scores : [];
+  var scored = list.filter(function (s) {
+    return s && ((s.a !== "" && s.a != null) || (s.b !== "" && s.b != null) || (s.c !== "" && s.c != null) || (s.d !== "" && s.d != null) || (s.totalDirect !== "" && s.totalDirect != null));
+  }).length;
+  return {
+    mem: (state.members || []).length,
+    active: (state.members || []).filter(function (m) { return m && m.active; }).length,
+    draws: (state.currentDraw && state.currentDraw.groups) ? state.currentDraw.groups.length : 0,
+    scores: list.length,
+    scored: scored,
+    hist: (state.history || []).length,
+    ocr: (typeof SCAN !== "undefined" && SCAN && Array.isArray(SCAN.ocrRows)) ? SCAN.ocrRows.length : 0
+  };
 }
-/* v1.73 : ① 최종 성적 순위표 [🧹 전체 초기화] — 타수 + OCR로 임시 추가된 비-명단 선수 줄 + 순위표 + 사진 대조·판독 결과까지 한 번에 */
-function resetAllScoresAndOcr() {
-  if (!window.confirm("🧹 전체 초기화\n\n① 모든 선수의 타수를 지웁니다.\n② 사진 판독(OCR)으로 임시로 추가된 '명단에 없는 선수' 줄을 정리합니다.\n③ 최종 순위표를 닫고, 사진 대조·판독 결과도 비웁니다.\n\n1.명단에 등록된 회원 이름은 그대로 남습니다.\n정말 초기화할까요?\n([확인] 전체 초기화 · [취소] 그대로 두기)")) return;
-  var keep = scanRosterKeySet();
-  var hasKeep = Object.keys(keep).length > 0;
-  var addedSet = {};
-  (SCAN.addedNames || []).forEach(function (n) { var k = scanNormName(n); if (k) addedSet[k] = 1; });
-  var removed = 0;
-  state.scores = (state.scores || []).filter(function (s) {
-    var k = scanNormName(s && s.name);
-    if (!k) { removed++; return false; }
-    if (keep[k]) return true;                 /* 1.명단·조편성 회원은 남긴다 */
-    if (hasKeep || addedSet[k]) { removed++; return false; }   /* 명단에 없는 임시 선수 줄은 지운다 */
-    return true;                              /* 명단 자체가 비어 있을 때는 손대지 않는다 */
-  });
-  (state.scores || []).forEach(function (s) { s.a = ""; s.b = ""; s.c = ""; s.d = ""; s.totalDirect = ""; });
-  SCAN.addedNames = [];
-  saveState();
-  try { renderScoreInputs(); } catch (e) {}
+function pgResetPaint() {
+  var warn = document.getElementById("pgResetWarn");
+  if (warn) warn.className = "pg-rst-warn" + (RESET_UI.fullAsk ? " on" : "");
+  var fb = document.getElementById("pgResetFullBtn");
+  if (fb) fb.style.display = RESET_UI.fullAsk ? "none" : "";
+  var c = pgResetCounts();
+  var wt = document.getElementById("pgResetWarnText");
+  if (wt) wt.innerHTML = "회원 <b>" + c.mem + "명</b> · 조편성 <b>" + c.draws + "조</b> · 성적 <b>" + c.scores + "줄</b> · 기록 <b>" + c.hist + "건</b>" + (c.ocr ? " · 사진 판독 <b>" + c.ocr + "줄</b>" : "") + "이 모두 사라지며 되돌릴 수 없습니다.";
+}
+function openResetSheet(from) {
+  var m = document.getElementById("pgResetSheet");
+  if (!m) return;
+  RESET_UI.fullAsk = false;
+  var c = pgResetCounts();
+  var sum = document.getElementById("pgResetSummary");
+  if (sum) sum.innerHTML = "<span>👥 회원 <b>" + c.mem + "명</b> (참석 " + c.active + ")</span>" +
+    "<span>🗂️ 조편성 <b>" + c.draws + "조</b></span>" +
+    "<span>🎯 수기표 <b>" + c.scores + "줄</b>" + (c.scored ? " · 입력 " + c.scored : "") + "</span>" +
+    "<span>📜 기록 <b>" + c.hist + "건</b></span>" +
+    (c.ocr ? "<span>📷 판독 <b>" + c.ocr + "줄</b></span>" : "");
+  if (from) { try { m.setAttribute("data-from", from); } catch (e) {} }
+  pgResetPaint();
+  m.classList.add("open");
+  m.setAttribute("aria-hidden", "false");
+}
+function closeResetSheet() {
+  var m = document.getElementById("pgResetSheet");
+  if (m) { m.classList.remove("open"); m.setAttribute("aria-hidden", "true"); }
+  RESET_UI.fullAsk = false;
+}
+function pgResetAskFull() {
+  RESET_UI.fullAsk = true;
+  pgResetPaint();
+  try { var y = document.getElementById("pgResetFullYes"); if (y && y.scrollIntoView) y.scrollIntoView({ block: "nearest" }); } catch (e) {}
+}
+function pgResetAskFullCancel() {
+  RESET_UI.fullAsk = false;
+  pgResetPaint();
+}
+/* 순위표·방송 보드의 결과 카드만 닫고 비운다 */
+function pgHideRankingResult() {
   var card = document.getElementById("rankingResultCard");
   if (card) card.style.display = "none";
   var pod = document.getElementById("scbFinalPodium");
@@ -21940,8 +22045,85 @@ function resetAllScoresAndOcr() {
   if (badge) badge.textContent = "";
   var airx = document.getElementById("aiRxCard");
   if (airx) airx.style.display = "none";
+}
+/* 데이터 무게 — 1.명단·부부·기록·성적이 모두 비었는지 (안전 패키지와 같은 기준) */
+function pgStateWeightLite() {
+  return ((state.members || []).length * 2) + (state.couples || []).length + ((state.history || []).length * 3) + (state.scores || []).length;
+}
+/* 결과가 완전히 빈 상태가 되면 옛 안전 사본·자동 백업을 지워 새로 고침 뒤 되살아나지 않게 한다 */
+function pgDropSafetyCopiesIfEmpty() {
+  if (pgStateWeightLite() > 0) return;
+  try {
+    localStorage.removeItem("parkgolf_safe_state_v1");
+    localStorage.removeItem("parkgolf_safe_meta_v1");
+    localStorage.setItem("parkgolf_user_cleared_v1", String(Date.now()));
+  } catch (e) {}
+  try { if (typeof window.pgIdbDrop === "function") window.pgIdbDrop(); } catch (e) {}
+}
+/* ① 타수·사진·임시 선수만 비우기 — 1.명단 회원 이름은 남긴다. 명단이 0명이면 성적 줄 전체 삭제 */
+function pgResetScoresOnly() {
+  closeResetSheet();
+  var keep = scanRosterKeySet();
+  var hasKeep = Object.keys(keep).length > 0;
+  var removed = 0;
+  state.scores = (state.scores || []).filter(function (s) {
+    var k = scanNormName(s && s.name);
+    if (!k) { removed++; return false; }
+    if (hasKeep && keep[k]) return true;   /* 1.명단·조편성 회원은 이름을 남긴다 */
+    removed++; return false;               /* v1.74 : 명단이 비어 있으면 남길 회원이 없다 — 잔상 줄까지 전부 지운다 */
+  });
+  (state.scores || []).forEach(function (s) { s.a = ""; s.b = ""; s.c = ""; s.d = ""; s.totalDirect = ""; });
+  if (typeof SCAN !== "undefined" && SCAN) { try { SCAN.addedNames = []; } catch (e) {} }
+  function run() {
+    saveState();
+    pgDropSafetyCopiesIfEmpty();           /* v1.74 : 0명이 되어 빈 상태가 되면 저장 보호·안전 사본이 잔상을 되살리지 않게 */
+    try { renderScoreInputs(); } catch (e) {}
+    pgHideRankingResult();
+    try { scanClearOcrState(); } catch (e) {}
+    try { updateHeaderStatus(); } catch (e) {}
+    showToast("🧹 타수·사진·임시 선수를 비웠습니다." + (removed ? " (" + removed + "줄 정리)" : "") + (hasKeep ? " 1.명단 회원 " + state.scores.length + "명은 그대로." : " 수기표 0줄."));
+  }
+  /* v1.74 : 다 지워 0줄이 되는 경우에도 저장이 막히지 않게 '의도된 비우기'로 저장한다 */
+  if (typeof window.pg143AllowEmptySave === "function") window.pg143AllowEmptySave(run);
+  else run();
+}
+/* ② 완전 초기화 — 명단·조편성·타수·기록·사진까지 전부 */
+function pgFullReset() {
+  if (!RESET_UI.fullAsk) { pgResetAskFull(); return; }   /* 한 번 더 — 빨간 경고 확인을 거쳐야 지운다 */
+  function run() {
+    state.members = [];
+    state.couples = [];
+    state.currentDraw = null;
+    state.history = [];
+    state.scores = [];
+    state.lockedGroups = [];
+    state.forbidPairs = [];
+    state.memberCustomStyles = {};
+    state.rosterPresets = [];
+    state.scoreMode = "course";
+    if (typeof SCAN !== "undefined" && SCAN) { try { SCAN.addedNames = []; } catch (e) {} }
+    /* v1.74 : 새로 고침 때 옛 안전 사본·자동 백업이 잔상을 되살리지 않게 '사용자가 스스로 비움' 표시 */
+    try { localStorage.removeItem("parkgolf_saved_couples_v1"); } catch (e) {}
+    try { saveState(); } catch (e) {}
+    pgDropSafetyCopiesIfEmpty();
+    try { scanClearOcrState(); } catch (e) {}
+    pgHideRankingResult();
+    try { renderAll(); } catch (e) {}
+    try { renderScoreInputs(); } catch (e) {}
+    try { if (typeof hstRender === "function") hstRender(); } catch (e) {}
+    try { if (typeof mbrRender === "function") mbrRender(); } catch (e) {}
+    try { updateHeaderStatus(); } catch (e) {}
+    closeResetSheet();
+    showToast("🧹 완전 초기화했습니다 — 명단·조편성·타수·기록·사진을 모두 비웠습니다.");
+  }
+  if (typeof window.pg143AllowEmptySave === "function") window.pg143AllowEmptySave(run);
+  else run();
+}
+/* ③ 사진·판독 결과만 비우기 */
+function pgClearPhotoOnly() {
+  closeResetSheet();
   try { scanClearOcrState(); } catch (e) {}
-  showToast("🧹 전체 초기화했습니다." + (removed ? " (임시 선수 " + removed + "줄 정리)" : "") + " 새 사진으로 다시 시작할 수 있습니다.");
+  showToast("🧹 사진·판독 결과만 비웠습니다. 타수와 명단은 그대로입니다.");
 }
 
 function onScoreValChange(idx, field, val) {
@@ -63538,13 +63720,24 @@ function scanRenderOcrRows() {
   var host = document.getElementById("scanOcrRows");
   if (!host) return;
   var names = (Array.isArray(state.scores) ? state.scores : []).map(function (s) { return String(s.name || ""); });
+  /* v1.74 : 수기표에 아직 없는 1.명단 회원도 이름 칸에서 바로 고를 수 있게 — OCR 오인식 이름을 한 번에 바꾼다 */
+  var nameKeys = {};
+  names.forEach(function (n) { var k = scanNormName(n); if (k) nameKeys[k] = 1; });
+  var roster = scanRosterKeySet();
+  var rosterOnly = [];
+  Object.keys(roster).forEach(function (k) { if (!nameKeys[k]) rosterOnly.push(roster[k]); });
   var html = "";
   html += '<div class="scan-ocr-row scan-ocr-headrow"><span class="sc-name" style="font-size:11.5px;font-weight:900;color:#92400e;">수기표 이름</span><span style="font-size:11px;font-weight:900;color:#92400e;text-align:center;">A</span><span style="font-size:11px;font-weight:900;color:#92400e;text-align:center;">B</span><span style="font-size:11px;font-weight:900;color:#92400e;text-align:center;">C</span><span style="font-size:11px;font-weight:900;color:#92400e;text-align:center;">D</span><span></span></div>';
   SCAN.ocrRows.forEach(function (r, k) {
     var opts = names.map(function (n, i) {
       return '<option value="' + i + '"' + (i === r.idx ? " selected" : "") + ">" + scanEsc(n) + "</option>";
     }).join("");
-    opts += '<option value="new"' + (r.idx < 0 ? " selected" : "") + ">➕ " + scanEsc(r.rawName || r.name) + " (새 선수)</option>";
+    opts += rosterOnly.map(function (n) {
+      var sel = (r.idx < 0 && r.fromRoster && scanNormName(r.name) === scanNormName(n)) ? " selected" : "";
+      return '<option value="m:' + scanEsc(n) + '"' + sel + ">👥 " + scanEsc(n) + " (1.명단)</option>";
+    }).join("");
+    var selNew = (r.idx < 0 && !r.fromRoster) ? " selected" : "";
+    opts += '<option value="new"' + selNew + ">➕ " + scanEsc(r.rawName || r.name) + " (새 선수)</option>";
     var bad = scanBadNums(r.nums);
     var cells = [0, 1, 2, 3].map(function (j) {
       var v = (r.nums[j] === undefined || r.nums[j] === null) ? "" : r.nums[j];
@@ -63579,7 +63772,7 @@ function scanShowOcrRows(rows, failed) {
     return {
       name: r.name, rawName: r.name, nums: scanNumList(r.nums), idx: mIdx, matchHow: how,
       matchName: r.matchName || (mIdx >= 0 && state.scores[mIdx] ? state.scores[mIdx].name : ""),
-      uncertain: !!r.uncertain
+      uncertain: !!r.uncertain, fromRoster: false
     };
   });
   SCAN.ocrFailed = !!failed;
@@ -63604,10 +63797,18 @@ function scanShowOcrRows(rows, failed) {
 function scanOcrPick(k, val) {
   var r = SCAN.ocrRows[k];
   if (!r) return;
-  if (val === "new") { r.idx = -1; r.matchHow = "new"; r.matchName = ""; }
-  else {
+  val = String(val);
+  if (val === "new") {
+    r.idx = -1; r.matchHow = "new"; r.matchName = ""; r.fromRoster = false;
+    r.name = r.rawName || r.name;
+  } else if (val.indexOf("m:") === 0) {
+    /* v1.74 : 1.명단 회원을 골랐다 — OCR이 깨뜨린 이름을 회원 이름으로 되돌린다 */
+    r.idx = -1; r.matchHow = "exact"; r.fromRoster = true;
+    r.name = val.slice(2); r.matchName = r.name; r.uncertain = false;
+  } else {
     r.idx = Number(val);
     r.matchHow = "exact";
+    r.fromRoster = false;
     r.matchName = state.scores[r.idx] ? state.scores[r.idx].name : "";
     r.uncertain = false;
   }
@@ -63664,11 +63865,9 @@ function scanClearOcrState() {
   var foot = document.getElementById("scanViewerFoot");
   if (foot) foot.innerHTML = "사진을 보면서 바로 아래 표의 숫자를 고치면 됩니다. (확대·회전으로 손글씨를 크게 볼 수 있습니다)";
 }
-/* v1.73 : ② OCR 미리보기 상자 — [🧹 다시 올리기 / 초기화] */
+/* v1.74 : ② OCR 미리보기 상자 [🧹 다시 올리기 / 초기화] — 4.성적 상단·순위표와 같은 초기화 시트를 연다 */
 function scanResetOcr() {
-  if (!window.confirm("🧹 다시 올리기 / 초기화\n\n사진 판독 결과와 사진을 비우고, 새 사진을 올릴 준비를 합니다.\n수기표에 이미 넣은 타수는 그대로 남습니다.\n\n지금 비울까요?\n([확인] 비우기 · [취소] 그대로 두기)")) return;
-  scanClearOcrState();
-  showToast("🧹 비웠습니다. [📷 스코어카드 사진 스캔]으로 새 사진을 올리거나, 위 사진을 보며 직접 입력하세요.");
+  openResetSheet("ocr");
 }
 function scanApplyOcr() {
   if (!SCAN.ocrRows.length) { showToast("먼저 사진을 판독해 주세요."); return; }
@@ -63680,14 +63879,22 @@ function scanApplyOcr() {
     };
   }).filter(function (r) { return r.nums.length; });
   if (!rows.length) { showToast("채울 숫자가 없습니다. 칸에 타수를 적어 주세요."); return; }
-  /* v1.73 : 한글 없는 깨진 이름뿐이거나, 비정상 타수·인식 불확실 새 선수가 섞이면 한 번 막아 확인한다 */
-  var noHangul = rows.filter(function (r) { return !scanHasHangul(r.name); });
+  /* ===== v1.74 : 한글이 하나도 없는 영문 찌꺼기 이름(AlissaTalWal·BllgeBieiiaS 등)은 무조건 차단 — 수기표에 넣지 않는다 ===== */
+  var blocked = rows.filter(function (r) { return !scanHasHangul(r.name); });
+  if (blocked.length) {
+    rows = rows.filter(function (r) { return scanHasHangul(r.name); });
+    if (!rows.length) {
+      scanOcrStatus("⚠️ 한글이 없는 영문 이름 <b>" + blocked.length + "줄</b>뿐이라 수기표에 넣지 않았습니다. 이름 칸에서 <b>등록 회원</b>을 고르거나 [✕]로 빼고, 아래 수기표에 직접 입력해 주세요.", "bad");
+      showToast("⚠️ 한글 없는 영문 이름 " + blocked.length + "줄은 넣지 않았습니다.");
+      return;
+    }
+  }
+  /* v1.73 : 비정상 타수·인식 불확실 새 선수가 섞이면 한 번 막아 확인한다 */
   var oddNum = rows.filter(function (r) { return scanBadNums(r.nums).length > 0; });
   var newOnes = rows.filter(function (r) { return r.idx === null && r.uncertain; });
-  if (noHangul.length && noHangul.length === rows.length) {
-    if (!window.confirm("⚠️ 한글 글자가 하나도 없는 깨진 이름뿐입니다.\n사진 판독이 흔들렸습니다. 그래도 수기표에 넣을까요?\n([확인] 넣기 · [취소] 취소하고 고치기)")) return;
-  } else if (oddNum.length || newOnes.length) {
+  if (oddNum.length || newOnes.length) {
     var mm = [];
+    if (blocked.length) mm.push("• 한글 없는 영문 이름 " + blocked.length + "줄은 빼고 넣습니다");
     if (oddNum.length) mm.push("• 9홀 타수 범위(" + SCAN_RANGE_LO + "~" + SCAN_RANGE_HI + "타) 밖 숫자: " + oddNum.map(function (r) { return r.name; }).join(", "));
     if (newOnes.length) mm.push("• 명단에 없거나 인식이 불확실한 새 선수: " + newOnes.map(function (r) { return r.name; }).join(", "));
     if (!window.confirm("⚠️ 확인이 필요한 줄이 있습니다.\n\n" + mm.join("\n") + "\n\n이대로 수기표에 넣을까요?\n([확인] 넣기 · [취소] 취소하고 고치기)")) return;
@@ -63695,7 +63902,7 @@ function scanApplyOcr() {
   var res = scanApplyRows(rows);
   if (!res.applied) { showToast("채울 숫자가 없습니다. 칸에 타수를 적어 주세요."); return; }
   scanHideOcr();
-  showToast("📷 초벌 " + res.applied + "명을 수기표에 넣었습니다" + (res.added ? " (새 선수 " + res.added + "명)" : "") + ". 빨간 칸부터 대조해 고쳐 주세요.");
+  showToast("📷 초벌 " + res.applied + "명을 수기표에 넣었습니다" + (res.added ? " (새 선수 " + res.added + "명)" : "") + (blocked.length ? " · 영문 " + blocked.length + "줄 제외" : "") + ". 빨간 칸부터 대조해 고쳐 주세요.");
 }
 
 /* ================= ③ 일괄 붙여넣기 ================= */
@@ -65656,6 +65863,7 @@ function scbCardHtml(s, i) {
   if (s.groupLabel && s.groupLabel !== "-") h += '<span class="scb-grp2">' + scbEsc(s.groupLabel) + '</span>';
   h += '<span class="scb-tot2"><span id="scoreSum-' + i + '">' + (st.any ? st.sum : "—") + '</span><small>타</small></span>';
   h += '<span class="scb-diff2 ' + scbDiffCls(d) + '" id="scbDiff-' + i + '">' + scbDiffText(d) + '</span>';
+  h += '<button type="button" class="scb-delline" onclick="scbDeleteRow(' + i + ')" aria-label="' + scbEsc(s.name) + ' 줄 지우기" title="이 줄만 지우기">✕</button>';
   h += '</div>';
   h += '<div class="scb-step-row">';
   h += '<button class="scb-step minus" onclick="scbStep(' + i + ',\'' + f + '\',-1)" aria-label="1타 줄이기">−</button>';
@@ -65946,6 +66154,24 @@ function scbClearCell(i, f) {
   var el = document.getElementById("scbVal-" + i);
   if (el) el.value = "";
   scbHaptic(12);
+}
+/* v1.74 : 이 선수 줄만 통째로 지운다 — OCR 오인식·임시 선수 잔상을 하나씩 정리 */
+function scbDeleteRow(i) {
+  scbInit();
+  var s = (state.scores || [])[i];
+  if (!s) return;
+  var nm = s.name || "";
+  state.scores.splice(i, 1);
+  try {
+    if (typeof SCAN !== "undefined" && SCAN && Array.isArray(SCAN.addedNames)) {
+      SCAN.addedNames = SCAN.addedNames.filter(function (n) { return scanNormName(n) !== scanNormName(nm); });
+    }
+  } catch (e) {}
+  saveState();
+  renderScoreInputs();
+  try { pgHideRankingResult(); } catch (e) {}
+  try { updateHeaderStatus(); } catch (e) {}
+  showToast("✕ '" + nm + "' 줄을 지웠습니다.");
 }
 function scbFocus(i) {
   scbInit();
@@ -82352,6 +82578,8 @@ body.marker-mode #pgEasyPill, body.marker-mode #pgEasy{ display:none !important;
     });
   };
   window.pgIdbNow = function () { try { idbWriteNow(); return true; } catch (e) { return false; } };
+  /* v1.74 : 🧹 완전 초기화 때 IndexedDB 자동 백업도 지운다 — 옛 잔상이 새로 고침 뒤 되살아나지 않게 */
+  window.pgIdbDrop = function (cb) { try { idbDrop(cb); } catch (e) {} };
 
   /* ---------- 저장 감싸기 : 실수로 전부 지우는 저장을 막는다 ---------- */
   var origSaveState = (typeof window.saveState === "function") ? window.saveState : null;
@@ -86385,7 +86613,7 @@ html[data-pg-theme="h8"] .field-label{ color:#14533A !important; }
       </section>
     </div>
     <div class="pgt-sheet-ft">
-      <span class="ver">© 2026 파크골프슈퍼마니아 · v2.81</span>
+      <span class="ver">© 2026 파크골프슈퍼마니아 · v2.82</span>
       <button type="button" class="pgt-ok" onclick="pgThemeInfoClose()">확인했습니다</button>
     </div>
   </div>
@@ -99798,7 +100026,7 @@ html[data-pg-theme="p9"] .sg-p9{ display:flex; }
    ============================================================================ */
 (function () {
   "use strict";
-  var VER = "v2.81";                       /* 빌드할 때 v1.73 / v2.81 로 바꿔 넣는다 */
+  var VER = "v2.82";                       /* 빌드할 때 v1.73 / v2.81 로 바꿔 넣는다 */
   var K_STATE = "parkgolf_draw_v1_state";
   var K_SYNC = "parkgolf_sync_v264";          /* v2.66 : 🤝 인수인계 — 구글 시트 웹 앱 주소(api)가 사는 곳 */
   var K_SAFE = "parkgolf_safe_state_v1";
